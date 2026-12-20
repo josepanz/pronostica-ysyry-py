@@ -1,6 +1,6 @@
 """CLI de pronostica_pipelines.
 
-ingest {dmh,dem,anuarios,hydro-osm,chirps,catalog,all} | db sync | evaluate baselines
+ingest {dmh,dem,anuarios,hydro-osm,chirps,catalog,all} | db sync | evaluate baselines | scenarios build
 """
 
 from __future__ import annotations
@@ -37,7 +37,19 @@ def main(argv: list[str] | None = None) -> int:
     ev = sub.add_parser("evaluate", help="evaluación retrospectiva (no publica pronósticos)")
     ev.add_argument("target", choices=["baselines"])
     ev.add_argument("--station", help="solo esta estación (por defecto, todas las elegibles)")
+    sc = sub.add_parser("scenarios", help="escenarios hipotéticos de screening topográfico (manual)")
+    sc.add_argument("action", choices=["build"])
     args = ap.parse_args(argv)
+    if args.cmd == "scenarios":
+        from .scenarios.build import build
+
+        m = build(Paths())
+        t = m.pop("_timing")
+        print(
+            f"scenarios build: {m['file']['path']} {m['file']['bytes']} bytes, semillas={m['seeds']['cell_count']}, "
+            f"rango {m['suggested_range']['min_m']}–{m['suggested_range']['max_m']} m, tiempos {t}"
+        )
+        return 0
     if args.cmd == "evaluate":
         from .forecast.evaluate import run_baselines
 

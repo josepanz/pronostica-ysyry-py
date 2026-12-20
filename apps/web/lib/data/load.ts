@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, HydroEvent, HydroManifest, RainSeries, RunsFile, Series, SourcesFile, StationsFile } from '../contracts';
+import type { AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, HydroEvent, HydroManifest, RainSeries, RunsFile, ScenarioManifest, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
 import {
   annualExtremesSchema,
   correctionsSchema,
@@ -9,9 +9,11 @@ import {
   hydroManifestSchema,
   rainSeriesSchema,
   runsSchema,
+  scenarioManifestSchema,
   seriesSchema,
   sourcesSchema,
   stationsSchema,
+  trendErrorSchema,
 } from '../schemas';
 
 export type Loaded<T> =
@@ -65,6 +67,8 @@ export interface DataLoader {
   hydroManifest(layerId: string): Promise<Loaded<HydroManifest>>;
   evaluation(stationId: string): Promise<Loaded<Evaluation>>;
   rain(areaId: string): Promise<Loaded<RainSeries>>;
+  scenarioManifest(): Promise<Loaded<ScenarioManifest>>;
+  trendError(stationId: string): Promise<Loaded<TrendError>>;
 }
 
 export function createDataLoader(read: ReadText): DataLoader {
@@ -80,5 +84,7 @@ export function createDataLoader(read: ReadText): DataLoader {
     hydroManifest: (layerId) => load(read, `hydro/${layerId}.manifest.json`, hydroManifestSchema),
     evaluation: (id) => load(read, `evaluation/${id}.json`, evaluationSchema),
     rain: (id) => load(read, `rain/${id}.json`, rainSeriesSchema),
+    scenarioManifest: () => load(read, 'scenarios/manifest.json', scenarioManifestSchema),
+    trendError: (id) => load(read, `scenarios/trend-error-${id}.json`, trendErrorSchema),
   };
 }

@@ -17,7 +17,8 @@ export default function Metodologia() {
       </ul>
       <h2>Qué no hay</h2>
       <ul>
-        <li>No hay pronósticos, simulaciones ni mapas de inundación. No dibujamos perímetros de inundación.</li>
+        <li>No hay pronósticos propios ni mapas de inundación. No dibujamos perímetros de inundación. Lo más cercano son los{' '}
+          <a href="../escenarios/">escenarios hipotéticos de screening topográfico</a>: relieve conectado al río para una cota o un nivel que elegís, siempre rotulados como no oficiales (ver <code>docs/methodology/flood-simulation.md</code>).</li>
         <li>No hay semáforo de riesgo ni alertas: no sustituimos a las autoridades.</li>
         <li>La elevación es la de la superficie del terreno y lo construido (DSM), no la altura de una vivienda ni la cota del piso.</li>
         <li>La cercanía a una estación no implica relación hidráulica con el punto consultado.</li>

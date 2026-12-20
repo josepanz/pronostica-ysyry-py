@@ -1,0 +1,12 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/trend-error","type":"object",
+"description":"Cuantiles empíricos del error de la extrapolación lineal de tendencia, por ventana y horizonte (backtest). No es un modelo hidrológico.",
+"required":["station_id","method","training","horizons","windows","warnings","generated_at"],"additionalProperties":false,
+"properties":{"station_id":{"type":"string"},"method":{"type":"string"},
+"training":{"type":"object","required":["from","to","observations","max_level_m","source"],"additionalProperties":false,
+ "properties":{"from":{"type":"string","format":"date"},"to":{"type":"string","format":"date"},"observations":{"type":"integer"},"max_level_m":{"type":"number"},"source":{"type":"string"}}},
+"horizons":{"type":"array","items":{"type":"integer","minimum":1}},
+"windows":{"type":"object","required":["3","7"],"additionalProperties":false,
+ "patternProperties":{"^(3|7)$":{"type":"array","items":{"type":"object","required":["h","n","p10","p50","p90"],"additionalProperties":false,
+  "properties":{"h":{"type":"integer","minimum":1},"n":{"type":"integer","minimum":1},"p10":{"type":"number"},"p50":{"type":"number"},"p90":{"type":"number"}}}}}},
+"warnings":{"type":"array","items":{"type":"string"}},
+"generated_at":{"type":"string","format":"date-time"}}}

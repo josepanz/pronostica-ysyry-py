@@ -17,3 +17,12 @@ if (!existsSync(source) || readdirSync(source).length === 0) {
   cpSync(source, target, { recursive: true });
   console.log(`[copy-data] ${source} -> ${target}`);
 }
+
+// Worker de MapLibre: con el bundler (Turbopack) el módulo principal cambia de nombre y la ruta por defecto
+// `./maplibre-gl-worker.mjs` deja de existir (el mapa falla con "Worker failed to load"). Se publica una copia
+// en una ruta estable y el mapa la usa con `setWorkerUrl` (ver lib/maplibreWorker.ts).
+const workerSrc = resolve(here, '../node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs');
+const workerDst = resolve(here, '../public/maplibre/maplibre-gl-worker.mjs');
+mkdirSync(dirname(workerDst), { recursive: true });
+cpSync(workerSrc, workerDst);
+console.log(`[copy-data] ${workerSrc} -> ${workerDst}`);

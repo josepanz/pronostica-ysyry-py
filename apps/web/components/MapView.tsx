@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { DemManifest, HydroManifest, Station } from '@/lib/contracts';
 import { loadHydroCollection } from '@/lib/geo/hydroData';
 import { MAP_STYLE_URL } from '@/lib/config';
+import { configureMapLibreWorker } from '@/lib/maplibreWorker';
 import type { LatLon } from '@/lib/location/parse';
 import { PRECISION_LABEL } from '@/lib/labels';
 import { countWithoutLocation } from '@/lib/stations';
@@ -42,6 +43,7 @@ export default function MapView({ stations, manifest, hydro, point, flyTo, onCen
 
   useEffect(() => {
     if (!box.current) return;
+    configureMapLibreWorker();
     const map = new maplibregl.Map({
       container: box.current,
       style: MAP_STYLE_URL,

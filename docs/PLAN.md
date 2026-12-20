@@ -74,6 +74,7 @@ de fuentes con su estado; existe la página 1983 con lo verificado y sus límite
 `docker compose up` (S2) levanta API + DB con los mismos datos.
 
 | S6 | 0.5 — Hidrografía OSM (piloto detallado + ríos de Paraguay), distancia al curso de agua más cercano en la ficha, SIAGUAPY evaluado | Sonnet | Opus | ✅ ver `docs/methodology/geospatial.md` (SIAGUAPY: shapefiles sin licencia/escala declaradas ⇒ `planned`, no se publica) |
+| S11 | Escenarios hipotéticos de screening topográfico: `connect_level` (priority-flood) sobre el DSM, cero de escala de Asunción (54,04 m, CEMIT-UNA 2024) con incertidumbre, proyección estimativa del nivel (DMH / tendencia con banda por backtest / manual), `/escenarios` con capa WebGL2 animada y ficha del punto (ver `docs/methodology/flood-simulation.md`) | Sonnet | Opus | ✅ (verificado en Chrome headless con SwiftShader; sin GPU real) |
 
 Después de 0.1: 0.5 (CHIRPS, Open-Meteo, hidrografía MADES/OSM, distancia a cauces, baselines con
 walk-forward), 1.0 (pronóstico validado, escenarios, detección SAR). No se adelantan.

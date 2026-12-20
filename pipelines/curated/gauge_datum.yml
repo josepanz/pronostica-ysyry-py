@@ -1,0 +1,30 @@
+# Cero de la escala hidrométrica y supuestos para convertir "nivel en la escala" en cota de agua.
+# Decisión del orquestador del proyecto (2026-12-20) con evidencia nueva; reemplaza la restricción
+# anterior de no convertir lecturas en cotas. SIEMPRE se muestra con su incertidumbre.
+stations:
+  - station_id: dmh-2000086218
+    name: Asunción (Puerto)
+    zero_msnm: 54.04
+    zero_unit: m
+    # Datum: el texto de la fuente habla de "metros sobre el nivel del mar" sin nombrar el datum.
+    # Se lo trata como "m s.n.m. local (SGM)". El DEM usa EGM2008. La diferencia NO está cuantificada.
+    zero_datum: "m s.n.m. local (la fuente no nombra el datum vertical)"
+    dem_datum: EGM2008
+    datum_uncertainty_m: 1.0   # supuesto: diferencia local↔EGM2008 y cero hidrométrico, no medida
+    verification:
+      measured_zero_msnm: 54.1073
+      difference_cm: 7
+      measured_by: "CEMIT-UNA, con DMH-DINAC y FIUNA (traslado de cotas desde un punto de referencia del Servicio Geográfico Militar)"
+      year: 2024
+      published_on: "2024-10-16"
+      note: "Valor oficial histórico 54,04 m; medido 54,1073 m (considerando la regla principal). La diferencia (~7 cm) es insignificante frente a la incertidumbre de datum y DEM."
+    source_url: https://cemit.una.py/verificaron-valor-de-la-cota-cero-del-rio-paraguay/
+    accessed_on: "2026-12-20"
+    port: {lat: -25.2760, lon: -57.6406}   # coordenadas de la estación (stations.json); aproximación del Puerto
+# Supuestos de la conversión (ver docs/methodology/flood-simulation.md)
+assumptions:
+  dem_vertical_uncertainty_m: 2.0   # DSM Copernicus GLO-30: error vertical típico de varios metros sobre construido/vegetación
+  slope_cm_per_km: {min: 0.0, max: 3.0}   # pendiente de la superficie del agua aguas arriba (banda, no medida)
+  distance_assumption: "Distancia en línea recta hacia el norte desde el puerto de Asunción (aproxima la distancia a lo largo del río; aguas arriba = norte)."
+  combination: "Datum (±1 m) y DEM (±2 m) se combinan en cuadratura (2,24 m) y se redondean a ±2,5 m; la pendiente se suma aparte."
+  vertical_uncertainty_m: 2.5

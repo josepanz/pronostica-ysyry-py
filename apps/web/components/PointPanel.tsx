@@ -10,6 +10,11 @@ import { formatDistance } from '@/lib/geo/haversine';
 import type { LatLon } from '@/lib/location/parse';
 import { formatDate, formatMeters } from '@/lib/series';
 import { RainForecast } from './RainForecast';
+import { PointScenario } from './PointScenario';
+import { ProjectionControls, useEstimate } from './ProjectionControls';
+import { todayInAsuncion } from '@/lib/scenarios/trend';
+import { DEFAULT_STATE, type ScenarioState } from '@/lib/scenarios/url';
+import { useScenarioData, type ScenarioData } from '@/lib/scenarios/useScenarioData';
 import { nearestLocated } from '@/lib/stations';
 
 type DemState =
@@ -170,6 +175,7 @@ export function PointPanel({
         </>
       )}
       <RainForecast point={point} />
+      <ScenarioSection point={point} />
       <h3>Estación más cercana</h3>
       {near ? (
         <p>
@@ -182,5 +188,34 @@ export function PointPanel({
         <p>Sin estaciones con ubicación publicada.</p>
       )}
     </section>
+  );
+}
+
+/** Escenario de conexión al río (screening) para el punto, con proyección estimativa del nivel en Asunción. */
+function ScenarioSection({ point }: { point: LatLon }) {
+  const st = useScenarioData();
+  return (
+    <>
+      <h3>Escenario de conexión al río (screening, no oficial)</h3>
+      {st.status === 'loading' && <p role="status">Cargando escenarios…</p>}
+      {st.status === 'missing' && <p className="muted">Escenarios todavía no publicados.</p>}
+      {st.status === 'error' && <p role="alert">No se pudieron cargar los escenarios: {st.message}</p>}
+      {st.status === 'ready' && <ScenarioBody point={point} data={st.data} />}
+    </>
+  );
+}
+
+function ScenarioBody({ point, data }: { point: LatLon; data: ScenarioData }) {
+  const today = useMemo(() => todayInAsuncion(new Date()), []);
+  const [state, setState] = useState<ScenarioState>({ ...DEFAULT_STATE, source: 'ultimo' });
+  const estimate = useEstimate(state, data, today);
+  return (
+    <>
+      <ProjectionControls idPrefix="ficha" state={state} onChange={(p) => setState((s) => ({ ...s, ...p }))} data={data} today={today} estimate={estimate} />
+      <PointScenario point={point} manifest={data.manifest} estimate={estimate} />
+      <p className="help">
+        <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/escenarios/`}>Ver el mapa animado de escenarios</a>.
+      </p>
+    </>
   );
 }
