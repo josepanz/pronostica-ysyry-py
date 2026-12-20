@@ -14,3 +14,4 @@ data/raw/
 data/cache/
 *.log
 *.egg-info/
+apps/web/.visual/
