@@ -1,0 +1,42 @@
+# Presets de "nivel en la escala de Asunción" (m). Cada uno con fuente y fecha de consulta.
+presets:
+  - id: nochebuena-dmh
+    label: "Proyección DMH para Nochebuena"
+    level_m: 8.75
+    range_m: [8.39, 9.12]
+    range_verified: false   # el rango lo informó el orquestador; no figura en el texto consultado de la nota
+    kind: projection
+    target_date: "2026-12-24"   # única fecha cubierta por esta proyección (Nochebuena)
+    issued_on: "2026-12-17"
+    source: "DMH, proyección del 2026-12-17 14:25 según La Nación (publicada 2026-12-17)"
+    source_url: https://www.lanacion.com.py/pais/2026/12/17/meteorologia-anuncio-que-el-rio-paraguay-llegaria-a-875-metros-en-asuncion-para-navidad/
+    accessed_on: "2026-12-20"
+    note: "Proyección oficial de otro organismo, no un pronóstico de este proyecto."
+  - id: pico-1983
+    label: "Pico de 1983 (29-05-1983)"
+    level_m: 9.01
+    kind: observed_peak
+    source: "DMH (tabla de estaciones convencionales, máximo histórico) y ANNP"
+    source_url: https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php
+    accessed_on: "2026-12-20"
+  - id: max-1992
+    label: "Máximo anual 1992"
+    level_m: 8.55
+    kind: observed_peak
+    source: "ANNP, máximos y mínimos anuales (transcripción manual del gráfico, sin segundo lector)"
+    source_url: https://annp.gov.py/?p=22784
+    accessed_on: "2026-12-20"
+  - id: max-2015
+    label: "Máximo anual 2015"
+    level_m: 7.88
+    kind: observed_peak
+    source: "ANNP, máximos y mínimos anuales (transcripción manual del gráfico, sin segundo lector)"
+    source_url: https://annp.gov.py/?p=22784
+    accessed_on: "2026-12-20"
+  - id: max-2019
+    label: "Máximo anual 2019"
+    level_m: 7.58
+    kind: observed_peak
+    source: "ANNP, máximos y mínimos anuales (transcripción manual del gráfico, sin segundo lector)"
+    source_url: https://annp.gov.py/?p=22784
+    accessed_on: "2026-12-20"

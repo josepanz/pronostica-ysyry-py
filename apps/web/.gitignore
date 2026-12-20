@@ -5,5 +5,4 @@ out/
 next-env.d.ts
 # Copiado desde data/published/v1 por scripts/copy-data.mjs
 public/data/
-# Worker de MapLibre copiado por scripts/copy-data.mjs
 public/maplibre/

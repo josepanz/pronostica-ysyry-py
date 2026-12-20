@@ -75,6 +75,7 @@ de fuentes con su estado; existe la página 1983 con lo verificado y sus límite
 
 | S6 | 0.5 — Hidrografía OSM (piloto detallado + ríos de Paraguay), distancia al curso de agua más cercano en la ficha, SIAGUAPY evaluado | Sonnet | Opus | ✅ ver `docs/methodology/geospatial.md` (SIAGUAPY: shapefiles sin licencia/escala declaradas ⇒ `planned`, no se publica) |
 | S10 | Pronóstico operativo EXPERIMENTAL de nivel con salvaguardas: modelos con rezagos ≤ L y en diferencias, intervalos conformal, `forecast run` diario (paso del cron), contrato `forecast`, bloque en `/pronostico` y en cada estación, historial verificado | Sonnet | Opus | ✅ ver `docs/methodology/forecasting.md`; hoy solo se publica Fuerte Olimpo (intervalo no calibrado); Asunción, Concepción, Rosario y Villeta quedan `withheld` (nivel actual fuera del rango de entrenamiento) |
+| S11 | Escenarios hipotéticos de screening topográfico: `connect_level` (priority-flood) sobre el DSM, cero de escala de Asunción (54,04 m, CEMIT-UNA 2024) con incertidumbre, proyección estimativa del nivel (DMH / tendencia con banda por backtest / manual), `/escenarios` con capa WebGL2 animada y ficha del punto (ver `docs/methodology/flood-simulation.md`) | Sonnet | Opus | ✅ (verificado en Chrome headless con SwiftShader; sin GPU real) |
 
 Después de 0.1: 0.5 (CHIRPS, Open-Meteo, hidrografía MADES/OSM, distancia a cauces, baselines con
 walk-forward), 1.0 (pronóstico validado, escenarios, detección SAR). No se adelantan.

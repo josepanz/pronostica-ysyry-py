@@ -326,3 +326,83 @@ export interface Forecast {
   limitations: string[];
   verification?: { checked_at: string; complete: boolean; items: ForecastVerificationItem[] };
 }
+
+// --- Escenarios (contracts/scenario-manifest.schema.json, contracts/trend-error.schema.json) ---
+export interface ScenarioPreset {
+  id: string;
+  label: string;
+  level_m: number;
+  range_m?: [number, number];
+  range_verified?: boolean;
+  target_date?: string;
+  issued_on?: string;
+  kind: 'projection' | 'observed_peak';
+  source: string;
+  source_url: string;
+  accessed_on: string;
+  note?: string;
+}
+export interface ScenarioGauge {
+  station_id: string;
+  zero_msnm: number;
+  zero_datum: string;
+  dem_datum: string;
+  datum_uncertainty_m: number;
+  dem_uncertainty_m: number;
+  vertical_uncertainty_m: number;
+  slope_cm_per_km: { min: number; max: number };
+  port: { lat: number; lon: number };
+  source_url: string;
+  accessed_on: string;
+  verification: Record<string, unknown>;
+  distance_assumption: string;
+}
+export interface ScenarioAggregates {
+  min_m: number;
+  step_m: number;
+  area_km2: number[];
+  cells: number[];
+}
+export interface ScenarioManifest {
+  dataset: 'scenario-connect-level';
+  version: string;
+  method: string;
+  notice: string;
+  vertical_datum: 'EGM2008';
+  bbox: [number, number, number, number];
+  width: number;
+  height: number;
+  nodata: number;
+  file: { path: string; sha256: string; bytes: number };
+  dem_source: { path: string; sha256: string };
+  seeds: {
+    description: string;
+    hydro_layer: string;
+    hydro_sha256: string;
+    cell_count: number;
+    elevation_m: { p5: number; p50: number; p95: number };
+    wbm?: string | null;
+  };
+  suggested_range: { min_m: number; max_m: number; step_m: number };
+  aggregates: ScenarioAggregates;
+  gauge: ScenarioGauge;
+  presets: ScenarioPreset[];
+  warnings: string[];
+  generated_at: string;
+}
+export interface TrendBandRow {
+  h: number;
+  n: number;
+  p10: number;
+  p50: number;
+  p90: number;
+}
+export interface TrendError {
+  station_id: string;
+  method: string;
+  training: { from: string; to: string; observations: number; max_level_m: number; source: string };
+  horizons: number[];
+  windows: { '3': TrendBandRow[]; '7': TrendBandRow[] };
+  warnings: string[];
+  generated_at: string;
+}

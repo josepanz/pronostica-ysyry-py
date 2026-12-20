@@ -1,0 +1,436 @@
+'use client';
+import dynamic from 'next/dynamic';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { DemManifest, ScenarioManifest } from '@/lib/contracts';
+import type { LatLon } from '@/lib/location/parse';
+import { areaAt, SCENARIO_NOTICE, UNOFFICIAL_NOTICE, waterBand } from '@/lib/scenarios/model';
+import { loadRasterField } from '@/lib/scenarios/rasterLoad';
+import { todayInAsuncion } from '@/lib/scenarios/trend';
+import { parseScenarioQuery, serializeScenarioQuery, type ScenarioState } from '@/lib/scenarios/url';
+import { useScenarioData, type ScenarioData } from '@/lib/scenarios/useScenarioData';
+import type { RasterField, TextureMode, WaterParams } from '@/lib/scenarios/waterLayer';
+import { PointScenario } from './PointScenario';
+import { ProjectionControls, useEstimate } from './ProjectionControls';
+import type { MapHandle } from './ScenarioMap';
+
+const ScenarioMap = dynamic(() => import('./ScenarioMap'), { ssr: false, loading: () => <div className="map" role="status">Cargando mapa…</div> });
+const AreaChart = dynamic(() => import('./AreaChart'), { ssr: false, loading: () => <p role="status">Cargando gráfico…</p> });
+const ProjectionChart = dynamic(() => import('./ProjectionChart'), { ssr: false, loading: () => <p role="status">Cargando gráfico…</p> });
+
+const SWEEP_SECONDS = 12;
+const f2 = (n: number) => n.toFixed(2).replace('.', ',');
+
+export function ScenarioExplorer() {
+  const st = useScenarioData();
+  if (st.status === 'loading') return <p role="status">Cargando escenarios…</p>;
+  if (st.status === 'missing') {
+    return (
+      <div className="msg msg-warn" role="status">
+        Los escenarios todavía no están publicados (falta <code>scenarios/manifest.json</code>). Se generan con <code>python -m pronostica_pipelines scenarios build</code>.
+      </div>
+    );
+  }
+  if (st.status === 'error') return <div className="msg msg-error" role="alert">No se pudieron cargar los escenarios: {st.message}</div>;
+  return <Loaded data={st.data} />;
+}
+
+function Loaded({ data }: { data: ScenarioData }) {
+  const { manifest, dem } = data;
+  const today = useMemo(() => todayInAsuncion(new Date()), []);
+  // Este componente solo se monta en el cliente (después de cargar los datos), así que `window` existe.
+  const [state, setState] = useState<ScenarioState>(() => parseScenarioQuery(window.location.search));
+  const [forceTex] = useState<TextureMode | null>(() => (new URLSearchParams(window.location.search).get('tex') === 'rgba8' ? 'rgba8' : null));
+  const [field, setField] = useState<RasterField | null>(null);
+  const [loadProblem, setProblem] = useState<string | null>(null);
+  const problem = dem ? loadProblem : 'Falta el manifest del DEM: no se puede dibujar el escenario.';
+  const [texMode, setTexMode] = useState<TextureMode | null>(null);
+  const [point, setPoint] = useState<LatLon | null>(null);
+  const [t, setT] = useState(1);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1);
+  const handle = useRef<MapHandle | null>(null);
+  const [mapReady, setMapReady] = useState(false);
+  const tRef = useRef(1);
+  const raf = useRef<number | null>(null);
+  const speedRef = useRef(speed);
+  useEffect(() => {
+    speedRef.current = speed;
+  }, [speed]);
+
+  // Estado en la URL para compartir el escenario.
+  useEffect(() => {
+    window.history.replaceState(null, '', `${window.location.pathname}?${serializeScenarioQuery(state)}`);
+  }, [state]);
+
+  const patch = useCallback((p: Partial<ScenarioState>) => setState((s) => ({ ...s, ...p })), []);
+
+  // Descarga de los rasters.
+  useEffect(() => {
+    let alive = true;
+    if (!dem) return;
+    loadRasterField(manifest, dem as DemManifest)
+      .then((f) => alive && setField(f))
+      .catch((e: unknown) => alive && setProblem(`No se pudieron leer los rasters: ${e instanceof Error ? e.message : String(e)}`));
+    return () => {
+      alive = false;
+    };
+  }, [manifest, dem]);
+
+  const { suggested_range: range, gauge } = manifest;
+  const estimate = useEstimate(state, data, today);
+  const last = data.obs[data.obs.length - 1];
+  const defaultH = Math.round((gauge.zero_msnm + (last?.value ?? 8)) * 4) / 4;
+  const hTarget = Math.min(range.max_m, Math.max(range.min_m, state.h ?? defaultH));
+  const u = gauge.vertical_uncertainty_m;
+  const slopes = { min: gauge.slope_cm_per_km.min / 100, max: gauge.slope_cm_per_km.max / 100 };
+  const riverLevel = manifest.seeds.elevation_m.p50 - gauge.zero_msnm; // nivel de escala equivalente al cauce en el DSM
+
+  /** Parámetros del shader en el instante t∈[0,1] de la animación (t=1: estado final elegido). */
+  const paramsAt = useCallback(
+    (tt: number): Partial<WaterParams> => {
+      if (state.mode === 'cota') {
+        const h = range.min_m + tt * (hTarget - range.min_m);
+        return { low0: h, high0: h, slopeMin: 0, slopeMax: 0, portLat: gauge.port.lat, depth: true };
+      }
+      if (!estimate.ok) return { low0: -1e4, high0: -1e4, slopeMin: 0, slopeMax: 0 };
+      const at = (x: number) => riverLevel + tt * (x - riverLevel);
+      return {
+        low0: gauge.zero_msnm + at(estimate.level.low) - u * tt,
+        high0: gauge.zero_msnm + at(estimate.level.high) + u * tt,
+        slopeMin: slopes.min * tt,
+        slopeMax: slopes.max * tt,
+        portLat: gauge.port.lat,
+        depth: false,
+      };
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [state.mode, hTarget, estimate, range.min_m, riverLevel, gauge, u],
+  );
+  const paramsAtRef = useRef(paramsAt);
+  useEffect(() => {
+    paramsAtRef.current = paramsAt;
+  }, [paramsAt]);
+
+  useEffect(() => {
+    handle.current?.layer.setParams(paramsAt(t));
+  }, [paramsAt, t, mapReady]);
+
+  // Animación: el bucle solo mueve un uniform; React se actualiza a ~10 Hz.
+  const stop = useCallback(() => {
+    if (raf.current !== null) cancelAnimationFrame(raf.current);
+    raf.current = null;
+    setPlaying(false);
+  }, []);
+  const play = useCallback(() => {
+    if (raf.current !== null) return;
+    if (tRef.current >= 1) tRef.current = 0;
+    setPlaying(true);
+    let prev = performance.now();
+    let lastUi = 0;
+    const frame = (now: number) => {
+      tRef.current = Math.min(1, tRef.current + ((now - prev) / 1000 / SWEEP_SECONDS) * speedRef.current);
+      prev = now;
+      handle.current?.layer.setParams(paramsAtRef.current(tRef.current));
+      if (now - lastUi > 100 || tRef.current >= 1) {
+        lastUi = now;
+        setT(tRef.current);
+      }
+      if (tRef.current >= 1) {
+        raf.current = null;
+        setPlaying(false);
+        return;
+      }
+      raf.current = requestAnimationFrame(frame);
+    };
+    raf.current = requestAnimationFrame(frame);
+  }, []);
+  useEffect(() => () => stop(), [stop]);
+
+  const setProgress = (v: number) => {
+    stop();
+    tRef.current = v;
+    setT(v);
+  };
+  /** Paso a paso: 0,25 m de nivel de agua por clic. */
+  const step = (dir: 1 | -1) => {
+    const span = state.mode === 'cota' ? hTarget - range.min_m : estimate.ok ? estimate.level.central - riverLevel : 0;
+    if (Math.abs(span) < 0.01) return;
+    setProgress(Math.min(1, Math.max(0, tRef.current + (dir * 0.25) / Math.abs(span))));
+  };
+
+  // Valores en vivo
+  const live = paramsAt(t);
+  const liveLow = live.low0 ?? 0;
+  const liveHigh = live.high0 ?? 0;
+  const areaLow = areaAt(manifest.aggregates, liveLow);
+  const areaHigh = areaAt(manifest.aggregates, liveHigh);
+  const liveLevel = state.mode === 'cota' ? liveLow : estimate.ok ? gauge.zero_msnm + riverLevel + t * (estimate.level.central - riverLevel) : null;
+
+  const bandAtPort = estimate.ok && state.mode === 'escala' ? waterBand(gauge, estimate.level, gauge.port.lat) : null;
+  const params = serializeScenarioQuery(state);
+  const hypo = state.mode === 'cota' ? hTarget : null;
+
+  const share = async () => {
+    const url = `${window.location.origin}${window.location.pathname}?${params}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setProblem(null);
+      setToast('Enlace copiado.');
+    } catch {
+      setToast(url);
+    }
+  };
+  const [toast, setToast] = useState<string | null>(null);
+
+  const exportJson = () => {
+    const doc = {
+      kind: 'escenario-hipotetico-screening',
+      notice: SCENARIO_NOTICE,
+      unofficial: UNOFFICIAL_NOTICE,
+      method: manifest.method,
+      manifest_version: manifest.version,
+      manifest_generated_at: manifest.generated_at,
+      raster_sha256: manifest.file.sha256,
+      dem_sha256: manifest.dem_source.sha256,
+      vertical_datum: manifest.vertical_datum,
+      exported_at: new Date().toISOString(),
+      mode: state.mode,
+      url_query: params,
+      cota_hipotetica_msnm: state.mode === 'cota' ? hTarget : null,
+      nivel_escala: estimate.ok && state.mode === 'escala' ? { ...estimate.level, source: state.source, date: state.date ?? today, label: estimate.label } : null,
+      cota_agua_en_puerto_msnm: bandAtPort,
+      supuestos: { cero_escala_msnm: gauge.zero_msnm, incertidumbre_vertical_m: u, pendiente_cm_por_km: gauge.slope_cm_per_km, distancia: gauge.distance_assumption },
+      area_conectada_km2: { baja: areaLow, alta: areaHigh },
+    };
+    download(new Blob([JSON.stringify(doc, null, 2)], { type: 'application/json' }), 'escenario-hipotetico.json');
+  };
+  const exportPng = () => {
+    const h = handle.current;
+    if (!h) return;
+    h.map.once('render', () => {
+      const src = h.map.getCanvas();
+      const pad = Math.round(src.width / 60);
+      const font = Math.max(12, Math.round(src.width / 70));
+      const lines = [
+        SCENARIO_NOTICE,
+        UNOFFICIAL_NOTICE,
+        `${state.mode === 'cota' ? `Cota hipotética: ${f2(hTarget)} m s.n.m. (EGM2008)` : estimate.ok ? estimate.label : 'Sin estimación'} · método v${manifest.version} · ${new Date().toISOString().slice(0, 10)}`,
+        'Mapa base © OpenStreetMap contributors (OpenFreeMap) · DSM Copernicus GLO-30 © DLR/Airbus, ESA · pronostica-py (no oficial)',
+      ];
+      const c = document.createElement('canvas');
+      c.width = src.width;
+      c.height = src.height + pad * 2 + lines.length * font * 1.4;
+      const ctx = c.getContext('2d');
+      if (!ctx) return;
+      ctx.drawImage(src, 0, 0);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, src.height, c.width, c.height - src.height);
+      ctx.fillStyle = '#17232e';
+      ctx.font = `${font}px system-ui, sans-serif`;
+      lines.forEach((l, i) => ctx.fillText(l, pad, src.height + pad + (i + 1) * font * 1.4 - font * 0.3, c.width - pad * 2));
+      c.toBlob((b) => b && download(b, 'escenario-hipotetico.png'), 'image/png');
+    });
+    h.map.triggerRepaint();
+  };
+
+  const showChart = state.source === 'tendencia' || state.source === 'dmh' || state.source === 'ultimo';
+  const marker = state.mode === 'cota' ? { low: liveLow, high: liveLow } : { low: liveLow, high: liveHigh };
+
+  return (
+    <div className="explorer scen">
+      <div className="scen-side">
+        <div className="notice-strong" role="note">
+          <strong>Escenario hipotético, no un pronóstico.</strong> {SCENARIO_NOTICE}
+        </div>
+        <fieldset className="modes">
+          <legend>Qué querés simular</legend>
+          <label>
+            <input type="radio" name="modo" checked={state.mode === 'escala'} onChange={() => patch({ mode: 'escala' })} /> Nivel del río en la escala de Asunción
+          </label>
+          <label>
+            <input type="radio" name="modo" checked={state.mode === 'cota'} onChange={() => patch({ mode: 'cota', h: state.h ?? defaultH })} /> Cota hipotética del agua (m s.n.m.)
+          </label>
+        </fieldset>
+
+        {state.mode === 'escala' ? (
+          <ProjectionControls idPrefix="esc" state={state} onChange={patch} data={data} today={today} estimate={estimate} />
+        ) : (
+          <fieldset className="proj">
+            <legend>Cota hipotética de la superficie del agua</legend>
+            <p className="help">
+              Elegís una cota (m s.n.m., EGM2008, el datum del DEM). No se deriva de ninguna lectura, pronóstico ni pico histórico. Para partir del nivel de la escala de Asunción usá el otro modo.
+            </p>
+            <label htmlFor="h-num">Cota (m s.n.m.)</label>
+            <input id="h-num" type="number" step={0.25} min={range.min_m} max={range.max_m} value={hTarget} onChange={(e) => e.target.value !== '' && patch({ h: Number(e.target.value) })} />
+            <input aria-label="Cota hipotética, control deslizante" type="range" step={0.05} min={range.min_m} max={range.max_m} value={hTarget} onChange={(e) => patch({ h: Number(e.target.value) })} />
+          </fieldset>
+        )}
+
+        <fieldset className="anim">
+          <legend>Animación</legend>
+          <div className="anim-row">
+            <button type="button" onClick={() => step(-1)} aria-label="Paso atrás (0,25 m)" disabled={!field}>◀◀</button>
+            <button type="button" onClick={playing ? stop : play} aria-pressed={playing} disabled={!field || (state.mode === 'escala' && !estimate.ok)}>
+              {playing ? '⏸ Pausa' : '▶ Reproducir'}
+            </button>
+            <button type="button" onClick={() => step(1)} aria-label="Paso adelante (0,25 m)" disabled={!field}>▶▶</button>
+          </div>
+          <label htmlFor="prog">Posición de la animación</label>
+          <input id="prog" type="range" min={0} max={1} step={0.005} value={t} onChange={(e) => setProgress(Number(e.target.value))} aria-valuetext={liveLevel !== null ? `${f2(liveLevel)} m s.n.m.` : undefined} />
+          <label htmlFor="vel">Velocidad</label>
+          <select id="vel" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
+            <option value={0.5}>0,5×</option>
+            <option value={1}>1×</option>
+            <option value={2}>2×</option>
+            <option value={4}>4×</option>
+          </select>
+        </fieldset>
+
+        <section className="card live" aria-live="off" aria-labelledby="live-h">
+          <h2 id="live-h">En este instante</h2>
+          <dl className="facts">
+            <dt>Cota del agua {state.mode === 'escala' ? '(puerto, central)' : ''}</dt>
+            <dd>{liveLevel !== null ? `${f2(liveLevel)} m s.n.m.` : '—'}</dd>
+            {state.mode === 'escala' && bandAtPort && (
+              <>
+                <dt>Banda con incertidumbre (puerto)</dt>
+                <dd>{f2(bandAtPort.low)}–{f2(bandAtPort.high)} m s.n.m. (±{u} m datum+DEM, más pendiente 0–{gauge.slope_cm_per_km.max} cm/km al norte)</dd>
+              </>
+            )}
+            <dt>{state.mode === 'cota' ? 'Área conectada al río' : 'Área «seguro conectado»'}</dt>
+            <dd>{areaLow === null ? 'fuera del rango calculado' : `${Math.round(areaLow)} km²`}</dd>
+            {state.mode === 'escala' && (
+              <>
+                <dt>Área adicional «posible»</dt>
+                <dd>{areaLow === null || areaHigh === null ? '—' : `${Math.round(areaHigh - areaLow)} km²`} (sin pendiente)</dd>
+              </>
+            )}
+          </dl>
+          <p className="help">El área incluye el propio cauce. Es área del relieve conectada, no área inundada.</p>
+        </section>
+
+        <div className="actions">
+          <button type="button" onClick={share}>Copiar enlace</button>
+          <button type="button" onClick={exportPng} disabled={!mapReady}>Exportar PNG</button>
+          <button type="button" onClick={exportJson}>Exportar JSON</button>
+        </div>
+        {toast && <p className="help" role="status">{toast}</p>}
+        {data.issues.length > 0 && <div className="msg msg-warn" role="status">{data.issues.join(' ')}</div>}
+      </div>
+
+      <div className="scen-main">
+        {problem && <div className="msg msg-error" role="alert">{problem}</div>}
+        <div className="map-wrap">
+          <ScenarioMap
+            field={field}
+            forceTexture={forceTex}
+            point={point}
+            onReady={(h) => {
+              handle.current = h;
+              setMapReady(true);
+            }}
+            onTextureMode={setTexMode}
+            onPick={setPoint}
+            onError={setProblem}
+          />
+          <Legend mode={state.mode} />
+          {texMode === 'rgba8' && <p className="help">Texturas float no disponibles en este navegador: se usa la codificación RGBA8 (misma precisión práctica).</p>}
+          <p className="help">Hacé clic en el mapa para ver la cota a la que ese punto queda conectado al río. Mapa base © OpenStreetMap contributors (OpenFreeMap); relieve Copernicus GLO-30.</p>
+          <p className="help">Vista 3D del terreno: no incluida. La capa de agua se dibuja plana sobre el mapa y no se adapta al relieve en 3D; no se usan teselas comerciales.</p>
+        </div>
+
+        {point && (
+          <section className="card" aria-labelledby="pt-h">
+            <h2 id="pt-h">Punto elegido ({point.lat.toFixed(5)}, {point.lon.toFixed(5)})</h2>
+            <PointScenario point={point} manifest={manifest as ScenarioManifest} estimate={estimate} hypothetical={hypo} />
+          </section>
+        )}
+
+        <section className="card" aria-labelledby="area-h">
+          <h2 id="area-h">Área conectada según la cota</h2>
+          <AreaChart agg={manifest.aggregates} marker={marker} />
+          <details>
+            <summary>Tabla alternativa: área por cota</summary>
+            <AreaTable manifest={manifest} />
+          </details>
+        </section>
+
+        {state.mode === 'escala' && showChart && data.obs.length > 0 && (
+          <section className="card" aria-labelledby="proj-h">
+            <h2 id="proj-h">Serie reciente y proyección del nivel en Asunción</h2>
+            <ProjectionChart obs={data.obs} state={state} estimate={estimate} trend={data.trend} today={today} />
+            <p className="help">Línea continua: observado. Línea punteada y banda naranja: proyección no oficial. Rombo violeta: pronóstico oficial DMH.</p>
+          </section>
+        )}
+
+        <section className="card" aria-labelledby="sup-h">
+          <h2 id="sup-h">Supuestos y límites</h2>
+          <ul>
+            <li>Cero de la escala de Asunción: {gauge.zero_msnm} m s.n.m. (verificado por CEMIT-UNA en 2024: {String(gauge.verification.measured_zero_msnm)} m). <a href={gauge.source_url}>Fuente</a>, consultada el {gauge.accessed_on}.</li>
+            <li>El datum de la escala es «m s.n.m. local»; el DEM usa EGM2008. La diferencia no está cuantificada: se asume ±{gauge.datum_uncertainty_m} m. Incertidumbre del DEM ±{gauge.dem_uncertainty_m} m. Ambas se combinan en cuadratura y se redondean a ±{u} m.</li>
+            <li>Pendiente del agua aguas arriba: banda de {gauge.slope_cm_per_km.min} a {gauge.slope_cm_per_km.max} cm/km. {gauge.distance_assumption}</li>
+            <li>El DEM es un modelo de superficie (incluye edificios y vegetación) de 30 m. No hay profundidad precisa: solo se muestran clases anchas en el modo de cota hipotética.</li>
+            <li>No se consideran caudal, duración, diques, desagües, bombeo ni edificios. Más en <a href="../metodologia/">Metodología</a>.</li>
+          </ul>
+          <p className="unofficial" role="note">{UNOFFICIAL_NOTICE}</p>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function Legend({ mode }: { mode: 'cota' | 'escala' }) {
+  return (
+    <div className="legend scen-legend" aria-label="Leyenda del escenario">
+      {mode === 'escala' ? (
+        <>
+          <span><i className="sw sw-safe" /> Seguro conectado (sólido azul)</span>
+          <span><i className="sw sw-poss" /> Posible, zona de incertidumbre (rayado ámbar)</span>
+          <span><i className="sw sw-none" /> No conectado según el relieve (sin color)</span>
+        </>
+      ) : (
+        <>
+          <span><i className="sw sw-shallow" /> Conectado, 0–0,5 m sobre el DSM (celeste rayado)</span>
+          <span><i className="sw sw-mid" /> 0,5–1,5 m (azul medio)</span>
+          <span><i className="sw sw-deep" /> más de 1,5 m (azul oscuro)</span>
+          <span className="muted">Las clases de profundidad son indicativas: el DSM incluye edificios y vegetación.</span>
+        </>
+      )}
+    </div>
+  );
+}
+
+function AreaTable({ manifest }: { manifest: ScenarioManifest }) {
+  const { aggregates: a } = manifest;
+  const rows: { h: number; km2: number }[] = [];
+  for (let i = 0; i < a.area_km2.length; i++) {
+    const h = a.min_m + i * a.step_m;
+    if (Math.abs(h - Math.round(h)) < 1e-9) rows.push({ h, km2: a.area_km2[i] ?? 0 });
+  }
+  return (
+    <table className="data-table">
+      <caption>Área con relieve conectado al río por cota del agua (incluye el cauce)</caption>
+      <thead>
+        <tr><th scope="col">Cota (m s.n.m.)</th><th scope="col">Nivel equivalente en la escala (m)</th><th scope="col">Área (km²)</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.h}>
+            <th scope="row">{r.h}</th>
+            <td>{(r.h - manifest.gauge.zero_msnm).toFixed(2).replace('.', ',')}</td>
+            <td>{r.km2.toFixed(0)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function download(blob: Blob, name: string) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+

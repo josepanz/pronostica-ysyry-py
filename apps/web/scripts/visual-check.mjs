@@ -11,9 +11,9 @@ const root = resolve(here, '..');
 const out = join(root, 'out');
 const shots = join(root, '.visual');
 const BASE = '/pronostica-py';
-const PAGES = ['/', '/mapa/', '/estaciones/', '/estaciones/dmh-2000086218/', '/eventos/1983/', '/pronostico/', '/datos/', '/metodologia/'];
+const PAGES = ['/', '/mapa/', '/estaciones/', '/estaciones/dmh-2000086218/', '/eventos/1983/', '/pronostico/', '/datos/', '/metodologia/', '/escenarios/'];
 const WIDTHS = [360, 390, 768, 1024, 1440];
-const DARK = [['/', 390], ['/', 1440], ['/mapa/', 390], ['/metodologia/', 390]];
+const DARK = [['/', 390], ['/', 1440], ['/mapa/', 390], ['/metodologia/', 390], ['/escenarios/', 390]];
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.csv': 'text/csv', '.tif': 'image/tiff', '.txt': 'text/plain' };
 
 if (!existsSync(join(out, 'index.html'))) {

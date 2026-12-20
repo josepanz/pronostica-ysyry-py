@@ -17,6 +17,8 @@ Versión 0.1 en curso.
 
 - Hidrografía OSM (ODbL): capas `osm-pilot` y `osm-py-rivers`, comando manual `ingest hydro-osm`, contrato `hydro-layer`, capa activable en el mapa y distancia al curso de agua más cercano en la ficha del punto; SIAGUAPY/MADES evaluado y registrado como `planned`.
 
+- Escenarios hipotéticos de screening topográfico (S11): `connect_level` por priority-flood sobre el DSM (COG de 3,65 MB), comando manual `scenarios build`, contratos `scenario-manifest` y `trend-error`, cero de la escala de Asunción (54,04 m s.n.m., CEMIT-UNA 2024) con incertidumbre explícita, proyección estimativa del nivel (DMH, tendencia con banda por backtest, manual), página `/escenarios` con capa WebGL2 animada y ficha del punto. Corrige el worker de MapLibre bajo Turbopack (`setWorkerUrl`).
+
 ### Changed
 
 - Documentada la corrección del 03-01-2023 de Asunción (`0,25` → −0,25 m, calidad `estimated`, `raw_value` conservado) y publicado el año 2023 validado con esa corrección (`3e09740`).

@@ -9,9 +9,11 @@ import type {
   HydroEvent,
   RainSeries,
   RunsFile,
+  ScenarioManifest,
   Series,
   SourcesFile,
   StationsFile,
+  TrendError,
 } from './contracts';
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'fecha YYYY-MM-DD');
@@ -419,5 +421,97 @@ export const forecastSchema: z.ZodType<Forecast> = z
       })
       .strict()
       .optional(),
+  })
+  .strict();
+
+const bbox4 = z.tuple([z.number(), z.number(), z.number(), z.number()]);
+
+export const scenarioManifestSchema: z.ZodType<ScenarioManifest> = z
+  .object({
+    dataset: z.literal('scenario-connect-level'),
+    version: z.string(),
+    method: z.string(),
+    notice: z.string(),
+    vertical_datum: z.literal('EGM2008'),
+    bbox: bbox4,
+    width: z.number().int(),
+    height: z.number().int(),
+    nodata: z.number(),
+    file: z.object({ path: z.string(), sha256: z.string(), bytes: z.number().int() }).strict(),
+    dem_source: z.object({ path: z.string(), sha256: z.string() }).strict(),
+    seeds: z
+      .object({
+        description: z.string(),
+        hydro_layer: z.string(),
+        hydro_sha256: z.string(),
+        cell_count: z.number().int(),
+        elevation_m: z.object({ p5: z.number(), p50: z.number(), p95: z.number() }).strict(),
+        wbm: z.string().nullable().optional(),
+      })
+      .strict(),
+    suggested_range: z.object({ min_m: z.number(), max_m: z.number(), step_m: z.number().positive() }).strict(),
+    aggregates: z
+      .object({
+        min_m: z.number(),
+        step_m: z.number().positive(),
+        area_km2: z.array(z.number()),
+        cells: z.array(z.number().int()),
+      })
+      .strict(),
+    gauge: z
+      .object({
+        station_id: z.string(),
+        zero_msnm: z.number(),
+        zero_datum: z.string(),
+        dem_datum: z.string(),
+        datum_uncertainty_m: z.number(),
+        dem_uncertainty_m: z.number(),
+        vertical_uncertainty_m: z.number(),
+        slope_cm_per_km: z.object({ min: z.number(), max: z.number() }).strict(),
+        port: z.object({ lat: z.number(), lon: z.number() }).strict(),
+        source_url: z.string(),
+        accessed_on: z.string(),
+        verification: z.record(z.string(), z.unknown()),
+        distance_assumption: z.string(),
+      })
+      .strict(),
+    presets: z.array(
+      z
+        .object({
+          id: z.string(),
+          label: z.string(),
+          level_m: z.number(),
+          range_m: z.tuple([z.number(), z.number()]).optional(),
+          range_verified: z.boolean().optional(),
+          target_date: date.optional(),
+          issued_on: date.optional(),
+          kind: z.enum(['projection', 'observed_peak']),
+          source: z.string(),
+          source_url: z.string(),
+          accessed_on: z.string(),
+          note: z.string().optional(),
+        })
+        .strict(),
+    ),
+    warnings: z.array(z.string()),
+    generated_at: dateTime,
+  })
+  .strict();
+
+const trendRow = z
+  .object({ h: z.number().int().min(1), n: z.number().int().min(1), p10: z.number(), p50: z.number(), p90: z.number() })
+  .strict();
+
+export const trendErrorSchema: z.ZodType<TrendError> = z
+  .object({
+    station_id: z.string(),
+    method: z.string(),
+    training: z
+      .object({ from: date, to: date, observations: z.number().int(), max_level_m: z.number(), source: z.string() })
+      .strict(),
+    horizons: z.array(z.number().int().min(1)),
+    windows: z.object({ '3': z.array(trendRow), '7': z.array(trendRow) }).strict(),
+    warnings: z.array(z.string()),
+    generated_at: dateTime,
   })
   .strict();
