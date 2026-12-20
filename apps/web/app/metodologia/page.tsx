@@ -26,7 +26,7 @@ export default function Metodologia() {
       <h2>Categorías de información</h2>
       <ul className="cat-list">
         {CATEGORIES.map((c) => (
-          <li key={c.id}>
+          <li key={c.id} className={`cat-${c.id}`}>
             <CategoryIcon shape={c.shape} />
             <span><strong>{c.name}.</strong> {c.text}</span>
           </li>

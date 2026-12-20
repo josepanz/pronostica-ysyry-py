@@ -1,7 +1,26 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 import { OfficialNotice } from '@/components/Notices';
 import { SiteFooter, SiteHeader } from '@/components/SiteHeader';
 import './globals.css';
+
+const jakarta = localFont({
+  src: [
+    { path: './fonts/PlusJakartaSans-latin-ext.woff2', weight: '200 800', style: 'normal' },
+    { path: './fonts/PlusJakartaSans-latin.woff2', weight: '200 800', style: 'normal' },
+  ],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#0a2f57' },
+    { media: '(prefers-color-scheme: dark)', color: '#06182b' },
+  ],
+};
 
 export const metadata: Metadata = {
   title: { default: 'Pronostica PY — agua e inundaciones del Paraguay', template: '%s · Pronostica PY' },
@@ -11,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es" className={jakarta.variable}>
       <body>
         <a className="skip" href="#contenido">
           Saltar al contenido

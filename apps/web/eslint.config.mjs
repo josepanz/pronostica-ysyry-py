@@ -6,5 +6,5 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   { rules: { '@typescript-eslint/no-explicit-any': 'error' } },
-  globalIgnores(['.next/**', 'out/**', 'public/**', 'next-env.d.ts', 'node_modules/**']),
+  globalIgnores(['.next/**', 'out/**', 'public/**', '.visual/**', 'next-env.d.ts', 'node_modules/**']),
 ]);

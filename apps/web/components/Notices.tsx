@@ -1,18 +1,22 @@
 import { DISCLAIMER } from '@/lib/config';
 import type { Loaded } from '@/lib/data/load';
+import { IconInfo } from './Icons';
 
 export const OFFICIAL_NOTICE =
   'Pronostica PY es una iniciativa ciudadana independiente. No es un servicio oficial ni emite alertas. Ante una emergencia seguí las indicaciones de la DMH y de la SEN.';
 
 export const FORECAST_UNAVAILABLE =
-  'Pronóstico aún no disponible: se publicará solo cuando esté validado contra datos históricos.';
+  'Pronóstico operativo validado: aún no disponible para todas las estaciones.';
 
 /** Banda fija en el layout: aparece en todas las páginas. */
 export function OfficialNotice() {
   return (
     <div className="official-notice" role="region" aria-label="Aviso de no oficialidad">
       <p className="wrap">
-        <strong>Aviso:</strong> {OFFICIAL_NOTICE}
+        <IconInfo />
+        <span>
+          <strong>Aviso:</strong> {OFFICIAL_NOTICE}
+        </span>
       </p>
     </div>
   );
@@ -20,9 +24,12 @@ export function OfficialNotice() {
 
 export function Disclaimer() {
   return (
-    <p className="disclaimer" role="note">
-      <strong>Aviso:</strong> {DISCLAIMER}
-    </p>
+    <div className="disclaimer" role="note">
+      <IconInfo />
+      <span>
+        <strong>Aviso:</strong> {DISCLAIMER}
+      </span>
+    </div>
   );
 }
 

@@ -6,14 +6,23 @@ export const CATEGORIES = [
   { id: 'desconocido', name: 'Desconocido', text: 'No sabemos o no hay dato. Nunca se rellena ni se interpola.', shape: 'dashed' },
 ] as const;
 
+const COLOR: Record<(typeof CATEGORIES)[number]['shape'], string> = {
+  circle: 'var(--cat-observacion)',
+  square: 'var(--cat-historico)',
+  diamond: 'var(--cat-estimacion)',
+  triangle: 'var(--cat-simulacion)',
+  dashed: 'var(--cat-desconocido)',
+};
+
+/** Forma o patrón propio por categoría: el color nunca es la única pista. */
 export function CategoryIcon({ shape }: { shape: (typeof CATEGORIES)[number]['shape'] }) {
   return (
-    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
-      {shape === 'circle' && <circle cx="11" cy="11" r="8" fill="#0a5a85" />}
-      {shape === 'square' && <rect x="3" y="3" width="16" height="16" fill="#0a5a85" />}
-      {shape === 'diamond' && <path d="M11 2l9 9-9 9-9-9z" fill="none" stroke="#7a2e8e" strokeWidth="2.5" strokeDasharray="4 2" />}
-      {shape === 'triangle' && <path d="M11 3l9 16H2z" fill="none" stroke="#8a4b00" strokeWidth="2.5" />}
-      {shape === 'dashed' && <circle cx="11" cy="11" r="8" fill="none" stroke="#45545f" strokeWidth="2.5" strokeDasharray="3 3" />}
+    <svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true" focusable="false" style={{ color: COLOR[shape] }}>
+      {shape === 'circle' && <circle cx="11" cy="11" r="8" fill="currentColor" />}
+      {shape === 'square' && <rect x="3" y="3" width="16" height="16" rx="2" fill="currentColor" />}
+      {shape === 'diamond' && <path d="M11 2l9 9-9 9-9-9z" fill="none" stroke="currentColor" strokeWidth="2.5" strokeDasharray="4 2" />}
+      {shape === 'triangle' && <path d="M11 3l9 16H2z" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />}
+      {shape === 'dashed' && <circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeDasharray="3 3" />}
     </svg>
   );
 }

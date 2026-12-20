@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import { BrandMark } from './Icons';
+import { NavMenu, type NavLink } from './NavMenu';
 
-const LINKS = [
+const LINKS: NavLink[] = [
   { href: '/', label: 'Inicio' },
   { href: '/estaciones/', label: 'Estaciones' },
   { href: '/mapa/', label: 'Mapa y consulta' },
@@ -15,18 +17,13 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="wrap header-row">
         <Link href="/" className="brand">
-          Pronostica PY
-          <span className="brand-sub">Agua e inundaciones del Paraguay</span>
+          <BrandMark className="brand-mark" />
+          <span className="brand-text">
+            <span className="brand-name">Pronostica PY</span>
+            <span className="brand-sub">Agua e inundaciones del Paraguay</span>
+          </span>
         </Link>
-        <nav aria-label="Principal">
-          <ul className="nav">
-            {LINKS.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href}>{l.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <NavMenu links={LINKS} />
       </div>
     </header>
   );
@@ -36,14 +33,37 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <p>
+        <div className="footer-grid">
+          <div>
+            <h2>Proyecto</h2>
+            <p>
+              Observatorio abierto de agua e inundaciones del Paraguay. Código y datos en{' '}
+              <a href="https://github.com/josepanz/pronostica-py">github.com/josepanz/pronostica-py</a>.
+            </p>
+          </div>
+          <div>
+            <h2>Fuentes</h2>
+            <ul>
+              <li>Estaciones y anuarios: DMH (Dirección de Meteorología e Hidrología)</li>
+              <li>Lluvia: CHIRPS y Open-Meteo</li>
+              <li>Relieve y cuerpos de agua: DEM y OpenStreetMap</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Licencia y mapa</h2>
+            <p>
+              Código bajo AGPL-3.0. Los datos conservan la licencia de cada fuente (la de la DMH está sin verificar):
+              ver <Link href="/datos/">catálogo de datos</Link> y <Link href="/metodologia/">metodología</Link>.
+            </p>
+            <p>
+              Mapa base © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a> vía
+              OpenFreeMap.
+            </p>
+          </div>
+        </div>
+        <p className="footer-aviso">
           <strong>Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las
           autoridades.</strong>
-        </p>
-        <p>
-          Proyecto abierto. Código y datos en{' '}
-          <a href="https://github.com/josepanz/pronostica-py">github.com/josepanz/pronostica-py</a>. Mapa base ©{' '}
-          <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a> vía OpenFreeMap.
         </p>
       </div>
     </footer>
