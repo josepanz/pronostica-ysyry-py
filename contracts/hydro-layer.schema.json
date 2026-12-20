@@ -1,4 +1,4 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/hydro-layer","type":"object",
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-ysyry-py/v1/hydro-layer","type":"object",
 "description":"Manifest de una capa hidrográfica publicada en data/published/v1/hydro/ (GeoJSON).",
 "required":["layer_id","source_id","extracted_at","query","license","attribution","feature_count","bbox","simplification_m","files","limitations"],"additionalProperties":false,
 "properties":{

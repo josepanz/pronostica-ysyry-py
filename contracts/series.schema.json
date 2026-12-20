@@ -1,4 +1,4 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/series","type":"object",
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-ysyry-py/v1/series","type":"object",
 "required":["station_id","unit","time_resolution","timezone_original","observations","gaps","revisions"],"additionalProperties":false,
 "properties":{"station_id":{"type":"string"},"unit":{"const":"m"},"time_resolution":{"const":"P1D"},
 "timezone_original":{"const":"America/Asuncion"},

@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "Si usás Pronostica PY, citá el software con los siguientes datos."
-title: "Pronostica PY"
+message: "Si usás Pronostica Ysyry PY, citá el software con los siguientes datos."
+title: "Pronostica Ysyry PY"
 type: software
 version: 0.1.0
 date-released: 2026-12-20
-repository-code: "https://github.com/josepanz/pronostica-py"
-url: "https://josepanz.github.io/pronostica-py/"
+repository-code: "https://github.com/josepanz/pronostica-ysyry-py"
+url: "https://josepanz.github.io/pronostica-ysyry-py/"
 license: AGPL-3.0-or-later
 authors:
   - alias: josepanz

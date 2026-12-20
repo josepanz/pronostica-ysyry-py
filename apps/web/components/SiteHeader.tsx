@@ -21,7 +21,7 @@ export function SiteHeader() {
         <Link href="/" className="brand">
           <BrandMark className="brand-mark" />
           <span className="brand-text">
-            <span className="brand-name">Pronostica PY</span>
+            <span className="brand-name">Pronostica Ysyry PY</span>
             <span className="brand-sub">Agua e inundaciones del Paraguay</span>
           </span>
         </Link>
@@ -40,7 +40,7 @@ export function SiteFooter() {
             <h2>Proyecto</h2>
             <p>
               Observatorio abierto de agua e inundaciones del Paraguay. Código y datos en{' '}
-              <a href="https://github.com/josepanz/pronostica-py">github.com/josepanz/pronostica-py</a>.
+              <a href="https://github.com/josepanz/pronostica-ysyry-py">github.com/josepanz/pronostica-ysyry-py</a>.
             </p>
           </div>
           <div>

@@ -3,7 +3,7 @@ import type { Loaded } from '@/lib/data/load';
 import { IconInfo } from './Icons';
 
 export const OFFICIAL_NOTICE =
-  'Pronostica PY es una iniciativa ciudadana independiente. No es un servicio oficial ni emite alertas. Ante una emergencia seguí las indicaciones de la DMH y de la SEN.';
+  'Pronostica Ysyry PY es una iniciativa ciudadana independiente. No es un servicio oficial ni emite alertas. Ante una emergencia seguí las indicaciones de la DMH y de la SEN.';
 
 export const FORECAST_UNAVAILABLE =
   'Pronóstico operativo validado: aún no disponible para todas las estaciones.';

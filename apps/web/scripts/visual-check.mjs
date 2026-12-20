@@ -1,5 +1,5 @@
 // Verificación visual real con Chromium: sin desborde horizontal, mapa cargado, sin errores de consola.
-// Uso: (build con NEXT_PUBLIC_BASE_PATH=/pronostica-py) y luego `npm run visual`.
+// Uso: (build con NEXT_PUBLIC_BASE_PATH=/pronostica-ysyry-py) y luego `npm run visual`.
 import { createServer } from 'node:http';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { dirname, extname, join, normalize, resolve } from 'node:path';
@@ -10,22 +10,22 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
 const out = join(root, 'out');
 const shots = join(root, '.visual');
-const BASE = '/pronostica-py';
+const BASE = '/pronostica-ysyry-py';
 const PAGES = ['/', '/mapa/', '/estaciones/', '/estaciones/dmh-2000086218/', '/eventos/1983/', '/pronostico/', '/datos/', '/metodologia/', '/escenarios/', '/me-llega-el-agua/'];
 const WIDTHS = [360, 390, 768, 1024, 1440];
 const DARK = [['/', 390], ['/', 1440], ['/mapa/', 390], ['/metodologia/', 390], ['/escenarios/', 390], ['/me-llega-el-agua/', 390]];
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.csv': 'text/csv', '.tif': 'image/tiff', '.txt': 'text/plain' };
 
 if (!existsSync(join(out, 'index.html'))) {
-  console.error('No existe out/. Corré primero: NEXT_PUBLIC_BASE_PATH=/pronostica-py npm run build');
+  console.error('No existe out/. Corré primero: NEXT_PUBLIC_BASE_PATH=/pronostica-ysyry-py npm run build');
   process.exit(2);
 }
 rmSync(shots, { recursive: true, force: true });
 mkdirSync(shots, { recursive: true });
-// Sirve out/ bajo /pronostica-py/ (el basePath del build).
+// Sirve out/ bajo /pronostica-ysyry-py/ (el basePath del build).
 const site = join(shots, 'site');
 mkdirSync(site, { recursive: true });
-cpSync(out, join(site, 'pronostica-py'), { recursive: true });
+cpSync(out, join(site, 'pronostica-ysyry-py'), { recursive: true });
 
 const server = createServer((req, res) => {
   const url = decodeURIComponent((req.url ?? '/').split('?')[0]);

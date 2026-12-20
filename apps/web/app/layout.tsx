@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: { default: 'Pronostica PY — agua e inundaciones del Paraguay', template: '%s · Pronostica PY' },
+  title: { default: 'Pronostica Ysyry PY — agua e inundaciones del Paraguay', template: '%s · Pronostica Ysyry PY' },
   description:
     'Observatorio abierto de agua e inundaciones del Paraguay: datos públicos, fuentes y metodología a la vista.',
 };

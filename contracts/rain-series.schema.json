@@ -1,4 +1,4 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/rain-series","type":"object",
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-ysyry-py/v1/rain-series","type":"object",
 "required":["area_id","source_id","dataset_version","unit","aggregation","time_resolution","bbox","observations","gaps","limitations"],
 "additionalProperties":false,
 "properties":{"area_id":{"type":"string","pattern":"^[a-z0-9-]+$"},"source_id":{"type":"string"},

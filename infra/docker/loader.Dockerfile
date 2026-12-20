@@ -1,4 +1,4 @@
-# Loader de Pronostica PY: corre `python -m pronostica_pipelines db sync` (migraciones + upsert).
+# Loader de Pronostica Ysyry PY: corre `python -m pronostica_pipelines db sync` (migraciones + upsert).
 # Imagen mínima: solo validación de contratos + psycopg (sin rasterio/pdfplumber).
 # Contexto de build: la raíz del repo.
 FROM python:3.12-slim-bookworm AS builder

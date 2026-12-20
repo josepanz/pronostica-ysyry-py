@@ -1,4 +1,4 @@
-/** Prefijo de despliegue (GitHub Pages: /pronostica-py). Vacío en local. */
+/** Prefijo de despliegue (GitHub Pages: /pronostica-ysyry-py). Vacío en local. */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 export const MAP_STYLE_URL =

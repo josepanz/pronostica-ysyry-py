@@ -11,7 +11,7 @@ from typing import Any
 import httpx
 
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
-USER_AGENT = "PronosticaPY/0.1 (+https://github.com/josepanz/pronostica-py)"
+USER_AGENT = "PronosticaYsyryPY/0.1 (+https://github.com/josepanz/pronostica-ysyry-py)"
 SOURCE_ID = "osm-hydro"
 LICENSE = "ODbL 1.0 (Open Database License)"
 ATTRIBUTION = "© OpenStreetMap contributors (ODbL)"

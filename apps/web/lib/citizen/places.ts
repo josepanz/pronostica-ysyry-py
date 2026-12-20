@@ -1,6 +1,6 @@
 /** Lugares guardados: solo en localStorage del navegador; nunca se envían a un servidor. */
 export const MAX_PLACES = 5;
-export const STORAGE_KEY = 'pronostica-py:lugares:v1';
+export const STORAGE_KEY = 'pronostica-ysyry-py:lugares:v1';
 export const NAME_MAX = 30;
 
 export interface SavedPlace {

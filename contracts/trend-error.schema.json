@@ -1,4 +1,4 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/trend-error","type":"object",
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-ysyry-py/v1/trend-error","type":"object",
 "description":"Cuantiles empíricos del error de la extrapolación lineal de tendencia, por ventana y horizonte (backtest). No es un modelo hidrológico.",
 "required":["station_id","method","training","horizons","windows","warnings","generated_at"],"additionalProperties":false,
 "properties":{"station_id":{"type":"string"},"method":{"type":"string"},

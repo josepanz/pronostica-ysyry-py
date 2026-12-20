@@ -44,7 +44,7 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /pronostica-py
+          NEXT_PUBLIC_BASE_PATH: /pronostica-ysyry-py
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

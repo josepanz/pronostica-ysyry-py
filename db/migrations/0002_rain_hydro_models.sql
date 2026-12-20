@@ -1,4 +1,4 @@
--- Pronostica PY — 0002: lluvia areal, capas hidrográficas, evaluación de modelos y búsqueda de agua cercana.
+-- Pronostica Ysyry PY — 0002: lluvia areal, capas hidrográficas, evaluación de modelos y búsqueda de agua cercana.
 -- Espejo consultable de data/published/v1/{rain,hydro,evaluation}. Misma migración para Supabase y Compose.
 -- Seguridad: igual que 0001 (RLS, REVOKE ALL + GRANT SELECT + policy de lectura para anon/authenticated).
 

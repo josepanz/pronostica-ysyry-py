@@ -1,4 +1,4 @@
-# Pronostica PY — web
+# Pronostica Ysyry PY — web
 
 Next.js (App Router, export estático) que lee los artefactos de `data/published/v1/` (contratos en `contracts/`).
 
@@ -6,7 +6,7 @@ Next.js (App Router, export estático) que lee los artefactos de `data/published
 npm ci
 npm run dev        # copia los datos y levanta http://localhost:3000
 npm run lint && npm run typecheck && npm test
-NEXT_PUBLIC_BASE_PATH=/pronostica-py npm run build   # genera out/ para GitHub Pages
+NEXT_PUBLIC_BASE_PATH=/pronostica-ysyry-py npm run build   # genera out/ para GitHub Pages
 ```
 
 Variables: `NEXT_PUBLIC_BASE_PATH` (vacío en local) y `NEXT_PUBLIC_MAP_STYLE_URL` (por defecto OpenFreeMap *liberty*).

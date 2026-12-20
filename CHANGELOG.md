@@ -13,7 +13,7 @@ Versión 0.1 en curso.
 - Base: migración `0002` (lluvia, capas hidrográficas, evaluación de modelos) y RPC `nearest_water`; `db sync` carga los artefactos nuevos.
 - Base del repositorio: plan de implementación, decisiones de arquitectura (ADR-009 a ADR-014), contratos de datos v1 (JSON Schema 2020-12) y licencia AGPL-3.0 (`e5250a8`).
 - Pipeline de ingesta DMH para Asunción con merge acumulativo, recorte del DEM Copernicus GLO-30 y catálogo de fuentes (`55fdc09`).
-- Sitio estático Pronostica PY: mapa, entrada de ubicación, ficha del punto con elevación DSM, estación Asunción con gráfico y CSV, fuentes, evento 1983 y extremos anuales ANNP 1980–2026 (`5af2825`).
+- Sitio estático Pronostica Ysyry PY: mapa, entrada de ubicación, ficha del punto con elevación DSM, estación Asunción con gráfico y CSV, fuentes, evento 1983 y extremos anuales ANNP 1980–2026 (`5af2825`).
 - Investigación de fuentes históricas: catálogo de fuentes y estaciones DMH (`52584ad`).
 - Serie diaria de Asunción 2021–2025 desde los Anuarios Hidrológicos DMH (`d7b17c2`).
 - 31 estaciones convencionales DMH con ingesta diaria, anuarios por estación (16 con tabla diaria) y páginas `/estaciones` (`3e09740`).

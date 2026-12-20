@@ -2,7 +2,7 @@
 
 Fecha de revisión: **2026-12-20**. Fuente de verdad: [pipelines/config/sources.yml](pipelines/config/sources.yml).
 
-> **La licencia AGPL-3.0-or-later del código no cubre los datos.** Cada fuente conserva su licencia o condiciones de uso. Pronostica PY redistribuye solo lo que la licencia de cada fuente permite, y los PDFs de los anuarios no se redistribuyen en este repositorio.
+> **La licencia AGPL-3.0-or-later del código no cubre los datos.** Cada fuente conserva su licencia o condiciones de uso. Pronostica Ysyry PY redistribuye solo lo que la licencia de cada fuente permite, y los PDFs de los anuarios no se redistribuyen en este repositorio.
 
 Los textos de licencia y atribución se copian literalmente de `sources.yml`. Donde no hay licencia verificada, se escribe **desconocida — pendiente de verificación**.
 

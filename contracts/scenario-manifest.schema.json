@@ -1,4 +1,4 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/scenario-manifest","type":"object",
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-ysyry-py/v1/scenario-manifest","type":"object",
 "description":"Manifest de escenarios hipotéticos de screening topográfico (nivel de conexión al río). NO es un mapa de inundación ni un pronóstico.",
 "required":["dataset","version","method","notice","vertical_datum","bbox","width","height","nodata","file","dem_source","seeds","suggested_range","aggregates","gauge","presets","warnings","generated_at"],"additionalProperties":false,
 "properties":{

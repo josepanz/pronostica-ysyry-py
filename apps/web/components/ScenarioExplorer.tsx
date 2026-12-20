@@ -215,7 +215,7 @@ function Loaded({ data }: { data: ScenarioData }) {
         SCENARIO_NOTICE,
         UNOFFICIAL_NOTICE,
         `${state.mode === 'cota' ? `Cota hipotética: ${f2(hTarget)} m s.n.m. (EGM2008)` : estimate.ok ? estimate.label : 'Sin estimación'} · método v${manifest.version} · ${new Date().toISOString().slice(0, 10)}`,
-        'Mapa base © OpenStreetMap contributors (OpenFreeMap) · DSM Copernicus GLO-30 © DLR/Airbus, ESA · pronostica-py (no oficial)',
+        'Mapa base © OpenStreetMap contributors (OpenFreeMap) · DSM Copernicus GLO-30 © DLR/Airbus, ESA · pronostica-ysyry-py (no oficial)',
       ];
       const c = document.createElement('canvas');
       c.width = src.width;

@@ -44,6 +44,6 @@ Hasta que 1.0 esté cerrado, todo pronóstico figura como **no disponible: se pu
 ## 2.x — Self-hosting y módulos adicionales (⬜ planned)
 
 - Sin criterios de aceptación definidos en el plan todavía; se detallará cuando se cierre 1.0.
-- Módulos previstos bajo la marca Pronostica PY: lluvia, sequía y calor.
+- Módulos previstos bajo la marca Pronostica Ysyry PY: lluvia, sequía y calor.
 
 > Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las autoridades.

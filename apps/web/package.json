@@ -1,8 +1,8 @@
 {
-  "name": "pronostica-py-web",
+  "name": "pronostica-ysyry-py-web",
   "version": "0.1.0",
   "private": true,
-  "description": "Web estática de Pronostica PY: observatorio abierto de agua e inundaciones del Paraguay",
+  "description": "Web estática de Pronostica Ysyry PY: observatorio abierto de agua e inundaciones del Paraguay",
   "scripts": {
     "predev": "node scripts/copy-data.mjs",
     "dev": "next dev",

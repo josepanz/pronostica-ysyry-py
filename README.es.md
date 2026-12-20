@@ -1,17 +1,17 @@
-# Pronostica PY
+# Pronostica Ysyry PY
 
 Observatorio abierto de agua e inundaciones del Paraguay. Reúne lecturas oficiales de nivel de río, las acumula día a día con su fuente y las muestra junto con la elevación del terreno de cualquier punto consultado.
 
-> Pronostica PY es una iniciativa ciudadana independiente. No es un servicio oficial ni emite alertas. Ante una emergencia seguí las indicaciones de la DMH y de la SEN.
+> Pronostica Ysyry PY es una iniciativa ciudadana independiente. No es un servicio oficial ni emite alertas. Ante una emergencia seguí las indicaciones de la DMH y de la SEN.
 
-- Sitio: https://josepanz.github.io/pronostica-py/
-- Repositorio: https://github.com/josepanz/pronostica-py
+- Sitio: https://josepanz.github.io/pronostica-ysyry-py/
+- Repositorio: https://github.com/josepanz/pronostica-ysyry-py
 - Versión: 0.1 en curso (ver [ROADMAP.md](ROADMAP.md))
 - Idioma: español (este archivo). Versión en inglés: [README.md](README.md)
 
 ## Qué es
 
-Pronostica PY es una marca genérica para ir sumando módulos de información hídrica y climática del país: hoy agua e inundaciones (nivel de río), y a futuro lluvia, sequía y calor. El área piloto inicial es Limpio, pero el alcance del producto es nacional.
+Pronostica Ysyry PY es una marca genérica para ir sumando módulos de información hídrica y climática del país: hoy agua e inundaciones (nivel de río), y a futuro lluvia, sequía y calor. El área piloto inicial es Limpio, pero el alcance del producto es nacional.
 
 ## Estado real (0.1 en curso)
 
@@ -81,7 +81,7 @@ npm run dev        # copia los datos y levanta http://localhost:3000
 Para generar el sitio estático como en Pages:
 
 ```bash
-NEXT_PUBLIC_BASE_PATH=/pronostica-py npm run build   # genera out/
+NEXT_PUBLIC_BASE_PATH=/pronostica-ysyry-py npm run build   # genera out/
 ```
 
 ## Tests
@@ -120,4 +120,4 @@ Leé [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir un PR. Para reportar un p
 
 Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las autoridades.
 
-Pronostica PY es una iniciativa ciudadana independiente. No es un servicio oficial ni emite alertas. Ante una emergencia seguí las indicaciones de la DMH y de la SEN.
+Pronostica Ysyry PY es una iniciativa ciudadana independiente. No es un servicio oficial ni emite alertas. Ante una emergencia seguí las indicaciones de la DMH y de la SEN.

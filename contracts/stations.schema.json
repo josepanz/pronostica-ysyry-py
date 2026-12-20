@@ -1,4 +1,4 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/stations","type":"object",
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-ysyry-py/v1/stations","type":"object",
 "required":["generated_at","stations"],"additionalProperties":false,
 "properties":{"generated_at":{"type":"string","format":"date-time"},
 "stations":{"type":"array","items":{"type":"object","additionalProperties":false,

@@ -17,7 +17,7 @@ from datetime import date
 import httpx
 import numpy as np
 
-USER_AGENT = "PronosticaPY/0.1 (+https://github.com/josepanz/pronostica-py)"
+USER_AGENT = "PronosticaYsyryPY/0.1 (+https://github.com/josepanz/pronostica-ysyry-py)"
 CHUNK = 5  # decimales del redondeo de la media; la fuente no justifica más
 
 

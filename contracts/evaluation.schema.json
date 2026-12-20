@@ -1,4 +1,4 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/evaluation","type":"object",
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-ysyry-py/v1/evaluation","type":"object",
 "description":"Evaluación retrospectiva (NO es un pronóstico operativo) de modelos de nivel del río, por estación (baselines S7 y variante operativa S10 con rezagos limitados).",
 "required":["station_id","generated_at","code_version","data_sha256","protocol","models","metrics","test_period","skipped_origins","conclusion_text"],
 "additionalProperties":false,

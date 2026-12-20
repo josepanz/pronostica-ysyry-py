@@ -1,8 +1,8 @@
-# Pronostica PY — self-hosting: PostGIS + API REST (PostgREST) + loader de data/published/v1.
+# Pronostica Ysyry PY — self-hosting: PostGIS + API REST (PostgREST) + loader de data/published/v1.
 # Mismo esquema que Supabase (db/migrations). Ver docs/operations/database.md.
 #   docker compose up -d db api
 #   docker compose --profile sync run --rm loader
-name: pronostica-py
+name: pronostica-ysyry-py
 
 services:
   db:

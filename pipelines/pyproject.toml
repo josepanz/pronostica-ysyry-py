@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pronostica-pipelines"
 version = "0.1.0"
-description = "Pipelines de ingesta de Pronostica PY: observatorio abierto de agua e inundaciones del Paraguay"
+description = "Pipelines de ingesta de Pronostica Ysyry PY: observatorio abierto de agua e inundaciones del Paraguay"
 requires-python = ">=3.12"
 dependencies = [
   "httpx>=0.27",

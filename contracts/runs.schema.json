@@ -1,4 +1,4 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/runs","type":"object",
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-ysyry-py/v1/runs","type":"object",
 "required":["runs"],"additionalProperties":false,
 "properties":{"runs":{"type":"array","maxItems":200,"description":"Más reciente primero.","items":{"type":"object","additionalProperties":false,
 "required":["id","source_id","dataset","started_at","finished_at","status","records_read","records_written","records_rejected","source_sha256","error_message","code_version"],

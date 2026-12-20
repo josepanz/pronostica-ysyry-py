@@ -1,4 +1,4 @@
--- Pronostica PY — esquema inicial de la base pública (espejo consultable de data/published/v1).
+-- Pronostica Ysyry PY — esquema inicial de la base pública (espejo consultable de data/published/v1).
 -- Misma migración para Supabase (plan gratis) y para Docker Compose (postgis/postgis).
 -- La fuente de verdad sigue siendo data/published/v1: esta base se reconstruye desde ahí.
 

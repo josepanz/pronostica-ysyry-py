@@ -1,4 +1,4 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/forecast",
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-ysyry-py/v1/forecast",
 "type":"object",
 "description":"Pronóstico operativo EXPERIMENTAL de nivel en la escala hidrométrica de una estación (h=1..7 d) con salvaguardas. No es una alerta oficial ni indica profundidad de agua en ningún barrio. Si status = withheld, values está vacío y withheld_reasons explica por qué.",
 "required":["station_id","issued_at","origin_date","model_id","model_version","code_version","training_period","max_lag","lags_used","status","withheld_reasons","guards","values","skill_summary","limitations"],

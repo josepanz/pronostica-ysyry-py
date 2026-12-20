@@ -15,7 +15,7 @@ No abras un issue público para una vulnerabilidad.
 
 ## Versiones soportadas
 
-Solo la rama `main` recibe correcciones de seguridad. Pronostica PY está en versión 0.1 en desarrollo; no hay releases con soporte extendido.
+Solo la rama `main` recibe correcciones de seguridad. Pronostica Ysyry PY está en versión 0.1 en desarrollo; no hay releases con soporte extendido.
 
 ## Alcance
 

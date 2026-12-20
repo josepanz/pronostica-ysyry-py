@@ -20,7 +20,7 @@ import httpx
 ROOT = Path(__file__).resolve().parents[2]
 PUB = ROOT / "data" / "published" / "v1"
 STATION_ID = "dmh-2000086218"
-DEFAULT_SITE = "https://josepanz.github.io/pronostica-py/"
+DEFAULT_SITE = "https://josepanz.github.io/pronostica-ysyry-py/"
 
 
 def _load(rel: str) -> dict:
@@ -42,7 +42,7 @@ def build_message(site: str = DEFAULT_SITE) -> str:
     obs = {o["date"]: o["value"] for o in series["observations"]}
     latest = st["latest"]
     if not latest:
-        return "Pronostica PY: sin lectura publicada para Asunción hoy."
+        return "Pronostica Ysyry PY: sin lectura publicada para Asunción hoy."
     d = date.fromisoformat(latest["date"])
     v = latest["value"]
     lines = [f"🌊 Río Paraguay en Asunción: {_fmt(v)} m ({d.strftime('%d/%m/%Y')}, DMH)"]
@@ -65,7 +65,7 @@ def build_message(site: str = DEFAULT_SITE) -> str:
     lines += [
         "",
         "Estimación y mapa: " + site,
-        "Aviso: Pronostica PY es una iniciativa ciudadana independiente, no oficial. "
+        "Aviso: Pronostica Ysyry PY es una iniciativa ciudadana independiente, no oficial. "
         "Seguí las indicaciones de la DMH, la SEN y tu municipalidad. Emergencias: 911.",
     ]
     return "\n".join(lines)

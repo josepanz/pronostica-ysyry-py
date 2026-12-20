@@ -1,4 +1,4 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/annual-extremes","type":"object",
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-ysyry-py/v1/annual-extremes","type":"object",
 "required":["station_id","source_id","unit","transcription","source_url","source_image_url","evidence_sha256","notes","years"],"additionalProperties":false,
 "properties":{"station_id":{"type":"string"},"source_id":{"type":"string"},"unit":{"const":"m"},
 "transcription":{"type":"object","required":["method","transcribed_on","verified_by_second_reader"],"additionalProperties":false,

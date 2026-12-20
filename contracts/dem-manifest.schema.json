@@ -1,4 +1,4 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/dem-manifest","type":"object",
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-ysyry-py/v1/dem-manifest","type":"object",
 "required":["dataset","product_type","resolution_arcsec","approx_resolution_m","horizontal_crs","vertical_datum","nodata","files","license","attribution","source_url","generated_at","warnings"],"additionalProperties":false,
 "properties":{"dataset":{"const":"copernicus-dem-glo30"},"product_type":{"const":"DSM"},
 "resolution_arcsec":{"const":1},"approx_resolution_m":{"const":30},"horizontal_crs":{"const":"EPSG:4326"},

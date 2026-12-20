@@ -19,10 +19,10 @@ De mi mayor consideración:
 
 Me dirijo a ustedes, en el marco de la Ley N.º 5282/2014 "De libre acceso ciudadano a la
 información pública y transparencia gubernamental", para solicitar información hidrométrica que
-la DMH produce y custodia. La información se utilizará en **Pronostica PY**
-(https://github.com/josepanz/pronostica-py), una iniciativa ciudadana, independiente, gratuita y de
+la DMH produce y custodia. La información se utilizará en **Pronostica Ysyry PY**
+(https://github.com/josepanz/pronostica-ysyry-py), una iniciativa ciudadana, independiente, gratuita y de
 código abierto que publica datos del agua del Paraguay citando siempre a la fuente oficial.
-Pronostica PY no emite alertas y remite a la DMH y a la SEN ante cualquier emergencia.
+Pronostica Ysyry PY no emite alertas y remite a la DMH y a la SEN ante cualquier emergencia.
 
 ## 1. Información solicitada
 

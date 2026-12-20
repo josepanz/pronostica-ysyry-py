@@ -1,19 +1,19 @@
-# Pronostica PY
+# Pronostica Ysyry PY
 
 Open observatory for water and floods in Paraguay. It gathers official river-level readings, accumulates them day by day with their source, and shows them together with the terrain elevation of any point you check.
 
-> Pronostica PY es una iniciativa ciudadana independiente. No es un servicio oficial ni emite alertas. Ante una emergencia seguí las indicaciones de la DMH y de la SEN.
+> Pronostica Ysyry PY es una iniciativa ciudadana independiente. No es un servicio oficial ni emite alertas. Ante una emergencia seguí las indicaciones de la DMH y de la SEN.
 >
-> *Pronostica PY is an independent citizen initiative. It is not an official service and does not issue alerts. In an emergency, follow the instructions of the DMH and the SEN.*
+> *Pronostica Ysyry PY is an independent citizen initiative. It is not an official service and does not issue alerts. In an emergency, follow the instructions of the DMH and the SEN.*
 
-- Site: https://josepanz.github.io/pronostica-py/
-- Repository: https://github.com/josepanz/pronostica-py
+- Site: https://josepanz.github.io/pronostica-ysyry-py/
+- Repository: https://github.com/josepanz/pronostica-ysyry-py
 - Version: 0.1 in progress (see [ROADMAP.md](ROADMAP.md))
 - Language: English (this file). Spanish version (primary): [README.es.md](README.es.md)
 
 ## What it is
 
-Pronostica PY is a generic brand for adding water and climate modules for Paraguay over time: today water and floods (river level), and later rainfall, drought and heat. The initial pilot area is Limpio, but the product scope is national.
+Pronostica Ysyry PY is a generic brand for adding water and climate modules for Paraguay over time: today water and floods (river level), and later rainfall, drought and heat. The initial pilot area is Limpio, but the product scope is national.
 
 ## Actual status (0.1 in progress)
 
@@ -83,7 +83,7 @@ npm run dev        # copies the data and serves http://localhost:3000
 To build the static site as on Pages:
 
 ```bash
-NEXT_PUBLIC_BASE_PATH=/pronostica-py npm run build   # generates out/
+NEXT_PUBLIC_BASE_PATH=/pronostica-ysyry-py npm run build   # generates out/
 ```
 
 ## Tests
@@ -122,4 +122,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR (in Spanish). To rep
 
 Informational estimate, not an official alert, and it does not replace instructions from the authorities.
 
-Pronostica PY es una iniciativa ciudadana independiente. No es un servicio oficial ni emite alertas. Ante una emergencia seguí las indicaciones de la DMH y de la SEN.
+Pronostica Ysyry PY es una iniciativa ciudadana independiente. No es un servicio oficial ni emite alertas. Ante una emergencia seguí las indicaciones de la DMH y de la SEN.

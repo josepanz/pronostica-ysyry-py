@@ -144,7 +144,7 @@ Tamaño actual: ~25 mil observaciones (muy por debajo de 500 MB).
 - Confirmar la primera carga en un proyecto Supabase real.
 - Frontend: hoy la web lee los JSON estáticos; consumir PostgREST es opcional y futuro.
 
-## Instancia pública de Pronostica PY
+## Instancia pública de Pronostica Ysyry PY
 
 - URL del proyecto: `https://ibhbmoyoxkiepzmtvqwz.supabase.co`
 - Clave publicable (pública por diseño; solo lectura por RLS): `sb_publishable_U_wIAEqJVoLvxueI-GVX0g_MaILOGe5`

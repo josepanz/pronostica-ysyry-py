@@ -1,11 +1,11 @@
-# Pronostica PY — Plan de implementación
+# Pronostica Ysyry PY — Plan de implementación
 
-> **Pronostica PY**: marca genérica para sumar módulos (agua, lluvia, sequía, calor). Hoy: observatorio
+> **Pronostica Ysyry PY**: marca genérica para sumar módulos (agua, lluvia, sequía, calor). Hoy: observatorio
 > abierto de agua e inundaciones del Paraguay (iniciativa ciudadana independiente, no oficial).
 > Nace de la especificación *Limpio Flood Intelligence v1.0.0* (2026-12-20), generalizada
 > a todo el país: Limpio es el **área piloto**, no el alcance del producto.
 
-Estado: **LFI 0.1 → Pronostica PY 0.1 en curso.** Este archivo es la fuente de verdad del plan; cada slice
+Estado: **LFI 0.1 → Pronostica Ysyry PY 0.1 en curso.** Este archivo es la fuente de verdad del plan; cada slice
 se marca al cerrarse y se valida contra el código, no contra el reporte del agente.
 
 ---
@@ -25,7 +25,7 @@ Lectura actual al 20-12-2026: Asunción **8,26 m** y en subida (DMH). El product
 
 ## 2. Contradicciones con la especificación y decisiones (ver `architecture/decisions.md`)
 
-1. **Nombre**: LFI → **Pronostica PY**, alcance nacional (ver ADR-013).
+1. **Nombre**: LFI → **Pronostica Ysyry PY**, alcance nacional (ver ADR-013).
 2. **GitHub es primario** (la spec dice GitLab). GitLab puede ser espejo después.
 3. **Publicación gratis desde el día 1 ⇒ arquitectura *static-first***: GitHub Actions (cron)
    ejecuta los pipelines Python y publica JSON/CSV versionados; la web Next.js se exporta estática a
@@ -87,7 +87,7 @@ walk-forward), 1.0 (pronóstico validado, escenarios, detección SAR). No se ade
 - Datos sintéticos solo en `**/fixtures/**`, con `"synthetic": true` o comentario equivalente.
 - Los puntos de prueba privados de Limpio de la especificación **no** se escriben en el repo.
 - Scraping respetuoso: 1 request por fuente por corrida, User-Agent identificable
-  (`PronosticaPY/0.1 (+https://github.com/josepanz/pronostica-py)`), timeout, sin reintentos agresivos.
+  (`PronosticaYsyryPY/0.1 (+https://github.com/josepanz/pronostica-ysyry-py)`), timeout, sin reintentos agresivos.
 - Toda pantalla con estimaciones lleva: *"Estimación informativa, no constituye una alerta oficial
   ni sustituye indicaciones de las autoridades."*
 - Los agentes **no commitean**: Opus valida y commitea.

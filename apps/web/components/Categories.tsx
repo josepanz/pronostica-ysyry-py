@@ -2,7 +2,7 @@ export const CATEGORIES = [
   { id: 'observacion', name: 'Observación', text: 'Medición publicada por una fuente oficial, tal como la entrega.', shape: 'circle' },
   { id: 'historico', name: 'Histórico', text: 'Dato documentado del pasado; puede estar pendiente de verificación.', shape: 'square' },
   { id: 'estimacion', name: 'Estimación', text: 'Valor derivado por cálculo (p. ej. elevación o pendiente del DEM). Tiene error.', shape: 'diamond' },
-  { id: 'simulacion', name: 'Simulación', text: 'Resultado de un modelo. No existe todavía en Pronostica PY 0.1.', shape: 'triangle' },
+  { id: 'simulacion', name: 'Simulación', text: 'Resultado de un modelo. No existe todavía en Pronostica Ysyry PY 0.1.', shape: 'triangle' },
   { id: 'desconocido', name: 'Desconocido', text: 'No sabemos o no hay dato. Nunca se rellena ni se interpola.', shape: 'dashed' },
 ] as const;
 
