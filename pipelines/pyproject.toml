@@ -30,11 +30,14 @@ include = ["pronostica_pipelines*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["integration: requiere Postgres/PostGIS real (DATABASE_URL); se saltea si no está definida"]
+markers = ["synthetic_fixture: usa un fixture sintético (sin red ni datos reales)", "integration: requiere Postgres/PostGIS real (DATABASE_URL); se saltea si no está definida"]
 
 [tool.ruff]
 line-length = 110
 target-version = "py312"
+
+[tool.ruff.lint.per-file-ignores]
+"pronostica_pipelines/adapters/hydro_osm.py" = ["E501"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

@@ -30,7 +30,7 @@ Fuente de verdad: [docs/PLAN.md](docs/PLAN.md). Estado al 2026-12-20. Leyenda: �
 
 - Lluvia: CHIRPS.
 - Pronóstico meteorológico de referencia: Open-Meteo.
-- Hidrografía: MADES/OSM, distancia a cauces.
+- Hidrografía: OSM + distancia a cauces ✅ (S6; MADES/SIAGUAPY evaluado, `planned` por licencia sin aclarar).
 - Baselines con validación walk-forward (sin publicar pronóstico todavía).
 
 ## 1.0 — Pronóstico validado y escenarios (⬜ planned)

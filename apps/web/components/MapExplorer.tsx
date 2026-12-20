@@ -1,7 +1,7 @@
 'use client';
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { DemManifest, Station } from '@/lib/contracts';
+import type { DemManifest, HydroManifest, Station } from '@/lib/contracts';
 import { clientData } from '@/lib/data/client';
 import type { LatLon } from '@/lib/location/parse';
 import { LocationInput } from './LocationInput';
@@ -17,6 +17,7 @@ type Problem = string | null;
 export function MapExplorer() {
   const [stations, setStations] = useState<Station[]>([]);
   const [manifest, setManifest] = useState<DemManifest | null>(null);
+  const [hydro, setHydro] = useState<{ pilot: HydroManifest | null; country: HydroManifest | null }>({ pilot: null, country: null });
   const [problem, setProblem] = useState<Problem>(null);
   const [point, setPoint] = useState<LatLon | null>(null);
   const [flyTo, setFlyTo] = useState<{ lat: number; lon: number; n: number } | null>(null);
@@ -25,11 +26,17 @@ export function MapExplorer() {
   useEffect(() => {
     let alive = true;
     void (async () => {
-      const [st, dem] = await Promise.all([clientData.stations(), clientData.demManifest()]);
+      const [st, dem, hp, hc] = await Promise.all([
+        clientData.stations(),
+        clientData.demManifest(),
+        clientData.hydroManifest('osm-pilot'),
+        clientData.hydroManifest('osm-py-rivers'),
+      ]);
       if (!alive) return;
       if (st.status === 'ok') setStations(st.data.stations);
       if (dem.status === 'ok') setManifest(dem.data);
-      const issues = [st, dem].flatMap((r) => (r.status === 'invalid' ? [r.message] : []));
+      setHydro({ pilot: hp.status === 'ok' ? hp.data : null, country: hc.status === 'ok' ? hc.data : null });
+      const issues = [st, dem, hp, hc].flatMap((r) => (r.status === 'invalid' ? [r.message] : []));
       if (issues.length) setProblem(issues.join(' '));
     })().catch(() => alive && setProblem('No se pudieron cargar los datos publicados.'));
     return () => {
@@ -47,12 +54,13 @@ export function MapExplorer() {
       <div>
         <LocationInput getReference={() => center.current} onSelect={(p) => select(p, true)} />
         {problem && <div className="msg msg-error" role="alert">{problem}</div>}
-        <PointPanel point={point} stations={stations} manifest={manifest} />
+        <PointPanel point={point} stations={stations} manifest={manifest} hydro={hydro} />
       </div>
       <div className="map-wrap">
         <MapView
           stations={stations}
           manifest={manifest}
+          hydro={hydro}
           point={point}
           flyTo={flyTo}
           onCenterChange={(c) => (center.current = c)}

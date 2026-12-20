@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formatDistance, haversineMeters, nearest } from '@/lib/geo/haversine';
+import { distanceToSegmentMeters, nearestWater, type HydroFeature } from '@/lib/geo/hydro';
 import {
   cellSizeMeters,
   findDemFile,
@@ -122,5 +123,59 @@ describe('sampleDem', () => {
     const f = { path: 'a', bbox: [0, 0, 1, 1] as [number, number, number, number], source_tiles: [], sha256: '', width: 1, height: 1 };
     expect(findDemFile([f], 0.5, 0.5)).toBe(f);
     expect(findDemFile([f], 2, 2)).toBeUndefined();
+  });
+});
+
+describe('hidrografía: distancia punto-segmento', () => {
+  const A: [number, number] = [-57.0, -25.0];
+  const B: [number, number] = [-56.99, -25.0]; // segmento E-O de ~1,0 km
+  it('0 sobre el segmento y en los extremos', () => {
+    expect(distanceToSegmentMeters(-25.0, -56.995, A, B)).toBeLessThan(0.01);
+    expect(distanceToSegmentMeters(-25.0, -57.0, A, B)).toBeLessThan(0.01);
+  });
+  it('perpendicular: 0,001° de latitud ≈ 110,6 m', () => {
+    const d = distanceToSegmentMeters(-25.001, -56.995, A, B);
+    expect(d).toBeGreaterThan(110);
+    expect(d).toBeLessThan(111.5);
+  });
+  it('más allá del extremo usa la distancia al extremo (clamp)', () => {
+    const d = distanceToSegmentMeters(-25.0, -57.01, A, B);
+    expect(d).toBeCloseTo(haversineMeters(-25.0, -57.01, -25.0, -57.0), -1);
+  });
+  it('segmento degenerado = distancia al punto', () => {
+    expect(distanceToSegmentMeters(-25.001, -57.0, A, A)).toBeGreaterThan(110);
+  });
+});
+
+describe('hidrografía: curso de agua más cercano', () => {
+  const f = (id: string, kind: HydroFeature['properties']['kind'], name: string | undefined, geometry: HydroFeature['geometry']): HydroFeature => ({
+    type: 'Feature',
+    properties: { id, kind, ...(name ? { name } : {}) },
+    geometry,
+  });
+  const features: HydroFeature[] = [
+    f('way/1', 'stream', 'Arroyo A', { type: 'LineString', coordinates: [[-57.0, -25.0], [-56.99, -25.0]] }),
+    f('way/2', 'river', undefined, { type: 'LineString', coordinates: [[-57.0, -25.01], [-56.99, -25.01]] }),
+    f('way/3', 'water', 'Laguna L', { type: 'Polygon', coordinates: [[[-57.1, -25.1], [-57.09, -25.1], [-57.09, -25.09], [-57.1, -25.1]]] }),
+  ];
+  it('elige el más cercano con tipo y nombre', () => {
+    const n = nearestWater(-25.002, -56.995, features);
+    expect(n?.id).toBe('way/1');
+    expect(n?.kind).toBe('stream');
+    expect(n?.name).toBe('Arroyo A');
+    expect(n?.meters).toBeGreaterThan(220);
+    expect(n?.meters).toBeLessThan(223);
+  });
+  it('sin nombre → null; polígonos se miden por el borde', () => {
+    expect(nearestWater(-25.0095, -56.995, features)?.name).toBeNull();
+    const n = nearestWater(-25.0951, -57.095, features); // dentro de la laguna, cerca del borde sur
+    expect(n?.id).toBe('way/3');
+    expect(n?.name).toBe('Laguna L');
+  });
+  it('lista vacía → null; el descarte por bbox no cambia el resultado', () => {
+    expect(nearestWater(-25, -57, [])).toBeNull();
+    const many = [...features, ...Array.from({ length: 50 }, (_, i) =>
+      f(`way/x${i}`, 'ditch', undefined, { type: 'LineString', coordinates: [[-56.0 + i * 0.01, -24.0], [-55.9 + i * 0.01, -24.0]] }))];
+    expect(nearestWater(-25.002, -56.995, many)?.id).toBe('way/1');
   });
 });

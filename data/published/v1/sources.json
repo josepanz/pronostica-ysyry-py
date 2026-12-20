@@ -80,6 +80,49 @@
       ]
     },
     {
+      "id": "osm-hydro",
+      "organization": "OpenStreetMap contributors (consulta vía Overpass API)",
+      "name": "Hidrografía OpenStreetMap (cursos de agua y espejos de agua)",
+      "url": "https://overpass-api.de/",
+      "terms_url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0 (datos © OpenStreetMap contributors)",
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "variables": [
+        "hidrografia",
+        "distancia_a_cauce"
+      ],
+      "status": "manual",
+      "last_verified_at": "2026-12-20T00:00:00Z",
+      "ingestion_method": "Manual (python -m pronostica_pipelines ingest hydro-osm) - 2 consultas Overpass (piloto detallado: waterway=river|stream|canal|drain|ditch y natural=water; país: solo waterway=river), simplificación Douglas-Peucker y manifest con la consulta exacta",
+      "limitations": [
+        "OSM es colaborativo y puede omitir cauces, canales y arroyos o tener errores de trazado.",
+        "Fuera del piloto solo se publican ríos (waterway=river), con menor detalle.",
+        "Geometrías simplificadas; no sirven para delimitar cauces ni franjas de dominio público.",
+        "La cercanía a un curso de agua no implica que un punto se inunde."
+      ]
+    },
+    {
+      "id": "siaguapy-mades",
+      "organization": "Ministerio del Ambiente y Desarrollo Sostenible (MADES) – SIAGUAPY",
+      "name": "Inventario Nacional del Agua (capas hidrográficas en shapefile)",
+      "url": "https://siaguapy.mades.gov.py/inventario-nacional-del-agua",
+      "terms_url": null,
+      "license": "desconocida — la página dice «acceso libre y gratuito» pero no indica licencia ni términos de reutilización",
+      "attribution": "MADES – SIAGUAPY (capa «Hidrología»: Dirección del Servicio Geográfico Militar, vía Geoportal INE, 2022)",
+      "variables": [
+        "hidrografia",
+        "cuencas"
+      ],
+      "status": "planned",
+      "ingestion_method": "Por evaluar - descarga directa de shapefiles comprimidos (/storage/inventory/*.zip); la capa «Hidrología» (red hídrica) pesa ~23,8 MB",
+      "last_verified_at": "2026-12-20T00:00:00Z",
+      "limitations": [
+        "Verificado 2026-12-20 con 3 solicitudes. La página lista 7 capas nacionales descargables sin login (incluye Hidrología/red hídrica, Cuencas Hidrográficas 2012, Hidrogeología 2016, Balance Hídrico) y capas por unidad hidrográfica; formato shapefile en ZIP.",
+        "No declara licencia, términos de reutilización ni escala de la cartografía; solo indica fuente (SGM/INE 2022 para la red hídrica, MADES 2012 para cuencas).",
+        "Por esa falta de claridad de licencia no se redistribuye ni se deriva en este repositorio todavía (pendiente consultar al MADES)."
+      ]
+    },
+    {
       "id": "copernicus-dem-glo30",
       "organization": "ESA / Unión Europea (Copernicus), distribuido en AWS Open Data",
       "name": "Copernicus DEM GLO-30 (DSM, ~30 m)",
@@ -136,5 +179,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-20T17:37:10Z"
+  "generated_at": "2026-12-20T18:42:26Z"
 }

@@ -15,6 +15,8 @@ Versión 0.1 en curso.
 - Serie diaria de Asunción 2021–2025 desde los Anuarios Hidrológicos DMH (`d7b17c2`).
 - 31 estaciones convencionales DMH con ingesta diaria, anuarios por estación (16 con tabla diaria) y páginas `/estaciones` (`3e09740`).
 
+- Hidrografía OSM (ODbL): capas `osm-pilot` y `osm-py-rivers`, comando manual `ingest hydro-osm`, contrato `hydro-layer`, capa activable en el mapa y distancia al curso de agua más cercano en la ficha del punto; SIAGUAPY/MADES evaluado y registrado como `planned`.
+
 ### Changed
 
 - Documentada la corrección del 03-01-2023 de Asunción (`0,25` → −0,25 m, calidad `estimated`, `raw_value` conservado) y publicado el año 2023 validado con esa corrección (`3e09740`).

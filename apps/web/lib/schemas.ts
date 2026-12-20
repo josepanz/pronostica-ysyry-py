@@ -3,6 +3,7 @@ import type {
   AnnualExtremes,
   CorrectionsFile,
   DemManifest,
+  HydroManifest,
   HydroEvent,
   RunsFile,
   Series,
@@ -153,6 +154,22 @@ export const eventSchema: z.ZodType<HydroEvent> = z
         kind: z.enum(['official_table', 'official_report', 'press', 'academic', 'other']),
       }),
     ),
+    limitations: z.array(z.string()),
+  })
+  .strict();
+
+export const hydroManifestSchema: z.ZodType<HydroManifest> = z
+  .object({
+    layer_id: z.string(),
+    source_id: z.string(),
+    extracted_at: dateTime,
+    query: z.string(),
+    license: z.string(),
+    attribution: z.string(),
+    feature_count: z.number().int().min(0),
+    bbox: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+    simplification_m: z.number().min(0),
+    files: z.array(z.object({ path: z.string(), sha256: z.string(), bytes: z.number().int().min(0) }).strict()).min(1),
     limitations: z.array(z.string()),
   })
   .strict();
