@@ -1,0 +1,64 @@
+# Pronostica PY — self-hosting: PostGIS + API REST (PostgREST) + loader de data/published/v1.
+# Mismo esquema que Supabase (db/migrations). Ver docs/operations/database.md.
+#   docker compose up -d db api
+#   docker compose --profile sync run --rm loader
+name: pronostica-py
+
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pronostica}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD en .env (copie .env.example)}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/docker/db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 512M }
+
+  api:
+    image: postgrest/postgrest:v12.2.12
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-pronostica}
+      PGRST_DB_SCHEMAS: public
+      # En Compose el rol anónimo se llama `anon`, igual que en Supabase: así una sola migración
+      # (y las mismas policies RLS) sirve a ambos. Solo tiene SELECT.
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_DB_MAX_ROWS: "10000"
+      PGRST_OPENAPI_SERVER_PROXY_URI: ${PUBLIC_API_URL:-http://localhost:3000}
+    ports:
+      - "127.0.0.1:${API_PORT:-3000}:3000"
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 256M }
+
+  loader:
+    profiles: ["sync"]
+    build:
+      context: .
+      dockerfile: infra/docker/loader.Dockerfile
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-pronostica}
+    volumes:
+      - ./data/published/v1:/app/data/published/v1:ro
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 512M }
+
+volumes:
+  pgdata:

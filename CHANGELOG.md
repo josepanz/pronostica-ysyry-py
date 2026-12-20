@@ -1,0 +1,28 @@
+# Changelog
+
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado según [SemVer](https://semver.org/lang/es/).
+
+## [Unreleased]
+
+Versión 0.1 en curso.
+
+### Added
+
+- Base del repositorio: plan de implementación, decisiones de arquitectura (ADR-009 a ADR-014), contratos de datos v1 (JSON Schema 2020-12) y licencia AGPL-3.0 (`e5250a8`).
+- Pipeline de ingesta DMH para Asunción con merge acumulativo, recorte del DEM Copernicus GLO-30 y catálogo de fuentes (`55fdc09`).
+- Sitio estático Pronostica PY: mapa, entrada de ubicación, ficha del punto con elevación DSM, estación Asunción con gráfico y CSV, fuentes, evento 1983 y extremos anuales ANNP 1980–2026 (`5af2825`).
+- Investigación de fuentes históricas: catálogo de fuentes y estaciones DMH (`52584ad`).
+- Serie diaria de Asunción 2021–2025 desde los Anuarios Hidrológicos DMH (`d7b17c2`).
+- 31 estaciones convencionales DMH con ingesta diaria, anuarios por estación (16 con tabla diaria) y páginas `/estaciones` (`3e09740`).
+
+### Changed
+
+- Documentada la corrección del 03-01-2023 de Asunción (`0,25` → −0,25 m, calidad `estimated`, `raw_value` conservado) y publicado el año 2023 validado con esa corrección (`3e09740`).
+- Regla de calidad `suspect` para valores fuera de los extremos históricos publicados por la DMH; los valores se publican sin alterar (`3e09740`).
+- Actualización del plan y de los slices cerrados (S0, S1a, S1b, R, S3 y S4) (`481d23a`).
+- Ingesta de datos del 20-12-2026 (`10ab24d`).
+
+### Documentation
+
+- Investigación de fuentes históricas y catálogo de estaciones DMH (`52584ad`).
+- Plan de implementación actualizado con slices cerrados (`481d23a`).

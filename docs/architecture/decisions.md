@@ -16,3 +16,21 @@ Las ADR-001..008 de la especificación original siguen vigentes salvo lo que se 
 - **ADR-013 — Nombre Pronostica PY** (2026-12-20): marca genérica para sumar módulos (agua, lluvia, sequía, calor). Se descartó "Ysyry" porque la DMH tiene un "Proyecto Ysyry" oficial (meteorologia.gov.py/ysyry). Mitigaciones del nombre: aviso permanente de iniciativa ciudadana no oficial y ningún pronóstico publicado sin validación.
 - **ADR-014 — Librerías**: gráficos Apache ECharts; mapa MapLibre GL JS + OpenFreeMap (configurable);
   Plus Codes con `open-location-code`; Python: httpx, selectolax o BeautifulSoup, rasterio, pydantic.
+- **ADR-015 — Base pública en Supabase (plan gratis) + PostGIS, API de lectura = PostgREST** (2026-12-20).
+  Reemplaza el camino "FastAPI + Alembic" del slice S2. El sitio estático sigue siendo el producto
+  principal; la base es un **espejo consultable** de `data/published/v1`, que sigue siendo la fuente
+  de verdad (la base se puede reconstruir desde ahí en cualquier momento). La API pública de lectura es
+  la API REST automática de Supabase (PostgREST) sobre tablas con RLS de solo lectura para `anon` y
+  `authenticated`; sin políticas de escritura. FastAPI queda **diferida** hasta que haga falta lógica
+  que PostgREST no cubra. Self-hosting: `compose.yaml` con PostGIS + PostgREST y el mismo esquema.
+  - **Migraciones**: SQL plano versionado (`db/migrations/NNNN_*.sql`) aplicado por el propio loader
+    (`python -m pronostica_pipelines db sync`) con tabla `schema_migrations` (checksum). Sin Alembic:
+    no hay modelos ORM que autogenerar (las tablas se derivan de los contratos JSON Schema) y un solo
+    runner sirve igual para Supabase y para Compose.
+  - **Carga**: una transacción por corrida, upsert idempotente, validación previa contra `contracts/`,
+    nunca borra (lo ausente del published se reporta).
+  - **Roles**: Compose usa los mismos nombres que Supabase (`anon`, `authenticated`) para que una sola
+    migración y las mismas policies sirvan a ambos; `authenticator` es el login de PostgREST. PostGIS
+    se instala en el esquema `extensions` para no exponer funciones `ST_*` como `/rpc/*`.
+  - **Secretos**: la `anon key` es pública por diseño (la seguridad es RLS); la `service_role` y la
+    cadena de conexión nunca van al repo ni al frontend.

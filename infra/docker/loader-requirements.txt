@@ -1,0 +1,5 @@
+# Dependencias mínimas del loader (subconjunto de pipelines/pyproject.toml).
+jsonschema>=4.21,<5
+rfc3339-validator>=0.1.4
+tzdata>=2024.1
+psycopg[binary]>=3.2,<4

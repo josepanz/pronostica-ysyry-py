@@ -1,0 +1,75 @@
+# Avisos de terceros
+
+Fecha de revisión: **2026-12-20**. Licencias leídas de `apps/web/node_modules/<pkg>/package.json` y de los metadatos instalados en `pipelines/.venv` (`*.dist-info/METADATA`). Las dependencias transitivas no se listan acá.
+
+Las dependencias de `pipelines/` se declaran en [pipelines/pyproject.toml](pipelines/pyproject.toml); las de `apps/web/` en [apps/web/package.json](apps/web/package.json).
+
+## Pipelines (Python)
+
+### Dependencias de ejecución
+
+| Paquete | Licencia |
+|---|---|
+| httpx | BSD-3-Clause |
+| selectolax | MIT |
+| rasterio | BSD-3-Clause |
+| numpy | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 (expresión compuesta de sus metadatos) |
+| PyYAML | MIT |
+| jsonschema | MIT |
+| rfc3339-validator | MIT |
+| tzdata | Apache-2.0 |
+| pypdf | BSD-3-Clause |
+| pdfplumber | MIT |
+| openpyxl | MIT |
+
+### Dependencias de desarrollo
+
+| Paquete | Licencia |
+|---|---|
+| pytest | MIT |
+| ruff | MIT |
+
+## Web (Node.js / Next.js)
+
+### Dependencias de ejecución
+
+| Paquete | Licencia |
+|---|---|
+| next | MIT |
+| react | MIT |
+| react-dom | MIT |
+| echarts (Apache ECharts) | Apache-2.0 |
+| maplibre-gl (MapLibre GL JS) | BSD-3-Clause |
+| geotiff | MIT |
+| open-location-code | Apache-2.0 |
+| zod | MIT |
+
+### Dependencias de desarrollo
+
+| Paquete | Licencia |
+|---|---|
+| typescript | Apache-2.0 |
+| vitest | MIT |
+| eslint | MIT |
+| eslint-config-next | MIT |
+| @types/node | MIT |
+| @types/react | MIT |
+| @types/react-dom | MIT |
+
+## Datasets y servicios de terceros
+
+No se redistribuyen en el repositorio salvo lo que su licencia permite. El detalle está en [DATA_LICENSES.md](DATA_LICENSES.md).
+
+| Recurso | Licencia |
+|---|---|
+| DMH (nivel del río, anuarios) | desconocida — pendiente de verificación |
+| ANNP (extremos anuales) | desconocida — pendiente de verificación |
+| Copernicus DEM GLO-30 | GLO-30 Public (licencia Copernicus/ESA; exige aviso de fuente) |
+| OpenStreetMap (datos) | ODbL 1.0 |
+| OpenFreeMap (teselas, mapa base) | ODbL 1.0 (datos © OpenStreetMap contributors) |
+| Nominatim (geocodificación) | ODbL 1.0 |
+| SIAP — INE | desconocida — pendiente de verificación (no se usa en 0.1) |
+
+## Mapa base
+
+El mapa base usa teselas de OpenFreeMap (configurable con `NEXT_PUBLIC_MAP_STYLE_URL`). Atribución visible: © OpenStreetMap contributors.

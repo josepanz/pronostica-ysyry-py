@@ -1,4 +1,4 @@
-"""CLI: python -m pronostica_pipelines ingest {dmh,dem,catalog,all}"""
+"""CLI: python -m pronostica_pipelines ingest {dmh,dem,anuarios,catalog,all} | db sync"""
 
 from __future__ import annotations
 
@@ -6,8 +6,20 @@ import argparse
 import sys
 from datetime import UTC, datetime
 
-from .catalog import build_catalog
 from .paths import Paths
+
+
+def _db_sync() -> int:
+    from .db import DbSyncError, database_url_from_env, format_report, sync
+    from .io import ContractError
+
+    try:
+        rep = sync(database_url_from_env())
+    except (DbSyncError, ContractError) as e:
+        print(f"db sync: ERROR {e}", file=sys.stderr)
+        return 2
+    print(format_report(rep))
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -16,7 +28,11 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     ing = sub.add_parser("ingest")
     ing.add_argument("target", choices=["dmh", "dem", "anuarios", "catalog", "all"])
+    db = sub.add_parser("db", help="base de datos Postgres/Supabase")
+    db.add_argument("action", choices=["sync"])
     args = ap.parse_args(argv)
+    if args.cmd == "db":
+        return _db_sync()
     paths = Paths()
     t = args.target
     if t in ("dmh", "all"):
@@ -52,6 +68,8 @@ def main(argv: list[str] | None = None) -> int:
                 if st["status"] != "published":
                     print(f"  {y} {st['name']} ({code}): {st['status']} {st.get('problems', '')}")
     if t in ("catalog", "all"):
+        from .catalog import build_catalog
+
         build_catalog(paths, datetime.now(UTC))
         print("catalog: sources, events, stations escritos")
     return 0  # fallas de fuente quedan registradas en runs.json; bugs/contrato lanzan excepción

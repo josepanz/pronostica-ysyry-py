@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Si usás Pronostica PY, citá el software con los siguientes datos."
+title: "Pronostica PY"
+type: software
+version: 0.1.0
+date-released: 2026-12-20
+repository-code: "https://github.com/josepanz/pronostica-py"
+url: "https://josepanz.github.io/pronostica-py/"
+license: AGPL-3.0-or-later
+authors:
+  - alias: josepanz
+    website: "https://github.com/josepanz"
+keywords:
+  - hidrología
+  - inundaciones
+  - nivel de río
+  - Paraguay
+  - datos abiertos
+abstract: "Observatorio abierto de agua e inundaciones del Paraguay. Iniciativa ciudadana independiente, no oficial."

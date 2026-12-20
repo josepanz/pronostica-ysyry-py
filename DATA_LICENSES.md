@@ -1,0 +1,102 @@
+# Licencias y atribución de los datos
+
+Fecha de revisión: **2026-12-20**. Fuente de verdad: [pipelines/config/sources.yml](pipelines/config/sources.yml).
+
+> **La licencia AGPL-3.0-or-later del código no cubre los datos.** Cada fuente conserva su licencia o condiciones de uso. Pronostica PY redistribuye solo lo que la licencia de cada fuente permite, y los PDFs de los anuarios no se redistribuyen en este repositorio.
+
+Los textos de licencia y atribución se copian literalmente de `sources.yml`. Donde no hay licencia verificada, se escribe **desconocida — pendiente de verificación**.
+
+## Fuentes
+
+### 1. DMH — Nivel del río, estaciones convencionales
+
+| Campo | Valor |
+|---|---|
+| Organismo | Dirección de Meteorología e Hidrología (DMH), Paraguay |
+| URL | https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php |
+| Uso en el proyecto | Lectura diaria de la tabla HTML pública de 31 estaciones convencionales (1 solicitud por estación, 2 s de pausa), acumulada día a día. Base de la serie de Asunción. |
+| Licencia | desconocida — pendiente de verificación |
+| Atribución | Dirección de Meteorología e Hidrología (DMH), Paraguay |
+| Restricciones | Sin términos de uso ni licencia verificados. La página solo expone ~15 días; los parámetros históricos (`desde/hasta`) no funcionan. Scraping respetuoso: 1 solicitud por estación por corrida. |
+| Correcciones | Ninguna sobre la lectura diaria. Regla `suspect` aplicada sin alterar valores. Anomalía conocida: Salto del Guairá, 2026-12-09 = 21,37 m publicado como `raw` (ver [docs/data-sources/quality.md](docs/data-sources/quality.md)). |
+
+### 2. DMH — Anuarios Hidrológicos (2021–2025)
+
+| Campo | Valor |
+|---|---|
+| Organismo | Dirección de Meteorología e Hidrología (DMH), Paraguay |
+| URL | https://www.meteorologia.gov.py/publicaciones/ |
+| Uso en el proyecto | Serie diaria de 16 estaciones 2021–2025 extraída de los PDF, con validación contra las filas de resumen del propio anuario. Solo se publica la estación-año que valida. |
+| Licencia | desconocida — pendiente de verificación |
+| Atribución | Dirección de Meteorología e Hidrología (DMH), Paraguay – Anuarios Hidrológicos |
+| Restricciones | Los PDFs **no se redistribuyen** en el repositorio: se guardan URL, tamaño y SHA-256 de cada corrida; el contenido queda local en `data/raw/` (ignorado por git). La serie 1904–2020 existe en la base de la DMH pero no se publica. |
+| Correcciones | **03-01-2023, Asunción**: el PDF trae `0,25`; se corrigió a **−0,25 m** con evidencia documentada (decisión del dueño del proyecto, 2026-12-20). Calidad `estimated`, `raw_value` = `0,25`. Documentada en `corrections/dmh-2000086218.json` y en [docs/data-sources/anuarios.md](docs/data-sources/anuarios.md). |
+
+### 3. ANNP — Nivel del río Paraguay (comunicados)
+
+| Campo | Valor |
+|---|---|
+| Organismo | Administración Nacional de Navegación y Puertos (ANNP), Paraguay |
+| URL | https://annp.gov.py/ |
+| Uso en el proyecto | Transcripción **manual** de la tabla de máximos y mínimos anuales 1980–2026 para Asunción, desde el gráfico publicado (`annp_22784_grafico`, evidencia guardada fuera del repo). |
+| Licencia | desconocida — pendiente de verificación |
+| Atribución | Administración Nacional de Navegación y Puertos (ANNP), Paraguay |
+| Restricciones | La página responde con desafío/bloqueo a clientes automáticos; no se ingiere automáticamente. La transcripción no tiene segunda lectura (`verified_by_second_reader: false`). Las fechas de los extremos no constan en la fuente. 2026 es parcial. |
+| Correcciones | Ninguna por ahora. El máximo de 1983 (9,01 m) coincide con la DMH. |
+
+### 4. Copernicus DEM GLO-30 (AWS Open Data)
+
+| Campo | Valor |
+|---|---|
+| Organismo | ESA / Unión Europea (Copernicus), distribuido en AWS Open Data |
+| URL | https://registry.opendata.aws/copernicus-dem/ |
+| Términos | https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM |
+| Uso en el proyecto | Recorte por región del DSM (~30 m) publicado como `dem/cop-glo30-<region>.tif` y muestreado en el navegador (ficha del punto). |
+| Licencia | GLO-30 Public — uso libre para el público general bajo la licencia Copernicus/ESA (ver terms_url); exige aviso de fuente |
+| Atribución | Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. |
+| Restricciones | Es un DSM: incluye edificios y vegetación; no es cota de piso. Datum vertical EGM2008, no el cero de escala de las estaciones. Solo bbox dentro de una tesela de 1°. |
+| Correcciones | No aplica. |
+
+### 5. OpenFreeMap (mapa base)
+
+| Campo | Valor |
+|---|---|
+| Organismo | OpenFreeMap / contribuyentes de OpenStreetMap |
+| URL | https://openfreemap.org/ |
+| Términos | https://www.openstreetmap.org/copyright |
+| Uso en el proyecto | Teselas vectoriales del mapa base, consumidas desde el navegador. Solo mapa base; no se derivan datos hidrológicos de él. |
+| Licencia | ODbL 1.0 (datos © OpenStreetMap contributors) |
+| Atribución | © OpenStreetMap contributors |
+| Restricciones | ODbL: atribución visible en el mapa y, si se redistribuye una base de datos derivada, compartir bajo ODbL. |
+
+### 6. Nominatim (geocodificación)
+
+| Campo | Valor |
+|---|---|
+| Organismo | OpenStreetMap Foundation |
+| URL | https://nominatim.openstreetmap.org/ |
+| Términos | https://operations.osmfoundation.org/policies/nominatim/ |
+| Uso en el proyecto | Búsqueda manual puntual de direcciones desde el navegador, cuando el usuario la pide. Máximo 1 solicitud/s, sin autocompletado, con caché. |
+| Licencia | ODbL 1.0 (datos © OpenStreetMap contributors) |
+| Atribución | © OpenStreetMap contributors |
+| Restricciones | Servicio público sin garantías. Las coordenadas, DMS, URL de Google Maps y Plus Codes se resuelven sin red. |
+
+### 7. SIAP — INE (Sistema de Indicadores Ambientales del Paraguay)
+
+| Campo | Valor |
+|---|---|
+| Organismo | Instituto Nacional de Estadística (INE) – SIAP |
+| URL | https://siaparaguay.ine.gov.py/indicadors/detalle/43 |
+| Uso en el proyecto | **Planificada, no se usa en 0.1.** Se usó solo como contraste de máximos mensuales 2015–2023 para Asunción (ver anuarios.md). |
+| Licencia | desconocida — pendiente de verificación |
+| Atribución | Instituto Nacional de Estadística (INE), Paraguay |
+| Restricciones | Mecanismo de descarga (generado por JavaScript) y licencia sin verificar. |
+
+## Correcciones y evidencia
+
+- Toda corrección de un valor publicado queda en `corrections/{station_id}.json` con motivo, evidencia (título y URL), quién y cuándo la decidió. El valor corregido figura con `quality: "estimated"` y `raw_value` con el texto original de la fuente.
+- Ninguna corrección se hace sin evidencia documentada.
+
+## Cómo reportar un problema de licencia
+
+Si detectás que una atribución o licencia de esta lista es incorrecta, abrí un issue (sin datos sensibles) o seguí [SECURITY.md](SECURITY.md) si el tema es sensible.
