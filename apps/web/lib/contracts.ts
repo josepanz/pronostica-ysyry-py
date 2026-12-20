@@ -397,12 +397,22 @@ export interface TrendBandRow {
   p50: number;
   p90: number;
 }
+export interface TrendDamped {
+  window: number;
+  phi: number;
+  select_horizon: number;
+  phis_tested: number[];
+  mae_by_phi: Record<string, number>;
+  bands: TrendBandRow[];
+}
 export interface TrendError {
   station_id: string;
   method: string;
   training: { from: string; to: string; observations: number; max_level_m: number; source: string };
   horizons: number[];
   windows: { '3': TrendBandRow[]; '7': TrendBandRow[] };
+  /** Opcional: tendencia amortiguada (nivel_h = último + pendiente · Σ φ^i). */
+  damped?: TrendDamped;
   warnings: string[];
   generated_at: string;
 }

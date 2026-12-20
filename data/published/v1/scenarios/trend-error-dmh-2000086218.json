@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086218",
-  "method": "Regresión lineal por mínimos cuadrados sobre los últimos w días consecutivos (w=3 y w=7), extrapolada h días; error = observado − extrapolado. Cuantiles empíricos p10/p50/p90 por (w, h) sobre todos los días de entrenamiento con ventana y objetivo completos. El ancho p10..p90 se fuerza no decreciente con h.",
+  "method": "Regresión lineal por mínimos cuadrados sobre los últimos w días consecutivos (w=3 y w=7), extrapolada h días; error = observado − extrapolado. Cuantiles empíricos p10/p50/p90 por (w, h) sobre todos los días de entrenamiento con ventana y objetivo completos. El ancho p10..p90 se fuerza no decreciente con h. Bloque `damped`: tendencia amortiguada (φ elegido por menor MAE a 7 días en el mismo backtest).",
   "training": {
     "from": "2021-01-01",
     "to": "2025-12-31",
@@ -226,10 +226,129 @@
       }
     ]
   },
+  "damped": {
+    "window": 7,
+    "phi": 0.9,
+    "select_horizon": 7,
+    "phis_tested": [
+      0.5,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "mae_by_phi": {
+      "0.5": 0.2322,
+      "0.7": 0.212,
+      "0.8": 0.202,
+      "0.9": 0.2008,
+      "1.0": 0.2279
+    },
+    "bands": [
+      {
+        "h": 1,
+        "n": 1819,
+        "p10": -0.047,
+        "p50": -0.002,
+        "p90": 0.045
+      },
+      {
+        "h": 2,
+        "n": 1818,
+        "p10": -0.087,
+        "p50": -0.004,
+        "p90": 0.086
+      },
+      {
+        "h": 3,
+        "n": 1817,
+        "p10": -0.126,
+        "p50": -0.004,
+        "p90": 0.129
+      },
+      {
+        "h": 4,
+        "n": 1816,
+        "p10": -0.168,
+        "p50": -0.005,
+        "p90": 0.177
+      },
+      {
+        "h": 5,
+        "n": 1815,
+        "p10": -0.2,
+        "p50": -0.007,
+        "p90": 0.223
+      },
+      {
+        "h": 6,
+        "n": 1814,
+        "p10": -0.24,
+        "p50": -0.008,
+        "p90": 0.267
+      },
+      {
+        "h": 7,
+        "n": 1813,
+        "p10": -0.278,
+        "p50": -0.007,
+        "p90": 0.306
+      },
+      {
+        "h": 8,
+        "n": 1812,
+        "p10": -0.318,
+        "p50": -0.007,
+        "p90": 0.358
+      },
+      {
+        "h": 9,
+        "n": 1811,
+        "p10": -0.364,
+        "p50": -0.009,
+        "p90": 0.408
+      },
+      {
+        "h": 10,
+        "n": 1810,
+        "p10": -0.407,
+        "p50": -0.014,
+        "p90": 0.452
+      },
+      {
+        "h": 11,
+        "n": 1809,
+        "p10": -0.435,
+        "p50": -0.014,
+        "p90": 0.501
+      },
+      {
+        "h": 12,
+        "n": 1808,
+        "p10": -0.478,
+        "p50": -0.015,
+        "p90": 0.549
+      },
+      {
+        "h": 13,
+        "n": 1807,
+        "p10": -0.52,
+        "p50": -0.021,
+        "p90": 0.581
+      },
+      {
+        "h": 14,
+        "n": 1806,
+        "p10": -0.545,
+        "p50": -0.028,
+        "p90": 0.628
+      }
+    ]
+  },
   "warnings": [
     "Extrapolación de tendencia: el río puede frenar o acelerar; no es un modelo hidrológico.",
     "El entrenamiento (2021–2025) no incluye niveles tan altos como los actuales; la banda puede subestimar la incertidumbre.",
     "Los errores se calculan sobre toda la serie sin distinguir estación del año ni si el río sube o baja."
   ],
-  "generated_at": "2026-12-20T19:37:23Z"
+  "generated_at": "2026-12-20T22:05:37Z"
 }

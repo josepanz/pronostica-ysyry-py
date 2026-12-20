@@ -18,6 +18,7 @@ import {
   nearestReference,
   nextDays,
   riverForDate,
+  worstCaseRiver,
   riverSentence,
   shortDate,
   type PlaceAnswer,
@@ -93,6 +94,7 @@ function Loaded({ data }: { data: ScenarioData }) {
   const [saveName, setSaveName] = useState('');
   const [toast, setToast] = useState<string | null>(null);
   const [geoBusy, setGeoBusy] = useState(false);
+  const [worst, setWorst] = useState(false);
 
   const offset = diffDays(today, date);
   const beyond = offset > HORIZON;
@@ -195,6 +197,7 @@ function Loaded({ data }: { data: ScenarioData }) {
   }, [days, today, obs, presets, trend]);
   const river: RiverForDate = riverBy.get(date) ?? riverForDate({ date, today, observations: obs, presets, trend });
   const last = obs[obs.length - 1] ?? null;
+  const worstRiver = useMemo(() => (worst ? worstCaseRiver({ date, today, observations: obs, presets, trend }) : null), [worst, date, today, obs, presets, trend]);
 
   const answerFor = useCallback(
     (e: Entry, r: RiverForDate): PlaceAnswer => {
@@ -389,7 +392,8 @@ function Loaded({ data }: { data: ScenarioData }) {
                 {refText && <p>{refText}</p>}
                 <p className="muted">Dato: {river.sourceText}.</p>
                 {river.cautions.map((c) => <p key={c} className="msg msg-warn">{c}</p>)}
-                {river.source === 'tendencia' && river.daysAhead > 7 && <p className="muted">Cuanto más lejos la fecha, menos confiable es la estimación.</p>}
+                {river.assumption && <p className="msg msg-info">{river.assumption}</p>}
+                {river.daysAhead > 7 && <p className="muted">Cuanto más lejos la fecha, menos confiable es la estimación.</p>}
               </>
             ) : (
               <>
@@ -429,6 +433,29 @@ function Loaded({ data }: { data: ScenarioData }) {
               </article>
             );
           })}
+        </div>
+        <div className="worst">
+          <label className="worst-toggle">
+            <input type="checkbox" checked={worst} onChange={(e) => setWorst(e.target.checked)} /> ¿Y si sigue subiendo al ritmo de la última semana?
+          </label>
+          {worst && worstRiver && (
+            <div className="worst-box" aria-live="polite">
+              <p><strong>Peor caso (poco probable, solo para prepararte):</strong></p>
+              {worstRiver.ok ? (
+                <>
+                  <p>{riverSentence(date, worstRiver.level, last, today)}</p>
+                  {worstRiver.cautions.map((c) => <p key={c} className="msg msg-warn">{c}</p>)}
+                  <ul>
+                    {answers.map(({ e }) => {
+                      const a = answerFor(e, worstRiver);
+                      return <li key={e.id}><strong>{e.name}:</strong> {a.tone === 'unknown' ? a.detail : TONE_TITLE[a.tone]}</li>;
+                    })}
+                  </ul>
+                </>
+              ) : <p>{worstRiver.reason}</p>}
+              <p className="muted">La respuesta de arriba no usa este escenario.</p>
+            </div>
+          )}
         </div>
         <p className="msg msg-info" role="note">
           <IconCloudRain className="note-icon" /> {NOT_ONLY_RIVER}{' '}

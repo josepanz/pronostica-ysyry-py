@@ -511,6 +511,17 @@ export const trendErrorSchema: z.ZodType<TrendError> = z
       .strict(),
     horizons: z.array(z.number().int().min(1)),
     windows: z.object({ '3': z.array(trendRow), '7': z.array(trendRow) }).strict(),
+    damped: z
+      .object({
+        window: z.number().int(),
+        phi: z.number().min(0).max(1),
+        select_horizon: z.number().int().min(1),
+        phis_tested: z.array(z.number()),
+        mae_by_phi: z.record(z.string(), z.number()),
+        bands: z.array(trendRow),
+      })
+      .strict()
+      .optional(),
     warnings: z.array(z.string()),
     generated_at: dateTime,
   })

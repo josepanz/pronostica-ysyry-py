@@ -4,10 +4,10 @@
  * Solo agrega (a) la elección de fuente por fecha, (b) un margen de seguridad para el «verde»,
  * (c) textos, referencias históricas y equivalencias cotidianas.
  */
-import type { ScenarioGauge, ScenarioPreset, TrendError } from '../contracts';
+import type { ScenarioGauge, ScenarioPreset, TrendBandRow, TrendError } from '../contracts';
 import { estimateLevel } from '../scenarios/estimate';
 import { classifyConnect, connectMargin, waterBand, type LevelEstimate, type WaterBand } from '../scenarios/model';
-import { MAX_HORIZON_DAYS, addDays, diffDays, type Obs } from '../scenarios/trend';
+import { MAX_HORIZON_DAYS, addDays, diffDays, trendProjection, type Obs } from '../scenarios/trend';
 
 /** Para el «verde» el terreno debe quedar al menos esto (m) por encima de la zona «posible». */
 export const SAFETY_MARGIN_M = 1.0;
@@ -51,54 +51,138 @@ export interface RiverInput {
   observations: readonly Obs[];
   presets: readonly ScenarioPreset[];
   trend: TrendError | null;
-  windowDays?: 3 | 7;
 }
+
+export type RiverSource = 'observado' | 'dmh' | 'dmh-sostenido' | 'amortiguada' | 'lineal';
 
 export type RiverForDate =
   | {
       ok: true;
-      source: 'dmh' | 'tendencia';
+      source: RiverSource;
       level: LevelEstimate;
       /** Texto corto de la fuente, para mostrar a la gente. */
       sourceText: string;
-      /** Avisos propios de esta estimación (p. ej. nivel fuera de lo visto). */
+      /** Aclaración del supuesto usado (se muestra bajo el dato). */
+      assumption: string | null;
+      /** Avisos propios de esta estimación. */
       cautions: string[];
       daysAhead: number;
     }
   | { ok: false; kind: 'horizon' | 'insufficient'; reason: string };
 
-/** DMH si su pronóstico cubre ese día; si no, tendencia de los últimos 7 días con su banda; más allá de 14 días: nada. */
+const NO_HORIZON = 'Más allá de 2 semanas nadie puede estimarlo con datos; ni nosotros ni el pronóstico oficial.';
+
+const bandAt = (rows: readonly TrendBandRow[] | undefined, h: number): TrendBandRow | null => rows?.find((r) => r.h === h) ?? null;
+
+/** Pronóstico oficial DMH vigente (no vencido), si hay. */
+function activeDmh(presets: readonly ScenarioPreset[], today: string): ScenarioPreset | null {
+  const p = presets.find((x) => x.kind === 'projection' && x.target_date);
+  return p?.target_date && diffDays(today, p.target_date) >= 0 ? p : null;
+}
+
+/**
+ * Regla de proyección ciudadana (más prudente que la tendencia lineal, que exagera a 2 semanas):
+ * 1. hoy: nivel observado.
+ * 2. hasta la fecha del pronóstico oficial DMH: interpolación lineal observado → DMH; banda 0 → p10/p90 del backtest
+ *    (sin superar el rango de la DMH si lo trae).
+ * 3. después de esa fecha: el último valor DMH se mantiene; la banda se ensancha con p10/p90 a h = días desde esa fecha.
+ * 4. sin DMH vigente: tendencia de 7 días amortiguada (φ elegido por backtest 2021–2025).
+ * El «peor caso» (tendencia lineal) va aparte en `worstCaseRiver` y nunca alimenta la respuesta principal.
+ */
 export function riverForDate(i: RiverInput): RiverForDate {
   const daysAhead = diffDays(i.today, i.date);
-  if (daysAhead > MAX_HORIZON_DAYS) {
-    return { ok: false, kind: 'horizon', reason: 'Más allá de 2 semanas nadie puede estimarlo con datos; ni nosotros ni el pronóstico oficial.' };
+  if (daysAhead > MAX_HORIZON_DAYS) return { ok: false, kind: 'horizon', reason: NO_HORIZON };
+  const last = i.observations[i.observations.length - 1];
+  if (!last) return { ok: false, kind: 'insufficient', reason: 'No hay lecturas publicadas del río.' };
+  if (diffDays(last.date, i.date) < 0) return { ok: false, kind: 'insufficient', reason: 'La fecha es anterior a la última lectura.' };
+  if (i.date === last.date) {
+    return { ok: true, source: 'observado', level: { central: last.value, low: last.value, high: last.value }, sourceText: `Lectura observada del ${dayMonth(last.date)}`, assumption: null, cautions: [], daysAhead };
   }
-  const base = { date: i.date, today: i.today, windowDays: i.windowDays ?? 7, manualLevel: null, presetId: null, observations: i.observations, presets: i.presets, trend: i.trend } as const;
-  const dmh = estimateLevel({ ...base, source: 'dmh' });
-  if (dmh.ok) {
-    const p = i.presets.find((x) => x.kind === 'projection' && x.target_date === i.date);
-    const issued = p?.issued_on ? ` (emitido el ${dayMonth(p.issued_on)})` : '';
-    return { ok: true, source: 'dmh', level: dmh.level, sourceText: `Pronóstico oficial de la DMH${issued}`, cautions: [], daysAhead };
+  const h = diffDays(last.date, i.date);
+  const w7 = i.trend?.windows['7'];
+  const dmh = activeDmh(i.presets, i.today);
+
+  if (dmh?.target_date) {
+    const [rlo, rhi] = dmh.range_m ?? [dmh.level_m, dmh.level_m];
+    const total = diffDays(last.date, dmh.target_date);
+    const issued = dmh.issued_on ? ` (emitido el ${dayMonth(dmh.issued_on)})` : '';
+    const rangeNote = dmh.range_m && dmh.range_verified === false ? 'El rango del pronóstico oficial lo informó la coordinación del proyecto y no figura en la nota consultada.' : null;
+    if (i.date === dmh.target_date) {
+      return { ok: true, source: 'dmh', level: { central: dmh.level_m, low: rlo, high: rhi }, sourceText: `Según el pronóstico oficial de la DMH${issued}`, assumption: rangeNote, cautions: [], daysAhead };
+    }
+    if (total > 0 && diffDays(i.date, dmh.target_date) > 0) {
+      const f = h / total;
+      const central = last.value + f * (dmh.level_m - last.value);
+      const row = bandAt(w7, h);
+      if (!row) return { ok: false, kind: 'insufficient', reason: `Sin banda de error calculada para ${h} días.` };
+      // La banda no supera la incertidumbre propia de la DMH.
+      const low = central + Math.max(row.p10, rlo - dmh.level_m);
+      const high = central + Math.min(row.p90, rhi - dmh.level_m);
+      return { ok: true, source: 'dmh', level: { central, low, high }, sourceText: `Según el pronóstico oficial de la DMH${issued}: se acerca de la lectura de hoy a ${meters(dmh.level_m)} m el ${dayMonth(dmh.target_date)}`, assumption: rangeNote, cautions: [], daysAhead };
+    }
+    // Después del horizonte de la DMH: el último valor oficial se mantiene.
+    const hh = diffDays(dmh.target_date, i.date);
+    const row = bandAt(w7, hh);
+    if (!row) return { ok: false, kind: 'insufficient', reason: `Sin banda de error calculada para ${hh} días.` };
+    return {
+      ok: true,
+      source: 'dmh-sostenido',
+      level: { central: dmh.level_m, low: rlo + row.p10, high: rhi + row.p90 },
+      sourceText: `Estimación propia (no oficial) a partir del último pronóstico de la DMH (${dayMonth(dmh.target_date)}, ${meters(dmh.level_m)} m)`,
+      assumption: `Después del ${dayMonth(dmh.target_date)} no hay pronóstico oficial: suponemos que el río se mantiene cerca de ese nivel. Podría seguir subiendo o empezar a bajar.${rangeNote ? ` ${rangeNote}` : ''}`,
+      cautions: [],
+      daysAhead,
+    };
   }
-  const tr = estimateLevel({ ...base, source: 'tendencia' });
-  if (!tr.ok) return { ok: false, kind: 'insufficient', reason: tr.reason };
-  const cautions: string[] = [];
-  const record = i.presets.filter((p) => p.kind === 'observed_peak').reduce((a, p) => Math.max(a, p.level_m), 0);
-  if (daysAhead === 0) {
-    // Hoy es un dato observado: no hay extrapolación que advertir.
-  } else if (record > 0 && tr.level.high > record) {
-    cautions.push(`La tendencia llegaría a niveles más altos que la gran crecida de 1983 (${meters(record)} m). Una tendencia así de fuerte suele frenarse: tomalo con mucha cautela.`);
-  } else if (i.trend && tr.level.central > i.trend.training.max_level_m) {
-    cautions.push('Este nivel es más alto que todo lo que vio el cálculo de errores (datos 2021–2025): la incertidumbre real puede ser mayor que la banda.');
+
+  // Sin pronóstico oficial vigente: tendencia de 7 días amortiguada.
+  const tr = i.trend ? trendProjection(i.observations, 7, i.date, i.trend) : null;
+  if (!tr || !tr.ok) return { ok: false, kind: 'insufficient', reason: tr && !tr.ok ? tr.reason : 'Falta el archivo de error de la tendencia (backtest).' };
+  const d = i.trend?.damped;
+  const row = bandAt(d?.bands, h);
+  if (!d || !row) {
+    // Contrato viejo sin bloque amortiguado: se cae a la recta, avisando.
+    const lin = linearRiver(i);
+    return lin.ok ? { ...lin, cautions: [...lin.cautions, 'No hay cálculo de tendencia amortiguada publicado: se usa la recta, que puede exagerar.'] } : lin;
   }
+  let sum = 0;
+  for (let k = 1; k <= h; k++) sum += d.phi ** k;
+  const central = last.value + tr.slopePerDay * sum;
   return {
     ok: true,
-    source: 'tendencia',
-    level: tr.level,
-    sourceText: `Estimación propia (no oficial): tendencia de los últimos ${base.windowDays} días`,
-    cautions,
+    source: 'amortiguada',
+    level: { central, low: central + row.p10, high: central + row.p90 },
+    sourceText: 'Estimación propia (no oficial): tendencia de los últimos 7 días, que se va frenando',
+    assumption: `No hay pronóstico oficial vigente para esa fecha: suponemos que el ritmo de subida o bajada actual se va frenando (factor ${String(d.phi).replace('.', ',')}, elegido con datos 2021–2025).`,
+    cautions: [],
     daysAhead,
   };
+}
+
+function linearRiver(i: RiverInput): RiverForDate {
+  const daysAhead = diffDays(i.today, i.date);
+  const est = estimateLevel({ source: 'tendencia', date: i.date, today: i.today, windowDays: 7, manualLevel: null, presetId: null, observations: i.observations, presets: i.presets, trend: i.trend });
+  if (!est.ok) return { ok: false, kind: 'insufficient', reason: est.reason };
+  return { ok: true, source: 'lineal', level: est.level, sourceText: 'Tendencia lineal de los últimos 7 días (peor caso)', assumption: null, cautions: [], daysAhead };
+}
+
+/**
+ * «Peor caso»: la recta de los últimos 7 días sin freno. Solo para el interruptor secundario;
+ * la respuesta principal (verde/amarillo/rojo) nunca lo usa.
+ */
+export function worstCaseRiver(i: RiverInput): RiverForDate {
+  const daysAhead = diffDays(i.today, i.date);
+  if (daysAhead > MAX_HORIZON_DAYS) return { ok: false, kind: 'horizon', reason: NO_HORIZON };
+  const r = linearRiver(i);
+  if (!r.ok) return r;
+  const record = i.presets.filter((p) => p.kind === 'observed_peak').reduce((a, p) => Math.max(a, p.level_m), 0);
+  const cautions: string[] = [];
+  if (record > 0 && r.level.high > record) {
+    cautions.push(`Supera la gran crecida de 1983 (${meters(record)} m). Es poco probable pero posible.`);
+  } else if (i.trend && r.level.central > i.trend.training.max_level_m) {
+    cautions.push('Es más alto que todo lo que vio el cálculo de errores (datos 2021–2025): la incertidumbre real puede ser mayor.');
+  }
+  return { ...r, cautions };
 }
 
 /* ---------- Respuesta por lugar ---------- */

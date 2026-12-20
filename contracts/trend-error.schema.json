@@ -8,5 +8,8 @@
 "windows":{"type":"object","required":["3","7"],"additionalProperties":false,
  "patternProperties":{"^(3|7)$":{"type":"array","items":{"type":"object","required":["h","n","p10","p50","p90"],"additionalProperties":false,
   "properties":{"h":{"type":"integer","minimum":1},"n":{"type":"integer","minimum":1},"p10":{"type":"number"},"p50":{"type":"number"},"p90":{"type":"number"}}}}}},
+"damped":{"type":"object","description":"Opcional. Tendencia amortiguada: nivel_h = último + pendiente(ventana) · Σ φ^i. φ elegido por menor MAE a select_horizon días.","required":["window","phi","select_horizon","phis_tested","mae_by_phi","bands"],"additionalProperties":false,
+ "properties":{"window":{"type":"integer"},"phi":{"type":"number","minimum":0,"maximum":1},"select_horizon":{"type":"integer","minimum":1},"phis_tested":{"type":"array","items":{"type":"number"}},"mae_by_phi":{"type":"object","additionalProperties":{"type":"number"}},
+  "bands":{"type":"array","items":{"type":"object","required":["h","n","p10","p50","p90"],"additionalProperties":false,"properties":{"h":{"type":"integer","minimum":1},"n":{"type":"integer","minimum":1},"p10":{"type":"number"},"p50":{"type":"number"},"p90":{"type":"number"}}}}}},
 "warnings":{"type":"array","items":{"type":"string"}},
 "generated_at":{"type":"string","format":"date-time"}}}

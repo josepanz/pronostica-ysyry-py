@@ -13,6 +13,7 @@ import {
   nearestReference,
   riverForDate,
   riverSentence,
+  worstCaseRiver,
 } from '@/lib/citizen/simple';
 import { parseCitizenQuery, serializeCitizenQuery } from '@/lib/citizen/url';
 
@@ -32,58 +33,107 @@ const presets: ScenarioPreset[] = [
 const rows = (w: number): TrendBandRow[] => Array.from({ length: 14 }, (_, k) => ({ h: k + 1, n: 100, p10: -0.05 * (k + 1) * w, p50: 0, p90: 0.05 * (k + 1) * w }));
 const trend: TrendError = {
   station_id: 'x', method: 'm', training: { from: '2021-01-01', to: '2025-12-31', observations: 1826, max_level_m: 5.35 },
-  horizons: [], windows: { '3': rows(1), '7': rows(1) }, warnings: [], generated_at: 'x',
+  horizons: [], windows: { '3': rows(1), '7': rows(1) }, damped: { window: 7, phi: 0.8, select_horizon: 7, phis_tested: [0.5, 0.7, 0.8, 0.9, 1], mae_by_phi: {}, bands: rows(0.8) }, warnings: [], generated_at: 'x',
 } as unknown as TrendError;
 const TODAY = '2026-12-20';
 // Subida de 0,2 m por día hasta hoy (8,0 m).
 const obs = Array.from({ length: 10 }, (_, k) => ({ date: addDays(TODAY, k - 9), value: Math.round((6.2 + 0.2 * k) * 100) / 100 }));
 const base = { today: TODAY, observations: obs, presets, trend };
 
-describe('fuente del nivel según la fecha', () => {
-  it('usa el pronóstico oficial DMH el día que cubre', () => {
-    const r = riverForDate({ ...base, date: '2026-12-24' });
-    expect(r.ok && r.source).toBe('dmh');
-    if (r.ok) {
-      expect(r.level).toEqual({ central: 8.75, low: 8.39, high: 9.12 });
-      expect(r.sourceText).toContain('17 de diciembre');
-    }
+describe('proyección ciudadana por tramos', () => {
+  const noDmh = presets.filter((p) => p.kind !== 'projection');
+  const lvl = (d: string, o: Partial<typeof base> = {}) => {
+    const r = riverForDate({ ...base, ...o, date: d });
+    if (!r.ok) throw new Error(r.reason);
+    return r;
+  };
+  it('tramo 1 — hoy: el nivel observado, sin banda', () => {
+    const r = lvl(TODAY);
+    expect(r.source).toBe('observado');
+    expect(r.level).toEqual({ central: 8, low: 8, high: 8 });
   });
-  it('usa tendencia con banda los demás días dentro de 14 días', () => {
-    const r = riverForDate({ ...base, date: '2026-12-27' });
-    expect(r.ok && r.source).toBe('tendencia');
-    if (r.ok) {
-      expect(r.level.central).toBeCloseTo(8.0 + 0.2 * 7, 6);
-      expect(r.level.low).toBeLessThan(r.level.central);
-      expect(r.level.high).toBeGreaterThan(r.level.central);
-    }
+  it('tramo 2 — hasta la fecha DMH: interpolación lineal observado → DMH, rotulada como DMH', () => {
+    const r = lvl('2026-12-22'); // mitad del camino entre 8,00 y 8,75
+    expect(r.source).toBe('dmh');
+    expect(r.level.central).toBeCloseTo(8.375, 6);
+    expect(r.sourceText).toContain('pronóstico oficial de la DMH');
+    expect(lvl('2026-12-21').level.central).toBeCloseTo(8.1875, 6);
   });
-  it('la banda se ensancha con los días', () => {
-    const w = (d: string) => { const r = riverForDate({ ...base, date: d }); return r.ok ? r.level.high - r.level.low : NaN; };
-    expect(w('2026-12-30')).toBeGreaterThan(w('2026-12-22'));
+  it('tramo 2 — la banda nace en 0, crece con los días y no supera el rango de la DMH', () => {
+    const w = (d: string) => { const r = lvl(d); return r.level.high - r.level.low; };
+    expect(w('2026-12-21')).toBeLessThan(w('2026-12-23'));
+    expect(lvl('2026-12-22').level.low).toBeCloseTo(8.375 - 0.1, 6); // p10 de h=2
+    // rango de la DMH más angosto que el backtest → manda la DMH
+    const estrecho = presets.map((p) => (p.kind === 'projection' ? { ...p, range_m: [8.7, 8.8] as [number, number] } : p));
+    const r = lvl('2026-12-22', { presets: estrecho });
+    expect(r.level.low).toBeCloseTo(8.375 - 0.05, 6);
+    expect(r.level.high).toBeCloseTo(8.375 + 0.05, 6);
   });
-  it('hoy: nivel observado (sin banda)', () => {
-    const r = riverForDate({ ...base, date: TODAY });
-    expect(r.ok && r.level).toEqual({ central: 8, low: 8, high: 8 });
+  it('el día del pronóstico oficial: valor y rango de la DMH', () => {
+    const r = lvl('2026-12-24');
+    expect(r.level).toEqual({ central: 8.75, low: 8.39, high: 9.12 });
+    expect(r.sourceText).toContain('17 de diciembre');
+  });
+  it('tramo 3 — después de la DMH: se mantiene el último valor y la banda se ensancha con h desde esa fecha', () => {
+    const a = lvl('2026-12-25');
+    const b = lvl('2027-01-03'); // h = 10
+    expect(a.source).toBe('dmh-sostenido');
+    expect(a.level.central).toBe(8.75);
+    expect(b.level.central).toBe(8.75);
+    expect(a.level.low).toBeCloseTo(8.39 - 0.05, 6);
+    expect(b.level.high).toBeCloseTo(9.12 + 0.5, 6);
+    expect(b.level.high - b.level.low).toBeGreaterThan(a.level.high - a.level.low);
+    expect(a.assumption).toContain('Después del 24 de diciembre no hay pronóstico oficial');
+    expect(a.assumption).toContain('se mantiene cerca de ese nivel');
+  });
+  it('tramo 4 — sin DMH vigente: tendencia de 7 días amortiguada (φ del backtest)', () => {
+    const r = lvl('2026-12-27', { presets: noDmh });
+    expect(r.source).toBe('amortiguada');
+    const sum = [1, 2, 3, 4, 5, 6, 7].reduce((a, k) => a + 0.8 ** k, 0);
+    expect(r.level.central).toBeCloseTo(8 + 0.2 * sum, 6);
+    expect(r.level.low).toBeCloseTo(r.level.central - 0.28, 6);
+    expect(r.assumption).toContain('se va frenando');
+    // mucho menos que la recta (9,4)
+    expect(r.level.central).toBeLessThan(8.7);
+  });
+  it('DMH vencida cuenta como ausente', () => {
+    const vencida = presets.map((p) => (p.kind === 'projection' ? { ...p, target_date: '2026-12-19' } : p));
+    expect(lvl('2026-12-25', { presets: vencida }).source).toBe('amortiguada');
+  });
+  it('sin bloque amortiguado en el contrato: cae a la recta y avisa', () => {
+    const viejo = { ...trend, damped: undefined } as TrendError;
+    const r = lvl('2026-12-27', { presets: noDmh, trend: viejo });
+    expect(r.source).toBe('lineal');
+    expect(r.cautions.join(' ')).toContain('amortiguada');
   });
   it('fuera de horizonte (más de 14 días): sin estimación y lo dice', () => {
     const r = riverForDate({ ...base, date: '2027-01-05' });
-    expect(r.ok).toBe(false);
-    if (!r.ok) {
-      expect(r.kind).toBe('horizon');
-      expect(r.reason).toContain('Más allá de 2 semanas');
-    }
-  });
-  it('el día 14 todavía se estima', () => {
+    expect(!r.ok && r.kind).toBe('horizon');
+    if (!r.ok) expect(r.reason).toContain('Más allá de 2 semanas');
     expect(riverForDate({ ...base, date: '2027-01-03' }).ok).toBe(true);
     expect(riverForDate({ ...base, date: '2027-01-04' }).ok).toBe(false);
   });
-  it('sin datos de tendencia: datos insuficientes', () => {
-    const r = riverForDate({ ...base, trend: null, date: '2026-12-27' });
+  it('sin datos de tendencia ni DMH: datos insuficientes', () => {
+    const r = riverForDate({ ...base, presets: noDmh, trend: null, date: '2026-12-27' });
     expect(!r.ok && r.kind).toBe('insufficient');
   });
-  it('avisa si la tendencia supera la gran crecida de 1983', () => {
-    const r = riverForDate({ ...base, date: '2027-01-03' }); // 8,0 + 2,8 = 10,8 m
-    expect(r.ok && r.cautions.length).toBeGreaterThan(0);
+  it('peor caso: recta de 7 días con advertencia de 1983, y la principal nunca lo usa', () => {
+    const w = worstCaseRiver({ ...base, date: '2027-01-03' }); // 8,0 + 0,2·14 = 10,8
+    expect(w.ok && w.source).toBe('lineal');
+    if (w.ok) {
+      expect(w.level.central).toBeCloseTo(10.8, 6);
+      expect(w.cautions.join(' ')).toContain('poco probable pero posible');
+    }
+    const main = lvl('2027-01-03');
+    expect(main.source).not.toBe('lineal');
+    expect(main.level.high).toBeLessThan(10);
+    expect(worstCaseRiver({ ...base, date: '2027-02-01' }).ok).toBe(false);
+  });
+  it('en cualquier tramo la vista nunca supera 1983 con los datos de hoy', () => {
+    for (let k = 0; k <= 14; k++) {
+      const r = lvl(addDays(TODAY, k));
+      expect(r.level.central).toBeLessThan(9.01);
+    }
   });
 });
 

@@ -8,6 +8,7 @@ Versión 0.1 en curso.
 
 ### Added
 
+- Vista ciudadana `/me-llega-el-agua`: proyección prudente por tramos (observado → DMH → DMH sostenido → tendencia amortiguada) con «peor caso» opcional; `trend-error` incorpora el bloque opcional `damped` (φ = 0,9 por backtest).
 - Lluvia: migración de CHIRPS v2.0 a v3.0 (`final/rnl`, 2021-01-01 → 2026-11-30, 2160 días sin huecos) y serie preliminar aparte (`rain/*.prelim.json`); comparación v2/v3 en `docs/methodology/rain.md`.
 - Base: migración `0002` (lluvia, capas hidrográficas, evaluación de modelos) y RPC `nearest_water`; `db sync` carga los artefactos nuevos.
 - Base del repositorio: plan de implementación, decisiones de arquitectura (ADR-009 a ADR-014), contratos de datos v1 (JSON Schema 2020-12) y licencia AGPL-3.0 (`e5250a8`).

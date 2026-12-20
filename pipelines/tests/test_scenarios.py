@@ -157,3 +157,31 @@ def test_trend_publicado_cumple_contrato():
     m = json.loads(p.read_text("utf-8"))
     validate("trend-error", m)
     assert len(m["windows"]["7"]) == 14
+    assert m["damped"]["phi"] in m["damped"]["phis_tested"]
+    assert len(m["damped"]["bands"]) == 14
+    assert m["damped"]["mae_by_phi"][str(m["damped"]["phi"])] == min(m["damped"]["mae_by_phi"].values())
+
+
+def test_amortiguada_factor_y_eleccion_de_phi():
+    from datetime import date, timedelta
+
+    from pronostica_pipelines.scenarios.trend import (
+        DAMPED_PHIS,
+        backtest_damped,
+        damped_block,
+        damped_factor,
+    )
+
+    assert damped_factor(3, 1.0) == pytest.approx(3.0)
+    assert damped_factor(2, 0.5) == pytest.approx(0.75)
+    d0 = date(2021, 1, 1)
+    # Serie lineal: la recta sin freno (φ=1) es exacta → error 0 y φ=1 gana.
+    lineal = {d0 + timedelta(days=i): 0.1 * i for i in range(200)}
+    assert all(abs(e) < 1e-9 for es in backtest_damped(lineal, 1.0, max_h=5).values() for e in es)
+    assert damped_block(lineal)["phi"] == 1.0
+    # Serie que se frena (saturación): un φ menor que 1 gana.
+    osc = {d0 + timedelta(days=i): 3 * np.sin(i / 6) for i in range(500)}
+    blk = damped_block(osc)
+    assert blk["phi"] < 1.0 and blk["phi"] in DAMPED_PHIS
+    assert blk["mae_by_phi"][str(blk["phi"])] == min(blk["mae_by_phi"].values())
+    assert len(blk["bands"]) == 14
