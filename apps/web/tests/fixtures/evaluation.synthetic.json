@@ -1,0 +1,359 @@
+{
+ "station_id": "test-0001",
+ "generated_at": "2026-01-01T00:00:00Z",
+ "code_version": "0.0.0-synthetic",
+ "data_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+ "protocol": {
+  "horizons_days": [
+   1,
+   2
+  ],
+  "origin_scheme": "SINTÉTICO: reentrenamiento mensual.",
+  "backtest_period": {
+   "start": "2023-01-01",
+   "end": "2024-12-31"
+  },
+  "min_train_days": 600,
+  "validation_days": 180,
+  "interval": {
+   "lower_quantile": 0.1,
+   "upper_quantile": 0.9,
+   "nominal_coverage": 0.8,
+   "residual_source": "sintético"
+  },
+  "flood_threshold": {
+   "quantile": 0.9,
+   "computed_on": "observaciones del train",
+   "applied_to": "nivel en el origen"
+  },
+  "skill_reference": "MASE sintético",
+  "bias_sign": "pronóstico − observado",
+  "seed": 1,
+  "libraries": {
+   "numpy": "0"
+  },
+  "data_cutoff": "2025-12-31",
+  "notes": [
+   "synthetic: true"
+  ]
+ },
+ "models": [
+  {
+   "id": "persistence",
+   "params": {}
+  },
+  {
+   "id": "ar",
+   "params": {
+    "candidates": [
+     {
+      "p": 1
+     }
+    ]
+   }
+  }
+ ],
+ "metrics": [
+  {
+   "period": "backtest",
+   "model": "persistence",
+   "horizon": 1,
+   "subset": "all",
+   "mae": 0.1,
+   "rmse": 0.12,
+   "bias": -0.01,
+   "mase": 1.0,
+   "n": 50,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "backtest",
+   "model": "persistence",
+   "horizon": 1,
+   "subset": "crecida",
+   "mae": 0.15,
+   "rmse": 0.18,
+   "bias": -0.01,
+   "mase": 1.0,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "backtest",
+   "model": "persistence",
+   "horizon": 1,
+   "subset": "normal",
+   "mae": 0.1,
+   "rmse": 0.12,
+   "bias": -0.01,
+   "mase": 1.0,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "backtest",
+   "model": "persistence",
+   "horizon": 2,
+   "subset": "all",
+   "mae": 0.2,
+   "rmse": 0.24,
+   "bias": -0.01,
+   "mase": 1.0,
+   "n": 50,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "backtest",
+   "model": "persistence",
+   "horizon": 2,
+   "subset": "crecida",
+   "mae": 0.3,
+   "rmse": 0.36,
+   "bias": -0.01,
+   "mase": 1.0,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "backtest",
+   "model": "persistence",
+   "horizon": 2,
+   "subset": "normal",
+   "mae": 0.2,
+   "rmse": 0.24,
+   "bias": -0.01,
+   "mase": 1.0,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "backtest",
+   "model": "ar",
+   "horizon": 1,
+   "subset": "all",
+   "mae": 0.06,
+   "rmse": 0.072,
+   "bias": -0.01,
+   "mase": 0.6,
+   "n": 50,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "backtest",
+   "model": "ar",
+   "horizon": 1,
+   "subset": "crecida",
+   "mae": 0.09,
+   "rmse": 0.108,
+   "bias": -0.01,
+   "mase": 0.6,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "backtest",
+   "model": "ar",
+   "horizon": 1,
+   "subset": "normal",
+   "mae": 0.06,
+   "rmse": 0.072,
+   "bias": -0.01,
+   "mase": 0.6,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "backtest",
+   "model": "ar",
+   "horizon": 2,
+   "subset": "all",
+   "mae": 0.12,
+   "rmse": 0.144,
+   "bias": -0.01,
+   "mase": 0.6,
+   "n": 50,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "backtest",
+   "model": "ar",
+   "horizon": 2,
+   "subset": "crecida",
+   "mae": 0.18,
+   "rmse": 0.216,
+   "bias": -0.01,
+   "mase": 0.6,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "backtest",
+   "model": "ar",
+   "horizon": 2,
+   "subset": "normal",
+   "mae": 0.12,
+   "rmse": 0.144,
+   "bias": -0.01,
+   "mase": 0.6,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "test",
+   "model": "persistence",
+   "horizon": 1,
+   "subset": "all",
+   "mae": 0.1,
+   "rmse": 0.12,
+   "bias": -0.01,
+   "mase": 1.0,
+   "n": 50,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "test",
+   "model": "persistence",
+   "horizon": 1,
+   "subset": "crecida",
+   "mae": 0.15,
+   "rmse": 0.18,
+   "bias": -0.01,
+   "mase": 1.0,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "test",
+   "model": "persistence",
+   "horizon": 1,
+   "subset": "normal",
+   "mae": 0.1,
+   "rmse": 0.12,
+   "bias": -0.01,
+   "mase": 1.0,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "test",
+   "model": "persistence",
+   "horizon": 2,
+   "subset": "all",
+   "mae": 0.2,
+   "rmse": 0.24,
+   "bias": -0.01,
+   "mase": 1.0,
+   "n": 50,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "test",
+   "model": "persistence",
+   "horizon": 2,
+   "subset": "crecida",
+   "mae": 0.3,
+   "rmse": 0.36,
+   "bias": -0.01,
+   "mase": 1.0,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "test",
+   "model": "persistence",
+   "horizon": 2,
+   "subset": "normal",
+   "mae": 0.2,
+   "rmse": 0.24,
+   "bias": -0.01,
+   "mase": 1.0,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "test",
+   "model": "ar",
+   "horizon": 1,
+   "subset": "all",
+   "mae": 0.06,
+   "rmse": 0.072,
+   "bias": -0.01,
+   "mase": 0.6,
+   "n": 50,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "test",
+   "model": "ar",
+   "horizon": 1,
+   "subset": "crecida",
+   "mae": 0.09,
+   "rmse": 0.108,
+   "bias": -0.01,
+   "mase": 0.6,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "test",
+   "model": "ar",
+   "horizon": 1,
+   "subset": "normal",
+   "mae": 0.06,
+   "rmse": 0.072,
+   "bias": -0.01,
+   "mase": 0.6,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "test",
+   "model": "ar",
+   "horizon": 2,
+   "subset": "all",
+   "mae": 0.12,
+   "rmse": 0.144,
+   "bias": -0.01,
+   "mase": 0.6,
+   "n": 50,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "test",
+   "model": "ar",
+   "horizon": 2,
+   "subset": "crecida",
+   "mae": 0.18,
+   "rmse": 0.216,
+   "bias": -0.01,
+   "mase": 0.6,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  },
+  {
+   "period": "test",
+   "model": "ar",
+   "horizon": 2,
+   "subset": "normal",
+   "mae": 0.12,
+   "rmse": 0.144,
+   "bias": -0.01,
+   "mase": 0.6,
+   "n": 25,
+   "coverage_p10_p90": 0.75
+  }
+ ],
+ "test_period": {
+  "start": "2025-01-01",
+  "end": "2025-12-31"
+ },
+ "skipped_origins": [
+  {
+   "period": "test",
+   "reason": "missing_input",
+   "unit": "origin",
+   "count": 3
+  }
+ ],
+ "conclusion_text": "SINTÉTICO: conclusión de prueba."
+}

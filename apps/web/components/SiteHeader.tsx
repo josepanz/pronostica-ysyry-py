@@ -5,6 +5,7 @@ const LINKS = [
   { href: '/estaciones/', label: 'Estaciones' },
   { href: '/mapa/', label: 'Mapa y consulta' },
   { href: '/eventos/1983/', label: 'Evento 1983' },
+  { href: '/pronostico/', label: 'Pronóstico' },
   { href: '/datos/', label: 'Datos' },
   { href: '/metodologia/', label: 'Metodología' },
 ];

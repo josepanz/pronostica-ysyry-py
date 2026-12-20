@@ -1,4 +1,4 @@
-"""CLI: python -m pronostica_pipelines ingest {dmh,dem,anuarios,catalog,all} | db sync"""
+"""CLI: python -m pronostica_pipelines ingest {dmh,dem,anuarios,catalog,all} | db sync | evaluate baselines"""
 
 from __future__ import annotations
 
@@ -30,7 +30,20 @@ def main(argv: list[str] | None = None) -> int:
     ing.add_argument("target", choices=["dmh", "dem", "anuarios", "catalog", "all"])
     db = sub.add_parser("db", help="base de datos Postgres/Supabase")
     db.add_argument("action", choices=["sync"])
+    ev = sub.add_parser("evaluate", help="evaluación retrospectiva (no publica pronósticos)")
+    ev.add_argument("target", choices=["baselines"])
+    ev.add_argument("--station", help="solo esta estación (por defecto, todas las elegibles)")
     args = ap.parse_args(argv)
+    if args.cmd == "evaluate":
+        from .forecast.evaluate import run_baselines
+
+        res = run_baselines(Paths(), args.station)
+        for sid, r in res:
+            print(f"evaluate baselines {sid}: {len(r['metrics'])} métricas")
+        if not res:
+            print("evaluate baselines: ninguna estación elegible", file=sys.stderr)
+            return 2
+        return 0
     if args.cmd == "db":
         return _db_sync()
     paths = Paths()

@@ -34,3 +34,13 @@ observaciones diarias DMH sigue siendo `dmh-nivel-rio-convencional`; `runs.datas
 estación (`dmh-convencional-<código>`); `stations[].location` es `null` si la fuente oficial no
 publica coordenadas; `quality: "suspect"` sigue la regla de `docs/data-sources/quality.md`.
 `runs.json` conserva como máximo 5 corridas por `dataset` (tope del contrato: 200).
+
+`evaluation/{station_id}.json` (`evaluation.schema.json`, slice 0.5): evaluación **retrospectiva** de
+baselines de nivel (persistencia, persistencia con tendencia, media móvil, Ridge con rezagos, AR, HistGradientBoosting)
+a 1–7 días. **No es un pronóstico operativo** y no se publica ninguno. Rolling-origin con reentrenamiento mensual y
+train expandible; hiperparámetros y escaladores solo dentro del train de cada fold; `test_period` (2025 completo) se
+reporta aparte (`metrics[].period = "test"`). `metrics`: MAE/RMSE/bias en metros (`bias = pred − observado`), `mase` =
+MAE del modelo ÷ MAE de la persistencia en las mismas filas, `n` = pares origen–horizonte, `coverage_p10_p90` = fracción
+de observaciones dentro del intervalo empírico de residuos (nominal 0,80). `subset`: `crecida` = nivel en el origen ≥
+P90 del train del fold; `normal` = el resto. `skipped_origins` cuenta lo omitido por huecos (nunca se interpola).
+`conclusion_text` lo genera el código con reglas fijas desde los números. Agregar la ruta es un cambio compatible de v1.
