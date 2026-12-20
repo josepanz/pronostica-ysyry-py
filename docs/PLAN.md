@@ -15,7 +15,7 @@ se marca al cerrarse y se valida contra el código, no contra el reporte del age
 |---|---|---|
 | DMH `nivel-rio/vermas_convencional.php?code=2000086218` (Asunción) | HTTP 200. Tabla HTML `#theDataTable` con **solo los últimos 15 días** (`<span>DD-MM-YYYY</span>` / `<span>8.26m</span>`). El formulario histórico `desde/hasta` está **comentado** en el HTML; consultas con esos parámetros devuelven la tabla vacía. Sin robots.txt (404). | Fuente real para **datos actuales**. El histórico se construye **acumulando** a diario (ventana de 15 días ⇒ tolera hasta 14 días de fallas sin huecos). **No sirve para 1983.** |
 | DMH `nivel-rio/indexconvencional.php`, `indexautomatica.php` | Existen. | Índice de estaciones a inventariar (slice R). |
-| DMH Anuario Hidrológico 2021 (PDF, enlazado desde SIAP) | Existe enlace. | Candidato a fuente histórica (tablas diarias). Investigar. |
+| DMH Anuarios Hidrológicos 2021–2025 (PDF con texto) | Serie diaria real solo 2021–2025; 1904–2020 no publicado. | S3 ingiere anuarios; pedir 1904–2020 formalmente a la DMH. Ver `data-sources/research-2026-12-20.md`. |
 | ANNP `?p=22784` | Devuelve 44 bytes a clientes automáticos (bloqueo/desafío). | El máximo 9,01 m de 1983 queda **"documentado, pendiente de verificación"** hasta validarlo manualmente. |
 | SIAP indicador 43 | HTTP 200; la sección "Descargar" se arma por JS. | Investigar mecanismo de descarga (slice R). |
 | Copernicus DEM GLO-30 en AWS Open Data (`copernicus-dem-30m`, COG, sin auth) | HTTP 200 (`Copernicus_DSM_COG_10_S26_00_W058_00_DEM`). | DEM real disponible gratis desde el día 1. |

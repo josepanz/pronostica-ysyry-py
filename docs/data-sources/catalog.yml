@@ -1,0 +1,164 @@
+# Catálogo de fuentes de Ysyry — verificado 2026-12-20. Desconocido = null (con comentario).
+sources:
+  - id: dmh-nivel-convencional-detalle
+    organismo: DMH / DINAC (con ANNP y Armada Nacional)
+    dataset: Nivel del río, estaciones convencionales, detalle por estación (últimos 15 días)
+    url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086218
+    variable: nivel del río (altura en escala limnimétrica)
+    unidad: m
+    crs: null            # no aplica a la serie; coordenadas solo en anuarios
+    datum_vertical: null # el cero de escala no se documenta; el anuario habla de "cero hidrológico"
+    cobertura: "ventana móvil de 15 días; 31 estaciones"
+    frecuencia: diaria (lectura manual 1 vez al día)
+    licencia: null       # no declarada
+    atribucion: "Dirección de Meteorología e Hidrología (DINAC/DMH), Paraguay"
+    autenticacion: ninguna
+    cuotas: null         # sin robots.txt (404); usar 1 req/estación/día
+    metodo_ingesta: "HTML (#theDataTable), acumular diario; tolera 14 días de fallas"
+    limitaciones: "Sin histórico; datos con anomalías de calidad (ver research); sin licencia explícita"
+    estado: activa
+    ultima_verificacion: 2026-12-20
+  - id: dmh-nivel-convencional-indice
+    organismo: DMH / DINAC
+    dataset: Índice de estaciones convencionales con último nivel y extremos históricos
+    url: https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php
+    variable: nivel del río; mínimo y máximo histórico con fecha
+    unidad: m
+    crs: null            # sin coordenadas en la página
+    datum_vertical: null
+    cobertura: "31 estaciones (Paraguay, Paraná, Pilcomayo, Tebicuary, Negro); extremos desde el inicio de cada serie"
+    frecuencia: diaria
+    licencia: null
+    atribucion: "DINAC/DMH"
+    autenticacion: ninguna
+    cuotas: null
+    metodo_ingesta: "HTML; ver stations-dmh-convencionales.csv"
+    limitaciones: "Extremos con anomalías (p.ej. Puerto Tigre máx. 27-11-2026; Salto del Guairá 21,37 m); estaciones con datos viejos (Villa Florida 28-02-2025)"
+    estado: activa
+    ultima_verificacion: 2026-12-20
+  - id: dmh-nivel-automatica
+    organismo: DMH / DINAC
+    dataset: Estaciones automáticas de nivel del río
+    url: https://www.meteorologia.gov.py/nivel-rio/indexautomatica.php
+    variable: nivel
+    unidad: m
+    crs: null
+    datum_vertical: null
+    cobertura: "11 filas; sin código ni coordenadas; estado heterogéneo (mantenimiento, datos desde feb-2026)"
+    frecuencia: null     # la página dice "intervalos de 10 minutos" pero muestra 1 valor diario; no evidenciado
+    licencia: null
+    atribucion: "DINAC/DMH"
+    autenticacion: ninguna
+    cuotas: null
+    metodo_ingesta: "HTML sin enlaces de detalle"
+    limitaciones: "Sin serie accesible; Alberdi difiere de la convencional (8,88 vs 8,83 m)"
+    estado: parcial
+    ultima_verificacion: 2026-12-20
+  - id: dmh-anuarios-hidrologicos
+    organismo: DMH / DINAC
+    dataset: Anuario Hidrológico 2021-2025 (valores diarios por estación)
+    url: https://www.meteorologia.gov.py/publicaciones/
+    variable: nivel diario del río Paraguay y Paraná, ~16 estaciones
+    unidad: m
+    crs: "WGS84 presumido; coordenadas en DMS en Tabla 2.1/2.2"  # datum no declarado
+    datum_vertical: null
+    cobertura: "2021, 2022, 2023, 2024, 2025 (año calendario); promedios mensuales históricos desde 1904 en Asunción"
+    frecuencia: anual
+    licencia: null       # sin declaración en los PDFs
+    atribucion: "Dirección de Meteorología e Hidrología, Anuario Hidrológico <año>"
+    autenticacion: ninguna
+    cuotas: null
+    metodo_ingesta: "descarga única de 5 PDFs (2021: ANUARIO_HIDROLOGICO-2021.pdf); pypdf; parser de matriz 31x12; coma o punto decimal"
+    limitaciones: "Solo 5 años; URL de 2021 citada por SIAP da 404; 2023 y 2024 no descargados; formato cambia entre años"
+    estado: activa
+    ultima_verificacion: 2026-12-20
+  - id: dmh-informe-crecidas-umbrales
+    organismo: DINAC/DMH, Gerencia de Pronósticos Hidrológicos
+    dataset: Informe de Crecidas del Río Paraguay (umbrales P85/P90/P95/P99 por estación)
+    url: https://www.meteorologia.gov.py/wp-content/uploads/2026/12/Informe_Hidrologico_Crecidas_Rio_Paraguay_01Dic2026-1.pdf
+    variable: umbrales de nivel por percentil; categoría Normal/Vigilancia/Advertencia/Crítico/Desastre
+    unidad: m
+    crs: null
+    datum_vertical: null
+    cobertura: "10 estaciones del río Paraguay; Asunción 4,87/5,36/6,01/7,32 m"
+    frecuencia: "semanal/irregular"
+    licencia: null
+    atribucion: "DINAC/DMH, Gerencia de Pronósticos Hidrológicos"
+    autenticacion: ninguna
+    cuotas: null
+    metodo_ingesta: "manual por ahora (URL cambia por informe); copiar tabla con cita"
+    limitaciones: "No son umbrales de evacuación; período de cálculo de percentiles no declarado (null)"
+    estado: activa
+    ultima_verificacion: 2026-12-20
+  - id: siap-ind43-altura-maxima-asuncion
+    organismo: INE Paraguay (SIAP) con datos DMH/MADES/MOPC/ANPP/Armada
+    dataset: Indicador 43 - Altura máxima del nivel del río Paraguay, estación Asunción
+    url: https://siaparaguay.ine.gov.py/data/tablas/010%20IND.%20Altura%20M%C3%A1xima%20Estaci%C3%B3n%20de%20Asu_des2023.xlsx
+    variable: nivel máximo mensual y anual
+    unidad: m
+    crs: null
+    datum_vertical: null
+    cobertura: "2015-2023 (actualizado agosto 2023)"
+    frecuencia: anual
+    licencia: null
+    atribucion: "INE, Sistema de Información del Agua Paraguay; datos DINAC-DMH"
+    autenticacion: ninguna
+    cuotas: null
+    metodo_ingesta: "descarga directa del XLSX (enlace estático en la página); openpyxl"
+    limitaciones: "No es serie diaria; sin actualizar desde 2023"
+    estado: activa
+    ultima_verificacion: 2026-12-20
+  - id: datos-gov-py
+    organismo: Gobierno de Paraguay
+    dataset: Portal de datos abiertos
+    url: https://www.datos.gov.py/
+    variable: null
+    unidad: null
+    crs: null
+    datum_vertical: null
+    cobertura: null
+    frecuencia: null
+    licencia: null
+    atribucion: null
+    autenticacion: null
+    cuotas: null
+    metodo_ingesta: null
+    limitaciones: "Sitio en mantenimiento el 2026-12-20; no se evaluó"
+    estado: no_disponible
+    ultima_verificacion: 2026-12-20
+  - id: grdc-paraguay
+    organismo: Global Runoff Data Centre (BfG), datos de DMH
+    dataset: Global Runoff Database, 2 estaciones de Paraguay (caudal diario)
+    url: https://grdc.bafg.de/data/data_portal/
+    variable: caudal (no nivel)
+    unidad: null
+    crs: null
+    datum_vertical: null
+    cobertura: null      # el anuncio no nombra estaciones ni período
+    frecuencia: diaria
+    licencia: null       # no verificada
+    atribucion: "GRDC, Koblenz; datos provistos por DMH"
+    autenticacion: null  # se presume registro; no verificado
+    cuotas: null
+    metodo_ingesta: null
+    limitaciones: "No es nivel; condiciones de uso sin leer"
+    estado: descartada
+    ultima_verificacion: 2026-12-20
+  - id: annp-nivel-rio
+    organismo: ANNP
+    dataset: Registros de nivel del río (p. ej. ?p=22784)
+    url: null            # ver PLAN.md §1
+    variable: nivel
+    unidad: m
+    crs: null
+    datum_vertical: null
+    cobertura: null
+    frecuencia: null
+    licencia: null
+    atribucion: ANNP
+    autenticacion: null
+    cuotas: null
+    metodo_ingesta: "ninguno: el sitio rechaza clientes automáticos; consulta solo manual"
+    limitaciones: "No se intenta eludir el bloqueo"
+    estado: solo_manual
+    ultima_verificacion: 2026-12-20
