@@ -4,7 +4,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { useEffect, useRef, useState } from 'react';
 import type { DemManifest, HydroManifest, Station } from '@/lib/contracts';
 import { loadHydroCollection } from '@/lib/geo/hydroData';
-import { MAP_STYLE_URL } from '@/lib/config';
+import { MAP_STYLE_URL, assetUrl } from '@/lib/config';
 import type { LatLon } from '@/lib/location/parse';
 import { PRECISION_LABEL } from '@/lib/labels';
 import { countWithoutLocation } from '@/lib/stations';
@@ -42,6 +42,9 @@ export default function MapView({ stations, manifest, hydro, point, flyTo, onCen
 
   useEffect(() => {
     if (!box.current) return;
+    // MapLibre 6 busca su worker junto al bundle; con Next.js esa ruta no existe.
+    // scripts/copy-data.mjs copia el worker a public/maplibre/ y acá se fija su URL absoluta.
+    maplibregl.setWorkerUrl(new URL(assetUrl('/maplibre/maplibre-gl-worker.mjs'), window.location.origin).href);
     const map = new maplibregl.Map({
       container: box.current,
       style: MAP_STYLE_URL,

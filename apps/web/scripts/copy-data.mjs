@@ -17,3 +17,10 @@ if (!existsSync(source) || readdirSync(source).length === 0) {
   cpSync(source, target, { recursive: true });
   console.log(`[copy-data] ${source} -> ${target}`);
 }
+
+// Worker de MapLibre 6 (autocontenido): se sirve como archivo estático estable.
+const workerSrc = resolve(here, '../node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs');
+const workerDir = resolve(here, '../public/maplibre');
+mkdirSync(workerDir, { recursive: true });
+cpSync(workerSrc, resolve(workerDir, 'maplibre-gl-worker.mjs'));
+console.log(`[copy-data] worker de MapLibre -> ${workerDir}`);

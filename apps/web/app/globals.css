@@ -74,7 +74,8 @@ th { background: #e9eff4; }
 .table-scroll table { border: 0; }
 .table-wide { overflow-x: auto; }
 
-dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: .5rem 0; }
+dl.facts { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: .3rem 1rem; margin: .5rem 0; }
+dl.facts dt, dl.facts dd { min-width: 0; overflow-wrap: anywhere; }
 dl.facts dt { font-weight: 600; }
 dl.facts dd { margin: 0; }
 
