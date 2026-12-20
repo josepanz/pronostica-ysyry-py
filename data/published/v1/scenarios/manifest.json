@@ -210,11 +210,6 @@
       "id": "nochebuena-dmh",
       "label": "Proyección DMH para Nochebuena",
       "level_m": 8.75,
-      "range_m": [
-        8.39,
-        9.12
-      ],
-      "range_verified": false,
       "kind": "projection",
       "target_date": "2026-12-24",
       "issued_on": "2026-12-17",
@@ -267,5 +262,5 @@
     "OSM puede estar incompleto o desalineado: una semilla desplazada cambia el resultado cerca de la orilla.",
     "Ver docs/methodology/flood-simulation.md para supuestos y límites."
   ],
-  "generated_at": "2026-12-20T19:37:23Z"
+  "generated_at": "2026-12-20T22:17:31Z"
 }

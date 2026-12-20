@@ -3,8 +3,6 @@ presets:
   - id: nochebuena-dmh
     label: "Proyección DMH para Nochebuena"
     level_m: 8.75
-    range_m: [8.39, 9.12]
-    range_verified: false   # el rango lo informó el orquestador; no figura en el texto consultado de la nota
     kind: projection
     target_date: "2026-12-24"   # única fecha cubierta por esta proyección (Nochebuena)
     issued_on: "2026-12-17"
