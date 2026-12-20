@@ -1,6 +1,20 @@
 {
   "runs": [
     {
+      "id": "dmh-20261220T161110Z",
+      "source_id": "dmh",
+      "dataset": "dmh-nivel-rio-convencional",
+      "started_at": "2026-12-20T16:11:10Z",
+      "finished_at": "2026-12-20T16:11:41Z",
+      "status": "success",
+      "records_read": 15,
+      "records_written": 0,
+      "records_rejected": 0,
+      "source_sha256": "356d52d017bff5fd70c80336ddbec71d9e413c0f964f1e3a381fd0de50619e04",
+      "error_message": null,
+      "code_version": "0.1.0"
+    },
+    {
       "id": "dmh-20261220T155924Z",
       "source_id": "dmh",
       "dataset": "dmh-nivel-rio-convencional",
