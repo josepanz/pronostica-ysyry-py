@@ -124,16 +124,16 @@ Los textos de licencia y atribución se copian literalmente de `sources.yml`. Do
 
 Si detectás que una atribución o licencia de esta lista es incorrecta, abrí un issue (sin datos sensibles) o seguí [SECURITY.md](SECURITY.md) si el tema es sensible.
 
-### 8. CHIRPS v2.0 — Precipitación diaria (Climate Hazards Center, UCSB)
+### 8. CHIRPS v3.0 — Precipitación diaria (Climate Hazards Center, UCSB)
 
 | Campo | Valor |
 |---|---|
 | Organismo | Climate Hazards Center (CHC), UC Santa Barbara, con USGS |
-| URL | https://data.chc.ucsb.edu/products/CHIRPS/v2.0/global_daily/cogs/p05/ |
-| Uso en el proyecto | Media areal diaria (mm/día) del bbox piloto, leyendo por ventana el COG de cada día (`ingest chirps`, manual e incremental). |
-| Licencia | Dominio público (CC0): la página oficial (https://www.chc.ucsb.edu/data/chirps) dice «CHIRPS data is in the public domain as registered with Creative Commons». |
-| Atribución | Funk, C., Peterson, P., Landsfeld, M., Pedreros, D., Verdin, J., Shukla, S., Husak, G., Rowland, J., Harrison, L., Hoell, A., & Michaelsen, J. (2015). The climate hazards infrared precipitation with stations (CHIRPS): a new environmental record for monitoring extremes. *Scientific Data*, 2, 150066. https://doi.org/10.1038/sdata.2015.66 |
-| Restricciones | CHIRPS v2.0 se retira tras diciembre de 2026 (aviso en su README); la fuente recomienda CHIRPS v3. El diario es una desagregación (CFSv2) del total quincenal. |
+| URL | https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/ (`final/rnl` serie principal; `prelim/sat` preliminar) |
+| Uso en el proyecto | Media areal diaria (mm/día) del bbox piloto, leyendo por ventana las franjas del GeoTIFF de cada día (`ingest chirps`, manual e incremental). Los días preliminares se publican aparte (`rain/*.prelim.json`) y rotulados como tales. |
+| Licencia | Dominio público (CC0) y Creative Commons Attribution 4.0: la página oficial (https://www.chc.ucsb.edu/data/chirps3) dice «CHIRPS3 is in the public domain, as registered with Creative Commons, and is licensed under a Creative Commons Attribution 4.0 International License». Se cumple la más exigente: se atribuye. |
+| Atribución | Funk, C., Peterson, P., Harrison, L., Saldivar, R., Landsfeld, M., Pedreros, D., Shukla, S., Fink, A. H., Davenport, F., Peterson, S., Turner, W., Sonnier, A., Budde, M., Tabor, K., Verdin, J., Hauzaree, N. D., Naim, M., Alaso, D., & Husak, G. (2026). The Climate Hazards Center Infrared Precipitation with Stations, Version 3. *Scientific Data*, 13, 718. https://doi.org/10.1038/s41597-026-07096-4. Datos: CHIRPS3 Data Repository, https://doi.org/10.15780/G2JQ0P (2025), accedidos 2026-12-20. |
+| Restricciones | El diario no es independiente: reparte el total de cada pentada con ERA5 (`rnl`) o IMERG (`sat`). El preliminar usa estaciones sin el control de calidad final y se reemplaza. CHIRPS v2.0 (usado antes en este proyecto) se retira tras diciembre de 2026 y ya no se publica. |
 
 ### 9. Open-Meteo — Pronóstico meteorológico
 

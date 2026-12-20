@@ -1,7 +1,9 @@
-"""CHIRPS v2.0 (final, diario, 0.05°): lectura por ventana de COG vía HTTP range y media areal.
+"""CHIRPS v3.0 (diario, 0.05°): lectura por ventana de GeoTIFF vía HTTP range y media areal.
 
-Cada COG global pesa ~6,5 MB; para el bbox piloto (8×7 celdas) se descargan ~50 KB por día. No se interpola
-ni se rellena nada: un día sin archivo o sin celdas válidas queda como hueco.
+Los diarios de v3 son GeoTIFF globales de ~12 MB (7200×2400, LZW, **por franjas de una fila**, sin tiles ni
+overviews: no son COG). Como cada fila es una franja independiente, leer las 7 filas del bbox piloto (8×7
+celdas) baja solo esas franjas por HTTP range. No se interpola ni se rellena nada: un día sin archivo o sin
+celdas válidas queda como hueco.
 """
 
 from __future__ import annotations
@@ -56,7 +58,13 @@ def file_url(cfg: dict, d: date) -> str:
     return f"{cfg['base_url']}/{rel}"
 
 
-_HREF = re.compile(r"chirps-v2\.0\.(\d{4})\.(\d{2})\.(\d{2})\.cog")
+def _href_regex(file_pattern: str) -> re.Pattern[str]:
+    """Regex del nombre de archivo (sin el directorio del año) derivada de `file_pattern`."""
+    name = file_pattern.rsplit("/", 1)[-1]
+    esc = re.escape(name)
+    for token, rx in (("year", r"(\d{4})"), ("month:02d", r"(\d{2})"), ("day:02d", r"(\d{2})")):
+        esc = esc.replace(re.escape("{" + token + "}"), rx)
+    return re.compile(esc)
 
 
 def list_year(cfg: dict, year: int, client: httpx.Client | None = None) -> set[date]:
@@ -69,20 +77,20 @@ def list_year(cfg: dict, year: int, client: httpx.Client | None = None) -> set[d
         if r.status_code == 404:
             return set()
         r.raise_for_status()
-        return {date(int(y), int(m), int(d)) for y, m, d in _HREF.findall(r.text)}
+        return {date(int(y), int(m), int(d)) for y, m, d in _href_regex(cfg["file_pattern"]).findall(r.text)}
     finally:
         if own:
             client.close()
 
 
 def make_reader(cfg: dict, windows: dict[str, Window]) -> Callable[[date], dict[str, np.ndarray]]:
-    """Reader real: abre el COG del día por /vsicurl (o ruta local) y lee la ventana de cada área."""
+    """Reader real: abre el GeoTIFF del día por /vsicurl (o ruta local) y lee la ventana de cada área."""
     import rasterio
     from rasterio.windows import Window as RWindow
 
     env = rasterio.Env(
         GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
-        CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".cog,.tif",
+        CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif,.cog",
         GDAL_HTTP_USERAGENT=USER_AGENT,
         GDAL_HTTP_MAX_RETRY="5",
         GDAL_HTTP_RETRY_DELAY="5",
@@ -102,5 +110,5 @@ def make_reader(cfg: dict, windows: dict[str, Window]) -> Callable[[date], dict[
 
 
 def grid_params() -> tuple[float, float, float]:
-    """Grilla fija de CHIRPS p05: origen (-180, 50), celda 0,05°, 7200×2000 (verificado en un COG real)."""
-    return -180.0, 50.0, 0.05
+    """Grilla fija de CHIRPS v3 p05: origen (-180, 60), celda 0,05°, 7200×2400 (verificado en un TIF real)."""
+    return -180.0, 60.0, 0.05

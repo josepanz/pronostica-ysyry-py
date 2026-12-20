@@ -99,13 +99,15 @@ def main(argv: list[str] | None = None) -> int:
     if t == "chirps":  # manual: no forma parte de `all` (cron diario); incremental
         from .chirps import ingest_chirps
 
-        run = ingest_chirps(paths)
-        print(
-            f"chirps {run['dataset']}: {run['status']} días_disponibles={run['available_days']} "
-            f"leídos={run['records_read']} escritos={run['records_written']} "
-            f"sin_dato={run['records_rejected']}"
-            + (f" error={run['error_message']}" if run["error_message"] else "")
-        )
+        for product in ("final", "prelim"):  # el preliminar solo cubre días posteriores al último final
+            run = ingest_chirps(paths, product=product)
+            print(
+                f"chirps/{product} {run['dataset']}: {run['status']} "
+                f"días_disponibles={run['available_days']} "
+                f"leídos={run['records_read']} escritos={run['records_written']} "
+                f"sin_dato={run['records_rejected']}"
+                + (f" error={run['error_message']}" if run["error_message"] else "")
+            )
     if t in ("catalog", "all"):
         from .catalog import build_catalog
 

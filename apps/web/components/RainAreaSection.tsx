@@ -24,12 +24,14 @@ export function RainAreaSection({ rain, level, stationName }: { rain: RainSeries
           <p className="muted">
             {rain.dataset_version}. Unidad: mm/día (media de las celdas cuyo centro cae en el área). Última fecha de lluvia
             publicada: {lastRain ? formatDate(lastRain.date) : '—'}; los días que la fuente no publica quedan como hueco y no se
-            interpolan. La fecha de la lluvia es el día UTC de la fuente.
+            interpolan. La fecha de la lluvia es el día UTC de la fuente. Se grafica solo la serie final; los últimos días
+            preliminares se publican aparte (<code>rain/{rain.area_id}.prelim.json</code>).
           </p>
           <ul className="muted">{rain.limitations.map((l) => <li key={l}>{l}</li>)}</ul>
           <p className="muted">
-            Fuente: Climate Hazards Center (UCSB). Funk et al. (2015), Scientific Data 2, 150066,{' '}
-            <a href="https://doi.org/10.1038/sdata.2015.66" rel="noreferrer">doi:10.1038/sdata.2015.66</a>. Dominio público.
+            Fuente: Climate Hazards Center (UCSB), CHIRPS v3. Funk et al. (2026), Scientific Data 13, 718,{' '}
+            <a href="https://doi.org/10.1038/s41597-026-07096-4" rel="noreferrer">doi:10.1038/s41597-026-07096-4</a>. Dominio
+            público (CC0 / CC BY 4.0: se cita la fuente).
           </p>
           <div className="actions">
             <a className="btn" href={dataUrl(`rain/${rain.area_id}.csv`)} download>Descargar CSV de lluvia</a>

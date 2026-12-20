@@ -1,15 +1,29 @@
 # Áreas para las que se publica precipitación diaria areal (media de las celdas CHIRPS cuyo centro cae en el bbox).
 # El bbox se toma de la región `region_id` de regions.yml (una sola fuente de verdad del polígono piloto).
+#
+# CHIRPS v3.0 (v2.0 se retira tras dic-2026). Variante principal: `final/rnl` (desagregación diaria con ERA5,
+# 1981→hoy, misma fuente de reparto en todo el período ⇒ serie temporalmente consistente). `prelim` solo existe
+# con IMERG (`sat`) y se publica aparte (`rain/{area}.prelim.json`) solo para los días posteriores al último
+# día `final`. Ver docs/methodology/rain.md.
 dataset:
-  id: chirps-v2.0-daily-final-p05
-  version: "CHIRPS v2.0 final, global daily, 0.05° (COG)"
-  # Lectura por ventana (HTTP range) de cada COG: ~50 KB por día en vez de ~6,5 MB.
-  base_url: https://data.chc.ucsb.edu/products/CHIRPS/v2.0/global_daily/cogs/p05
-  file_pattern: "{year}/chirps-v2.0.{year}.{month:02d}.{day:02d}.cog"
+  id: chirps-v3.0-daily-final-rnl-p05
+  version: "CHIRPS v3.0 final (rnl, ERA5), global daily, 0.05° (GeoTIFF)"
+  # Lectura por ventana (HTTP range) de cada GeoTIFF por franjas: solo las filas del bbox, ~100 KB por día.
+  base_url: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl
+  file_pattern: "{year}/chirps-v3.0.rnl.{year}.{month:02d}.{day:02d}.tif"
   start: "2021-01-01"
   nodata: -9999
   pause_seconds: 0.5
-  workers: 4  # solicitudes simultáneas máximas; la fuente devuelve 429 si se abusa
+  workers: 3  # solicitudes simultáneas máximas; la fuente devuelve 429 si se abusa
+prelim:
+  id: chirps-v3.0-daily-prelim-sat-p05
+  version: "CHIRPS v3.0 PRELIMINAR (sat, IMERG), global daily, 0.05° (GeoTIFF) — será reemplazado por el final"
+  base_url: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/sat
+  file_pattern: "{year}/chirps-v3.0.prelim.{year}.{month:02d}.{day:02d}.tif"
+  start: "2021-01-01"  # se recorta al día siguiente del último día `final` publicado
+  nodata: -9999
+  pause_seconds: 0.5
+  workers: 3
 areas:
   - id: gran-asuncion-limpio
     name: Gran Asunción – Limpio (área piloto)

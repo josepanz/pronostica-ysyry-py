@@ -16,6 +16,7 @@ Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/
 | `hydro/{layer_id}.manifest.json` (+ `hydro/{layer_id}.geojson`) | `hydro-layer.schema.json` |
 
 | `rain/{area_id}.json` (+ `rain/{area_id}.csv`) | `rain-series.schema.json` |
+| `rain/{area_id}.prelim.json` (+ `.prelim.csv`) | `rain-series.schema.json` (mismo contrato; `dataset_version` dice «PRELIMINAR») |
 
 Convenciones: fechas `YYYY-MM-DD` (día local de la fuente, `America/Asuncion`), instantes ISO-8601
 UTC con `Z`; unidades explícitas; `null` cuando un dato no se conoce (nunca un valor inventado).

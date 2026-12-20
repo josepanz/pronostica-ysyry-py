@@ -45,105 +45,405 @@ class TableSpec:
 TABLES: tuple[TableSpec, ...] = (
     TableSpec(
         "data_source",
-        (("id", "text"), ("organization", "text"), ("name", "text"), ("url", "text"), ("terms_url", "text"),
-         ("license", "text"), ("attribution", "text"), ("variables", "jsonb"), ("status", "text"),
-         ("ingestion_method", "text"), ("last_verified_at", "timestamptz"), ("limitations", "jsonb")),
+        (
+            ("id", "text"),
+            ("organization", "text"),
+            ("name", "text"),
+            ("url", "text"),
+            ("terms_url", "text"),
+            ("license", "text"),
+            ("attribution", "text"),
+            ("variables", "jsonb"),
+            ("status", "text"),
+            ("ingestion_method", "text"),
+            ("last_verified_at", "timestamptz"),
+            ("limitations", "jsonb"),
+        ),
         ("id",),
-        tuple((c, f"s.{c}") for c in (
-            "id", "organization", "name", "url", "terms_url", "license", "attribution", "variables",
-            "status", "ingestion_method", "last_verified_at", "limitations")),
+        tuple(
+            (c, f"s.{c}")
+            for c in (
+                "id",
+                "organization",
+                "name",
+                "url",
+                "terms_url",
+                "license",
+                "attribution",
+                "variables",
+                "status",
+                "ingestion_method",
+                "last_verified_at",
+                "limitations",
+            )
+        ),
     ),  # fmt: skip
     TableSpec(
         "hydro_station",
-        (("id", "text"), ("source_id", "text"), ("source_station_code", "text"), ("name", "text"),
-         ("river", "text"), ("lat", "double precision"), ("lon", "double precision"),
-         ("location_precision", "text"), ("location_note", "text"), ("department", "text"),
-         ("municipality", "text"), ("gauge_zero_elevation", "numeric"), ("vertical_datum", "text"),
-         ("freshness_status", "text"), ("last_success_at", "timestamptz"),
-         ("last_attempt_at", "timestamptz")),
+        (
+            ("id", "text"),
+            ("source_id", "text"),
+            ("source_station_code", "text"),
+            ("name", "text"),
+            ("river", "text"),
+            ("lat", "double precision"),
+            ("lon", "double precision"),
+            ("location_precision", "text"),
+            ("location_note", "text"),
+            ("department", "text"),
+            ("municipality", "text"),
+            ("gauge_zero_elevation", "numeric"),
+            ("vertical_datum", "text"),
+            ("freshness_status", "text"),
+            ("last_success_at", "timestamptz"),
+            ("last_attempt_at", "timestamptz"),
+        ),
         ("id",),
-        (("id", "s.id"), ("source_id", "s.source_id"), ("source_station_code", "s.source_station_code"),
-         ("name", "s.name"), ("river", "s.river"),
-         ("location", "CASE WHEN s.lat IS NULL THEN NULL"
-                      " ELSE ST_SetSRID(ST_MakePoint(s.lon, s.lat), 4326) END"),
-         ("location_precision", "s.location_precision"), ("location_note", "s.location_note"),
-         ("department", "s.department"), ("municipality", "s.municipality"),
-         ("gauge_zero_elevation", "s.gauge_zero_elevation"), ("vertical_datum", "s.vertical_datum"),
-         ("freshness_status", "s.freshness_status"), ("last_success_at", "s.last_success_at"),
-         ("last_attempt_at", "s.last_attempt_at")),
+        (
+            ("id", "s.id"),
+            ("source_id", "s.source_id"),
+            ("source_station_code", "s.source_station_code"),
+            ("name", "s.name"),
+            ("river", "s.river"),
+            (
+                "location",
+                "CASE WHEN s.lat IS NULL THEN NULL ELSE ST_SetSRID(ST_MakePoint(s.lon, s.lat), 4326) END",
+            ),
+            ("location_precision", "s.location_precision"),
+            ("location_note", "s.location_note"),
+            ("department", "s.department"),
+            ("municipality", "s.municipality"),
+            ("gauge_zero_elevation", "s.gauge_zero_elevation"),
+            ("vertical_datum", "s.vertical_datum"),
+            ("freshness_status", "s.freshness_status"),
+            ("last_success_at", "s.last_success_at"),
+            ("last_attempt_at", "s.last_attempt_at"),
+        ),
     ),  # fmt: skip
     TableSpec(
         "hydro_observation",
-        (("station_id", "text"), ("observed_on", "date"), ("value", "numeric"), ("quality", "text"),
-         ("source_dataset", "text"), ("raw_value", "text"), ("first_seen_at", "timestamptz")),
+        (
+            ("station_id", "text"),
+            ("observed_on", "date"),
+            ("value", "numeric"),
+            ("quality", "text"),
+            ("source_dataset", "text"),
+            ("raw_value", "text"),
+            ("first_seen_at", "timestamptz"),
+        ),
         ("station_id", "observed_on"),
-        tuple((c, f"s.{c}") for c in (
-            "station_id", "observed_on", "value", "quality", "source_dataset", "raw_value", "first_seen_at")),
+        tuple(
+            (c, f"s.{c}")
+            for c in (
+                "station_id",
+                "observed_on",
+                "value",
+                "quality",
+                "source_dataset",
+                "raw_value",
+                "first_seen_at",
+            )
+        ),
         keep_on_update=("first_seen_at",),
     ),  # fmt: skip
     TableSpec(
         "observation_revision",
-        (("station_id", "text"), ("observed_on", "date"), ("previous_value", "numeric"),
-         ("new_value", "numeric"), ("detected_at", "timestamptz")),
+        (
+            ("station_id", "text"),
+            ("observed_on", "date"),
+            ("previous_value", "numeric"),
+            ("new_value", "numeric"),
+            ("detected_at", "timestamptz"),
+        ),
         ("station_id", "observed_on", "detected_at"),
-        tuple((c, f"s.{c}") for c in (
-            "station_id", "observed_on", "previous_value", "new_value", "detected_at")),
+        tuple(
+            (c, f"s.{c}") for c in ("station_id", "observed_on", "previous_value", "new_value", "detected_at")
+        ),
     ),  # fmt: skip
     TableSpec(
         "ingestion_run",
-        (("id", "text"), ("source_id", "text"), ("dataset", "text"), ("started_at", "timestamptz"),
-         ("finished_at", "timestamptz"), ("status", "text"), ("records_read", "integer"),
-         ("records_written", "integer"), ("records_rejected", "integer"), ("source_sha256", "text"),
-         ("error_message", "text"), ("code_version", "text")),
+        (
+            ("id", "text"),
+            ("source_id", "text"),
+            ("dataset", "text"),
+            ("started_at", "timestamptz"),
+            ("finished_at", "timestamptz"),
+            ("status", "text"),
+            ("records_read", "integer"),
+            ("records_written", "integer"),
+            ("records_rejected", "integer"),
+            ("source_sha256", "text"),
+            ("error_message", "text"),
+            ("code_version", "text"),
+        ),
         ("id", "dataset"),
-        tuple((c, f"s.{c}") for c in (
-            "id", "source_id", "dataset", "started_at", "finished_at", "status", "records_read",
-            "records_written", "records_rejected", "source_sha256", "error_message", "code_version")),
+        tuple(
+            (c, f"s.{c}")
+            for c in (
+                "id",
+                "source_id",
+                "dataset",
+                "started_at",
+                "finished_at",
+                "status",
+                "records_read",
+                "records_written",
+                "records_rejected",
+                "source_sha256",
+                "error_message",
+                "code_version",
+            )
+        ),
     ),  # fmt: skip
     TableSpec(
         "historical_event",
-        (("code", "text"), ("name", "text"), ("reference_station_id", "text"), ("period_start", "text"),
-         ("period_end", "text"), ("peak_value", "numeric"), ("peak_unit", "text"), ("peak_date", "text"),
-         ("peak_verification", "text"), ("peak_source_url", "text"), ("peak_note", "text"),
-         ("series_available", "boolean"), ("evidence", "jsonb"), ("limitations", "jsonb")),
+        (
+            ("code", "text"),
+            ("name", "text"),
+            ("reference_station_id", "text"),
+            ("period_start", "text"),
+            ("period_end", "text"),
+            ("peak_value", "numeric"),
+            ("peak_unit", "text"),
+            ("peak_date", "text"),
+            ("peak_verification", "text"),
+            ("peak_source_url", "text"),
+            ("peak_note", "text"),
+            ("series_available", "boolean"),
+            ("evidence", "jsonb"),
+            ("limitations", "jsonb"),
+        ),
         ("code",),
-        tuple((c, f"s.{c}") for c in (
-            "code", "name", "reference_station_id", "period_start", "period_end", "peak_value", "peak_unit",
-            "peak_date", "peak_verification", "peak_source_url", "peak_note", "series_available",
-            "evidence", "limitations")),
+        tuple(
+            (c, f"s.{c}")
+            for c in (
+                "code",
+                "name",
+                "reference_station_id",
+                "period_start",
+                "period_end",
+                "peak_value",
+                "peak_unit",
+                "peak_date",
+                "peak_verification",
+                "peak_source_url",
+                "peak_note",
+                "series_available",
+                "evidence",
+                "limitations",
+            )
+        ),
     ),  # fmt: skip
     TableSpec(
         "annual_extreme",
-        (("station_id", "text"), ("year", "integer"), ("max_value", "numeric"), ("min_value", "numeric"),
-         ("partial_until", "date"), ("source_id", "text"), ("source_url", "text"),
-         ("source_image_url", "text"), ("evidence_sha256", "text"), ("transcription", "jsonb"),
-         ("notes", "jsonb")),
+        (
+            ("station_id", "text"),
+            ("year", "integer"),
+            ("max_value", "numeric"),
+            ("min_value", "numeric"),
+            ("partial_until", "date"),
+            ("source_id", "text"),
+            ("source_url", "text"),
+            ("source_image_url", "text"),
+            ("evidence_sha256", "text"),
+            ("transcription", "jsonb"),
+            ("notes", "jsonb"),
+        ),
         ("station_id", "year"),
-        tuple((c, f"s.{c}") for c in (
-            "station_id", "year", "max_value", "min_value", "partial_until", "source_id", "source_url",
-            "source_image_url", "evidence_sha256", "transcription", "notes")),
+        tuple(
+            (c, f"s.{c}")
+            for c in (
+                "station_id",
+                "year",
+                "max_value",
+                "min_value",
+                "partial_until",
+                "source_id",
+                "source_url",
+                "source_image_url",
+                "evidence_sha256",
+                "transcription",
+                "notes",
+            )
+        ),
     ),  # fmt: skip
     TableSpec(
         "data_correction",
-        (("station_id", "text"), ("observed_on", "date"), ("source_dataset", "text"),
-         ("original_raw", "text"), ("corrected_value", "numeric"), ("quality", "text"),
-         ("reason", "text"), ("evidence", "jsonb"), ("decided_by", "text"), ("decided_on", "date")),
+        (
+            ("station_id", "text"),
+            ("observed_on", "date"),
+            ("source_dataset", "text"),
+            ("original_raw", "text"),
+            ("corrected_value", "numeric"),
+            ("quality", "text"),
+            ("reason", "text"),
+            ("evidence", "jsonb"),
+            ("decided_by", "text"),
+            ("decided_on", "date"),
+        ),
         ("station_id", "observed_on", "source_dataset"),
-        tuple((c, f"s.{c}") for c in (
-            "station_id", "observed_on", "source_dataset", "original_raw", "corrected_value", "quality",
-            "reason", "evidence", "decided_by", "decided_on")),
+        tuple(
+            (c, f"s.{c}")
+            for c in (
+                "station_id",
+                "observed_on",
+                "source_dataset",
+                "original_raw",
+                "corrected_value",
+                "quality",
+                "reason",
+                "evidence",
+                "decided_by",
+                "decided_on",
+            )
+        ),
     ),  # fmt: skip
     TableSpec(
         "dem_dataset",
-        (("dataset", "text"), ("product_type", "text"), ("resolution_arcsec", "numeric"),
-         ("approx_resolution_m", "numeric"), ("horizontal_crs", "text"), ("vertical_datum", "text"),
-         ("nodata", "numeric"), ("files", "jsonb"), ("license", "text"), ("attribution", "text"),
-         ("source_url", "text"), ("generated_at", "timestamptz"), ("warnings", "jsonb")),
+        (
+            ("dataset", "text"),
+            ("product_type", "text"),
+            ("resolution_arcsec", "numeric"),
+            ("approx_resolution_m", "numeric"),
+            ("horizontal_crs", "text"),
+            ("vertical_datum", "text"),
+            ("nodata", "numeric"),
+            ("files", "jsonb"),
+            ("license", "text"),
+            ("attribution", "text"),
+            ("source_url", "text"),
+            ("generated_at", "timestamptz"),
+            ("warnings", "jsonb"),
+        ),
         ("dataset",),
-        tuple((c, f"s.{c}") for c in (
-            "dataset", "product_type", "resolution_arcsec", "approx_resolution_m", "horizontal_crs",
-            "vertical_datum", "nodata", "files", "license", "attribution", "source_url", "generated_at",
-            "warnings")),
+        tuple(
+            (c, f"s.{c}")
+            for c in (
+                "dataset",
+                "product_type",
+                "resolution_arcsec",
+                "approx_resolution_m",
+                "horizontal_crs",
+                "vertical_datum",
+                "nodata",
+                "files",
+                "license",
+                "attribution",
+                "source_url",
+                "generated_at",
+                "warnings",
+            )
+        ),
+    ),  # fmt: skip
+    TableSpec(
+        "rain_area",
+        (
+            ("id", "text"),
+            ("min_lon", "double precision"),
+            ("min_lat", "double precision"),
+            ("max_lon", "double precision"),
+            ("max_lat", "double precision"),
+        ),
+        ("id",),
+        (("id", "s.id"), ("bbox", "ST_MakeEnvelope(s.min_lon, s.min_lat, s.max_lon, s.max_lat, 4326)")),
+    ),  # fmt: skip
+    TableSpec(
+        "rain_observation",
+        (
+            ("area_id", "text"),
+            ("observed_on", "date"),
+            ("value_mm", "numeric"),
+            ("cells_used", "integer"),
+            ("dataset_version", "text"),
+        ),
+        ("area_id", "observed_on", "dataset_version"),
+        tuple((c, f"s.{c}") for c in ("area_id", "observed_on", "value_mm", "cells_used", "dataset_version")),
+    ),  # fmt: skip
+    TableSpec(
+        "hydro_layer",
+        (
+            ("layer_id", "text"),
+            ("source_id", "text"),
+            ("extracted_at", "timestamptz"),
+            ("query", "text"),
+            ("license", "text"),
+            ("attribution", "text"),
+            ("feature_count", "integer"),
+            ("min_lon", "double precision"),
+            ("min_lat", "double precision"),
+            ("max_lon", "double precision"),
+            ("max_lat", "double precision"),
+            ("simplification_m", "numeric"),
+            ("files", "jsonb"),
+            ("limitations", "jsonb"),
+        ),
+        ("layer_id",),
+        (
+            ("layer_id", "s.layer_id"),
+            ("source_id", "s.source_id"),
+            ("extracted_at", "s.extracted_at"),
+            ("query", "s.query"),
+            ("license", "s.license"),
+            ("attribution", "s.attribution"),
+            ("feature_count", "s.feature_count"),
+            ("bbox", "ST_MakeEnvelope(s.min_lon, s.min_lat, s.max_lon, s.max_lat, 4326)"),
+            ("simplification_m", "s.simplification_m"),
+            ("files", "s.files"),
+            ("limitations", "s.limitations"),
+        ),
+    ),  # fmt: skip
+    TableSpec(
+        "water_feature",
+        (("layer_id", "text"), ("id", "text"), ("kind", "text"), ("name", "text"), ("geom_json", "text")),
+        ("layer_id", "id"),
+        (
+            ("layer_id", "s.layer_id"),
+            ("id", "s.id"),
+            ("kind", "s.kind"),
+            ("name", "s.name"),
+            ("geom", "ST_SetSRID(ST_GeomFromGeoJSON(s.geom_json), 4326)"),
+        ),
+    ),  # fmt: skip
+    TableSpec(
+        "model_evaluation",
+        (("station_id", "text"), ("generated_at", "timestamptz"), ("payload", "jsonb")),
+        ("station_id", "generated_at"),
+        tuple((c, f"s.{c}") for c in ("station_id", "generated_at", "payload")),
+    ),  # fmt: skip
+    TableSpec(
+        "model_metric",
+        (
+            ("station_id", "text"),
+            ("generated_at", "timestamptz"),
+            ("period", "text"),
+            ("model", "text"),
+            ("horizon", "integer"),
+            ("subset", "text"),
+            ("mae", "double precision"),
+            ("rmse", "double precision"),
+            ("bias", "double precision"),
+            ("mase", "double precision"),
+            ("n", "integer"),
+            ("coverage_p10_p90", "double precision"),
+        ),
+        ("station_id", "generated_at", "period", "model", "horizon", "subset"),
+        tuple(
+            (c, f"s.{c}")
+            for c in (
+                "station_id",
+                "generated_at",
+                "period",
+                "model",
+                "horizon",
+                "subset",
+                "mae",
+                "rmse",
+                "bias",
+                "mase",
+                "n",
+                "coverage_p10_p90",
+            )
+        ),
     ),  # fmt: skip
 )
 SPEC_BY_NAME = {t.name: t for t in TABLES}
@@ -250,7 +550,69 @@ def build_rows(paths: Paths | None = None) -> dict[str, list[tuple]]:
             dem["horizontal_crs"], dem["vertical_datum"], dem["nodata"], _j(dem["files"]), dem["license"],
             dem["attribution"], dem["source_url"], dem["generated_at"], _j(dem["warnings"]),
         ))  # fmt: skip
+
+    _build_rain(pub, rows)
+    _build_hydro_layers(pub, rows)
+    _build_evaluations(pub, rows)
     return rows
+
+
+def _build_rain(pub: Path, rows: dict[str, list[tuple]]) -> None:
+    """`rain/*.json` (serie final y `*.prelim.json`): cada dataset_version aporta sus propias filas."""
+    areas: dict[str, tuple] = {}
+    for f in sorted((pub / "rain").glob("*.json")):
+        d = json.loads(f.read_text("utf-8"))
+        validate("rain-series", d)
+        a = d["area_id"]
+        b = d["bbox"]
+        if a in areas and areas[a][1:] != tuple(b):
+            raise DbSyncError(f"El área {a} tiene bbox distintos entre sus series de lluvia")
+        areas[a] = (a, *b)
+        for o in d["observations"]:
+            rows["rain_observation"].append((a, o["date"], o["value"], o["cells_used"], d["dataset_version"]))
+    rows["rain_area"].extend(areas.values())
+
+
+def _build_hydro_layers(pub: Path, rows: dict[str, list[tuple]]) -> None:
+    """`hydro/{layer}.manifest.json` + su GeoJSON (se verifica el sha256 declarado en el manifest)."""
+    for f in sorted((pub / "hydro").glob("*.manifest.json")):
+        m = json.loads(f.read_text("utf-8"))
+        validate("hydro-layer", m)
+        b = m["bbox"]
+        rows["hydro_layer"].append((
+            m["layer_id"], m["source_id"], m["extracted_at"], m["query"], m["license"], m["attribution"],
+            m["feature_count"], b[0], b[1], b[2], b[3], m["simplification_m"], _j(m["files"]),
+            _j(m["limitations"]),
+        ))  # fmt: skip
+        gj = next((x for x in m["files"] if x["path"].endswith(".geojson")), None)
+        if gj is None:
+            raise DbSyncError(f"La capa {m['layer_id']} no declara un archivo .geojson")
+        raw = (pub / gj["path"]).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != gj["sha256"]:
+            raise DbSyncError(f"{gj['path']}: sha256 distinto del manifest (¿capa regenerada a medias?)")
+        feats = json.loads(raw)["features"]
+        if len(feats) != m["feature_count"]:
+            raise DbSyncError(
+                f"{gj['path']}: {len(feats)} features, el manifest declara {m['feature_count']}"
+            )
+        for ft in feats:
+            p = ft["properties"]
+            rows["water_feature"].append(
+                (m["layer_id"], p["id"], p["kind"], p.get("name"), json.dumps(ft["geometry"]))
+            )
+
+
+def _build_evaluations(pub: Path, rows: dict[str, list[tuple]]) -> None:
+    for f in sorted((pub / "evaluation").glob("*.json")):
+        e = json.loads(f.read_text("utf-8"))
+        validate("evaluation", e)
+        sid, gen = e["station_id"], e["generated_at"]
+        rows["model_evaluation"].append((sid, gen, _j(e)))
+        for x in e["metrics"]:
+            rows["model_metric"].append((
+                sid, gen, x["period"], x["model"], x["horizon"], x["subset"], x["mae"], x["rmse"], x["bias"],
+                x["mase"], x["n"], x["coverage_p10_p90"],
+            ))  # fmt: skip
 
 
 # ----------------------------------------------------------------------------- migraciones

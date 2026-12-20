@@ -8,6 +8,8 @@ Versión 0.1 en curso.
 
 ### Added
 
+- Lluvia: migración de CHIRPS v2.0 a v3.0 (`final/rnl`, 2021-01-01 → 2026-11-30, 2160 días sin huecos) y serie preliminar aparte (`rain/*.prelim.json`); comparación v2/v3 en `docs/methodology/rain.md`.
+- Base: migración `0002` (lluvia, capas hidrográficas, evaluación de modelos) y RPC `nearest_water`; `db sync` carga los artefactos nuevos.
 - Base del repositorio: plan de implementación, decisiones de arquitectura (ADR-009 a ADR-014), contratos de datos v1 (JSON Schema 2020-12) y licencia AGPL-3.0 (`e5250a8`).
 - Pipeline de ingesta DMH para Asunción con merge acumulativo, recorte del DEM Copernicus GLO-30 y catálogo de fuentes (`55fdc09`).
 - Sitio estático Pronostica PY: mapa, entrada de ubicación, ficha del punto con elevación DSM, estación Asunción con gráfico y CSV, fuentes, evento 1983 y extremos anuales ANNP 1980–2026 (`5af2825`).
