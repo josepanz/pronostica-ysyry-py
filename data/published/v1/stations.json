@@ -7,10 +7,10 @@
       "name": "Asunción",
       "river": "Paraguay",
       "location": {
-        "lat": -25.283,
-        "lon": -57.636,
-        "precision": "approximate",
-        "note": "Ubicación APROXIMADA (punto en la zona del Puerto de Asunción), NO es la del limnímetro: la DMH no publica coordenadas de la estación en las páginas consultadas. No usar para cálculos de distancia o cota."
+        "lat": -25.27598,
+        "lon": -57.6406,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en los Anuarios Hidrológicos 2021–2024 (Tabla 2.1/2.2, estación Asunción, OMM 86218, en operación desde 1904-01-01): 25°16'33.53\"S 57°38'26.17\"O, convertidas a grados decimales. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala (el anuario habla de \"cero hidrológico\" sin cota ni datum vertical)."
       },
       "department": "Capital",
       "municipality": "Asunción",
@@ -28,5 +28,5 @@
       }
     }
   ],
-  "generated_at": "2026-12-20T16:11:41Z"
+  "generated_at": "2026-12-20T16:56:15Z"
 }

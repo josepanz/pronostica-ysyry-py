@@ -62,7 +62,7 @@ GitHub Actions (cron diario)            GitHub Pages
 | R | Investigación de fuentes históricas (anuarios DMH, SIAP, ANNP, inventario de estaciones DMH) | Sonnet | Opus | ✅ |
 | S1c | Docs de repo (README es/en, CONTRIBUTING, SECURITY, CoC, CITATION, DATA_LICENSES, THIRD_PARTY_NOTICES) | Haiku | Opus | pendiente |
 | S2 | API FastAPI + PostGIS + Alembic + Compose que carga `data/published` y sirve `/api/v1` | Sonnet | Opus | pendiente |
-| S3 | Serie histórica Asunción (desde la fuente que encuentre R) + replay 1983 con datos | Sonnet | Opus | pendiente |
+| S3 | Serie histórica Asunción (desde la fuente que encuentre R) + replay 1983 con datos | Sonnet | Opus | ✅ 2021, 2022, 2024, 2025 (2023 rechazado por validación) |
 | S4 | Más estaciones DMH (todas las convencionales/automáticas con acceso permitido) | Sonnet | Opus | pendiente |
 
 **Salida de 0.1** (spec §16.2 adaptada): la web pública carga un mapa; se puede consultar un punto

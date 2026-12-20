@@ -51,7 +51,10 @@ def merge_series(
     readings: list[Reading],
     source_dataset: str,
     now: datetime,
+    prevail: bool = False,
 ) -> tuple[dict, MergeStats]:
+    """`prevail=True`: la fuente nueva (anuario validado) manda; si la fecha venía de otra fuente se
+    reasigna `source_dataset` (con revisión solo si el valor cambia)."""
     series = existing if existing is not None else empty_series(station_id)
     by_date = {o["date"]: o for o in series["observations"]}
     stats = MergeStats()
@@ -78,6 +81,12 @@ def merge_series(
                 }
             )
             current["value"] = r.value
+            current["raw_value"] = r.raw_value
+            if prevail:
+                current["source_dataset"] = source_dataset
+            stats.revised += 1
+        elif prevail and current["source_dataset"] != source_dataset:
+            current["source_dataset"] = source_dataset
             current["raw_value"] = r.raw_value
             stats.revised += 1
     series["observations"] = [by_date[k] for k in sorted(by_date)]

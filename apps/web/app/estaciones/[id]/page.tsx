@@ -10,6 +10,8 @@ import { formatDate, formatMeters } from '@/lib/series';
 
 export const dynamicParams = false;
 
+const TABLE_ROWS = 60;
+
 /** Con `output: export` Next exige al menos una ruta: sin estaciones se genera un marcador que muestra el estado vacío. */
 const PLACEHOLDER_ID = 'sin-datos';
 
@@ -70,18 +72,22 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
             Unidad: metros · Fuente: {lastObs?.source_dataset} · Última fecha: {lastObs ? formatDate(lastObs.date) : '—'}. Los huecos se
             muestran cortados y sombreados; no se interpolan.
           </p>
+          <p className="muted">
+            Serie diaria publicada: 2021–2025 (Anuarios DMH) y desde diciembre 2026 (acumulación diaria). 1904–2020 no está disponible
+            públicamente. El anuario 2023 no pasó la validación contra sus propios promedios y máximos y no se publica (queda como hueco). El gráfico abre en los últimos 90 días; usá el control inferior para ampliar el rango.
+          </p>
           <div className="actions">
             <a className="btn" href={dataUrl(`series/${id}.csv`)} download>Descargar CSV</a>
             <a className="btn btn-secondary" href={dataUrl(`series/${id}.json`)} download>Descargar JSON</a>
           </div>
           <details>
-            <summary>Ver tabla de datos (alternativa accesible al gráfico)</summary>
+            <summary>Ver tabla de los últimos {TABLE_ROWS} días con dato (alternativa accesible al gráfico)</summary>
             <div className="table-scroll">
               <table>
-                <caption>Observaciones, más recientes primero</caption>
+                <caption>Últimas {TABLE_ROWS} observaciones, más recientes primero. La serie completa está en el CSV.</caption>
                 <thead><tr><th scope="col">Fecha</th><th scope="col">Nivel (m)</th><th scope="col">Calidad</th><th scope="col">Texto original</th></tr></thead>
                 <tbody>
-                  {[...obs].reverse().map((o) => (
+                  {obs.slice(-TABLE_ROWS).reverse().map((o) => (
                     <tr key={o.date}><td>{formatDate(o.date)}</td><td>{o.value.toFixed(2)}</td><td>{o.quality}</td><td>{o.raw_value}</td></tr>
                   ))}
                 </tbody>

@@ -9,6 +9,10 @@ on:
         description: "Regenerar también el recorte del DEM (Copernicus GLO-30)"
         type: boolean
         default: false
+      anuarios:
+        description: "Reingestar los Anuarios Hidrológicos DMH 2021–2025 (5 PDFs, manual)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,6 +41,9 @@ jobs:
       - name: Recorte DEM (solo manual)
         if: github.event_name == 'workflow_dispatch' && inputs.dem
         run: python -m pronostica_pipelines ingest dem
+      - name: Anuarios hidrológicos (solo manual)
+        if: github.event_name == 'workflow_dispatch' && inputs.anuarios
+        run: python -m pronostica_pipelines ingest anuarios
       - name: Catálogo
         run: python -m pronostica_pipelines ingest catalog
       - name: Publicar cambios

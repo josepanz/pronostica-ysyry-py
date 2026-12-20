@@ -22,6 +22,27 @@
       ]
     },
     {
+      "id": "dmh-anuarios",
+      "organization": "Dirección de Meteorología e Hidrología (DMH), Paraguay",
+      "name": "Anuarios Hidrológicos (valores diarios del nivel del río, 2021–2025)",
+      "url": "https://www.meteorologia.gov.py/publicaciones/",
+      "terms_url": null,
+      "license": "desconocida — pendiente de verificación",
+      "attribution": "Dirección de Meteorología e Hidrología (DMH), Paraguay – Anuarios Hidrológicos",
+      "variables": [
+        "nivel_del_rio"
+      ],
+      "status": "active",
+      "ingestion_method": "Manual (python -m pronostica_pipelines ingest anuarios) - descarga de 5 PDFs, extracción de la tabla de Asunción y validación contra promedio/máximo/mínimo mensual del propio PDF",
+      "last_verified_at": "2026-12-20T00:00:00Z",
+      "limitations": [
+        "Solo 2021–2025 están publicados; la serie 1904–2020 existe en la base MCH de la DMH pero no se publica.",
+        "Un año se publica únicamente si valida contra las filas de resumen del propio anuario; el anuario 2023 no valida (error de transcripción en la fuente) y no se publica.",
+        "Los PDFs no se redistribuyen en este repositorio; se guarda URL, tamaño y SHA-256 de cada corrida.",
+        "Sin términos de uso ni licencia verificados."
+      ]
+    },
+    {
       "id": "annp",
       "organization": "Administración Nacional de Navegación y Puertos (ANNP), Paraguay",
       "name": "Nivel del río Paraguay (comunicados)",
@@ -113,5 +134,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-20T16:07:27Z"
+  "generated_at": "2026-12-20T16:56:15Z"
 }

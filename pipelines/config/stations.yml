@@ -4,15 +4,16 @@ stations:
     name: Asunción
     river: Paraguay
     url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086218
-    # No se encontraron coordenadas en indexconvencional.php / indexautomatica.php (verificado 2026-12-20).
+    # Coordenadas de la Tabla 2.1/2.2 de los Anuarios Hidrológicos DMH 2021–2024 (verificadas en el PDF).
     location:
-      lat: -25.283
-      lon: -57.636
-      precision: approximate
+      lat: -25.27598
+      lon: -57.64060
+      precision: source
       note: >-
-        Ubicación APROXIMADA (punto en la zona del Puerto de Asunción), NO es la del limnímetro:
-        la DMH no publica coordenadas de la estación en las páginas consultadas. No usar para
-        cálculos de distancia o cota.
+        Coordenadas publicadas por la DMH en los Anuarios Hidrológicos 2021–2024 (Tabla 2.1/2.2, estación
+        Asunción, OMM 86218, en operación desde 1904-01-01): 25°16'33.53"S 57°38'26.17"O, convertidas
+        a grados decimales. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal
+        ni el cero de escala (el anuario habla de "cero hidrológico" sin cota ni datum vertical).
     department: Capital
     municipality: Asunción
     # No publicados por la DMH en la página consultada: no se inventan.
