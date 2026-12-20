@@ -1,4 +1,4 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"ysyry/v1/event","type":"object",
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/event","type":"object",
 "required":["code","name","reference_station_id","period","peak","series_available","evidence","limitations"],"additionalProperties":false,
 "properties":{"code":{"type":"string"},"name":{"type":"string"},"reference_station_id":{"type":"string"},
 "period":{"type":"object","required":["start","end"],"properties":{"start":{"type":["string","null"]},"end":{"type":["string","null"]}}},

@@ -1,6 +1,6 @@
 from datetime import date
 
-from ysyry_pipelines.adapters import dmh
+from pronostica_pipelines.adapters import dmh
 
 
 def test_parse_fixture(html):

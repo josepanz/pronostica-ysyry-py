@@ -1,0 +1,43 @@
+import type { Metadata } from 'next';
+import { CATEGORIES, CategoryIcon } from '@/components/Categories';
+import { Disclaimer } from '@/components/Notices';
+
+export const metadata: Metadata = { title: 'Metodología' };
+
+export default function Metodologia() {
+  return (
+    <>
+      <h1>Metodología</h1>
+      <Disclaimer />
+      <h2>Qué hay</h2>
+      <ul>
+        <li>Lecturas de nivel de río publicadas por fuentes oficiales, acumuladas día a día con su fecha y su fuente.</li>
+        <li>Elevación (modelo digital de superficie Copernicus GLO-30, ~30 m) y pendiente aproximada, calculadas en tu navegador.</li>
+        <li>Un evento histórico (1983) con lo documentado y sus límites.</li>
+      </ul>
+      <h2>Qué no hay</h2>
+      <ul>
+        <li>No hay pronósticos, simulaciones ni mapas de inundación. No dibujamos perímetros de inundación.</li>
+        <li>No hay semáforo de riesgo ni alertas: no sustituimos a las autoridades.</li>
+        <li>La elevación es la de la superficie del terreno y lo construido (DSM), no la altura de una vivienda ni la cota del piso.</li>
+        <li>La cercanía a una estación no implica relación hidráulica con el punto consultado.</li>
+        <li>Los huecos en las series se muestran como huecos; nunca se interpolan.</li>
+      </ul>
+      <h2>Categorías de información</h2>
+      <ul className="cat-list">
+        {CATEGORIES.map((c) => (
+          <li key={c.id}>
+            <CategoryIcon shape={c.shape} />
+            <span><strong>{c.name}.</strong> {c.text}</span>
+          </li>
+        ))}
+      </ul>
+      <h2>Ubicación</h2>
+      <p>
+        Coordenadas, DMS, enlaces largos de Google Maps y Plus Codes se interpretan en tu navegador, sin
+        consultar a nadie. Los enlaces cortos no se resuelven. El texto libre se envía a Nominatim
+        (OpenStreetMap) solo cuando lo pedís, con un máximo de una consulta por segundo.
+      </p>
+    </>
+  );
+}

@@ -1,0 +1,10 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/annual-extremes","type":"object",
+"required":["station_id","source_id","unit","transcription","source_url","source_image_url","evidence_sha256","notes","years"],"additionalProperties":false,
+"properties":{"station_id":{"type":"string"},"source_id":{"type":"string"},"unit":{"const":"m"},
+"transcription":{"type":"object","required":["method","transcribed_on","verified_by_second_reader"],"additionalProperties":false,
+ "properties":{"method":{"type":"string"},"transcribed_on":{"type":"string","format":"date"},"verified_by_second_reader":{"type":"boolean"}}},
+"source_url":{"type":"string"},"source_image_url":{"type":"string"},
+"evidence_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+"notes":{"type":"array","items":{"type":"string"}},
+"years":{"type":"array","items":{"type":"object","required":["year","max","min","partial_until"],"additionalProperties":false,
+ "properties":{"year":{"type":"integer"},"max":{"type":"number"},"min":{"type":"number"},"partial_until":{"type":["string","null"],"format":"date"}}}}}}

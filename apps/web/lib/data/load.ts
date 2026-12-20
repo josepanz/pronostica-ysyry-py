@@ -1,0 +1,72 @@
+import type { z } from 'zod';
+import type { AnnualExtremes, DemManifest, HydroEvent, RunsFile, Series, SourcesFile, StationsFile } from '../contracts';
+import {
+  annualExtremesSchema,
+  demManifestSchema,
+  eventSchema,
+  runsSchema,
+  seriesSchema,
+  sourcesSchema,
+  stationsSchema,
+} from '../schemas';
+
+export type Loaded<T> =
+  | { status: 'ok'; data: T }
+  | { status: 'missing' }
+  | { status: 'invalid'; message: string };
+
+/** Lee un archivo relativo a data/v1. Devuelve null si no existe. */
+export type ReadText = (relPath: string) => Promise<string | null>;
+
+export function validate<T>(schema: z.ZodType<T>, text: string, label: string): Loaded<T> {
+  let json: unknown;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    return { status: 'invalid', message: `${label}: no es JSON válido.` };
+  }
+  const result = schema.safeParse(json);
+  if (result.success) return { status: 'ok', data: result.data };
+  const first = result.error.issues[0];
+  const where = first && first.path.length > 0 ? first.path.join('.') : '(raíz)';
+  return {
+    status: 'invalid',
+    message: `${label}: no cumple el contrato (${where}: ${first?.message ?? 'error'}).`,
+  };
+}
+
+async function load<T>(read: ReadText, relPath: string, schema: z.ZodType<T>): Promise<Loaded<T>> {
+  let text: string | null;
+  try {
+    text = await read(relPath);
+  } catch (error) {
+    return {
+      status: 'invalid',
+      message: `${relPath}: no se pudo leer (${error instanceof Error ? error.message : 'error'}).`,
+    };
+  }
+  if (text === null) return { status: 'missing' };
+  return validate(schema, text, relPath);
+}
+
+export interface DataLoader {
+  sources(): Promise<Loaded<SourcesFile>>;
+  stations(): Promise<Loaded<StationsFile>>;
+  series(stationId: string): Promise<Loaded<Series>>;
+  runs(): Promise<Loaded<RunsFile>>;
+  event(code: string): Promise<Loaded<HydroEvent>>;
+  demManifest(): Promise<Loaded<DemManifest>>;
+  annualExtremes(stationId: string): Promise<Loaded<AnnualExtremes>>;
+}
+
+export function createDataLoader(read: ReadText): DataLoader {
+  return {
+    sources: () => load(read, 'sources.json', sourcesSchema),
+    stations: () => load(read, 'stations.json', stationsSchema),
+    series: (id) => load(read, `series/${id}.json`, seriesSchema),
+    runs: () => load(read, 'ingestion/runs.json', runsSchema),
+    event: (code) => load(read, `events/${code}.json`, eventSchema),
+    demManifest: () => load(read, 'dem/manifest.json', demManifestSchema),
+    annualExtremes: (id) => load(read, `annual-extremes/${id}.json`, annualExtremesSchema),
+  };
+}

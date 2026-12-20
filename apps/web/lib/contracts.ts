@@ -1,0 +1,169 @@
+// Tipos derivados a mano de contracts/*.schema.json (v1). Cualquier cambio de contrato
+// se hace primero en contracts/ y después acá y en lib/schemas.ts.
+
+export type FreshnessStatus = 'fresh' | 'stale' | 'failing' | 'never';
+export type LocationPrecision = 'surveyed' | 'source' | 'approximate';
+export type SourceStatus = 'active' | 'degraded' | 'manual' | 'experimental' | 'planned';
+export type ObservationQuality = 'raw' | 'suspect' | 'estimated';
+export type PeakVerification = 'verified' | 'documented_pending_verification';
+export type EvidenceKind = 'official_table' | 'official_report' | 'press' | 'academic' | 'other';
+export type RunStatus = 'success' | 'partial' | 'failed';
+
+export interface Source {
+  id: string;
+  organization: string;
+  name: string;
+  url: string;
+  terms_url?: string | null;
+  license: string;
+  attribution: string;
+  variables?: string[];
+  status: SourceStatus;
+  ingestion_method?: string;
+  last_verified_at: string | null;
+  limitations: string[];
+}
+export interface SourcesFile {
+  generated_at: string;
+  sources: Source[];
+}
+
+export interface StationLocation {
+  lat: number;
+  lon: number;
+  precision: LocationPrecision;
+  note: string;
+}
+export interface Station {
+  id: string;
+  source_id: string;
+  source_station_code: string;
+  name: string;
+  river: string | null;
+  location: StationLocation | null;
+  department?: string | null;
+  municipality?: string | null;
+  unit: 'm';
+  gauge_zero_elevation: number | null;
+  vertical_datum: string | null;
+  latest: { date: string; value: number } | null;
+  freshness: { status: FreshnessStatus; last_success_at: string | null; last_attempt_at: string | null };
+}
+export interface StationsFile {
+  generated_at: string;
+  stations: Station[];
+}
+
+export interface Observation {
+  date: string;
+  value: number;
+  quality: ObservationQuality;
+  source_dataset: string;
+  raw_value: string;
+  first_seen_at: string;
+}
+export interface SeriesGap {
+  from: string;
+  to: string;
+}
+export interface SeriesRevision {
+  date: string;
+  previous_value: number;
+  new_value: number;
+  detected_at: string;
+}
+export interface Series {
+  station_id: string;
+  unit: 'm';
+  time_resolution: 'P1D';
+  timezone_original: 'America/Asuncion';
+  observations: Observation[];
+  gaps: SeriesGap[];
+  revisions: SeriesRevision[];
+}
+
+export interface Run {
+  id: string;
+  source_id: string;
+  dataset: string;
+  started_at: string;
+  finished_at: string | null;
+  status: RunStatus;
+  records_read: number;
+  records_written: number;
+  records_rejected: number;
+  source_sha256: string | null;
+  error_message: string | null;
+  code_version: string;
+}
+export interface RunsFile {
+  runs: Run[];
+}
+
+export interface EventPeak {
+  value: number;
+  unit: 'm';
+  date: string | null;
+  verification: PeakVerification;
+  source_url: string;
+  note: string;
+}
+export interface EventEvidence {
+  title: string;
+  url: string;
+  accessed_on: string;
+  kind: EvidenceKind;
+}
+export interface HydroEvent {
+  code: string;
+  name: string;
+  reference_station_id: string;
+  period: { start: string | null; end: string | null };
+  peak: EventPeak | null;
+  series_available: boolean;
+  evidence: EventEvidence[];
+  limitations: string[];
+}
+
+export interface DemFile {
+  path: string;
+  /** [minLon, minLat, maxLon, maxLat] */
+  bbox: [number, number, number, number];
+  source_tiles: string[];
+  sha256: string;
+  width: number;
+  height: number;
+}
+export interface DemManifest {
+  dataset: 'copernicus-dem-glo30';
+  product_type: 'DSM';
+  resolution_arcsec: 1;
+  approx_resolution_m: 30;
+  horizontal_crs: 'EPSG:4326';
+  vertical_datum: 'EGM2008';
+  nodata: number | null;
+  files: DemFile[];
+  license: string;
+  attribution: string;
+  source_url: string;
+  generated_at: string;
+  warnings: string[];
+}
+
+export interface AnnualExtremeYear {
+  year: number;
+  max: number;
+  min: number;
+  partial_until: string | null;
+}
+export interface AnnualExtremes {
+  station_id: string;
+  source_id: string;
+  unit: 'm';
+  transcription: { method: string; transcribed_on: string; verified_by_second_reader: boolean };
+  source_url: string;
+  source_image_url: string;
+  evidence_sha256: string;
+  notes: string[];
+  years: AnnualExtremeYear[];
+}

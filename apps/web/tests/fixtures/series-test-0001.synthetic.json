@@ -1,0 +1,16 @@
+{
+  "station_id": "test-0001",
+  "unit": "m",
+  "time_resolution": "P1D",
+  "timezone_original": "America/Asuncion",
+  "observations": [
+    { "date": "2026-12-16", "value": 3.0, "quality": "raw", "source_dataset": "test-dataset", "raw_value": "3.00m", "first_seen_at": "2026-12-16T10:00:00Z" },
+    { "date": "2026-12-17", "value": 3.1, "quality": "raw", "source_dataset": "test-dataset", "raw_value": "3.10m", "first_seen_at": "2026-12-17T10:00:00Z" },
+    { "date": "2026-12-19", "value": 3.15, "quality": "suspect", "source_dataset": "test-dataset", "raw_value": "3.15m", "first_seen_at": "2026-12-19T10:00:00Z" },
+    { "date": "2026-12-20", "value": 3.21, "quality": "raw", "source_dataset": "test-dataset", "raw_value": "3.21m", "first_seen_at": "2026-12-20T10:00:00Z" }
+  ],
+  "gaps": [{ "from": "2026-12-18", "to": "2026-12-18" }],
+  "revisions": [
+    { "date": "2026-12-17", "previous_value": 3.05, "new_value": 3.1, "detected_at": "2026-12-18T10:00:00Z" }
+  ]
+}

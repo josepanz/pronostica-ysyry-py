@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from ysyry_pipelines.paths import Paths
+from pronostica_pipelines.paths import Paths
 
 FIXTURE = Path(__file__).parent / "fixtures" / "dmh_asuncion_2026-12-20.html"
 

@@ -1,0 +1,34 @@
+{
+  "name": "pronostica-py-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Web estática de Pronostica PY: observatorio abierto de agua e inundaciones del Paraguay",
+  "scripts": {
+    "predev": "node scripts/copy-data.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/copy-data.mjs",
+    "build": "next build",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "geotiff": "^3.0.5",
+    "maplibre-gl": "^6.23.0",
+    "next": "^16.5.3",
+    "open-location-code": "^1.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

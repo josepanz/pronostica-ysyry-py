@@ -1,0 +1,60 @@
+# Niveles máximos y mínimos anuales — río Paraguay, estación Asunción (ANNP)
+# Transcripción MANUAL (Opus, 2026-12-20) desde el gráfico publicado por ANNP, no desde una tabla.
+# Fuente: https://annp.gov.py/?p=22784 (publicado 2026-06-17, "Actualización de datos: 17 de junio de 2026")
+# Imagen original: https://annp.gov.py/wp-content/uploads/2026/06/Anadir-un-subtitulo-2-2.jpeg
+# Evidencia guardada fuera del repo: annp_22784_grafico.jpg sha256 0cbd3acbedd2dc6941068cc40c17a3eaf8e12acd505cf7dd0b505208a2594b09
+# Las etiquetas del gráfico están en cm (el texto de la nota confirma 9,01 m en 1983 y -1,61 m en 2024); acá se guardan en m.
+# Fechas de los extremos: NO constan en la fuente. 2026 es parcial (hasta 2026-06-17).
+# Licencia de la fuente: desconocida — pendiente de verificación; se publica con atribución a ANNP.
+source_id: annp
+station_id: dmh-2000086218
+unit: m
+transcription: {method: manual_from_chart_image, transcribed_on: "2026-12-20", verified_by_second_reader: false}
+years:
+  - {year: 1980, max: 6.53, min: 3.05}
+  - {year: 1981, max: 4.40, min: 2.03}
+  - {year: 1982, max: 7.76, min: 1.98}
+  - {year: 1983, max: 9.01, min: 3.09}
+  - {year: 1984, max: 5.55, min: 2.70}
+  - {year: 1985, max: 6.95, min: 1.61}
+  - {year: 1986, max: 4.69, min: 1.29}
+  - {year: 1987, max: 5.90, min: 1.88}
+  - {year: 1988, max: 7.75, min: 1.29}
+  - {year: 1989, max: 6.42, min: 1.55}
+  - {year: 1990, max: 5.75, min: 1.88}
+  - {year: 1991, max: 4.73, min: 1.65}
+  - {year: 1992, max: 8.55, min: 2.20}
+  - {year: 1993, max: 5.16, min: 2.00}
+  - {year: 1994, max: 4.98, min: 1.52}
+  - {year: 1995, max: 6.12, min: 2.24}
+  - {year: 1996, max: 4.72, min: 2.00}
+  - {year: 1997, max: 6.90, min: 2.38}
+  - {year: 1998, max: 7.19, min: 3.00}
+  - {year: 1999, max: 4.76, min: 0.78}
+  - {year: 2000, max: 4.25, min: 0.86}
+  - {year: 2001, max: 4.06, min: 0.85}
+  - {year: 2002, max: 4.06, min: 0.98}
+  - {year: 2003, max: 4.76, min: 0.91}
+  - {year: 2004, max: 4.84, min: 1.39}
+  - {year: 2005, max: 3.91, min: 0.75}
+  - {year: 2006, max: 4.30, min: 1.38}
+  - {year: 2007, max: 4.77, min: 0.54}
+  - {year: 2008, max: 4.02, min: 0.49}
+  - {year: 2009, max: 3.22, min: 0.47}
+  - {year: 2010, max: 3.83, min: 0.97}
+  - {year: 2011, max: 4.60, min: 0.44}
+  - {year: 2012, max: 5.05, min: 0.38}
+  - {year: 2013, max: 5.28, min: 0.50}
+  - {year: 2014, max: 7.38, min: 0.70}
+  - {year: 2015, max: 7.88, min: 1.90}
+  - {year: 2016, max: 7.88, min: 1.45}
+  - {year: 2017, max: 5.05, min: 1.32}
+  - {year: 2018, max: 6.02, min: 3.71}
+  - {year: 2019, max: 7.58, min: 0.67}
+  - {year: 2020, max: 3.28, min: -0.54}
+  - {year: 2021, max: 4.72, min: -0.75}
+  - {year: 2022, max: 3.59, min: -0.38}
+  - {year: 2023, max: 5.35, min: -0.25}
+  - {year: 2024, max: 1.42, min: -1.61}
+  - {year: 2025, max: 4.06, min: -0.27}
+  - {year: 2026, max: 3.31, min: 0.02, partial_until: "2026-06-17"}

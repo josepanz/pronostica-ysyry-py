@@ -1,0 +1,42 @@
+{
+  "station_id": "test-0001",
+  "source_id": "test",
+  "unit": "m",
+  "transcription": {
+    "method": "manual_from_chart_image",
+    "transcribed_on": "2026-12-20",
+    "verified_by_second_reader": false
+  },
+  "source_url": "https://annp.gov.py/?p=22784",
+  "source_image_url": "https://annp.gov.py/wp-content/uploads/2026/06/Anadir-un-subtitulo-2-2.jpeg",
+  "evidence_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "notes": [
+    "Fixture sintética."
+  ],
+  "years": [
+    {
+      "year": 1980,
+      "max": 6.53,
+      "min": 3.05,
+      "partial_until": null
+    },
+    {
+      "year": 1981,
+      "max": 4.4,
+      "min": 2.03,
+      "partial_until": null
+    },
+    {
+      "year": 1982,
+      "max": 7.76,
+      "min": 1.98,
+      "partial_until": null
+    },
+    {
+      "year": 2026,
+      "max": 3.31,
+      "min": 0.02,
+      "partial_until": "2026-06-17"
+    }
+  ]
+}

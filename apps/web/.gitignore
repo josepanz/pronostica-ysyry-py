@@ -1,0 +1,7 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+# Copiado desde data/published/v1 por scripts/copy-data.mjs
+public/data/

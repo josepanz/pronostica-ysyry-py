@@ -139,7 +139,38 @@ def build_events(paths: Paths) -> int:
     return len(events)
 
 
+ANNP_SOURCE_URL = "https://annp.gov.py/?p=22784"
+ANNP_IMAGE_URL = "https://annp.gov.py/wp-content/uploads/2026/06/Anadir-un-subtitulo-2-2.jpeg"
+ANNP_EVIDENCE_SHA256 = "0cbd3acbedd2dc6941068cc40c17a3eaf8e12acd505cf7dd0b505208a2594b09"
+ANNP_NOTES = [
+    "Transcripción manual desde el gráfico publicado por ANNP, no desde una tabla.",
+    "Las etiquetas del gráfico están en cm; acá se publican convertidas a m.",
+    "Las fechas de los extremos no constan en la fuente.",
+    "2026 es un año parcial (hasta 2026-06-17) y está desactualizado frente al nivel actual.",
+    "Licencia de la fuente pendiente de verificación; se publica con atribución a ANNP.",
+]
+
+
+def build_annual_extremes(paths: Paths) -> int:
+    raw = yaml.safe_load((CURATED_DIR / "annp_annual_extremes.yml").read_text("utf-8"))
+    data = {
+        "station_id": raw["station_id"],
+        "source_id": raw["source_id"],
+        "unit": raw["unit"],
+        "transcription": raw["transcription"],
+        "source_url": ANNP_SOURCE_URL,
+        "source_image_url": ANNP_IMAGE_URL,
+        "evidence_sha256": ANNP_EVIDENCE_SHA256,
+        "notes": ANNP_NOTES,
+        "years": [{**y, "partial_until": y.get("partial_until")} for y in raw["years"]],
+    }
+    out = paths.published / "annual-extremes" / f"{data['station_id']}.json"
+    write_validated(out, "annual-extremes", data)
+    return len(data["years"])
+
+
 def build_catalog(paths: Paths, now: datetime) -> None:
     build_sources(paths, now)
     build_events(paths)
+    build_annual_extremes(paths)
     build_stations(paths, now)

@@ -2,9 +2,9 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from ysyry_pipelines.catalog import build_catalog, freshness
-from ysyry_pipelines.ingest import ingest_dmh
-from ysyry_pipelines.io import ContractError, read_json, validate
+from pronostica_pipelines.catalog import build_catalog, freshness
+from pronostica_pipelines.ingest import ingest_dmh
+from pronostica_pipelines.io import ContractError, read_json, validate
 
 SID = "dmh-2000086218"
 
@@ -81,3 +81,27 @@ def test_schema_validation_rejects_bad_data():
         validate("runs", {"runs": [{"id": "x"}]})
     with pytest.raises(ContractError):
         validate("stations", {"generated_at": "ayer", "stations": []})
+
+
+def test_annual_extremes_published_and_valid(paths):
+    from pronostica_pipelines.catalog import build_annual_extremes
+
+    assert build_annual_extremes(paths) == 47
+    d = read_json(paths.published / "annual-extremes" / f"{SID}.json")
+    validate("annual-extremes", d)
+    by_year = {y["year"]: y for y in d["years"]}
+    assert (by_year[1983]["max"], by_year[1983]["partial_until"]) == (9.01, None)
+    assert by_year[2024]["min"] == -1.61
+    assert by_year[2026]["partial_until"] == "2026-06-17"
+    assert d["transcription"]["verified_by_second_reader"] is False
+    assert len(d["evidence_sha256"]) == 64 and d["notes"]
+
+
+def test_annual_extremes_schema_rejects_extra_fields(paths):
+    from pronostica_pipelines.catalog import build_annual_extremes
+
+    build_annual_extremes(paths)
+    d = read_json(paths.published / "annual-extremes" / f"{SID}.json")
+    d["years"][0]["date"] = "1980-01-01"
+    with pytest.raises(ContractError):
+        validate("annual-extremes", d)

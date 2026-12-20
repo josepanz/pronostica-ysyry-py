@@ -33,12 +33,12 @@ jobs:
       - name: Tests
         run: python -m pytest pipelines
       - name: Ingesta DMH
-        run: python -m ysyry_pipelines ingest dmh
+        run: python -m pronostica_pipelines ingest dmh
       - name: Recorte DEM (solo manual)
         if: github.event_name == 'workflow_dispatch' && inputs.dem
-        run: python -m ysyry_pipelines ingest dem
+        run: python -m pronostica_pipelines ingest dem
       - name: Catálogo
-        run: python -m ysyry_pipelines ingest catalog
+        run: python -m pronostica_pipelines ingest catalog
       - name: Publicar cambios
         run: |
           if [ -n "$(git status --porcelain data/published)" ]; then

@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-20T12:00:00Z",
+  "sources": [
+    {
+      "id": "test",
+      "organization": "Organización sintética",
+      "name": "Fuente de prueba",
+      "url": "https://example.org/fuente",
+      "terms_url": null,
+      "license": "desconocida — pendiente de verificación",
+      "attribution": "Fuente de prueba (sintética)",
+      "variables": ["nivel de río"],
+      "status": "active",
+      "ingestion_method": "scraping",
+      "last_verified_at": null,
+      "limitations": ["Datos sintéticos de prueba."]
+    }
+  ]
+}

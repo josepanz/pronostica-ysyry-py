@@ -33,7 +33,7 @@
         "nivel_del_rio"
       ],
       "status": "manual",
-      "ingestion_method": "Consulta manual (el sitio bloquea clientes automáticos)",
+      "ingestion_method": "Transcripción manual desde el gráfico publicado",
       "last_verified_at": null,
       "limitations": [
         "Responde con un desafío/bloqueo a clientes automáticos; no se ingiere automáticamente.",
@@ -113,5 +113,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-20T16:00:32Z"
+  "generated_at": "2026-12-20T16:07:27Z"
 }

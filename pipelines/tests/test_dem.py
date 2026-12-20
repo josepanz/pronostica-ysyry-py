@@ -1,4 +1,4 @@
-from ysyry_pipelines.dem.clip import tile_name, tiles_for_bbox
+from pronostica_pipelines.dem.clip import tile_name, tiles_for_bbox
 
 
 def test_tile_name_pilot_bbox():

@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-20T12:00:00Z",
+  "stations": [
+    {
+      "id": "test-0001",
+      "source_id": "test",
+      "source_station_code": "0001",
+      "name": "Estación sintética A",
+      "river": "Río de prueba",
+      "location": { "lat": -25.28, "lon": -57.635, "precision": "approximate", "note": "Sintética" },
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": { "date": "2026-12-20", "value": 3.21 },
+      "freshness": { "status": "fresh", "last_success_at": "2026-12-20T10:00:00Z", "last_attempt_at": "2026-12-20T10:00:00Z" }
+    },
+    {
+      "id": "test-0002",
+      "source_id": "test",
+      "source_station_code": "0002",
+      "name": "Estación sintética B",
+      "river": null,
+      "location": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": null,
+      "freshness": { "status": "never", "last_success_at": null, "last_attempt_at": null }
+    }
+  ]
+}

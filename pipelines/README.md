@@ -1,4 +1,4 @@
-# ysyry-pipelines
+# pronostica-pipelines
 
 Pipelines que producen `data/published/v1/` (contrato en `../contracts/`). Python ≥ 3.12.
 
@@ -12,10 +12,10 @@ ruff check pipelines
 
 ## Correr (desde la raíz del repo)
 ```bash
-python -m ysyry_pipelines ingest dmh       # nivel del río Asunción (1 solicitud), merge acumulativo
-python -m ysyry_pipelines ingest dem       # recorte Copernicus GLO-30 (lee ventana del COG en S3)
-python -m ysyry_pipelines ingest catalog   # sources.json, stations.json, events/*.json
-python -m ysyry_pipelines ingest all
+python -m pronostica_pipelines ingest dmh       # nivel del río Asunción (1 solicitud), merge acumulativo
+python -m pronostica_pipelines ingest dem       # recorte Copernicus GLO-30 (lee ventana del COG en S3)
+python -m pronostica_pipelines ingest catalog   # sources.json, stations.json, events/*.json
+python -m pronostica_pipelines ingest all
 ```
 Una falla de la fuente (red, HTML distinto) se registra como `failed` en `ingestion/runs.json`, no borra
 datos y termina con código 0. Un bug o un artefacto que incumple el contrato lanza excepción (código ≠ 0).

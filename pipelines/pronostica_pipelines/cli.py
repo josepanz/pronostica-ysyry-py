@@ -1,4 +1,4 @@
-"""CLI: python -m ysyry_pipelines ingest {dmh,dem,catalog,all}"""
+"""CLI: python -m pronostica_pipelines ingest {dmh,dem,catalog,all}"""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from .paths import Paths
 
 def main(argv: list[str] | None = None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
-    ap = argparse.ArgumentParser(prog="ysyry_pipelines")
+    ap = argparse.ArgumentParser(prog="pronostica_pipelines")
     sub = ap.add_subparsers(dest="cmd", required=True)
     ing = sub.add_parser("ingest")
     ing.add_argument("target", choices=["dmh", "dem", "catalog", "all"])

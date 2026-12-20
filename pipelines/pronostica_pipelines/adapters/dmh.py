@@ -10,7 +10,7 @@ from datetime import date, datetime
 import httpx
 from selectolax.lexbor import LexborHTMLParser
 
-USER_AGENT = "Ysyry/0.1 (+https://github.com/josepanz/ysyry)"
+USER_AGENT = "PronosticaPY/0.1 (+https://github.com/josepanz/pronostica-py)"
 SOURCE_DATASET = "dmh-nivel-rio-convencional"
 URL_TEMPLATE = "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code={code}"
 TIMEOUT_SECONDS = 30

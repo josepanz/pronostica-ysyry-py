@@ -1,8 +1,8 @@
 from datetime import UTC, date, datetime
 
-from ysyry_pipelines.adapters.dmh import Reading
-from ysyry_pipelines.io import validate
-from ysyry_pipelines.merge import compute_gaps, merge_series, to_csv
+from pronostica_pipelines.adapters.dmh import Reading
+from pronostica_pipelines.io import validate
+from pronostica_pipelines.merge import compute_gaps, merge_series, to_csv
 
 T1 = datetime(2026, 12, 20, 11, tzinfo=UTC)
 T2 = datetime(2026, 12, 21, 11, tzinfo=UTC)

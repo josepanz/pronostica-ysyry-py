@@ -1,0 +1,19 @@
+{
+  "code": "test",
+  "name": "Evento sintético",
+  "reference_station_id": "test-0001",
+  "period": { "start": null, "end": null },
+  "peak": {
+    "value": 5.55,
+    "unit": "m",
+    "date": null,
+    "verification": "documented_pending_verification",
+    "source_url": "https://example.org/evento",
+    "note": "Valor ficticio."
+  },
+  "series_available": false,
+  "evidence": [
+    { "title": "Evidencia sintética", "url": "https://example.org/e", "accessed_on": "2026-12-20", "kind": "other" }
+  ],
+  "limitations": ["Sin serie diaria."]
+}
