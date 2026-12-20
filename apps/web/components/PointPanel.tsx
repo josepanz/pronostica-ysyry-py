@@ -9,6 +9,7 @@ import { openDemReader } from '@/lib/geo/demReader';
 import { formatDistance } from '@/lib/geo/haversine';
 import type { LatLon } from '@/lib/location/parse';
 import { formatDate, formatMeters } from '@/lib/series';
+import { RainForecast } from './RainForecast';
 import { nearestLocated } from '@/lib/stations';
 
 type DemState =
@@ -168,6 +169,7 @@ export function PointPanel({
           )}
         </>
       )}
+      <RainForecast point={point} />
       <h3>Estación más cercana</h3>
       {near ? (
         <p>

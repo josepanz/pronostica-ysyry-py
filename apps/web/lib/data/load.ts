@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, HydroEvent, HydroManifest, RunsFile, Series, SourcesFile, StationsFile } from '../contracts';
+import type { AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, HydroEvent, HydroManifest, RainSeries, RunsFile, Series, SourcesFile, StationsFile } from '../contracts';
 import {
   annualExtremesSchema,
   correctionsSchema,
@@ -7,6 +7,7 @@ import {
   evaluationSchema,
   eventSchema,
   hydroManifestSchema,
+  rainSeriesSchema,
   runsSchema,
   seriesSchema,
   sourcesSchema,
@@ -63,6 +64,7 @@ export interface DataLoader {
   corrections(stationId: string): Promise<Loaded<CorrectionsFile>>;
   hydroManifest(layerId: string): Promise<Loaded<HydroManifest>>;
   evaluation(stationId: string): Promise<Loaded<Evaluation>>;
+  rain(areaId: string): Promise<Loaded<RainSeries>>;
 }
 
 export function createDataLoader(read: ReadText): DataLoader {
@@ -77,5 +79,6 @@ export function createDataLoader(read: ReadText): DataLoader {
     corrections: (id) => load(read, `corrections/${id}.json`, correctionsSchema),
     hydroManifest: (layerId) => load(read, `hydro/${layerId}.manifest.json`, hydroManifestSchema),
     evaluation: (id) => load(read, `evaluation/${id}.json`, evaluationSchema),
+    rain: (id) => load(read, `rain/${id}.json`, rainSeriesSchema),
   };
 }

@@ -256,3 +256,21 @@ export interface Evaluation {
   skipped_origins: EvalSkipped[];
   conclusion_text: string;
 }
+
+export interface RainObservation {
+  date: string;
+  value: number;
+  cells_used: number;
+}
+export interface RainSeries {
+  area_id: string;
+  source_id: string;
+  dataset_version: string;
+  unit: 'mm';
+  aggregation: 'areal_mean';
+  time_resolution: 'P1D';
+  bbox: number[];
+  observations: RainObservation[];
+  gaps: SeriesGap[];
+  limitations: string[];
+}

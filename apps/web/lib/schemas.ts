@@ -6,6 +6,7 @@ import type {
   DemManifest,
   HydroManifest,
   HydroEvent,
+  RainSeries,
   RunsFile,
   Series,
   SourcesFile,
@@ -315,5 +316,22 @@ export const evaluationSchema: z.ZodType<Evaluation> = z
         .strict(),
     ),
     conclusion_text: z.string(),
+  })
+  .strict();
+
+export const rainSeriesSchema: z.ZodType<RainSeries> = z
+  .object({
+    area_id: z.string().regex(/^[a-z0-9-]+$/),
+    source_id: z.string(),
+    dataset_version: z.string(),
+    unit: z.literal('mm'),
+    aggregation: z.literal('areal_mean'),
+    time_resolution: z.literal('P1D'),
+    bbox: z.array(z.number()).length(4),
+    observations: z.array(
+      z.object({ date, value: z.number().min(0), cells_used: z.number().int().min(1) }).strict(),
+    ),
+    gaps: z.array(z.object({ from: date, to: date }).strict()),
+    limitations: z.array(z.string()),
   })
   .strict();

@@ -15,6 +15,8 @@ Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/
 | `dem/manifest.json` (+ `dem/*.tif`) | `dem-manifest.schema.json` |
 | `hydro/{layer_id}.manifest.json` (+ `hydro/{layer_id}.geojson`) | `hydro-layer.schema.json` |
 
+| `rain/{area_id}.json` (+ `rain/{area_id}.csv`) | `rain-series.schema.json` |
+
 Convenciones: fechas `YYYY-MM-DD` (día local de la fuente, `America/Asuncion`), instantes ISO-8601
 UTC con `Z`; unidades explícitas; `null` cuando un dato no se conoce (nunca un valor inventado).
 CSV de series: UTF-8, separador `,`, columnas `date,value,unit,quality,source_dataset`.
@@ -52,3 +54,10 @@ MAE del modelo ÷ MAE de la persistencia en las mismas filas, `n` = pares origen
 de observaciones dentro del intervalo empírico de residuos (nominal 0,80). `subset`: `crecida` = nivel en el origen ≥
 P90 del train del fold; `normal` = el resto. `skipped_origins` cuenta lo omitido por huecos (nunca se interpola).
 `conclusion_text` lo genera el código con reglas fijas desde los números. Agregar la ruta es un cambio compatible de v1.
+
+`rain/{area_id}.json` (S5, 0.5): precipitación diaria **areal** (media en mm/día de las celdas CHIRPS cuyo
+centro cae en `bbox`; `cells_used` = celdas con dato ese día). `dataset_version` nombra producto y versión
+exactos; `gaps` lista rangos que la fuente no publica (no se interpolan); `limitations` es obligatoria.
+El día es el **día UTC** de la fuente (no se desplaza a hora local). CSV: `date,value,unit,cells_used,source_dataset`.
+Agregar la ruta es un cambio compatible de v1. El pronóstico Open-Meteo no se publica: lo consulta el
+navegador directamente y no tiene contrato propio.

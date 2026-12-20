@@ -13,6 +13,10 @@ on:
         description: "Reingestar los Anuarios Hidrológicos DMH 2021–2025 (5 PDFs, manual)"
         type: boolean
         default: false
+      chirps:
+        description: "Actualizar lluvia areal CHIRPS v2.0 (incremental, lectura por ventana de COG)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,6 +48,9 @@ jobs:
       - name: Anuarios hidrológicos (solo manual)
         if: github.event_name == 'workflow_dispatch' && inputs.anuarios
         run: python -m pronostica_pipelines ingest anuarios
+      - name: Lluvia CHIRPS (solo manual, incremental)
+        if: github.event_name == 'workflow_dispatch' && inputs.chirps
+        run: python -m pronostica_pipelines ingest chirps
       - name: Catálogo
         run: python -m pronostica_pipelines ingest catalog
       - name: Publicar cambios
