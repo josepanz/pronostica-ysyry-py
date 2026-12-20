@@ -57,9 +57,9 @@ GitHub Actions (cron diario)            GitHub Pages
 | # | Slice | Ejecuta | Valida | Estado |
 |---|---|---|---|---|
 | S0 | Repo, licencia, plan, ADRs, contratos | Opus | — | ✅ |
-| S1a | Pipeline DMH Asunción (acumulativo) + DEM recorte + catálogo + Action de ingesta | Sonnet | Opus | ⏳ |
-| S1b | Web estática: mapa, entrada de ubicación, ficha del punto (DEM), estación + gráfico + CSV, fuentes, evento 1983, Action de Pages | Sonnet | Opus | ⏳ |
-| R | Investigación de fuentes históricas (anuarios DMH, SIAP, ANNP, inventario de estaciones DMH) | Sonnet | Opus | ⏳ |
+| S1a | Pipeline DMH Asunción (acumulativo) + DEM recorte + catálogo + Action de ingesta | Sonnet | Opus | ✅ |
+| S1b | Web estática: mapa, entrada de ubicación, ficha del punto (DEM), estación + gráfico + CSV, fuentes, evento 1983, Action de Pages | Sonnet | Opus | ✅ (en Pages) |
+| R | Investigación de fuentes históricas (anuarios DMH, SIAP, ANNP, inventario de estaciones DMH) | Sonnet | Opus | ✅ |
 | S1c | Docs de repo (README es/en, CONTRIBUTING, SECURITY, CoC, CITATION, DATA_LICENSES, THIRD_PARTY_NOTICES) | Haiku | Opus | pendiente |
 | S2 | API FastAPI + PostGIS + Alembic + Compose que carga `data/published` y sirve `/api/v1` | Sonnet | Opus | pendiente |
 | S3 | Serie histórica Asunción (desde la fuente que encuentre R) + replay 1983 con datos | Sonnet | Opus | pendiente |
