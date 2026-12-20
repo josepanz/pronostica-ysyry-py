@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type {
   AnnualExtremes,
+  CorrectionsFile,
   DemManifest,
   HydroEvent,
   RunsFile,
@@ -207,5 +208,30 @@ export const annualExtremesSchema: z.ZodType<AnnualExtremes> = z
         })
         .strict(),
     ),
+  })
+  .strict();
+
+export const correctionsSchema: z.ZodType<CorrectionsFile> = z
+  .object({
+    station_id: z.string(),
+    unit: z.literal('m'),
+    notes: z.array(z.string()),
+    corrections: z
+      .array(
+        z
+          .object({
+            date,
+            source_dataset: z.string(),
+            original_raw: z.string(),
+            corrected_value: z.number(),
+            quality: z.literal('estimated'),
+            reason: z.string().min(1),
+            evidence: z.array(z.object({ title: z.string(), url: z.string() }).strict()).min(1),
+            decided_by: z.string(),
+            decided_on: date,
+          })
+          .strict(),
+      )
+      .min(1),
   })
   .strict();

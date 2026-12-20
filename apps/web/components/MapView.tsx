@@ -6,6 +6,7 @@ import type { DemManifest, Station } from '@/lib/contracts';
 import { MAP_STYLE_URL } from '@/lib/config';
 import type { LatLon } from '@/lib/location/parse';
 import { PRECISION_LABEL } from '@/lib/labels';
+import { countWithoutLocation } from '@/lib/stations';
 
 interface Props {
   stations: Station[];
@@ -28,6 +29,7 @@ export default function MapView({ stations, manifest, point, flyTo, onCenterChan
   useEffect(() => {
     cbs.current = { onCenterChange, onPick };
   }, [onCenterChange, onPick]);
+  const withoutLocation = countWithoutLocation(stations);
   const [showDem, setShowDem] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -159,6 +161,13 @@ export default function MapView({ stations, manifest, point, flyTo, onCenterChan
         <span><i className="swatch swatch-dem" /> Límite del DEM publicado</span>
         <span><i className="swatch swatch-point" /> Punto consultado</span>
       </div>
+      {withoutLocation > 0 && (
+        <p className="help" role="note">
+          {withoutLocation === 1 ? '1 estación sin ubicación publicada' : `${withoutLocation} estaciones sin ubicación publicada`} por
+          la fuente: no aparece{withoutLocation === 1 ? '' : 'n'} en el mapa, pero sí en la{' '}
+          <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/estaciones/`}>lista de estaciones</a>.
+        </p>
+      )}
     </>
   );
 }

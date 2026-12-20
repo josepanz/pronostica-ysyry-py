@@ -12,6 +12,7 @@ const MAP: Record<string, string> = {
   'events/test.json': 'event.synthetic.json',
   'dem/manifest.json': 'dem-manifest.synthetic.json',
   'annual-extremes/test-0001.json': 'annual-extremes.synthetic.json',
+  'corrections/test-0001.json': 'corrections.synthetic.json',
 };
 
 const fromFixtures: ReadText = async (rel) => {
@@ -30,6 +31,7 @@ describe('carga y validación de contratos', () => {
     expect((await loader.event('test')).status).toBe('ok');
     expect((await loader.demManifest()).status).toBe('ok');
     expect((await loader.annualExtremes('test-0001')).status).toBe('ok');
+    expect((await loader.corrections('test-0001')).status).toBe('ok');
   });
 
   it('archivo inexistente → missing (estado vacío honesto)', async () => {
@@ -72,5 +74,21 @@ describe('carga y validación de contratos', () => {
     const bad = structuredClone(base);
     bad.years[0].partial_until = '17/06/2026';
     expect((await createDataLoader(async () => JSON.stringify(bad)).annualExtremes('x')).status).toBe('invalid');
+  });
+
+  it('correcciones: faltante → missing; campo extra, sin evidencia o calidad distinta → invalid', async () => {
+    expect(await loader.corrections('nada')).toEqual({ status: 'missing' });
+    const base = JSON.parse((await fromFixtures('corrections/test-0001.json')) ?? '{}');
+    const check = async (mutate: (d: typeof base) => void) => {
+      const d = structuredClone(base);
+      mutate(d);
+      return (await createDataLoader(async () => JSON.stringify(d)).corrections('x')).status;
+    };
+    expect(await check((d) => (d.corrections[0].extra = 1))).toBe('invalid');
+    expect(await check((d) => (d.corrections[0].evidence = []))).toBe('invalid');
+    expect(await check((d) => (d.corrections[0].quality = 'raw'))).toBe('invalid');
+    expect(await check((d) => (d.corrections = []))).toBe('invalid');
+    expect(await check((d) => (d.corrections[0].decided_on = '04/01/2000'))).toBe('invalid');
+    expect(await check(() => undefined)).toBe('ok');
   });
 });

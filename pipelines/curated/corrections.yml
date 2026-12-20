@@ -1,0 +1,21 @@
+# Correcciones manuales DOCUMENTADAS de valores de la fuente. Decisión del dueño del proyecto.
+# El adaptador las aplica ANTES de validar; el año se publica solo si valida completo después de corregir.
+# La observación corregida se publica con quality "estimated" y raw_value = texto original (original_raw).
+# Si la celda del PDF ya no dice `original_raw`, la corrección no se aplica y el año se rechaza.
+corrections:
+  - station_id: dmh-2000086218
+    date: "2023-01-03"
+    source_dataset: dmh-anuario-hidrologico-2023
+    original_raw: "0,25"
+    corrected_value: -0.25
+    reason: >-
+      El anuario DMH 2023 imprime el 03-01-2023 de Asunción como «0,25» (positivo), pero su propio
+      máximo de enero es 0,16 m, que ese valor contradice. ANNP publica −0,25 m como nivel mínimo anual
+      de 2023. Se asume que el signo menos se omitió en la transcripción del PDF y se corrige a −0,25 m.
+    evidence:
+      - title: "Anuario Hidrológico DMH 2023 — valores diarios de Asunción: máximo de enero 0,16 m (el 03-01-2023 figura como 0,25)"
+        url: "https://www.meteorologia.gov.py/wp-content/uploads/2024/04/ANUARIO_HIDRO_2023.pdf"
+      - title: "ANNP — niveles máximos y mínimos anuales del río Paraguay en Asunción: 2023 mínimo −0,25 m, máximo 5,35 m (gráfico, actualización 17-06-2026)"
+        url: "https://annp.gov.py/?p=22784"
+    decided_by: "dueño del proyecto"
+    decided_on: "2026-12-20"

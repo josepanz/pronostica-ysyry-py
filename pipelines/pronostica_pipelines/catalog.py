@@ -8,10 +8,13 @@ from zoneinfo import ZoneInfo
 import yaml
 
 from . import __version__
+from .adapters import anuarios, dmh
 from .io import iso, read_json, write_validated
 from .paths import CONFIG_DIR, CURATED_DIR, Paths
 
-MAX_RUNS = 200
+MAX_RUNS = 200  # tope del contrato (runs.schema.json)
+RUNS_PER_DATASET = 5  # 31 estaciones x 5 + anuarios + legado < 200; alcanza para la frescura por estación
+LEGACY_RUN_DATASETS = {"2000086218": "dmh-nivel-rio-convencional"}  # antes de S4 un único run DMH (Asunción)
 FRESH_MAX_DAYS = 2
 SUCCESS_STATUSES = ("success", "partial")
 
@@ -40,7 +43,12 @@ def _write_stable(path, schema: str, data: dict, now: datetime) -> bool:
 def record_run(paths: Paths, run: dict) -> None:
     path = paths.published / "ingestion" / "runs.json"
     runs = (read_json(path) or {"runs": []})["runs"]
-    write_validated(path, "runs", {"runs": ([run] + runs)[:MAX_RUNS]})
+    kept, per_dataset = [], {}
+    for r in [run] + runs:  # más reciente primero
+        n = per_dataset[r["dataset"]] = per_dataset.get(r["dataset"], 0) + 1
+        if n <= RUNS_PER_DATASET:
+            kept.append(r)
+    write_validated(path, "runs", {"runs": kept[:MAX_RUNS]})
 
 
 def new_run(
@@ -56,7 +64,7 @@ def new_run(
     error: str | None = None,
 ) -> dict:
     return {
-        "id": f"{source_id}-{started.strftime('%Y%m%dT%H%M%SZ')}",
+        "id": f"{dataset}-{started.strftime('%Y%m%dT%H%M%SZ')}",
         "source_id": source_id,
         "dataset": dataset,
         "started_at": iso(started),
@@ -103,7 +111,11 @@ def build_stations(paths: Paths, now: datetime) -> None:
         if series and series["observations"]:
             o = series["observations"][-1]
             latest = {"date": o["date"], "value": o["value"]}
-        runs = [r for r in runs_all if r["source_id"] == cfg["source_id"]]
+        datasets = {
+            dmh.run_dataset(cfg["source_station_code"]),
+            LEGACY_RUN_DATASETS.get(cfg["source_station_code"]),
+        }
+        runs = [r for r in runs_all if r["source_id"] == cfg["source_id"] and r["dataset"] in datasets]
         out.append(
             {
                 "id": sid,
@@ -169,8 +181,56 @@ def build_annual_extremes(paths: Paths) -> int:
     return len(data["years"])
 
 
+CORRECTIONS_NOTES = [
+    "Cada corrección fue decidida por el dueño del proyecto con la evidencia citada; no es una corrección de la fuente.",  # noqa: E501
+    "El valor corregido figura en la serie con calidad «estimated» y su `raw_value` conserva el texto original del PDF.",  # noqa: E501
+]
+
+
+def build_corrections(paths: Paths, corrections: list[anuarios.Correction] | None = None) -> int:
+    """Publica `corrections/{station_id}.json` con las correcciones de curated/corrections.yml que están
+    efectivamente aplicadas en la serie publicada (la derivación es sin estado: no depende de la corrida)."""
+    by_station: dict[str, list[anuarios.Correction]] = {}
+    for c in anuarios.load_corrections() if corrections is None else corrections:
+        series = read_json(paths.published / "series" / f"{c.station_id}.json")
+        obs = next(
+            (o for o in (series or {"observations": []})["observations"] if o["date"] == c.date.isoformat()),
+            None,
+        )
+        if (
+            obs
+            and obs["quality"] == "estimated"
+            and obs["value"] == c.corrected_value
+            and obs["raw_value"] == c.original_raw
+        ):
+            by_station.setdefault(c.station_id, []).append(c)
+    for sid, items in by_station.items():
+        data = {
+            "station_id": sid,
+            "unit": "m",
+            "notes": CORRECTIONS_NOTES,
+            "corrections": [
+                {
+                    "date": c.date.isoformat(),
+                    "source_dataset": c.source_dataset,
+                    "original_raw": c.original_raw,
+                    "corrected_value": c.corrected_value,
+                    "quality": "estimated",
+                    "reason": c.reason,
+                    "evidence": [{"title": t, "url": u} for t, u in c.evidence],
+                    "decided_by": c.decided_by,
+                    "decided_on": c.decided_on,
+                }
+                for c in sorted(items, key=lambda c: c.date)
+            ],
+        }
+        write_validated(paths.published / "corrections" / f"{sid}.json", "corrections", data)
+    return sum(len(v) for v in by_station.values())
+
+
 def build_catalog(paths: Paths, now: datetime) -> None:
     build_sources(paths, now)
     build_events(paths)
     build_annual_extremes(paths)
+    build_corrections(paths)
     build_stations(paths, now)

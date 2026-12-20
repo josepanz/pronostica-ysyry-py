@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 const LINKS = [
   { href: '/', label: 'Inicio' },
+  { href: '/estaciones/', label: 'Estaciones' },
   { href: '/mapa/', label: 'Mapa y consulta' },
   { href: '/eventos/1983/', label: 'Evento 1983' },
   { href: '/datos/', label: 'Datos' },

@@ -11,6 +11,7 @@ Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/
 | `ingestion/runs.json` | `runs.schema.json` |
 | `events/{code}.json` | `event.schema.json` |
 | `annual-extremes/{station_id}.json` | `annual-extremes.schema.json` |
+| `corrections/{station_id}.json` | `corrections.schema.json` |
 | `dem/manifest.json` (+ `dem/*.tif`) | `dem-manifest.schema.json` |
 
 Convenciones: fechas `YYYY-MM-DD` (día local de la fuente, `America/Asuncion`), instantes ISO-8601
@@ -21,3 +22,15 @@ Cambios incompatibles ⇒ `v2/`, nunca editar `v1` en sitio.
 `annual-extremes/{station_id}.json`: máximos y mínimos anuales (m) transcritos a mano desde un gráfico
 publicado (ver `transcription`, `source_image_url`, `evidence_sha256` y `notes`). No trae fechas de los
 extremos; `partial_until` marca el año incompleto. Agregar una ruta nueva es un cambio compatible de v1.
+
+`corrections/{station_id}.json`: correcciones manuales documentadas que están aplicadas en la serie
+publicada (motivo, evidencia con título y URL, quién y cuándo la decidió). La observación corregida
+figura en `series/` con `quality: "estimated"` y `raw_value` = texto original de la fuente; el
+archivo existe solo si la estación tiene al menos una corrección aplicada. Agregar la ruta es un
+cambio compatible de v1.
+
+S4 (todas las estaciones convencionales DMH) no cambia contratos: `series.source_dataset` de las
+observaciones diarias DMH sigue siendo `dmh-nivel-rio-convencional`; `runs.dataset` distingue la
+estación (`dmh-convencional-<código>`); `stations[].location` es `null` si la fuente oficial no
+publica coordenadas; `quality: "suspect"` sigue la regla de `docs/data-sources/quality.md`.
+`runs.json` conserva como máximo 5 corridas por `dataset` (tope del contrato: 200).

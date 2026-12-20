@@ -24,7 +24,7 @@ def main(argv: list[str] | None = None) -> int:
 
         for run in ingest_dmh(paths):
             print(
-                f"dmh: {run['status']} leídos={run['records_read']} "
+                f"{run['dataset']}: {run['status']} leídos={run['records_read']} "
                 f"escritos={run['records_written']} rechazados={run['records_rejected']}"
                 + (f" error={run['error_message']}" if run["error_message"] else "")
             )
@@ -41,13 +41,16 @@ def main(argv: list[str] | None = None) -> int:
         for run in runs:
             print(
                 f"anuarios {run['dataset']}: {run['status']} días={run['records_read']} "
-                f"escritos={run['records_written']}"
+                f"escritos={run['records_written']} rechazados={run['records_rejected']}"
                 + (f" error={run['error_message']}" if run["error_message"] else "")
             )
         print(f"anuarios: contraste SIAP = {report['siap']}")
         for y, e in report["years"].items():
             if e.get("siap"):
                 print(f"  siap {y}: {e['siap']}")
+            for code, st in e.get("stations", {}).items():
+                if st["status"] != "published":
+                    print(f"  {y} {st['name']} ({code}): {st['status']} {st.get('problems', '')}")
     if t in ("catalog", "all"):
         build_catalog(paths, datetime.now(UTC))
         print("catalog: sources, events, stations escritos")

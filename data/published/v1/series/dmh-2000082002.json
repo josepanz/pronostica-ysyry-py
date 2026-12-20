@@ -1,0 +1,135 @@
+{
+  "station_id": "dmh-2000082002",
+  "unit": "m",
+  "time_resolution": "P1D",
+  "timezone_original": "America/Asuncion",
+  "observations": [
+    {
+      "date": "2026-12-04",
+      "value": 5.0,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "5.00m",
+      "first_seen_at": "2026-12-20T17:27:30Z"
+    },
+    {
+      "date": "2026-12-05",
+      "value": 5.67,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "5.67m",
+      "first_seen_at": "2026-12-20T17:27:30Z"
+    },
+    {
+      "date": "2026-12-06",
+      "value": 5.65,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "5.65m",
+      "first_seen_at": "2026-12-20T17:27:30Z"
+    },
+    {
+      "date": "2026-12-07",
+      "value": 5.69,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "5.69m",
+      "first_seen_at": "2026-12-20T17:27:30Z"
+    },
+    {
+      "date": "2026-12-08",
+      "value": 5.71,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "5.71m",
+      "first_seen_at": "2026-12-20T17:27:30Z"
+    },
+    {
+      "date": "2026-12-09",
+      "value": 5.76,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "5.76m",
+      "first_seen_at": "2026-12-20T17:27:30Z"
+    },
+    {
+      "date": "2026-12-10",
+      "value": 5.89,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "5.89m",
+      "first_seen_at": "2026-12-20T17:27:30Z"
+    },
+    {
+      "date": "2026-12-11",
+      "value": 6.01,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "6.01m",
+      "first_seen_at": "2026-12-20T17:27:30Z"
+    },
+    {
+      "date": "2026-12-12",
+      "value": 6.17,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "6.17m",
+      "first_seen_at": "2026-12-20T17:27:30Z"
+    },
+    {
+      "date": "2026-12-13",
+      "value": 6.31,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "6.31m",
+      "first_seen_at": "2026-12-20T17:27:30Z"
+    },
+    {
+      "date": "2026-12-14",
+      "value": 6.45,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "6.45m",
+      "first_seen_at": "2026-12-20T17:27:30Z"
+    },
+    {
+      "date": "2026-12-15",
+      "value": 6.63,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "6.63m",
+      "first_seen_at": "2026-12-20T17:27:30Z"
+    },
+    {
+      "date": "2026-12-16",
+      "value": 6.8,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "6.80m",
+      "first_seen_at": "2026-12-20T17:27:30Z"
+    },
+    {
+      "date": "2026-12-17",
+      "value": 6.93,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "6.93m",
+      "first_seen_at": "2026-12-20T17:27:30Z"
+    },
+    {
+      "date": "2026-12-19",
+      "value": 7.2,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "7.20m",
+      "first_seen_at": "2026-12-20T17:27:30Z"
+    }
+  ],
+  "gaps": [
+    {
+      "from": "2026-12-18",
+      "to": "2026-12-18"
+    }
+  ],
+  "revisions": []
+}

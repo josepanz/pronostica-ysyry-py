@@ -1,21 +1,631 @@
+# Estaciones convencionales DMH (31). GENERADO por pipelines/scripts/build_stations_yml.py:
+# nombre/río/código/extremos desde indexconvencional.php; coordenadas SOLO de los anuarios DMH
+# (sin coordenadas en fuente oficial => location: null). `dmh_extremes` = mínimo/máximo históricos que
+# publica la DMH al `as_of` (base de la regla `suspect`, docs/data-sources/quality.md).
+# `anuario_name` = nombre en las Tablas del anuario (habilita `ingest anuarios` para esa estación).
 stations:
-  - source_id: dmh
-    source_station_code: "2000086218"
-    name: Asunción
-    river: Paraguay
-    url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086218
-    # Coordenadas de la Tabla 2.1/2.2 de los Anuarios Hidrológicos DMH 2021–2024 (verificadas en el PDF).
-    location:
-      lat: -25.27598
-      lon: -57.64060
-      precision: source
-      note: >-
-        Coordenadas publicadas por la DMH en los Anuarios Hidrológicos 2021–2024 (Tabla 2.1/2.2, estación
-        Asunción, OMM 86218, en operación desde 1904-01-01): 25°16'33.53"S 57°38'26.17"O, convertidas
-        a grados decimales. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal
-        ni el cero de escala (el anuario habla de "cero hidrológico" sin cota ni datum vertical).
-    department: Capital
-    municipality: Asunción
-    # No publicados por la DMH en la página consultada: no se inventan.
-    gauge_zero_elevation: null
-    vertical_datum: null
+- source_id: dmh
+  source_station_code: '2000082001'
+  name: Puerto Ladario - Brasil
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000082001
+  location: null
+  department: null
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: -0.68
+    min_date: '2024-10-16'
+    max: 4.24
+    max_date: '2023-07-18'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000082002'
+  name: Puerto Murtinho - Brasil
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000082002
+  location: null
+  department: null
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 0.53
+    min_date: '2024-10-24'
+    max: 9.75
+    max_date: '1982-06-26'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000082003'
+  name: Cáceres - Brasil
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000082003
+  location: null
+  department: null
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 0.26
+    min_date: '2021-09-27'
+    max: 5.47
+    max_date: '2023-03-29'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086009'
+  name: Isla Margarita
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086009
+  anuario_name: Isla Margarita
+  location:
+    lat: -21.69173
+    lon: -57.89318
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Isla Margarita,
+      OMM 86009, en operación desde 23/12/2015): 21° 41'' 30.22"S 57° 53'' 35.45" O, convertidas a grados decimales;
+      idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal
+      ni el cero de escala. El anuario cambia el formato del código (2000086009, 86009).'
+  department: Alto Paraguay
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 0.54
+    min_date: '2024-10-23'
+    max: 7.7
+    max_date: '2018-03-12'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086010'
+  name: Fuerte Olimpo
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086010
+  anuario_name: Fuerte Olimpo
+  location:
+    lat: -21.04341
+    lon: -57.86961
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Fuerte Olimpo,
+      OMM 86010, en operación desde 13/03/1970): 21° 2'' 36.28"S 57° 52'' 10.61"O, convertidas a grados decimales;
+      idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal
+      ni el cero de escala. El anuario cambia el formato del código (2000086010, 86010).'
+  department: Alto Paraguay
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: -1.58
+    min_date: '1971-10-26'
+    max: 9.6
+    max_date: '1988-06-09'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086033'
+  name: Bahía Negra
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086033
+  anuario_name: Bahía Negra
+  location:
+    lat: -20.22976
+    lon: -58.16757
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Bahía Negra,
+      OMM 86033, en operación desde 09/04/1931): 20° 13'' 47.15"S 58° 10'' 3.25" O, convertidas a grados decimales;
+      idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal
+      ni el cero de escala. El anuario cambia el formato del código (2000086033, 86033).'
+  department: Alto Paraguay
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: -1.32
+    min_date: '1971-09-26'
+    max: 6.95
+    max_date: '1982-06-13'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086088'
+  name: Vallemi
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086088
+  anuario_name: Vallemí
+  location:
+    lat: -22.15821
+    lon: -57.95886
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Vallemí, OMM
+      86088, en operación desde 21/07/1971): 22° 9'' 29.56"S 57° 57'' 31.91" O, convertidas a grados decimales;
+      idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal
+      ni el cero de escala. El anuario cambia el formato del código (2000086088, 86088).'
+  department: Concepción
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 0.42
+    min_date: '1971-09-24'
+    max: 8.56
+    max_date: '1982-06-24'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086134'
+  name: Concepción
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086134
+  anuario_name: Concepción
+  location:
+    lat: -23.40746
+    lon: -57.45459
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Concepción,
+      OMM 86134, en operación desde 01/10/1909): 23° 24'' 26.87"3 S 57° 27'' 16.54" O, convertidas a grados decimales;
+      idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal
+      ni el cero de escala. El anuario imprime un «3» espurio tras los segundos de la latitud; se ignoró. El anuario
+      cambia el formato del código (2000086134, 86134).'
+  department: Concepción
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 0.34
+    min_date: '1968-01-07'
+    max: 9.04
+    max_date: '2026-12-20'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086183'
+  name: Rosario
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086183
+  anuario_name: Rosario
+  location:
+    lat: -24.44853
+    lon: -57.146
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Rosario, OMM
+      86183, en operación desde 01/01/1932): 24° 26'' 54.69"S 57° 8'' 45.6" O, convertidas a grados decimales; idénticas
+      en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni
+      el cero de escala. El anuario cambia el formato del código (2000086183, 86183).'
+  department: San Pedro
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: -0.62
+    min_date: '2024-10-30'
+    max: 8.75
+    max_date: '2026-12-20'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086184'
+  name: Puerto Antequera
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086184
+  location: null
+  department: null
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: -0.49
+    min_date: '2024-10-31'
+    max: 8.45
+    max_date: '2026-12-20'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086211'
+  name: Villeta
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086211
+  anuario_name: Villeta
+  location:
+    lat: -25.50568
+    lon: -57.57551
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Villeta, OMM
+      86211, en operación desde 01/01/1932): 25° 30'' 20.44"S 57 ° 34'' 31.84" O, convertidas a grados decimales;
+      idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal
+      ni el cero de escala. El anuario cambia el formato del código (2000086211, 86211).'
+  department: Central
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: -1.21
+    min_date: '2024-11-01'
+    max: 8.94
+    max_date: '1983-05-30'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086218'
+  name: Asunción
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086218
+  anuario_name: Asunción
+  location:
+    lat: -25.27598
+    lon: -57.6406
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en los Anuarios Hidrológicos 2021–2024 (Tabla 2.1/2.2, estación Asunción,
+      OMM 86218, en operación desde 1904-01-01): 25°16''33.53"S 57°38''26.17"O, convertidas a grados decimales.
+      El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala (el anuario
+      habla de "cero hidrológico" sin cota ni datum vertical).'
+  department: Capital
+  municipality: Asunción
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: -1.61
+    min_date: '2024-11-02'
+    max: 9.01
+    max_date: '1983-05-29'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086219'
+  name: Ita Enramada
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086219
+  location: null
+  department: null
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: -1.04
+    min_date: '2024-11-01'
+    max: 8.47
+    max_date: '2026-12-20'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086252'
+  name: Humaitá
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086252
+  location: null
+  department: null
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: -0.25
+    min_date: '2021-10-02'
+    max: 7.74
+    max_date: '2019-06-07'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086254'
+  name: Alberdi
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086254
+  anuario_name: Alberdi
+  location:
+    lat: -26.18296
+    lon: -58.13826
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Alberdi, OMM
+      86254, en operación desde 24/06/1988): 26° 10'' 58.66"S 58° 8'' 17.72" O, convertidas a grados decimales;
+      idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal
+      ni el cero de escala. El anuario cambia el formato del código (2000086254, 86254).'
+  department: Ñeembucú
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: -0.77
+    min_date: '2024-11-08'
+    max: 10.14
+    max_date: '1992-06-10'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086255'
+  name: Pilar
+  river: Paraguay
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086255
+  anuario_name: Pilar
+  location:
+    lat: -26.86906
+    lon: -58.32886
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Pilar, OMM
+      86255, en operación desde 01/01/1932): 26° 52'' 8.62"S 58° 19'' 43.91" O, convertidas a grados decimales;
+      idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal
+      ni el cero de escala. El anuario cambia el formato del código (2000086255, 86255).'
+  department: Ñeembucú
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: -0.49
+    min_date: '1944-10-06'
+    max: 10.05
+    max_date: '1983-05-29'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086209'
+  name: Puerto Tigre
+  river: Paraná
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086209
+  location: null
+  department: null
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 2.01
+    min_date: '2026-04-09'
+    max: 7.91
+    max_date: '2026-11-27'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086210'
+  name: Salto del Guairá
+  river: Paraná
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086210
+  anuario_name: Salto del Guairá
+  location:
+    lat: -24.2775
+    lon: -54.29852
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Salto del
+      Guairá, OMM 86210, en operación desde 23/12/2015): 24° 16'' 38.99"S 54o 17'' 54.67" O, convertidas a grados
+      decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el
+      datum horizontal ni el cero de escala. El anuario cambia el formato del código (2000086210, 86210).'
+  department: Canindeyú
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 3.16
+    min_date: '2020-12-13'
+    max: 21.37
+    max_date: '2026-12-09'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086248'
+  name: Ciudad del Este
+  river: Paraná
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086248
+  anuario_name: Ciudad del Este
+  location:
+    lat: -25.51205
+    lon: -54.60543
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Ciudad del
+      Este, OMM 86248, en operación desde 29/12/2015): 25° 30'' 43.38"S 54° 36'' 19.56" O, convertidas a grados
+      decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el
+      datum horizontal ni el cero de escala. El anuario cambia el formato del código (2000086248, 86248).'
+  department: Alto Paraná
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 2.71
+    min_date: '2021-07-05'
+    max: 32.96
+    max_date: '2026-10-15'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086253'
+  name: Cerrito
+  river: Paraná
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086253
+  location: null
+  department: null
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: -0.4
+    min_date: '2021-12-29'
+    max: 7.35
+    max_date: '2026-12-20'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086257'
+  name: Ita Pirú
+  river: Paraná
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086257
+  anuario_name: Itá Pirú
+  location:
+    lat: -27.28789
+    lon: -58.56786
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Itá Pirú,
+      OMM 86257, en operación desde 29/12/2015): 27° 17'' 16.39"S 58° 34'' 4.31" O, convertidas a grados decimales;
+      idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal
+      ni el cero de escala. El código OMM de la estación cambia entre anuarios (2000086257, 86191, 86257).'
+  department: Ñeembucú
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 0.02
+    min_date: '2022-02-04'
+    max: 9.94
+    max_date: '2021-05-08'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086258'
+  name: Paso de Patria
+  river: Paraná
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086258
+  location: null
+  department: null
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 0.01
+    min_date: '2022-01-13'
+    max: 9.83
+    max_date: '2025-09-20'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086261'
+  name: Ayolas
+  river: Paraná
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086261
+  anuario_name: Ayolas
+  location:
+    lat: -27.39821
+    lon: -56.85255
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Ayolas, OMM
+      86261, en operación desde 03/01/1994): 27° 23'' 53.54"S 56° 51'' 9.17" O, convertidas a grados decimales;
+      idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal
+      ni el cero de escala. El anuario cambia el formato del código (2000086261, 86261).'
+  department: Misiones
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 0.0
+    min_date: '2007-09-13'
+    max: 6.65
+    max_date: '1997-02-07'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086263'
+  name: Panchito López
+  river: Paraná
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086263
+  location: null
+  department: null
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 0.1
+    min_date: '2020-10-23'
+    max: 7.63
+    max_date: '2026-12-19'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086264'
+  name: Coratei
+  river: Paraná
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086264
+  location: null
+  department: null
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: -0.29
+    min_date: '2022-02-22'
+    max: 7.71
+    max_date: '2026-12-03'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086288'
+  name: Ita Corá
+  river: Paraná
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086288
+  anuario_name: Itá Corá
+  location:
+    lat: -27.23531
+    lon: -58.21367
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Itá Corá,
+      OMM 86288, en operación desde 28/11/2015): 27° 14'' 7.11"S 58° 12'' 49.22" O, convertidas a grados decimales;
+      idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal
+      ni el cero de escala. El anuario cambia el formato del código (2000086288, 86288).'
+  department: Ñeembucú
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 0.6
+    min_date: '2021-05-24'
+    max: 9.0
+    max_date: '2026-12-20'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086295'
+  name: San Cosme y San Damían
+  river: Paraná
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086295
+  location: null
+  department: null
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 0.75
+    min_date: '2025-03-28'
+    max: 10.38
+    max_date: '2026-10-18'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086297'
+  name: Encarnación
+  river: Paraná
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086297
+  anuario_name: Encarnación
+  location:
+    lat: -27.36775
+    lon: -55.85624
+    precision: source
+    note: 'Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Encarnación,
+      OMM 86297, en operación desde 29/12/2015): 27° 22'' 3.9"S 55° 51'' 22.48" O, convertidas a grados decimales;
+      idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal
+      ni el cero de escala. El anuario cambia el formato del código (2000086297, 86297).'
+  department: Itapúa
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 3.1
+    min_date: '2026-04-11'
+    max: 12.0
+    max_date: '2023-12-31'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086067'
+  name: Pozo Hondo
+  river: Pilcomayo
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086067
+  location: null
+  department: null
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 0.0
+    min_date: '2024-12-10'
+    max: 5.73
+    max_date: '2026-01-24'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086262'
+  name: Villa Florida
+  river: Tebicuary
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086262
+  location: null
+  department: null
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: -0.01
+    min_date: '2023-02-14'
+    max: 5.66
+    max_date: '2023-11-07'
+    as_of: '2026-12-20'
+- source_id: dmh
+  source_station_code: '2000086029'
+  name: Estación Arirai
+  river: Negro
+  url: https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086029
+  location: null
+  department: null
+  municipality: null
+  gauge_zero_elevation: null
+  vertical_datum: null
+  dmh_extremes:
+    min: 2.06
+    min_date: '2024-10-09'
+    max: 6.78
+    max_date: '2023-07-29'
+    as_of: '2026-12-20'

@@ -1,6 +1,283 @@
 {
   "stations": [
     {
+      "id": "dmh-2000082001",
+      "source_id": "dmh",
+      "source_station_code": "2000082001",
+      "name": "Puerto Ladario - Brasil",
+      "river": "Paraguay",
+      "location": null,
+      "department": null,
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-19",
+        "value": 1.54
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:12Z",
+        "last_attempt_at": "2026-12-20T17:33:12Z"
+      }
+    },
+    {
+      "id": "dmh-2000082002",
+      "source_id": "dmh",
+      "source_station_code": "2000082002",
+      "name": "Puerto Murtinho - Brasil",
+      "river": "Paraguay",
+      "location": null,
+      "department": null,
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-19",
+        "value": 7.2
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:15Z",
+        "last_attempt_at": "2026-12-20T17:33:15Z"
+      }
+    },
+    {
+      "id": "dmh-2000082003",
+      "source_id": "dmh",
+      "source_station_code": "2000082003",
+      "name": "Cáceres - Brasil",
+      "river": "Paraguay",
+      "location": null,
+      "department": null,
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-19",
+        "value": 2.5
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:17Z",
+        "last_attempt_at": "2026-12-20T17:33:17Z"
+      }
+    },
+    {
+      "id": "dmh-2000086009",
+      "source_id": "dmh",
+      "source_station_code": "2000086009",
+      "name": "Isla Margarita",
+      "river": "Paraguay",
+      "location": {
+        "lat": -21.69173,
+        "lon": -57.89318,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Isla Margarita, OMM 86009, en operación desde 23/12/2015): 21° 41' 30.22\"S 57° 53' 35.45\" O, convertidas a grados decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala. El anuario cambia el formato del código (2000086009, 86009)."
+      },
+      "department": "Alto Paraguay",
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 7.32
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:20Z",
+        "last_attempt_at": "2026-12-20T17:33:20Z"
+      }
+    },
+    {
+      "id": "dmh-2000086010",
+      "source_id": "dmh",
+      "source_station_code": "2000086010",
+      "name": "Fuerte Olimpo",
+      "river": "Paraguay",
+      "location": {
+        "lat": -21.04341,
+        "lon": -57.86961,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Fuerte Olimpo, OMM 86010, en operación desde 13/03/1970): 21° 2' 36.28\"S 57° 52' 10.61\"O, convertidas a grados decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala. El anuario cambia el formato del código (2000086010, 86010)."
+      },
+      "department": "Alto Paraguay",
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 6.72
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:23Z",
+        "last_attempt_at": "2026-12-20T17:33:23Z"
+      }
+    },
+    {
+      "id": "dmh-2000086033",
+      "source_id": "dmh",
+      "source_station_code": "2000086033",
+      "name": "Bahía Negra",
+      "river": "Paraguay",
+      "location": {
+        "lat": -20.22976,
+        "lon": -58.16757,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Bahía Negra, OMM 86033, en operación desde 09/04/1931): 20° 13' 47.15\"S 58° 10' 3.25\" O, convertidas a grados decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala. El anuario cambia el formato del código (2000086033, 86033)."
+      },
+      "department": "Alto Paraguay",
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 4.4
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:25Z",
+        "last_attempt_at": "2026-12-20T17:33:25Z"
+      }
+    },
+    {
+      "id": "dmh-2000086088",
+      "source_id": "dmh",
+      "source_station_code": "2000086088",
+      "name": "Vallemi",
+      "river": "Paraguay",
+      "location": {
+        "lat": -22.15821,
+        "lon": -57.95886,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Vallemí, OMM 86088, en operación desde 21/07/1971): 22° 9' 29.56\"S 57° 57' 31.91\" O, convertidas a grados decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala. El anuario cambia el formato del código (2000086088, 86088)."
+      },
+      "department": "Concepción",
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 7.81
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:28Z",
+        "last_attempt_at": "2026-12-20T17:33:28Z"
+      }
+    },
+    {
+      "id": "dmh-2000086134",
+      "source_id": "dmh",
+      "source_station_code": "2000086134",
+      "name": "Concepción",
+      "river": "Paraguay",
+      "location": {
+        "lat": -23.40746,
+        "lon": -57.45459,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Concepción, OMM 86134, en operación desde 01/10/1909): 23° 24' 26.87\"3 S 57° 27' 16.54\" O, convertidas a grados decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala. El anuario imprime un «3» espurio tras los segundos de la latitud; se ignoró. El anuario cambia el formato del código (2000086134, 86134)."
+      },
+      "department": "Concepción",
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 9.04
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:30Z",
+        "last_attempt_at": "2026-12-20T17:33:30Z"
+      }
+    },
+    {
+      "id": "dmh-2000086183",
+      "source_id": "dmh",
+      "source_station_code": "2000086183",
+      "name": "Rosario",
+      "river": "Paraguay",
+      "location": {
+        "lat": -24.44853,
+        "lon": -57.146,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Rosario, OMM 86183, en operación desde 01/01/1932): 24° 26' 54.69\"S 57° 8' 45.6\" O, convertidas a grados decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala. El anuario cambia el formato del código (2000086183, 86183)."
+      },
+      "department": "San Pedro",
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 8.75
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:33Z",
+        "last_attempt_at": "2026-12-20T17:33:33Z"
+      }
+    },
+    {
+      "id": "dmh-2000086184",
+      "source_id": "dmh",
+      "source_station_code": "2000086184",
+      "name": "Puerto Antequera",
+      "river": "Paraguay",
+      "location": null,
+      "department": null,
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 8.45
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:35Z",
+        "last_attempt_at": "2026-12-20T17:33:35Z"
+      }
+    },
+    {
+      "id": "dmh-2000086211",
+      "source_id": "dmh",
+      "source_station_code": "2000086211",
+      "name": "Villeta",
+      "river": "Paraguay",
+      "location": {
+        "lat": -25.50568,
+        "lon": -57.57551,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Villeta, OMM 86211, en operación desde 01/01/1932): 25° 30' 20.44\"S 57 ° 34' 31.84\" O, convertidas a grados decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala. El anuario cambia el formato del código (2000086211, 86211)."
+      },
+      "department": "Central",
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 8.15
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:38Z",
+        "last_attempt_at": "2026-12-20T17:33:38Z"
+      }
+    },
+    {
       "id": "dmh-2000086218",
       "source_id": "dmh",
       "source_station_code": "2000086218",
@@ -23,10 +300,468 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-20T16:11:41Z",
-        "last_attempt_at": "2026-12-20T16:11:41Z"
+        "last_success_at": "2026-12-20T17:33:40Z",
+        "last_attempt_at": "2026-12-20T17:33:40Z"
+      }
+    },
+    {
+      "id": "dmh-2000086219",
+      "source_id": "dmh",
+      "source_station_code": "2000086219",
+      "name": "Ita Enramada",
+      "river": "Paraguay",
+      "location": null,
+      "department": null,
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 8.47
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:43Z",
+        "last_attempt_at": "2026-12-20T17:33:43Z"
+      }
+    },
+    {
+      "id": "dmh-2000086252",
+      "source_id": "dmh",
+      "source_station_code": "2000086252",
+      "name": "Humaitá",
+      "river": "Paraguay",
+      "location": null,
+      "department": null,
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 7.55
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:45Z",
+        "last_attempt_at": "2026-12-20T17:33:45Z"
+      }
+    },
+    {
+      "id": "dmh-2000086254",
+      "source_id": "dmh",
+      "source_station_code": "2000086254",
+      "name": "Alberdi",
+      "river": "Paraguay",
+      "location": {
+        "lat": -26.18296,
+        "lon": -58.13826,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Alberdi, OMM 86254, en operación desde 24/06/1988): 26° 10' 58.66\"S 58° 8' 17.72\" O, convertidas a grados decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala. El anuario cambia el formato del código (2000086254, 86254)."
+      },
+      "department": "Ñeembucú",
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 8.83
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:48Z",
+        "last_attempt_at": "2026-12-20T17:33:48Z"
+      }
+    },
+    {
+      "id": "dmh-2000086255",
+      "source_id": "dmh",
+      "source_station_code": "2000086255",
+      "name": "Pilar",
+      "river": "Paraguay",
+      "location": {
+        "lat": -26.86906,
+        "lon": -58.32886,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Pilar, OMM 86255, en operación desde 01/01/1932): 26° 52' 8.62\"S 58° 19' 43.91\" O, convertidas a grados decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala. El anuario cambia el formato del código (2000086255, 86255)."
+      },
+      "department": "Ñeembucú",
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 8.28
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:50Z",
+        "last_attempt_at": "2026-12-20T17:33:50Z"
+      }
+    },
+    {
+      "id": "dmh-2000086209",
+      "source_id": "dmh",
+      "source_station_code": "2000086209",
+      "name": "Puerto Tigre",
+      "river": "Paraná",
+      "location": null,
+      "department": null,
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 6.94
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:53Z",
+        "last_attempt_at": "2026-12-20T17:33:53Z"
+      }
+    },
+    {
+      "id": "dmh-2000086210",
+      "source_id": "dmh",
+      "source_station_code": "2000086210",
+      "name": "Salto del Guairá",
+      "river": "Paraná",
+      "location": {
+        "lat": -24.2775,
+        "lon": -54.29852,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Salto del Guairá, OMM 86210, en operación desde 23/12/2015): 24° 16' 38.99\"S 54o 17' 54.67\" O, convertidas a grados decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala. El anuario cambia el formato del código (2000086210, 86210)."
+      },
+      "department": "Canindeyú",
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 7.82
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:33:55Z",
+        "last_attempt_at": "2026-12-20T17:33:55Z"
+      }
+    },
+    {
+      "id": "dmh-2000086248",
+      "source_id": "dmh",
+      "source_station_code": "2000086248",
+      "name": "Ciudad del Este",
+      "river": "Paraná",
+      "location": {
+        "lat": -25.51205,
+        "lon": -54.60543,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Ciudad del Este, OMM 86248, en operación desde 29/12/2015): 25° 30' 43.38\"S 54° 36' 19.56\" O, convertidas a grados decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala. El anuario cambia el formato del código (2000086248, 86248)."
+      },
+      "department": "Alto Paraná",
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-17",
+        "value": 30.16
+      },
+      "freshness": {
+        "status": "stale",
+        "last_success_at": "2026-12-20T17:33:58Z",
+        "last_attempt_at": "2026-12-20T17:33:58Z"
+      }
+    },
+    {
+      "id": "dmh-2000086253",
+      "source_id": "dmh",
+      "source_station_code": "2000086253",
+      "name": "Cerrito",
+      "river": "Paraná",
+      "location": null,
+      "department": null,
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 7.35
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:34:00Z",
+        "last_attempt_at": "2026-12-20T17:34:00Z"
+      }
+    },
+    {
+      "id": "dmh-2000086257",
+      "source_id": "dmh",
+      "source_station_code": "2000086257",
+      "name": "Ita Pirú",
+      "river": "Paraná",
+      "location": {
+        "lat": -27.28789,
+        "lon": -58.56786,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Itá Pirú, OMM 86257, en operación desde 29/12/2015): 27° 17' 16.39\"S 58° 34' 4.31\" O, convertidas a grados decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala. El código OMM de la estación cambia entre anuarios (2000086257, 86191, 86257)."
+      },
+      "department": "Ñeembucú",
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 9.58
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:34:03Z",
+        "last_attempt_at": "2026-12-20T17:34:03Z"
+      }
+    },
+    {
+      "id": "dmh-2000086258",
+      "source_id": "dmh",
+      "source_station_code": "2000086258",
+      "name": "Paso de Patria",
+      "river": "Paraná",
+      "location": null,
+      "department": null,
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 8.5
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:34:05Z",
+        "last_attempt_at": "2026-12-20T17:34:05Z"
+      }
+    },
+    {
+      "id": "dmh-2000086261",
+      "source_id": "dmh",
+      "source_station_code": "2000086261",
+      "name": "Ayolas",
+      "river": "Paraná",
+      "location": {
+        "lat": -27.39821,
+        "lon": -56.85255,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Ayolas, OMM 86261, en operación desde 03/01/1994): 27° 23' 53.54\"S 56° 51' 9.17\" O, convertidas a grados decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala. El anuario cambia el formato del código (2000086261, 86261)."
+      },
+      "department": "Misiones",
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 6.49
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:34:08Z",
+        "last_attempt_at": "2026-12-20T17:34:08Z"
+      }
+    },
+    {
+      "id": "dmh-2000086263",
+      "source_id": "dmh",
+      "source_station_code": "2000086263",
+      "name": "Panchito López",
+      "river": "Paraná",
+      "location": null,
+      "department": null,
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 7.58
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:34:10Z",
+        "last_attempt_at": "2026-12-20T17:34:10Z"
+      }
+    },
+    {
+      "id": "dmh-2000086264",
+      "source_id": "dmh",
+      "source_station_code": "2000086264",
+      "name": "Coratei",
+      "river": "Paraná",
+      "location": null,
+      "department": null,
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 6.47
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:34:13Z",
+        "last_attempt_at": "2026-12-20T17:34:13Z"
+      }
+    },
+    {
+      "id": "dmh-2000086288",
+      "source_id": "dmh",
+      "source_station_code": "2000086288",
+      "name": "Ita Corá",
+      "river": "Paraná",
+      "location": {
+        "lat": -27.23531,
+        "lon": -58.21367,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Itá Corá, OMM 86288, en operación desde 28/11/2015): 27° 14' 7.11\"S 58° 12' 49.22\" O, convertidas a grados decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala. El anuario cambia el formato del código (2000086288, 86288)."
+      },
+      "department": "Ñeembucú",
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 9.0
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:34:15Z",
+        "last_attempt_at": "2026-12-20T17:34:15Z"
+      }
+    },
+    {
+      "id": "dmh-2000086295",
+      "source_id": "dmh",
+      "source_station_code": "2000086295",
+      "name": "San Cosme y San Damían",
+      "river": "Paraná",
+      "location": null,
+      "department": null,
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 9.12
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:34:18Z",
+        "last_attempt_at": "2026-12-20T17:34:18Z"
+      }
+    },
+    {
+      "id": "dmh-2000086297",
+      "source_id": "dmh",
+      "source_station_code": "2000086297",
+      "name": "Encarnación",
+      "river": "Paraná",
+      "location": {
+        "lat": -27.36775,
+        "lon": -55.85624,
+        "precision": "source",
+        "note": "Coordenadas publicadas por la DMH en el Anuario Hidrológico 2024 (Tablas 2.1/2.2, estación Encarnación, OMM 86297, en operación desde 29/12/2015): 27° 22' 3.9\"S 55° 51' 22.48\" O, convertidas a grados decimales; idénticas en los anuarios 2021–2024. El anuario 2025 no repite las coordenadas. No se publica el datum horizontal ni el cero de escala. El anuario cambia el formato del código (2000086297, 86297)."
+      },
+      "department": "Itapúa",
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 9.74
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:34:20Z",
+        "last_attempt_at": "2026-12-20T17:34:20Z"
+      }
+    },
+    {
+      "id": "dmh-2000086067",
+      "source_id": "dmh",
+      "source_station_code": "2000086067",
+      "name": "Pozo Hondo",
+      "river": "Pilcomayo",
+      "location": null,
+      "department": null,
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-19",
+        "value": 3.51
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:34:23Z",
+        "last_attempt_at": "2026-12-20T17:34:23Z"
+      }
+    },
+    {
+      "id": "dmh-2000086262",
+      "source_id": "dmh",
+      "source_station_code": "2000086262",
+      "name": "Villa Florida",
+      "river": "Tebicuary",
+      "location": null,
+      "department": null,
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2025-02-28",
+        "value": 0.32
+      },
+      "freshness": {
+        "status": "stale",
+        "last_success_at": "2026-12-20T17:34:25Z",
+        "last_attempt_at": "2026-12-20T17:34:25Z"
+      }
+    },
+    {
+      "id": "dmh-2000086029",
+      "source_id": "dmh",
+      "source_station_code": "2000086029",
+      "name": "Estación Arirai",
+      "river": "Negro",
+      "location": null,
+      "department": null,
+      "municipality": null,
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 5.54
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T17:34:28Z",
+        "last_attempt_at": "2026-12-20T17:34:28Z"
       }
     }
   ],
-  "generated_at": "2026-12-20T16:56:15Z"
+  "generated_at": "2026-12-20T17:34:28Z"
 }

@@ -1,0 +1,18 @@
+{
+  "station_id": "test-0001",
+  "unit": "m",
+  "notes": ["Sintético: no es un dato real."],
+  "corrections": [
+    {
+      "date": "2000-01-03",
+      "source_dataset": "test-anuario-2000",
+      "original_raw": "0,25",
+      "corrected_value": -0.25,
+      "quality": "estimated",
+      "reason": "Motivo sintético de prueba.",
+      "evidence": [{ "title": "Evidencia sintética", "url": "https://example.org/evidencia" }],
+      "decided_by": "persona de prueba",
+      "decided_on": "2000-01-04"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 # Anuarios Hidrológicos de la DMH (PDF con texto). Ingesta MANUAL (no corre en el cron diario).
 # Los PDFs se descargan a data/raw/anuarios/ (gitignoreado, no se versionan).
 base_url: https://www.meteorologia.gov.py
-station:
-  source_id: dmh
-  source_station_code: "2000086218"
+# Estaciones: las de config/stations.yml que tienen `anuario_name` (las 16 con tabla en los anuarios).
+# El contraste con SIAP (máximos mensuales) existe solo para Asunción.
+siap_station_code: "2000086218"
 siap_xlsx_url: "https://siaparaguay.ine.gov.py/data/tablas/010%20IND.%20Altura%20M%C3%A1xima%20Estaci%C3%B3n%20de%20Asu_des2023.xlsx"
 years:
   2021: /wp-content/uploads/2022/09/ANUARIO_HIDROLOGICO-2021.pdf

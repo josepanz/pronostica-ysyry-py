@@ -1,0 +1,13 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/corrections","type":"object",
+"required":["station_id","unit","notes","corrections"],"additionalProperties":false,
+"properties":{"station_id":{"type":"string"},"unit":{"const":"m"},
+"notes":{"type":"array","items":{"type":"string"}},
+"corrections":{"type":"array","minItems":1,"description":"Correcciones manuales documentadas aplicadas en la serie publicada (la observación va con quality 'estimated' y raw_value = texto original de la fuente).","items":{"type":"object","additionalProperties":false,
+ "required":["date","source_dataset","original_raw","corrected_value","quality","reason","evidence","decided_by","decided_on"],
+ "properties":{"date":{"type":"string","format":"date"},"source_dataset":{"type":"string"},
+ "original_raw":{"type":"string","description":"Texto original de la celda de la fuente, p.ej. '0,25'"},
+ "corrected_value":{"type":"number"},"quality":{"const":"estimated"},
+ "reason":{"type":"string","minLength":1},
+ "evidence":{"type":"array","minItems":1,"items":{"type":"object","required":["title","url"],"additionalProperties":false,
+  "properties":{"title":{"type":"string"},"url":{"type":"string"}}}},
+ "decided_by":{"type":"string"},"decided_on":{"type":"string","format":"date"}}}}}}

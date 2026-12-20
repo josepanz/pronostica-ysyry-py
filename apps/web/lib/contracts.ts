@@ -167,3 +167,25 @@ export interface AnnualExtremes {
   notes: string[];
   years: AnnualExtremeYear[];
 }
+
+export interface CorrectionEvidence {
+  title: string;
+  url: string;
+}
+export interface Correction {
+  date: string;
+  source_dataset: string;
+  original_raw: string;
+  corrected_value: number;
+  quality: 'estimated';
+  reason: string;
+  evidence: CorrectionEvidence[];
+  decided_by: string;
+  decided_on: string;
+}
+export interface CorrectionsFile {
+  station_id: string;
+  unit: 'm';
+  notes: string[];
+  corrections: Correction[];
+}

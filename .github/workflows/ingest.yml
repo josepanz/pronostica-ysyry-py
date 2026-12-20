@@ -24,7 +24,7 @@ concurrency:
 jobs:
   ingest:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,7 +36,7 @@ jobs:
         run: pip install -e "pipelines[dev]"
       - name: Tests
         run: python -m pytest pipelines
-      - name: Ingesta DMH
+      - name: Ingesta DMH (31 estaciones, 2 s de pausa entre requests)
         run: python -m pronostica_pipelines ingest dmh
       - name: Recorte DEM (solo manual)
         if: github.event_name == 'workflow_dispatch' && inputs.dem

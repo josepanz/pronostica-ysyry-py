@@ -3,9 +3,10 @@ import { useEffect, useMemo, useState } from 'react';
 import type { DemManifest, Station } from '@/lib/contracts';
 import { findDemFile, sampleDem, type DemSample, type RasterReader } from '@/lib/geo/dem';
 import { openDemReader } from '@/lib/geo/demReader';
-import { formatDistance, nearest } from '@/lib/geo/haversine';
+import { formatDistance } from '@/lib/geo/haversine';
 import type { LatLon } from '@/lib/location/parse';
 import { formatDate, formatMeters } from '@/lib/series';
+import { nearestLocated } from '@/lib/stations';
 
 type DemState =
   | { status: 'idle' }
@@ -41,11 +42,7 @@ export function PointPanel({ point, stations, manifest }: { point: LatLon | null
     };
   }, [point, manifest]);
 
-  const near = useMemo(() => {
-    if (!point) return null;
-    const located = stations.flatMap((s) => (s.location ? [{ id: s.id, lat: s.location.lat, lon: s.location.lon, station: s }] : []));
-    return nearest(point.lat, point.lon, located);
-  }, [point, stations]);
+  const near = useMemo(() => (point ? nearestLocated(stations, point.lat, point.lon) : null), [point, stations]);
 
   if (!point) {
     return <div className="empty point-panel">Elegí un punto en el mapa o escribí una ubicación para ver su ficha.</div>;
@@ -98,10 +95,10 @@ export function PointPanel({ point, stations, manifest }: { point: LatLon | null
       <h3>Estación más cercana</h3>
       {near ? (
         <p>
-          <strong>{near.item.station.name}</strong> a {formatDistance(near.meters)} en línea recta
-          {near.item.station.location?.precision === 'approximate' ? ' (ubicación de la estación aproximada)' : ''}.
-          {near.item.station.latest && ` Última lectura: ${formatMeters(near.item.station.latest.value)} (${formatDate(near.item.station.latest.date)}).`}{' '}
-          <span className="muted">Cercanía no implica relación hidráulica con este punto.</span>
+          <strong>{near.station.name}</strong> a {formatDistance(near.meters)} en línea recta
+          {near.station.location?.precision === 'approximate' ? ' (ubicación de la estación aproximada)' : ''}.
+          {near.station.latest && ` Última lectura: ${formatMeters(near.station.latest.value)} (${formatDate(near.station.latest.date)}).`}{' '}
+          <span className="muted">Cercanía no implica relación hidráulica con este punto. Las estaciones sin ubicación publicada por la fuente no se consideran.</span>
         </p>
       ) : (
         <p>Sin estaciones con ubicación publicada.</p>

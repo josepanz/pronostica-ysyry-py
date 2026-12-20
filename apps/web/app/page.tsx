@@ -3,6 +3,7 @@ import { Disclaimer, DataProblem, FORECAST_UNAVAILABLE } from '@/components/Noti
 import { Freshness } from '@/components/StatusIcon';
 import { serverData } from '@/lib/data/server';
 import { formatDate, formatMeters } from '@/lib/series';
+import { HIGHLIGHT_STATION_ID } from '@/lib/stations';
 import { SOURCE_STATUS_LABEL, VERIFICATION_LABEL } from '@/lib/labels';
 
 export default async function Home() {
@@ -11,6 +12,7 @@ export default async function Home() {
     serverData.sources(),
     serverData.event('1983'),
   ]);
+  const featured = stations.status === 'ok' ? stations.data.stations.find((s) => s.id === HIGHLIGHT_STATION_ID) : undefined;
   const sourceName = (id: string): string =>
     (sources.status === 'ok' && sources.data.sources.find((s) => s.id === id)?.name) || id;
 
@@ -27,30 +29,39 @@ export default async function Home() {
         <Link className="btn btn-secondary" href="/metodologia/">Cómo leer los datos</Link>
       </div>
 
-      <h2>Última lectura por estación</h2>
+      <h2>Estación de referencia: Asunción</h2>
       <DataProblem loaded={stations} what="estaciones" />
       {stations.status === 'ok' && stations.data.stations.length === 0 && (
         <div className="empty">Sin estaciones en el catálogo publicado.</div>
       )}
       {stations.status === 'ok' && (
-        <div className="grid">
-          {stations.data.stations.map((s) => (
-            <article className="card" key={s.id}>
-              <h3><Link href={`/estaciones/${s.id}/`}>{s.name}</Link></h3>
-              <p className="muted">{s.river ?? 'Río sin dato'}</p>
-              {s.latest ? (
-                <>
-                  <p className="big">{formatMeters(s.latest.value)}</p>
-                  <p>Fecha: {formatDate(s.latest.date)}</p>
-                </>
-              ) : (
-                <p className="big">Sin lectura</p>
-              )}
-              <p className="muted">Fuente: {sourceName(s.source_id)}</p>
-              <Freshness status={s.freshness.status} />
-            </article>
-          ))}
-        </div>
+        <>
+          {featured ? (
+            <div className="grid">
+              <article className="card card-feature">
+                <h3><Link href={`/estaciones/${featured.id}/`}>{featured.name}</Link></h3>
+                <p className="muted">{featured.river ?? 'Río sin dato'}</p>
+                {featured.latest ? (
+                  <>
+                    <p className="big">{formatMeters(featured.latest.value)}</p>
+                    <p>Fecha: {formatDate(featured.latest.date)}</p>
+                  </>
+                ) : (
+                  <p className="big">Sin lectura</p>
+                )}
+                <p className="muted">Fuente: {sourceName(featured.source_id)}</p>
+                <Freshness status={featured.freshness.status} />
+              </article>
+            </div>
+          ) : (
+            <div className="empty">La estación de referencia todavía no está publicada.</div>
+          )}
+          {stations.data.stations.length > 0 && (
+            <p>
+              <Link href="/estaciones/">Ver las {stations.data.stations.length} estaciones</Link>
+            </p>
+          )}
+        </>
       )}
 
       <h2>Pronóstico</h2>

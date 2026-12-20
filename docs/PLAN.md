@@ -62,8 +62,8 @@ GitHub Actions (cron diario)            GitHub Pages
 | R | Investigación de fuentes históricas (anuarios DMH, SIAP, ANNP, inventario de estaciones DMH) | Sonnet | Opus | ✅ |
 | S1c | Docs de repo (README es/en, CONTRIBUTING, SECURITY, CoC, CITATION, DATA_LICENSES, THIRD_PARTY_NOTICES) | Haiku | Opus | pendiente |
 | S2 | API FastAPI + PostGIS + Alembic + Compose que carga `data/published` y sirve `/api/v1` | Sonnet | Opus | pendiente |
-| S3 | Serie histórica Asunción (desde la fuente que encuentre R) + replay 1983 con datos | Sonnet | Opus | ✅ 2021, 2022, 2024, 2025 (2023 rechazado por validación) |
-| S4 | Más estaciones DMH (todas las convencionales/automáticas con acceso permitido) | Sonnet | Opus | pendiente |
+| S3 | Serie histórica Asunción (desde la fuente que encuentre R) + replay 1983 con datos | Sonnet | Opus | ✅ 2021–2025 (2023 publicado con corrección documentada del 03-01-2023: `0,25` → −0,25 m, `quality: estimated`, decisión del dueño 2026-12-20; extremos 2023 = ANNP 5,35 / −0,25; ver `corrections/` y `docs/data-sources/anuarios.md`) |
+| S4 | Más estaciones DMH (todas las convencionales/automáticas con acceso permitido) | Sonnet | Opus | ✅ **31 estaciones convencionales**: ingesta diaria 1 request/estación con 2 s de pausa y un run por estación (`dmh-convencional-<código>`); 16 con ubicación (coordenadas solo de los anuarios, `precision: source`) y 15 `location: null`; anuarios generalizados a las 16 estaciones con tabla (cada estación-año se publica solo si valida; las que no validan se omiten y se reportan); regla `suspect` documentada en `docs/data-sources/quality.md`; web: `/estaciones`, mapa con nota de estaciones sin ubicación. Automáticas (`indexautomatica.php`) siguen fuera: sin código, sin coordenadas, sin serie (ver R). |
 
 **Salida de 0.1** (spec §16.2 adaptada): la web pública carga un mapa; se puede consultar un punto
 por coordenadas/URL/Plus Code/clic; la ficha muestra elevación DSM con dataset, resolución y

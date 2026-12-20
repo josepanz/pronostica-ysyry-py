@@ -65,7 +65,7 @@ def merge_series(
             by_date[key] = {
                 "date": key,
                 "value": r.value,
-                "quality": "raw",
+                "quality": r.quality,
                 "source_dataset": source_dataset,
                 "raw_value": r.raw_value,
                 "first_seen_at": iso(now),
@@ -82,12 +82,20 @@ def merge_series(
             )
             current["value"] = r.value
             current["raw_value"] = r.raw_value
+            if prevail or r.quality == "estimated":
+                current["quality"] = r.quality
             if prevail:
                 current["source_dataset"] = source_dataset
             stats.revised += 1
-        elif prevail and current["source_dataset"] != source_dataset:
+        elif prevail and (
+            current["source_dataset"] != source_dataset
+            or (current["quality"] == "estimated") != (r.quality == "estimated")
+        ):
+            # raw/suspect son equivalentes acá (suspect lo reasigna quality.apply_suspect_rule)
             current["source_dataset"] = source_dataset
             current["raw_value"] = r.raw_value
+            if (current["quality"] == "estimated") != (r.quality == "estimated"):
+                current["quality"] = r.quality
             stats.revised += 1
     series["observations"] = [by_date[k] for k in sorted(by_date)]
     series["gaps"] = compute_gaps(list(by_date))

@@ -138,21 +138,21 @@ def test_ingest_anuarios_publishes_valid_years_and_rejects_bad(paths, monkeypatc
             raise anuarios.AnuarioError("sin tabla")
         return tables[year]
 
-    monkeypatch.setattr(anuarios, "find_table_text", lambda p: "")
+    monkeypatch.setattr(anuarios, "find_table_texts", lambda p, names=None: {"asuncion": ""})
     monkeypatch.setattr(anuarios, "parse_table", fake_parse)
-    monkeypatch.setattr(anuarios, "station_coordinates_found", lambda p: None)
     clock = lambda: NOW  # noqa: E731
-    runs, report = ingest_anuarios(paths, _fake_downloader, clock, with_siap=False)
+    runs, report = ingest_anuarios(paths, _fake_downloader, clock, with_siap=False, corrections=[])
     status = {r["dataset"][-4:]: r["status"] for r in runs}
     assert status == {
         "2021": "success",
         "2022": "success",
         "2023": "partial",
-        "2024": "failed",
-        "2025": "failed",
+        "2024": "partial",  # la tabla de la estación no se pudo parsear: esa estación-año se omite
+        "2025": "partial",
     }
-    assert "NO publicado" in next(r for r in runs if r["dataset"].endswith("2023"))["error_message"]
-    assert report["years"][2023]["status"] == "rejected"
+    assert "NO publicadas" in next(r for r in runs if r["dataset"].endswith("2023"))["error_message"]
+    assert report["years"][2023]["stations"]["2000086218"]["status"] == "rejected"
+    assert report["years"][2024]["stations"]["2000086218"]["status"] == "failed"
 
     j = paths.published / "series" / f"{SID}.json"
     c = j.with_suffix(".csv")
@@ -166,7 +166,8 @@ def test_ingest_anuarios_publishes_valid_years_and_rejects_bad(paths, monkeypatc
     # 2022-12-31 → 2022 termina; 2023 no se publicó: no hay datos de 2023 ni rellenos
     assert series["observations"][-1]["date"] == "2022-12-31"
 
-    ingest_anuarios(paths, _fake_downloader, lambda: replace_day(NOW), with_siap=False)  # idempotente
+    ingest_anuarios(paths, _fake_downloader, lambda: replace_day(NOW), with_siap=False, corrections=[])
+    # idempotente
     assert (j.read_bytes(), c.read_bytes()) == first
 
 

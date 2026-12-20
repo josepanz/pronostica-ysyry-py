@@ -11,7 +11,8 @@ import httpx
 from selectolax.lexbor import LexborHTMLParser
 
 USER_AGENT = "PronosticaPY/0.1 (+https://github.com/josepanz/pronostica-py)"
-SOURCE_DATASET = "dmh-nivel-rio-convencional"
+SOURCE_DATASET = "dmh-nivel-rio-convencional"  # `source_dataset` de las observaciones (todas las estaciones)
+RUN_DATASET_PREFIX = "dmh-convencional-"
 URL_TEMPLATE = "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code={code}"
 TIMEOUT_SECONDS = 30
 
@@ -23,6 +24,7 @@ class Reading:
     date: date
     value: float
     raw_value: str
+    quality: str = "raw"  # "estimated" solo para correcciones documentadas (curated/corrections.yml)
 
 
 @dataclass
@@ -31,6 +33,11 @@ class ParseResult:
     read: int = 0
     rejected: int = 0
     sha256: str = ""
+
+
+def run_dataset(code: str) -> str:
+    """`dataset` del run de ingesta de una estación (distingue las corridas por estación)."""
+    return f"{RUN_DATASET_PREFIX}{code}"
 
 
 def fetch(code: str) -> str:
@@ -74,3 +81,60 @@ def parse(html: str) -> ParseResult:
         seen.add(reading.date)
         result.readings.append(reading)
     return result
+
+
+# ---- índice de estaciones convencionales (indexconvencional.php) ----
+
+INDEX_URL = "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php"
+_EXTREME_RE = re.compile(r"^(-?\d+(?:[.,]\d+)?)\s*m\s*-->\s*(\d{2}-\d{2}-\d{4})$", re.IGNORECASE)
+_CODE_RE = re.compile(r"code=(\d+)")
+
+
+@dataclass(frozen=True)
+class IndexRow:
+    code: str
+    name: str
+    river: str  # tal cual el encabezado de la página, p.ej. "RIO PARAGUAY"
+    min_value: float | None
+    min_date: date | None
+    max_value: float | None
+    max_date: date | None
+
+
+def fetch_index() -> str:
+    """1 request: tabla de todas las estaciones convencionales."""
+    resp = httpx.get(
+        INDEX_URL, headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT_SECONDS, follow_redirects=True
+    )
+    resp.raise_for_status()
+    return resp.content.decode("utf-8", errors="replace")
+
+
+def _extreme(text: str) -> tuple[float | None, date | None]:
+    m = _EXTREME_RE.match(" ".join(text.split()))
+    if not m:
+        return None, None
+    return float(m.group(1).replace(",", ".")), datetime.strptime(m.group(2), "%d-%m-%Y").date()
+
+
+def parse_index(html: str) -> list[IndexRow]:
+    """Filas de `indexconvencional.php` en orden de página, con el río del `<h3>` que las precede."""
+    rows: list[IndexRow] = []
+    river = ""
+    for node in LexborHTMLParser(html).css("h3, tr"):
+        if node.tag == "h3":
+            river = " ".join(node.text().split())
+            continue
+        tds = node.css("td")
+        link = node.css_first("a[href*='vermas_convencional']")
+        if len(tds) < 6 or link is None:
+            continue
+        code = _CODE_RE.search(link.attributes.get("href") or "")
+        if not code:
+            continue
+        min_v, min_d = _extreme(tds[4].text())
+        max_v, max_d = _extreme(tds[5].text())
+        rows.append(
+            IndexRow(code.group(1), " ".join(tds[0].text().split()), river, min_v, min_d, max_v, max_d)
+        )
+    return rows

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { AnnualExtremesSection } from '@/components/AnnualExtremesSection';
+import { CorrectionsSection } from '@/components/CorrectionsSection';
 import { SeriesChartLoader } from '@/components/SeriesChartLoader';
 import { DataProblem, Disclaimer } from '@/components/Notices';
 import { Freshness } from '@/components/StatusIcon';
@@ -7,6 +8,7 @@ import { dataUrl } from '@/lib/config';
 import { serverData } from '@/lib/data/server';
 import { PRECISION_LABEL, formatDateTime } from '@/lib/labels';
 import { formatDate, formatMeters } from '@/lib/series';
+import { anuarioYears, countByQuality, formatYearRanges } from '@/lib/stations';
 
 export const dynamicParams = false;
 
@@ -42,8 +44,11 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
   }
   const series = await serverData.series(id);
   const extremes = await serverData.annualExtremes(id);
+  const corrections = await serverData.corrections(id);
   const obs = series.status === 'ok' ? series.data.observations : [];
   const lastObs = obs[obs.length - 1];
+  const years = series.status === 'ok' ? anuarioYears(series.data) : [];
+  const quality = series.status === 'ok' ? countByQuality(series.data) : { raw: 0, suspect: 0, estimated: 0 };
 
   return (
     <>
@@ -73,9 +78,20 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
             muestran cortados y sombreados; no se interpolan.
           </p>
           <p className="muted">
-            Serie diaria publicada: 2021–2025 (Anuarios DMH) y desde diciembre 2026 (acumulación diaria). 1904–2020 no está disponible
-            públicamente. El anuario 2023 no pasó la validación contra sus propios promedios y máximos y no se publica (queda como hueco). El gráfico abre en los últimos 90 días; usá el control inferior para ampliar el rango.
+            Serie diaria publicada:{' '}
+            {years.length > 0
+              ? `${formatYearRanges(years)} (Anuarios Hidrológicos DMH, solo los años que validan contra sus propios promedios, máximos y mínimos; los demás quedan como hueco) y `
+              : ''}
+            desde diciembre 2026 por acumulación diaria de la DMH.{' '}
+            {years.length > 0 ? 'Los años anteriores o no validados no están disponibles públicamente. ' : 'El histórico anterior no está disponible públicamente. '}
+            El gráfico abre en los últimos 90 días; usá el control inferior para ampliar el rango.
           </p>
+          {quality.suspect > 0 && (
+            <p className="msg msg-warn" role="note">
+              <strong>{quality.suspect} {quality.suspect === 1 ? 'observación está marcada' : 'observaciones están marcadas'} como «suspect»:</strong>{' '}
+              su valor cae fuera de los extremos históricos que publica la propia DMH. Se muestran tal cual las entrega la fuente, sin corregir.
+            </p>
+          )}
           <div className="actions">
             <a className="btn" href={dataUrl(`series/${id}.csv`)} download>Descargar CSV</a>
             <a className="btn btn-secondary" href={dataUrl(`series/${id}.json`)} download>Descargar JSON</a>
@@ -108,6 +124,8 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
           )}
         </>
       )}
+      {corrections.status === 'ok' && <CorrectionsSection corrections={corrections.data} />}
+      {corrections.status === 'invalid' && <DataProblem loaded={corrections} what="correcciones" />}
       {extremes.status !== 'missing' && <AnnualExtremesSection loaded={extremes} highlightYear={1983} />}
     </>
   );
