@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type {
   AnnualExtremes,
+  Evaluation,
   CorrectionsFile,
   DemManifest,
   HydroManifest,
@@ -250,5 +251,69 @@ export const correctionsSchema: z.ZodType<CorrectionsFile> = z
           .strict(),
       )
       .min(1),
+  })
+  .strict();
+
+const evalPeriod = z.object({ start: date, end: date }).strict();
+
+export const evaluationSchema: z.ZodType<Evaluation> = z
+  .object({
+    station_id: z.string(),
+    generated_at: dateTime,
+    code_version: z.string(),
+    data_sha256: z.string().regex(/^[0-9a-f]{64}$/),
+    protocol: z
+      .object({
+        horizons_days: z.array(z.number().int().min(1)).min(1),
+        origin_scheme: z.string(),
+        backtest_period: evalPeriod,
+        min_train_days: z.number().int().min(1),
+        validation_days: z.number().int().min(1),
+        interval: z
+          .object({
+            lower_quantile: z.number(),
+            upper_quantile: z.number(),
+            nominal_coverage: z.number(),
+            residual_source: z.string(),
+          })
+          .strict(),
+        flood_threshold: z.object({ quantile: z.number(), computed_on: z.string(), applied_to: z.string() }).strict(),
+        skill_reference: z.string(),
+        bias_sign: z.string(),
+        seed: z.number().int(),
+        libraries: z.record(z.string(), z.string()),
+        data_cutoff: date,
+        notes: z.array(z.string()),
+      })
+      .strict(),
+    models: z.array(z.object({ id: z.string(), params: z.record(z.string(), z.unknown()) }).strict()).min(1),
+    metrics: z.array(
+      z
+        .object({
+          period: z.enum(['backtest', 'test']),
+          model: z.string(),
+          horizon: z.number().int().min(1),
+          subset: z.enum(['all', 'crecida', 'normal']),
+          mae: z.number(),
+          rmse: z.number(),
+          bias: z.number(),
+          mase: z.number().nullable(),
+          n: z.number().int().min(1),
+          coverage_p10_p90: z.number().min(0).max(1).nullable(),
+        })
+        .strict(),
+    ),
+    test_period: evalPeriod,
+    skipped_origins: z.array(
+      z
+        .object({
+          period: z.enum(['backtest', 'test']),
+          reason: z.enum(['missing_input', 'missing_truth', 'beyond_period_end']),
+          unit: z.enum(['origin', 'origin_horizon']),
+          count: z.number().int().min(0),
+        })
+        .strict(),
+    ),
+    conclusion_text: z.string(),
   })
   .strict();

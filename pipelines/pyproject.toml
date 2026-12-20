@@ -20,6 +20,7 @@ dependencies = [
   "pdfplumber>=0.11",
   "openpyxl>=3.1",
   "psycopg[binary]>=3.2",
+  "scikit-learn>=1.5",
 ]
 
 [project.optional-dependencies]
@@ -36,8 +37,10 @@ markers = ["synthetic_fixture: usa un fixture sintético (sin red ni datos reale
 line-length = 110
 target-version = "py312"
 
-[tool.ruff.lint.per-file-ignores]
-"pronostica_pipelines/adapters/hydro_osm.py" = ["E501"]
-
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"pronostica_pipelines/adapters/hydro_osm.py" = ["E501"]
+"pronostica_pipelines/forecast/*" = ["E501"]  # textos de protocolo en español
+"tests/test_forecast.py" = ["E501"]

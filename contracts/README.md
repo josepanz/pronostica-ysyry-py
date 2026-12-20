@@ -42,3 +42,13 @@ extracción, licencia/atribución, conteo, bbox, tolerancia de simplificación (
 `properties: {id, kind, name?}` con `kind` ∈ `river|stream|canal|drain|ditch|water`. Capas actuales:
 `osm-pilot` (detalle, bbox piloto, ≤5 MB) y `osm-py-rivers` (solo ríos de Paraguay, ≤3 MB). Agregar las
 rutas es un cambio compatible de v1 (no altera ningún schema existente).
+
+`evaluation/{station_id}.json` (`evaluation.schema.json`, slice 0.5): evaluación **retrospectiva** de
+baselines de nivel (persistencia, persistencia con tendencia, media móvil, Ridge con rezagos, AR, HistGradientBoosting)
+a 1–7 días. **No es un pronóstico operativo** y no se publica ninguno. Rolling-origin con reentrenamiento mensual y
+train expandible; hiperparámetros y escaladores solo dentro del train de cada fold; `test_period` (2025 completo) se
+reporta aparte (`metrics[].period = "test"`). `metrics`: MAE/RMSE/bias en metros (`bias = pred − observado`), `mase` =
+MAE del modelo ÷ MAE de la persistencia en las mismas filas, `n` = pares origen–horizonte, `coverage_p10_p90` = fracción
+de observaciones dentro del intervalo empírico de residuos (nominal 0,80). `subset`: `crecida` = nivel en el origen ≥
+P90 del train del fold; `normal` = el resto. `skipped_origins` cuenta lo omitido por huecos (nunca se interpola).
+`conclusion_text` lo genera el código con reglas fijas desde los números. Agregar la ruta es un cambio compatible de v1.

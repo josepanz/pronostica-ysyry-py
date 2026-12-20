@@ -1,9 +1,10 @@
 import type { z } from 'zod';
-import type { AnnualExtremes, CorrectionsFile, DemManifest, HydroEvent, HydroManifest, RunsFile, Series, SourcesFile, StationsFile } from '../contracts';
+import type { AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, HydroEvent, HydroManifest, RunsFile, Series, SourcesFile, StationsFile } from '../contracts';
 import {
   annualExtremesSchema,
   correctionsSchema,
   demManifestSchema,
+  evaluationSchema,
   eventSchema,
   hydroManifestSchema,
   runsSchema,
@@ -61,6 +62,7 @@ export interface DataLoader {
   annualExtremes(stationId: string): Promise<Loaded<AnnualExtremes>>;
   corrections(stationId: string): Promise<Loaded<CorrectionsFile>>;
   hydroManifest(layerId: string): Promise<Loaded<HydroManifest>>;
+  evaluation(stationId: string): Promise<Loaded<Evaluation>>;
 }
 
 export function createDataLoader(read: ReadText): DataLoader {
@@ -74,5 +76,6 @@ export function createDataLoader(read: ReadText): DataLoader {
     annualExtremes: (id) => load(read, `annual-extremes/${id}.json`, annualExtremesSchema),
     corrections: (id) => load(read, `corrections/${id}.json`, correctionsSchema),
     hydroManifest: (layerId) => load(read, `hydro/${layerId}.manifest.json`, hydroManifestSchema),
+    evaluation: (id) => load(read, `evaluation/${id}.json`, evaluationSchema),
   };
 }

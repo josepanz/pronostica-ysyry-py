@@ -204,3 +204,55 @@ export interface CorrectionsFile {
   notes: string[];
   corrections: Correction[];
 }
+
+export type EvalPeriodName = 'backtest' | 'test';
+export type EvalSubset = 'all' | 'crecida' | 'normal';
+export interface EvalPeriod {
+  start: string;
+  end: string;
+}
+export interface EvalMetric {
+  period: EvalPeriodName;
+  model: string;
+  horizon: number;
+  subset: EvalSubset;
+  mae: number;
+  rmse: number;
+  bias: number;
+  mase: number | null;
+  n: number;
+  coverage_p10_p90: number | null;
+}
+export interface EvalSkipped {
+  period: EvalPeriodName;
+  reason: 'missing_input' | 'missing_truth' | 'beyond_period_end';
+  unit: 'origin' | 'origin_horizon';
+  count: number;
+}
+export interface EvalProtocol {
+  horizons_days: number[];
+  origin_scheme: string;
+  backtest_period: EvalPeriod;
+  min_train_days: number;
+  validation_days: number;
+  interval: { lower_quantile: number; upper_quantile: number; nominal_coverage: number; residual_source: string };
+  flood_threshold: { quantile: number; computed_on: string; applied_to: string };
+  skill_reference: string;
+  bias_sign: string;
+  seed: number;
+  libraries: Record<string, string>;
+  data_cutoff: string;
+  notes: string[];
+}
+export interface Evaluation {
+  station_id: string;
+  generated_at: string;
+  code_version: string;
+  data_sha256: string;
+  protocol: EvalProtocol;
+  models: { id: string; params: Record<string, unknown> }[];
+  metrics: EvalMetric[];
+  test_period: EvalPeriod;
+  skipped_origins: EvalSkipped[];
+  conclusion_text: string;
+}

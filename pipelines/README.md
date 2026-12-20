@@ -18,6 +18,8 @@ python -m pronostica_pipelines ingest hydro-osm # manual: hidrografía OSM (Over
 python -m pronostica_pipelines ingest catalog   # sources.json, stations.json, events/*.json
 python -m pronostica_pipelines ingest all
 ```
+`python -m pronostica_pipelines evaluate baselines [--station ID]` escribe `evaluation/{estación}.json` (solo evaluación retrospectiva; ver `docs/methodology/forecasting.md`).
+
 Una falla de la fuente (red, HTML distinto) se registra como `failed` en `ingestion/runs.json`, no borra
 datos y termina con código 0. Un bug o un artefacto que incumple el contrato lanza excepción (código ≠ 0).
 
