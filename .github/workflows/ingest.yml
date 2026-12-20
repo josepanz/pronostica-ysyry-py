@@ -14,7 +14,7 @@ on:
         type: boolean
         default: false
       chirps:
-        description: "Actualizar lluvia areal CHIRPS v2.0 (incremental, lectura por ventana de COG)"
+        description: "Actualizar lluvia areal CHIRPS v3.0 (incremental, final + preliminar, lectura por ventana de GeoTIFF)"
         type: boolean
         default: false
 

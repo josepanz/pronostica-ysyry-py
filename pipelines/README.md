@@ -15,7 +15,7 @@ ruff check pipelines
 python -m pronostica_pipelines ingest dmh       # nivel del río Asunción (1 solicitud), merge acumulativo
 python -m pronostica_pipelines ingest dem       # recorte Copernicus GLO-30 (lee ventana del COG en S3)
 python -m pronostica_pipelines ingest hydro-osm # manual: hidrografía OSM (Overpass, 2 consultas; --layer osm-pilot|osm-py-rivers)
-python -m pronostica_pipelines ingest chirps    # manual, incremental: lluvia areal CHIRPS v2.0 (config/rain_areas.yml)
+python -m pronostica_pipelines ingest chirps    # manual, incremental: lluvia areal CHIRPS v3.0 final + preliminar (config/rain_areas.yml)
 python -m pronostica_pipelines ingest catalog   # sources.json, stations.json, events/*.json
 python -m pronostica_pipelines ingest all
 ```
@@ -27,7 +27,7 @@ datos y termina con código 0. Un bug o un artefacto que incumple el contrato la
 ## Qué produce
 `series/dmh-2000086218.{json,csv}` · `stations.json` · `sources.json` · `events/1983.json` ·
 `hydro/<capa>.{geojson,manifest.json}` · `ingestion/runs.json` · `dem/cop-glo30-<region>.tif` + `dem/manifest.json`. Todo se valida con
-`rain/<área>.{json,csv}` · `ingestion/runs.json` · `dem/cop-glo30-<region>.tif` + `dem/manifest.json`. Todo se valida con
+`rain/<área>.{json,csv}` (+ `rain/<área>.prelim.{json,csv}`) · `ingestion/runs.json` · `dem/cop-glo30-<region>.tif` + `dem/manifest.json`. Todo se valida con
 `jsonschema` antes de escribirse. Configuración en `config/` (regiones, estaciones, fuentes) y
 `curated/` (eventos). El HTML crudo queda solo local en `data/raw/` (gitignoreado).
 

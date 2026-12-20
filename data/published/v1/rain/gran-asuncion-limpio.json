@@ -1,7 +1,7 @@
 {
   "area_id": "gran-asuncion-limpio",
   "source_id": "chirps",
-  "dataset_version": "CHIRPS v2.0 final, global daily, 0.05° (COG)",
+  "dataset_version": "CHIRPS v3.0 final (rnl, ERA5), global daily, 0.05° (GeoTIFF)",
   "unit": "mm",
   "aggregation": "areal_mean",
   "time_resolution": "P1D",
@@ -29,7 +29,7 @@
     },
     {
       "date": "2021-01-04",
-      "value": 0.127,
+      "value": 0.0,
       "cells_used": 56
     },
     {
@@ -39,27 +39,27 @@
     },
     {
       "date": "2021-01-06",
-      "value": 2.503,
+      "value": 4.53,
       "cells_used": 56
     },
     {
       "date": "2021-01-07",
-      "value": 0.0,
+      "value": 1.618,
       "cells_used": 56
     },
     {
       "date": "2021-01-08",
-      "value": 0.0,
+      "value": 3.939,
       "cells_used": 56
     },
     {
       "date": "2021-01-09",
-      "value": 21.476,
+      "value": 9.005,
       "cells_used": 56
     },
     {
       "date": "2021-01-10",
-      "value": 1.281,
+      "value": 2.513,
       "cells_used": 56
     },
     {
@@ -69,127 +69,127 @@
     },
     {
       "date": "2021-01-12",
-      "value": 16.266,
+      "value": 21.208,
       "cells_used": 56
     },
     {
       "date": "2021-01-13",
-      "value": 7.553,
+      "value": 0.436,
       "cells_used": 56
     },
     {
       "date": "2021-01-14",
-      "value": 0.0,
+      "value": 3.236,
       "cells_used": 56
     },
     {
       "date": "2021-01-15",
-      "value": 0.103,
+      "value": 1.207,
       "cells_used": 56
     },
     {
       "date": "2021-01-16",
-      "value": 10.439,
+      "value": 9.813,
       "cells_used": 56
     },
     {
       "date": "2021-01-17",
-      "value": 40.991,
+      "value": 36.278,
       "cells_used": 56
     },
     {
       "date": "2021-01-18",
-      "value": 0.0,
+      "value": 0.407,
       "cells_used": 56
     },
     {
       "date": "2021-01-19",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2021-01-20",
-      "value": 0.0,
+      "value": 4.973,
       "cells_used": 56
     },
     {
       "date": "2021-01-21",
-      "value": 0.0,
+      "value": 1.252,
       "cells_used": 56
     },
     {
       "date": "2021-01-22",
-      "value": 11.711,
+      "value": 6.485,
       "cells_used": 56
     },
     {
       "date": "2021-01-23",
-      "value": 3.977,
+      "value": 2.193,
       "cells_used": 56
     },
     {
       "date": "2021-01-24",
-      "value": 8.501,
+      "value": 10.118,
       "cells_used": 56
     },
     {
       "date": "2021-01-25",
-      "value": 7.132,
+      "value": 10.787,
       "cells_used": 56
     },
     {
       "date": "2021-01-26",
-      "value": 15.745,
+      "value": 5.45,
       "cells_used": 56
     },
     {
       "date": "2021-01-27",
-      "value": 45.32,
+      "value": 40.761,
       "cells_used": 56
     },
     {
       "date": "2021-01-28",
-      "value": 0.179,
+      "value": 6.957,
       "cells_used": 56
     },
     {
       "date": "2021-01-29",
-      "value": 5.405,
+      "value": 5.899,
       "cells_used": 56
     },
     {
       "date": "2021-01-30",
-      "value": 0.0,
+      "value": 4.349,
       "cells_used": 56
     },
     {
       "date": "2021-01-31",
-      "value": 37.943,
+      "value": 37.745,
       "cells_used": 56
     },
     {
       "date": "2021-02-01",
-      "value": 7.412,
+      "value": 15.209,
       "cells_used": 56
     },
     {
       "date": "2021-02-02",
-      "value": 21.147,
+      "value": 27.353,
       "cells_used": 56
     },
     {
       "date": "2021-02-03",
-      "value": 22.371,
+      "value": 32.921,
       "cells_used": 56
     },
     {
       "date": "2021-02-04",
-      "value": 0.0,
+      "value": 0.215,
       "cells_used": 56
     },
     {
       "date": "2021-02-05",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
@@ -209,47 +209,47 @@
     },
     {
       "date": "2021-02-09",
-      "value": 3.935,
+      "value": 0.017,
       "cells_used": 56
     },
     {
       "date": "2021-02-10",
-      "value": 1.241,
+      "value": 9.159,
       "cells_used": 56
     },
     {
       "date": "2021-02-11",
-      "value": 18.022,
+      "value": 9.08,
       "cells_used": 56
     },
     {
       "date": "2021-02-12",
-      "value": 0.0,
+      "value": 2.156,
       "cells_used": 56
     },
     {
       "date": "2021-02-13",
-      "value": 0.0,
+      "value": 1.056,
       "cells_used": 56
     },
     {
       "date": "2021-02-14",
-      "value": 0.0,
+      "value": 3.767,
       "cells_used": 56
     },
     {
       "date": "2021-02-15",
-      "value": 0.0,
+      "value": 0.276,
       "cells_used": 56
     },
     {
       "date": "2021-02-16",
-      "value": 0.0,
+      "value": 0.435,
       "cells_used": 56
     },
     {
       "date": "2021-02-17",
-      "value": 0.0,
+      "value": 0.121,
       "cells_used": 56
     },
     {
@@ -279,17 +279,17 @@
     },
     {
       "date": "2021-02-23",
-      "value": 0.0,
+      "value": 0.077,
       "cells_used": 56
     },
     {
       "date": "2021-02-24",
-      "value": 4.547,
+      "value": 3.99,
       "cells_used": 56
     },
     {
       "date": "2021-02-25",
-      "value": 7.605,
+      "value": 4.935,
       "cells_used": 56
     },
     {
@@ -299,37 +299,37 @@
     },
     {
       "date": "2021-02-27",
-      "value": 0.0,
+      "value": 0.053,
       "cells_used": 56
     },
     {
       "date": "2021-02-28",
-      "value": 0.0,
+      "value": 0.384,
       "cells_used": 56
     },
     {
       "date": "2021-03-01",
-      "value": 0.0,
+      "value": 0.241,
       "cells_used": 56
     },
     {
       "date": "2021-03-02",
-      "value": 0.143,
+      "value": 0.372,
       "cells_used": 56
     },
     {
       "date": "2021-03-03",
-      "value": 1.839,
+      "value": 6.491,
       "cells_used": 56
     },
     {
       "date": "2021-03-04",
-      "value": 14.246,
+      "value": 7.705,
       "cells_used": 56
     },
     {
       "date": "2021-03-05",
-      "value": 0.0,
+      "value": 1.154,
       "cells_used": 56
     },
     {
@@ -384,17 +384,17 @@
     },
     {
       "date": "2021-03-16",
-      "value": 0.0,
+      "value": 0.418,
       "cells_used": 56
     },
     {
       "date": "2021-03-17",
-      "value": 33.14,
+      "value": 24.251,
       "cells_used": 56
     },
     {
       "date": "2021-03-18",
-      "value": 0.0,
+      "value": 0.018,
       "cells_used": 56
     },
     {
@@ -404,62 +404,62 @@
     },
     {
       "date": "2021-03-20",
-      "value": 0.0,
+      "value": 11.173,
       "cells_used": 56
     },
     {
       "date": "2021-03-21",
-      "value": 8.397,
+      "value": 6.506,
       "cells_used": 56
     },
     {
       "date": "2021-03-22",
-      "value": 0.0,
+      "value": 3.599,
       "cells_used": 56
     },
     {
       "date": "2021-03-23",
-      "value": 0.314,
+      "value": 9.965,
       "cells_used": 56
     },
     {
       "date": "2021-03-24",
-      "value": 0.0,
+      "value": 1.369,
       "cells_used": 56
     },
     {
       "date": "2021-03-25",
-      "value": 0.0,
+      "value": 0.076,
       "cells_used": 56
     },
     {
       "date": "2021-03-26",
-      "value": 0.181,
+      "value": 0.876,
       "cells_used": 56
     },
     {
       "date": "2021-03-27",
-      "value": 49.992,
+      "value": 34.444,
       "cells_used": 56
     },
     {
       "date": "2021-03-28",
-      "value": 0.378,
+      "value": 0.446,
       "cells_used": 56
     },
     {
       "date": "2021-03-29",
-      "value": 0.0,
+      "value": 9.399,
       "cells_used": 56
     },
     {
       "date": "2021-03-30",
-      "value": 0.0,
+      "value": 0.194,
       "cells_used": 56
     },
     {
       "date": "2021-03-31",
-      "value": 0.0,
+      "value": 0.038,
       "cells_used": 56
     },
     {
@@ -479,32 +479,32 @@
     },
     {
       "date": "2021-04-04",
-      "value": 1.308,
+      "value": 0.019,
       "cells_used": 56
     },
     {
       "date": "2021-04-05",
-      "value": 9.77,
+      "value": 18.372,
       "cells_used": 56
     },
     {
       "date": "2021-04-06",
-      "value": 24.652,
+      "value": 15.809,
       "cells_used": 56
     },
     {
       "date": "2021-04-07",
-      "value": 0.0,
+      "value": 0.251,
       "cells_used": 56
     },
     {
       "date": "2021-04-08",
-      "value": 0.0,
+      "value": 0.339,
       "cells_used": 56
     },
     {
       "date": "2021-04-09",
-      "value": 0.0,
+      "value": 0.858,
       "cells_used": 56
     },
     {
@@ -514,12 +514,12 @@
     },
     {
       "date": "2021-04-11",
-      "value": 2.214,
+      "value": 8.829,
       "cells_used": 56
     },
     {
       "date": "2021-04-12",
-      "value": 0.0,
+      "value": 0.004,
       "cells_used": 56
     },
     {
@@ -534,27 +534,27 @@
     },
     {
       "date": "2021-04-15",
-      "value": 8.928,
+      "value": 3.146,
       "cells_used": 56
     },
     {
       "date": "2021-04-16",
-      "value": 36.474,
+      "value": 27.838,
       "cells_used": 56
     },
     {
       "date": "2021-04-17",
-      "value": 0.551,
+      "value": 0.468,
       "cells_used": 56
     },
     {
       "date": "2021-04-18",
-      "value": 0.0,
+      "value": 0.055,
       "cells_used": 56
     },
     {
       "date": "2021-04-19",
-      "value": 0.0,
+      "value": 0.537,
       "cells_used": 56
     },
     {
@@ -569,47 +569,47 @@
     },
     {
       "date": "2021-04-22",
-      "value": 23.385,
+      "value": 0.068,
       "cells_used": 56
     },
     {
       "date": "2021-04-23",
-      "value": 23.267,
+      "value": 2.198,
       "cells_used": 56
     },
     {
       "date": "2021-04-24",
-      "value": 27.854,
+      "value": 58.794,
       "cells_used": 56
     },
     {
       "date": "2021-04-25",
-      "value": 0.0,
+      "value": 7.773,
       "cells_used": 56
     },
     {
       "date": "2021-04-26",
-      "value": 0.0,
+      "value": 0.096,
       "cells_used": 56
     },
     {
       "date": "2021-04-27",
-      "value": 0.0,
+      "value": 0.096,
       "cells_used": 56
     },
     {
       "date": "2021-04-28",
-      "value": 0.0,
+      "value": 0.096,
       "cells_used": 56
     },
     {
       "date": "2021-04-29",
-      "value": 0.0,
+      "value": 0.096,
       "cells_used": 56
     },
     {
       "date": "2021-04-30",
-      "value": 0.0,
+      "value": 0.096,
       "cells_used": 56
     },
     {
@@ -624,27 +624,27 @@
     },
     {
       "date": "2021-05-03",
-      "value": 0.0,
+      "value": 0.192,
       "cells_used": 56
     },
     {
       "date": "2021-05-04",
-      "value": 0.0,
+      "value": 1.155,
       "cells_used": 56
     },
     {
       "date": "2021-05-05",
-      "value": 19.889,
+      "value": 12.641,
       "cells_used": 56
     },
     {
       "date": "2021-05-06",
-      "value": 0.721,
+      "value": 3.676,
       "cells_used": 56
     },
     {
       "date": "2021-05-07",
-      "value": 0.0,
+      "value": 0.003,
       "cells_used": 56
     },
     {
@@ -659,32 +659,32 @@
     },
     {
       "date": "2021-05-10",
-      "value": 0.0,
+      "value": 0.091,
       "cells_used": 56
     },
     {
       "date": "2021-05-11",
-      "value": 1.373,
+      "value": 7.646,
       "cells_used": 56
     },
     {
       "date": "2021-05-12",
-      "value": 0.678,
+      "value": 0.11,
       "cells_used": 56
     },
     {
       "date": "2021-05-13",
-      "value": 1.73,
+      "value": 0.082,
       "cells_used": 56
     },
     {
       "date": "2021-05-14",
-      "value": 5.341,
+      "value": 0.683,
       "cells_used": 56
     },
     {
       "date": "2021-05-15",
-      "value": 0.0,
+      "value": 0.16,
       "cells_used": 56
     },
     {
@@ -714,12 +714,12 @@
     },
     {
       "date": "2021-05-21",
-      "value": 0.355,
+      "value": 0.935,
       "cells_used": 56
     },
     {
       "date": "2021-05-22",
-      "value": 1.162,
+      "value": 0.372,
       "cells_used": 56
     },
     {
@@ -749,17 +749,17 @@
     },
     {
       "date": "2021-05-28",
-      "value": 1.553,
+      "value": 0.757,
       "cells_used": 56
     },
     {
       "date": "2021-05-29",
-      "value": 1.955,
+      "value": 1.594,
       "cells_used": 56
     },
     {
       "date": "2021-05-30",
-      "value": 0.0,
+      "value": 0.094,
       "cells_used": 56
     },
     {
@@ -774,12 +774,12 @@
     },
     {
       "date": "2021-06-02",
-      "value": 0.0,
+      "value": 4.561,
       "cells_used": 56
     },
     {
       "date": "2021-06-03",
-      "value": 0.0,
+      "value": 1.172,
       "cells_used": 56
     },
     {
@@ -789,37 +789,37 @@
     },
     {
       "date": "2021-06-05",
-      "value": 3.186,
+      "value": 0.098,
       "cells_used": 56
     },
     {
       "date": "2021-06-06",
-      "value": 18.302,
+      "value": 18.023,
       "cells_used": 56
     },
     {
       "date": "2021-06-07",
-      "value": 0.0,
+      "value": 0.357,
       "cells_used": 56
     },
     {
       "date": "2021-06-08",
-      "value": 0.0,
+      "value": 0.326,
       "cells_used": 56
     },
     {
       "date": "2021-06-09",
-      "value": 0.0,
+      "value": 1.082,
       "cells_used": 56
     },
     {
       "date": "2021-06-10",
-      "value": 4.021,
+      "value": 0.65,
       "cells_used": 56
     },
     {
       "date": "2021-06-11",
-      "value": 0.0,
+      "value": 2.647,
       "cells_used": 56
     },
     {
@@ -839,7 +839,7 @@
     },
     {
       "date": "2021-06-15",
-      "value": 0.0,
+      "value": 0.007,
       "cells_used": 56
     },
     {
@@ -854,52 +854,52 @@
     },
     {
       "date": "2021-06-18",
-      "value": 0.0,
+      "value": 0.171,
       "cells_used": 56
     },
     {
       "date": "2021-06-19",
-      "value": 0.0,
+      "value": 4.069,
       "cells_used": 56
     },
     {
       "date": "2021-06-20",
-      "value": 0.0,
+      "value": 0.094,
       "cells_used": 56
     },
     {
       "date": "2021-06-21",
-      "value": 6.035,
+      "value": 0.723,
       "cells_used": 56
     },
     {
       "date": "2021-06-22",
-      "value": 0.0,
+      "value": 0.031,
       "cells_used": 56
     },
     {
       "date": "2021-06-23",
-      "value": 0.077,
+      "value": 0.096,
       "cells_used": 56
     },
     {
       "date": "2021-06-24",
-      "value": 0.771,
+      "value": 5.405,
       "cells_used": 56
     },
     {
       "date": "2021-06-25",
-      "value": 0.0,
+      "value": 0.255,
       "cells_used": 56
     },
     {
       "date": "2021-06-26",
-      "value": 0.0,
+      "value": 1.569,
       "cells_used": 56
     },
     {
       "date": "2021-06-27",
-      "value": 10.467,
+      "value": 6.172,
       "cells_used": 56
     },
     {
@@ -979,22 +979,22 @@
     },
     {
       "date": "2021-07-13",
-      "value": 4.57,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2021-07-14",
-      "value": 1.294,
+      "value": 1.303,
       "cells_used": 56
     },
     {
       "date": "2021-07-15",
-      "value": 24.906,
+      "value": 39.573,
       "cells_used": 56
     },
     {
       "date": "2021-07-16",
-      "value": 0.0,
+      "value": 0.017,
       "cells_used": 56
     },
     {
@@ -1014,12 +1014,12 @@
     },
     {
       "date": "2021-07-20",
-      "value": 0.0,
+      "value": 0.038,
       "cells_used": 56
     },
     {
       "date": "2021-07-21",
-      "value": 0.0,
+      "value": 1.01,
       "cells_used": 56
     },
     {
@@ -1039,17 +1039,17 @@
     },
     {
       "date": "2021-07-25",
-      "value": 0.0,
+      "value": 0.015,
       "cells_used": 56
     },
     {
       "date": "2021-07-26",
-      "value": 13.325,
+      "value": 0.204,
       "cells_used": 56
     },
     {
       "date": "2021-07-27",
-      "value": 2.249,
+      "value": 14.334,
       "cells_used": 56
     },
     {
@@ -1069,12 +1069,12 @@
     },
     {
       "date": "2021-07-31",
-      "value": 0.441,
+      "value": 0.612,
       "cells_used": 56
     },
     {
       "date": "2021-08-01",
-      "value": 1.143,
+      "value": 1.782,
       "cells_used": 56
     },
     {
@@ -1089,17 +1089,17 @@
     },
     {
       "date": "2021-08-04",
-      "value": 0.0,
+      "value": 0.044,
       "cells_used": 56
     },
     {
       "date": "2021-08-05",
-      "value": 2.002,
+      "value": 0.206,
       "cells_used": 56
     },
     {
       "date": "2021-08-06",
-      "value": 0.0,
+      "value": 0.008,
       "cells_used": 56
     },
     {
@@ -1119,27 +1119,27 @@
     },
     {
       "date": "2021-08-10",
-      "value": 0.303,
+      "value": 0.063,
       "cells_used": 56
     },
     {
       "date": "2021-08-11",
-      "value": 0.0,
+      "value": 0.381,
       "cells_used": 56
     },
     {
       "date": "2021-08-12",
-      "value": 0.0,
+      "value": 0.842,
       "cells_used": 56
     },
     {
       "date": "2021-08-13",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2021-08-14",
-      "value": 0.0,
+      "value": 0.015,
       "cells_used": 56
     },
     {
@@ -1149,27 +1149,27 @@
     },
     {
       "date": "2021-08-16",
-      "value": 0.0,
+      "value": 0.119,
       "cells_used": 56
     },
     {
       "date": "2021-08-17",
-      "value": 0.0,
+      "value": 0.119,
       "cells_used": 56
     },
     {
       "date": "2021-08-18",
-      "value": 0.0,
+      "value": 0.119,
       "cells_used": 56
     },
     {
       "date": "2021-08-19",
-      "value": 0.0,
+      "value": 0.119,
       "cells_used": 56
     },
     {
       "date": "2021-08-20",
-      "value": 0.0,
+      "value": 0.119,
       "cells_used": 56
     },
     {
@@ -1189,22 +1189,22 @@
     },
     {
       "date": "2021-08-24",
-      "value": 0.0,
+      "value": 0.027,
       "cells_used": 56
     },
     {
       "date": "2021-08-25",
-      "value": 7.317,
+      "value": 3.535,
       "cells_used": 56
     },
     {
       "date": "2021-08-26",
-      "value": 2.944,
+      "value": 1.052,
       "cells_used": 56
     },
     {
       "date": "2021-08-27",
-      "value": 0.0,
+      "value": 0.008,
       "cells_used": 56
     },
     {
@@ -1214,7 +1214,7 @@
     },
     {
       "date": "2021-08-29",
-      "value": 0.0,
+      "value": 0.105,
       "cells_used": 56
     },
     {
@@ -1239,22 +1239,22 @@
     },
     {
       "date": "2021-09-03",
-      "value": 0.0,
+      "value": 0.055,
       "cells_used": 56
     },
     {
       "date": "2021-09-04",
-      "value": 0.0,
+      "value": 1.344,
       "cells_used": 56
     },
     {
       "date": "2021-09-05",
-      "value": 0.0,
+      "value": 0.967,
       "cells_used": 56
     },
     {
       "date": "2021-09-06",
-      "value": 0.0,
+      "value": 0.011,
       "cells_used": 56
     },
     {
@@ -1264,7 +1264,7 @@
     },
     {
       "date": "2021-09-08",
-      "value": 6.731,
+      "value": 9.887,
       "cells_used": 56
     },
     {
@@ -1274,7 +1274,7 @@
     },
     {
       "date": "2021-09-10",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
@@ -1289,27 +1289,27 @@
     },
     {
       "date": "2021-09-13",
-      "value": 0.0,
+      "value": 0.979,
       "cells_used": 56
     },
     {
       "date": "2021-09-14",
-      "value": 21.208,
+      "value": 19.957,
       "cells_used": 56
     },
     {
       "date": "2021-09-15",
-      "value": 0.0,
+      "value": 0.114,
       "cells_used": 56
     },
     {
       "date": "2021-09-16",
-      "value": 0.0,
+      "value": 0.058,
       "cells_used": 56
     },
     {
       "date": "2021-09-17",
-      "value": 0.0,
+      "value": 0.011,
       "cells_used": 56
     },
     {
@@ -1329,7 +1329,7 @@
     },
     {
       "date": "2021-09-21",
-      "value": 0.641,
+      "value": 0.427,
       "cells_used": 56
     },
     {
@@ -1339,12 +1339,12 @@
     },
     {
       "date": "2021-09-23",
-      "value": 0.0,
+      "value": 0.617,
       "cells_used": 56
     },
     {
       "date": "2021-09-24",
-      "value": 0.31,
+      "value": 0.0,
       "cells_used": 56
     },
     {
@@ -1364,12 +1364,12 @@
     },
     {
       "date": "2021-09-28",
-      "value": 8.403,
+      "value": 6.672,
       "cells_used": 56
     },
     {
       "date": "2021-09-29",
-      "value": 0.0,
+      "value": 1.668,
       "cells_used": 56
     },
     {
@@ -1379,87 +1379,87 @@
     },
     {
       "date": "2021-10-01",
-      "value": 18.909,
+      "value": 1.461,
       "cells_used": 56
     },
     {
       "date": "2021-10-02",
-      "value": 21.55,
+      "value": 7.433,
       "cells_used": 56
     },
     {
       "date": "2021-10-03",
-      "value": 3.175,
+      "value": 24.468,
       "cells_used": 56
     },
     {
       "date": "2021-10-04",
-      "value": 0.0,
+      "value": 0.085,
       "cells_used": 56
     },
     {
       "date": "2021-10-05",
-      "value": 0.0,
+      "value": 0.004,
       "cells_used": 56
     },
     {
       "date": "2021-10-06",
-      "value": 7.436,
+      "value": 1.621,
       "cells_used": 56
     },
     {
       "date": "2021-10-07",
-      "value": 0.0,
+      "value": 4.741,
       "cells_used": 56
     },
     {
       "date": "2021-10-08",
-      "value": 0.0,
+      "value": 1.52,
       "cells_used": 56
     },
     {
       "date": "2021-10-09",
-      "value": 27.825,
+      "value": 21.582,
       "cells_used": 56
     },
     {
       "date": "2021-10-10",
-      "value": 0.753,
+      "value": 3.003,
       "cells_used": 56
     },
     {
       "date": "2021-10-11",
-      "value": 0.0,
+      "value": 0.13,
       "cells_used": 56
     },
     {
       "date": "2021-10-12",
-      "value": 0.0,
+      "value": 0.003,
       "cells_used": 56
     },
     {
       "date": "2021-10-13",
-      "value": 0.0,
+      "value": 3.355,
       "cells_used": 56
     },
     {
       "date": "2021-10-14",
-      "value": 34.462,
+      "value": 33.016,
       "cells_used": 56
     },
     {
       "date": "2021-10-15",
-      "value": 34.742,
+      "value": 33.725,
       "cells_used": 56
     },
     {
       "date": "2021-10-16",
-      "value": 0.0,
+      "value": 0.227,
       "cells_used": 56
     },
     {
       "date": "2021-10-17",
-      "value": 0.0,
+      "value": 0.059,
       "cells_used": 56
     },
     {
@@ -1484,17 +1484,17 @@
     },
     {
       "date": "2021-10-22",
-      "value": 0.0,
+      "value": 0.09,
       "cells_used": 56
     },
     {
       "date": "2021-10-23",
-      "value": 8.072,
+      "value": 9.154,
       "cells_used": 56
     },
     {
       "date": "2021-10-24",
-      "value": 4.025,
+      "value": 0.363,
       "cells_used": 56
     },
     {
@@ -1519,22 +1519,22 @@
     },
     {
       "date": "2021-10-29",
-      "value": 4.436,
+      "value": 6.39,
       "cells_used": 56
     },
     {
       "date": "2021-10-30",
-      "value": 21.784,
+      "value": 21.547,
       "cells_used": 56
     },
     {
       "date": "2021-10-31",
-      "value": 0.0,
+      "value": 0.317,
       "cells_used": 56
     },
     {
       "date": "2021-11-01",
-      "value": 0.0,
+      "value": 0.054,
       "cells_used": 56
     },
     {
@@ -1544,52 +1544,52 @@
     },
     {
       "date": "2021-11-03",
-      "value": 0.0,
+      "value": 0.024,
       "cells_used": 56
     },
     {
       "date": "2021-11-04",
-      "value": 0.158,
+      "value": 0.007,
       "cells_used": 56
     },
     {
       "date": "2021-11-05",
-      "value": 6.055,
+      "value": 1.331,
       "cells_used": 56
     },
     {
       "date": "2021-11-06",
-      "value": 0.0,
+      "value": 0.679,
       "cells_used": 56
     },
     {
       "date": "2021-11-07",
-      "value": 0.0,
+      "value": 0.235,
       "cells_used": 56
     },
     {
       "date": "2021-11-08",
-      "value": 0.0,
+      "value": 0.268,
       "cells_used": 56
     },
     {
       "date": "2021-11-09",
-      "value": 0.0,
+      "value": 0.108,
       "cells_used": 56
     },
     {
       "date": "2021-11-10",
-      "value": 15.941,
+      "value": 13.252,
       "cells_used": 56
     },
     {
       "date": "2021-11-11",
-      "value": 0.0,
+      "value": 5.253,
       "cells_used": 56
     },
     {
       "date": "2021-11-12",
-      "value": 0.0,
+      "value": 0.092,
       "cells_used": 56
     },
     {
@@ -1599,27 +1599,27 @@
     },
     {
       "date": "2021-11-14",
-      "value": 44.242,
+      "value": 20.726,
       "cells_used": 56
     },
     {
       "date": "2021-11-15",
-      "value": 0.8,
+      "value": 4.997,
       "cells_used": 56
     },
     {
       "date": "2021-11-16",
-      "value": 37.332,
+      "value": 4.979,
       "cells_used": 56
     },
     {
       "date": "2021-11-17",
-      "value": 10.03,
+      "value": 19.361,
       "cells_used": 56
     },
     {
       "date": "2021-11-18",
-      "value": 0.0,
+      "value": 6.288,
       "cells_used": 56
     },
     {
@@ -1644,22 +1644,22 @@
     },
     {
       "date": "2021-11-23",
-      "value": 14.85,
+      "value": 0.017,
       "cells_used": 56
     },
     {
       "date": "2021-11-24",
-      "value": 0.0,
+      "value": 0.018,
       "cells_used": 56
     },
     {
       "date": "2021-11-25",
-      "value": 9.356,
+      "value": 19.073,
       "cells_used": 56
     },
     {
       "date": "2021-11-26",
-      "value": 0.0,
+      "value": 25.072,
       "cells_used": 56
     },
     {
@@ -1669,12 +1669,12 @@
     },
     {
       "date": "2021-11-28",
-      "value": 27.391,
+      "value": 6.457,
       "cells_used": 56
     },
     {
       "date": "2021-11-29",
-      "value": 0.0,
+      "value": 0.535,
       "cells_used": 56
     },
     {
@@ -1734,32 +1734,32 @@
     },
     {
       "date": "2021-12-11",
-      "value": 0.0,
+      "value": 0.024,
       "cells_used": 56
     },
     {
       "date": "2021-12-12",
-      "value": 0.627,
+      "value": 3.281,
       "cells_used": 56
     },
     {
       "date": "2021-12-13",
-      "value": 34.255,
+      "value": 16.028,
       "cells_used": 56
     },
     {
       "date": "2021-12-14",
-      "value": 0.0,
+      "value": 4.047,
       "cells_used": 56
     },
     {
       "date": "2021-12-15",
-      "value": 0.0,
+      "value": 0.542,
       "cells_used": 56
     },
     {
       "date": "2021-12-16",
-      "value": 0.0,
+      "value": 0.022,
       "cells_used": 56
     },
     {
@@ -1769,27 +1769,27 @@
     },
     {
       "date": "2021-12-18",
-      "value": 0.0,
+      "value": 0.323,
       "cells_used": 56
     },
     {
       "date": "2021-12-19",
-      "value": 0.0,
+      "value": 0.111,
       "cells_used": 56
     },
     {
       "date": "2021-12-20",
-      "value": 0.182,
+      "value": 1.197,
       "cells_used": 56
     },
     {
       "date": "2021-12-21",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2021-12-22",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
@@ -1824,12 +1824,12 @@
     },
     {
       "date": "2021-12-29",
-      "value": 0.0,
+      "value": 0.029,
       "cells_used": 56
     },
     {
       "date": "2021-12-30",
-      "value": 0.0,
+      "value": 0.75,
       "cells_used": 56
     },
     {
@@ -1844,22 +1844,22 @@
     },
     {
       "date": "2022-01-02",
-      "value": 0.0,
+      "value": 0.228,
       "cells_used": 56
     },
     {
       "date": "2022-01-03",
-      "value": 23.313,
+      "value": 18.508,
       "cells_used": 56
     },
     {
       "date": "2022-01-04",
-      "value": 0.0,
+      "value": 1.401,
       "cells_used": 56
     },
     {
       "date": "2022-01-05",
-      "value": 0.0,
+      "value": 3.151,
       "cells_used": 56
     },
     {
@@ -1899,22 +1899,22 @@
     },
     {
       "date": "2022-01-13",
-      "value": 0.0,
+      "value": 0.036,
       "cells_used": 56
     },
     {
       "date": "2022-01-14",
-      "value": 0.656,
+      "value": 0.017,
       "cells_used": 56
     },
     {
       "date": "2022-01-15",
-      "value": 0.0,
+      "value": 0.073,
       "cells_used": 56
     },
     {
       "date": "2022-01-16",
-      "value": 0.0,
+      "value": 0.024,
       "cells_used": 56
     },
     {
@@ -1929,52 +1929,52 @@
     },
     {
       "date": "2022-01-19",
-      "value": 0.0,
+      "value": 0.209,
       "cells_used": 56
     },
     {
       "date": "2022-01-20",
-      "value": 1.012,
+      "value": 0.226,
       "cells_used": 56
     },
     {
       "date": "2022-01-21",
-      "value": 0.0,
+      "value": 1.652,
       "cells_used": 56
     },
     {
       "date": "2022-01-22",
-      "value": 0.0,
+      "value": 0.098,
       "cells_used": 56
     },
     {
       "date": "2022-01-23",
-      "value": 0.0,
+      "value": 0.125,
       "cells_used": 56
     },
     {
       "date": "2022-01-24",
-      "value": 3.702,
+      "value": 0.911,
       "cells_used": 56
     },
     {
       "date": "2022-01-25",
-      "value": 0.482,
+      "value": 0.711,
       "cells_used": 56
     },
     {
       "date": "2022-01-26",
-      "value": 8.854,
+      "value": 0.135,
       "cells_used": 56
     },
     {
       "date": "2022-01-27",
-      "value": 12.711,
+      "value": 17.589,
       "cells_used": 56
     },
     {
       "date": "2022-01-28",
-      "value": 0.0,
+      "value": 0.284,
       "cells_used": 56
     },
     {
@@ -1984,7 +1984,7 @@
     },
     {
       "date": "2022-01-30",
-      "value": 0.0,
+      "value": 0.005,
       "cells_used": 56
     },
     {
@@ -2004,17 +2004,17 @@
     },
     {
       "date": "2022-02-03",
-      "value": 11.225,
+      "value": 10.928,
       "cells_used": 56
     },
     {
       "date": "2022-02-04",
-      "value": 32.956,
+      "value": 11.559,
       "cells_used": 56
     },
     {
       "date": "2022-02-05",
-      "value": 53.487,
+      "value": 49.733,
       "cells_used": 56
     },
     {
@@ -2039,17 +2039,17 @@
     },
     {
       "date": "2022-02-10",
-      "value": 0.0,
+      "value": 0.615,
       "cells_used": 56
     },
     {
       "date": "2022-02-11",
-      "value": 0.0,
+      "value": 0.072,
       "cells_used": 56
     },
     {
       "date": "2022-02-12",
-      "value": 0.0,
+      "value": 0.02,
       "cells_used": 56
     },
     {
@@ -2089,37 +2089,37 @@
     },
     {
       "date": "2022-02-20",
-      "value": 0.0,
+      "value": 0.79,
       "cells_used": 56
     },
     {
       "date": "2022-02-21",
-      "value": 6.413,
+      "value": 7.447,
       "cells_used": 56
     },
     {
       "date": "2022-02-22",
-      "value": 3.417,
+      "value": 6.513,
       "cells_used": 56
     },
     {
       "date": "2022-02-23",
-      "value": 0.0,
+      "value": 0.007,
       "cells_used": 56
     },
     {
       "date": "2022-02-24",
-      "value": 0.0,
+      "value": 0.225,
       "cells_used": 56
     },
     {
       "date": "2022-02-25",
-      "value": 4.388,
+      "value": 0.532,
       "cells_used": 56
     },
     {
       "date": "2022-02-26",
-      "value": 0.0,
+      "value": 1.816,
       "cells_used": 56
     },
     {
@@ -2129,72 +2129,72 @@
     },
     {
       "date": "2022-02-28",
-      "value": 3.001,
+      "value": 5.052,
       "cells_used": 56
     },
     {
       "date": "2022-03-01",
-      "value": 20.011,
+      "value": 0.807,
       "cells_used": 56
     },
     {
       "date": "2022-03-02",
-      "value": 10.425,
+      "value": 13.262,
       "cells_used": 56
     },
     {
       "date": "2022-03-03",
-      "value": 8.131,
+      "value": 14.939,
       "cells_used": 56
     },
     {
       "date": "2022-03-04",
-      "value": 0.0,
+      "value": 0.319,
       "cells_used": 56
     },
     {
       "date": "2022-03-05",
-      "value": 0.222,
+      "value": 0.197,
       "cells_used": 56
     },
     {
       "date": "2022-03-06",
-      "value": 0.904,
+      "value": 0.109,
       "cells_used": 56
     },
     {
       "date": "2022-03-07",
-      "value": 0.0,
+      "value": 0.046,
       "cells_used": 56
     },
     {
       "date": "2022-03-08",
-      "value": 5.651,
+      "value": 4.051,
       "cells_used": 56
     },
     {
       "date": "2022-03-09",
-      "value": 3.147,
+      "value": 0.388,
       "cells_used": 56
     },
     {
       "date": "2022-03-10",
-      "value": 1.609,
+      "value": 16.108,
       "cells_used": 56
     },
     {
       "date": "2022-03-11",
-      "value": 47.45,
+      "value": 37.549,
       "cells_used": 56
     },
     {
       "date": "2022-03-12",
-      "value": 0.0,
+      "value": 0.033,
       "cells_used": 56
     },
     {
       "date": "2022-03-13",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
@@ -2219,12 +2219,12 @@
     },
     {
       "date": "2022-03-18",
-      "value": 1.947,
+      "value": 4.512,
       "cells_used": 56
     },
     {
       "date": "2022-03-19",
-      "value": 12.104,
+      "value": 3.617,
       "cells_used": 56
     },
     {
@@ -2234,27 +2234,27 @@
     },
     {
       "date": "2022-03-21",
-      "value": 0.0,
+      "value": 0.172,
       "cells_used": 56
     },
     {
       "date": "2022-03-22",
-      "value": 35.09,
+      "value": 13.363,
       "cells_used": 56
     },
     {
       "date": "2022-03-23",
-      "value": 69.801,
+      "value": 3.633,
       "cells_used": 56
     },
     {
       "date": "2022-03-24",
-      "value": 13.024,
+      "value": 58.816,
       "cells_used": 56
     },
     {
       "date": "2022-03-25",
-      "value": 5.162,
+      "value": 26.227,
       "cells_used": 56
     },
     {
@@ -2274,12 +2274,12 @@
     },
     {
       "date": "2022-03-29",
-      "value": 0.0,
+      "value": 0.686,
       "cells_used": 56
     },
     {
       "date": "2022-03-30",
-      "value": 30.439,
+      "value": 21.886,
       "cells_used": 56
     },
     {
@@ -2294,67 +2294,67 @@
     },
     {
       "date": "2022-04-02",
-      "value": 0.0,
+      "value": 0.679,
       "cells_used": 56
     },
     {
       "date": "2022-04-03",
-      "value": 0.0,
+      "value": 1.652,
       "cells_used": 56
     },
     {
       "date": "2022-04-04",
-      "value": 20.222,
+      "value": 37.965,
       "cells_used": 56
     },
     {
       "date": "2022-04-05",
-      "value": 32.375,
+      "value": 5.6,
       "cells_used": 56
     },
     {
       "date": "2022-04-06",
-      "value": 9.919,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2022-04-07",
-      "value": 16.436,
+      "value": 27.689,
       "cells_used": 56
     },
     {
       "date": "2022-04-08",
-      "value": 16.108,
+      "value": 13.73,
       "cells_used": 56
     },
     {
       "date": "2022-04-09",
-      "value": 0.0,
+      "value": 5.722,
       "cells_used": 56
     },
     {
       "date": "2022-04-10",
-      "value": 22.426,
+      "value": 3.461,
       "cells_used": 56
     },
     {
       "date": "2022-04-11",
-      "value": 76.904,
+      "value": 33.343,
       "cells_used": 56
     },
     {
       "date": "2022-04-12",
-      "value": 0.781,
+      "value": 14.794,
       "cells_used": 56
     },
     {
       "date": "2022-04-13",
-      "value": 0.0,
+      "value": 0.737,
       "cells_used": 56
     },
     {
       "date": "2022-04-14",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
@@ -2364,12 +2364,12 @@
     },
     {
       "date": "2022-04-16",
-      "value": 0.0,
+      "value": 1.485,
       "cells_used": 56
     },
     {
       "date": "2022-04-17",
-      "value": 0.0,
+      "value": 0.131,
       "cells_used": 56
     },
     {
@@ -2384,27 +2384,27 @@
     },
     {
       "date": "2022-04-20",
-      "value": 0.0,
+      "value": 0.032,
       "cells_used": 56
     },
     {
       "date": "2022-04-21",
-      "value": 4.212,
+      "value": 10.554,
       "cells_used": 56
     },
     {
       "date": "2022-04-22",
-      "value": 1.711,
+      "value": 5.37,
       "cells_used": 56
     },
     {
       "date": "2022-04-23",
-      "value": 33.312,
+      "value": 9.075,
       "cells_used": 56
     },
     {
       "date": "2022-04-24",
-      "value": 0.0,
+      "value": 0.284,
       "cells_used": 56
     },
     {
@@ -2424,47 +2424,47 @@
     },
     {
       "date": "2022-04-28",
-      "value": 0.0,
+      "value": 0.599,
       "cells_used": 56
     },
     {
       "date": "2022-04-29",
-      "value": 7.839,
+      "value": 15.511,
       "cells_used": 56
     },
     {
       "date": "2022-04-30",
-      "value": 0.0,
+      "value": 3.761,
       "cells_used": 56
     },
     {
       "date": "2022-05-01",
-      "value": 0.0,
+      "value": 1.479,
       "cells_used": 56
     },
     {
       "date": "2022-05-02",
-      "value": 0.208,
+      "value": 1.677,
       "cells_used": 56
     },
     {
       "date": "2022-05-03",
-      "value": 0.0,
+      "value": 0.675,
       "cells_used": 56
     },
     {
       "date": "2022-05-04",
-      "value": 0.0,
+      "value": 0.004,
       "cells_used": 56
     },
     {
       "date": "2022-05-05",
-      "value": 0.0,
+      "value": 0.028,
       "cells_used": 56
     },
     {
       "date": "2022-05-06",
-      "value": 0.0,
+      "value": 0.044,
       "cells_used": 56
     },
     {
@@ -2479,22 +2479,22 @@
     },
     {
       "date": "2022-05-09",
-      "value": 0.0,
+      "value": 2.604,
       "cells_used": 56
     },
     {
       "date": "2022-05-10",
-      "value": 0.0,
+      "value": 1.127,
       "cells_used": 56
     },
     {
       "date": "2022-05-11",
-      "value": 0.0,
+      "value": 0.024,
       "cells_used": 56
     },
     {
       "date": "2022-05-12",
-      "value": 0.0,
+      "value": 0.006,
       "cells_used": 56
     },
     {
@@ -2504,12 +2504,12 @@
     },
     {
       "date": "2022-05-14",
-      "value": 52.838,
+      "value": 42.567,
       "cells_used": 56
     },
     {
       "date": "2022-05-15",
-      "value": 0.0,
+      "value": 0.021,
       "cells_used": 56
     },
     {
@@ -2539,52 +2539,52 @@
     },
     {
       "date": "2022-05-21",
-      "value": 0.0,
+      "value": 0.005,
       "cells_used": 56
     },
     {
       "date": "2022-05-22",
-      "value": 0.0,
+      "value": 0.005,
       "cells_used": 56
     },
     {
       "date": "2022-05-23",
-      "value": 0.0,
+      "value": 0.005,
       "cells_used": 56
     },
     {
       "date": "2022-05-24",
-      "value": 0.0,
+      "value": 0.005,
       "cells_used": 56
     },
     {
       "date": "2022-05-25",
-      "value": 0.0,
+      "value": 0.43,
       "cells_used": 56
     },
     {
       "date": "2022-05-26",
-      "value": 37.144,
+      "value": 1.456,
       "cells_used": 56
     },
     {
       "date": "2022-05-27",
-      "value": 2.833,
+      "value": 8.851,
       "cells_used": 56
     },
     {
       "date": "2022-05-28",
-      "value": 0.0,
+      "value": 5.397,
       "cells_used": 56
     },
     {
       "date": "2022-05-29",
-      "value": 0.45,
+      "value": 11.392,
       "cells_used": 56
     },
     {
       "date": "2022-05-30",
-      "value": 0.0,
+      "value": 0.123,
       "cells_used": 56
     },
     {
@@ -2594,127 +2594,127 @@
     },
     {
       "date": "2022-06-01",
-      "value": 0.0,
+      "value": 0.134,
       "cells_used": 56
     },
     {
       "date": "2022-06-02",
-      "value": 0.0,
+      "value": 0.592,
       "cells_used": 56
     },
     {
       "date": "2022-06-03",
-      "value": 0.0,
+      "value": 0.006,
       "cells_used": 56
     },
     {
       "date": "2022-06-04",
-      "value": 0.0,
+      "value": 0.006,
       "cells_used": 56
     },
     {
       "date": "2022-06-05",
-      "value": 0.0,
+      "value": 0.005,
       "cells_used": 56
     },
     {
       "date": "2022-06-06",
-      "value": 30.417,
+      "value": 4.399,
       "cells_used": 56
     },
     {
       "date": "2022-06-07",
-      "value": 0.0,
+      "value": 17.619,
       "cells_used": 56
     },
     {
       "date": "2022-06-08",
-      "value": 0.0,
+      "value": 0.163,
       "cells_used": 56
     },
     {
       "date": "2022-06-09",
-      "value": 0.0,
+      "value": 0.158,
       "cells_used": 56
     },
     {
       "date": "2022-06-10",
-      "value": 0.0,
+      "value": 0.232,
       "cells_used": 56
     },
     {
       "date": "2022-06-11",
-      "value": 0.0,
+      "value": 0.563,
       "cells_used": 56
     },
     {
       "date": "2022-06-12",
-      "value": 0.0,
+      "value": 0.274,
       "cells_used": 56
     },
     {
       "date": "2022-06-13",
-      "value": 0.0,
+      "value": 0.274,
       "cells_used": 56
     },
     {
       "date": "2022-06-14",
-      "value": 0.0,
+      "value": 0.274,
       "cells_used": 56
     },
     {
       "date": "2022-06-15",
-      "value": 0.0,
+      "value": 0.274,
       "cells_used": 56
     },
     {
       "date": "2022-06-16",
-      "value": 0.198,
+      "value": 0.089,
       "cells_used": 56
     },
     {
       "date": "2022-06-17",
-      "value": 16.242,
+      "value": 9.908,
       "cells_used": 56
     },
     {
       "date": "2022-06-18",
-      "value": 0.022,
+      "value": 0.0,
       "cells_used": 56
     },
     {
       "date": "2022-06-19",
-      "value": 0.436,
+      "value": 0.007,
       "cells_used": 56
     },
     {
       "date": "2022-06-20",
-      "value": 0.451,
+      "value": 0.065,
       "cells_used": 56
     },
     {
       "date": "2022-06-21",
-      "value": 0.0,
+      "value": 0.146,
       "cells_used": 56
     },
     {
       "date": "2022-06-22",
-      "value": 0.0,
+      "value": 1.172,
       "cells_used": 56
     },
     {
       "date": "2022-06-23",
-      "value": 0.0,
+      "value": 0.226,
       "cells_used": 56
     },
     {
       "date": "2022-06-24",
-      "value": 0.0,
+      "value": 0.018,
       "cells_used": 56
     },
     {
       "date": "2022-06-25",
-      "value": 0.0,
+      "value": 0.045,
       "cells_used": 56
     },
     {
@@ -2744,82 +2744,82 @@
     },
     {
       "date": "2022-07-01",
-      "value": 0.0,
+      "value": 0.019,
       "cells_used": 56
     },
     {
       "date": "2022-07-02",
-      "value": 0.0,
+      "value": 0.019,
       "cells_used": 56
     },
     {
       "date": "2022-07-03",
-      "value": 0.0,
+      "value": 0.019,
       "cells_used": 56
     },
     {
       "date": "2022-07-04",
-      "value": 0.0,
+      "value": 0.019,
       "cells_used": 56
     },
     {
       "date": "2022-07-05",
-      "value": 0.326,
+      "value": 0.019,
       "cells_used": 56
     },
     {
       "date": "2022-07-06",
-      "value": 0.103,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2022-07-07",
-      "value": 0.246,
+      "value": 0.101,
       "cells_used": 56
     },
     {
       "date": "2022-07-08",
-      "value": 0.0,
+      "value": 0.146,
       "cells_used": 56
     },
     {
       "date": "2022-07-09",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2022-07-10",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2022-07-11",
-      "value": 13.495,
+      "value": 2.549,
       "cells_used": 56
     },
     {
       "date": "2022-07-12",
-      "value": 0.186,
+      "value": 4.975,
       "cells_used": 56
     },
     {
       "date": "2022-07-13",
-      "value": 0.0,
+      "value": 1.996,
       "cells_used": 56
     },
     {
       "date": "2022-07-14",
-      "value": 0.0,
+      "value": 0.244,
       "cells_used": 56
     },
     {
       "date": "2022-07-15",
-      "value": 3.226,
+      "value": 0.0,
       "cells_used": 56
     },
     {
       "date": "2022-07-16",
-      "value": 2.099,
+      "value": 2.271,
       "cells_used": 56
     },
     {
@@ -2829,12 +2829,12 @@
     },
     {
       "date": "2022-07-18",
-      "value": 0.0,
+      "value": 1.819,
       "cells_used": 56
     },
     {
       "date": "2022-07-19",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
@@ -2844,27 +2844,27 @@
     },
     {
       "date": "2022-07-21",
-      "value": 0.0,
+      "value": 0.679,
       "cells_used": 56
     },
     {
       "date": "2022-07-22",
-      "value": 0.0,
+      "value": 0.679,
       "cells_used": 56
     },
     {
       "date": "2022-07-23",
-      "value": 0.585,
+      "value": 0.679,
       "cells_used": 56
     },
     {
       "date": "2022-07-24",
-      "value": 0.0,
+      "value": 0.679,
       "cells_used": 56
     },
     {
       "date": "2022-07-25",
-      "value": 0.0,
+      "value": 0.679,
       "cells_used": 56
     },
     {
@@ -2879,12 +2879,12 @@
     },
     {
       "date": "2022-07-28",
-      "value": 0.0,
+      "value": 0.135,
       "cells_used": 56
     },
     {
       "date": "2022-07-29",
-      "value": 0.0,
+      "value": 1.644,
       "cells_used": 56
     },
     {
@@ -2914,42 +2914,42 @@
     },
     {
       "date": "2022-08-04",
-      "value": 0.0,
+      "value": 0.94,
       "cells_used": 56
     },
     {
       "date": "2022-08-05",
-      "value": 0.0,
+      "value": 0.006,
       "cells_used": 56
     },
     {
       "date": "2022-08-06",
-      "value": 6.219,
+      "value": 6.679,
       "cells_used": 56
     },
     {
       "date": "2022-08-07",
-      "value": 0.0,
+      "value": 4.117,
       "cells_used": 56
     },
     {
       "date": "2022-08-08",
-      "value": 0.0,
+      "value": 0.046,
       "cells_used": 56
     },
     {
       "date": "2022-08-09",
-      "value": 0.0,
+      "value": 0.135,
       "cells_used": 56
     },
     {
       "date": "2022-08-10",
-      "value": 0.0,
+      "value": 0.038,
       "cells_used": 56
     },
     {
       "date": "2022-08-11",
-      "value": 0.0,
+      "value": 1.317,
       "cells_used": 56
     },
     {
@@ -2964,27 +2964,27 @@
     },
     {
       "date": "2022-08-14",
-      "value": 0.0,
+      "value": 0.073,
       "cells_used": 56
     },
     {
       "date": "2022-08-15",
-      "value": 0.0,
+      "value": 0.013,
       "cells_used": 56
     },
     {
       "date": "2022-08-16",
-      "value": 13.717,
+      "value": 4.571,
       "cells_used": 56
     },
     {
       "date": "2022-08-17",
-      "value": 0.627,
+      "value": 11.553,
       "cells_used": 56
     },
     {
       "date": "2022-08-18",
-      "value": 19.937,
+      "value": 6.914,
       "cells_used": 56
     },
     {
@@ -2999,27 +2999,27 @@
     },
     {
       "date": "2022-08-21",
-      "value": 0.0,
+      "value": 0.073,
       "cells_used": 56
     },
     {
       "date": "2022-08-22",
-      "value": 0.0,
+      "value": 0.075,
       "cells_used": 56
     },
     {
       "date": "2022-08-23",
-      "value": 0.0,
+      "value": 0.073,
       "cells_used": 56
     },
     {
       "date": "2022-08-24",
-      "value": 0.0,
+      "value": 0.073,
       "cells_used": 56
     },
     {
       "date": "2022-08-25",
-      "value": 0.0,
+      "value": 0.073,
       "cells_used": 56
     },
     {
@@ -3034,17 +3034,17 @@
     },
     {
       "date": "2022-08-28",
-      "value": 0.0,
+      "value": 0.9,
       "cells_used": 56
     },
     {
       "date": "2022-08-29",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2022-08-30",
-      "value": 0.0,
+      "value": 0.146,
       "cells_used": 56
     },
     {
@@ -3054,12 +3054,12 @@
     },
     {
       "date": "2022-09-01",
-      "value": 0.0,
+      "value": 0.178,
       "cells_used": 56
     },
     {
       "date": "2022-09-02",
-      "value": 0.0,
+      "value": 3.097,
       "cells_used": 56
     },
     {
@@ -3069,17 +3069,17 @@
     },
     {
       "date": "2022-09-04",
-      "value": 0.0,
+      "value": 0.05,
       "cells_used": 56
     },
     {
       "date": "2022-09-05",
-      "value": 0.094,
+      "value": 0.88,
       "cells_used": 56
     },
     {
       "date": "2022-09-06",
-      "value": 0.0,
+      "value": 0.246,
       "cells_used": 56
     },
     {
@@ -3094,37 +3094,37 @@
     },
     {
       "date": "2022-09-09",
-      "value": 0.0,
+      "value": 0.154,
       "cells_used": 56
     },
     {
       "date": "2022-09-10",
-      "value": 0.0,
+      "value": 0.241,
       "cells_used": 56
     },
     {
       "date": "2022-09-11",
-      "value": 0.0,
+      "value": 0.057,
       "cells_used": 56
     },
     {
       "date": "2022-09-12",
-      "value": 0.0,
+      "value": 0.182,
       "cells_used": 56
     },
     {
       "date": "2022-09-13",
-      "value": 0.0,
+      "value": 0.062,
       "cells_used": 56
     },
     {
       "date": "2022-09-14",
-      "value": 0.0,
+      "value": 0.057,
       "cells_used": 56
     },
     {
       "date": "2022-09-15",
-      "value": 0.0,
+      "value": 0.057,
       "cells_used": 56
     },
     {
@@ -3144,22 +3144,22 @@
     },
     {
       "date": "2022-09-19",
-      "value": 1.416,
+      "value": 11.721,
       "cells_used": 56
     },
     {
       "date": "2022-09-20",
-      "value": 0.0,
+      "value": 1.741,
       "cells_used": 56
     },
     {
       "date": "2022-09-21",
-      "value": 0.0,
+      "value": 0.477,
       "cells_used": 56
     },
     {
       "date": "2022-09-22",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
@@ -3174,37 +3174,37 @@
     },
     {
       "date": "2022-09-25",
-      "value": 1.179,
+      "value": 2.782,
       "cells_used": 56
     },
     {
       "date": "2022-09-26",
-      "value": 5.655,
+      "value": 0.674,
       "cells_used": 56
     },
     {
       "date": "2022-09-27",
-      "value": 28.117,
+      "value": 8.077,
       "cells_used": 56
     },
     {
       "date": "2022-09-28",
-      "value": 2.318,
+      "value": 6.522,
       "cells_used": 56
     },
     {
       "date": "2022-09-29",
-      "value": 1.492,
+      "value": 1.044,
       "cells_used": 56
     },
     {
       "date": "2022-09-30",
-      "value": 5.864,
+      "value": 4.027,
       "cells_used": 56
     },
     {
       "date": "2022-10-01",
-      "value": 0.0,
+      "value": 0.711,
       "cells_used": 56
     },
     {
@@ -3224,12 +3224,12 @@
     },
     {
       "date": "2022-10-05",
-      "value": 17.645,
+      "value": 13.86,
       "cells_used": 56
     },
     {
       "date": "2022-10-06",
-      "value": 46.219,
+      "value": 32.042,
       "cells_used": 56
     },
     {
@@ -3244,117 +3244,117 @@
     },
     {
       "date": "2022-10-09",
-      "value": 1.077,
+      "value": 1.644,
       "cells_used": 56
     },
     {
       "date": "2022-10-10",
-      "value": 12.794,
+      "value": 5.124,
       "cells_used": 56
     },
     {
       "date": "2022-10-11",
-      "value": 11.878,
+      "value": 10.77,
       "cells_used": 56
     },
     {
       "date": "2022-10-12",
-      "value": 0.0,
+      "value": 0.004,
       "cells_used": 56
     },
     {
       "date": "2022-10-13",
-      "value": 31.002,
+      "value": 17.306,
       "cells_used": 56
     },
     {
       "date": "2022-10-14",
-      "value": 1.241,
+      "value": 6.976,
       "cells_used": 56
     },
     {
       "date": "2022-10-15",
-      "value": 0.0,
+      "value": 5.001,
       "cells_used": 56
     },
     {
       "date": "2022-10-16",
-      "value": 0.0,
+      "value": 4.746,
       "cells_used": 56
     },
     {
       "date": "2022-10-17",
-      "value": 9.266,
+      "value": 4.833,
       "cells_used": 56
     },
     {
       "date": "2022-10-18",
-      "value": 0.0,
+      "value": 2.223,
       "cells_used": 56
     },
     {
       "date": "2022-10-19",
-      "value": 16.655,
+      "value": 13.883,
       "cells_used": 56
     },
     {
       "date": "2022-10-20",
-      "value": 17.254,
+      "value": 17.702,
       "cells_used": 56
     },
     {
       "date": "2022-10-21",
-      "value": 0.0,
+      "value": 1.939,
       "cells_used": 56
     },
     {
       "date": "2022-10-22",
-      "value": 0.0,
+      "value": 0.197,
       "cells_used": 56
     },
     {
       "date": "2022-10-23",
-      "value": 0.0,
+      "value": 0.197,
       "cells_used": 56
     },
     {
       "date": "2022-10-24",
-      "value": 0.0,
+      "value": 0.197,
       "cells_used": 56
     },
     {
       "date": "2022-10-25",
-      "value": 0.0,
+      "value": 0.197,
       "cells_used": 56
     },
     {
       "date": "2022-10-26",
-      "value": 12.766,
+      "value": 9.159,
       "cells_used": 56
     },
     {
       "date": "2022-10-27",
-      "value": 17.067,
+      "value": 29.63,
       "cells_used": 56
     },
     {
       "date": "2022-10-28",
-      "value": 0.0,
+      "value": 0.929,
       "cells_used": 56
     },
     {
       "date": "2022-10-29",
-      "value": 13.633,
+      "value": 5.339,
       "cells_used": 56
     },
     {
       "date": "2022-10-30",
-      "value": 40.458,
+      "value": 30.227,
       "cells_used": 56
     },
     {
       "date": "2022-10-31",
-      "value": 36.423,
+      "value": 42.825,
       "cells_used": 56
     },
     {
@@ -3404,27 +3404,27 @@
     },
     {
       "date": "2022-11-10",
-      "value": 9.496,
+      "value": 11.186,
       "cells_used": 56
     },
     {
       "date": "2022-11-11",
-      "value": 15.432,
+      "value": 4.95,
       "cells_used": 56
     },
     {
       "date": "2022-11-12",
-      "value": 34.845,
+      "value": 6.87,
       "cells_used": 56
     },
     {
       "date": "2022-11-13",
-      "value": 36.562,
+      "value": 67.529,
       "cells_used": 56
     },
     {
       "date": "2022-11-14",
-      "value": 7.264,
+      "value": 0.002,
       "cells_used": 56
     },
     {
@@ -3454,17 +3454,17 @@
     },
     {
       "date": "2022-11-20",
-      "value": 7.414,
+      "value": 2.188,
       "cells_used": 56
     },
     {
       "date": "2022-11-21",
-      "value": 31.481,
+      "value": 20.268,
       "cells_used": 56
     },
     {
       "date": "2022-11-22",
-      "value": 0.0,
+      "value": 0.271,
       "cells_used": 56
     },
     {
@@ -3489,87 +3489,87 @@
     },
     {
       "date": "2022-11-27",
-      "value": 0.0,
+      "value": 0.021,
       "cells_used": 56
     },
     {
       "date": "2022-11-28",
-      "value": 0.0,
+      "value": 0.044,
       "cells_used": 56
     },
     {
       "date": "2022-11-29",
-      "value": 0.0,
+      "value": 0.047,
       "cells_used": 56
     },
     {
       "date": "2022-11-30",
-      "value": 0.0,
+      "value": 0.315,
       "cells_used": 56
     },
     {
       "date": "2022-12-01",
-      "value": 4.589,
+      "value": 1.553,
       "cells_used": 56
     },
     {
       "date": "2022-12-02",
-      "value": 9.111,
+      "value": 4.094,
       "cells_used": 56
     },
     {
       "date": "2022-12-03",
-      "value": 0.0,
+      "value": 4.193,
       "cells_used": 56
     },
     {
       "date": "2022-12-04",
-      "value": 0.0,
+      "value": 0.736,
       "cells_used": 56
     },
     {
       "date": "2022-12-05",
-      "value": 0.0,
+      "value": 0.069,
       "cells_used": 56
     },
     {
       "date": "2022-12-06",
-      "value": 0.0,
+      "value": 0.088,
       "cells_used": 56
     },
     {
       "date": "2022-12-07",
-      "value": 0.0,
+      "value": 1.72,
       "cells_used": 56
     },
     {
       "date": "2022-12-08",
-      "value": 3.37,
+      "value": 2.128,
       "cells_used": 56
     },
     {
       "date": "2022-12-09",
-      "value": 5.211,
+      "value": 2.08,
       "cells_used": 56
     },
     {
       "date": "2022-12-10",
-      "value": 6.403,
+      "value": 14.952,
       "cells_used": 56
     },
     {
       "date": "2022-12-11",
-      "value": 20.48,
+      "value": 8.42,
       "cells_used": 56
     },
     {
       "date": "2022-12-12",
-      "value": 0.0,
+      "value": 7.54,
       "cells_used": 56
     },
     {
       "date": "2022-12-13",
-      "value": 2.539,
+      "value": 0.44,
       "cells_used": 56
     },
     {
@@ -3589,22 +3589,22 @@
     },
     {
       "date": "2022-12-17",
-      "value": 0.0,
+      "value": 0.126,
       "cells_used": 56
     },
     {
       "date": "2022-12-18",
-      "value": 0.805,
+      "value": 0.221,
       "cells_used": 56
     },
     {
       "date": "2022-12-19",
-      "value": 0.0,
+      "value": 0.375,
       "cells_used": 56
     },
     {
       "date": "2022-12-20",
-      "value": 0.0,
+      "value": 0.006,
       "cells_used": 56
     },
     {
@@ -3624,27 +3624,27 @@
     },
     {
       "date": "2022-12-24",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2022-12-25",
-      "value": 0.0,
+      "value": 0.021,
       "cells_used": 56
     },
     {
       "date": "2022-12-26",
-      "value": 0.0,
+      "value": 0.063,
       "cells_used": 56
     },
     {
       "date": "2022-12-27",
-      "value": 3.171,
+      "value": 0.724,
       "cells_used": 56
     },
     {
       "date": "2022-12-28",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
@@ -3664,22 +3664,22 @@
     },
     {
       "date": "2023-01-01",
-      "value": 0.0,
+      "value": 0.077,
       "cells_used": 56
     },
     {
       "date": "2023-01-02",
-      "value": 46.57,
+      "value": 13.323,
       "cells_used": 56
     },
     {
       "date": "2023-01-03",
-      "value": 18.495,
+      "value": 50.768,
       "cells_used": 56
     },
     {
       "date": "2023-01-04",
-      "value": 2.769,
+      "value": 13.539,
       "cells_used": 56
     },
     {
@@ -3719,22 +3719,22 @@
     },
     {
       "date": "2023-01-12",
-      "value": 0.0,
+      "value": 0.12,
       "cells_used": 56
     },
     {
       "date": "2023-01-13",
-      "value": 12.911,
+      "value": 15.448,
       "cells_used": 56
     },
     {
       "date": "2023-01-14",
-      "value": 0.0,
+      "value": 0.196,
       "cells_used": 56
     },
     {
       "date": "2023-01-15",
-      "value": 0.0,
+      "value": 0.015,
       "cells_used": 56
     },
     {
@@ -3744,37 +3744,37 @@
     },
     {
       "date": "2023-01-17",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2023-01-18",
-      "value": 0.611,
+      "value": 0.597,
       "cells_used": 56
     },
     {
       "date": "2023-01-19",
-      "value": 0.0,
+      "value": 0.42,
       "cells_used": 56
     },
     {
       "date": "2023-01-20",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2023-01-21",
-      "value": 0.0,
+      "value": 0.228,
       "cells_used": 56
     },
     {
       "date": "2023-01-22",
-      "value": 17.051,
+      "value": 12.466,
       "cells_used": 56
     },
     {
       "date": "2023-01-23",
-      "value": 0.0,
+      "value": 5.976,
       "cells_used": 56
     },
     {
@@ -3789,7 +3789,7 @@
     },
     {
       "date": "2023-01-26",
-      "value": 0.0,
+      "value": 0.029,
       "cells_used": 56
     },
     {
@@ -3799,52 +3799,52 @@
     },
     {
       "date": "2023-01-28",
-      "value": 2.182,
+      "value": 0.06,
       "cells_used": 56
     },
     {
       "date": "2023-01-29",
-      "value": 3.592,
+      "value": 1.115,
       "cells_used": 56
     },
     {
       "date": "2023-01-30",
-      "value": 10.221,
+      "value": 12.054,
       "cells_used": 56
     },
     {
       "date": "2023-01-31",
-      "value": 0.152,
+      "value": 3.225,
       "cells_used": 56
     },
     {
       "date": "2023-02-01",
-      "value": 0.0,
+      "value": 1.803,
       "cells_used": 56
     },
     {
       "date": "2023-02-02",
-      "value": 1.567,
+      "value": 7.436,
       "cells_used": 56
     },
     {
       "date": "2023-02-03",
-      "value": 28.913,
+      "value": 8.761,
       "cells_used": 56
     },
     {
       "date": "2023-02-04",
-      "value": 0.0,
+      "value": 0.81,
       "cells_used": 56
     },
     {
       "date": "2023-02-05",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2023-02-06",
-      "value": 0.216,
+      "value": 0.0,
       "cells_used": 56
     },
     {
@@ -3854,52 +3854,52 @@
     },
     {
       "date": "2023-02-08",
-      "value": 0.0,
+      "value": 0.039,
       "cells_used": 56
     },
     {
       "date": "2023-02-09",
-      "value": 5.802,
+      "value": 1.24,
       "cells_used": 56
     },
     {
       "date": "2023-02-10",
-      "value": 0.0,
+      "value": 7.638,
       "cells_used": 56
     },
     {
       "date": "2023-02-11",
-      "value": 3.476,
+      "value": 0.414,
       "cells_used": 56
     },
     {
       "date": "2023-02-12",
-      "value": 0.0,
+      "value": 0.075,
       "cells_used": 56
     },
     {
       "date": "2023-02-13",
-      "value": 0.0,
+      "value": 0.804,
       "cells_used": 56
     },
     {
       "date": "2023-02-14",
-      "value": 2.396,
+      "value": 7.258,
       "cells_used": 56
     },
     {
       "date": "2023-02-15",
-      "value": 40.687,
+      "value": 24.424,
       "cells_used": 56
     },
     {
       "date": "2023-02-16",
-      "value": 0.603,
+      "value": 3.028,
       "cells_used": 56
     },
     {
       "date": "2023-02-17",
-      "value": 5.141,
+      "value": 2.677,
       "cells_used": 56
     },
     {
@@ -3909,12 +3909,12 @@
     },
     {
       "date": "2023-02-19",
-      "value": 0.0,
+      "value": 0.012,
       "cells_used": 56
     },
     {
       "date": "2023-02-20",
-      "value": 0.0,
+      "value": 1.576,
       "cells_used": 56
     },
     {
@@ -3924,62 +3924,62 @@
     },
     {
       "date": "2023-02-22",
-      "value": 10.604,
+      "value": 0.415,
       "cells_used": 56
     },
     {
       "date": "2023-02-23",
-      "value": 13.231,
+      "value": 8.824,
       "cells_used": 56
     },
     {
       "date": "2023-02-24",
-      "value": 0.0,
+      "value": 3.026,
       "cells_used": 56
     },
     {
       "date": "2023-02-25",
-      "value": 0.0,
+      "value": 5.655,
       "cells_used": 56
     },
     {
       "date": "2023-02-26",
-      "value": 13.173,
+      "value": 10.201,
       "cells_used": 56
     },
     {
       "date": "2023-02-27",
-      "value": 0.0,
+      "value": 2.215,
       "cells_used": 56
     },
     {
       "date": "2023-02-28",
-      "value": 0.0,
+      "value": 0.439,
       "cells_used": 56
     },
     {
       "date": "2023-03-01",
-      "value": 15.851,
+      "value": 5.287,
       "cells_used": 56
     },
     {
       "date": "2023-03-02",
-      "value": 24.944,
+      "value": 20.749,
       "cells_used": 56
     },
     {
       "date": "2023-03-03",
-      "value": 0.0,
+      "value": 16.775,
       "cells_used": 56
     },
     {
       "date": "2023-03-04",
-      "value": 0.0,
+      "value": 0.4,
       "cells_used": 56
     },
     {
       "date": "2023-03-05",
-      "value": 0.0,
+      "value": 0.098,
       "cells_used": 56
     },
     {
@@ -3989,102 +3989,102 @@
     },
     {
       "date": "2023-03-07",
-      "value": 14.021,
+      "value": 0.938,
       "cells_used": 56
     },
     {
       "date": "2023-03-08",
-      "value": 2.918,
+      "value": 8.465,
       "cells_used": 56
     },
     {
       "date": "2023-03-09",
-      "value": 8.976,
+      "value": 15.53,
       "cells_used": 56
     },
     {
       "date": "2023-03-10",
-      "value": 0.0,
+      "value": 0.745,
       "cells_used": 56
     },
     {
       "date": "2023-03-11",
-      "value": 0.0,
+      "value": 0.064,
       "cells_used": 56
     },
     {
       "date": "2023-03-12",
-      "value": 0.0,
+      "value": 0.125,
       "cells_used": 56
     },
     {
       "date": "2023-03-13",
-      "value": 0.0,
+      "value": 0.532,
       "cells_used": 56
     },
     {
       "date": "2023-03-14",
-      "value": 0.0,
+      "value": 2.661,
       "cells_used": 56
     },
     {
       "date": "2023-03-15",
-      "value": 5.234,
+      "value": 4.488,
       "cells_used": 56
     },
     {
       "date": "2023-03-16",
-      "value": 0.723,
+      "value": 1.89,
       "cells_used": 56
     },
     {
       "date": "2023-03-17",
-      "value": 4.545,
+      "value": 2.123,
       "cells_used": 56
     },
     {
       "date": "2023-03-18",
-      "value": 0.0,
+      "value": 0.033,
       "cells_used": 56
     },
     {
       "date": "2023-03-19",
-      "value": 0.0,
+      "value": 0.037,
       "cells_used": 56
     },
     {
       "date": "2023-03-20",
-      "value": 0.265,
+      "value": 0.003,
       "cells_used": 56
     },
     {
       "date": "2023-03-21",
-      "value": 0.0,
+      "value": 0.014,
       "cells_used": 56
     },
     {
       "date": "2023-03-22",
-      "value": 0.0,
+      "value": 0.041,
       "cells_used": 56
     },
     {
       "date": "2023-03-23",
-      "value": 0.0,
+      "value": 0.143,
       "cells_used": 56
     },
     {
       "date": "2023-03-24",
-      "value": 2.705,
+      "value": 1.952,
       "cells_used": 56
     },
     {
       "date": "2023-03-25",
-      "value": 2.705,
+      "value": 3.682,
       "cells_used": 56
     },
     {
       "date": "2023-03-26",
-      "value": 13.21,
+      "value": 23.587,
       "cells_used": 56
     },
     {
@@ -4099,12 +4099,12 @@
     },
     {
       "date": "2023-03-29",
-      "value": 0.0,
+      "value": 0.687,
       "cells_used": 56
     },
     {
       "date": "2023-03-30",
-      "value": 33.668,
+      "value": 12.984,
       "cells_used": 56
     },
     {
@@ -4114,7 +4114,7 @@
     },
     {
       "date": "2023-04-01",
-      "value": 0.0,
+      "value": 0.832,
       "cells_used": 56
     },
     {
@@ -4129,22 +4129,22 @@
     },
     {
       "date": "2023-04-04",
-      "value": 9.684,
+      "value": 1.929,
       "cells_used": 56
     },
     {
       "date": "2023-04-05",
-      "value": 40.673,
+      "value": 32.688,
       "cells_used": 56
     },
     {
       "date": "2023-04-06",
-      "value": 21.399,
+      "value": 11.573,
       "cells_used": 56
     },
     {
       "date": "2023-04-07",
-      "value": 0.0,
+      "value": 0.441,
       "cells_used": 56
     },
     {
@@ -4159,52 +4159,52 @@
     },
     {
       "date": "2023-04-10",
-      "value": 0.0,
+      "value": 0.195,
       "cells_used": 56
     },
     {
       "date": "2023-04-11",
-      "value": 0.0,
+      "value": 0.008,
       "cells_used": 56
     },
     {
       "date": "2023-04-12",
-      "value": 0.0,
+      "value": 0.324,
       "cells_used": 56
     },
     {
       "date": "2023-04-13",
-      "value": 72.939,
+      "value": 46.566,
       "cells_used": 56
     },
     {
       "date": "2023-04-14",
-      "value": 0.0,
+      "value": 0.304,
       "cells_used": 56
     },
     {
       "date": "2023-04-15",
-      "value": 0.0,
+      "value": 0.228,
       "cells_used": 56
     },
     {
       "date": "2023-04-16",
-      "value": 0.0,
+      "value": 2.035,
       "cells_used": 56
     },
     {
       "date": "2023-04-17",
-      "value": 0.0,
+      "value": 2.575,
       "cells_used": 56
     },
     {
       "date": "2023-04-18",
-      "value": 0.0,
+      "value": 0.643,
       "cells_used": 56
     },
     {
       "date": "2023-04-19",
-      "value": 0.0,
+      "value": 0.01,
       "cells_used": 56
     },
     {
@@ -4229,27 +4229,27 @@
     },
     {
       "date": "2023-04-24",
-      "value": 0.134,
+      "value": 0.119,
       "cells_used": 56
     },
     {
       "date": "2023-04-25",
-      "value": 11.059,
+      "value": 20.427,
       "cells_used": 56
     },
     {
       "date": "2023-04-26",
-      "value": 0.0,
+      "value": 1.792,
       "cells_used": 56
     },
     {
       "date": "2023-04-27",
-      "value": 0.0,
+      "value": 1.084,
       "cells_used": 56
     },
     {
       "date": "2023-04-28",
-      "value": 0.0,
+      "value": 0.158,
       "cells_used": 56
     },
     {
@@ -4264,167 +4264,167 @@
     },
     {
       "date": "2023-05-01",
-      "value": 1.44,
+      "value": 0.091,
       "cells_used": 56
     },
     {
       "date": "2023-05-02",
-      "value": 4.376,
+      "value": 31.485,
       "cells_used": 56
     },
     {
       "date": "2023-05-03",
-      "value": 0.0,
+      "value": 3.579,
       "cells_used": 56
     },
     {
       "date": "2023-05-04",
-      "value": 0.0,
+      "value": 0.091,
       "cells_used": 56
     },
     {
       "date": "2023-05-05",
-      "value": 30.424,
+      "value": 2.201,
       "cells_used": 56
     },
     {
       "date": "2023-05-06",
-      "value": 11.964,
+      "value": 5.584,
       "cells_used": 56
     },
     {
       "date": "2023-05-07",
-      "value": 0.587,
+      "value": 8.097,
       "cells_used": 56
     },
     {
       "date": "2023-05-08",
-      "value": 8.666,
+      "value": 5.584,
       "cells_used": 56
     },
     {
       "date": "2023-05-09",
-      "value": 8.247,
+      "value": 5.584,
       "cells_used": 56
     },
     {
       "date": "2023-05-10",
-      "value": 0.0,
+      "value": 5.584,
       "cells_used": 56
     },
     {
       "date": "2023-05-11",
-      "value": 0.0,
+      "value": 0.028,
       "cells_used": 56
     },
     {
       "date": "2023-05-12",
-      "value": 0.0,
+      "value": 0.028,
       "cells_used": 56
     },
     {
       "date": "2023-05-13",
-      "value": 0.0,
+      "value": 0.028,
       "cells_used": 56
     },
     {
       "date": "2023-05-14",
-      "value": 0.0,
+      "value": 0.028,
       "cells_used": 56
     },
     {
       "date": "2023-05-15",
-      "value": 0.0,
+      "value": 0.028,
       "cells_used": 56
     },
     {
       "date": "2023-05-16",
-      "value": 0.0,
+      "value": 4.801,
       "cells_used": 56
     },
     {
       "date": "2023-05-17",
-      "value": 0.0,
+      "value": 4.801,
       "cells_used": 56
     },
     {
       "date": "2023-05-18",
-      "value": 0.0,
+      "value": 4.801,
       "cells_used": 56
     },
     {
       "date": "2023-05-19",
-      "value": 0.0,
+      "value": 4.801,
       "cells_used": 56
     },
     {
       "date": "2023-05-20",
-      "value": 17.784,
+      "value": 4.801,
       "cells_used": 56
     },
     {
       "date": "2023-05-21",
-      "value": 46.307,
+      "value": 11.292,
       "cells_used": 56
     },
     {
       "date": "2023-05-22",
-      "value": 7.708,
+      "value": 11.292,
       "cells_used": 56
     },
     {
       "date": "2023-05-23",
-      "value": 0.0,
+      "value": 11.292,
       "cells_used": 56
     },
     {
       "date": "2023-05-24",
-      "value": 0.0,
+      "value": 11.292,
       "cells_used": 56
     },
     {
       "date": "2023-05-25",
-      "value": 0.0,
+      "value": 11.292,
       "cells_used": 56
     },
     {
       "date": "2023-05-26",
-      "value": 0.0,
+      "value": 0.05,
       "cells_used": 56
     },
     {
       "date": "2023-05-27",
-      "value": 0.151,
+      "value": 4.973,
       "cells_used": 56
     },
     {
       "date": "2023-05-28",
-      "value": 5.029,
+      "value": 0.05,
       "cells_used": 56
     },
     {
       "date": "2023-05-29",
-      "value": 0.0,
+      "value": 0.05,
       "cells_used": 56
     },
     {
       "date": "2023-05-30",
-      "value": 0.559,
+      "value": 0.05,
       "cells_used": 56
     },
     {
       "date": "2023-05-31",
-      "value": 0.0,
+      "value": 0.05,
       "cells_used": 56
     },
     {
       "date": "2023-06-01",
-      "value": 7.746,
+      "value": 0.969,
       "cells_used": 56
     },
     {
       "date": "2023-06-02",
-      "value": 0.0,
+      "value": 0.024,
       "cells_used": 56
     },
     {
@@ -4439,12 +4439,12 @@
     },
     {
       "date": "2023-06-05",
-      "value": 0.0,
+      "value": 4.384,
       "cells_used": 56
     },
     {
       "date": "2023-06-06",
-      "value": 0.0,
+      "value": 0.744,
       "cells_used": 56
     },
     {
@@ -4464,12 +4464,12 @@
     },
     {
       "date": "2023-06-10",
-      "value": 7.219,
+      "value": 2.708,
       "cells_used": 56
     },
     {
       "date": "2023-06-11",
-      "value": 6.871,
+      "value": 7.428,
       "cells_used": 56
     },
     {
@@ -4484,27 +4484,27 @@
     },
     {
       "date": "2023-06-14",
-      "value": 0.0,
+      "value": 0.011,
       "cells_used": 56
     },
     {
       "date": "2023-06-15",
-      "value": 0.0,
+      "value": 0.113,
       "cells_used": 56
     },
     {
       "date": "2023-06-16",
-      "value": 0.0,
+      "value": 1.205,
       "cells_used": 56
     },
     {
       "date": "2023-06-17",
-      "value": 0.0,
+      "value": 0.506,
       "cells_used": 56
     },
     {
       "date": "2023-06-18",
-      "value": 0.0,
+      "value": 0.018,
       "cells_used": 56
     },
     {
@@ -4519,17 +4519,17 @@
     },
     {
       "date": "2023-06-21",
-      "value": 0.0,
+      "value": 0.054,
       "cells_used": 56
     },
     {
       "date": "2023-06-22",
-      "value": 1.013,
+      "value": 1.446,
       "cells_used": 56
     },
     {
       "date": "2023-06-23",
-      "value": 0.0,
+      "value": 1.75,
       "cells_used": 56
     },
     {
@@ -4559,7 +4559,7 @@
     },
     {
       "date": "2023-06-29",
-      "value": 6.759,
+      "value": 0.0,
       "cells_used": 56
     },
     {
@@ -4599,42 +4599,42 @@
     },
     {
       "date": "2023-07-07",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2023-07-08",
-      "value": 0.0,
+      "value": 0.332,
       "cells_used": 56
     },
     {
       "date": "2023-07-09",
-      "value": 0.0,
+      "value": 0.379,
       "cells_used": 56
     },
     {
       "date": "2023-07-10",
-      "value": 0.0,
+      "value": 1.26,
       "cells_used": 56
     },
     {
       "date": "2023-07-11",
-      "value": 0.536,
+      "value": 0.039,
       "cells_used": 56
     },
     {
       "date": "2023-07-12",
-      "value": 0.0,
+      "value": 0.315,
       "cells_used": 56
     },
     {
       "date": "2023-07-13",
-      "value": 0.0,
+      "value": 0.011,
       "cells_used": 56
     },
     {
       "date": "2023-07-14",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
@@ -4644,77 +4644,77 @@
     },
     {
       "date": "2023-07-16",
-      "value": 0.0,
+      "value": 0.017,
       "cells_used": 56
     },
     {
       "date": "2023-07-17",
-      "value": 1.266,
+      "value": 0.418,
       "cells_used": 56
     },
     {
       "date": "2023-07-18",
-      "value": 0.0,
+      "value": 0.017,
       "cells_used": 56
     },
     {
       "date": "2023-07-19",
-      "value": 0.0,
+      "value": 0.017,
       "cells_used": 56
     },
     {
       "date": "2023-07-20",
-      "value": 0.0,
+      "value": 0.017,
       "cells_used": 56
     },
     {
       "date": "2023-07-21",
-      "value": 0.0,
+      "value": 0.363,
       "cells_used": 56
     },
     {
       "date": "2023-07-22",
-      "value": 0.0,
+      "value": 0.363,
       "cells_used": 56
     },
     {
       "date": "2023-07-23",
-      "value": 0.0,
+      "value": 0.363,
       "cells_used": 56
     },
     {
       "date": "2023-07-24",
-      "value": 0.0,
+      "value": 0.363,
       "cells_used": 56
     },
     {
       "date": "2023-07-25",
-      "value": 0.0,
+      "value": 0.363,
       "cells_used": 56
     },
     {
       "date": "2023-07-26",
-      "value": 0.0,
+      "value": 3.559,
       "cells_used": 56
     },
     {
       "date": "2023-07-27",
-      "value": 20.701,
+      "value": 8.844,
       "cells_used": 56
     },
     {
       "date": "2023-07-28",
-      "value": 9.358,
+      "value": 7.857,
       "cells_used": 56
     },
     {
       "date": "2023-07-29",
-      "value": 0.0,
+      "value": 0.029,
       "cells_used": 56
     },
     {
       "date": "2023-07-30",
-      "value": 0.0,
+      "value": 0.173,
       "cells_used": 56
     },
     {
@@ -4724,27 +4724,27 @@
     },
     {
       "date": "2023-08-01",
-      "value": 0.0,
+      "value": 0.105,
       "cells_used": 56
     },
     {
       "date": "2023-08-02",
-      "value": 0.0,
+      "value": 0.105,
       "cells_used": 56
     },
     {
       "date": "2023-08-03",
-      "value": 0.0,
+      "value": 0.105,
       "cells_used": 56
     },
     {
       "date": "2023-08-04",
-      "value": 0.0,
+      "value": 0.105,
       "cells_used": 56
     },
     {
       "date": "2023-08-05",
-      "value": 0.0,
+      "value": 0.105,
       "cells_used": 56
     },
     {
@@ -4754,17 +4754,17 @@
     },
     {
       "date": "2023-08-07",
-      "value": 0.0,
+      "value": 1.265,
       "cells_used": 56
     },
     {
       "date": "2023-08-08",
-      "value": 0.0,
+      "value": 1.254,
       "cells_used": 56
     },
     {
       "date": "2023-08-09",
-      "value": 0.0,
+      "value": 1.434,
       "cells_used": 56
     },
     {
@@ -4774,17 +4774,17 @@
     },
     {
       "date": "2023-08-11",
-      "value": 0.0,
+      "value": 0.086,
       "cells_used": 56
     },
     {
       "date": "2023-08-12",
-      "value": 0.0,
+      "value": 9.058,
       "cells_used": 56
     },
     {
       "date": "2023-08-13",
-      "value": 6.921,
+      "value": 0.043,
       "cells_used": 56
     },
     {
@@ -4809,12 +4809,12 @@
     },
     {
       "date": "2023-08-18",
-      "value": 28.453,
+      "value": 22.142,
       "cells_used": 56
     },
     {
       "date": "2023-08-19",
-      "value": 0.0,
+      "value": 0.3,
       "cells_used": 56
     },
     {
@@ -4839,12 +4839,12 @@
     },
     {
       "date": "2023-08-24",
-      "value": 0.0,
+      "value": 0.065,
       "cells_used": 56
     },
     {
       "date": "2023-08-25",
-      "value": 0.0,
+      "value": 0.192,
       "cells_used": 56
     },
     {
@@ -4864,7 +4864,7 @@
     },
     {
       "date": "2023-08-29",
-      "value": 0.0,
+      "value": 0.169,
       "cells_used": 56
     },
     {
@@ -4874,57 +4874,57 @@
     },
     {
       "date": "2023-08-31",
-      "value": 0.0,
+      "value": 0.786,
       "cells_used": 56
     },
     {
       "date": "2023-09-01",
-      "value": 3.412,
+      "value": 12.565,
       "cells_used": 56
     },
     {
       "date": "2023-09-02",
-      "value": 5.041,
+      "value": 10.666,
       "cells_used": 56
     },
     {
       "date": "2023-09-03",
-      "value": 12.38,
+      "value": 0.637,
       "cells_used": 56
     },
     {
       "date": "2023-09-04",
-      "value": 2.384,
+      "value": 3.643,
       "cells_used": 56
     },
     {
       "date": "2023-09-05",
-      "value": 0.0,
+      "value": 0.024,
       "cells_used": 56
     },
     {
       "date": "2023-09-06",
-      "value": 0.0,
+      "value": 0.043,
       "cells_used": 56
     },
     {
       "date": "2023-09-07",
-      "value": 10.263,
+      "value": 6.154,
       "cells_used": 56
     },
     {
       "date": "2023-09-08",
-      "value": 51.085,
+      "value": 57.267,
       "cells_used": 56
     },
     {
       "date": "2023-09-09",
-      "value": 0.0,
+      "value": 3.982,
       "cells_used": 56
     },
     {
       "date": "2023-09-10",
-      "value": 0.0,
+      "value": 1.001,
       "cells_used": 56
     },
     {
@@ -4934,17 +4934,17 @@
     },
     {
       "date": "2023-09-12",
-      "value": 4.538,
+      "value": 0.993,
       "cells_used": 56
     },
     {
       "date": "2023-09-13",
-      "value": 0.0,
+      "value": 3.595,
       "cells_used": 56
     },
     {
       "date": "2023-09-14",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
@@ -5039,32 +5039,32 @@
     },
     {
       "date": "2023-10-03",
-      "value": 0.992,
+      "value": 0.052,
       "cells_used": 56
     },
     {
       "date": "2023-10-04",
-      "value": 22.113,
+      "value": 10.066,
       "cells_used": 56
     },
     {
       "date": "2023-10-05",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2023-10-06",
-      "value": 0.0,
+      "value": 0.14,
       "cells_used": 56
     },
     {
       "date": "2023-10-07",
-      "value": 18.537,
+      "value": 14.983,
       "cells_used": 56
     },
     {
       "date": "2023-10-08",
-      "value": 9.607,
+      "value": 4.193,
       "cells_used": 56
     },
     {
@@ -5079,12 +5079,12 @@
     },
     {
       "date": "2023-10-11",
-      "value": 4.88,
+      "value": 0.26,
       "cells_used": 56
     },
     {
       "date": "2023-10-12",
-      "value": 0.0,
+      "value": 0.818,
       "cells_used": 56
     },
     {
@@ -5094,12 +5094,12 @@
     },
     {
       "date": "2023-10-14",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2023-10-15",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
@@ -5114,87 +5114,87 @@
     },
     {
       "date": "2023-10-18",
-      "value": 0.0,
+      "value": 0.145,
       "cells_used": 56
     },
     {
       "date": "2023-10-19",
-      "value": 0.0,
+      "value": 0.916,
       "cells_used": 56
     },
     {
       "date": "2023-10-20",
-      "value": 0.0,
+      "value": 0.025,
       "cells_used": 56
     },
     {
       "date": "2023-10-21",
-      "value": 0.0,
+      "value": 0.006,
       "cells_used": 56
     },
     {
       "date": "2023-10-22",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2023-10-23",
-      "value": 0.0,
+      "value": 0.036,
       "cells_used": 56
     },
     {
       "date": "2023-10-24",
-      "value": 0.38,
+      "value": 1.564,
       "cells_used": 56
     },
     {
       "date": "2023-10-25",
-      "value": 0.0,
+      "value": 0.653,
       "cells_used": 56
     },
     {
       "date": "2023-10-26",
-      "value": 1.764,
+      "value": 0.602,
       "cells_used": 56
     },
     {
       "date": "2023-10-27",
-      "value": 2.014,
+      "value": 17.589,
       "cells_used": 56
     },
     {
       "date": "2023-10-28",
-      "value": 36.037,
+      "value": 36.738,
       "cells_used": 56
     },
     {
       "date": "2023-10-29",
-      "value": 20.099,
+      "value": 0.421,
       "cells_used": 56
     },
     {
       "date": "2023-10-30",
-      "value": 0.0,
+      "value": 7.033,
       "cells_used": 56
     },
     {
       "date": "2023-10-31",
-      "value": 16.475,
+      "value": 3.96,
       "cells_used": 56
     },
     {
       "date": "2023-11-01",
-      "value": 2.428,
+      "value": 1.63,
       "cells_used": 56
     },
     {
       "date": "2023-11-02",
-      "value": 58.385,
+      "value": 19.077,
       "cells_used": 56
     },
     {
       "date": "2023-11-03",
-      "value": 1.859,
+      "value": 26.821,
       "cells_used": 56
     },
     {
@@ -5219,17 +5219,17 @@
     },
     {
       "date": "2023-11-08",
-      "value": 0.0,
+      "value": 0.495,
       "cells_used": 56
     },
     {
       "date": "2023-11-09",
-      "value": 26.174,
+      "value": 14.723,
       "cells_used": 56
     },
     {
       "date": "2023-11-10",
-      "value": 4.166,
+      "value": 0.003,
       "cells_used": 56
     },
     {
@@ -5244,222 +5244,222 @@
     },
     {
       "date": "2023-11-13",
-      "value": 20.147,
+      "value": 5.782,
       "cells_used": 56
     },
     {
       "date": "2023-11-14",
-      "value": 21.611,
+      "value": 23.674,
       "cells_used": 56
     },
     {
       "date": "2023-11-15",
-      "value": 0.104,
+      "value": 5.956,
       "cells_used": 56
     },
     {
       "date": "2023-11-16",
-      "value": 2.356,
+      "value": 2.997,
       "cells_used": 56
     },
     {
       "date": "2023-11-17",
-      "value": 11.274,
+      "value": 0.811,
       "cells_used": 56
     },
     {
       "date": "2023-11-18",
-      "value": 3.223,
+      "value": 4.429,
       "cells_used": 56
     },
     {
       "date": "2023-11-19",
-      "value": 0.0,
+      "value": 0.017,
       "cells_used": 56
     },
     {
       "date": "2023-11-20",
-      "value": 0.4,
+      "value": 0.256,
       "cells_used": 56
     },
     {
       "date": "2023-11-21",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2023-11-22",
-      "value": 5.114,
+      "value": 0.129,
       "cells_used": 56
     },
     {
       "date": "2023-11-23",
-      "value": 2.681,
+      "value": 4.886,
       "cells_used": 56
     },
     {
       "date": "2023-11-24",
-      "value": 7.628,
+      "value": 7.439,
       "cells_used": 56
     },
     {
       "date": "2023-11-25",
-      "value": 0.06,
+      "value": 0.128,
       "cells_used": 56
     },
     {
       "date": "2023-11-26",
-      "value": 16.846,
+      "value": 14.206,
       "cells_used": 56
     },
     {
       "date": "2023-11-27",
-      "value": 56.761,
+      "value": 6.927,
       "cells_used": 56
     },
     {
       "date": "2023-11-28",
-      "value": 0.0,
+      "value": 41.207,
       "cells_used": 56
     },
     {
       "date": "2023-11-29",
-      "value": 0.0,
+      "value": 0.037,
       "cells_used": 56
     },
     {
       "date": "2023-11-30",
-      "value": 0.336,
+      "value": 0.087,
       "cells_used": 56
     },
     {
       "date": "2023-12-01",
-      "value": 4.751,
+      "value": 0.005,
       "cells_used": 56
     },
     {
       "date": "2023-12-02",
-      "value": 3.102,
+      "value": 0.063,
       "cells_used": 56
     },
     {
       "date": "2023-12-03",
-      "value": 9.973,
+      "value": 8.707,
       "cells_used": 56
     },
     {
       "date": "2023-12-04",
-      "value": 21.115,
+      "value": 24.137,
       "cells_used": 56
     },
     {
       "date": "2023-12-05",
-      "value": 5.545,
+      "value": 6.163,
       "cells_used": 56
     },
     {
       "date": "2023-12-06",
-      "value": 0.703,
+      "value": 1.551,
       "cells_used": 56
     },
     {
       "date": "2023-12-07",
-      "value": 43.122,
+      "value": 29.393,
       "cells_used": 56
     },
     {
       "date": "2023-12-08",
-      "value": 0.0,
+      "value": 0.457,
       "cells_used": 56
     },
     {
       "date": "2023-12-09",
-      "value": 0.0,
+      "value": 2.231,
       "cells_used": 56
     },
     {
       "date": "2023-12-10",
-      "value": 54.756,
+      "value": 47.388,
       "cells_used": 56
     },
     {
       "date": "2023-12-11",
-      "value": 0.0,
+      "value": 0.887,
       "cells_used": 56
     },
     {
       "date": "2023-12-12",
-      "value": 0.0,
+      "value": 2.046,
       "cells_used": 56
     },
     {
       "date": "2023-12-13",
-      "value": 0.0,
+      "value": 2.271,
       "cells_used": 56
     },
     {
       "date": "2023-12-14",
-      "value": 4.729,
+      "value": 2.84,
       "cells_used": 56
     },
     {
       "date": "2023-12-15",
-      "value": 6.761,
+      "value": 5.782,
       "cells_used": 56
     },
     {
       "date": "2023-12-16",
-      "value": 0.0,
+      "value": 0.691,
       "cells_used": 56
     },
     {
       "date": "2023-12-17",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2023-12-18",
-      "value": 0.0,
+      "value": 0.265,
       "cells_used": 56
     },
     {
       "date": "2023-12-19",
-      "value": 10.449,
+      "value": 9.725,
       "cells_used": 56
     },
     {
       "date": "2023-12-20",
-      "value": 0.0,
+      "value": 3.425,
       "cells_used": 56
     },
     {
       "date": "2023-12-21",
-      "value": 0.0,
+      "value": 5.409,
       "cells_used": 56
     },
     {
       "date": "2023-12-22",
-      "value": 2.264,
+      "value": 6.728,
       "cells_used": 56
     },
     {
       "date": "2023-12-23",
-      "value": 17.048,
+      "value": 28.953,
       "cells_used": 56
     },
     {
       "date": "2023-12-24",
-      "value": 13.995,
+      "value": 4.49,
       "cells_used": 56
     },
     {
       "date": "2023-12-25",
-      "value": 27.991,
+      "value": 32.674,
       "cells_used": 56
     },
     {
       "date": "2023-12-26",
-      "value": 0.217,
+      "value": 0.021,
       "cells_used": 56
     },
     {
@@ -5469,37 +5469,37 @@
     },
     {
       "date": "2023-12-28",
-      "value": 0.0,
+      "value": 0.003,
       "cells_used": 56
     },
     {
       "date": "2023-12-29",
-      "value": 34.058,
+      "value": 21.495,
       "cells_used": 56
     },
     {
       "date": "2023-12-30",
-      "value": 4.244,
+      "value": 0.382,
       "cells_used": 56
     },
     {
       "date": "2023-12-31",
-      "value": 0.0,
+      "value": 0.004,
       "cells_used": 56
     },
     {
       "date": "2024-01-01",
-      "value": 22.19,
+      "value": 12.058,
       "cells_used": 56
     },
     {
       "date": "2024-01-02",
-      "value": 0.143,
+      "value": 4.354,
       "cells_used": 56
     },
     {
       "date": "2024-01-03",
-      "value": 0.0,
+      "value": 0.022,
       "cells_used": 56
     },
     {
@@ -5524,67 +5524,67 @@
     },
     {
       "date": "2024-01-08",
-      "value": 0.0,
+      "value": 0.497,
       "cells_used": 56
     },
     {
       "date": "2024-01-09",
-      "value": 0.0,
+      "value": 0.049,
       "cells_used": 56
     },
     {
       "date": "2024-01-10",
-      "value": 4.429,
+      "value": 1.316,
       "cells_used": 56
     },
     {
       "date": "2024-01-11",
-      "value": 45.718,
+      "value": 17.44,
       "cells_used": 56
     },
     {
       "date": "2024-01-12",
-      "value": 0.0,
+      "value": 0.746,
       "cells_used": 56
     },
     {
       "date": "2024-01-13",
-      "value": 0.0,
+      "value": 0.316,
       "cells_used": 56
     },
     {
       "date": "2024-01-14",
-      "value": 0.0,
+      "value": 3.808,
       "cells_used": 56
     },
     {
       "date": "2024-01-15",
-      "value": 4.08,
+      "value": 22.279,
       "cells_used": 56
     },
     {
       "date": "2024-01-16",
-      "value": 0.0,
+      "value": 0.004,
       "cells_used": 56
     },
     {
       "date": "2024-01-17",
-      "value": 0.0,
+      "value": 0.545,
       "cells_used": 56
     },
     {
       "date": "2024-01-18",
-      "value": 0.0,
+      "value": 0.519,
       "cells_used": 56
     },
     {
       "date": "2024-01-19",
-      "value": 12.551,
+      "value": 4.183,
       "cells_used": 56
     },
     {
       "date": "2024-01-20",
-      "value": 0.0,
+      "value": 2.995,
       "cells_used": 56
     },
     {
@@ -5649,7 +5649,7 @@
     },
     {
       "date": "2024-02-02",
-      "value": 0.0,
+      "value": 0.145,
       "cells_used": 56
     },
     {
@@ -5659,67 +5659,67 @@
     },
     {
       "date": "2024-02-04",
-      "value": 0.0,
+      "value": 0.445,
       "cells_used": 56
     },
     {
       "date": "2024-02-05",
-      "value": 0.526,
+      "value": 0.677,
       "cells_used": 56
     },
     {
       "date": "2024-02-06",
-      "value": 0.0,
+      "value": 0.476,
       "cells_used": 56
     },
     {
       "date": "2024-02-07",
-      "value": 0.0,
+      "value": 0.669,
       "cells_used": 56
     },
     {
       "date": "2024-02-08",
-      "value": 7.589,
+      "value": 11.427,
       "cells_used": 56
     },
     {
       "date": "2024-02-09",
-      "value": 14.196,
+      "value": 6.943,
       "cells_used": 56
     },
     {
       "date": "2024-02-10",
-      "value": 1.642,
+      "value": 0.242,
       "cells_used": 56
     },
     {
       "date": "2024-02-11",
-      "value": 1.49,
+      "value": 1.122,
       "cells_used": 56
     },
     {
       "date": "2024-02-12",
-      "value": 0.0,
+      "value": 0.519,
       "cells_used": 56
     },
     {
       "date": "2024-02-13",
-      "value": 21.538,
+      "value": 14.109,
       "cells_used": 56
     },
     {
       "date": "2024-02-14",
-      "value": 1.528,
+      "value": 0.646,
       "cells_used": 56
     },
     {
       "date": "2024-02-15",
-      "value": 0.0,
+      "value": 1.715,
       "cells_used": 56
     },
     {
       "date": "2024-02-16",
-      "value": 0.0,
+      "value": 0.013,
       "cells_used": 56
     },
     {
@@ -5729,22 +5729,22 @@
     },
     {
       "date": "2024-02-18",
-      "value": 0.0,
+      "value": 0.102,
       "cells_used": 56
     },
     {
       "date": "2024-02-19",
-      "value": 0.0,
+      "value": 0.609,
       "cells_used": 56
     },
     {
       "date": "2024-02-20",
-      "value": 0.0,
+      "value": 0.188,
       "cells_used": 56
     },
     {
       "date": "2024-02-21",
-      "value": 0.0,
+      "value": 0.03,
       "cells_used": 56
     },
     {
@@ -5754,87 +5754,87 @@
     },
     {
       "date": "2024-02-23",
-      "value": 2.117,
+      "value": 1.951,
       "cells_used": 56
     },
     {
       "date": "2024-02-24",
-      "value": 3.212,
+      "value": 9.273,
       "cells_used": 56
     },
     {
       "date": "2024-02-25",
-      "value": 5.605,
+      "value": 3.299,
       "cells_used": 56
     },
     {
       "date": "2024-02-26",
-      "value": 9.47,
+      "value": 29.706,
       "cells_used": 56
     },
     {
       "date": "2024-02-27",
-      "value": 9.276,
+      "value": 0.198,
       "cells_used": 56
     },
     {
       "date": "2024-02-28",
-      "value": 5.456,
+      "value": 5.336,
       "cells_used": 56
     },
     {
       "date": "2024-02-29",
-      "value": 2.93,
+      "value": 0.973,
       "cells_used": 56
     },
     {
       "date": "2024-03-01",
-      "value": 3.399,
+      "value": 0.292,
       "cells_used": 56
     },
     {
       "date": "2024-03-02",
-      "value": 0.0,
+      "value": 0.038,
       "cells_used": 56
     },
     {
       "date": "2024-03-03",
-      "value": 7.487,
+      "value": 0.491,
       "cells_used": 56
     },
     {
       "date": "2024-03-04",
-      "value": 0.626,
+      "value": 4.268,
       "cells_used": 56
     },
     {
       "date": "2024-03-05",
-      "value": 0.0,
+      "value": 5.546,
       "cells_used": 56
     },
     {
       "date": "2024-03-06",
-      "value": 0.0,
+      "value": 0.018,
       "cells_used": 56
     },
     {
       "date": "2024-03-07",
-      "value": 0.342,
+      "value": 0.426,
       "cells_used": 56
     },
     {
       "date": "2024-03-08",
-      "value": 0.0,
+      "value": 0.794,
       "cells_used": 56
     },
     {
       "date": "2024-03-09",
-      "value": 0.095,
+      "value": 0.039,
       "cells_used": 56
     },
     {
       "date": "2024-03-10",
-      "value": 0.707,
+      "value": 0.126,
       "cells_used": 56
     },
     {
@@ -5864,22 +5864,22 @@
     },
     {
       "date": "2024-03-16",
-      "value": 0.0,
+      "value": 2.842,
       "cells_used": 56
     },
     {
       "date": "2024-03-17",
-      "value": 8.649,
+      "value": 6.386,
       "cells_used": 56
     },
     {
       "date": "2024-03-18",
-      "value": 0.164,
+      "value": 1.498,
       "cells_used": 56
     },
     {
       "date": "2024-03-19",
-      "value": 0.0,
+      "value": 0.477,
       "cells_used": 56
     },
     {
@@ -5889,17 +5889,17 @@
     },
     {
       "date": "2024-03-21",
-      "value": 0.0,
+      "value": 1.569,
       "cells_used": 56
     },
     {
       "date": "2024-03-22",
-      "value": 6.529,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2024-03-23",
-      "value": 0.0,
+      "value": 0.027,
       "cells_used": 56
     },
     {
@@ -5919,17 +5919,17 @@
     },
     {
       "date": "2024-03-27",
-      "value": 0.0,
+      "value": 0.875,
       "cells_used": 56
     },
     {
       "date": "2024-03-28",
-      "value": 0.0,
+      "value": 0.355,
       "cells_used": 56
     },
     {
       "date": "2024-03-29",
-      "value": 0.133,
+      "value": 0.0,
       "cells_used": 56
     },
     {
@@ -5939,87 +5939,87 @@
     },
     {
       "date": "2024-03-31",
-      "value": 6.226,
+      "value": 1.73,
       "cells_used": 56
     },
     {
       "date": "2024-04-01",
-      "value": 0.269,
+      "value": 2.687,
       "cells_used": 56
     },
     {
       "date": "2024-04-02",
-      "value": 0.0,
+      "value": 2.421,
       "cells_used": 56
     },
     {
       "date": "2024-04-03",
-      "value": 0.0,
+      "value": 0.287,
       "cells_used": 56
     },
     {
       "date": "2024-04-04",
-      "value": 25.609,
+      "value": 6.367,
       "cells_used": 56
     },
     {
       "date": "2024-04-05",
-      "value": 3.725,
+      "value": 12.977,
       "cells_used": 56
     },
     {
       "date": "2024-04-06",
-      "value": 0.0,
+      "value": 0.468,
       "cells_used": 56
     },
     {
       "date": "2024-04-07",
-      "value": 76.614,
+      "value": 44.857,
       "cells_used": 56
     },
     {
       "date": "2024-04-08",
-      "value": 0.222,
+      "value": 8.328,
       "cells_used": 56
     },
     {
       "date": "2024-04-09",
-      "value": 0.516,
+      "value": 8.775,
       "cells_used": 56
     },
     {
       "date": "2024-04-10",
-      "value": 18.633,
+      "value": 12.773,
       "cells_used": 56
     },
     {
       "date": "2024-04-11",
-      "value": 48.31,
+      "value": 20.754,
       "cells_used": 56
     },
     {
       "date": "2024-04-12",
-      "value": 5.975,
+      "value": 6.756,
       "cells_used": 56
     },
     {
       "date": "2024-04-13",
-      "value": 6.673,
+      "value": 8.368,
       "cells_used": 56
     },
     {
       "date": "2024-04-14",
-      "value": 16.249,
+      "value": 10.581,
       "cells_used": 56
     },
     {
       "date": "2024-04-15",
-      "value": 8.549,
+      "value": 27.852,
       "cells_used": 56
     },
     {
       "date": "2024-04-16",
-      "value": 1.245,
+      "value": 10.973,
       "cells_used": 56
     },
     {
@@ -6049,22 +6049,22 @@
     },
     {
       "date": "2024-04-22",
-      "value": 0.0,
+      "value": 0.537,
       "cells_used": 56
     },
     {
       "date": "2024-04-23",
-      "value": 4.126,
+      "value": 5.642,
       "cells_used": 56
     },
     {
       "date": "2024-04-24",
-      "value": 77.874,
+      "value": 58.723,
       "cells_used": 56
     },
     {
       "date": "2024-04-25",
-      "value": 2.01,
+      "value": 2.359,
       "cells_used": 56
     },
     {
@@ -6074,17 +6074,17 @@
     },
     {
       "date": "2024-04-27",
-      "value": 0.0,
+      "value": 0.026,
       "cells_used": 56
     },
     {
       "date": "2024-04-28",
-      "value": 0.0,
+      "value": 0.758,
       "cells_used": 56
     },
     {
       "date": "2024-04-29",
-      "value": 0.0,
+      "value": 0.059,
       "cells_used": 56
     },
     {
@@ -6094,27 +6094,27 @@
     },
     {
       "date": "2024-05-01",
-      "value": 0.0,
+      "value": 0.163,
       "cells_used": 56
     },
     {
       "date": "2024-05-02",
-      "value": 38.551,
+      "value": 20.112,
       "cells_used": 56
     },
     {
       "date": "2024-05-03",
-      "value": 71.493,
+      "value": 76.976,
       "cells_used": 56
     },
     {
       "date": "2024-05-04",
-      "value": 10.765,
+      "value": 5.817,
       "cells_used": 56
     },
     {
       "date": "2024-05-05",
-      "value": 0.0,
+      "value": 0.489,
       "cells_used": 56
     },
     {
@@ -6129,67 +6129,67 @@
     },
     {
       "date": "2024-05-08",
-      "value": 2.001,
+      "value": 2.119,
       "cells_used": 56
     },
     {
       "date": "2024-05-09",
-      "value": 0.057,
+      "value": 4.335,
       "cells_used": 56
     },
     {
       "date": "2024-05-10",
-      "value": 0.0,
+      "value": 0.168,
       "cells_used": 56
     },
     {
       "date": "2024-05-11",
-      "value": 0.0,
+      "value": 2.413,
       "cells_used": 56
     },
     {
       "date": "2024-05-12",
-      "value": 0.0,
+      "value": 4.413,
       "cells_used": 56
     },
     {
       "date": "2024-05-13",
-      "value": 0.64,
+      "value": 10.05,
       "cells_used": 56
     },
     {
       "date": "2024-05-14",
-      "value": 0.0,
+      "value": 0.666,
       "cells_used": 56
     },
     {
       "date": "2024-05-15",
-      "value": 13.376,
+      "value": 0.021,
       "cells_used": 56
     },
     {
       "date": "2024-05-16",
-      "value": 0.513,
+      "value": 0.181,
       "cells_used": 56
     },
     {
       "date": "2024-05-17",
-      "value": 2.06,
+      "value": 2.564,
       "cells_used": 56
     },
     {
       "date": "2024-05-18",
-      "value": 3.663,
+      "value": 1.184,
       "cells_used": 56
     },
     {
       "date": "2024-05-19",
-      "value": 0.629,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2024-05-20",
-      "value": 0.112,
+      "value": 0.026,
       "cells_used": 56
     },
     {
@@ -6199,42 +6199,42 @@
     },
     {
       "date": "2024-05-22",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2024-05-23",
-      "value": 0.0,
+      "value": 0.268,
       "cells_used": 56
     },
     {
       "date": "2024-05-24",
-      "value": 0.0,
+      "value": 0.027,
       "cells_used": 56
     },
     {
       "date": "2024-05-25",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2024-05-26",
-      "value": 0.0,
+      "value": 0.089,
       "cells_used": 56
     },
     {
       "date": "2024-05-27",
-      "value": 0.0,
+      "value": 0.095,
       "cells_used": 56
     },
     {
       "date": "2024-05-28",
-      "value": 0.0,
+      "value": 0.004,
       "cells_used": 56
     },
     {
       "date": "2024-05-29",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
@@ -6249,62 +6249,62 @@
     },
     {
       "date": "2024-06-01",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2024-06-02",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2024-06-03",
-      "value": 3.074,
+      "value": 1.082,
       "cells_used": 56
     },
     {
       "date": "2024-06-04",
-      "value": 3.125,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2024-06-05",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2024-06-06",
-      "value": 0.0,
+      "value": 0.327,
       "cells_used": 56
     },
     {
       "date": "2024-06-07",
-      "value": 0.0,
+      "value": 0.327,
       "cells_used": 56
     },
     {
       "date": "2024-06-08",
-      "value": 0.0,
+      "value": 0.327,
       "cells_used": 56
     },
     {
       "date": "2024-06-09",
-      "value": 6.743,
+      "value": 0.327,
       "cells_used": 56
     },
     {
       "date": "2024-06-10",
-      "value": 0.0,
+      "value": 0.327,
       "cells_used": 56
     },
     {
       "date": "2024-06-11",
-      "value": 1.789,
+      "value": 0.0,
       "cells_used": 56
     },
     {
       "date": "2024-06-12",
-      "value": 3.916,
+      "value": 0.0,
       "cells_used": 56
     },
     {
@@ -6314,42 +6314,42 @@
     },
     {
       "date": "2024-06-14",
-      "value": 0.967,
+      "value": 0.0,
       "cells_used": 56
     },
     {
       "date": "2024-06-15",
-      "value": 7.979,
+      "value": 4.695,
       "cells_used": 56
     },
     {
       "date": "2024-06-16",
-      "value": 5.565,
+      "value": 7.391,
       "cells_used": 56
     },
     {
       "date": "2024-06-17",
-      "value": 9.794,
+      "value": 8.823,
       "cells_used": 56
     },
     {
       "date": "2024-06-18",
-      "value": 0.0,
+      "value": 0.663,
       "cells_used": 56
     },
     {
       "date": "2024-06-19",
-      "value": 0.0,
+      "value": 0.323,
       "cells_used": 56
     },
     {
       "date": "2024-06-20",
-      "value": 1.103,
+      "value": 1.965,
       "cells_used": 56
     },
     {
       "date": "2024-06-21",
-      "value": 13.09,
+      "value": 0.0,
       "cells_used": 56
     },
     {
@@ -6359,37 +6359,37 @@
     },
     {
       "date": "2024-06-23",
-      "value": 0.0,
+      "value": 0.04,
       "cells_used": 56
     },
     {
       "date": "2024-06-24",
-      "value": 21.009,
+      "value": 20.045,
       "cells_used": 56
     },
     {
       "date": "2024-06-25",
-      "value": 0.531,
+      "value": 4.262,
       "cells_used": 56
     },
     {
       "date": "2024-06-26",
-      "value": 10.976,
+      "value": 3.237,
       "cells_used": 56
     },
     {
       "date": "2024-06-27",
-      "value": 6.025,
+      "value": 0.15,
       "cells_used": 56
     },
     {
       "date": "2024-06-28",
-      "value": 0.0,
+      "value": 3.701,
       "cells_used": 56
     },
     {
       "date": "2024-06-29",
-      "value": 2.448,
+      "value": 2.261,
       "cells_used": 56
     },
     {
@@ -6419,7 +6419,7 @@
     },
     {
       "date": "2024-07-05",
-      "value": 3.504,
+      "value": 0.0,
       "cells_used": 56
     },
     {
@@ -6449,7 +6449,7 @@
     },
     {
       "date": "2024-07-11",
-      "value": 0.0,
+      "value": 0.003,
       "cells_used": 56
     },
     {
@@ -6459,7 +6459,7 @@
     },
     {
       "date": "2024-07-13",
-      "value": 1.56,
+      "value": 0.036,
       "cells_used": 56
     },
     {
@@ -6469,12 +6469,12 @@
     },
     {
       "date": "2024-07-15",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2024-07-16",
-      "value": 2.925,
+      "value": 0.024,
       "cells_used": 56
     },
     {
@@ -6499,52 +6499,52 @@
     },
     {
       "date": "2024-07-21",
-      "value": 0.0,
+      "value": 0.263,
       "cells_used": 56
     },
     {
       "date": "2024-07-22",
-      "value": 0.0,
+      "value": 0.263,
       "cells_used": 56
     },
     {
       "date": "2024-07-23",
-      "value": 0.81,
+      "value": 0.263,
       "cells_used": 56
     },
     {
       "date": "2024-07-24",
-      "value": 0.71,
+      "value": 0.263,
       "cells_used": 56
     },
     {
       "date": "2024-07-25",
-      "value": 0.093,
+      "value": 0.263,
       "cells_used": 56
     },
     {
       "date": "2024-07-26",
-      "value": 0.66,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2024-07-27",
-      "value": 0.0,
+      "value": 0.319,
       "cells_used": 56
     },
     {
       "date": "2024-07-28",
-      "value": 11.542,
+      "value": 1.903,
       "cells_used": 56
     },
     {
       "date": "2024-07-29",
-      "value": 5.363,
+      "value": 9.798,
       "cells_used": 56
     },
     {
       "date": "2024-07-30",
-      "value": 0.0,
+      "value": 0.026,
       "cells_used": 56
     },
     {
@@ -6569,12 +6569,12 @@
     },
     {
       "date": "2024-08-04",
-      "value": 17.846,
+      "value": 16.229,
       "cells_used": 56
     },
     {
       "date": "2024-08-05",
-      "value": 0.137,
+      "value": 5.177,
       "cells_used": 56
     },
     {
@@ -6584,12 +6584,12 @@
     },
     {
       "date": "2024-08-07",
-      "value": 2.068,
+      "value": 0.919,
       "cells_used": 56
     },
     {
       "date": "2024-08-08",
-      "value": 0.0,
+      "value": 0.004,
       "cells_used": 56
     },
     {
@@ -6604,72 +6604,72 @@
     },
     {
       "date": "2024-08-11",
-      "value": 0.0,
+      "value": 0.206,
       "cells_used": 56
     },
     {
       "date": "2024-08-12",
-      "value": 0.0,
+      "value": 0.206,
       "cells_used": 56
     },
     {
       "date": "2024-08-13",
-      "value": 0.0,
+      "value": 0.206,
       "cells_used": 56
     },
     {
       "date": "2024-08-14",
-      "value": 0.0,
+      "value": 0.206,
       "cells_used": 56
     },
     {
       "date": "2024-08-15",
-      "value": 0.0,
+      "value": 0.206,
       "cells_used": 56
     },
     {
       "date": "2024-08-16",
-      "value": 0.0,
+      "value": 0.075,
       "cells_used": 56
     },
     {
       "date": "2024-08-17",
-      "value": 0.0,
+      "value": 0.075,
       "cells_used": 56
     },
     {
       "date": "2024-08-18",
-      "value": 0.0,
+      "value": 0.075,
       "cells_used": 56
     },
     {
       "date": "2024-08-19",
-      "value": 0.0,
+      "value": 0.308,
       "cells_used": 56
     },
     {
       "date": "2024-08-20",
-      "value": 0.0,
+      "value": 0.135,
       "cells_used": 56
     },
     {
       "date": "2024-08-21",
-      "value": 0.066,
+      "value": 0.0,
       "cells_used": 56
     },
     {
       "date": "2024-08-22",
-      "value": 19.033,
+      "value": 12.617,
       "cells_used": 56
     },
     {
       "date": "2024-08-23",
-      "value": 28.98,
+      "value": 52.873,
       "cells_used": 56
     },
     {
       "date": "2024-08-24",
-      "value": 0.424,
+      "value": 0.034,
       "cells_used": 56
     },
     {
@@ -6679,37 +6679,37 @@
     },
     {
       "date": "2024-08-26",
-      "value": 0.0,
+      "value": 0.175,
       "cells_used": 56
     },
     {
       "date": "2024-08-27",
-      "value": 0.0,
+      "value": 0.175,
       "cells_used": 56
     },
     {
       "date": "2024-08-28",
-      "value": 0.0,
+      "value": 0.175,
       "cells_used": 56
     },
     {
       "date": "2024-08-29",
-      "value": 0.0,
+      "value": 0.175,
       "cells_used": 56
     },
     {
       "date": "2024-08-30",
-      "value": 0.0,
+      "value": 0.175,
       "cells_used": 56
     },
     {
       "date": "2024-08-31",
-      "value": 3.849,
+      "value": 0.175,
       "cells_used": 56
     },
     {
       "date": "2024-09-01",
-      "value": 0.0,
+      "value": 3.764,
       "cells_used": 56
     },
     {
@@ -6724,37 +6724,37 @@
     },
     {
       "date": "2024-09-04",
-      "value": 4.959,
+      "value": 1.613,
       "cells_used": 56
     },
     {
       "date": "2024-09-05",
-      "value": 0.0,
+      "value": 0.008,
       "cells_used": 56
     },
     {
       "date": "2024-09-06",
-      "value": 0.0,
+      "value": 0.027,
       "cells_used": 56
     },
     {
       "date": "2024-09-07",
-      "value": 0.0,
+      "value": 0.027,
       "cells_used": 56
     },
     {
       "date": "2024-09-08",
-      "value": 0.0,
+      "value": 0.027,
       "cells_used": 56
     },
     {
       "date": "2024-09-09",
-      "value": 0.0,
+      "value": 0.228,
       "cells_used": 56
     },
     {
       "date": "2024-09-10",
-      "value": 0.0,
+      "value": 0.036,
       "cells_used": 56
     },
     {
@@ -6764,22 +6764,22 @@
     },
     {
       "date": "2024-09-12",
-      "value": 0.087,
+      "value": 0.223,
       "cells_used": 56
     },
     {
       "date": "2024-09-13",
-      "value": 0.971,
+      "value": 0.455,
       "cells_used": 56
     },
     {
       "date": "2024-09-14",
-      "value": 2.436,
+      "value": 1.714,
       "cells_used": 56
     },
     {
       "date": "2024-09-15",
-      "value": 0.75,
+      "value": 0.452,
       "cells_used": 56
     },
     {
@@ -6794,7 +6794,7 @@
     },
     {
       "date": "2024-09-18",
-      "value": 0.0,
+      "value": 0.003,
       "cells_used": 56
     },
     {
@@ -6804,7 +6804,7 @@
     },
     {
       "date": "2024-09-20",
-      "value": 4.789,
+      "value": 4.965,
       "cells_used": 56
     },
     {
@@ -6834,12 +6834,12 @@
     },
     {
       "date": "2024-09-26",
-      "value": 2.137,
+      "value": 3.648,
       "cells_used": 56
     },
     {
       "date": "2024-09-27",
-      "value": 0.0,
+      "value": 0.023,
       "cells_used": 56
     },
     {
@@ -6859,17 +6859,17 @@
     },
     {
       "date": "2024-10-01",
-      "value": 0.006,
+      "value": 0.0,
       "cells_used": 56
     },
     {
       "date": "2024-10-02",
-      "value": 6.666,
+      "value": 0.024,
       "cells_used": 56
     },
     {
       "date": "2024-10-03",
-      "value": 0.093,
+      "value": 0.001,
       "cells_used": 56
     },
     {
@@ -6884,7 +6884,7 @@
     },
     {
       "date": "2024-10-06",
-      "value": 24.041,
+      "value": 0.003,
       "cells_used": 56
     },
     {
@@ -6894,22 +6894,22 @@
     },
     {
       "date": "2024-10-08",
-      "value": 0.0,
+      "value": 0.087,
       "cells_used": 56
     },
     {
       "date": "2024-10-09",
-      "value": 7.318,
+      "value": 13.284,
       "cells_used": 56
     },
     {
       "date": "2024-10-10",
-      "value": 0.0,
+      "value": 23.5,
       "cells_used": 56
     },
     {
       "date": "2024-10-11",
-      "value": 0.0,
+      "value": 37.749,
       "cells_used": 56
     },
     {
@@ -6919,62 +6919,62 @@
     },
     {
       "date": "2024-10-13",
-      "value": 0.0,
+      "value": 0.417,
       "cells_used": 56
     },
     {
       "date": "2024-10-14",
-      "value": 43.3,
+      "value": 0.91,
       "cells_used": 56
     },
     {
       "date": "2024-10-15",
-      "value": 0.0,
+      "value": 0.619,
       "cells_used": 56
     },
     {
       "date": "2024-10-16",
-      "value": 0.0,
+      "value": 0.147,
       "cells_used": 56
     },
     {
       "date": "2024-10-17",
-      "value": 0.0,
+      "value": 1.229,
       "cells_used": 56
     },
     {
       "date": "2024-10-18",
-      "value": 17.064,
+      "value": 15.453,
       "cells_used": 56
     },
     {
       "date": "2024-10-19",
-      "value": 0.0,
+      "value": 0.196,
       "cells_used": 56
     },
     {
       "date": "2024-10-20",
-      "value": 0.0,
+      "value": 0.975,
       "cells_used": 56
     },
     {
       "date": "2024-10-21",
-      "value": 0.0,
+      "value": 0.06,
       "cells_used": 56
     },
     {
       "date": "2024-10-22",
-      "value": 0.0,
+      "value": 0.065,
       "cells_used": 56
     },
     {
       "date": "2024-10-23",
-      "value": 0.0,
+      "value": 0.02,
       "cells_used": 56
     },
     {
       "date": "2024-10-24",
-      "value": 0.0,
+      "value": 0.468,
       "cells_used": 56
     },
     {
@@ -6999,57 +6999,57 @@
     },
     {
       "date": "2024-10-29",
-      "value": 0.0,
+      "value": 0.408,
       "cells_used": 56
     },
     {
       "date": "2024-10-30",
-      "value": 0.0,
+      "value": 0.025,
       "cells_used": 56
     },
     {
       "date": "2024-10-31",
-      "value": 8.236,
+      "value": 6.232,
       "cells_used": 56
     },
     {
       "date": "2024-11-01",
-      "value": 1.417,
+      "value": 0.123,
       "cells_used": 56
     },
     {
       "date": "2024-11-02",
-      "value": 0.0,
+      "value": 1.028,
       "cells_used": 56
     },
     {
       "date": "2024-11-03",
-      "value": 0.0,
+      "value": 0.201,
       "cells_used": 56
     },
     {
       "date": "2024-11-04",
-      "value": 0.0,
+      "value": 0.027,
       "cells_used": 56
     },
     {
       "date": "2024-11-05",
-      "value": 5.263,
+      "value": 0.315,
       "cells_used": 56
     },
     {
       "date": "2024-11-06",
-      "value": 11.846,
+      "value": 9.189,
       "cells_used": 56
     },
     {
       "date": "2024-11-07",
-      "value": 15.744,
+      "value": 16.522,
       "cells_used": 56
     },
     {
       "date": "2024-11-08",
-      "value": 0.0,
+      "value": 0.168,
       "cells_used": 56
     },
     {
@@ -7069,7 +7069,7 @@
     },
     {
       "date": "2024-11-12",
-      "value": 0.0,
+      "value": 0.059,
       "cells_used": 56
     },
     {
@@ -7094,42 +7094,42 @@
     },
     {
       "date": "2024-11-17",
-      "value": 5.168,
+      "value": 0.46,
       "cells_used": 56
     },
     {
       "date": "2024-11-18",
-      "value": 20.161,
+      "value": 1.432,
       "cells_used": 56
     },
     {
       "date": "2024-11-19",
-      "value": 0.0,
+      "value": 2.886,
       "cells_used": 56
     },
     {
       "date": "2024-11-20",
-      "value": 0.286,
+      "value": 17.657,
       "cells_used": 56
     },
     {
       "date": "2024-11-21",
-      "value": 0.56,
+      "value": 0.679,
       "cells_used": 56
     },
     {
       "date": "2024-11-22",
-      "value": 0.0,
+      "value": 0.072,
       "cells_used": 56
     },
     {
       "date": "2024-11-23",
-      "value": 0.0,
+      "value": 0.21,
       "cells_used": 56
     },
     {
       "date": "2024-11-24",
-      "value": 0.0,
+      "value": 0.023,
       "cells_used": 56
     },
     {
@@ -7139,97 +7139,97 @@
     },
     {
       "date": "2024-11-26",
-      "value": 7.392,
+      "value": 0.018,
       "cells_used": 56
     },
     {
       "date": "2024-11-27",
-      "value": 2.481,
+      "value": 0.707,
       "cells_used": 56
     },
     {
       "date": "2024-11-28",
-      "value": 9.06,
+      "value": 25.701,
       "cells_used": 56
     },
     {
       "date": "2024-11-29",
-      "value": 0.626,
+      "value": 5.019,
       "cells_used": 56
     },
     {
       "date": "2024-11-30",
-      "value": 16.228,
+      "value": 7.147,
       "cells_used": 56
     },
     {
       "date": "2024-12-01",
-      "value": 4.422,
+      "value": 3.799,
       "cells_used": 56
     },
     {
       "date": "2024-12-02",
-      "value": 13.002,
+      "value": 12.515,
       "cells_used": 56
     },
     {
       "date": "2024-12-03",
-      "value": 0.0,
+      "value": 4.085,
       "cells_used": 56
     },
     {
       "date": "2024-12-04",
-      "value": 0.0,
+      "value": 0.638,
       "cells_used": 56
     },
     {
       "date": "2024-12-05",
-      "value": 0.0,
+      "value": 1.149,
       "cells_used": 56
     },
     {
       "date": "2024-12-06",
-      "value": 0.0,
+      "value": 1.301,
       "cells_used": 56
     },
     {
       "date": "2024-12-07",
-      "value": 9.439,
+      "value": 16.159,
       "cells_used": 56
     },
     {
       "date": "2024-12-08",
-      "value": 11.553,
+      "value": 4.099,
       "cells_used": 56
     },
     {
       "date": "2024-12-09",
-      "value": 0.0,
+      "value": 1.566,
       "cells_used": 56
     },
     {
       "date": "2024-12-10",
-      "value": 0.0,
+      "value": 0.317,
       "cells_used": 56
     },
     {
       "date": "2024-12-11",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2024-12-12",
-      "value": 14.755,
+      "value": 2.986,
       "cells_used": 56
     },
     {
       "date": "2024-12-13",
-      "value": 48.928,
+      "value": 70.923,
       "cells_used": 56
     },
     {
       "date": "2024-12-14",
-      "value": 0.0,
+      "value": 1.847,
       "cells_used": 56
     },
     {
@@ -7254,22 +7254,22 @@
     },
     {
       "date": "2024-12-19",
-      "value": 29.294,
+      "value": 25.95,
       "cells_used": 56
     },
     {
       "date": "2024-12-20",
-      "value": 0.0,
+      "value": 0.364,
       "cells_used": 56
     },
     {
       "date": "2024-12-21",
-      "value": 0.0,
+      "value": 0.009,
       "cells_used": 56
     },
     {
       "date": "2024-12-22",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
@@ -7279,12 +7279,12 @@
     },
     {
       "date": "2024-12-24",
-      "value": 0.0,
+      "value": 0.088,
       "cells_used": 56
     },
     {
       "date": "2024-12-25",
-      "value": 0.0,
+      "value": 0.061,
       "cells_used": 56
     },
     {
@@ -7319,22 +7319,22 @@
     },
     {
       "date": "2025-01-01",
-      "value": 2.195,
+      "value": 1.009,
       "cells_used": 56
     },
     {
       "date": "2025-01-02",
-      "value": 1.964,
+      "value": 5.059,
       "cells_used": 56
     },
     {
       "date": "2025-01-03",
-      "value": 0.0,
+      "value": 0.034,
       "cells_used": 56
     },
     {
       "date": "2025-01-04",
-      "value": 0.0,
+      "value": 0.003,
       "cells_used": 56
     },
     {
@@ -7394,12 +7394,12 @@
     },
     {
       "date": "2025-01-16",
-      "value": 0.0,
+      "value": 0.071,
       "cells_used": 56
     },
     {
       "date": "2025-01-17",
-      "value": 0.0,
+      "value": 0.019,
       "cells_used": 56
     },
     {
@@ -7409,12 +7409,12 @@
     },
     {
       "date": "2025-01-19",
-      "value": 5.407,
+      "value": 11.471,
       "cells_used": 56
     },
     {
       "date": "2025-01-20",
-      "value": 3.126,
+      "value": 2.465,
       "cells_used": 56
     },
     {
@@ -7424,52 +7424,52 @@
     },
     {
       "date": "2025-01-22",
-      "value": 1.09,
+      "value": 0.471,
       "cells_used": 56
     },
     {
       "date": "2025-01-23",
-      "value": 2.375,
+      "value": 6.345,
       "cells_used": 56
     },
     {
       "date": "2025-01-24",
-      "value": 0.202,
+      "value": 0.315,
       "cells_used": 56
     },
     {
       "date": "2025-01-25",
-      "value": 1.38,
+      "value": 0.973,
       "cells_used": 56
     },
     {
       "date": "2025-01-26",
-      "value": 0.0,
+      "value": 0.778,
       "cells_used": 56
     },
     {
       "date": "2025-01-27",
-      "value": 13.224,
+      "value": 12.445,
       "cells_used": 56
     },
     {
       "date": "2025-01-28",
-      "value": 0.704,
+      "value": 4.443,
       "cells_used": 56
     },
     {
       "date": "2025-01-29",
-      "value": 18.734,
+      "value": 7.342,
       "cells_used": 56
     },
     {
       "date": "2025-01-30",
-      "value": 0.0,
+      "value": 14.818,
       "cells_used": 56
     },
     {
       "date": "2025-01-31",
-      "value": 0.0,
+      "value": 0.464,
       "cells_used": 56
     },
     {
@@ -7489,137 +7489,137 @@
     },
     {
       "date": "2025-02-04",
-      "value": 0.0,
+      "value": 0.046,
       "cells_used": 56
     },
     {
       "date": "2025-02-05",
-      "value": 0.0,
+      "value": 0.093,
       "cells_used": 56
     },
     {
       "date": "2025-02-06",
-      "value": 0.694,
+      "value": 0.448,
       "cells_used": 56
     },
     {
       "date": "2025-02-07",
-      "value": 2.584,
+      "value": 1.192,
       "cells_used": 56
     },
     {
       "date": "2025-02-08",
-      "value": 4.404,
+      "value": 3.147,
       "cells_used": 56
     },
     {
       "date": "2025-02-09",
-      "value": 0.021,
+      "value": 0.255,
       "cells_used": 56
     },
     {
       "date": "2025-02-10",
-      "value": 0.412,
+      "value": 0.013,
       "cells_used": 56
     },
     {
       "date": "2025-02-11",
-      "value": 0.0,
+      "value": 0.169,
       "cells_used": 56
     },
     {
       "date": "2025-02-12",
-      "value": 0.0,
+      "value": 0.403,
       "cells_used": 56
     },
     {
       "date": "2025-02-13",
-      "value": 13.348,
+      "value": 12.668,
       "cells_used": 56
     },
     {
       "date": "2025-02-14",
-      "value": 0.0,
+      "value": 0.321,
       "cells_used": 56
     },
     {
       "date": "2025-02-15",
-      "value": 0.0,
+      "value": 0.305,
       "cells_used": 56
     },
     {
       "date": "2025-02-16",
-      "value": 0.0,
+      "value": 0.054,
       "cells_used": 56
     },
     {
       "date": "2025-02-17",
-      "value": 5.439,
+      "value": 1.966,
       "cells_used": 56
     },
     {
       "date": "2025-02-18",
-      "value": 21.457,
+      "value": 21.901,
       "cells_used": 56
     },
     {
       "date": "2025-02-19",
-      "value": 4.238,
+      "value": 16.881,
       "cells_used": 56
     },
     {
       "date": "2025-02-20",
-      "value": 8.355,
+      "value": 1.816,
       "cells_used": 56
     },
     {
       "date": "2025-02-21",
-      "value": 0.0,
+      "value": 0.729,
       "cells_used": 56
     },
     {
       "date": "2025-02-22",
-      "value": 0.0,
+      "value": 0.244,
       "cells_used": 56
     },
     {
       "date": "2025-02-23",
-      "value": 0.061,
+      "value": 0.475,
       "cells_used": 56
     },
     {
       "date": "2025-02-24",
-      "value": 0.0,
+      "value": 0.008,
       "cells_used": 56
     },
     {
       "date": "2025-02-25",
-      "value": 0.0,
+      "value": 0.324,
       "cells_used": 56
     },
     {
       "date": "2025-02-26",
-      "value": 1.754,
+      "value": 1.092,
       "cells_used": 56
     },
     {
       "date": "2025-02-27",
-      "value": 0.457,
+      "value": 2.272,
       "cells_used": 56
     },
     {
       "date": "2025-02-28",
-      "value": 1.689,
+      "value": 0.066,
       "cells_used": 56
     },
     {
       "date": "2025-03-01",
-      "value": 0.0,
+      "value": 0.007,
       "cells_used": 56
     },
     {
       "date": "2025-03-02",
-      "value": 0.0,
+      "value": 0.003,
       "cells_used": 56
     },
     {
@@ -7629,22 +7629,22 @@
     },
     {
       "date": "2025-03-04",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2025-03-05",
-      "value": 0.0,
+      "value": 0.006,
       "cells_used": 56
     },
     {
       "date": "2025-03-06",
-      "value": 0.0,
+      "value": 0.369,
       "cells_used": 56
     },
     {
       "date": "2025-03-07",
-      "value": 0.0,
+      "value": 0.044,
       "cells_used": 56
     },
     {
@@ -7654,52 +7654,52 @@
     },
     {
       "date": "2025-03-09",
-      "value": 3.912,
+      "value": 2.622,
       "cells_used": 56
     },
     {
       "date": "2025-03-10",
-      "value": 0.0,
+      "value": 0.476,
       "cells_used": 56
     },
     {
       "date": "2025-03-11",
-      "value": 3.531,
+      "value": 2.285,
       "cells_used": 56
     },
     {
       "date": "2025-03-12",
-      "value": 5.252,
+      "value": 1.898,
       "cells_used": 56
     },
     {
       "date": "2025-03-13",
-      "value": 0.0,
+      "value": 3.57,
       "cells_used": 56
     },
     {
       "date": "2025-03-14",
-      "value": 0.726,
+      "value": 1.061,
       "cells_used": 56
     },
     {
       "date": "2025-03-15",
-      "value": 0.0,
+      "value": 2.831,
       "cells_used": 56
     },
     {
       "date": "2025-03-16",
-      "value": 0.0,
+      "value": 0.081,
       "cells_used": 56
     },
     {
       "date": "2025-03-17",
-      "value": 6.792,
+      "value": 0.326,
       "cells_used": 56
     },
     {
       "date": "2025-03-18",
-      "value": 5.028,
+      "value": 11.105,
       "cells_used": 56
     },
     {
@@ -7719,102 +7719,102 @@
     },
     {
       "date": "2025-03-22",
-      "value": 10.878,
+      "value": 3.721,
       "cells_used": 56
     },
     {
       "date": "2025-03-23",
-      "value": 0.0,
+      "value": 1.402,
       "cells_used": 56
     },
     {
       "date": "2025-03-24",
-      "value": 0.0,
+      "value": 2.404,
       "cells_used": 56
     },
     {
       "date": "2025-03-25",
-      "value": 5.893,
+      "value": 8.435,
       "cells_used": 56
     },
     {
       "date": "2025-03-26",
-      "value": 0.909,
+      "value": 4.084,
       "cells_used": 56
     },
     {
       "date": "2025-03-27",
-      "value": 0.0,
+      "value": 24.53,
       "cells_used": 56
     },
     {
       "date": "2025-03-28",
-      "value": 27.013,
+      "value": 16.92,
       "cells_used": 56
     },
     {
       "date": "2025-03-29",
-      "value": 38.321,
+      "value": 16.367,
       "cells_used": 56
     },
     {
       "date": "2025-03-30",
-      "value": 0.0,
+      "value": 0.252,
       "cells_used": 56
     },
     {
       "date": "2025-03-31",
-      "value": 5.077,
+      "value": 23.594,
       "cells_used": 56
     },
     {
       "date": "2025-04-01",
-      "value": 0.0,
+      "value": 1.926,
       "cells_used": 56
     },
     {
       "date": "2025-04-02",
-      "value": 0.0,
+      "value": 0.976,
       "cells_used": 56
     },
     {
       "date": "2025-04-03",
-      "value": 0.0,
+      "value": 0.406,
       "cells_used": 56
     },
     {
       "date": "2025-04-04",
-      "value": 0.0,
+      "value": 0.67,
       "cells_used": 56
     },
     {
       "date": "2025-04-05",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2025-04-06",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2025-04-07",
-      "value": 0.0,
+      "value": 0.065,
       "cells_used": 56
     },
     {
       "date": "2025-04-08",
-      "value": 0.0,
+      "value": 1.28,
       "cells_used": 56
     },
     {
       "date": "2025-04-09",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2025-04-10",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
@@ -7824,42 +7824,42 @@
     },
     {
       "date": "2025-04-12",
-      "value": 33.762,
+      "value": 23.333,
       "cells_used": 56
     },
     {
       "date": "2025-04-13",
-      "value": 0.0,
+      "value": 0.259,
       "cells_used": 56
     },
     {
       "date": "2025-04-14",
-      "value": 0.0,
+      "value": 0.03,
       "cells_used": 56
     },
     {
       "date": "2025-04-15",
-      "value": 0.0,
+      "value": 0.031,
       "cells_used": 56
     },
     {
       "date": "2025-04-16",
-      "value": 0.0,
+      "value": 0.704,
       "cells_used": 56
     },
     {
       "date": "2025-04-17",
-      "value": 0.0,
+      "value": 0.708,
       "cells_used": 56
     },
     {
       "date": "2025-04-18",
-      "value": 1.386,
+      "value": 5.891,
       "cells_used": 56
     },
     {
       "date": "2025-04-19",
-      "value": 0.0,
+      "value": 0.754,
       "cells_used": 56
     },
     {
@@ -7874,37 +7874,37 @@
     },
     {
       "date": "2025-04-22",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2025-04-23",
-      "value": 6.211,
+      "value": 9.338,
       "cells_used": 56
     },
     {
       "date": "2025-04-24",
-      "value": 29.65,
+      "value": 18.238,
       "cells_used": 56
     },
     {
       "date": "2025-04-25",
-      "value": 0.0,
+      "value": 0.134,
       "cells_used": 56
     },
     {
       "date": "2025-04-26",
-      "value": 1.366,
+      "value": 0.459,
       "cells_used": 56
     },
     {
       "date": "2025-04-27",
-      "value": 6.92,
+      "value": 8.959,
       "cells_used": 56
     },
     {
       "date": "2025-04-28",
-      "value": 0.0,
+      "value": 0.016,
       "cells_used": 56
     },
     {
@@ -7924,47 +7924,47 @@
     },
     {
       "date": "2025-05-02",
-      "value": 0.0,
+      "value": 0.081,
       "cells_used": 56
     },
     {
       "date": "2025-05-03",
-      "value": 0.0,
+      "value": 0.694,
       "cells_used": 56
     },
     {
       "date": "2025-05-04",
-      "value": 0.0,
+      "value": 0.103,
       "cells_used": 56
     },
     {
       "date": "2025-05-05",
-      "value": 0.0,
+      "value": 0.78,
       "cells_used": 56
     },
     {
       "date": "2025-05-06",
-      "value": 9.44,
+      "value": 6.956,
       "cells_used": 56
     },
     {
       "date": "2025-05-07",
-      "value": 2.082,
+      "value": 0.331,
       "cells_used": 56
     },
     {
       "date": "2025-05-08",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2025-05-09",
-      "value": 17.463,
+      "value": 24.723,
       "cells_used": 56
     },
     {
       "date": "2025-05-10",
-      "value": 0.052,
+      "value": 0.109,
       "cells_used": 56
     },
     {
@@ -7974,17 +7974,17 @@
     },
     {
       "date": "2025-05-12",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2025-05-13",
-      "value": 0.0,
+      "value": 0.205,
       "cells_used": 56
     },
     {
       "date": "2025-05-14",
-      "value": 0.0,
+      "value": 0.008,
       "cells_used": 56
     },
     {
@@ -8004,32 +8004,32 @@
     },
     {
       "date": "2025-05-18",
-      "value": 0.164,
+      "value": 1.667,
       "cells_used": 56
     },
     {
       "date": "2025-05-19",
-      "value": 0.0,
+      "value": 1.833,
       "cells_used": 56
     },
     {
       "date": "2025-05-20",
-      "value": 6.167,
+      "value": 2.23,
       "cells_used": 56
     },
     {
       "date": "2025-05-21",
-      "value": 0.0,
+      "value": 9.305,
       "cells_used": 56
     },
     {
       "date": "2025-05-22",
-      "value": 42.275,
+      "value": 31.189,
       "cells_used": 56
     },
     {
       "date": "2025-05-23",
-      "value": 0.0,
+      "value": 9.118,
       "cells_used": 56
     },
     {
@@ -8044,27 +8044,27 @@
     },
     {
       "date": "2025-05-26",
-      "value": 9.73,
+      "value": 0.0,
       "cells_used": 56
     },
     {
       "date": "2025-05-27",
-      "value": 14.313,
+      "value": 47.757,
       "cells_used": 56
     },
     {
       "date": "2025-05-28",
-      "value": 24.353,
+      "value": 7.323,
       "cells_used": 56
     },
     {
       "date": "2025-05-29",
-      "value": 0.0,
+      "value": 0.011,
       "cells_used": 56
     },
     {
       "date": "2025-05-30",
-      "value": 0.0,
+      "value": 0.008,
       "cells_used": 56
     },
     {
@@ -8074,42 +8074,42 @@
     },
     {
       "date": "2025-06-01",
-      "value": 0.154,
+      "value": 0.0,
       "cells_used": 56
     },
     {
       "date": "2025-06-02",
-      "value": 0.0,
+      "value": 10.987,
       "cells_used": 56
     },
     {
       "date": "2025-06-03",
-      "value": 0.0,
+      "value": 0.263,
       "cells_used": 56
     },
     {
       "date": "2025-06-04",
-      "value": 0.0,
+      "value": 0.448,
       "cells_used": 56
     },
     {
       "date": "2025-06-05",
-      "value": 25.095,
+      "value": 30.959,
       "cells_used": 56
     },
     {
       "date": "2025-06-06",
-      "value": 0.0,
+      "value": 0.087,
       "cells_used": 56
     },
     {
       "date": "2025-06-07",
-      "value": 0.0,
+      "value": 1.729,
       "cells_used": 56
     },
     {
       "date": "2025-06-08",
-      "value": 0.0,
+      "value": 0.028,
       "cells_used": 56
     },
     {
@@ -8139,52 +8139,52 @@
     },
     {
       "date": "2025-06-14",
-      "value": 47.76,
+      "value": 23.765,
       "cells_used": 56
     },
     {
       "date": "2025-06-15",
-      "value": 0.549,
+      "value": 0.234,
       "cells_used": 56
     },
     {
       "date": "2025-06-16",
-      "value": 24.152,
+      "value": 1.014,
       "cells_used": 56
     },
     {
       "date": "2025-06-17",
-      "value": 0.0,
+      "value": 4.485,
       "cells_used": 56
     },
     {
       "date": "2025-06-18",
-      "value": 0.0,
+      "value": 2.339,
       "cells_used": 56
     },
     {
       "date": "2025-06-19",
-      "value": 26.305,
+      "value": 21.109,
       "cells_used": 56
     },
     {
       "date": "2025-06-20",
-      "value": 0.0,
+      "value": 0.263,
       "cells_used": 56
     },
     {
       "date": "2025-06-21",
-      "value": 0.0,
+      "value": 0.425,
       "cells_used": 56
     },
     {
       "date": "2025-06-22",
-      "value": 0.0,
+      "value": 4.693,
       "cells_used": 56
     },
     {
       "date": "2025-06-23",
-      "value": 0.0,
+      "value": 1.586,
       "cells_used": 56
     },
     {
@@ -8194,32 +8194,32 @@
     },
     {
       "date": "2025-06-25",
-      "value": 0.0,
+      "value": 0.003,
       "cells_used": 56
     },
     {
       "date": "2025-06-26",
-      "value": 0.0,
+      "value": 3.317,
       "cells_used": 56
     },
     {
       "date": "2025-06-27",
-      "value": 0.0,
+      "value": 0.167,
       "cells_used": 56
     },
     {
       "date": "2025-06-28",
-      "value": 0.0,
+      "value": 3.581,
       "cells_used": 56
     },
     {
       "date": "2025-06-29",
-      "value": 2.86,
+      "value": 12.618,
       "cells_used": 56
     },
     {
       "date": "2025-06-30",
-      "value": 0.0,
+      "value": 0.106,
       "cells_used": 56
     },
     {
@@ -8229,17 +8229,17 @@
     },
     {
       "date": "2025-07-02",
-      "value": 0.465,
+      "value": 0.0,
       "cells_used": 56
     },
     {
       "date": "2025-07-03",
-      "value": 0.968,
+      "value": 0.0,
       "cells_used": 56
     },
     {
       "date": "2025-07-04",
-      "value": 0.429,
+      "value": 0.0,
       "cells_used": 56
     },
     {
@@ -8274,37 +8274,37 @@
     },
     {
       "date": "2025-07-11",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2025-07-12",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2025-07-13",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2025-07-14",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2025-07-15",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
       "date": "2025-07-16",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2025-07-17",
-      "value": 0.0,
+      "value": 0.035,
       "cells_used": 56
     },
     {
@@ -8334,17 +8334,17 @@
     },
     {
       "date": "2025-07-23",
-      "value": 0.0,
+      "value": 0.012,
       "cells_used": 56
     },
     {
       "date": "2025-07-24",
-      "value": 34.519,
+      "value": 51.117,
       "cells_used": 56
     },
     {
       "date": "2025-07-25",
-      "value": 0.0,
+      "value": 0.012,
       "cells_used": 56
     },
     {
@@ -8354,17 +8354,17 @@
     },
     {
       "date": "2025-07-27",
-      "value": 21.401,
+      "value": 27.161,
       "cells_used": 56
     },
     {
       "date": "2025-07-28",
-      "value": 0.0,
+      "value": 0.424,
       "cells_used": 56
     },
     {
       "date": "2025-07-29",
-      "value": 0.0,
+      "value": 0.022,
       "cells_used": 56
     },
     {
@@ -8379,27 +8379,27 @@
     },
     {
       "date": "2025-08-01",
-      "value": 0.048,
+      "value": 0.0,
       "cells_used": 56
     },
     {
       "date": "2025-08-02",
-      "value": 0.0,
+      "value": 0.018,
       "cells_used": 56
     },
     {
       "date": "2025-08-03",
-      "value": 4.008,
+      "value": 15.604,
       "cells_used": 56
     },
     {
       "date": "2025-08-04",
-      "value": 18.98,
+      "value": 18.976,
       "cells_used": 56
     },
     {
       "date": "2025-08-05",
-      "value": 0.0,
+      "value": 1.456,
       "cells_used": 56
     },
     {
@@ -8429,27 +8429,27 @@
     },
     {
       "date": "2025-08-11",
-      "value": 0.0,
+      "value": 0.167,
       "cells_used": 56
     },
     {
       "date": "2025-08-12",
-      "value": 0.0,
+      "value": 0.167,
       "cells_used": 56
     },
     {
       "date": "2025-08-13",
-      "value": 0.0,
+      "value": 0.167,
       "cells_used": 56
     },
     {
       "date": "2025-08-14",
-      "value": 0.0,
+      "value": 0.167,
       "cells_used": 56
     },
     {
       "date": "2025-08-15",
-      "value": 0.0,
+      "value": 0.167,
       "cells_used": 56
     },
     {
@@ -8464,22 +8464,22 @@
     },
     {
       "date": "2025-08-18",
-      "value": 0.0,
+      "value": 0.006,
       "cells_used": 56
     },
     {
       "date": "2025-08-19",
-      "value": 20.304,
+      "value": 36.126,
       "cells_used": 56
     },
     {
       "date": "2025-08-20",
-      "value": 0.0,
+      "value": 1.096,
       "cells_used": 56
     },
     {
       "date": "2025-08-21",
-      "value": 0.0,
+      "value": 0.504,
       "cells_used": 56
     },
     {
@@ -8489,57 +8489,57 @@
     },
     {
       "date": "2025-08-23",
-      "value": 1.059,
+      "value": 22.738,
       "cells_used": 56
     },
     {
       "date": "2025-08-24",
-      "value": 3.665,
+      "value": 0.267,
       "cells_used": 56
     },
     {
       "date": "2025-08-25",
-      "value": 27.161,
+      "value": 0.19,
       "cells_used": 56
     },
     {
       "date": "2025-08-26",
-      "value": 0.0,
+      "value": 0.671,
       "cells_used": 56
     },
     {
       "date": "2025-08-27",
-      "value": 0.0,
+      "value": 0.671,
       "cells_used": 56
     },
     {
       "date": "2025-08-28",
-      "value": 0.0,
+      "value": 0.671,
       "cells_used": 56
     },
     {
       "date": "2025-08-29",
-      "value": 0.0,
+      "value": 0.671,
       "cells_used": 56
     },
     {
       "date": "2025-08-30",
-      "value": 0.0,
+      "value": 0.671,
       "cells_used": 56
     },
     {
       "date": "2025-08-31",
-      "value": 0.0,
+      "value": 0.899,
       "cells_used": 56
     },
     {
       "date": "2025-09-01",
-      "value": 19.981,
+      "value": 6.971,
       "cells_used": 56
     },
     {
       "date": "2025-09-02",
-      "value": 0.0,
+      "value": 1.707,
       "cells_used": 56
     },
     {
@@ -8549,32 +8549,32 @@
     },
     {
       "date": "2025-09-04",
-      "value": 7.829,
+      "value": 29.03,
       "cells_used": 56
     },
     {
       "date": "2025-09-05",
-      "value": 0.0,
+      "value": 0.042,
       "cells_used": 56
     },
     {
       "date": "2025-09-06",
-      "value": 0.0,
+      "value": 0.081,
       "cells_used": 56
     },
     {
       "date": "2025-09-07",
-      "value": 5.88,
+      "value": 1.675,
       "cells_used": 56
     },
     {
       "date": "2025-09-08",
-      "value": 1.733,
+      "value": 9.332,
       "cells_used": 56
     },
     {
       "date": "2025-09-09",
-      "value": 0.0,
+      "value": 1.171,
       "cells_used": 56
     },
     {
@@ -8584,12 +8584,12 @@
     },
     {
       "date": "2025-09-11",
-      "value": 6.248,
+      "value": 7.524,
       "cells_used": 56
     },
     {
       "date": "2025-09-12",
-      "value": 0.0,
+      "value": 0.313,
       "cells_used": 56
     },
     {
@@ -8599,17 +8599,17 @@
     },
     {
       "date": "2025-09-14",
-      "value": 0.0,
+      "value": 2.061,
       "cells_used": 56
     },
     {
       "date": "2025-09-15",
-      "value": 3.478,
+      "value": 2.92,
       "cells_used": 56
     },
     {
       "date": "2025-09-16",
-      "value": 1.495,
+      "value": 4.33,
       "cells_used": 56
     },
     {
@@ -8619,7 +8619,7 @@
     },
     {
       "date": "2025-09-18",
-      "value": 1.466,
+      "value": 0.004,
       "cells_used": 56
     },
     {
@@ -8634,12 +8634,12 @@
     },
     {
       "date": "2025-09-21",
-      "value": 4.043,
+      "value": 0.063,
       "cells_used": 56
     },
     {
       "date": "2025-09-22",
-      "value": 12.923,
+      "value": 17.524,
       "cells_used": 56
     },
     {
@@ -8664,42 +8664,42 @@
     },
     {
       "date": "2025-09-27",
-      "value": 0.0,
+      "value": 3.178,
       "cells_used": 56
     },
     {
       "date": "2025-09-28",
-      "value": 4.932,
+      "value": 33.734,
       "cells_used": 56
     },
     {
       "date": "2025-09-29",
-      "value": 0.0,
+      "value": 0.568,
       "cells_used": 56
     },
     {
       "date": "2025-09-30",
-      "value": 26.388,
+      "value": 21.885,
       "cells_used": 56
     },
     {
       "date": "2025-10-01",
-      "value": 13.043,
+      "value": 13.37,
       "cells_used": 56
     },
     {
       "date": "2025-10-02",
-      "value": 13.337,
+      "value": 7.298,
       "cells_used": 56
     },
     {
       "date": "2025-10-03",
-      "value": 2.188,
+      "value": 6.589,
       "cells_used": 56
     },
     {
       "date": "2025-10-04",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
@@ -8709,7 +8709,7 @@
     },
     {
       "date": "2025-10-06",
-      "value": 0.506,
+      "value": 1.162,
       "cells_used": 56
     },
     {
@@ -8719,17 +8719,17 @@
     },
     {
       "date": "2025-10-08",
-      "value": 3.962,
+      "value": 0.821,
       "cells_used": 56
     },
     {
       "date": "2025-10-09",
-      "value": 0.0,
+      "value": 0.052,
       "cells_used": 56
     },
     {
       "date": "2025-10-10",
-      "value": 0.038,
+      "value": 0.001,
       "cells_used": 56
     },
     {
@@ -8739,12 +8739,12 @@
     },
     {
       "date": "2025-10-12",
-      "value": 15.113,
+      "value": 17.27,
       "cells_used": 56
     },
     {
       "date": "2025-10-13",
-      "value": 0.0,
+      "value": 0.021,
       "cells_used": 56
     },
     {
@@ -8754,22 +8754,22 @@
     },
     {
       "date": "2025-10-15",
-      "value": 0.0,
+      "value": 0.052,
       "cells_used": 56
     },
     {
       "date": "2025-10-16",
-      "value": 4.649,
+      "value": 0.483,
       "cells_used": 56
     },
     {
       "date": "2025-10-17",
-      "value": 5.447,
+      "value": 4.719,
       "cells_used": 56
     },
     {
       "date": "2025-10-18",
-      "value": 7.026,
+      "value": 17.181,
       "cells_used": 56
     },
     {
@@ -8794,42 +8794,42 @@
     },
     {
       "date": "2025-10-23",
-      "value": 7.911,
+      "value": 7.011,
       "cells_used": 56
     },
     {
       "date": "2025-10-24",
-      "value": 0.0,
+      "value": 0.019,
       "cells_used": 56
     },
     {
       "date": "2025-10-25",
-      "value": 3.336,
+      "value": 10.83,
       "cells_used": 56
     },
     {
       "date": "2025-10-26",
-      "value": 22.058,
+      "value": 23.779,
       "cells_used": 56
     },
     {
       "date": "2025-10-27",
-      "value": 0.196,
+      "value": 3.054,
       "cells_used": 56
     },
     {
       "date": "2025-10-28",
-      "value": 12.989,
+      "value": 14.487,
       "cells_used": 56
     },
     {
       "date": "2025-10-29",
-      "value": 0.0,
+      "value": 0.336,
       "cells_used": 56
     },
     {
       "date": "2025-10-30",
-      "value": 0.0,
+      "value": 0.023,
       "cells_used": 56
     },
     {
@@ -8839,27 +8839,27 @@
     },
     {
       "date": "2025-11-01",
-      "value": 7.018,
+      "value": 10.428,
       "cells_used": 56
     },
     {
       "date": "2025-11-02",
-      "value": 0.0,
+      "value": 5.464,
       "cells_used": 56
     },
     {
       "date": "2025-11-03",
-      "value": 0.0,
+      "value": 0.004,
       "cells_used": 56
     },
     {
       "date": "2025-11-04",
-      "value": 0.0,
+      "value": 0.346,
       "cells_used": 56
     },
     {
       "date": "2025-11-05",
-      "value": 15.992,
+      "value": 3.292,
       "cells_used": 56
     },
     {
@@ -8869,7 +8869,7 @@
     },
     {
       "date": "2025-11-07",
-      "value": 0.621,
+      "value": 0.003,
       "cells_used": 56
     },
     {
@@ -8894,32 +8894,32 @@
     },
     {
       "date": "2025-11-12",
-      "value": 5.468,
+      "value": 14.704,
       "cells_used": 56
     },
     {
       "date": "2025-11-13",
-      "value": 27.815,
+      "value": 15.208,
       "cells_used": 56
     },
     {
       "date": "2025-11-14",
-      "value": 0.0,
+      "value": 0.236,
       "cells_used": 56
     },
     {
       "date": "2025-11-15",
-      "value": 0.704,
+      "value": 1.662,
       "cells_used": 56
     },
     {
       "date": "2025-11-16",
-      "value": 8.008,
+      "value": 16.541,
       "cells_used": 56
     },
     {
       "date": "2025-11-17",
-      "value": 14.97,
+      "value": 7.833,
       "cells_used": 56
     },
     {
@@ -8944,12 +8944,12 @@
     },
     {
       "date": "2025-11-22",
-      "value": 0.111,
+      "value": 0.0,
       "cells_used": 56
     },
     {
       "date": "2025-11-23",
-      "value": 0.442,
+      "value": 0.0,
       "cells_used": 56
     },
     {
@@ -8969,37 +8969,37 @@
     },
     {
       "date": "2025-11-27",
-      "value": 2.423,
+      "value": 0.0,
       "cells_used": 56
     },
     {
       "date": "2025-11-28",
-      "value": 0.0,
+      "value": 3.765,
       "cells_used": 56
     },
     {
       "date": "2025-11-29",
-      "value": 13.206,
+      "value": 1.085,
       "cells_used": 56
     },
     {
       "date": "2025-11-30",
-      "value": 1.116,
+      "value": 12.012,
       "cells_used": 56
     },
     {
       "date": "2025-12-01",
-      "value": 21.235,
+      "value": 4.604,
       "cells_used": 56
     },
     {
       "date": "2025-12-02",
-      "value": 0.0,
+      "value": 9.675,
       "cells_used": 56
     },
     {
       "date": "2025-12-03",
-      "value": 0.0,
+      "value": 0.013,
       "cells_used": 56
     },
     {
@@ -9014,27 +9014,27 @@
     },
     {
       "date": "2025-12-06",
-      "value": 0.0,
+      "value": 0.091,
       "cells_used": 56
     },
     {
       "date": "2025-12-07",
-      "value": 12.772,
+      "value": 0.487,
       "cells_used": 56
     },
     {
       "date": "2025-12-08",
-      "value": 13.622,
+      "value": 22.633,
       "cells_used": 56
     },
     {
       "date": "2025-12-09",
-      "value": 0.0,
+      "value": 0.618,
       "cells_used": 56
     },
     {
       "date": "2025-12-10",
-      "value": 0.0,
+      "value": 0.002,
       "cells_used": 56
     },
     {
@@ -9044,27 +9044,27 @@
     },
     {
       "date": "2025-12-12",
-      "value": 33.975,
+      "value": 26.519,
       "cells_used": 56
     },
     {
       "date": "2025-12-13",
-      "value": 0.0,
+      "value": 0.019,
       "cells_used": 56
     },
     {
       "date": "2025-12-14",
-      "value": 0.0,
+      "value": 1.498,
       "cells_used": 56
     },
     {
       "date": "2025-12-15",
-      "value": 8.721,
+      "value": 3.739,
       "cells_used": 56
     },
     {
       "date": "2025-12-16",
-      "value": 0.12,
+      "value": 0.863,
       "cells_used": 56
     },
     {
@@ -9074,7 +9074,7 @@
     },
     {
       "date": "2025-12-18",
-      "value": 0.0,
+      "value": 0.196,
       "cells_used": 56
     },
     {
@@ -9084,77 +9084,77 @@
     },
     {
       "date": "2025-12-20",
-      "value": 0.0,
+      "value": 0.328,
       "cells_used": 56
     },
     {
       "date": "2025-12-21",
-      "value": 12.301,
+      "value": 2.481,
       "cells_used": 56
     },
     {
       "date": "2025-12-22",
-      "value": 15.796,
+      "value": 6.682,
       "cells_used": 56
     },
     {
       "date": "2025-12-23",
-      "value": 16.494,
+      "value": 36.026,
       "cells_used": 56
     },
     {
       "date": "2025-12-24",
-      "value": 8.788,
+      "value": 5.253,
       "cells_used": 56
     },
     {
       "date": "2025-12-25",
-      "value": 0.0,
+      "value": 3.36,
       "cells_used": 56
     },
     {
       "date": "2025-12-26",
-      "value": 12.895,
+      "value": 1.407,
       "cells_used": 56
     },
     {
       "date": "2025-12-27",
-      "value": 0.0,
+      "value": 0.48,
       "cells_used": 56
     },
     {
       "date": "2025-12-28",
-      "value": 4.314,
+      "value": 0.424,
       "cells_used": 56
     },
     {
       "date": "2025-12-29",
-      "value": 14.19,
+      "value": 11.553,
       "cells_used": 56
     },
     {
       "date": "2025-12-30",
-      "value": 14.649,
+      "value": 13.531,
       "cells_used": 56
     },
     {
       "date": "2025-12-31",
-      "value": 3.621,
+      "value": 8.996,
       "cells_used": 56
     },
     {
       "date": "2026-01-01",
-      "value": 2.589,
+      "value": 1.753,
       "cells_used": 56
     },
     {
       "date": "2026-01-02",
-      "value": 1.609,
+      "value": 0.9,
       "cells_used": 56
     },
     {
       "date": "2026-01-03",
-      "value": 0.0,
+      "value": 0.044,
       "cells_used": 56
     },
     {
@@ -9169,27 +9169,27 @@
     },
     {
       "date": "2026-01-06",
-      "value": 0.0,
+      "value": 0.095,
       "cells_used": 56
     },
     {
       "date": "2026-01-07",
-      "value": 0.0,
+      "value": 0.008,
       "cells_used": 56
     },
     {
       "date": "2026-01-08",
-      "value": 0.965,
+      "value": 0.157,
       "cells_used": 56
     },
     {
       "date": "2026-01-09",
-      "value": 13.793,
+      "value": 8.084,
       "cells_used": 56
     },
     {
       "date": "2026-01-10",
-      "value": 22.238,
+      "value": 32.055,
       "cells_used": 56
     },
     {
@@ -9219,22 +9219,22 @@
     },
     {
       "date": "2026-01-16",
-      "value": 6.555,
+      "value": 3.984,
       "cells_used": 56
     },
     {
       "date": "2026-01-17",
-      "value": 0.0,
+      "value": 0.247,
       "cells_used": 56
     },
     {
       "date": "2026-01-18",
-      "value": 6.879,
+      "value": 13.399,
       "cells_used": 56
     },
     {
       "date": "2026-01-19",
-      "value": 3.409,
+      "value": 0.001,
       "cells_used": 56
     },
     {
@@ -9269,27 +9269,27 @@
     },
     {
       "date": "2026-01-26",
-      "value": 1.704,
+      "value": 0.282,
       "cells_used": 56
     },
     {
       "date": "2026-01-27",
-      "value": 3.387,
+      "value": 9.976,
       "cells_used": 56
     },
     {
       "date": "2026-01-28",
-      "value": 15.008,
+      "value": 10.439,
       "cells_used": 56
     },
     {
       "date": "2026-01-29",
-      "value": 0.0,
+      "value": 2.993,
       "cells_used": 56
     },
     {
       "date": "2026-01-30",
-      "value": 0.0,
+      "value": 0.245,
       "cells_used": 56
     },
     {
@@ -9299,27 +9299,27 @@
     },
     {
       "date": "2026-02-01",
-      "value": 0.251,
+      "value": 0.076,
       "cells_used": 56
     },
     {
       "date": "2026-02-02",
-      "value": 0.0,
+      "value": 0.395,
       "cells_used": 56
     },
     {
       "date": "2026-02-03",
-      "value": 0.0,
+      "value": 0.597,
       "cells_used": 56
     },
     {
       "date": "2026-02-04",
-      "value": 0.0,
+      "value": 0.899,
       "cells_used": 56
     },
     {
       "date": "2026-02-05",
-      "value": 0.0,
+      "value": 0.013,
       "cells_used": 56
     },
     {
@@ -9329,57 +9329,57 @@
     },
     {
       "date": "2026-02-07",
-      "value": 0.0,
+      "value": 0.193,
       "cells_used": 56
     },
     {
       "date": "2026-02-08",
-      "value": 0.0,
+      "value": 1.03,
       "cells_used": 56
     },
     {
       "date": "2026-02-09",
-      "value": 0.0,
+      "value": 0.015,
       "cells_used": 56
     },
     {
       "date": "2026-02-10",
-      "value": 3.277,
+      "value": 0.233,
       "cells_used": 56
     },
     {
       "date": "2026-02-11",
-      "value": 0.0,
+      "value": 0.058,
       "cells_used": 56
     },
     {
       "date": "2026-02-12",
-      "value": 0.0,
+      "value": 0.006,
       "cells_used": 56
     },
     {
       "date": "2026-02-13",
-      "value": 19.261,
+      "value": 4.282,
       "cells_used": 56
     },
     {
       "date": "2026-02-14",
-      "value": 1.636,
+      "value": 10.324,
       "cells_used": 56
     },
     {
       "date": "2026-02-15",
-      "value": 0.0,
+      "value": 0.451,
       "cells_used": 56
     },
     {
       "date": "2026-02-16",
-      "value": 0.0,
+      "value": 0.331,
       "cells_used": 56
     },
     {
       "date": "2026-02-17",
-      "value": 0.0,
+      "value": 0.081,
       "cells_used": 56
     },
     {
@@ -9389,112 +9389,112 @@
     },
     {
       "date": "2026-02-19",
-      "value": 0.0,
+      "value": 0.456,
       "cells_used": 56
     },
     {
       "date": "2026-02-20",
-      "value": 6.738,
+      "value": 9.176,
       "cells_used": 56
     },
     {
       "date": "2026-02-21",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2026-02-22",
-      "value": 0.0,
+      "value": 5.887,
       "cells_used": 56
     },
     {
       "date": "2026-02-23",
-      "value": 3.031,
+      "value": 12.27,
       "cells_used": 56
     },
     {
       "date": "2026-02-24",
-      "value": 16.519,
+      "value": 5.857,
       "cells_used": 56
     },
     {
       "date": "2026-02-25",
-      "value": 4.654,
+      "value": 0.108,
       "cells_used": 56
     },
     {
       "date": "2026-02-26",
-      "value": 0.0,
+      "value": 0.108,
       "cells_used": 56
     },
     {
       "date": "2026-02-27",
-      "value": 0.0,
+      "value": 0.108,
       "cells_used": 56
     },
     {
       "date": "2026-02-28",
-      "value": 0.0,
+      "value": 0.114,
       "cells_used": 56
     },
     {
       "date": "2026-03-01",
-      "value": 0.0,
+      "value": 0.639,
       "cells_used": 56
     },
     {
       "date": "2026-03-02",
-      "value": 0.0,
+      "value": 0.722,
       "cells_used": 56
     },
     {
       "date": "2026-03-03",
-      "value": 6.542,
+      "value": 3.686,
       "cells_used": 56
     },
     {
       "date": "2026-03-04",
-      "value": 13.032,
+      "value": 12.83,
       "cells_used": 56
     },
     {
       "date": "2026-03-05",
-      "value": 2.351,
+      "value": 2.426,
       "cells_used": 56
     },
     {
       "date": "2026-03-06",
-      "value": 6.999,
+      "value": 0.737,
       "cells_used": 56
     },
     {
       "date": "2026-03-07",
-      "value": 2.181,
+      "value": 1.121,
       "cells_used": 56
     },
     {
       "date": "2026-03-08",
-      "value": 5.956,
+      "value": 5.119,
       "cells_used": 56
     },
     {
       "date": "2026-03-09",
-      "value": 18.076,
+      "value": 12.044,
       "cells_used": 56
     },
     {
       "date": "2026-03-10",
-      "value": 0.0,
+      "value": 0.473,
       "cells_used": 56
     },
     {
       "date": "2026-03-11",
-      "value": 2.163,
+      "value": 7.435,
       "cells_used": 56
     },
     {
       "date": "2026-03-12",
-      "value": 0.0,
+      "value": 1.92,
       "cells_used": 56
     },
     {
@@ -9509,72 +9509,72 @@
     },
     {
       "date": "2026-03-15",
-      "value": 15.112,
+      "value": 4.503,
       "cells_used": 56
     },
     {
       "date": "2026-03-16",
-      "value": 56.596,
+      "value": 57.577,
       "cells_used": 56
     },
     {
       "date": "2026-03-17",
-      "value": 24.218,
+      "value": 32.454,
       "cells_used": 56
     },
     {
       "date": "2026-03-18",
-      "value": 0.0,
+      "value": 28.144,
       "cells_used": 56
     },
     {
       "date": "2026-03-19",
-      "value": 0.0,
+      "value": 0.764,
       "cells_used": 56
     },
     {
       "date": "2026-03-20",
-      "value": 0.0,
+      "value": 0.321,
       "cells_used": 56
     },
     {
       "date": "2026-03-21",
-      "value": 0.0,
+      "value": 0.287,
       "cells_used": 56
     },
     {
       "date": "2026-03-22",
-      "value": 18.179,
+      "value": 10.647,
       "cells_used": 56
     },
     {
       "date": "2026-03-23",
-      "value": 4.079,
+      "value": 3.648,
       "cells_used": 56
     },
     {
       "date": "2026-03-24",
-      "value": 11.85,
+      "value": 9.221,
       "cells_used": 56
     },
     {
       "date": "2026-03-25",
-      "value": 0.0,
+      "value": 0.101,
       "cells_used": 56
     },
     {
       "date": "2026-03-26",
-      "value": 10.114,
+      "value": 2.009,
       "cells_used": 56
     },
     {
       "date": "2026-03-27",
-      "value": 0.0,
+      "value": 1.474,
       "cells_used": 56
     },
     {
       "date": "2026-03-28",
-      "value": 0.0,
+      "value": 0.377,
       "cells_used": 56
     },
     {
@@ -9589,32 +9589,337 @@
     },
     {
       "date": "2026-03-31",
+      "value": 0.015,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-01",
+      "value": 5.912,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-02",
+      "value": 2.526,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-03",
+      "value": 0.173,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-04",
+      "value": 0.162,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-05",
+      "value": 4.937,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-06",
+      "value": 0.135,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-07",
+      "value": 19.638,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-08",
+      "value": 0.616,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-09",
+      "value": 0.252,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-10",
+      "value": 0.022,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-11",
+      "value": 4.326,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-12",
+      "value": 81.858,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-13",
+      "value": 14.891,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-14",
+      "value": 0.175,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-15",
+      "value": 43.407,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-16",
+      "value": 0.077,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-17",
+      "value": 0.037,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-18",
       "value": 0.0,
       "cells_used": 56
     },
     {
+      "date": "2026-04-19",
+      "value": 0.424,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-20",
+      "value": 46.006,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-21",
+      "value": 30.355,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-22",
+      "value": 1.09,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-23",
+      "value": 0.572,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-24",
+      "value": 0.642,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-25",
+      "value": 5.684,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-26",
+      "value": 1.911,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-27",
+      "value": 0.81,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-28",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-29",
+      "value": 0.062,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-04-30",
+      "value": 0.008,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-01",
+      "value": 0.071,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-02",
+      "value": 16.99,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-03",
+      "value": 1.613,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-04",
+      "value": 0.077,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-05",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-06",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-07",
+      "value": 14.777,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-08",
+      "value": 14.744,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-09",
+      "value": 0.001,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-10",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-11",
+      "value": 0.011,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-12",
+      "value": 0.005,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-13",
+      "value": 0.005,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-14",
+      "value": 0.005,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-15",
+      "value": 0.084,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-16",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-17",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-18",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-19",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-20",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-21",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-22",
+      "value": 0.002,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-23",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-24",
+      "value": 0.063,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-25",
+      "value": 0.178,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-26",
+      "value": 0.06,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-27",
+      "value": 0.006,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-28",
+      "value": 0.065,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-29",
+      "value": 43.486,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-30",
+      "value": 1.367,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-05-31",
+      "value": 0.182,
+      "cells_used": 56
+    },
+    {
       "date": "2026-06-01",
-      "value": 0.783,
+      "value": 0.47,
       "cells_used": 56
     },
     {
       "date": "2026-06-02",
-      "value": 0.033,
+      "value": 0.011,
       "cells_used": 56
     },
     {
       "date": "2026-06-03",
-      "value": 0.033,
+      "value": 0.011,
       "cells_used": 56
     },
     {
       "date": "2026-06-04",
-      "value": 0.033,
+      "value": 0.011,
       "cells_used": 56
     },
     {
       "date": "2026-06-05",
-      "value": 4.026,
+      "value": 0.011,
       "cells_used": 56
     },
     {
@@ -9629,47 +9934,47 @@
     },
     {
       "date": "2026-06-08",
-      "value": 0.892,
+      "value": 5.269,
       "cells_used": 56
     },
     {
       "date": "2026-06-09",
-      "value": 0.155,
+      "value": 1.996,
       "cells_used": 56
     },
     {
       "date": "2026-06-10",
-      "value": 21.454,
+      "value": 16.348,
       "cells_used": 56
     },
     {
       "date": "2026-06-11",
-      "value": 0.0,
+      "value": 14.249,
       "cells_used": 56
     },
     {
       "date": "2026-06-12",
-      "value": 0.0,
+      "value": 0.084,
       "cells_used": 56
     },
     {
       "date": "2026-06-13",
-      "value": 0.0,
+      "value": 0.286,
       "cells_used": 56
     },
     {
       "date": "2026-06-14",
-      "value": 0.0,
+      "value": 0.17,
       "cells_used": 56
     },
     {
       "date": "2026-06-15",
-      "value": 0.0,
+      "value": 0.01,
       "cells_used": 56
     },
     {
       "date": "2026-06-16",
-      "value": 0.0,
+      "value": 0.012,
       "cells_used": 56
     },
     {
@@ -9679,17 +9984,17 @@
     },
     {
       "date": "2026-06-18",
-      "value": 27.294,
+      "value": 0.0,
       "cells_used": 56
     },
     {
       "date": "2026-06-19",
-      "value": 47.045,
+      "value": 64.478,
       "cells_used": 56
     },
     {
       "date": "2026-06-20",
-      "value": 0.0,
+      "value": 0.206,
       "cells_used": 56
     },
     {
@@ -9699,7 +10004,7 @@
     },
     {
       "date": "2026-06-22",
-      "value": 0.0,
+      "value": 7.682,
       "cells_used": 56
     },
     {
@@ -9724,36 +10029,796 @@
     },
     {
       "date": "2026-06-27",
-      "value": 0.0,
+      "value": 0.042,
       "cells_used": 56
     },
     {
       "date": "2026-06-28",
-      "value": 0.694,
+      "value": 0.082,
       "cells_used": 56
     },
     {
       "date": "2026-06-29",
-      "value": 0.0,
+      "value": 0.001,
       "cells_used": 56
     },
     {
       "date": "2026-06-30",
+      "value": 0.006,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-01",
+      "value": 0.246,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-02",
+      "value": 1.246,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-03",
+      "value": 0.001,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-04",
       "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-05",
+      "value": 0.007,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-06",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-07",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-08",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-09",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-10",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-11",
+      "value": 0.011,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-12",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-13",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-14",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-15",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-16",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-17",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-18",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-19",
+      "value": 0.002,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-20",
+      "value": 0.015,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-21",
+      "value": 5.237,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-22",
+      "value": 13.545,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-23",
+      "value": 0.037,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-24",
+      "value": 0.376,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-25",
+      "value": 0.079,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-26",
+      "value": 0.057,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-27",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-28",
+      "value": 0.012,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-29",
+      "value": 1.596,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-30",
+      "value": 0.054,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-07-31",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-01",
+      "value": 11.772,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-02",
+      "value": 0.002,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-03",
+      "value": 5.46,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-04",
+      "value": 17.547,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-05",
+      "value": 1.351,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-06",
+      "value": 3.753,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-07",
+      "value": 1.806,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-08",
+      "value": 1.73,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-09",
+      "value": 0.719,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-10",
+      "value": 0.55,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-11",
+      "value": 2.029,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-12",
+      "value": 1.075,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-13",
+      "value": 0.369,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-14",
+      "value": 0.083,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-15",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-16",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-17",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-18",
+      "value": 1.038,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-19",
+      "value": 19.607,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-20",
+      "value": 20.514,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-21",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-22",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-23",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-24",
+      "value": 1.235,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-25",
+      "value": 0.557,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-26",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-27",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-28",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-29",
+      "value": 0.014,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-30",
+      "value": 0.291,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-08-31",
+      "value": 7.43,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-01",
+      "value": 1.168,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-02",
+      "value": 0.001,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-03",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-04",
+      "value": 1.853,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-05",
+      "value": 0.295,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-06",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-07",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-08",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-09",
+      "value": 1.717,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-10",
+      "value": 1.336,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-11",
+      "value": 4.753,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-12",
+      "value": 0.043,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-13",
+      "value": 0.27,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-14",
+      "value": 0.005,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-15",
+      "value": 0.001,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-16",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-17",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-18",
+      "value": 5.622,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-19",
+      "value": 40.032,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-20",
+      "value": 0.116,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-21",
+      "value": 0.098,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-22",
+      "value": 2.229,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-23",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-24",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-25",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-26",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-27",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-28",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-29",
+      "value": 4.093,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-09-30",
+      "value": 8.409,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-01",
+      "value": 0.104,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-02",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-03",
+      "value": 22.104,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-04",
+      "value": 15.082,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-05",
+      "value": 18.035,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-06",
+      "value": 0.643,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-07",
+      "value": 0.371,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-08",
+      "value": 3.473,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-09",
+      "value": 37.391,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-10",
+      "value": 10.322,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-11",
+      "value": 14.822,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-12",
+      "value": 6.282,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-13",
+      "value": 2.217,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-14",
+      "value": 4.488,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-15",
+      "value": 1.05,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-16",
+      "value": 0.267,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-17",
+      "value": 0.075,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-18",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-19",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-20",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-21",
+      "value": 4.045,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-22",
+      "value": 1.767,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-23",
+      "value": 0.004,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-24",
+      "value": 5.881,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-25",
+      "value": 0.402,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-26",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-27",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-28",
+      "value": 0.004,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-29",
+      "value": 0.33,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-30",
+      "value": 0.062,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-10-31",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-01",
+      "value": 6.97,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-02",
+      "value": 15.752,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-03",
+      "value": 0.743,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-04",
+      "value": 1.576,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-05",
+      "value": 10.513,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-06",
+      "value": 0.003,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-07",
+      "value": 0.572,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-08",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-09",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-10",
+      "value": 0.001,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-11",
+      "value": 7.897,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-12",
+      "value": 2.457,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-13",
+      "value": 0.021,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-14",
+      "value": 2.866,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-15",
+      "value": 3.262,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-16",
+      "value": 0.564,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-17",
+      "value": 13.087,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-18",
+      "value": 11.054,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-19",
+      "value": 4.093,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-20",
+      "value": 34.133,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-21",
+      "value": 12.733,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-22",
+      "value": 24.461,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-23",
+      "value": 2.18,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-24",
+      "value": 4.511,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-25",
+      "value": 8.512,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-26",
+      "value": 1.007,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-27",
+      "value": 12.886,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-28",
+      "value": 0.293,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-29",
+      "value": 0.011,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-11-30",
+      "value": 0.033,
       "cells_used": 56
     }
   ],
-  "gaps": [
-    {
-      "from": "2026-04-01",
-      "to": "2026-05-31"
-    }
-  ],
+  "gaps": [],
   "limitations": [
     "Media simple de las celdas CHIRPS de ~5 km (0,05°) cuyo centro cae en el área: no es lluvia puntual.",
-    "CHIRPS diario no es un producto diario independiente: reparte el total quincenal (pentada) con CFSv2; los extremos diarios y las rachas de días húmedos pueden ser artefactos del método.",
     "La fecha es el día UTC de la fuente, sin desplazar a hora local de Paraguay.",
-    "Versión final: llega ~3 semanas después del fin de cada mes; los días que la fuente no publica quedan como huecos, no se interpolan.",
-    "CHIRPS v2.0 se retira tras diciembre de 2026 (la fuente recomienda migrar a CHIRPS v3)."
+    "Versión final (v3.0): llega ~2 semanas después del fin de cada mes; los días que la fuente no publica quedan como huecos, no se interpolan.",
+    "CHIRPS v3 y v2.0 difieren (más estaciones, corrección de subcaptura, otro reparto diario): no se mezclan versiones en una misma serie.",
+    "CHIRPS diario no es un producto diario independiente: reparte el total de cada pentada (5 días) de CHIRPS con la lluvia diaria de ERA5 (variante rnl); los extremos diarios y las rachas de días húmedos pueden ser artefactos del método (si ERA5 da cero en la pentada, el total se reparte parejo)."
   ]
 }

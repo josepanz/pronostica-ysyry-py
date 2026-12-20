@@ -71,9 +71,54 @@ def test_migrations_are_well_named_and_ordered():
 
 
 def test_migration_enables_rls_on_every_table():
-    sql = (db.MIGRATIONS_DIR / "0001_init.sql").read_text("utf-8")
+    sql = "\n".join(f.read_text("utf-8") for _, f in db.list_migrations())
     for spec in db.TABLES:
         assert f"'{spec.name}'" in sql  # incluida en el bucle de RLS/GRANT SELECT
+
+
+def test_migration_0002_function_is_invoker_and_not_public():
+    sql = (db.MIGRATIONS_DIR / "0002_rain_hydro_models.sql").read_text("utf-8")
+    assert "SECURITY INVOKER" in sql and "STABLE" in sql and "SECURITY DEFINER" not in sql
+    assert "REVOKE ALL ON FUNCTION nearest_water" in sql and "GRANT EXECUTE ON FUNCTION nearest_water" in sql
+    assert "USING gist (geom)" in sql
+
+
+def test_rain_rows_cover_final_and_prelim_files():
+    rows = db.build_rows(Paths())
+    want = sum(
+        len(json.loads(f.read_text("utf-8"))["observations"]) for f in sorted(PUBLISHED.glob("rain/*.json"))
+    )
+    assert len(rows["rain_observation"]) == want > 0
+    assert {r[0] for r in rows["rain_observation"]} == {r[0] for r in rows["rain_area"]}
+    versions = {r[4] for r in rows["rain_observation"]}
+    assert len(versions) == len(list(PUBLISHED.glob("rain/*.json")))  # una dataset_version por archivo
+
+
+def test_hydro_layers_and_features_match_manifests():
+    rows = db.build_rows(Paths())
+    manifests = [json.loads(f.read_text("utf-8")) for f in sorted(PUBLISHED.glob("hydro/*.manifest.json"))]
+    assert [r[0] for r in rows["hydro_layer"]] == [m["layer_id"] for m in manifests]
+    assert len(rows["water_feature"]) == sum(m["feature_count"] for m in manifests)
+    ids = [r[:2] for r in rows["water_feature"]]
+    assert len(ids) == len(set(ids))
+    geom = json.loads(rows["water_feature"][0][4])
+    assert geom["type"] in {"Polygon", "LineString", "MultiLineString", "MultiPolygon"}
+
+
+def test_evaluation_rows_flatten_metrics():
+    rows = db.build_rows(Paths())
+    evals = [json.loads(f.read_text("utf-8")) for f in sorted(PUBLISHED.glob("evaluation/*.json"))]
+    assert len(rows["model_evaluation"]) == len(evals)
+    assert len(rows["model_metric"]) == sum(len(e["metrics"]) for e in evals)
+    assert json.loads(rows["model_evaluation"][0][2])["station_id"] == rows["model_evaluation"][0][0]
+
+
+def test_hydro_layer_with_modified_geojson_is_rejected(tmp_path):
+    shutil.copytree(PUBLISHED, tmp_path / "data" / "published" / "v1")
+    g = tmp_path / "data" / "published" / "v1" / "hydro" / "osm-py-rivers.geojson"
+    g.write_bytes(g.read_bytes() + b" ")
+    with pytest.raises(db.DbSyncError, match="sha256"):
+        db.build_rows(Paths(tmp_path))
 
 
 # ------------------------------------------------------------------ integración

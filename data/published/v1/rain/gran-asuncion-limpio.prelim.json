@@ -1,0 +1,100 @@
+{
+  "area_id": "gran-asuncion-limpio",
+  "source_id": "chirps",
+  "dataset_version": "CHIRPS v3.0 PRELIMINAR (sat, IMERG), global daily, 0.05° (GeoTIFF) — será reemplazado por el final",
+  "unit": "mm",
+  "aggregation": "areal_mean",
+  "time_resolution": "P1D",
+  "bbox": [
+    -57.75,
+    -25.4,
+    -57.35,
+    -25.05
+  ],
+  "observations": [
+    {
+      "date": "2026-12-01",
+      "value": 11.471,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-12-02",
+      "value": 50.199,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-12-03",
+      "value": 0.202,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-12-04",
+      "value": 0.351,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-12-05",
+      "value": 0.001,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-12-06",
+      "value": 2.606,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-12-07",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-12-08",
+      "value": 25.536,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-12-09",
+      "value": 1.833,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-12-10",
+      "value": 47.507,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-12-11",
+      "value": 64.156,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-12-12",
+      "value": 36.521,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-12-13",
+      "value": 0.0,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-12-14",
+      "value": 40.381,
+      "cells_used": 56
+    },
+    {
+      "date": "2026-12-15",
+      "value": 0.331,
+      "cells_used": 56
+    }
+  ],
+  "gaps": [],
+  "limitations": [
+    "Media simple de las celdas CHIRPS de ~5 km (0,05°) cuyo centro cae en el área: no es lluvia puntual.",
+    "La fecha es el día UTC de la fuente, sin desplazar a hora local de Paraguay.",
+    "Versión final (v3.0): llega ~2 semanas después del fin de cada mes; los días que la fuente no publica quedan como huecos, no se interpolan.",
+    "CHIRPS v3 y v2.0 difieren (más estaciones, corrección de subcaptura, otro reparto diario): no se mezclan versiones en una misma serie.",
+    "PRELIMINAR: usa estaciones sin el control de calidad del producto final y se reemplaza por el final cuando éste se publica; los valores pueden cambiar.",
+    "CHIRPS diario no es independiente: reparte el total de la pentada con IMERG Late V07 (variante sat), distinta del reparto con ERA5 (rnl) de la serie final; no es comparable día a día con ella."
+  ]
+}

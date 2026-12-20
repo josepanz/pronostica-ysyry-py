@@ -181,22 +181,22 @@
     {
       "id": "chirps",
       "organization": "Climate Hazards Center (CHC), UC Santa Barbara, con USGS",
-      "name": "CHIRPS v2.0 – precipitación diaria final, 0,05° (~5 km)",
-      "url": "https://data.chc.ucsb.edu/products/CHIRPS/v2.0/global_daily/cogs/p05/",
-      "terms_url": "https://www.chc.ucsb.edu/data/chirps",
-      "license": "Dominio público (CC0; la página oficial dice «CHIRPS data is in the public domain as registered with Creative Commons»). Se pide citar el dataset",
-      "attribution": "Funk, C., Peterson, P., Landsfeld, M., Pedreros, D., Verdin, J., Shukla, S., Husak, G., Rowland, J., Harrison, L., Hoell, A., & Michaelsen, J. (2015). The climate hazards infrared precipitation with stations (CHIRPS): a new environmental record for monitoring extremes. Scientific Data, 2, 150066. https://doi.org/10.1038/sdata.2015.66",
+      "name": "CHIRPS v3.0 – precipitación diaria final (rnl, ERA5) y preliminar (sat, IMERG), 0,05° (~5 km)",
+      "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/",
+      "terms_url": "https://www.chc.ucsb.edu/data/chirps3",
+      "license": "Dominio público (CC0) y Creative Commons Attribution 4.0 según la página oficial de CHIRPS3; se pide citar el dataset",
+      "attribution": "Funk, C., Peterson, P., Harrison, L., Saldivar, R., Landsfeld, M., Pedreros, D., Shukla, S., Fink, A. H., Davenport, F., Peterson, S., Turner, W., Sonnier, A., Budde, M., Tabor, K., Verdin, J., Hauzaree, N. D., Naim, M., Alaso, D., & Husak, G. (2026). The Climate Hazards Center Infrared Precipitation with Stations, Version 3. Scientific Data, 13, 718. https://doi.org/10.1038/s41597-026-07096-4 — Datos: CHIRPS3 Data Repository, https://doi.org/10.15780/G2JQ0P (2025)",
       "variables": [
         "precipitacion_diaria_areal"
       ],
       "status": "active",
-      "ingestion_method": "Manual e incremental (python -m pronostica_pipelines ingest chirps): lectura por ventana (HTTP range) del COG diario de cada día listado por la fuente, media areal del bbox del área; ~50 KB por día",
+      "ingestion_method": "Manual e incremental (python -m pronostica_pipelines ingest chirps): lectura por ventana (HTTP range) de las franjas del GeoTIFF diario (global, 7200x2400, LZW por filas; no es COG) de cada día listado por la fuente, media areal del bbox del área; ~100 KB por día. Serie principal daily/final/rnl; daily/prelim/sat solo para los días posteriores al último final, en archivo aparte",
       "last_verified_at": "2026-12-20T00:00:00Z",
       "limitations": [
-        "CHIRPS diario no es independiente - reparte el total quincenal (pentada) con CFSv2; extremos diarios y rachas húmedas pueden ser artefactos del método.",
+        "CHIRPS diario no es independiente - reparte el total de cada pentada (5 días) con ERA5 (final, rnl) o IMERG (preliminar, sat); extremos diarios y rachas húmedas pueden ser artefactos del método.",
         "La fecha es el día UTC de la fuente; no se desplaza a hora local.",
-        "Versión final con latencia de ~3 semanas tras fin de mes; en el directorio 2026 faltan días (p. ej. abril y mayo) y no se interpolan.",
-        "CHIRPS v2.0 se retira tras diciembre de 2026; la fuente recomienda CHIRPS v3 (migración pendiente).",
+        "Versión final con latencia de ~2 semanas tras fin de mes; el preliminar llega ~2 días después de cada pentada y se reemplaza por el final.",
+        "CHIRPS v3 y v2.0 difieren (más estaciones, corrección de subcaptura, otro reparto diario); no se mezclan versiones en una serie.",
         "Celdas de ~5 km, media areal del bbox piloto; no es lluvia puntual."
       ]
     },
@@ -221,5 +221,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-20T19:08:15Z"
+  "generated_at": "2026-12-20T20:12:11Z"
 }

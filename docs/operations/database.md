@@ -19,6 +19,23 @@ GitHub Actions (cron) ─ ingest ─► data/published/v1 ─► (commit) ─►
 `station_latest`. RLS activo en todas; `anon` y `authenticated` solo tienen `SELECT`. Las tablas y columnas
 clave llevan `COMMENT` en español (PostgREST los publica en el OpenAPI).
 
+`db/migrations/0002_rain_hydro_models.sql` (S8) agrega:
+
+| Tabla / función | Contenido |
+|---|---|
+| `rain_area` | `id`, `bbox geometry(Polygon,4326)` de cada área con lluvia areal. |
+| `rain_observation` | PK `(area_id, observed_on, dataset_version)`; `value_mm`, `cells_used`. La serie final y la **preliminar** (`rain/*.prelim.json`) conviven: `dataset_version` dice cuál es cuál. |
+| `hydro_layer` | Manifest de cada capa OSM (`osm-pilot`, `osm-py-rivers`): consulta exacta, licencia, atribución, `bbox`, `files` (sha256). |
+| `water_feature` | PK `(layer_id, id)`; `kind`, `name`, `geom geometry(Geometry,4326)`. Índices GiST sobre `geom` y sobre `geom::geography`. ~12,4 mil elementos. |
+| `model_evaluation` | PK `(station_id, generated_at)`; `payload jsonb` = evaluación retrospectiva completa (NO es un pronóstico operativo). |
+| `model_metric` | Métricas en filas planas (PK `station_id, generated_at, period, model, horizon, subset`): `mae`, `rmse`, `bias`, `mase`, `n`, `coverage_p10_p90`. |
+| `nearest_water(lat, lon, max_km default 20)` | `STABLE`, `SECURITY INVOKER`; los 3 elementos de agua más cercanos con `distance_m` (geography). `/rpc/nearest_water`; `EXECUTE` solo para `anon`/`authenticated`. |
+
+Mismo patrón de seguridad que 0001 (RLS, `REVOKE ALL` + `GRANT SELECT` + policy). `db sync` carga estas tablas
+en la misma transacción y valida cada archivo contra su contrato; para las capas hidrográficas además verifica
+el `sha256` y el `feature_count` del manifest. Es una distancia a geometrías OSM simplificadas: referencial, no
+es un estudio de riesgo de inundación.
+
 Migraciones: SQL plano aplicado por el propio loader (`schema_migrations` con checksum; una migración ya
 aplicada no puede editarse: se crea la siguiente). Se evitó Alembic: no hay modelos ORM que autogenerar y un
 único runner sirve igual para Supabase y Compose.
@@ -59,6 +76,24 @@ curl "$API/station_latest" -H "apikey: $K" -H "Authorization: Bearer $K"
 curl "$API/hydro_observation?station_id=eq.dmh-2000086218&order=observed_on.desc&limit=30" -H "apikey: $K" -H "Authorization: Bearer $K"
 curl "$API/hydro_observation?station_id=eq.dmh-2000086218&observed_on=gte.2023-01-01&observed_on=lte.2023-12-31" -H "apikey: $K" -H "Authorization: Bearer $K" -H "Accept: text/csv"
 ```
+
+Lluvia, hidrografía y modelos (S8), con la clave publicable de la instancia pública:
+
+```bash
+API=https://ibhbmoyoxkiepzmtvqwz.supabase.co/rest/v1; K=sb_publishable_U_wIAEqJVoLvxueI-GVX0g_MaILOGe5
+# lluvia areal diaria (mm); dataset_version distingue final y PRELIMINAR
+curl "$API/rain_observation?area_id=eq.gran-asuncion-limpio&order=observed_on.desc&limit=10" -H "apikey: $K"
+# capas hidrográficas y elementos de agua
+curl "$API/hydro_layer?select=layer_id,feature_count,license" -H "apikey: $K"
+curl "$API/water_feature?layer_id=eq.osm-py-rivers&select=id,kind,name&limit=5" -H "apikey: $K"
+# 3 elementos de agua más cercanos a un punto (Asunción), con distancia en metros
+curl "$API/rpc/nearest_water?lat=-25.17&lon=-57.49" -H "apikey: $K"
+curl "$API/rpc/nearest_water?lat=-25.17&lon=-57.49&max_km=5" -H "apikey: $K"
+# evaluación retrospectiva (métricas planas) de una estación
+curl "$API/model_metric?station_id=eq.dmh-2000086218&period=eq.test&subset=eq.all&horizon=eq.1&select=model,mae,rmse,mase" -H "apikey: $K"
+```
+
+Las funciones `rpc` se invocan con GET (son `STABLE`) o POST; escribir en las tablas (POST/PATCH/DELETE) devuelve 401.
 
 `location` se devuelve como GeoJSON; `lat`/`lon` son columnas derivadas. Una consulta por una fecha sin dato
 (p. ej. 1983 en Asunción: no hay serie diaria) devuelve `[]`, no un error. Escribir (POST/PATCH/DELETE) devuelve 401.
