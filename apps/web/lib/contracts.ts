@@ -150,6 +150,21 @@ export interface DemManifest {
   warnings: string[];
 }
 
+export interface HydroManifest {
+  layer_id: string;
+  source_id: string;
+  extracted_at: string;
+  query: string;
+  license: string;
+  attribution: string;
+  feature_count: number;
+  /** Piloto: área cubierta por la consulta; nacional: extensión de las geometrías. */
+  bbox: [number, number, number, number];
+  simplification_m: number;
+  files: { path: string; sha256: string; bytes: number }[];
+  limitations: string[];
+}
+
 export interface AnnualExtremeYear {
   year: number;
   max: number;

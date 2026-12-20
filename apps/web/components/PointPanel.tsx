@@ -1,7 +1,10 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import type { DemManifest, Station } from '@/lib/contracts';
+import type { DemManifest, HydroManifest, Station } from '@/lib/contracts';
 import { findDemFile, sampleDem, type DemSample, type RasterReader } from '@/lib/geo/dem';
+import { HYDRO_KIND_LABEL, nearestWater, type NearestWater } from '@/lib/geo/hydro';
+import { loadHydroCollection } from '@/lib/geo/hydroData';
+import { bboxContains } from '@/lib/geo/dem';
 import { openDemReader } from '@/lib/geo/demReader';
 import { formatDistance } from '@/lib/geo/haversine';
 import type { LatLon } from '@/lib/location/parse';
@@ -15,10 +18,54 @@ type DemState =
   | { status: 'error'; message: string }
   | { status: 'done'; sample: DemSample };
 
+type HydroState =
+  | { status: 'idle' | 'loading' | 'unavailable' }
+  | { status: 'error'; message: string }
+  | { status: 'done'; scope: 'pilot' | 'country'; nearest: NearestWater | null; attribution: string };
+
 const readers = new Map<string, Promise<RasterReader>>();
 
-export function PointPanel({ point, stations, manifest }: { point: LatLon | null; stations: Station[]; manifest: DemManifest | null }) {
+interface HydroLayers {
+  pilot: HydroManifest | null;
+  country: HydroManifest | null;
+}
+
+export function PointPanel({
+  point,
+  stations,
+  manifest,
+  hydro,
+}: {
+  point: LatLon | null;
+  stations: Station[];
+  manifest: DemManifest | null;
+  hydro: HydroLayers;
+}) {
   const [dem, setDem] = useState<DemState>({ status: 'idle' });
+  const [water, setWater] = useState<HydroState>({ status: 'idle' });
+
+  useEffect(() => {
+    if (!point) return;
+    const inPilot = hydro.pilot !== null && bboxContains(hydro.pilot.bbox, point.lat, point.lon);
+    const layer = inPilot ? hydro.pilot : hydro.country;
+    let alive = true;
+    void (async () => {
+      if (!layer) return alive && setWater({ status: 'unavailable' });
+      setWater({ status: 'loading' });
+      const fc = await loadHydroCollection(layer);
+      if (!alive) return;
+      setWater({
+        status: 'done',
+        scope: inPilot ? 'pilot' : 'country',
+        nearest: nearestWater(point.lat, point.lon, fc.features),
+        attribution: layer.attribution,
+      });
+    })().catch((e: unknown) => alive && setWater({ status: 'error', message: e instanceof Error ? e.message : 'error desconocido' }));
+    return () => {
+      alive = false;
+    };
+  }, [point, hydro]);
+
 
   useEffect(() => {
     if (!point) return;
@@ -54,6 +101,12 @@ export function PointPanel({ point, stations, manifest }: { point: LatLon | null
       <dl className="facts">
         <dt>Coordenadas</dt>
         <dd>{point.lat.toFixed(5)}, {point.lon.toFixed(5)} (WGS84 / EPSG:4326)</dd>
+      </dl>
+      <h3>Indicadores preliminares de exposición topográfica</h3>
+      <p className="muted">
+        Tres indicadores independientes, sin índice combinado ni semáforo: ninguno estima por sí solo si el punto se inunda.
+      </p>
+      <dl className="facts">
         <dt>Elevación DSM</dt>
         <dd>
           {dem.status === 'loading' && 'Calculando…'}
@@ -71,10 +124,33 @@ export function PointPanel({ point, stations, manifest }: { point: LatLon | null
               : dem.sample.slopeNote
             : '—'}
         </dd>
+        <dt>Distancia al curso de agua más cercano</dt>
+        <dd>
+          {water.status === 'loading' && 'Calculando…'}
+          {water.status === 'unavailable' && 'Capa hidrográfica no publicada todavía.'}
+          {water.status === 'error' && `No se pudo leer la capa hidrográfica: ${water.message}`}
+          {water.status === 'done' && !water.nearest && 'Sin cursos de agua en la capa.'}
+          {water.status === 'done' && water.nearest && (
+            <>
+              {formatDistance(water.nearest.meters)} — {HYDRO_KIND_LABEL[water.nearest.kind]}
+              {water.nearest.name ? ` «${water.nearest.name}»` : ' (sin nombre en OSM)'}
+            </>
+          )}
+        </dd>
       </dl>
       <p className="msg msg-warn">
         Es la elevación de la superficie del modelo (DSM, ~30 m por celda). <strong>No es la altura de la vivienda ni la cota
         del piso.</strong>
+      </p>
+      {water.status === 'done' && water.scope === 'country' && (
+        <p className="msg msg-warn">
+          Fuera del área piloto solo hay ríos nacionales con menor detalle: arroyos, canales y drenajes no se consideran, así que
+          la distancia real a un curso de agua puede ser mucho menor.
+        </p>
+      )}
+      <p className="msg msg-warn">
+        La cercanía no implica que el punto se inunde (ni la lejanía que no); OSM puede omitir cauces y canales.
+        {water.status === 'done' && <> Datos: {water.attribution}, licencia ODbL.</>}
       </p>
       {manifest && (
         <>

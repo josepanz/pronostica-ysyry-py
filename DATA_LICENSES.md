@@ -92,6 +92,29 @@ Los textos de licencia y atribución se copian literalmente de `sources.yml`. Do
 | Atribución | Instituto Nacional de Estadística (INE), Paraguay |
 | Restricciones | Mecanismo de descarga (generado por JavaScript) y licencia sin verificar. |
 
+### 8. OpenStreetMap — hidrografía (Overpass)
+
+| Campo | Valor |
+|---|---|
+| Organismo | OpenStreetMap contributors |
+| URL | https://overpass-api.de/ |
+| Términos | https://www.openstreetmap.org/copyright |
+| Uso en el proyecto | Capas derivadas `osm-pilot` y `osm-py-rivers` (cursos de agua y espejos de agua, simplificados) en `data/published/v1/hydro/`, usadas para la distancia al curso de agua más cercano. |
+| Licencia | ODbL 1.0 (datos © OpenStreetMap contributors) |
+| Atribución | © OpenStreetMap contributors (ODbL) |
+| Restricciones | ODbL: atribución visible y la base derivada se redistribuye bajo ODbL. Datos incompletos por naturaleza. |
+
+### 9. SIAGUAPY — MADES (inventario nacional del agua)
+
+| Campo | Valor |
+|---|---|
+| Organismo | Ministerio del Ambiente y Desarrollo Sostenible (MADES) |
+| URL | https://siaguapy.mades.gov.py/inventario-nacional-del-agua |
+| Uso en el proyecto | **Planificada, no se usa ni se redistribuye.** Verificado 2026-12-20: shapefiles descargables sin login. |
+| Licencia | desconocida — la página dice «acceso libre y gratuito» pero no indica licencia ni términos de reutilización |
+| Atribución | MADES – SIAGUAPY (capa «Hidrología»: Servicio Geográfico Militar vía Geoportal INE, 2022) |
+| Restricciones | Escala y términos de reutilización sin declarar; pendiente consultar al MADES. |
+
 ## Correcciones y evidencia
 
 - Toda corrección de un valor publicado queda en `corrections/{station_id}.json` con motivo, evidencia (título y URL), quién y cuándo la decidió. El valor corregido figura con `quality: "estimated"` y `raw_value` con el texto original de la fuente.

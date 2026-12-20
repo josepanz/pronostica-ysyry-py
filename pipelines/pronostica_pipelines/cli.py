@@ -1,4 +1,4 @@
-"""CLI: python -m pronostica_pipelines ingest {dmh,dem,anuarios,catalog,all} | db sync"""
+"""CLI: python -m pronostica_pipelines ingest {dmh,dem,anuarios,hydro-osm,catalog,all} | db sync"""
 
 from __future__ import annotations
 
@@ -27,7 +27,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="pronostica_pipelines")
     sub = ap.add_subparsers(dest="cmd", required=True)
     ing = sub.add_parser("ingest")
-    ing.add_argument("target", choices=["dmh", "dem", "anuarios", "catalog", "all"])
+    ing.add_argument("target", choices=["dmh", "dem", "anuarios", "hydro-osm", "catalog", "all"])
+    ing.add_argument("--layer", action="append", help="hydro-osm: solo esta capa (osm-pilot | osm-py-rivers)")
     db = sub.add_parser("db", help="base de datos Postgres/Supabase")
     db.add_argument("action", choices=["sync"])
     args = ap.parse_args(argv)
@@ -67,6 +68,18 @@ def main(argv: list[str] | None = None) -> int:
             for code, st in e.get("stations", {}).items():
                 if st["status"] != "published":
                     print(f"  {y} {st['name']} ({code}): {st['status']} {st.get('problems', '')}")
+    if t == "hydro-osm":  # manual: no forma parte de `all` (Overpass pide uso moderado)
+        from .hydro import ingest_hydro_osm
+
+        ms = ingest_hydro_osm(paths, only=set(args.layer) if args.layer else None)
+        for m in ms:
+            f = m["files"][0]
+            print(
+                f"hydro-osm {m['layer_id']}: {m['feature_count']} features, {f['bytes']} bytes, "
+                f"sha256={f['sha256'][:12]}"
+            )
+        if len(ms) < (len(args.layer) if args.layer else 2):
+            print("hydro-osm: alguna capa falló (ver ingestion/runs.json)", file=sys.stderr)
     if t in ("catalog", "all"):
         from .catalog import build_catalog
 

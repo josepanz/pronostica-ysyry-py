@@ -1,6 +1,48 @@
 {
   "runs": [
     {
+      "id": "osm-hydro-osm-pilot-20261220T184118Z",
+      "source_id": "osm-hydro",
+      "dataset": "osm-hydro-osm-pilot",
+      "started_at": "2026-12-20T18:41:18Z",
+      "finished_at": "2026-12-20T18:42:15Z",
+      "status": "success",
+      "records_read": 10482,
+      "records_written": 10457,
+      "records_rejected": 0,
+      "source_sha256": null,
+      "error_message": null,
+      "code_version": "0.1.0"
+    },
+    {
+      "id": "osm-hydro-osm-py-rivers-20261220T183948Z",
+      "source_id": "osm-hydro",
+      "dataset": "osm-hydro-osm-py-rivers",
+      "started_at": "2026-12-20T18:39:48Z",
+      "finished_at": "2026-12-20T18:40:45Z",
+      "status": "success",
+      "records_read": 1933,
+      "records_written": 1933,
+      "records_rejected": 0,
+      "source_sha256": null,
+      "error_message": null,
+      "code_version": "0.1.0"
+    },
+    {
+      "id": "osm-hydro-osm-pilot-20261220T183947Z",
+      "source_id": "osm-hydro",
+      "dataset": "osm-hydro-osm-pilot",
+      "started_at": "2026-12-20T18:39:47Z",
+      "finished_at": "2026-12-20T18:39:48Z",
+      "status": "failed",
+      "records_read": 0,
+      "records_written": 0,
+      "records_rejected": 0,
+      "source_sha256": null,
+      "error_message": "HTTPStatusError: Server error '502 Bad Gateway' for url 'https://overpass-api.de/api/interpreter'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502",
+      "code_version": "0.1.0"
+    },
+    {
       "id": "dmh-convencional-2000086029-20261220T180128Z",
       "source_id": "dmh",
       "dataset": "dmh-convencional-2000086029",

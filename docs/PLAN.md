@@ -71,6 +71,8 @@ advertencias; se ve la serie de Asunción con fecha y fuente y se descarga en CS
 de fuentes con su estado; existe la página 1983 con lo verificado y sus límites; tests en verde;
 `docker compose up` (S2) levanta API + DB con los mismos datos.
 
+| S6 | 0.5 — Hidrografía OSM (piloto detallado + ríos de Paraguay), distancia al curso de agua más cercano en la ficha, SIAGUAPY evaluado | Sonnet | Opus | ✅ ver `docs/methodology/geospatial.md` (SIAGUAPY: shapefiles sin licencia/escala declaradas ⇒ `planned`, no se publica) |
+
 Después de 0.1: 0.5 (CHIRPS, Open-Meteo, hidrografía MADES/OSM, distancia a cauces, baselines con
 walk-forward), 1.0 (pronóstico validado, escenarios, detección SAR). No se adelantan.
 

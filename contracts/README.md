@@ -13,6 +13,7 @@ Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/
 | `annual-extremes/{station_id}.json` | `annual-extremes.schema.json` |
 | `corrections/{station_id}.json` | `corrections.schema.json` |
 | `dem/manifest.json` (+ `dem/*.tif`) | `dem-manifest.schema.json` |
+| `hydro/{layer_id}.manifest.json` (+ `hydro/{layer_id}.geojson`) | `hydro-layer.schema.json` |
 
 Convenciones: fechas `YYYY-MM-DD` (día local de la fuente, `America/Asuncion`), instantes ISO-8601
 UTC con `Z`; unidades explícitas; `null` cuando un dato no se conoce (nunca un valor inventado).
@@ -34,3 +35,10 @@ observaciones diarias DMH sigue siendo `dmh-nivel-rio-convencional`; `runs.datas
 estación (`dmh-convencional-<código>`); `stations[].location` es `null` si la fuente oficial no
 publica coordenadas; `quality: "suspect"` sigue la regla de `docs/data-sources/quality.md`.
 `runs.json` conserva como máximo 5 corridas por `dataset` (tope del contrato: 200).
+
+`hydro/{layer_id}.manifest.json`: manifest de una capa hidrográfica con la consulta exacta, fecha de
+extracción, licencia/atribución, conteo, bbox, tolerancia de simplificación (m) y archivos con `sha256` y
+`bytes`. El GeoJSON (`FeatureCollection`, WGS84, coordenadas a 5 decimales) trae por entidad
+`properties: {id, kind, name?}` con `kind` ∈ `river|stream|canal|drain|ditch|water`. Capas actuales:
+`osm-pilot` (detalle, bbox piloto, ≤5 MB) y `osm-py-rivers` (solo ríos de Paraguay, ≤3 MB). Agregar las
+rutas es un cambio compatible de v1 (no altera ningún schema existente).

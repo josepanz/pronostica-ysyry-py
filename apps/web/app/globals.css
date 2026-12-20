@@ -92,6 +92,8 @@ dl.facts dd { margin: 0; }
 .swatch-station { background: var(--brand); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--brand); border-radius: 50%; }
 .swatch-approx { background: #fff; border: 2px dashed var(--brand); border-radius: 50%; }
 .swatch-dem { border: 2px dashed #7a2e8e; }
+.swatch-hydro-line { height: 0; border-top: 3px solid #1d6fb8; align-self: center; }
+.swatch-hydro-fill { background: rgba(29, 111, 184, .25); border: 1px solid #1d6fb8; }
 .swatch-point { background: #c2410c; border: 2px solid #fff; box-shadow: 0 0 0 1px #c2410c; transform: rotate(45deg) scale(.8); }
 .marker { width: 20px; height: 20px; border-radius: 50%; background: var(--brand); border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--brand); cursor: pointer; padding: 0; }
 .marker-approx { background: #fff; border: 3px dashed var(--brand); box-shadow: none; }

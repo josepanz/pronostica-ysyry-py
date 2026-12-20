@@ -2,7 +2,8 @@
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useEffect, useRef, useState } from 'react';
-import type { DemManifest, Station } from '@/lib/contracts';
+import type { DemManifest, HydroManifest, Station } from '@/lib/contracts';
+import { loadHydroCollection } from '@/lib/geo/hydroData';
 import { MAP_STYLE_URL } from '@/lib/config';
 import type { LatLon } from '@/lib/location/parse';
 import { PRECISION_LABEL } from '@/lib/labels';
@@ -11,6 +12,7 @@ import { countWithoutLocation } from '@/lib/stations';
 interface Props {
   stations: Station[];
   manifest: DemManifest | null;
+  hydro: { pilot: HydroManifest | null; country: HydroManifest | null };
   point: LatLon | null;
   flyTo: { lat: number; lon: number; n: number } | null;
   onCenterChange: (c: LatLon) => void;
@@ -18,8 +20,9 @@ interface Props {
 }
 
 const DEM_SRC = 'dem-bbox';
+const HYDRO_COLOR = '#1d6fb8';
 
-export default function MapView({ stations, manifest, point, flyTo, onCenterChange, onPick }: Props) {
+export default function MapView({ stations, manifest, hydro, point, flyTo, onCenterChange, onPick }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const loaded = useRef(false);
@@ -31,6 +34,9 @@ export default function MapView({ stations, manifest, point, flyTo, onCenterChan
   }, [onCenterChange, onPick]);
   const withoutLocation = countWithoutLocation(stations);
   const [showDem, setShowDem] = useState(true);
+  const [showHydro, setShowHydro] = useState(false);
+  const [hydroState, setHydroState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
+  const hydroAdded = useRef(false);
   const [error, setError] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
 
@@ -145,6 +151,52 @@ export default function MapView({ stations, manifest, point, flyTo, onCenterChan
     });
   }, [manifest, ready, showDem]);
 
+  // Cursos de agua (OSM): se descargan y agregan la primera vez que se activa la capa
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const ids = ['hydro-country-line', 'hydro-pilot-fill', 'hydro-pilot-line'];
+    if (hydroAdded.current) {
+      for (const id of ids) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', showHydro ? 'visible' : 'none');
+      return;
+    }
+    if (!showHydro || !hydro.country) return;
+    let alive = true;
+    void (async () => {
+      setHydroState('loading');
+      const [country, pilot] = await Promise.all([
+        loadHydroCollection(hydro.country!),
+        hydro.pilot ? loadHydroCollection(hydro.pilot) : Promise.resolve(null),
+      ]);
+      if (!alive || !mapRef.current || hydroAdded.current) return;
+      map.addSource('hydro-country', { type: 'geojson', data: country as never });
+      map.addLayer({
+        id: 'hydro-country-line', type: 'line', source: 'hydro-country',
+        paint: { 'line-color': HYDRO_COLOR, 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1, 12, 2.5], 'line-opacity': 0.8 },
+      });
+      if (pilot) {
+        map.addSource('hydro-pilot', { type: 'geojson', data: pilot as never });
+        map.addLayer({
+          id: 'hydro-pilot-fill', type: 'fill', source: 'hydro-pilot', filter: ['==', ['geometry-type'], 'Polygon'],
+          paint: { 'fill-color': HYDRO_COLOR, 'fill-opacity': 0.25 },
+        });
+        map.addLayer({
+          id: 'hydro-pilot-line', type: 'line', source: 'hydro-pilot', minzoom: 9,
+          paint: {
+            'line-color': HYDRO_COLOR,
+            'line-width': ['match', ['get', 'kind'], 'river', 2.5, 'stream', 1.5, 'water', 0.8, 1],
+            'line-opacity': ['match', ['get', 'kind'], ['ditch', 'drain'], 0.6, 0.9],
+          },
+        });
+      }
+      hydroAdded.current = true;
+      setHydroState('ready');
+    })().catch(() => alive && setHydroState('error'));
+    return () => {
+      alive = false;
+    };
+  }, [showHydro, ready, hydro]);
+
   return (
     <>
       <div className="map-tools">
@@ -152,6 +204,12 @@ export default function MapView({ stations, manifest, point, flyTo, onCenterChan
           <input type="checkbox" checked={showDem} onChange={(e) => setShowDem(e.target.checked)} disabled={!manifest} /> Mostrar área con DEM publicado
         </label>
         {!manifest && <span className="help">Sin DEM publicado todavía.</span>}
+        <label>
+          <input type="checkbox" checked={showHydro} onChange={(e) => setShowHydro(e.target.checked)} disabled={!hydro.country} /> Cursos de agua (OSM)
+        </label>
+        {!hydro.country && <span className="help">Capa hidrográfica no publicada todavía.</span>}
+        {hydroState === 'loading' && <span className="help" role="status">Cargando cursos de agua…</span>}
+        {hydroState === 'error' && <span className="help" role="alert">No se pudo cargar la capa de cursos de agua.</span>}
       </div>
       {error && <div className="msg msg-error" role="alert">{error}</div>}
       <div ref={box} className="map" aria-label="Mapa interactivo" />
@@ -161,6 +219,18 @@ export default function MapView({ stations, manifest, point, flyTo, onCenterChan
         <span><i className="swatch swatch-dem" /> Límite del DEM publicado</span>
         <span><i className="swatch swatch-point" /> Punto consultado</span>
       </div>
+      {showHydro && hydro.country && (
+        <div className="legend" aria-label="Leyenda de cursos de agua">
+          <span><i className="swatch swatch-hydro-line" /> Curso de agua (río, arroyo, canal, drenaje)</span>
+          <span><i className="swatch swatch-hydro-fill" /> Espejo de agua (solo piloto)</span>
+          <span className="muted">
+            Detalle completo (arroyos, canales, espejos de agua) solo en el área piloto; fuera de ella solo ríos, con menor detalle.{' '}
+            {hydro.country.attribution}, licencia{' '}
+            <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Extraído el{' '}
+            {hydro.country.extracted_at.slice(0, 10)}.
+          </span>
+        </div>
+      )}
       {withoutLocation > 0 && (
         <p className="help" role="note">
           {withoutLocation === 1 ? '1 estación sin ubicación publicada' : `${withoutLocation} estaciones sin ubicación publicada`} por

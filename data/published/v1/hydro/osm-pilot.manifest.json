@@ -1,0 +1,32 @@
+{
+  "layer_id": "osm-pilot",
+  "source_id": "osm-hydro",
+  "extracted_at": "2026-12-20T18:41:18Z",
+  "query": "[out:json][timeout:300];\n(\n  way[\"waterway\"~\"^(river|stream|canal|drain|ditch)$\"](-25.4,-57.75,-25.05,-57.35);\n  way[\"natural\"=\"water\"](-25.4,-57.75,-25.05,-57.35);\n  relation[\"natural\"=\"water\"](-25.4,-57.75,-25.05,-57.35);\n);\nout geom tags;",
+  "license": "ODbL 1.0 (Open Database License)",
+  "attribution": "© OpenStreetMap contributors (ODbL)",
+  "feature_count": 10457,
+  "bbox": [
+    -57.75,
+    -25.4,
+    -57.35,
+    -25.05
+  ],
+  "simplification_m": 5.0,
+  "files": [
+    {
+      "path": "hydro/osm-pilot.geojson",
+      "sha256": "b13c6c2cc794b5fdc3e3860e358e61d1d42689026453f9eca3827e837829a261",
+      "bytes": 3072210
+    }
+  ],
+  "limitations": [
+    "Base de datos OSM al 2026-12-20T18:40:35Z (timestamp reportado por Overpass).",
+    "Incluye waterway=river|stream|canal|drain|ditch y natural=water (espejos de agua); los polígonos de agua se miden por su borde.",
+    "Los canales y drenajes urbanos suelen estar muy incompletos en OSM.",
+    "OpenStreetMap es información colaborativa: puede omitir cauces, canales y arroyos menores, o tener errores de trazado y de nombre.",
+    "La cercanía a un curso de agua no implica que un punto se inunde ni descarta que se inunde.",
+    "Las geometrías están simplificadas (Douglas-Peucker) y con coordenadas a 5 decimales (~1 m); no sirven para delimitar cauces ni franjas de dominio público.",
+    "Se descartaron 25 polígonos de agua sin anillo cerrado y 0 elementos sin geometría."
+  ]
+}

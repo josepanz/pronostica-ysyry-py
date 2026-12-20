@@ -1,0 +1,31 @@
+{
+  "layer_id": "osm-py-rivers",
+  "source_id": "osm-hydro",
+  "extracted_at": "2026-12-20T18:39:48Z",
+  "query": "[out:json][timeout:300];\narea[\"ISO3166-1\"=\"PY\"][admin_level=2]->.py;\nway[\"waterway\"=\"river\"](area.py);\nout geom tags;",
+  "license": "ODbL 1.0 (Open Database License)",
+  "attribution": "© OpenStreetMap contributors (ODbL)",
+  "feature_count": 1933,
+  "bbox": [
+    -62.56477,
+    -27.58689,
+    -54.30237,
+    -19.07625
+  ],
+  "simplification_m": 150.0,
+  "files": [
+    {
+      "path": "hydro/osm-py-rivers.geojson",
+      "sha256": "9888dfc627771db63022f6e3558c1686c1629c37801c83d14b50b0b616e218d5",
+      "bytes": 891699
+    }
+  ],
+  "limitations": [
+    "Base de datos OSM al 2026-12-20T18:38:27Z (timestamp reportado por Overpass).",
+    "Solo waterway=river (ríos principales) en todo Paraguay, con simplificación mayor: menor detalle que el piloto; no incluye arroyos, canales ni espejos de agua.",
+    "Los grandes ríos (p. ej. Paraguay, Paraná) figuran en OSM como ejes de línea, no como cauce con orillas.",
+    "OpenStreetMap es información colaborativa: puede omitir cauces, canales y arroyos menores, o tener errores de trazado y de nombre.",
+    "La cercanía a un curso de agua no implica que un punto se inunde ni descarta que se inunde.",
+    "Las geometrías están simplificadas (Douglas-Peucker) y con coordenadas a 5 decimales (~1 m); no sirven para delimitar cauces ni franjas de dominio público."
+  ]
+}

@@ -1,0 +1,14 @@
+{"synthetic": true, "osm3s": {"timestamp_osm_base": "2026-01-01T00:00:00Z"}, "elements": [
+ {"type": "way", "id": 1, "tags": {"waterway": "stream", "name": "Arroyo Sintético"},
+  "geometry": [{"lat": -25.0, "lon": -57.0}, {"lat": -25.0001, "lon": -57.0005}, {"lat": -25.0, "lon": -57.001}, {"lat": -25.0, "lon": -57.002}]},
+ {"type": "way", "id": 2, "tags": {"waterway": "river"},
+  "geometry": [{"lat": -25.1, "lon": -57.0}, {"lat": -25.1, "lon": -57.1}]},
+ {"type": "way", "id": 3, "tags": {"natural": "water", "name": "Laguna Sintética"},
+  "geometry": [{"lat": -25.2, "lon": -57.0}, {"lat": -25.2, "lon": -57.01}, {"lat": -25.21, "lon": -57.01}, {"lat": -25.2, "lon": -57.0}]},
+ {"type": "way", "id": 4, "tags": {"natural": "water"},
+  "geometry": [{"lat": -25.3, "lon": -57.0}, {"lat": -25.3, "lon": -57.01}, {"lat": -25.31, "lon": -57.01}]},
+ {"type": "way", "id": 5, "tags": {"waterway": "ditch"}, "geometry": [{"lat": -25.4, "lon": -57.0}]},
+ {"type": "relation", "id": 6, "tags": {"natural": "water", "type": "multipolygon"}, "members": [
+  {"type": "way", "role": "outer", "geometry": [{"lat": -25.5, "lon": -57.0}, {"lat": -25.5, "lon": -57.01}, {"lat": -25.51, "lon": -57.01}]},
+  {"type": "way", "role": "outer", "geometry": [{"lat": -25.51, "lon": -57.01}, {"lat": -25.5, "lon": -57.0}]}]}
+]}
