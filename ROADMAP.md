@@ -1,49 +1,39 @@
 # Roadmap
 
-Fuente de verdad: [docs/PLAN.md](docs/PLAN.md). Estado al 2026-12-20. Leyenda: ✅ done · 🟡 in progress · ⬜ planned.
+Fuente de verdad: [docs/PLAN.md](docs/PLAN.md). Estado al 2026-12-20. Leyenda: ✅ hecho · 🟡 en curso · ⬜ planificado.
 
-## 0.1 — Observatorio de nivel de río y punto (🟡 in progress)
+## 0.1 — Observatorio de nivel de río y punto (✅)
 
-| Slice | Qué | Estado |
-|---|---|---|
-| S0 | Repo, licencia, plan, ADRs, contratos | ✅ done |
-| S1a | Pipeline DMH Asunción (acumulativo), recorte DEM, catálogo y Action de ingesta | ✅ done |
-| S1b | Web estática: mapa, ubicación, ficha del punto, estación con gráfico y CSV, fuentes, evento 1983, Action de Pages | ✅ done (en Pages) |
-| R | Investigación de fuentes históricas (anuarios DMH, SIAP, ANNP, inventario de estaciones) | ✅ done |
-| S1c | Documentación del repo (README es/en, CONTRIBUTING, SECURITY, CoC, CITATION, DATA_LICENSES, THIRD_PARTY_NOTICES) | 🟡 in progress |
-| S2 | API FastAPI + PostGIS + Alembic + Compose que carga `data/published` y sirve `/api/v1` | ⬜ planned |
-| S3 | Serie histórica Asunción 2021–2025 y replay 1983 con datos | ✅ done (2021–2025; 2023 con corrección documentada). Replay 1983 con serie diaria: ⬜ planned, sin fuente descargable |
-| S4 | Más estaciones DMH convencionales | ✅ done (31 convencionales; automáticas fuera de 0.1) |
+S0, S1a, S1b, R, S1c, S2 (Supabase + PostgREST + Compose, ADR-015), S3 (2021–2025), S4 (31 estaciones
+convencionales), CI en cada push. Pendiente de cierre formal: probar `docker compose up` de punta a punta.
 
-**Criterios de salida de 0.1** (spec §16.2 adaptada):
+## 0.5 — Contexto hidrológico y baselines (✅)
 
-- ✅ La web pública carga un mapa.
-- ✅ Se consulta un punto por coordenadas, URL de Google Maps, Plus Code o clic.
-- ✅ La ficha muestra elevación DSM con dataset, resolución y advertencias.
-- ✅ Se ve la serie de Asunción con fecha y fuente, y se descarga en CSV.
-- ✅ Existe el catálogo de fuentes con su estado.
-- ✅ Existe la página 1983 con lo verificado y sus límites.
-- ⬜ Tests en verde en CI para todo el repo (verificar en el último run antes de cerrar 0.1).
-- ⬜ `docker compose up` (S2) levanta API + DB con los mismos datos.
+- Lluvia CHIRPS v3 (S5/S8) y Open-Meteo en el navegador.
+- Hidrografía OSM y distancia a cauces (S6).
+- Baselines walk-forward con test 2025 intacto (S7).
 
-## 0.5 — Contexto hidrológico y primeros baselines (⬜ planned)
+## 1.0 — Pronóstico, escenarios y satélite (🟡)
 
-- Lluvia: CHIRPS.
-- Pronóstico meteorológico de referencia: Open-Meteo.
-- Hidrografía: OSM + distancia a cauces ✅ (S6; MADES/SIAGUAPY evaluado, `planned` por licencia sin aclarar).
-- Baselines con validación walk-forward (sin publicar pronóstico todavía).
+- ✅ Pronóstico operativo experimental con salvaguardas (S10); hoy solo Fuerte Olimpo.
+- ✅ Escenarios de screening topográfico animados (S11) y vista ciudadana "¿Me llega el agua?" (S13).
+- ✅ Aviso diario por Telegram.
+- 🟡 S14 Fuentes complementarias: GloFAS (caudal desde 1984 y pronóstico a 210 días), niveles aguas
+  arriba (ANA Brasil, INA Argentina), registros periodísticos con cita.
+- 🟡 S15 Detección de agua con radar Sentinel-1.
+- ⬜ S16 Perspectiva estacional hasta marzo 2027, con reentrenamiento diario.
+- 🟡 S17 Arreglos menores (contraste de botones, 404 de precarga, CHIRPS `rnl`/`sat`, pausa de Supabase).
 
-## 1.0 — Pronóstico validado y escenarios (⬜ planned)
+Todo pronóstico o perspectiva se publica como **experimental, no oficial, solo de referencia**, con su
+validación a la vista; el modelo se reentrena cada día con los datos nuevos.
 
-- Pronóstico publicado solo si supera baselines y validación walk-forward.
-- Escenarios.
-- Detección de agua con SAR.
+## Baja prioridad
 
-Hasta que 1.0 esté cerrado, todo pronóstico figura como **no disponible: se publicará solo validado**.
+- S18 Cauces SIAGUAPY/MADES, si aportan lo que falta.
+- S19 Replay diario de 1983 y estaciones automáticas DMH (sin fuente o sin código por ahora).
 
-## 2.x — Self-hosting y módulos adicionales (⬜ planned)
+## 2.x — Módulos adicionales (⬜)
 
-- Sin criterios de aceptación definidos en el plan todavía; se detallará cuando se cierre 1.0.
-- Módulos previstos bajo la marca Pronostica Ysyry PY: lluvia, sequía y calor.
+Lluvia, sequía y calor bajo la marca Pronostica Ysyry PY; se detallará al cerrar 1.0.
 
 > Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las autoridades.

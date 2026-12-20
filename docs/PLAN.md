@@ -60,12 +60,26 @@ GitHub Actions (cron diario)            GitHub Pages
 | S1a | Pipeline DMH Asunción (acumulativo) + DEM recorte + catálogo + Action de ingesta | Sonnet | Opus | ✅ |
 | S1b | Web estática: mapa, entrada de ubicación, ficha del punto (DEM), estación + gráfico + CSV, fuentes, evento 1983, Action de Pages | Sonnet | Opus | ✅ (en Pages) |
 | R | Investigación de fuentes históricas (anuarios DMH, SIAP, ANNP, inventario de estaciones DMH) | Sonnet | Opus | ✅ |
-| S1c | Docs de repo (README es/en, CONTRIBUTING, SECURITY, CoC, CITATION, DATA_LICENSES, THIRD_PARTY_NOTICES) | Haiku | Opus | pendiente |
+| S1c | Docs de repo (README es/en, CONTRIBUTING, SECURITY, CoC, CITATION, DATA_LICENSES, THIRD_PARTY_NOTICES) | Haiku | Opus | ✅ |
 | S2 | Base Supabase (PostGIS) + API REST PostgREST + Compose self-host; loader `db sync` de `data/published` (ADR-015; FastAPI diferida) | Sonnet | Opus | ✅ conectado a Supabase (ibhbmoyoxkiepzmtvqwz), sync diario |
 | S3 | Serie histórica Asunción (desde la fuente que encuentre R) + replay 1983 con datos | Sonnet | Opus | ✅ 2021–2025 (2023 publicado con corrección documentada del 03-01-2023: `0,25` → −0,25 m, `quality: estimated`, decisión del dueño 2026-12-20; extremos 2023 = ANNP 5,35 / −0,25; ver `corrections/` y `docs/data-sources/anuarios.md`) |
 | S4 | Más estaciones DMH (todas las convencionales/automáticas con acceso permitido) | Sonnet | Opus | ✅ **31 estaciones convencionales**: ingesta diaria 1 request/estación con 2 s de pausa y un run por estación (`dmh-convencional-<código>`); 16 con ubicación (coordenadas solo de los anuarios, `precision: source`) y 15 `location: null`; anuarios generalizados a las 16 estaciones con tabla (cada estación-año se publica solo si valida; las que no validan se omiten y se reportan); regla `suspect` documentada en `docs/data-sources/quality.md`; web: `/estaciones`, mapa con nota de estaciones sin ubicación. Automáticas (`indexautomatica.php`) siguen fuera: sin código, sin coordenadas, sin serie (ver R). |
 | 0.5-a | Baselines de pronóstico de nivel: evaluación retrospectiva honesta (rolling-origin, test 2025 aparte), `evaluate baselines`, contrato `evaluation`, página `/pronostico`, `docs/methodology/` | Sonnet | Opus | ✅ solo evaluación; **sin pronóstico operativo** (hueco 2026-01..2026-12-05) |
-| S5 | 0.5 lluvia: CHIRPS v3.0 areal diaria (migrado desde v2.0 en S8) (`ingest chirps`, manual) + Open-Meteo en el navegador + gráfico lluvia/nivel en Asunción (ver `docs/methodology/rain.md`, ADR-016) | Sonnet | Opus | ✅ pendiente de validar |
+| S5 | 0.5 lluvia: CHIRPS v3.0 areal diaria (migrado desde v2.0 en S8) (`ingest chirps`, manual) + Open-Meteo en el navegador + gráfico lluvia/nivel en Asunción (ver `docs/methodology/rain.md`, ADR-016) | Sonnet | Opus | ✅ (sensibilidad `rnl` vs `sat`: pendiente en S17) |
+| S6 | 0.5 — Hidrografía OSM (piloto detallado + ríos de Paraguay), distancia al curso de agua más cercano en la ficha, SIAGUAPY evaluado | Sonnet | Opus | ✅ ver `docs/methodology/geospatial.md` (SIAGUAPY: shapefiles sin licencia/escala declaradas ⇒ `planned`, no se publica) |
+| S10 | Pronóstico operativo EXPERIMENTAL de nivel con salvaguardas: modelos con rezagos ≤ L y en diferencias, intervalos conformal, `forecast run` diario (paso del cron), contrato `forecast`, bloque en `/pronostico` y en cada estación, historial verificado | Sonnet | Opus | ✅ ver `docs/methodology/forecasting.md`; hoy solo se publica Fuerte Olimpo (intervalo no calibrado); Asunción, Concepción, Rosario y Villeta quedan `withheld` (nivel actual fuera del rango de entrenamiento) |
+| S11 | Escenarios hipotéticos de screening topográfico: `connect_level` (priority-flood) sobre el DSM, cero de escala de Asunción (54,04 m, CEMIT-UNA 2024) con incertidumbre, proyección estimativa del nivel (DMH / tendencia con banda por backtest / manual), `/escenarios` con capa WebGL2 animada y ficha del punto (ver `docs/methodology/flood-simulation.md`) | Sonnet | Opus | ✅ (verificado en Chrome headless con SwiftShader; sin GPU real) |
+| S7 | Baselines walk-forward (persistencia, tendencia, media móvil, Ridge, AR, HGB), test 2025 intacto, MASE | Sonnet | Opus | ✅ |
+| S8 | CHIRPS v3, espejo en Supabase, simulación animada | Sonnet | Opus | ✅ |
+| S12 | Rediseño visual y responsive (tokens, modo oscuro, verificación visual con Playwright) | Sonnet | Opus | ✅ |
+| S13 | Vista ciudadana `/me-llega-el-agua` (lugares guardados, fechas a 14 días, 🟢🟡🔴, mapa) + aviso diario por Telegram | Sonnet | Opus | ✅ |
+| CI | Workflow `ci` en cada push/PR: ruff + pytest, eslint + tsc + vitest + build | Opus | — | ✅ |
+| S14 | **Fuentes hidrológicas complementarias**: GloFAS v4 vía Open-Meteo Flood API (reanálisis diaria de caudal desde 1984 y pronóstico a 210 días, sin clave, CC BY 4.0); niveles aguas arriba (ANA Brasil: Ladário y otras del río Paraguay; INA Argentina: Formosa/Pilcomayo) si su acceso es público; registros periodísticos curados con cita textual y URL (`quality: press`) para el hueco 2026-01..2026-12-05 | Sonnet | Opus | 🟡 |
+| S15 | **Detección de agua con radar satelital**: Sentinel-1 RTC (Planetary Computer, STAC anónimo) sobre el área piloto, máscara de agua por pasada (umbral VV con Otsu, validado), serie de área anegada desde 2015 y desde el inicio del evento, capa "agua observada" con fecha en el mapa, contraste con el screening del DSM | Sonnet | Opus | 🟡 |
+| S16 | **Perspectiva estacional hasta marzo 2027**: reentrenamiento diario con la serie extendida (DMH + anuarios + S14), rasgos aguas arriba con rezago, mapeo caudal GloFAS → nivel en Asunción validado en el solapamiento, bandas por ensamble, horizonte de la vista ciudadana extendido con etiqueta "perspectiva experimental, mejora con los datos diarios" | Sonnet | Opus | ⬜ (depende de S14) |
+| S17 | Menores: contraste de botones (compartir ubicación y otros), 404 de precarga RSC, sensibilidad CHIRPS `rnl` vs `sat`, política de pausa de Supabase documentada | Sonnet | Opus | 🟡 |
+| S18 | Cauces SIAGUAPY/MADES: se usan si aportan lo que falta (decisión del dueño 2026-12-20), con atribución y la licencia/condiciones que tengan documentadas | Sonnet | Opus | ⬜ baja |
+| S19 | Sin prioridad, al final: replay diario de 1983 (sin serie descargable) y estaciones automáticas DMH (sin código ni coordenadas) | — | — | ⬜ baja |
 
 **Salida de 0.1** (spec §16.2 adaptada): la web pública carga un mapa; se puede consultar un punto
 por coordenadas/URL/Plus Code/clic; la ficha muestra elevación DSM con dataset, resolución y
@@ -73,12 +87,8 @@ advertencias; se ve la serie de Asunción con fecha y fuente y se descarga en CS
 de fuentes con su estado; existe la página 1983 con lo verificado y sus límites; tests en verde;
 `docker compose up` (S2) levanta API + DB con los mismos datos.
 
-| S6 | 0.5 — Hidrografía OSM (piloto detallado + ríos de Paraguay), distancia al curso de agua más cercano en la ficha, SIAGUAPY evaluado | Sonnet | Opus | ✅ ver `docs/methodology/geospatial.md` (SIAGUAPY: shapefiles sin licencia/escala declaradas ⇒ `planned`, no se publica) |
-| S10 | Pronóstico operativo EXPERIMENTAL de nivel con salvaguardas: modelos con rezagos ≤ L y en diferencias, intervalos conformal, `forecast run` diario (paso del cron), contrato `forecast`, bloque en `/pronostico` y en cada estación, historial verificado | Sonnet | Opus | ✅ ver `docs/methodology/forecasting.md`; hoy solo se publica Fuerte Olimpo (intervalo no calibrado); Asunción, Concepción, Rosario y Villeta quedan `withheld` (nivel actual fuera del rango de entrenamiento) |
-| S11 | Escenarios hipotéticos de screening topográfico: `connect_level` (priority-flood) sobre el DSM, cero de escala de Asunción (54,04 m, CEMIT-UNA 2024) con incertidumbre, proyección estimativa del nivel (DMH / tendencia con banda por backtest / manual), `/escenarios` con capa WebGL2 animada y ficha del punto (ver `docs/methodology/flood-simulation.md`) | Sonnet | Opus | ✅ (verificado en Chrome headless con SwiftShader; sin GPU real) |
-
 Después de 0.1: 0.5 (CHIRPS, Open-Meteo, hidrografía MADES/OSM, distancia a cauces, baselines con
-walk-forward), 1.0 (pronóstico validado, escenarios, detección SAR). No se adelantan.
+walk-forward) ✅, 1.0 (pronóstico validado, escenarios ✅, detección SAR → S15, perspectiva estacional → S16).
 
 ## 5. Reglas para todos los agentes
 
