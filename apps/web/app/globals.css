@@ -409,3 +409,65 @@ fieldset.modes label { font-weight: 500; display: flex; gap: .5rem; align-items:
 .live .facts dd { margin: 0; }
 .live h2 { margin-top: 0; font-size: 1.15rem; }
 @media (max-width: 520px) { .anim-row button { flex: 1 1 30%; } .chart-area, .chart-proj { height: 240px; } .scen .map { height: 55vh; min-height: 320px; } }
+
+/* ==========================================================================
+   Vista ciudadana «¿Me llega el agua?» (S13). Solo tokens del sistema.
+   Cada respuesta lleva color + ícono con forma distinta + texto.
+   ========================================================================== */
+.citizen { display: grid; gap: var(--space-4); min-width: 0; }
+.citizen > * { min-width: 0; }
+.citizen h2 { margin: 0 0 var(--space-3); display: flex; gap: .6rem; align-items: center; }
+.big-disclaimer { border: 2px solid var(--color-notice-line); background: var(--color-notice-bg); color: var(--color-notice-ink); border-radius: var(--radius); padding: .8rem 1rem; font-size: var(--fs-0); }
+.big-disclaimer strong { display: block; font-weight: 800; letter-spacing: .02em; }
+.step { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg); padding: var(--space-4) clamp(1rem, 3vw, 1.6rem); box-shadow: var(--shadow-sm); }
+.step-n { flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: inline-grid; place-items: center; background: var(--color-brand); color: var(--color-brand-ink); font-size: 1rem; font-weight: 800; }
+.step .card { box-shadow: none; border-color: var(--color-line); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: var(--space-3) 0; }
+.place-chip { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: .35rem .95rem; border-radius: 999px; border: 2px solid var(--color-line-strong); background: var(--color-surface); color: var(--color-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.place-chip svg { width: 18px; height: 18px; }
+.place-chip[aria-pressed='true'] { border-color: var(--color-brand); background: var(--color-surface-2); box-shadow: inset 0 0 0 1px var(--color-brand); }
+.save-form { margin-top: var(--space-3); }
+.save-form label { display: block; font-weight: 700; margin-bottom: .25rem; }
+.date-row { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; }
+.date-row label { font-weight: 700; }
+.date-row input[type=date] { font: inherit; color: var(--color-ink); background: var(--color-surface); border: 2px solid var(--color-line-strong); border-radius: var(--radius-sm); padding: .45rem .6rem; min-height: 2.75rem; }
+.date-long { font-weight: 800; font-size: var(--fs-1); }
+.actions .btn[aria-pressed='true'] { background: var(--color-surface-2); box-shadow: inset 0 0 0 1px var(--color-brand); }
+.timeline { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem .9rem; align-items: center; margin-top: var(--space-3); }
+.timeline label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.timeline input[type=range] { width: 100%; min-height: 2.75rem; accent-color: var(--color-brand); }
+.timeline .btn-accent[aria-pressed='true'] { background: var(--color-brand); color: var(--color-brand-ink); }
+.day-strip { display: flex; gap: .3rem; overflow-x: auto; padding: .35rem .1rem .6rem; -webkit-overflow-scrolling: touch; }
+.day { --tone: var(--color-muted); flex: none; width: 3.5rem; display: grid; justify-items: center; gap: .05rem; padding: .3rem .1rem; border-radius: var(--radius-sm); border: 2px solid var(--tone); background: color-mix(in srgb, var(--tone) 10%, var(--color-surface)); color: var(--color-ink); font: inherit; font-size: .78rem; cursor: pointer; }
+.day-sym { font-size: 1.15rem; font-weight: 800; color: var(--tone); line-height: 1.2; }
+.day[aria-pressed='true'] { outline: 3px solid var(--color-focus); outline-offset: 1px; }
+.tone-safe { --tone: var(--color-ok); }
+.tone-near { --tone: var(--color-warn); }
+.tone-likely { --tone: var(--color-bad); }
+.tone-unknown { --tone: var(--color-muted); }
+.answers { display: grid; gap: var(--space-3); }
+.river-box { background: var(--color-surface-2); border: 1px solid var(--color-line); border-radius: var(--radius); padding: .8rem 1rem; }
+.river-box p { margin: .3rem 0; }
+.river-main { font-size: var(--fs-1); font-weight: 700; }
+.answer { --tone: var(--color-muted); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem 1rem; align-items: start; border: 2px solid var(--tone); border-left-width: 10px; border-radius: var(--radius); background: color-mix(in srgb, var(--tone) 9%, var(--color-surface)); padding: 1rem 1.1rem; }
+.answer.is-active { box-shadow: 0 0 0 3px var(--color-focus); }
+.tone-icon { width: 2.6rem; height: 2.6rem; color: var(--tone); flex: none; }
+.answer-body p { margin: .15rem 0; }
+.answer-place { font-weight: 700; color: var(--color-muted); }
+.answer-title { font-size: var(--fs-2); font-weight: 800; line-height: 1.2; margin: .1rem 0 .3rem; }
+.answer-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem; }
+.answer-actions .btn { padding: .4rem 1rem; min-height: 2.75rem; }
+.citizen-map .map { height: min(70vh, 620px); }
+.citizen-legend { flex-direction: column; gap: .35rem; }
+.citizen-legend .sw { width: 22px; height: 22px; display: inline-block; border: 1px solid var(--color-ink); flex: none; }
+.place-marker { --tone: var(--color-muted); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--tone); color: var(--color-surface); border: 3px solid var(--color-surface); box-shadow: 0 0 0 1.5px var(--tone), 0 2px 6px rgba(0, 0, 0, .4); font-weight: 800; font-size: 1.05rem; line-height: 1; }
+.place-marker.is-active { width: 40px; height: 40px; box-shadow: 0 0 0 3px var(--color-focus), 0 2px 8px rgba(0, 0, 0, .45); }
+.prepare { padding-left: 1.3rem; display: grid; gap: .35rem; }
+.tech { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius); padding: .6rem 1rem; }
+.tech summary { cursor: pointer; font-weight: 700; min-height: 2.75rem; display: flex; align-items: center; }
+@media (max-width: 520px) {
+  .answer { grid-template-columns: minmax(0, 1fr); }
+  .timeline { grid-template-columns: minmax(0, 1fr); }
+  .timeline .play { width: 100%; }
+}
+.note-icon { width: 1.5rem; height: 1.5rem; vertical-align: -.3rem; margin-right: .3rem; }

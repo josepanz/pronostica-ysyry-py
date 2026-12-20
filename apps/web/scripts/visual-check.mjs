@@ -11,9 +11,9 @@ const root = resolve(here, '..');
 const out = join(root, 'out');
 const shots = join(root, '.visual');
 const BASE = '/pronostica-py';
-const PAGES = ['/', '/mapa/', '/estaciones/', '/estaciones/dmh-2000086218/', '/eventos/1983/', '/pronostico/', '/datos/', '/metodologia/', '/escenarios/'];
+const PAGES = ['/', '/mapa/', '/estaciones/', '/estaciones/dmh-2000086218/', '/eventos/1983/', '/pronostico/', '/datos/', '/metodologia/', '/escenarios/', '/me-llega-el-agua/'];
 const WIDTHS = [360, 390, 768, 1024, 1440];
-const DARK = [['/', 390], ['/', 1440], ['/mapa/', 390], ['/metodologia/', 390], ['/escenarios/', 390]];
+const DARK = [['/', 390], ['/', 1440], ['/mapa/', 390], ['/metodologia/', 390], ['/escenarios/', 390], ['/me-llega-el-agua/', 390]];
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.csv': 'text/csv', '.tif': 'image/tiff', '.txt': 'text/plain' };
 
 if (!existsSync(join(out, 'index.html'))) {
@@ -122,8 +122,61 @@ async function check(path, width, scheme) {
 
 for (const path of PAGES) for (const width of WIDTHS) await check(path, width, 'light');
 for (const [path, width] of DARK) await check(path, width, 'dark');
+
+// Flujo e2e de «¿Me llega el agua?»: coordenadas genéricas del centro de Asunción por URL (no son una vivienda real).
+const CIUDADANO = { lat: -25.28, lon: -57.63 };
+const answersLog = [];
+async function e2eCiudadano(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  const isPrefetch = (u) => /\/__next\.[^/]*\.txt\?_rsc=/.test(u);
+  page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource.*404/.test(m.text())) errors.push(`console: ${m.text()}`); });
+  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+  page.on('requestfailed', (r) => isPrefetch(r.url()) || errors.push(`requestfailed: ${r.url()} (${r.failure()?.errorText})`));
+  page.on('response', (r) => { if (r.status() >= 400 && !isPrefetch(r.url())) errors.push(`http ${r.status()}: ${r.url()}`); });
+  const fail = (m) => failures.push(`E2E ciudadano @${width}: ${m}`);
+  await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
+  const resp = page.getByTestId('respuesta');
+  await resp.waitFor({ timeout: 20000 });
+  if ((await resp.getAttribute('aria-live')) !== 'polite') fail('la región de respuesta no tiene aria-live="polite"');
+  const card = page.locator('.answer').first();
+  await page.waitForFunction(() => { const t = document.querySelector('.answer .answer-title'); return t && !/Calculando/.test(t.textContent ?? ''); }, null, { timeout: 20000 }).catch(() => fail('la tarjeta nunca salió de «Calculando…»'));
+  try { await page.waitForSelector('canvas.maplibregl-canvas', { timeout: 20000 }); await page.waitForTimeout(2500); } catch { fail('el mapa no creó canvas'); }
+  if ((await page.getByText('No se pudo cargar el mapa base').count()) > 0 || (await page.locator('.msg-error').count()) > 0) fail('el mapa muestra un error');
+  for (const [label, shot] of [['Hoy', 'hoy'], ['En 1 semana', 'semana'], ['En 2 semanas', 'dos-semanas']]) {
+    await page.getByRole('button', { name: label, exact: true }).click();
+    await page.waitForTimeout(1200);
+    const title = (await card.locator('.answer-title').textContent())?.trim();
+    const river = (await page.locator('.river-main').first().textContent())?.trim();
+    if (!title) fail(`sin título de respuesta (${label})`);
+    if ((await card.locator('svg.tone-icon').count()) === 0) fail('sin ícono');
+    answersLog.push(`@${width} ${label}: ${title} | ${river}`);
+    await page.screenshot({ path: join(shots, `ciudadano-${shot}-${width}.png`), fullPage: true });
+  }
+  // Más allá de 14 días
+  await page.locator('#fecha').fill(await page.evaluate(() => { const d = new Date(Date.now() + 40 * 86400000); return d.toISOString().slice(0, 10); }));
+  await page.waitForTimeout(600);
+  if ((await resp.textContent())?.includes('Más allá de 2 semanas') !== true) fail('no muestra el mensaje de más allá de 2 semanas');
+  await page.screenshot({ path: join(shots, `ciudadano-mas-alla-${width}.png`) });
+  // Guardar un lugar y que sobreviva a la recarga (solo localStorage)
+  await page.getByRole('button', { name: 'En 1 semana', exact: true }).click();
+  await page.locator('#place-name').fill('Mi casa');
+  await page.getByRole('button', { name: 'Guardar lugar' }).click();
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: /Mi casa/ }).first().waitFor({ timeout: 15000 }).catch(() => fail('el lugar guardado no sobrevivió a la recarga'));
+  // Comparte: el enlace de WhatsApp lleva la fecha y el lugar
+  const wa = await page.getByRole('link', { name: 'Compartir por WhatsApp' }).getAttribute('href');
+  if (!wa?.startsWith('https://wa.me/?text=') || !decodeURIComponent(wa).includes('lat=')) fail('enlace de WhatsApp inválido');
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  for (const e of errors) consoleNotes.push(`/me-llega-el-agua/ e2e @${width}: ${e}`);
+  await ctx.close();
+}
+await e2eCiudadano(390);
+await e2eCiudadano(1440);
 await browser.close();
 server.close();
+if (answersLog.length) console.log('\nRespuestas del flujo e2e (centro de Asunción, coordenadas genéricas):\n  ' + answersLog.join('\n  '));
 
 console.log('\nRuta | ancho | tema | scrollWidth | mapa | errores');
 for (const r of rows) console.log(`${r.path} | ${r.width} | ${r.scheme} | ${r.scrollWidth} ${r.overflow ? 'DESBORDE' : 'ok'} | ${r.mapState || '-'} | ${r.errors}`);

@@ -1,0 +1,538 @@
+'use client';
+import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { DemManifest } from '@/lib/contracts';
+import {
+  BIG_DISCLAIMER_BODY,
+  BIG_DISCLAIMER_HEAD,
+  NOT_ONLY_RIVER,
+  PREPARE_LIST,
+  SEASON_TEXT,
+  TONE_TITLE,
+  answerForPlace,
+  dayMonth,
+  gapSentence,
+  longDate,
+  meters,
+  nearestReference,
+  nextDays,
+  riverForDate,
+  riverSentence,
+  shortDate,
+  type PlaceAnswer,
+  type PlaceTerrain,
+  type RiverForDate,
+  type Tone,
+} from '@/lib/citizen/simple';
+import { MAX_PLACES, addPlace, loadPlaces, removePlace, samePlace, savePlaces, type SavedPlace } from '@/lib/citizen/places';
+import { parseCitizenQuery, serializeCitizenQuery } from '@/lib/citizen/url';
+import type { LatLon } from '@/lib/location/parse';
+import { connectLevelAt, loadRasterField } from '@/lib/scenarios/rasterLoad';
+import { addDays, diffDays, todayInAsuncion } from '@/lib/scenarios/trend';
+import { useScenarioData, type ScenarioData } from '@/lib/scenarios/useScenarioData';
+import type { RasterField } from '@/lib/scenarios/waterLayer';
+import { IconCloudRain, IconPin } from './Icons';
+import { LocationInput } from './LocationInput';
+import type { MapHandle, PlaceMarker } from './ScenarioMap';
+
+const ScenarioMap = dynamic(() => import('./ScenarioMap'), { ssr: false, loading: () => <div className="map" role="status">Cargando mapa…</div> });
+
+const HORIZON = 14;
+const SYMBOL: Record<Tone, string> = { safe: '✓', near: '!', likely: '✕', unknown: '?' };
+const EMOJI: Record<Tone, string> = { safe: '🟢', near: '🟡', likely: '🔴', unknown: '⚪' };
+
+interface Entry {
+  id: string;
+  name: string;
+  lat: number;
+  lon: number;
+  saved: boolean;
+}
+const keyOf = (p: { lat: number; lon: number }) => `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`;
+
+function ToneIcon({ tone }: { tone: Tone }) {
+  const common = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: false, className: 'tone-icon' } as const;
+  if (tone === 'safe') return <svg {...common}><circle cx="12" cy="12" r="9.5" /><path d="m7.5 12.5 3 3 6-7" /></svg>;
+  if (tone === 'near') return <svg {...common}><path d="M12 3 22 20.5H2z" /><path d="M12 10v5M12 17.8v.1" /></svg>;
+  if (tone === 'likely') return <svg {...common}><path d="M8 2.5h8L21.5 8v8L16 21.5H8L2.5 16V8z" /><path d="m9 9 6 6M15 9l-6 6" /></svg>;
+  return <svg {...common}><circle cx="12" cy="12" r="9.5" /><path d="M9.5 9.4a2.6 2.6 0 1 1 3.6 2.4c-.7.4-1.1.9-1.1 1.7M12 17v.1" /></svg>;
+}
+
+export function CitizenView() {
+  const st = useScenarioData();
+  if (st.status === 'loading') return <p role="status">Cargando los datos del río y del relieve…</p>;
+  if (st.status === 'missing') {
+    return <div className="msg msg-warn" role="status">Los datos para esta vista todavía no están publicados. Volvé a intentar más tarde.</div>;
+  }
+  if (st.status === 'error') return <div className="msg msg-error" role="alert">No se pudieron cargar los datos: {st.message}</div>;
+  return <Loaded data={st.data} />;
+}
+
+function Loaded({ data }: { data: ScenarioData }) {
+  const { manifest, dem, obs, trend } = data;
+  const { gauge, presets } = manifest;
+  const today = useMemo(() => todayInAsuncion(new Date()), []);
+  const lastMax = addDays(today, 365);
+
+  const [initial] = useState(() => parseCitizenQuery(window.location.search, today));
+  const [date, setDate] = useState<string>(initial.date ?? today);
+  const [saved, setSaved] = useState<SavedPlace[]>(() => loadPlaces(window.localStorage));
+  const [candidate, setCandidate] = useState<LatLon | null>(() => (initial.lat !== null && initial.lon !== null ? { lat: initial.lat, lon: initial.lon } : null));
+  const [candidateName] = useState(initial.name);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [terrain, setTerrain] = useState<Record<string, PlaceTerrain>>({});
+  const requested = useRef(new Set<string>());
+  const [focus, setFocus] = useState<{ lat: number; lon: number; n: number } | null>(null);
+  const [field, setField] = useState<RasterField | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [mapReady, setMapReady] = useState(false);
+  const handle = useRef<MapHandle | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [msg, setMsg] = useState<{ kind: 'info' | 'warn' | 'error'; text: string } | null>(null);
+  const [saveName, setSaveName] = useState('');
+  const [toast, setToast] = useState<string | null>(null);
+  const [geoBusy, setGeoBusy] = useState(false);
+
+  const offset = diffDays(today, date);
+  const beyond = offset > HORIZON;
+  const sliderValue = Math.min(HORIZON, Math.max(0, offset));
+
+  /* ---- lugares ---- */
+  const entries = useMemo<Entry[]>(() => {
+    const list: Entry[] = saved.map((p) => ({ id: p.id, name: p.name, lat: p.lat, lon: p.lon, saved: true }));
+    if (candidate && !saved.some((p) => samePlace(p, candidate))) {
+      list.push({ id: 'candidato', name: candidateName ?? 'Lugar elegido', lat: candidate.lat, lon: candidate.lon, saved: false });
+    }
+    return list;
+  }, [saved, candidate, candidateName]);
+  const active = entries.find((e) => e.id === activeId) ?? entries[entries.length - 1] ?? null;
+
+  const pick = useCallback((p: LatLon) => {
+    setCandidate(p);
+    setActiveId('candidato');
+    setFocus({ ...p, n: Date.now() });
+    setMsg(null);
+  }, []);
+
+  const useMyLocation = () => {
+    if (!('geolocation' in navigator)) {
+      setMsg({ kind: 'warn', text: 'Tu navegador no permite usar la ubicación. Buscá la dirección o tocá el mapa.' });
+      return;
+    }
+    setGeoBusy(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setGeoBusy(false);
+        pick({ lat: pos.coords.latitude, lon: pos.coords.longitude });
+      },
+      (err) => {
+        setGeoBusy(false);
+        setMsg({
+          kind: 'warn',
+          text: err.code === err.PERMISSION_DENIED ? 'No diste permiso para usar tu ubicación. Podés buscar la dirección o tocar el mapa.' : 'No pudimos obtener tu ubicación. Probá buscar la dirección o tocar el mapa.',
+        });
+      },
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 },
+    );
+  };
+
+  const savePlace = () => {
+    if (!candidate) return;
+    const r = addPlace(saved, saveName, candidate.lat, candidate.lon, `p${Date.now().toString(36)}`);
+    if (!r.ok) {
+      setMsg({ kind: 'warn', text: r.reason });
+      return;
+    }
+    const ok = savePlaces(window.localStorage, r.places);
+    setSaved(r.places);
+    setSaveName('');
+    setActiveId(r.places[r.places.length - 1]?.id ?? null);
+    setMsg(ok ? { kind: 'info', text: 'Guardado en este dispositivo.' } : { kind: 'warn', text: 'No pudimos guardarlo en este navegador (¿modo privado?). Lo verás solo mientras la página esté abierta.' });
+  };
+  const dropPlace = (id: string) => {
+    const next = removePlace(saved, id);
+    setSaved(next);
+    savePlaces(window.localStorage, next);
+    setActiveId(null);
+  };
+
+  /* ---- relieve de cada lugar ---- */
+  useEffect(() => {
+    for (const e of entries) {
+      const k = keyOf(e);
+      if (requested.current.has(k)) continue;
+      requested.current.add(k);
+      const set = (t: PlaceTerrain) => setTerrain((prev) => ({ ...prev, [k]: t }));
+      connectLevelAt(manifest, e.lat, e.lon)
+        .then((v) => {
+          const [w, s, ee, n] = manifest.bbox;
+          const inside = e.lon >= w && e.lon <= ee && e.lat >= s && e.lat <= n;
+          set(!inside ? { status: 'outside' } : v === null ? { status: 'nodata' } : { status: 'ok', connectLevel: v });
+        })
+        .catch((err: unknown) => set({ status: 'error', message: err instanceof Error ? err.message : 'No se pudo leer el relieve.' }));
+    }
+  }, [entries, manifest]);
+
+  /* ---- raster para el mapa ---- */
+  useEffect(() => {
+    if (!dem) return;
+    let alive = true;
+    loadRasterField(manifest, dem as DemManifest)
+      .then((f) => alive && setField(f))
+      .catch((e: unknown) => alive && setProblem(`No se pudo cargar el relieve del mapa: ${e instanceof Error ? e.message : String(e)}`));
+    return () => {
+      alive = false;
+    };
+  }, [manifest, dem]);
+
+  /* ---- río por día (hoy…+14) y para la fecha elegida ---- */
+  const days = useMemo(() => nextDays(today, HORIZON), [today]);
+  const riverBy = useMemo(() => {
+    const m = new Map<string, RiverForDate>();
+    for (const d of days) m.set(d, riverForDate({ date: d, today, observations: obs, presets, trend }));
+    return m;
+  }, [days, today, obs, presets, trend]);
+  const river: RiverForDate = riverBy.get(date) ?? riverForDate({ date, today, observations: obs, presets, trend });
+  const last = obs[obs.length - 1] ?? null;
+
+  const answerFor = useCallback(
+    (e: Entry, r: RiverForDate): PlaceAnswer => {
+      const t = terrain[keyOf(e)];
+      if (!t) return { tone: 'unknown', why: 'nodata', detail: 'Calculando…' };
+      return answerForPlace(gauge, r, t, e.lat);
+    },
+    [terrain, gauge],
+  );
+  const answers = useMemo(() => entries.map((e) => ({ e, a: answerFor(e, river), loading: terrain[keyOf(e)] === undefined })), [entries, answerFor, river, terrain]);
+
+  /* ---- mapa: agua para la fecha ---- */
+  useEffect(() => {
+    const h = handle.current;
+    if (!h) return;
+    if (river.ok) {
+      const u = gauge.vertical_uncertainty_m;
+      h.layer.setParams({
+        low0: gauge.zero_msnm + river.level.low - u,
+        high0: gauge.zero_msnm + river.level.high + u,
+        slopeMin: gauge.slope_cm_per_km.min / 100,
+        slopeMax: gauge.slope_cm_per_km.max / 100,
+        portLat: gauge.port.lat,
+        depth: false,
+      });
+    } else {
+      h.layer.setParams({ low0: -1e4, high0: -1e4, slopeMin: 0, slopeMax: 0, depth: false });
+    }
+  }, [river, gauge, mapReady, field]);
+
+  const markers = useMemo<PlaceMarker[]>(
+    () =>
+      answers.map(({ e, a, loading }) => {
+        const tone: Tone = loading ? 'unknown' : a.tone;
+        return { id: e.id, lat: e.lat, lon: e.lon, tone, symbol: SYMBOL[tone], active: e.id === active?.id, label: `${e.name}: ${loading ? 'calculando' : TONE_TITLE[tone]}` };
+      }),
+    [answers, active?.id],
+  );
+
+  /* ---- ▶ avanzar días ---- */
+  useEffect(() => {
+    if (!playing) return;
+    const t = setInterval(() => {
+      setDate((d) => {
+        const next = addDays(d, 1);
+        if (diffDays(today, next) > HORIZON) {
+          setPlaying(false);
+          return d;
+        }
+        return next;
+      });
+    }, 900);
+    return () => clearInterval(t);
+  }, [playing, today]);
+  const togglePlay = () => {
+    if (playing) return setPlaying(false);
+    if (offset >= HORIZON) setDate(today);
+    setPlaying(true);
+  };
+  const chooseDate = (d: string) => {
+    setPlaying(false);
+    setDate(d);
+  };
+
+  /* ---- URL (para recargar / compartir) ---- */
+  useEffect(() => {
+    const q = serializeCitizenQuery({ lat: active?.lat, lon: active?.lon, date });
+    window.history.replaceState(null, '', `${window.location.pathname}${q ? `?${q}` : ''}`);
+  }, [active?.lat, active?.lon, date]);
+
+  /* ---- compartir ---- */
+  const activeAnswer = active ? answers.find((x) => x.e.id === active.id) : undefined;
+  const shareUrl = () => `${window.location.origin}${window.location.pathname}?${serializeCitizenQuery({ lat: active?.lat, lon: active?.lon, date })}`;
+  const shareText = () => {
+    const tone: Tone = activeAnswer?.a.tone ?? 'unknown';
+    const who = active ? `${active.saved ? active.name : 'Mi lugar'}: ` : '';
+    return `${EMOJI[tone]} ${who}${TONE_TITLE[tone]} (para el ${dayMonth(date)}).\nEstimación EXPERIMENTAL, no oficial, puede fallar. Seguí a la DMH, la SEN y tu municipalidad.\nMirá el tuyo: ${shareUrl()}`;
+  };
+  const copyLink = async () => {
+    const url = shareUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      setToast('Link copiado.');
+    } catch {
+      setToast(url);
+    }
+  };
+
+  const refText = river.ok ? nearestReference(river.level.central, presets).sentence : '';
+  const rain = active ? `/mapa/?lat=${active.lat.toFixed(5)}&lon=${active.lon.toFixed(5)}` : '/mapa/';
+
+  return (
+    <div className="citizen">
+      <div className="big-disclaimer" role="note">
+        <strong>{BIG_DISCLAIMER_HEAD}</strong> {BIG_DISCLAIMER_BODY}
+      </div>
+
+      {/* Paso 1 */}
+      <section className="step" aria-labelledby="paso1">
+        <h2 id="paso1"><span className="step-n" aria-hidden="true">1</span> Tu lugar</h2>
+        <LocationInput
+          heading={null}
+          label="Escribí una dirección, pegá un link de Google Maps o poné las coordenadas"
+          submitText="Buscar"
+          getReference={() => ({ lat: -25.28, lon: -57.63 })}
+          onSelect={(p) => pick(p)}
+          help={<>También funciona un Plus Code. Lo que escribís se busca solo cuando tocás «Buscar».</>}
+        />
+        <div className="actions">
+          <button type="button" className="btn btn-secondary" onClick={useMyLocation} disabled={geoBusy}>
+            <IconPin /> {geoBusy ? 'Buscando tu ubicación…' : 'Usar mi ubicación'}
+          </button>
+          <a className="btn btn-secondary" href="#mapa-ciudadano">O tocá un punto en el mapa ↓</a>
+        </div>
+        <p className="help">Tu ubicación se usa solo en tu navegador para este cálculo. No se envía a ningún servidor.</p>
+        {msg && <div className={`msg msg-${msg.kind}`} role="status">{msg.text}</div>}
+
+        {entries.length > 0 && (
+          <div className="chips" role="group" aria-label="Tus lugares">
+            {entries.map((e) => (
+              <button key={e.id} type="button" className="place-chip" aria-pressed={e.id === active?.id} onClick={() => { setActiveId(e.id); setFocus({ lat: e.lat, lon: e.lon, n: Date.now() }); }}>
+                <IconPin /> {e.name}{e.saved ? '' : ' (sin guardar)'}
+              </button>
+            ))}
+          </div>
+        )}
+        {candidate && !saved.some((p) => samePlace(p, candidate)) && (
+          <form className="save-form" onSubmit={(ev) => { ev.preventDefault(); savePlace(); }}>
+            <label htmlFor="place-name">Ponele un nombre para guardarlo y compararlo (hasta {MAX_PLACES} lugares)</label>
+            <div className="form-row">
+              <input id="place-name" type="text" list="place-names" maxLength={30} value={saveName} onChange={(e) => setSaveName(e.target.value)} autoComplete="off" placeholder="Mi casa" />
+              <datalist id="place-names"><option value="Mi casa" /><option value="Casa de mis padres" /><option value="Mi trabajo" /></datalist>
+              <button type="submit" className="btn" disabled={saved.length >= MAX_PLACES}>Guardar lugar</button>
+            </div>
+          </form>
+        )}
+        <p className="help">Se guarda solo en este dispositivo; no se envía a ningún servidor.</p>
+      </section>
+
+      {/* Paso 2 */}
+      <section className="step" aria-labelledby="paso2">
+        <h2 id="paso2"><span className="step-n" aria-hidden="true">2</span> ¿Para qué fecha?</h2>
+        <div className="date-row">
+          <label htmlFor="fecha">Fecha</label>
+          <input id="fecha" type="date" min={today} max={lastMax} value={date} onChange={(e) => e.target.value && chooseDate(e.target.value < today ? today : e.target.value)} />
+          <span className="date-long">{longDate(date)}{offset === 0 ? ' (hoy)' : ''}</span>
+        </div>
+        <div className="actions" role="group" aria-label="Atajos de fecha">
+          <button type="button" className="btn btn-secondary" onClick={() => chooseDate(today)} aria-pressed={offset === 0}>Hoy</button>
+          <button type="button" className="btn btn-secondary" onClick={() => chooseDate(addDays(today, 3))} aria-pressed={offset === 3}>En 3 días</button>
+          <button type="button" className="btn btn-secondary" onClick={() => chooseDate(addDays(today, 7))} aria-pressed={offset === 7}>En 1 semana</button>
+          <button type="button" className="btn btn-secondary" onClick={() => chooseDate(addDays(today, 14))} aria-pressed={offset === 14}>En 2 semanas</button>
+        </div>
+        <div className="timeline">
+          <button type="button" className="btn btn-accent play" onClick={togglePlay} aria-pressed={playing}>{playing ? '⏸ Pausa' : '▶ Ver día por día'}</button>
+          <label htmlFor="linea">Día</label>
+          <input
+            id="linea"
+            type="range"
+            min={0}
+            max={HORIZON}
+            step={1}
+            value={sliderValue}
+            onChange={(e) => chooseDate(addDays(today, Number(e.target.value)))}
+            aria-valuetext={beyond ? 'más allá de 2 semanas' : `${longDate(date)}, dentro de ${offset} días`}
+          />
+        </div>
+        <div className="day-strip" role="group" aria-label={active ? `Cómo se ve cada día para ${active.name}` : 'Días'}>
+          {days.map((d) => {
+            const r = riverBy.get(d);
+            const e = active;
+            const t = e && r ? (terrain[keyOf(e)] ? answerFor(e, r).tone : 'unknown') : 'unknown';
+            return (
+              <button key={d} type="button" className={`day tone-${t}`} aria-pressed={d === date} aria-label={`${longDate(d)}: ${active ? TONE_TITLE[t] : 'elegí un lugar'}`} onClick={() => chooseDate(d)}>
+                <span className="day-sym" aria-hidden="true">{active ? SYMBOL[t] : '·'}</span>
+                <span className="day-d" aria-hidden="true">{shortDate(d)}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="help">Los símbolos resumen cada día para el lugar marcado: ✓ no llegaría · ! podría llegar cerca · ✕ es probable que llegue · ? sin datos.</p>
+      </section>
+
+      {/* Respuesta */}
+      <section className="step" aria-labelledby="respuesta">
+        <h2 id="respuesta"><span className="step-n" aria-hidden="true">3</span> La respuesta para el {dayMonth(date)}</h2>
+        <div aria-live={playing ? 'off' : 'polite'} aria-atomic="false" className="answers" data-testid="respuesta">
+          <div className="river-box">
+            {river.ok ? (
+              <>
+                <p className="river-main">{riverSentence(date, river.level, last, today)}</p>
+                {refText && <p>{refText}</p>}
+                <p className="muted">Dato: {river.sourceText}.</p>
+                {river.cautions.map((c) => <p key={c} className="msg msg-warn">{c}</p>)}
+                {river.source === 'tendencia' && river.daysAhead > 7 && <p className="muted">Cuanto más lejos la fecha, menos confiable es la estimación.</p>}
+              </>
+            ) : (
+              <>
+                <p className="river-main">{river.kind === 'horizon' ? 'Para esa fecha no hay estimación posible.' : 'No pudimos estimar el nivel del río para esa fecha.'}</p>
+                <p>{river.reason}</p>
+                {river.kind === 'horizon' && <p>{SEASON_TEXT}</p>}
+              </>
+            )}
+          </div>
+
+          {entries.length === 0 && <div className="empty">Elegí un lugar en el paso 1 y te decimos si el agua del río le llegaría.</div>}
+
+          {answers.map(({ e, a, loading }) => {
+            const tone: Tone = loading ? 'unknown' : a.tone;
+            return (
+              <article key={e.id} className={`answer tone-${tone}${e.id === active?.id ? ' is-active' : ''}`} aria-labelledby={`ans-${e.id}`}>
+                <ToneIcon tone={tone} />
+                <div className="answer-body">
+                  <p className="answer-place" id={`ans-${e.id}`}>{e.name}{e.saved ? '' : ' (sin guardar)'}</p>
+                  <p className="answer-title">{loading ? 'Calculando…' : a.tone === 'unknown' && a.why === 'outside' ? 'Fuera del área que podemos calcular' : TONE_TITLE[tone]}</p>
+                  {!loading && a.tone === 'unknown' && <p>{a.detail}</p>}
+                  {!loading && a.tone !== 'unknown' && (
+                    <>
+                      <p>{gapSentence(a.marginCentral)}</p>
+                      <p className="muted">
+                        {a.tone === 'safe' && 'Hay buen margen, incluso contando la incertidumbre. Igual, seguí los avisos oficiales.'}
+                        {a.tone === 'near' && 'El resultado depende de la incertidumbre: podría quedar a salvo o ser alcanzado.'}
+                        {a.tone === 'likely' && 'Incluso en el caso más favorable de la estimación, el agua llegaría a ese punto.'}
+                      </p>
+                    </>
+                  )}
+                </div>
+                <div className="answer-actions">
+                  <button type="button" className="btn btn-secondary" onClick={() => { setActiveId(e.id); setFocus({ lat: e.lat, lon: e.lon, n: Date.now() }); }}>Ver en el mapa</button>
+                  {e.saved && <button type="button" className="btn btn-secondary" onClick={() => dropPlace(e.id)} aria-label={`Quitar ${e.name}`}>Quitar</button>}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <p className="msg msg-info" role="note">
+          <IconCloudRain className="note-icon" /> {NOT_ONLY_RIVER}{' '}
+          <Link href={rain} prefetch={false}>Ver el pronóstico de lluvia de este punto</Link>.
+        </p>
+      </section>
+
+      {/* Mapa */}
+      <section className="step" aria-labelledby="mapa-h" id="mapa-ciudadano">
+        <h2 id="mapa-h"><span className="step-n" aria-hidden="true">4</span> El mapa para el {dayMonth(date)}</h2>
+        {problem && <div className="msg msg-error" role="alert">{problem}</div>}
+        <div className="map-wrap citizen-map">
+          <ScenarioMap
+            field={field}
+            forceTexture={null}
+            point={null}
+            markers={markers}
+            focus={focus}
+            ariaLabel={`Mapa con la zona donde el agua del río podría llegar el ${dayMonth(date)}`}
+            onReady={(h) => {
+              handle.current = h;
+              setMapReady(true);
+            }}
+            onTextureMode={() => undefined}
+            onPick={(p) => pick(p)}
+            onError={setProblem}
+          />
+        </div>
+        <div className="legend citizen-legend" aria-label="Leyenda del mapa">
+          <span><i className="sw sw-safe" /> Zona donde probablemente llegue el agua</span>
+          <span><i className="sw sw-poss" /> Zona donde podría llegar</span>
+          <span><i className="sw sw-none" /> Sin color: el río no llegaría según el relieve</span>
+        </div>
+        <p className="help">Tocá un punto del mapa para ver ese lugar. {river.ok ? '' : 'Para esta fecha no se dibuja agua porque no hay estimación.'} Mapa base © OpenStreetMap contributors (OpenFreeMap); relieve Copernicus GLO-30.</p>
+      </section>
+
+      {/* Qué hacer */}
+      <section className="step" aria-labelledby="prepararte">
+        <h2 id="prepararte">Cómo prepararte</h2>
+        <ul className="prepare">{PREPARE_LIST.map((t) => <li key={t}>{t}</li>)}</ul>
+        <p><strong>Emergencias: 911.</strong></p>
+      </section>
+
+      {/* Compartir */}
+      <section className="step" aria-labelledby="compartir">
+        <h2 id="compartir">Compartir</h2>
+        <div className="actions">
+          <a className="btn" href={`https://wa.me/?text=${encodeURIComponent(shareText())}`} target="_blank" rel="noopener noreferrer">Compartir por WhatsApp</a>
+          <button type="button" className="btn btn-secondary" onClick={() => void copyLink()}>Copiar link</button>
+        </div>
+        <p className="help"><strong>Ojo:</strong> el link incluye la ubicación del lugar elegido. Compartilo solo con personas de confianza.</p>
+        {toast && <p className="help" role="status">{toast}</p>}
+      </section>
+
+      {/* Detalles técnicos */}
+      <details className="tech">
+        <summary>Detalles técnicos</summary>
+        <TechDetails river={river} active={active} activeAnswer={activeAnswer?.a ?? null} terrain={active ? terrain[keyOf(active)] : undefined} gauge={gauge} date={date} />
+      </details>
+    </div>
+  );
+}
+
+function TechDetails({
+  river,
+  active,
+  activeAnswer,
+  terrain,
+  gauge,
+  date,
+}: {
+  river: RiverForDate;
+  active: Entry | null;
+  activeAnswer: PlaceAnswer | null;
+  terrain: PlaceTerrain | undefined;
+  gauge: ScenarioData['manifest']['gauge'];
+  date: string;
+}) {
+  return (
+    <div>
+      <dl className="facts">
+        <dt>Fecha</dt><dd>{date}</dd>
+        <dt>Nivel del río en la escala de Asunción</dt>
+        <dd>{river.ok ? `${meters(river.level.central)} m (rango ${meters(river.level.low)}–${meters(river.level.high)} m). ${river.sourceText}.` : river.reason}</dd>
+        <dt>Cero de la escala</dt><dd>{gauge.zero_msnm} m s.n.m. (la escala marca 0 a esa altura sobre el nivel del mar)</dd>
+        {active && <><dt>Lugar</dt><dd>{active.lat.toFixed(5)}, {active.lon.toFixed(5)}</dd></>}
+        {terrain?.status === 'ok' && <><dt>Altura del terreno para que el agua llegue (conexión al río)</dt><dd>{meters(terrain.connectLevel, 1)} m s.n.m.</dd></>}
+        {activeAnswer && activeAnswer.tone !== 'unknown' && (
+          <>
+            <dt>Altura del agua en ese lugar</dt>
+            <dd>≈ {meters(activeAnswer.band.central, 1)} m s.n.m. (rango {meters(activeAnswer.band.low, 1)}–{meters(activeAnswer.band.high, 1)} m s.n.m.)</dd>
+            <dt>Margen (terreno − agua)</dt>
+            <dd>≈ {meters(activeAnswer.marginCentral, 1)} m (de {meters(activeAnswer.marginMin, 1)} a {meters(activeAnswer.marginMax, 1)} m)</dd>
+          </>
+        )}
+      </dl>
+      <p>
+        Método: el nivel de la escala se convierte en altura sobre el nivel del mar sumando el cero de la escala, una pendiente del agua río arriba (0–{gauge.slope_cm_per_km.max} cm/km) y una incertidumbre de ±{gauge.vertical_uncertainty_m} m (datum y relieve).
+        El agua «llega» donde el relieve queda conectado al río por debajo de esa altura. Verde: el terreno queda al menos 1 m por encima de la zona «podría llegar».
+        El relieve es un modelo de 30 m que incluye edificios y árboles: no es la altura de tu piso.
+      </p>
+      <p>
+        <Link href="/escenarios/" prefetch={false}>Escenarios (modo avanzado)</Link> · <Link href="/metodologia/" prefetch={false}>Metodología</Link>
+      </p>
+    </div>
+  );
+}
