@@ -1,0 +1,32 @@
+{
+  "stations": [
+    {
+      "id": "dmh-2000086218",
+      "source_id": "dmh",
+      "source_station_code": "2000086218",
+      "name": "Asunción",
+      "river": "Paraguay",
+      "location": {
+        "lat": -25.283,
+        "lon": -57.636,
+        "precision": "approximate",
+        "note": "Ubicación APROXIMADA (punto en la zona del Puerto de Asunción), NO es la del limnímetro: la DMH no publica coordenadas de la estación en las páginas consultadas. No usar para cálculos de distancia o cota."
+      },
+      "department": "Capital",
+      "municipality": "Asunción",
+      "unit": "m",
+      "gauge_zero_elevation": null,
+      "vertical_datum": null,
+      "latest": {
+        "date": "2026-12-20",
+        "value": 8.26
+      },
+      "freshness": {
+        "status": "fresh",
+        "last_success_at": "2026-12-20T15:59:25Z",
+        "last_attempt_at": "2026-12-20T15:59:25Z"
+      }
+    }
+  ],
+  "generated_at": "2026-12-20T15:59:25Z"
+}

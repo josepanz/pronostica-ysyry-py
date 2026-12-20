@@ -1,0 +1,117 @@
+{
+  "sources": [
+    {
+      "id": "dmh",
+      "organization": "Dirección de Meteorología e Hidrología (DMH), Paraguay",
+      "name": "Nivel del río – estaciones convencionales",
+      "url": "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php",
+      "terms_url": null,
+      "license": "desconocida — pendiente de verificación",
+      "attribution": "Dirección de Meteorología e Hidrología (DMH), Paraguay",
+      "variables": [
+        "nivel_del_rio"
+      ],
+      "status": "active",
+      "ingestion_method": "Lectura de la tabla HTML pública (1 solicitud por corrida) y acumulación diaria",
+      "last_verified_at": "2026-12-20T00:00:00Z",
+      "limitations": [
+        "La página solo expone los últimos ~15 días; el histórico se construye acumulando corridas diarias.",
+        "Los parámetros de consulta histórica (desde/hasta) no funcionan.",
+        "No hay coordenadas ni cota del cero de escala publicadas en las páginas consultadas.",
+        "Sin términos de uso ni licencia verificados."
+      ]
+    },
+    {
+      "id": "annp",
+      "organization": "Administración Nacional de Navegación y Puertos (ANNP), Paraguay",
+      "name": "Nivel del río Paraguay (comunicados)",
+      "url": "https://annp.gov.py/",
+      "terms_url": null,
+      "license": "desconocida — pendiente de verificación",
+      "attribution": "Administración Nacional de Navegación y Puertos (ANNP), Paraguay",
+      "variables": [
+        "nivel_del_rio"
+      ],
+      "status": "manual",
+      "ingestion_method": "Consulta manual (el sitio bloquea clientes automáticos)",
+      "last_verified_at": null,
+      "limitations": [
+        "Responde con un desafío/bloqueo a clientes automáticos; no se ingiere automáticamente.",
+        "Tabla de máximos/mínimos anuales 1980–2026 a transcribir manualmente; el máximo de 1983 (9,01 m) coincide con la DMH."
+      ]
+    },
+    {
+      "id": "siap-ine",
+      "organization": "Instituto Nacional de Estadística (INE) – SIAP",
+      "name": "Sistema de Indicadores Ambientales del Paraguay (SIAP)",
+      "url": "https://siaparaguay.ine.gov.py/indicadors/detalle/43",
+      "terms_url": null,
+      "license": "desconocida — pendiente de verificación",
+      "attribution": "Instituto Nacional de Estadística (INE), Paraguay",
+      "variables": [],
+      "status": "planned",
+      "ingestion_method": "Por investigar (la descarga se arma por JavaScript)",
+      "last_verified_at": null,
+      "limitations": [
+        "Mecanismo de descarga y licencia sin verificar."
+      ]
+    },
+    {
+      "id": "copernicus-dem-glo30",
+      "organization": "ESA / Unión Europea (Copernicus), distribuido en AWS Open Data",
+      "name": "Copernicus DEM GLO-30 (DSM, ~30 m)",
+      "url": "https://registry.opendata.aws/copernicus-dem/",
+      "terms_url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "license": "GLO-30 Public — uso libre para el público general bajo la licencia Copernicus/ESA (ver terms_url); exige aviso de fuente",
+      "attribution": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "variables": [
+        "elevacion_superficie"
+      ],
+      "status": "active",
+      "ingestion_method": "Lectura por ventana de COG público en S3 y recorte por región",
+      "last_verified_at": "2026-12-20T00:00:00Z",
+      "limitations": [
+        "Es un modelo digital de superficie (DSM) - incluye edificios y vegetación; no es cota de piso.",
+        "Resolución ~30 m; el microrelieve queda suavizado.",
+        "Datum vertical EGM2008, no el cero de escala de las estaciones."
+      ]
+    },
+    {
+      "id": "openfreemap",
+      "organization": "OpenFreeMap / contribuyentes de OpenStreetMap",
+      "name": "OpenFreeMap (teselas vectoriales sobre datos de OpenStreetMap)",
+      "url": "https://openfreemap.org/",
+      "terms_url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0 (datos © OpenStreetMap contributors)",
+      "attribution": "© OpenStreetMap contributors",
+      "variables": [
+        "mapa_base"
+      ],
+      "status": "active",
+      "ingestion_method": "Teselas consumidas directamente desde el navegador",
+      "last_verified_at": null,
+      "limitations": [
+        "Solo mapa base; no se derivan datos hidrológicos de él."
+      ]
+    },
+    {
+      "id": "nominatim",
+      "organization": "OpenStreetMap Foundation",
+      "name": "Nominatim (geocodificación)",
+      "url": "https://nominatim.openstreetmap.org/",
+      "terms_url": "https://operations.osmfoundation.org/policies/nominatim/",
+      "license": "ODbL 1.0 (datos © OpenStreetMap contributors)",
+      "attribution": "© OpenStreetMap contributors",
+      "variables": [
+        "geocodificacion"
+      ],
+      "status": "active",
+      "ingestion_method": "Uso liviano desde el navegador (máx. 1 solicitud/s, sin autocompletado, con caché)",
+      "last_verified_at": null,
+      "limitations": [
+        "Servicio público sin garantías; solo búsqueda manual puntual."
+      ]
+    }
+  ],
+  "generated_at": "2026-12-20T16:00:32Z"
+}

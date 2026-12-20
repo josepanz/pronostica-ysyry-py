@@ -1,0 +1,46 @@
+{
+  "runs": [
+    {
+      "id": "dmh-20261220T155924Z",
+      "source_id": "dmh",
+      "dataset": "dmh-nivel-rio-convencional",
+      "started_at": "2026-12-20T15:59:24Z",
+      "finished_at": "2026-12-20T15:59:25Z",
+      "status": "success",
+      "records_read": 15,
+      "records_written": 0,
+      "records_rejected": 0,
+      "source_sha256": "356d52d017bff5fd70c80336ddbec71d9e413c0f964f1e3a381fd0de50619e04",
+      "error_message": null,
+      "code_version": "0.1.0"
+    },
+    {
+      "id": "copernicus-dem-glo30-20261220T155911Z",
+      "source_id": "copernicus-dem-glo30",
+      "dataset": "cop-glo30",
+      "started_at": "2026-12-20T15:59:11Z",
+      "finished_at": "2026-12-20T15:59:18Z",
+      "status": "success",
+      "records_read": 1,
+      "records_written": 1,
+      "records_rejected": 0,
+      "source_sha256": null,
+      "error_message": null,
+      "code_version": "0.1.0"
+    },
+    {
+      "id": "dmh-20261220T155910Z",
+      "source_id": "dmh",
+      "dataset": "dmh-nivel-rio-convencional",
+      "started_at": "2026-12-20T15:59:10Z",
+      "finished_at": "2026-12-20T15:59:11Z",
+      "status": "success",
+      "records_read": 15,
+      "records_written": 15,
+      "records_rejected": 0,
+      "source_sha256": "356d52d017bff5fd70c80336ddbec71d9e413c0f964f1e3a381fd0de50619e04",
+      "error_message": null,
+      "code_version": "0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# ysyry-pipelines
+
+Pipelines que producen `data/published/v1/` (contrato en `../contracts/`). Python ≥ 3.12.
+
+## Instalar y probar
+```bash
+python -m venv pipelines/.venv
+pipelines/.venv/Scripts/pip install -e "pipelines[dev]"   # Linux/macOS: .venv/bin/pip
+python -m pytest pipelines      # sin red
+ruff check pipelines
+```
+
+## Correr (desde la raíz del repo)
+```bash
+python -m ysyry_pipelines ingest dmh       # nivel del río Asunción (1 solicitud), merge acumulativo
+python -m ysyry_pipelines ingest dem       # recorte Copernicus GLO-30 (lee ventana del COG en S3)
+python -m ysyry_pipelines ingest catalog   # sources.json, stations.json, events/*.json
+python -m ysyry_pipelines ingest all
+```
+Una falla de la fuente (red, HTML distinto) se registra como `failed` en `ingestion/runs.json`, no borra
+datos y termina con código 0. Un bug o un artefacto que incumple el contrato lanza excepción (código ≠ 0).
+
+## Qué produce
+`series/dmh-2000086218.{json,csv}` · `stations.json` · `sources.json` · `events/1983.json` ·
+`ingestion/runs.json` · `dem/cop-glo30-<region>.tif` + `dem/manifest.json`. Todo se valida con
+`jsonschema` antes de escribirse. Configuración en `config/` (regiones, estaciones, fuentes) y
+`curated/` (eventos). El HTML crudo queda solo local en `data/raw/` (gitignoreado).
+
+## Limitaciones
+- La DMH expone ~15 días: el histórico es el que se acumula desde la primera corrida; sin 1983.
+- Ubicación de la estación Asunción **aproximada** (la DMH no publica coordenadas); sin cota de cero de escala.
+- DEM: DSM de ~30 m, EGM2008, no es cota de piso. Solo bbox dentro de una tesela de 1°.
+- `stations.json` cambia en cada corrida (`last_attempt_at`); `sources.json` conserva `generated_at` si no hay cambios.
+- Licencia de la DMH sin verificar (ver `config/sources.yml`).

@@ -1,0 +1,6 @@
+# Regiones para las que se recorta el DEM. bbox = [minLon, minLat, maxLon, maxLat] (EPSG:4326).
+regions:
+  # Área piloto (Gran Asunción / Limpio); ampliable agregando regiones o ensanchando el bbox.
+  - id: gran-asuncion-limpio
+    name: Gran Asunción – Limpio (área piloto)
+    bbox: [-57.75, -25.40, -57.35, -25.05]

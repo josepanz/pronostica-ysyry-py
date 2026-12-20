@@ -13,3 +13,4 @@ coverage/
 data/raw/
 data/cache/
 *.log
+*.egg-info/
