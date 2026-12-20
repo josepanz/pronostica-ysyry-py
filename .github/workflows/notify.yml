@@ -1,0 +1,36 @@
+name: Aviso Telegram
+
+# Se ejecuta cuando termina bien la ingesta diaria (o a mano). Lee los datos ya publicados en main.
+on:
+  workflow_run:
+    workflows: ["ingest"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notify
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencia mínima
+        run: pip install "httpx>=0.27"
+      - name: Enviar aviso
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        working-directory: pipelines
+        run: python -m pronostica_pipelines.notify
