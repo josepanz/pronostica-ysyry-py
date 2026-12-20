@@ -1,0 +1,13 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-py/v1/rain-series","type":"object",
+"required":["area_id","source_id","dataset_version","unit","aggregation","time_resolution","bbox","observations","gaps","limitations"],
+"additionalProperties":false,
+"properties":{"area_id":{"type":"string","pattern":"^[a-z0-9-]+$"},"source_id":{"type":"string"},
+"dataset_version":{"type":"string","description":"Producto y versión exactos, p.ej. 'CHIRPS v2.0 final, global daily, 0.05° (COG)'"},
+"unit":{"const":"mm"},"aggregation":{"const":"areal_mean"},"time_resolution":{"const":"P1D"},
+"bbox":{"type":"array","minItems":4,"maxItems":4,"items":{"type":"number"},"description":"[minLon,minLat,maxLon,maxLat] EPSG:4326; celdas cuyo centro cae dentro"},
+"observations":{"type":"array","description":"Ordenadas por fecha ascendente, una por fecha (día UTC de la fuente).","items":{"type":"object","additionalProperties":false,
+ "required":["date","value","cells_used"],
+ "properties":{"date":{"type":"string","format":"date"},"value":{"type":"number","minimum":0},"cells_used":{"type":"integer","minimum":1}}}},
+"gaps":{"type":"array","description":"Rangos de fechas sin dato publicado por la fuente (no se interpolan).","items":{"type":"object","required":["from","to"],"additionalProperties":false,
+ "properties":{"from":{"type":"string","format":"date"},"to":{"type":"string","format":"date"}}}},
+"limitations":{"type":"array","items":{"type":"string"}}}}

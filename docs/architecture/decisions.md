@@ -34,3 +34,10 @@ Las ADR-001..008 de la especificación original siguen vigentes salvo lo que se 
     se instala en el esquema `extensions` para no exponer funciones `ST_*` como `/rpc/*`.
   - **Secretos**: la `anon key` es pública por diseño (la seguridad es RLS); la `service_role` y la
     cadena de conexión nunca van al repo ni al frontend.
+- **ADR-016 — Lluvia: CHIRPS por ventana de COG + Open-Meteo en el navegador** (2026-12-20). CHIRPS v2.0
+  final diario p05: los TIF globales pesan ~3,5 MB (.tif.gz) y los COG ~6,5 MB por día (≈ 7–12 GB para
+  2021–hoy), así que se leen por HTTP range solo las celdas del bbox (~50 KB/día) y se publica la media
+  areal; comando manual `ingest chirps` e incremental. El pronóstico Open-Meteo no pasa por pipeline
+  (ADR-009): lo consulta el navegador con caché en memoria, para respetar su condición de uso no comercial
+  sin redistribuir datos. Riesgo conocido: CHIRPS v2.0 se retira tras diciembre de 2026 → migrar a v3.
+

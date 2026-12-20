@@ -1,4 +1,4 @@
-"""CLI: python -m pronostica_pipelines ingest {dmh,dem,anuarios,catalog,all} | db sync"""
+"""CLI: python -m pronostica_pipelines ingest {dmh,dem,anuarios,chirps,catalog,all} | db sync"""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="pronostica_pipelines")
     sub = ap.add_subparsers(dest="cmd", required=True)
     ing = sub.add_parser("ingest")
-    ing.add_argument("target", choices=["dmh", "dem", "anuarios", "catalog", "all"])
+    ing.add_argument("target", choices=["dmh", "dem", "anuarios", "chirps", "catalog", "all"])
     db = sub.add_parser("db", help="base de datos Postgres/Supabase")
     db.add_argument("action", choices=["sync"])
     args = ap.parse_args(argv)
@@ -67,6 +67,16 @@ def main(argv: list[str] | None = None) -> int:
             for code, st in e.get("stations", {}).items():
                 if st["status"] != "published":
                     print(f"  {y} {st['name']} ({code}): {st['status']} {st.get('problems', '')}")
+    if t == "chirps":  # manual: no forma parte de `all` (cron diario); incremental
+        from .chirps import ingest_chirps
+
+        run = ingest_chirps(paths)
+        print(
+            f"chirps {run['dataset']}: {run['status']} días_disponibles={run['available_days']} "
+            f"leídos={run['records_read']} escritos={run['records_written']} "
+            f"sin_dato={run['records_rejected']}"
+            + (f" error={run['error_message']}" if run["error_message"] else "")
+        )
     if t in ("catalog", "all"):
         from .catalog import build_catalog
 

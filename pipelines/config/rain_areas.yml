@@ -1,0 +1,16 @@
+# Áreas para las que se publica precipitación diaria areal (media de las celdas CHIRPS cuyo centro cae en el bbox).
+# El bbox se toma de la región `region_id` de regions.yml (una sola fuente de verdad del polígono piloto).
+dataset:
+  id: chirps-v2.0-daily-final-p05
+  version: "CHIRPS v2.0 final, global daily, 0.05° (COG)"
+  # Lectura por ventana (HTTP range) de cada COG: ~50 KB por día en vez de ~6,5 MB.
+  base_url: https://data.chc.ucsb.edu/products/CHIRPS/v2.0/global_daily/cogs/p05
+  file_pattern: "{year}/chirps-v2.0.{year}.{month:02d}.{day:02d}.cog"
+  start: "2021-01-01"
+  nodata: -9999
+  pause_seconds: 0.5
+  workers: 4  # solicitudes simultáneas máximas; la fuente devuelve 429 si se abusa
+areas:
+  - id: gran-asuncion-limpio
+    name: Gran Asunción – Limpio (área piloto)
+    region_id: gran-asuncion-limpio

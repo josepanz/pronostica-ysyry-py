@@ -1,0 +1,16 @@
+{
+  "area_id": "test-area",
+  "source_id": "chirps",
+  "dataset_version": "SINTÉTICO — no es CHIRPS real",
+  "unit": "mm",
+  "aggregation": "areal_mean",
+  "time_resolution": "P1D",
+  "bbox": [-57.75, -25.4, -57.35, -25.05],
+  "observations": [
+    { "date": "2026-01-01", "value": 0, "cells_used": 56 },
+    { "date": "2026-01-02", "value": 12.5, "cells_used": 56 },
+    { "date": "2026-01-04", "value": 3.25, "cells_used": 55 }
+  ],
+  "gaps": [{ "from": "2026-01-03", "to": "2026-01-03" }],
+  "limitations": ["Fixture sintética."]
+}

@@ -100,3 +100,25 @@ Los textos de licencia y atribución se copian literalmente de `sources.yml`. Do
 ## Cómo reportar un problema de licencia
 
 Si detectás que una atribución o licencia de esta lista es incorrecta, abrí un issue (sin datos sensibles) o seguí [SECURITY.md](SECURITY.md) si el tema es sensible.
+
+### 8. CHIRPS v2.0 — Precipitación diaria (Climate Hazards Center, UCSB)
+
+| Campo | Valor |
+|---|---|
+| Organismo | Climate Hazards Center (CHC), UC Santa Barbara, con USGS |
+| URL | https://data.chc.ucsb.edu/products/CHIRPS/v2.0/global_daily/cogs/p05/ |
+| Uso en el proyecto | Media areal diaria (mm/día) del bbox piloto, leyendo por ventana el COG de cada día (`ingest chirps`, manual e incremental). |
+| Licencia | Dominio público (CC0): la página oficial (https://www.chc.ucsb.edu/data/chirps) dice «CHIRPS data is in the public domain as registered with Creative Commons». |
+| Atribución | Funk, C., Peterson, P., Landsfeld, M., Pedreros, D., Verdin, J., Shukla, S., Husak, G., Rowland, J., Harrison, L., Hoell, A., & Michaelsen, J. (2015). The climate hazards infrared precipitation with stations (CHIRPS): a new environmental record for monitoring extremes. *Scientific Data*, 2, 150066. https://doi.org/10.1038/sdata.2015.66 |
+| Restricciones | CHIRPS v2.0 se retira tras diciembre de 2026 (aviso en su README); la fuente recomienda CHIRPS v3. El diario es una desagregación (CFSv2) del total quincenal. |
+
+### 9. Open-Meteo — Pronóstico meteorológico
+
+| Campo | Valor |
+|---|---|
+| Organismo | Open-Meteo |
+| URL | https://open-meteo.com/en/docs |
+| Uso en el proyecto | El navegador consulta el pronóstico de lluvia de 7 días por punto; no se redistribuye ni se guarda en el repositorio. |
+| Licencia | Datos bajo CC BY 4.0 (https://open-meteo.com/en/terms). |
+| Atribución | Weather data by Open-Meteo.com (CC BY 4.0) — https://open-meteo.com/ |
+| Restricciones | La API gratuita es solo para uso no comercial (menos de 10 000 llamadas/día, 5 000/hora y 600/minuto); sitios con publicidad o suscripciones requieren plan de pago. |

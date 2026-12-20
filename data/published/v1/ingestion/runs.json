@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "id": "chirps-v2.0-daily-final-p05-20261220T190623Z",
+      "source_id": "chirps",
+      "dataset": "chirps-v2.0-daily-final-p05",
+      "started_at": "2026-12-20T19:06:23Z",
+      "finished_at": "2026-12-20T19:06:28Z",
+      "status": "success",
+      "records_read": 0,
+      "records_written": 0,
+      "records_rejected": 0,
+      "source_sha256": null,
+      "error_message": null,
+      "code_version": "0.1.0"
+    },
+    {
+      "id": "chirps-v2.0-daily-final-p05-20261220T184930Z",
+      "source_id": "chirps",
+      "dataset": "chirps-v2.0-daily-final-p05",
+      "started_at": "2026-12-20T18:49:30Z",
+      "finished_at": "2026-12-20T19:05:30Z",
+      "status": "success",
+      "records_read": 1746,
+      "records_written": 1746,
+      "records_rejected": 0,
+      "source_sha256": null,
+      "error_message": null,
+      "code_version": "0.1.0"
+    },
+    {
       "id": "dmh-convencional-2000086029-20261220T180128Z",
       "source_id": "dmh",
       "dataset": "dmh-convencional-2000086029",

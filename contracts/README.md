@@ -13,6 +13,7 @@ Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/
 | `annual-extremes/{station_id}.json` | `annual-extremes.schema.json` |
 | `corrections/{station_id}.json` | `corrections.schema.json` |
 | `dem/manifest.json` (+ `dem/*.tif`) | `dem-manifest.schema.json` |
+| `rain/{area_id}.json` (+ `rain/{area_id}.csv`) | `rain-series.schema.json` |
 
 Convenciones: fechas `YYYY-MM-DD` (día local de la fuente, `America/Asuncion`), instantes ISO-8601
 UTC con `Z`; unidades explícitas; `null` cuando un dato no se conoce (nunca un valor inventado).
@@ -34,3 +35,10 @@ observaciones diarias DMH sigue siendo `dmh-nivel-rio-convencional`; `runs.datas
 estación (`dmh-convencional-<código>`); `stations[].location` es `null` si la fuente oficial no
 publica coordenadas; `quality: "suspect"` sigue la regla de `docs/data-sources/quality.md`.
 `runs.json` conserva como máximo 5 corridas por `dataset` (tope del contrato: 200).
+
+`rain/{area_id}.json` (S5, 0.5): precipitación diaria **areal** (media en mm/día de las celdas CHIRPS cuyo
+centro cae en `bbox`; `cells_used` = celdas con dato ese día). `dataset_version` nombra producto y versión
+exactos; `gaps` lista rangos que la fuente no publica (no se interpolan); `limitations` es obligatoria.
+El día es el **día UTC** de la fuente (no se desplaza a hora local). CSV: `date,value,unit,cells_used,source_dataset`.
+Agregar la ruta es un cambio compatible de v1. El pronóstico Open-Meteo no se publica: lo consulta el
+navegador directamente y no tiene contrato propio.
