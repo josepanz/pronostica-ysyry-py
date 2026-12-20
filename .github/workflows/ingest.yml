@@ -51,6 +51,11 @@ jobs:
       - name: Lluvia CHIRPS (solo manual, incremental)
         if: github.event_name == 'workflow_dispatch' && inputs.chirps
         run: python -m pronostica_pipelines ingest chirps
+      # Pronóstico experimental de nivel (S10). Reentrena en cada corrida (≈ 2 s por estación con los modelos
+      # elegidos por la evaluación operativa publicada; no se guardan artefactos de modelo) y verifica los
+      # pronósticos archivados contra lo observado. Las salvaguardas retienen la cifra si algo no cuadra.
+      - name: Pronóstico experimental de nivel
+        run: python -m pronostica_pipelines forecast run
       - name: Catálogo
         run: python -m pronostica_pipelines ingest catalog
       - name: Publicar cambios

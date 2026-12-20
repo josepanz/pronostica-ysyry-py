@@ -124,3 +124,13 @@ dl.facts dd { margin: 0; }
 .rain-bar { display: block; width: 100%; background: #0a5a85; border-radius: 3px 3px 0 0; min-height: 1px; }
 .rain-val { font-weight: 600; }
 .rain-prob, .rain-date { color: var(--muted, #555); }
+
+/* Pronóstico experimental (S10): estilo distinto de lo observado (spec §11.4) */
+.forecast { border-left: 6px dashed var(--warn); padding-left: 1rem; margin: 1.5rem 0; }
+.forecast-notice { font-weight: 600; }
+.forecast-withheld { border: 2px solid var(--warn); background: #fff6e8; border-radius: var(--radius); padding: .8rem 1.1rem; margin: 1rem 0; }
+.forecast-withheld-title { font-size: 1.5rem; font-weight: 700; margin: 0 0 .4rem; }
+.forecast-withheld ul { font-size: 1.25rem; margin: .3rem 0 .6rem 1.2rem; }
+.forecast-tag { display: inline-block; font-size: .8rem; font-weight: 700; color: var(--warn); border: 1px solid var(--warn); border-radius: 4px; padding: 0 .3rem; }
+.forecast-table td:nth-child(3), .forecast-table td:nth-child(4) { color: #7a3d00; font-style: italic; }
+.forecast-limits { font-size: .9rem; }

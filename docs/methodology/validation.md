@@ -53,3 +53,26 @@ de verdad (la serie es continua); solo los pares cuya verdad cae fuera del perí
   intervalos de confianza de las diferencias entre modelos no se calcularon.
 - La elección de hiperparámetros usa 180 días de validación: puede no cubrir una estación completa del año.
 - La cobertura de los intervalos se mide solo en test y resultó inferior a la nominal.
+
+## Variante operativa (S10): rezagos limitados y conformal
+
+Mismo esquema (folds mensuales, validación de 180 d, test 2025 intocable), con tres diferencias: rezagos ≤ L, variantes en
+diferencias y intervalos por conformal split con corrección de muestra finita (detalle en
+[`forecasting.md`](forecasting.md#pronóstico-operativo-experimental-s10)).
+
+<!-- BEGIN GENERATED: operational-coverage -->
+Cobertura medida en **test 2025** de la banda p10–p90 (nominal 0,80) del modelo elegido por backtest; `*` = fuera de 0,80 ± 0,05 (se publica como «intervalo no calibrado»).
+
+| Estación | L | h1 | h2 | h3 | h4 | h5 | h6 | h7 |
+|---|---|---|---|---|---|---|---|---|
+| Fuerte Olimpo | 14 | 0,71* | 0,73* | 0,73* | 0,73* | 0,72* | 0,71* | 0,70* |
+| Concepción | 14 | 0,74* | 0,69* | 0,69* | 0,67* | 0,67* | 0,63* | 0,62* |
+| Rosario | 5 | 0,76 | 0,75* | 0,72* | 0,72* | 0,71* | 0,68* | 0,66* |
+| Villeta | 10 | 0,76 | 0,76 | 0,74* | 0,74* | 0,72* | 0,72* | 0,71* |
+| Asunción | 14 | 0,80 | 0,79 | 0,78 | 0,75 | 0,74* | 0,74* | 0,72* |
+<!-- END GENERATED: operational-coverage -->
+
+Controles automáticos nuevos (`pipelines/tests/test_forecast_operational.py`): rangos conformal a mano, cobertura en datos
+sintéticos marcados, `test_eleccion_de_modelo_no_mira_el_test`, tope de rezagos en las grillas, invariancia al nivel de las variantes en diferencias,
+cada salvaguarda (a–d y MASE por horizonte), etiqueta de intervalo no calibrado, archivo y verificación de pronósticos pasados, contrato estricto.
+

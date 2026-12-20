@@ -235,13 +235,14 @@ export interface EvalProtocol {
   backtest_period: EvalPeriod;
   min_train_days: number;
   validation_days: number;
-  interval: { lower_quantile: number; upper_quantile: number; nominal_coverage: number; residual_source: string };
+  interval: { lower_quantile: number; upper_quantile: number; nominal_coverage: number; residual_source: string; method?: string };
   flood_threshold: { quantile: number; computed_on: string; applied_to: string };
   skill_reference: string;
   bias_sign: string;
   seed: number;
   libraries: Record<string, string>;
   data_cutoff: string;
+  max_lag?: number;
   notes: string[];
 }
 export interface Evaluation {
@@ -273,4 +274,55 @@ export interface RainSeries {
   observations: RainObservation[];
   gaps: SeriesGap[];
   limitations: string[];
+}
+
+export type ForecastStatus = 'published' | 'withheld';
+export interface ForecastValue {
+  valid_date: string;
+  lead_days: number;
+  model_id: string;
+  p10: number;
+  p50: number;
+  p90: number;
+  interval_calibrated: boolean;
+}
+export interface ForecastVerificationItem {
+  valid_date: string;
+  lead_days: number;
+  observed: number;
+  error: number;
+  inside_interval: boolean;
+}
+export interface Forecast {
+  station_id: string;
+  issued_at: string;
+  origin_date: string;
+  model_id: string | null;
+  model_version: string;
+  code_version: string;
+  training_period: { start: string; end: string } | null;
+  max_lag: number;
+  lags_used: number[];
+  status: ForecastStatus;
+  withheld_reasons: string[];
+  guards: {
+    level_in_range: {
+      ok: boolean;
+      origin_level: number | null;
+      train_min: number | null;
+      train_max: number | null;
+      margin_fraction: number;
+    };
+    window_continuous: { ok: boolean; required_days: number; observed_days: number };
+    last_observation_age_days: { ok: boolean; value: number; max_allowed: number };
+    horizons_withheld: { lead_days: number; reason: string }[];
+  };
+  values: ForecastValue[];
+  skill_summary: {
+    nominal_coverage: number;
+    mase_backtest: { lead_days: number; model_id: string; mase: number | null }[];
+    coverage_test: { lead_days: number; model_id: string; coverage: number | null }[];
+  };
+  limitations: string[];
+  verification?: { checked_at: string; complete: boolean; items: ForecastVerificationItem[] };
 }

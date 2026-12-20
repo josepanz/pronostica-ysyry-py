@@ -6,7 +6,8 @@ import { SeriesChartLoader } from '@/components/SeriesChartLoader';
 import { DataProblem, Disclaimer } from '@/components/Notices';
 import { Freshness } from '@/components/StatusIcon';
 import { dataUrl } from '@/lib/config';
-import { serverData } from '@/lib/data/server';
+import { ForecastBlock } from '@/components/ForecastBlock';
+import { forecastArchive, serverData } from '@/lib/data/server';
 import { PRECISION_LABEL, formatDateTime } from '@/lib/labels';
 import { formatDate, formatMeters } from '@/lib/series';
 import { STATION_RAIN_AREA } from '@/lib/rain';
@@ -47,6 +48,8 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
   const series = await serverData.series(id);
   const extremes = await serverData.annualExtremes(id);
   const corrections = await serverData.corrections(id);
+  const forecast = await serverData.forecast(id);
+  const archive = forecast.status === 'ok' ? await forecastArchive(id) : [];
   const rainAreaId = STATION_RAIN_AREA[id];
   const rain = rainAreaId ? await serverData.rain(rainAreaId) : null;
   const obs = series.status === 'ok' ? series.data.observations : [];
@@ -128,6 +131,15 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
           )}
         </>
       )}
+      {forecast.status === 'ok' && (
+        <ForecastBlock
+          stationName={station.name}
+          forecast={forecast.data}
+          series={series.status === 'ok' ? series.data : null}
+          archive={archive}
+        />
+      )}
+      {forecast.status === 'invalid' && <DataProblem loaded={forecast} what="pronóstico experimental" />}
       {rain && rain.status === 'ok' && series.status === 'ok' && (
         <RainAreaSection rain={rain.data} level={series.data} stationName={station.name} />
       )}

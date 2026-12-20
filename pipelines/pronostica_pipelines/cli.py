@@ -1,6 +1,7 @@
 """CLI de pronostica_pipelines.
 
-ingest {dmh,dem,anuarios,hydro-osm,chirps,catalog,all} | db sync | evaluate baselines
+ingest {dmh,dem,anuarios,hydro-osm,chirps,catalog,all} | db sync | evaluate {baselines,operational}
+| forecast run
 """
 
 from __future__ import annotations
@@ -35,18 +36,28 @@ def main(argv: list[str] | None = None) -> int:
     db = sub.add_parser("db", help="base de datos Postgres/Supabase")
     db.add_argument("action", choices=["sync"])
     ev = sub.add_parser("evaluate", help="evaluación retrospectiva (no publica pronósticos)")
-    ev.add_argument("target", choices=["baselines"])
+    ev.add_argument("target", choices=["baselines", "operational"])
     ev.add_argument("--station", help="solo esta estación (por defecto, todas las elegibles)")
+    fc = sub.add_parser("forecast", help="pronóstico operativo experimental de nivel (con salvaguardas)")
+    fc.add_argument("action", choices=["run"])
+    fc.add_argument("--station", help="solo esta estación")
     args = ap.parse_args(argv)
     if args.cmd == "evaluate":
-        from .forecast.evaluate import run_baselines
+        from .forecast.evaluate import run_baselines, run_operational_eval
 
-        res = run_baselines(Paths(), args.station)
+        run = run_baselines if args.target == "baselines" else run_operational_eval
+        res = run(Paths(), args.station)
         for sid, r in res:
-            print(f"evaluate baselines {sid}: {len(r['metrics'])} métricas")
+            print(f"evaluate {args.target} {sid}: {len(r['metrics'])} métricas")
         if not res:
-            print("evaluate baselines: ninguna estación elegible", file=sys.stderr)
+            print(f"evaluate {args.target}: ninguna estación elegible", file=sys.stderr)
             return 2
+        return 0
+    if args.cmd == "forecast":
+        from .forecast.operational import format_report, run_forecasts
+
+        results = run_forecasts(Paths(), only=args.station)
+        print(format_report(results))
         return 0
     if args.cmd == "db":
         return _db_sync()

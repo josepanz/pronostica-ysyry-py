@@ -1,0 +1,189 @@
+{
+  "station_id": "dmh-2000086010",
+  "issued_at": "2026-12-20T19:36:41Z",
+  "origin_date": "2026-12-20",
+  "model_id": "ridge_lags_capped",
+  "model_version": "eval-274d2d3f6061",
+  "code_version": "0.1.0",
+  "training_period": {
+    "start": "2021-01-01",
+    "end": "2025-10-22"
+  },
+  "max_lag": 14,
+  "lags_used": [
+    1,
+    2,
+    3,
+    7
+  ],
+  "status": "published",
+  "withheld_reasons": [],
+  "guards": {
+    "level_in_range": {
+      "ok": true,
+      "origin_level": 6.72,
+      "train_min": 1.4,
+      "train_max": 6.68,
+      "margin_fraction": 0.1
+    },
+    "window_continuous": {
+      "ok": true,
+      "required_days": 15,
+      "observed_days": 15
+    },
+    "last_observation_age_days": {
+      "ok": true,
+      "value": 0,
+      "max_allowed": 2
+    },
+    "horizons_withheld": []
+  },
+  "values": [
+    {
+      "valid_date": "2026-12-21",
+      "lead_days": 1,
+      "model_id": "ridge_diff_capped",
+      "p10": 6.78,
+      "p50": 6.81,
+      "p90": 6.828,
+      "interval_calibrated": false
+    },
+    {
+      "valid_date": "2026-12-22",
+      "lead_days": 2,
+      "model_id": "ridge_diff_capped",
+      "p10": 6.836,
+      "p50": 6.895,
+      "p90": 6.92,
+      "interval_calibrated": false
+    },
+    {
+      "valid_date": "2026-12-23",
+      "lead_days": 3,
+      "model_id": "ridge_diff_capped",
+      "p10": 6.892,
+      "p50": 6.975,
+      "p90": 7.004,
+      "interval_calibrated": false
+    },
+    {
+      "valid_date": "2026-12-24",
+      "lead_days": 4,
+      "model_id": "ridge_lags_capped",
+      "p10": 6.939,
+      "p50": 7.027,
+      "p90": 7.067,
+      "interval_calibrated": false
+    },
+    {
+      "valid_date": "2026-12-25",
+      "lead_days": 5,
+      "model_id": "ridge_lags_capped",
+      "p10": 6.98,
+      "p50": 7.089,
+      "p90": 7.131,
+      "interval_calibrated": false
+    },
+    {
+      "valid_date": "2026-12-26",
+      "lead_days": 6,
+      "model_id": "ridge_lags_capped",
+      "p10": 7.013,
+      "p50": 7.146,
+      "p90": 7.194,
+      "interval_calibrated": false
+    },
+    {
+      "valid_date": "2026-12-27",
+      "lead_days": 7,
+      "model_id": "ridge_lags_capped",
+      "p10": 7.047,
+      "p50": 7.197,
+      "p90": 7.257,
+      "interval_calibrated": false
+    }
+  ],
+  "skill_summary": {
+    "nominal_coverage": 0.8,
+    "mase_backtest": [
+      {
+        "lead_days": 1,
+        "model_id": "ridge_diff_capped",
+        "mase": 0.713419
+      },
+      {
+        "lead_days": 2,
+        "model_id": "ridge_diff_capped",
+        "mase": 0.627984
+      },
+      {
+        "lead_days": 3,
+        "model_id": "ridge_diff_capped",
+        "mase": 0.613895
+      },
+      {
+        "lead_days": 4,
+        "model_id": "ridge_lags_capped",
+        "mase": 0.624515
+      },
+      {
+        "lead_days": 5,
+        "model_id": "ridge_lags_capped",
+        "mase": 0.629477
+      },
+      {
+        "lead_days": 6,
+        "model_id": "ridge_lags_capped",
+        "mase": 0.639749
+      },
+      {
+        "lead_days": 7,
+        "model_id": "ridge_lags_capped",
+        "mase": 0.655898
+      }
+    ],
+    "coverage_test": [
+      {
+        "lead_days": 1,
+        "model_id": "ridge_diff_capped",
+        "coverage": 0.708333
+      },
+      {
+        "lead_days": 2,
+        "model_id": "ridge_diff_capped",
+        "coverage": 0.727545
+      },
+      {
+        "lead_days": 3,
+        "model_id": "ridge_diff_capped",
+        "coverage": 0.731928
+      },
+      {
+        "lead_days": 4,
+        "model_id": "ridge_lags_capped",
+        "coverage": 0.727273
+      },
+      {
+        "lead_days": 5,
+        "model_id": "ridge_lags_capped",
+        "coverage": 0.716463
+      },
+      {
+        "lead_days": 6,
+        "model_id": "ridge_lags_capped",
+        "coverage": 0.705521
+      },
+      {
+        "lead_days": 7,
+        "model_id": "ridge_lags_capped",
+        "coverage": 0.700617
+      }
+    ]
+  },
+  "limitations": [
+    "Pronóstico experimental de nivel en la escala hidrométrica de la estación; no es profundidad de agua en ningún barrio.",
+    "No es una alerta oficial ni sustituye indicaciones de las autoridades (DMH, SEN).",
+    "Modelos estadísticos simples entrenados con pocos años de datos: no extrapolan a niveles nunca vistos (por eso se retienen).",
+    "La evaluación retrospectiva (backtest y test 2025) es la única medida de habilidad; los intervalos son empíricos, sin garantía de cobertura."
+  ]
+}
