@@ -68,7 +68,8 @@ export default async function Home() {
               evidencia respalda cada resultado.
             </p>
             <div className="actions">
-              <Link className="btn" prefetch={false} href="/mapa/"><IconPin /> Consultá tu ubicación</Link>
+              <Link className="btn" prefetch={false} href="/me-llega-el-agua/"><IconDrop /> ¿Me llega el agua?</Link>
+              <Link className="btn btn-secondary" prefetch={false} href="/mapa/"><IconPin /> Consultá tu ubicación</Link>
               <Link className="btn btn-secondary" prefetch={false} href="/metodologia/">Cómo leer los datos</Link>
             </div>
           </div>
@@ -110,6 +111,12 @@ export default async function Home() {
 
       <h2>Qué podés hacer</h2>
       <div className="grid">
+        <Link className="card tile" prefetch={false} href="/me-llega-el-agua/">
+          <span className="icon-badge badge-earth"><IconDrop /></span>
+          <h3>¿Me llega el agua?</h3>
+          <p>Elegí tu casa y una fecha: te decimos en palabras simples si el agua del río podría llegar. Estimación experimental, no oficial.</p>
+          <span className="go">Probar ahora →</span>
+        </Link>
         <Link className="card tile" prefetch={false} href="/mapa/">
           <span className="icon-badge badge-river"><IconMap /></span>
           <h3>Mapa y consulta</h3>

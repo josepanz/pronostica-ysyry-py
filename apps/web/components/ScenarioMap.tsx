@@ -1,7 +1,7 @@
 'use client';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MAP_STYLE_URL } from '@/lib/config';
 import { configureMapLibreWorker } from '@/lib/maplibreWorker';
 import type { LatLon } from '@/lib/location/parse';
@@ -12,6 +12,18 @@ export interface MapHandle {
   layer: WaterLayer;
 }
 
+export interface PlaceMarker {
+  id: string;
+  lat: number;
+  lon: number;
+  /** Texto accesible completo (nombre + respuesta). */
+  label: string;
+  /** Símbolo corto dentro del marcador (además del color). */
+  symbol: string;
+  tone: 'safe' | 'near' | 'likely' | 'unknown';
+  active?: boolean;
+}
+
 interface Props {
   field: RasterField | null;
   forceTexture: TextureMode | null;
@@ -20,12 +32,19 @@ interface Props {
   onTextureMode: (m: TextureMode) => void;
   onPick: (p: LatLon) => void;
   onError: (message: string) => void;
+  /** Marcadores de lugares (vista ciudadana). */
+  markers?: readonly PlaceMarker[];
+  /** Centra el mapa (cambia `n` para volver a centrar en el mismo punto). */
+  focus?: { lat: number; lon: number; n: number } | null;
+  ariaLabel?: string;
 }
 
-export default function ScenarioMap({ field, forceTexture, point, onReady, onTextureMode, onPick, onError }: Props) {
+export default function ScenarioMap({ field, forceTexture, point, onReady, onTextureMode, onPick, onError, markers, focus, ariaLabel }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const handle = useRef<MapHandle | null>(null);
   const marker = useRef<maplibregl.Marker | null>(null);
+  const placeMarkers = useRef<maplibregl.Marker[]>([]);
+  const [ready, setReady] = useState(false);
   const cbs = useRef({ onReady, onTextureMode, onPick, onError });
   useEffect(() => {
     cbs.current = { onReady, onTextureMode, onPick, onError };
@@ -57,6 +76,7 @@ export default function ScenarioMap({ field, forceTexture, point, onReady, onTex
           map.fitBounds([[w, s], [e, n]], { padding: 20, duration: 0 });
         }
         handle.current = { map, layer };
+        setReady(true);
         cbs.current.onReady(handle.current);
       } catch (e) {
         cbs.current.onError(e instanceof Error ? e.message : 'No se pudo iniciar la capa de agua (WebGL2).');
@@ -93,7 +113,27 @@ export default function ScenarioMap({ field, forceTexture, point, onReady, onTex
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label', 'Punto consultado');
     marker.current = new maplibregl.Marker({ element: el }).setLngLat([point.lon, point.lat]).addTo(h.map);
-  }, [point]);
+  }, [point, ready]);
 
-  return <div ref={box} className="map" aria-label="Mapa del escenario hipotético" />;
+  useEffect(() => {
+    const h = handle.current;
+    placeMarkers.current.forEach((m) => m.remove());
+    placeMarkers.current = [];
+    if (!h || !markers) return;
+    placeMarkers.current = markers.map((mk) => {
+      const el = document.createElement('div');
+      el.className = `place-marker tone-${mk.tone}${mk.active ? ' is-active' : ''}`;
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', mk.label);
+      el.title = mk.label;
+      el.textContent = mk.symbol;
+      return new maplibregl.Marker({ element: el }).setLngLat([mk.lon, mk.lat]).addTo(h.map);
+    });
+  }, [markers, ready]);
+
+  useEffect(() => {
+    if (focus && handle.current) handle.current.map.flyTo({ center: [focus.lon, focus.lat], zoom: 13.5, duration: 600 });
+  }, [focus, ready]);
+
+  return <div ref={box} className="map" aria-label={ariaLabel ?? 'Mapa del escenario hipotético'} />;
 }

@@ -102,6 +102,16 @@ banda de pendiente (por eso se clasifica contra la banda y no solo contra el cen
    acelerar; no es un modelo hidrológico»**. Limitaciones: el entrenamiento llega a 5,35 m y el nivel actual es 8,26 m
    (la banda puede subestimar); el error no distingue estación del año ni si el río sube o baja.
 4. **Nivel manual** (−2 a 15 m).
+
+**Proyección de la vista ciudadana (`/me-llega-el-agua`)**: la recta de 7 días exagera a 2 semanas (con los datos del
+20-12-2026 daba 10,8–12,4 m), así que la vista usa una regla más prudente, solo en `apps/web/lib/citizen/`
+(`/escenarios` conserva las fuentes de arriba sin cambios):
+hoy = observado; hasta la fecha del pronóstico DMH = interpolación lineal observado → DMH, con banda que nace en 0 y crece
+con los cuantiles p10/p90 del backtest sin superar el rango de la DMH; después de esa fecha, el último valor DMH se
+mantiene y la banda parte del rango DMH y se ensancha con p10/p90 a *h* = días desde esa fecha; sin DMH vigente, tendencia
+de 7 días **amortiguada** (nivel_h = último + pendiente · Σ φ^i, φ ∈ {0,5; 0,7; 0,8; 0,9; 1,0} elegido por menor MAE a 7 días
+en el backtest 2021–2025: φ = 0,9; bloque `damped` de `trend-error`). El «peor caso» (recta sin freno) es un interruptor
+secundario y nunca alimenta el verde/amarillo/rojo.
 5. **Referencias históricas**: pico de 1983 (9,01 m, DMH/ANNP), máximos anuales 1992 (8,55), 2015 (7,88), 2019 (7,58)
    de ANNP (transcripción manual de un gráfico, sin segundo lector).
 

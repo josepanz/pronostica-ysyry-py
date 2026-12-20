@@ -33,6 +33,14 @@ export function MapExplorer() {
         clientData.hydroManifest('osm-py-rivers'),
       ]);
       if (!alive) return;
+      // Enlace desde «¿Me llega el agua?»: ?lat=…&lon=… deja el punto consultado.
+      const q = new URLSearchParams(window.location.search);
+      const qlat = Number(q.get('lat'));
+      const qlon = Number(q.get('lon'));
+      if (q.get('lat') && q.get('lon') && Number.isFinite(qlat) && Number.isFinite(qlon) && Math.abs(qlat) <= 90 && Math.abs(qlon) <= 180) {
+        setPoint({ lat: qlat, lon: qlon });
+        setFlyTo({ lat: qlat, lon: qlon, n: Date.now() });
+      }
       if (st.status === 'ok') setStations(st.data.stations);
       if (dem.status === 'ok') setManifest(dem.data);
       setHydro({ pilot: hp.status === 'ok' ? hp.data : null, country: hc.status === 'ok' ? hc.data : null });

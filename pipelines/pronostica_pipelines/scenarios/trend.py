@@ -20,6 +20,10 @@ MAX_H = 14
 TRAIN_FROM = date(2021, 1, 1)
 TRAIN_TO = date(2025, 12, 31)
 QUANTILES = (10, 50, 90)
+# Tendencia amortiguada (vista ciudadana): nivel_h = último + pendiente · Σ φ^i (i=1..h); φ=1 es la recta sin freno.
+DAMPED_WINDOW = 7
+DAMPED_PHIS = (0.5, 0.7, 0.8, 0.9, 1.0)
+DAMPED_SELECT_H = 7
 
 
 def extrapolate(values: list[float], h: int) -> float:
@@ -47,6 +51,48 @@ def backtest(series: dict[date, float], window: int, max_h: int = MAX_H) -> dict
             if target is not None:
                 errors[h].append(target - float(intercept + slope * (window - 1 + h)))
     return errors
+
+
+def damped_factor(h: int, phi: float) -> float:
+    """Σ φ^i para i=1..h (suma de pasos amortiguados)."""
+    return float(sum(phi**i for i in range(1, h + 1)))
+
+
+def backtest_damped(
+    series: dict[date, float], phi: float, window: int = DAMPED_WINDOW, max_h: int = MAX_H
+) -> dict[int, list[float]]:
+    """Errores (real − predicho) de la tendencia amortiguada: último + pendiente(ventana) · Σ φ^i."""
+    errors: dict[int, list[float]] = {h: [] for h in range(1, max_h + 1)}
+    factors = {h: damped_factor(h, phi) for h in range(1, max_h + 1)}
+    for t in sorted(series):
+        days = [t - timedelta(days=k) for k in range(window - 1, -1, -1)]
+        if any(d not in series for d in days):
+            continue
+        slope = float(np.polyfit(np.arange(window, dtype=float), np.asarray([series[d] for d in days]), 1)[0])
+        for h in range(1, max_h + 1):
+            target = series.get(t + timedelta(days=h))
+            if target is not None:
+                errors[h].append(target - (series[t] + slope * factors[h]))
+    return errors
+
+
+def mae_at(errors: dict[int, list[float]], h: int) -> float:
+    return float(np.mean(np.abs(np.asarray(errors[h]))))
+
+
+def damped_block(series: dict[date, float]) -> dict:
+    """Elige φ que minimiza el MAE a DAMPED_SELECT_H días y publica su tabla de bandas."""
+    all_errors = {phi: backtest_damped(series, phi) for phi in DAMPED_PHIS}
+    mae = {phi: mae_at(all_errors[phi], DAMPED_SELECT_H) for phi in DAMPED_PHIS}
+    best = min(DAMPED_PHIS, key=lambda p: (mae[p], -p))  # empate: el más cercano a la recta
+    return {
+        "window": DAMPED_WINDOW,
+        "phi": best,
+        "select_horizon": DAMPED_SELECT_H,
+        "phis_tested": list(DAMPED_PHIS),
+        "mae_by_phi": {str(p): round(mae[p], 4) for p in DAMPED_PHIS},
+        "bands": band_table(all_errors[best]),
+    }
 
 
 def band_table(errors: dict[int, list[float]], min_samples: int = 30) -> list[dict]:
@@ -86,7 +132,7 @@ def build_trend(paths: Paths) -> dict:
             "Regresión lineal por mínimos cuadrados sobre los últimos w días consecutivos (w=3 y w=7), "
             "extrapolada h días; error = observado − extrapolado. Cuantiles empíricos p10/p50/p90 por (w, h) "
             "sobre todos los días de entrenamiento con ventana y objetivo completos. El ancho p10..p90 se fuerza "
-            "no decreciente con h."
+            "no decreciente con h. Bloque `damped`: tendencia amortiguada (φ elegido por menor MAE a 7 días en el mismo backtest)."
         ),
         "training": {
             "from": TRAIN_FROM.isoformat(),
@@ -97,6 +143,7 @@ def build_trend(paths: Paths) -> dict:
         },
         "horizons": list(range(1, MAX_H + 1)),
         "windows": {str(w): band_table(backtest(series, w)) for w in WINDOWS},
+        "damped": damped_block(series),
         "warnings": [
             "Extrapolación de tendencia: el río puede frenar o acelerar; no es un modelo hidrológico.",
             "El entrenamiento (2021–2025) no incluye niveles tan altos como los actuales; la banda puede subestimar la incertidumbre.",
