@@ -1,0 +1,11 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"ysyry/v1/dem-manifest","type":"object",
+"required":["dataset","product_type","resolution_arcsec","approx_resolution_m","horizontal_crs","vertical_datum","nodata","files","license","attribution","source_url","generated_at","warnings"],"additionalProperties":false,
+"properties":{"dataset":{"const":"copernicus-dem-glo30"},"product_type":{"const":"DSM"},
+"resolution_arcsec":{"const":1},"approx_resolution_m":{"const":30},"horizontal_crs":{"const":"EPSG:4326"},
+"vertical_datum":{"const":"EGM2008"},"nodata":{"type":["number","null"]},
+"files":{"type":"array","items":{"type":"object","required":["path","bbox","source_tiles","sha256","width","height"],"additionalProperties":false,
+ "properties":{"path":{"type":"string","description":"Relativo a data/published/v1/"},
+ "bbox":{"type":"array","items":{"type":"number"},"minItems":4,"maxItems":4,"description":"[minLon,minLat,maxLon,maxLat]"},
+ "source_tiles":{"type":"array","items":{"type":"string"}},"sha256":{"type":"string"},"width":{"type":"integer"},"height":{"type":"integer"}}}},
+"license":{"type":"string"},"attribution":{"type":"string"},"source_url":{"type":"string"},
+"generated_at":{"type":"string","format":"date-time"},"warnings":{"type":"array","items":{"type":"string"}}}}

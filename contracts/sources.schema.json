@@ -1,0 +1,12 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"ysyry/v1/sources","type":"object",
+"required":["generated_at","sources"],"additionalProperties":false,
+"properties":{"generated_at":{"type":"string","format":"date-time"},
+"sources":{"type":"array","items":{"type":"object","additionalProperties":false,
+"required":["id","organization","name","url","license","attribution","status","last_verified_at","limitations"],
+"properties":{"id":{"type":"string","pattern":"^[a-z0-9-]+$"},"organization":{"type":"string"},"name":{"type":"string"},
+"url":{"type":"string","format":"uri"},"terms_url":{"type":["string","null"]},
+"license":{"type":"string","description":"Licencia declarada o 'desconocida — pendiente de verificación'"},
+"attribution":{"type":"string"},"variables":{"type":"array","items":{"type":"string"}},
+"status":{"enum":["active","degraded","manual","experimental","planned"]},
+"ingestion_method":{"type":"string"},"last_verified_at":{"type":["string","null"],"format":"date-time"},
+"limitations":{"type":"array","items":{"type":"string"}}}}}}}

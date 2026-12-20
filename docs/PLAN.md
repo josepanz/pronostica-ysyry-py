@@ -1,0 +1,86 @@
+# Ysyry — Plan de implementación
+
+> **Ysyry** (guaraní: "corriente de agua, río"). Observatorio abierto de agua e inundaciones del
+> Paraguay. Nace de la especificación *Limpio Flood Intelligence v1.0.0* (2026-12-20), generalizada
+> a todo el país: Limpio es el **área piloto**, no el alcance del producto.
+
+Estado: **LFI 0.1 → Ysyry 0.1 en curso.** Este archivo es la fuente de verdad del plan; cada slice
+se marca al cerrarse y se valida contra el código, no contra el reporte del agente.
+
+---
+
+## 1. Hallazgos verificados (2026-12-20)
+
+| Fuente | Verificado | Implicancia |
+|---|---|---|
+| DMH `nivel-rio/vermas_convencional.php?code=2000086218` (Asunción) | HTTP 200. Tabla HTML `#theDataTable` con **solo los últimos 15 días** (`<span>DD-MM-YYYY</span>` / `<span>8.26m</span>`). El formulario histórico `desde/hasta` está **comentado** en el HTML; consultas con esos parámetros devuelven la tabla vacía. Sin robots.txt (404). | Fuente real para **datos actuales**. El histórico se construye **acumulando** a diario (ventana de 15 días ⇒ tolera hasta 14 días de fallas sin huecos). **No sirve para 1983.** |
+| DMH `nivel-rio/indexconvencional.php`, `indexautomatica.php` | Existen. | Índice de estaciones a inventariar (slice R). |
+| DMH Anuario Hidrológico 2021 (PDF, enlazado desde SIAP) | Existe enlace. | Candidato a fuente histórica (tablas diarias). Investigar. |
+| ANNP `?p=22784` | Devuelve 44 bytes a clientes automáticos (bloqueo/desafío). | El máximo 9,01 m de 1983 queda **"documentado, pendiente de verificación"** hasta validarlo manualmente. |
+| SIAP indicador 43 | HTTP 200; la sección "Descargar" se arma por JS. | Investigar mecanismo de descarga (slice R). |
+| Copernicus DEM GLO-30 en AWS Open Data (`copernicus-dem-30m`, COG, sin auth) | HTTP 200 (`Copernicus_DSM_COG_10_S26_00_W058_00_DEM`). | DEM real disponible gratis desde el día 1. |
+
+Lectura actual al 20-12-2026: Asunción **8,26 m** y en subida (DMH). El producto es relevante hoy.
+
+## 2. Contradicciones con la especificación y decisiones (ver `architecture/decisions.md`)
+
+1. **Nombre**: LFI → **Ysyry**, alcance nacional (pedido del dueño del proyecto).
+2. **GitHub es primario** (la spec dice GitLab). GitLab puede ser espejo después.
+3. **Publicación gratis desde el día 1 ⇒ arquitectura *static-first***: GitHub Actions (cron)
+   ejecuta los pipelines Python y publica JSON/CSV versionados; la web Next.js se exporta estática a
+   GitHub Pages y lee esos archivos. FastAPI + PostGIS + Docker Compose se mantienen para
+   self-hosting y se construyen en el slice 2 **leyendo los mismos artefactos publicados** (un único
+   contrato de datos, `contracts/`).
+4. **1983 sin serie diaria por ahora**: el replay de 0.1 muestra lo verificado (pico anual
+   documentado + huecos de evidencia) y la serie se agrega cuando el slice R encuentre una fuente
+   descargable con licencia clara. No se inventa ni se interpola.
+
+## 3. Arquitectura 0.1
+
+```
+GitHub Actions (cron diario)            GitHub Pages
+  pipelines/ (Python 3.12)               apps/web (Next.js export estático)
+   ├─ adapters/dmh  ──► data/published/v1/*.json|csv ──► /data/v1/...  ◄── MapLibre + ECharts
+   ├─ dem/ (Copernicus GLO-30 COG recorte)  dem/*.tif ──► geotiff.js (muestreo en el navegador)
+   └─ catalog (sources + ingestion runs)
+```
+
+- Contrato de datos publicado: `contracts/*.schema.json` (JSON Schema 2020-12). Es el mismo que
+  expondrá `/api/v1` en el slice 2. **Cualquier cambio de contrato pasa primero por acá.**
+- Tiles base: OpenFreeMap (sin clave, atribución OSM) configurable por variable de entorno.
+- Geocodificación por texto: Nominatim público desde el navegador, 1 req/s, sin autocompletar,
+  caché local, opcional. Coordenadas, DMS, URL de Google Maps y Plus Code se resuelven **sin red**.
+
+## 4. Slices (cada uno de extremo a extremo, con tests y docs)
+
+| # | Slice | Ejecuta | Valida | Estado |
+|---|---|---|---|---|
+| S0 | Repo, licencia, plan, ADRs, contratos | Opus | — | ✅ |
+| S1a | Pipeline DMH Asunción (acumulativo) + DEM recorte + catálogo + Action de ingesta | Sonnet | Opus | ⏳ |
+| S1b | Web estática: mapa, entrada de ubicación, ficha del punto (DEM), estación + gráfico + CSV, fuentes, evento 1983, Action de Pages | Sonnet | Opus | ⏳ |
+| R | Investigación de fuentes históricas (anuarios DMH, SIAP, ANNP, inventario de estaciones DMH) | Sonnet | Opus | ⏳ |
+| S1c | Docs de repo (README es/en, CONTRIBUTING, SECURITY, CoC, CITATION, DATA_LICENSES, THIRD_PARTY_NOTICES) | Haiku | Opus | pendiente |
+| S2 | API FastAPI + PostGIS + Alembic + Compose que carga `data/published` y sirve `/api/v1` | Sonnet | Opus | pendiente |
+| S3 | Serie histórica Asunción (desde la fuente que encuentre R) + replay 1983 con datos | Sonnet | Opus | pendiente |
+| S4 | Más estaciones DMH (todas las convencionales/automáticas con acceso permitido) | Sonnet | Opus | pendiente |
+
+**Salida de 0.1** (spec §16.2 adaptada): la web pública carga un mapa; se puede consultar un punto
+por coordenadas/URL/Plus Code/clic; la ficha muestra elevación DSM con dataset, resolución y
+advertencias; se ve la serie de Asunción con fecha y fuente y se descarga en CSV; existe el catálogo
+de fuentes con su estado; existe la página 1983 con lo verificado y sus límites; tests en verde;
+`docker compose up` (S2) levanta API + DB con los mismos datos.
+
+Después de 0.1: 0.5 (CHIRPS, Open-Meteo, hidrografía MADES/OSM, distancia a cauces, baselines con
+walk-forward), 1.0 (pronóstico validado, escenarios, detección SAR). No se adelantan.
+
+## 5. Reglas para todos los agentes
+
+- No inventar datos, coordenadas, umbrales, métricas ni capacidades de fuentes. Si falta algo:
+  `null` + nota en `limitations`.
+- Datos sintéticos solo en `**/fixtures/**`, con `"synthetic": true` o comentario equivalente.
+- Los puntos de prueba privados de Limpio de la especificación **no** se escriben en el repo.
+- Scraping respetuoso: 1 request por fuente por corrida, User-Agent identificable
+  (`Ysyry/0.1 (+https://github.com/<owner>/ysyry)`), timeout, sin reintentos agresivos.
+- Toda pantalla con estimaciones lleva: *"Estimación informativa, no constituye una alerta oficial
+  ni sustituye indicaciones de las autoridades."*
+- Los agentes **no commitean**: Opus valida y commitea.

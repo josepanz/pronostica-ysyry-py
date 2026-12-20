@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.ruff_cache/
+coverage/
+data/raw/
+data/cache/
+*.log
