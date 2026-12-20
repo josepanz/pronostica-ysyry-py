@@ -1,0 +1,122 @@
+{
+  "station_id": "dmh-2000086183",
+  "issued_at": "2026-12-20T19:36:41Z",
+  "origin_date": "2026-12-20",
+  "model_id": null,
+  "model_version": "eval-022056aafe41",
+  "code_version": "0.1.0",
+  "training_period": {
+    "start": "2021-01-01",
+    "end": "2025-12-31"
+  },
+  "max_lag": 5,
+  "lags_used": [],
+  "status": "withheld",
+  "withheld_reasons": [
+    "Nivel actual fuera del rango de entrenamiento (máx. entrenado 6,14 m; nivel en el origen 8,75 m)."
+  ],
+  "guards": {
+    "level_in_range": {
+      "ok": false,
+      "origin_level": 8.75,
+      "train_min": -0.62,
+      "train_max": 6.14,
+      "margin_fraction": 0.1
+    },
+    "window_continuous": {
+      "ok": true,
+      "required_days": 6,
+      "observed_days": 6
+    },
+    "last_observation_age_days": {
+      "ok": true,
+      "value": 0,
+      "max_allowed": 2
+    },
+    "horizons_withheld": []
+  },
+  "values": [],
+  "skill_summary": {
+    "nominal_coverage": 0.8,
+    "mase_backtest": [
+      {
+        "lead_days": 1,
+        "model_id": "ridge_diff_capped",
+        "mase": 0.637416
+      },
+      {
+        "lead_days": 2,
+        "model_id": "ridge_lags_capped",
+        "mase": 0.641439
+      },
+      {
+        "lead_days": 3,
+        "model_id": "ridge_diff_capped",
+        "mase": 0.669425
+      },
+      {
+        "lead_days": 4,
+        "model_id": "ridge_lags_capped",
+        "mase": 0.708391
+      },
+      {
+        "lead_days": 5,
+        "model_id": "ridge_lags_capped",
+        "mase": 0.744941
+      },
+      {
+        "lead_days": 6,
+        "model_id": "ridge_lags_capped",
+        "mase": 0.779557
+      },
+      {
+        "lead_days": 7,
+        "model_id": "ridge_diff_capped",
+        "mase": 0.799473
+      }
+    ],
+    "coverage_test": [
+      {
+        "lead_days": 1,
+        "model_id": "ridge_diff_capped",
+        "coverage": 0.755495
+      },
+      {
+        "lead_days": 2,
+        "model_id": "ridge_lags_capped",
+        "coverage": 0.749311
+      },
+      {
+        "lead_days": 3,
+        "model_id": "ridge_diff_capped",
+        "coverage": 0.720994
+      },
+      {
+        "lead_days": 4,
+        "model_id": "ridge_lags_capped",
+        "coverage": 0.720222
+      },
+      {
+        "lead_days": 5,
+        "model_id": "ridge_lags_capped",
+        "coverage": 0.708333
+      },
+      {
+        "lead_days": 6,
+        "model_id": "ridge_lags_capped",
+        "coverage": 0.682451
+      },
+      {
+        "lead_days": 7,
+        "model_id": "ridge_diff_capped",
+        "coverage": 0.662011
+      }
+    ]
+  },
+  "limitations": [
+    "Pronóstico experimental de nivel en la escala hidrométrica de la estación; no es profundidad de agua en ningún barrio.",
+    "No es una alerta oficial ni sustituye indicaciones de las autoridades (DMH, SEN).",
+    "Modelos estadísticos simples entrenados con pocos años de datos: no extrapolan a niveles nunca vistos (por eso se retienen).",
+    "La evaluación retrospectiva (backtest y test 2025) es la única medida de habilidad; los intervalos son empíricos, sin garantía de cobertura."
+  ]
+}

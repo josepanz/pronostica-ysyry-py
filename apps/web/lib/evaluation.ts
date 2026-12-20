@@ -7,6 +7,11 @@ export const MODEL_LABEL: Record<string, string> = {
   ridge_lags: 'Ridge con rezagos',
   ar: 'Autorregresivo (AR)',
   hist_gradient_boosting: 'HistGradientBoosting',
+  ridge_lags_capped: 'Ridge con rezagos limitados',
+  ridge_diff_capped: 'Ridge en diferencias',
+  ar_capped: 'AR con rezagos limitados',
+  hgb_capped: 'HistGradientBoosting con rezagos limitados',
+  hgb_diff_capped: 'HistGradientBoosting en diferencias',
 };
 
 export const SUBSET_LABEL: Record<EvalSubset, string> = {

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type {
   AnnualExtremes,
   Evaluation,
+  Forecast,
   CorrectionsFile,
   DemManifest,
   HydroManifest,
@@ -276,6 +277,7 @@ export const evaluationSchema: z.ZodType<Evaluation> = z
             upper_quantile: z.number(),
             nominal_coverage: z.number(),
             residual_source: z.string(),
+            method: z.string().optional(),
           })
           .strict(),
         flood_threshold: z.object({ quantile: z.number(), computed_on: z.string(), applied_to: z.string() }).strict(),
@@ -284,6 +286,7 @@ export const evaluationSchema: z.ZodType<Evaluation> = z
         seed: z.number().int(),
         libraries: z.record(z.string(), z.string()),
         data_cutoff: date,
+        max_lag: z.number().int().min(1).optional(),
         notes: z.array(z.string()),
       })
       .strict(),
@@ -333,5 +336,88 @@ export const rainSeriesSchema: z.ZodType<RainSeries> = z
     ),
     gaps: z.array(z.object({ from: date, to: date }).strict()),
     limitations: z.array(z.string()),
+  })
+  .strict();
+
+const nullableNum = z.number().nullable();
+
+export const forecastSchema: z.ZodType<Forecast> = z
+  .object({
+    station_id: z.string(),
+    issued_at: dateTime,
+    origin_date: date,
+    model_id: z.string().nullable(),
+    model_version: z.string(),
+    code_version: z.string(),
+    training_period: evalPeriod.nullable(),
+    max_lag: z.number().int().min(1),
+    lags_used: z.array(z.number().int().min(1)),
+    status: z.enum(['published', 'withheld']),
+    withheld_reasons: z.array(z.string()),
+    guards: z
+      .object({
+        level_in_range: z
+          .object({
+            ok: z.boolean(),
+            origin_level: nullableNum,
+            train_min: nullableNum,
+            train_max: nullableNum,
+            margin_fraction: z.number(),
+          })
+          .strict(),
+        window_continuous: z
+          .object({ ok: z.boolean(), required_days: z.number().int(), observed_days: z.number().int() })
+          .strict(),
+        last_observation_age_days: z
+          .object({ ok: z.boolean(), value: z.number().int(), max_allowed: z.number().int() })
+          .strict(),
+        horizons_withheld: z.array(z.object({ lead_days: z.number().int().min(1), reason: z.string() }).strict()),
+      })
+      .strict(),
+    values: z.array(
+      z
+        .object({
+          valid_date: date,
+          lead_days: z.number().int().min(1),
+          model_id: z.string(),
+          p10: z.number(),
+          p50: z.number(),
+          p90: z.number(),
+          interval_calibrated: z.boolean(),
+        })
+        .strict(),
+    ),
+    skill_summary: z
+      .object({
+        nominal_coverage: z.number(),
+        mase_backtest: z.array(
+          z.object({ lead_days: z.number().int(), model_id: z.string(), mase: nullableNum }).strict(),
+        ),
+        coverage_test: z.array(
+          z
+            .object({ lead_days: z.number().int(), model_id: z.string(), coverage: z.number().min(0).max(1).nullable() })
+            .strict(),
+        ),
+      })
+      .strict(),
+    limitations: z.array(z.string()),
+    verification: z
+      .object({
+        checked_at: dateTime,
+        complete: z.boolean(),
+        items: z.array(
+          z
+            .object({
+              valid_date: date,
+              lead_days: z.number().int(),
+              observed: z.number(),
+              error: z.number(),
+              inside_interval: z.boolean(),
+            })
+            .strict(),
+        ),
+      })
+      .strict()
+      .optional(),
   })
   .strict();

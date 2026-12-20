@@ -9,6 +9,11 @@ MODEL_LABEL = {
     "ridge_lags": "Ridge con rezagos",
     "ar": "AR",
     "hist_gradient_boosting": "HistGradientBoosting",
+    "ridge_lags_capped": "Ridge con rezagos limitados",
+    "ridge_diff_capped": "Ridge en diferencias",
+    "ar_capped": "AR con rezagos limitados",
+    "hgb_capped": "HistGradientBoosting con rezagos limitados",
+    "hgb_diff_capped": "HistGradientBoosting en diferencias",
 }
 BETTER, WORSE = 0.95, 1.05  # umbrales fijos sobre MASE: <0,95 mejora; >1,05 empeora; entre medio, equivalente
 
@@ -23,10 +28,18 @@ def classify(mase: float | None) -> str:
     return "mejora" if mase < BETTER else "empeora" if mase > WORSE else "equivalente"
 
 
-def build_conclusion(metrics: list[dict], station_name: str, horizons: list[int], test_year: str) -> str:
+def build_conclusion(
+    metrics: list[dict], station_name: str, horizons: list[int], test_year: str, max_lag: int | None = None
+) -> str:
     rows = [m for m in metrics if m["period"] == "test" and m["subset"] == "all"]
     parts = [
-        f"Evaluación retrospectiva en {station_name} sobre {test_year}, sin pronóstico operativo. "
+        f"Evaluación retrospectiva en {station_name} sobre {test_year}"
+        + (
+            f", variante operativa con rezagos de hasta {max_lag} d y intervalos conformal"
+            if max_lag
+            else ", sin pronóstico operativo"
+        )
+        + ". "
         f"Se compara cada modelo con la persistencia (MASE = MAE del modelo ÷ MAE de la persistencia; "
         f"mejora si < {_fmt(BETTER)}, empeora si > {_fmt(WORSE)}, equivalente en el medio)."
     ]
@@ -43,9 +56,7 @@ def build_conclusion(metrics: list[dict], station_name: str, horizons: list[int]
             f"(MAE {_fmt(best['mae'])} m, MASE {_fmt(best['mase']) if best['mase'] is not None else 'n/d'}): {v}."
         )
     if verdicts["mejora"]:
-        parts.append(
-            "Supera a la persistencia a " + ", ".join(map(str, verdicts["mejora"])) + " d."
-        )
+        parts.append("Supera a la persistencia a " + ", ".join(map(str, verdicts["mejora"])) + " d.")
     else:
         parts.append("Ningún modelo supera a la persistencia en ningún horizonte.")
     best_cov = [m for m in rows if m["coverage_p10_p90"] is not None and m["model"] != "persistence"]
@@ -58,5 +69,7 @@ def build_conclusion(metrics: list[dict], station_name: str, horizons: list[int]
     fl = [m for m in metrics if m["period"] == "test" and m["subset"] == "crecida"]
     if fl:
         n = sum(m["n"] for m in fl if m["model"] == "persistence")
-        parts.append(f"En crecida (nivel ≥ P90 del train) hay {n} casos origen–horizonte: leer esas métricas con cautela.")
+        parts.append(
+            f"En crecida (nivel ≥ P90 del train) hay {n} casos origen–horizonte: leer esas métricas con cautela."
+        )
     return " ".join(parts)

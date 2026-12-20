@@ -1,8 +1,8 @@
 # Pronóstico de nivel: baselines (slice 0.5)
 
-> **No se publica ningún pronóstico operativo.** Este slice es solo **evaluación retrospectiva**: mide qué tan bien
-> habrían acertado métodos sencillos a 1–7 días. La serie reciente tiene un hueco (2026-01 a 2026-12-05) que impide
-> alimentar rezagos con datos al día; el pronóstico operativo queda para 1.0 y solo si esta evaluación lo respalda.
+> Este documento cubre la **evaluación retrospectiva de baselines** (0.5-a, S7) y, al final, el **pronóstico operativo
+> experimental** con salvaguardas (S10, ver [«Pronóstico operativo experimental (S10)»](#pronóstico-operativo-experimental-s10)).
+> La evaluación de baselines por sí sola no emite pronósticos: la serie reciente tiene un hueco (2026-01 a 2026-12-05).
 > Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las autoridades.
 
 ## Qué se evalúa
@@ -161,3 +161,157 @@ Elecciones de Ridge en los folds de test de Asunción (hiperparámetros → nº 
 - Los datos 2021–2025 provienen de anuarios con una corrección documentada en Asunción 2023 (`quality: estimated`, ver
   `contracts/README.md`); no se excluye de la evaluación.
 - No se corrigen sesgos ni se calibran intervalos; no se evalúa significancia estadística de las diferencias.
+
+## Pronóstico operativo experimental (S10)
+
+Desde que hay ≥ 15 días continuos de acumulación diaria DMH (desde 2026-12-06) se emite un pronóstico **experimental**
+de nivel a 1–7 días en la escala hidrométrica de cada estación. **No es una alerta oficial ni indica profundidad de agua
+en ningún barrio.** Se publica solo si pasan las salvaguardas; si no, se publica `status: withheld` con los motivos y
+ninguna cifra.
+
+### Qué cambia respecto de S7
+
+1. **Rezagos limitados a L** = días continuos disponibles al final de la serie − 1, con tope 14
+   (`operational_max_lag`; hoy L = 14 en Fuerte Olimpo, Concepción y Asunción, 10 en Villeta, 5 en Rosario). Ningún
+   modelo usa rezagos ni ventanas mayores (`build_capped_grids`). El valor de L queda en `protocol.max_lag` de la evaluación.
+2. **Variantes en diferencias** (`ridge_diff_capped`, `hgb_diff_capped`): objetivo `y[t+h] − y[t]` y entradas solo
+   `y[t] − y[t−l]`, sin nivel absoluto ni estacionalidad. Las variantes `*_capped` conservan el nivel como entrada.
+   Un test fija que las de diferencias dan los mismos incrementos aunque la serie se corra +7 m.
+3. **Intervalos por conformal split** (`conformal_bounds`): residuos firmados (verdad − pronóstico) del bloque de
+   validación (180 d) de cada fold, por horizonte, con corrección de muestra finita (rango `floor((n+1)·0,1)` abajo y
+   `ceil((n+1)·0,9)` arriba). La cobertura se mide en test 2025 y el objetivo es 0,80 ± 0,05.
+4. **Misma validación**: mismo walk-forward mensual, mismo test 2025 intocable. Comando:
+   `python -m pronostica_pipelines evaluate operational [--station ID]` →
+   `evaluation/{id}.operational.json` (mismo contrato `evaluation`, con `protocol.max_lag` e `interval.method` opcionales).
+   Cuesta ≈ 2 min por estación (se corre a mano al cambiar los datos de evaluación, no en el cron).
+
+### Elección del modelo
+
+Por estación **y horizonte**, el modelo con menor MAE de **backtest** (anterior a 2025; incluye la persistencia como
+candidata). El test 2025 solo se lee para *informar* la cobertura (`select_models`; un test fija que cambiar las
+métricas de test no altera la elección). Si el elegido tiene MASE de backtest ≥ 0,95 en un horizonte, ese horizonte no se publica.
+
+### Pronóstico diario
+
+`python -m pronostica_pipelines forecast run [--station ID]` (paso del cron `ingest.yml`, después de `ingest dmh` y
+antes de `catalog`). Para cada estación con evaluación operativa:
+
+- Entrena con los **tramos continuos de ≥ 365 días** de la serie (hoy 2021–2025; un tramo reciente corto sirve de
+  entrada pero no de entrenamiento; cuando cumpla un año se incorpora solo). Elige hiperparámetros con las últimas 180 filas
+  válidas como validación y calibra el intervalo con esos residuos. ≈ 2 s por estación: **no se guardan artefactos de
+  modelo** (no hace falta `data/models/`); se reentrena en cada corrida.
+- Emite h = 1..7 (p10, p50, p90) desde la **última observación**. Salida `forecasts/{id}/latest.json` y, si está
+  publicado, `forecasts/{id}/{origin_date}.json` (histórico). Cuando llegan los valores reales, cada corrida agrega
+  `verification` (p50 − observado, ¿dentro de p10–p90?) a los archivos viejos.
+- Contrato: `contracts/forecast.schema.json` (2020-12, `additionalProperties: false`).
+
+### Salvaguardas (todas obligatorias; no se relajan)
+
+| | Regla | Efecto |
+|---|---|---|
+| a | Nivel en el origen fuera de [mín, máx] del entrenamiento ± 10 % del rango | `withheld`: «Nivel actual fuera del rango de entrenamiento (máx. entrenado X m)» |
+| b | Ventana de entrada con huecos (se necesitan L+1 días seguidos) | `withheld` |
+| c | MASE de backtest ≥ 0,95 en un horizonte | ese horizonte no se publica (si son todos, `withheld`) |
+| d | Última observación con más de 2 días de antigüedad | `withheld` |
+| — | Cobertura de test fuera de 0,80 ± 0,05 | se publica con la etiqueta visible «intervalo no calibrado» |
+
+### Resultados (generados desde `evaluation/*.operational.json` y `forecasts/*/latest.json`)
+
+Regenerar con `python pipelines/scripts/build_forecast_docs.py`.
+
+<!-- BEGIN GENERATED: operational-models -->
+#### Fuerte Olimpo (`dmh-2000086010`, rezagos ≤ 14 d)
+
+Evaluación generada 2026-12-20T19:35:19Z; `data_sha256` `274d2d3f6061…`.
+
+| h | Modelo elegido (solo backtest) | MASE backtest | MASE test 2025 | Cobertura test | Intervalo |
+|---|---|---|---|---|---|
+| 1 | Ridge en diferencias | 0,713 | 0,697 | 0,708 | no calibrado |
+| 2 | Ridge en diferencias | 0,628 | 0,627 | 0,728 | no calibrado |
+| 3 | Ridge en diferencias | 0,614 | 0,637 | 0,732 | no calibrado |
+| 4 | Ridge con rezagos limitados | 0,625 | 0,618 | 0,727 | no calibrado |
+| 5 | Ridge con rezagos limitados | 0,629 | 0,623 | 0,716 | no calibrado |
+| 6 | Ridge con rezagos limitados | 0,640 | 0,633 | 0,706 | no calibrado |
+| 7 | Ridge con rezagos limitados | 0,656 | 0,647 | 0,701 | no calibrado |
+
+Estado al 2026-12-20 (origen): **published**. Motivos: —
+
+
+#### Concepción (`dmh-2000086134`, rezagos ≤ 14 d)
+
+Evaluación generada 2026-12-20T19:35:20Z; `data_sha256` `abe80703982f…`.
+
+| h | Modelo elegido (solo backtest) | MASE backtest | MASE test 2025 | Cobertura test | Intervalo |
+|---|---|---|---|---|---|
+| 1 | Ridge en diferencias | 0,697 | 0,588 | 0,739 | no calibrado |
+| 2 | Ridge en diferencias | 0,687 | 0,617 | 0,689 | no calibrado |
+| 3 | Ridge en diferencias | 0,732 | 0,665 | 0,693 | no calibrado |
+| 4 | Ridge en diferencias | 0,781 | 0,716 | 0,673 | no calibrado |
+| 5 | Ridge en diferencias | 0,831 | 0,763 | 0,669 | no calibrado |
+| 6 | AR con rezagos limitados | 0,865 | 0,712 | 0,632 | no calibrado |
+| 7 | AR con rezagos limitados | 0,888 | 0,724 | 0,620 | no calibrado |
+
+Estado al 2026-12-20 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 6,52 m; nivel en el origen 9,04 m).
+
+
+#### Rosario (`dmh-2000086183`, rezagos ≤ 5 d)
+
+Evaluación generada 2026-12-20T19:35:13Z; `data_sha256` `022056aafe41…`.
+
+| h | Modelo elegido (solo backtest) | MASE backtest | MASE test 2025 | Cobertura test | Intervalo |
+|---|---|---|---|---|---|
+| 1 | Ridge en diferencias | 0,637 | 0,597 | 0,755 | calibrado |
+| 2 | Ridge con rezagos limitados | 0,641 | 0,587 | 0,749 | no calibrado |
+| 3 | Ridge en diferencias | 0,669 | 0,635 | 0,721 | no calibrado |
+| 4 | Ridge con rezagos limitados | 0,708 | 0,647 | 0,720 | no calibrado |
+| 5 | Ridge con rezagos limitados | 0,745 | 0,670 | 0,708 | no calibrado |
+| 6 | Ridge con rezagos limitados | 0,780 | 0,688 | 0,682 | no calibrado |
+| 7 | Ridge en diferencias | 0,799 | 0,743 | 0,662 | no calibrado |
+
+Estado al 2026-12-20 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 6,14 m; nivel en el origen 8,75 m).
+
+
+#### Villeta (`dmh-2000086211`, rezagos ≤ 10 d)
+
+Evaluación generada 2026-12-20T19:35:20Z; `data_sha256` `4371cdafc2a5…`.
+
+| h | Modelo elegido (solo backtest) | MASE backtest | MASE test 2025 | Cobertura test | Intervalo |
+|---|---|---|---|---|---|
+| 1 | AR con rezagos limitados | 0,532 | 0,485 | 0,761 | calibrado |
+| 2 | Ridge con rezagos limitados | 0,548 | 0,512 | 0,758 | calibrado |
+| 3 | Ridge en diferencias | 0,585 | 0,556 | 0,740 | no calibrado |
+| 4 | Ridge en diferencias | 0,617 | 0,579 | 0,737 | no calibrado |
+| 5 | Ridge con rezagos limitados | 0,646 | 0,591 | 0,719 | no calibrado |
+| 6 | Ridge con rezagos limitados | 0,669 | 0,609 | 0,724 | no calibrado |
+| 7 | Ridge con rezagos limitados | 0,689 | 0,622 | 0,709 | no calibrado |
+
+Estado al 2026-12-20 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,64 m; nivel en el origen 8,15 m).
+
+
+#### Asunción (`dmh-2000086218`, rezagos ≤ 14 d)
+
+Evaluación generada 2026-12-20T19:33:53Z; `data_sha256` `bc53fa1f2b1d…`.
+
+| h | Modelo elegido (solo backtest) | MASE backtest | MASE test 2025 | Cobertura test | Intervalo |
+|---|---|---|---|---|---|
+| 1 | Ridge en diferencias | 0,583 | 0,527 | 0,797 | calibrado |
+| 2 | Ridge en diferencias | 0,600 | 0,564 | 0,788 | calibrado |
+| 3 | Ridge en diferencias | 0,633 | 0,596 | 0,776 | calibrado |
+| 4 | Ridge en diferencias | 0,669 | 0,619 | 0,751 | calibrado |
+| 5 | Ridge en diferencias | 0,693 | 0,640 | 0,744 | no calibrado |
+| 6 | Ridge en diferencias | 0,719 | 0,654 | 0,738 | no calibrado |
+| 7 | Ridge en diferencias | 0,741 | 0,671 | 0,715 | no calibrado |
+
+Estado al 2026-12-20 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,35 m; nivel en el origen 8,26 m).
+<!-- END GENERATED: operational-models -->
+
+### Limitaciones del pronóstico operativo
+
+- El entrenamiento (2021–2025) no contiene niveles como los actuales en Asunción, Concepción, Rosario y Villeta: el
+  modelo **no extrapola**, por eso la salvaguarda (a) retiene esas estaciones. Es el comportamiento correcto y no se relaja.
+- Fuerte Olimpo se publica porque su nivel actual está dentro del rango de entrenamiento ± 10 %, pero en el borde superior
+  y con la banda sin calibrar (cobertura 0,70–0,73 frente a 0,80).
+- Los intervalos conformal no son garantía: asumen residuos intercambiables y el año de test no lo es del todo
+  (la banda subcubre en casi todos los horizontes: solo Asunción h1–h4 y Villeta/Rosario h1–h2 quedan dentro de 0,80 ± 0,05).
+- Una sola variable (nivel de la propia estación): sin lluvia ni estaciones aguas arriba.
+

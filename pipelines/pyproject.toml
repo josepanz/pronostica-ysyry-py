@@ -44,3 +44,5 @@ select = ["E", "F", "I", "B", "UP"]
 "pronostica_pipelines/adapters/hydro_osm.py" = ["E501"]
 "pronostica_pipelines/forecast/*" = ["E501"]  # textos de protocolo en español
 "tests/test_forecast.py" = ["E501"]
+"tests/test_forecast_operational.py" = ["E501"]
+"scripts/build_forecast_docs.py" = ["E501"]
