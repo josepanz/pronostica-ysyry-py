@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AnnualExtremesSection } from '@/components/AnnualExtremesSection';
+import { EventReplaySection } from '@/components/EventReplaySection';
 import { DataProblem, Disclaimer } from '@/components/Notices';
 import { serverData } from '@/lib/data/server';
 import { EVIDENCE_KIND_LABEL, VERIFICATION_LABEL } from '@/lib/labels';
@@ -11,6 +12,7 @@ export const metadata: Metadata = { title: 'Evento 1983' };
 export default async function Evento1983() {
   const loaded = await serverData.event('1983');
   const extremes = loaded.status === 'ok' ? await serverData.annualExtremes(loaded.data.reference_station_id) : null;
+  const recon = loaded.status === 'ok' ? await serverData.reconstructed(loaded.data.reference_station_id) : null;
   return (
     <>
       <h1>Evento 1983</h1>
@@ -41,8 +43,9 @@ export default async function Evento1983() {
             {e.series_available ? (
               <p>Disponible en la <Link href={`/estaciones/${e.reference_station_id}/`}>página de la estación</Link>.</p>
             ) : (
-              <div className="empty">Serie diaria no disponible todavía.</div>
+              <div className="empty">No hay serie diaria <strong>medida</strong> de 1983: la DMH no la publica. Más abajo, una reconstrucción diaria (no medida).</div>
             )}
+            {recon && <EventReplaySection loaded={recon} year={1983} peak={e.peak} />}
             {extremes && <AnnualExtremesSection loaded={extremes} highlightYear={1983} />}
             <h2>Evidencia</h2>
             {e.evidence.length === 0 ? (

@@ -523,6 +523,40 @@ async function assertZoomFreeDuringPlay(page, mapSel, fail, label) {
   await page.getByRole('button', { name: /Pausa/ }).click().catch(() => undefined);
   answersLog.push(`${label}: zoom ${z0} → ${z1} (alejado) → ${z2} (sigue igual); cabecera ${f1.trim()} → ${f2.trim()}`);
 }
+// S19 — al terminar ▶ (y al pausar) el mapa, la cabecera y la fecha se quedan en el cuadro mostrado, hasta que la persona cambie algo
+async function assertPlaybackPersists(page, { prefix, mapSel, label, fail }) {
+  const from = '2026-12-01';
+  const to = '2026-12-04';
+  await page.locator(`#${prefix}-desde`).fill(from);
+  await page.locator(`#${prefix}-hasta`).fill(to);
+  await page.waitForTimeout(1200);
+  const head = async () => ((await page.getByTestId('cabecera-fecha').textContent()) ?? '').trim();
+  const state = () => page.getByTestId('rango-fechas').getAttribute('data-playback');
+  const toHeader = '4 de diciembre de 2026';
+  const play = page.getByRole('button', { name: /Ver día por día|Seguir/ });
+  // 1) pausa conserva el cuadro actual
+  await play.click();
+  await page.waitForFunction(() => /diciembre de 2026/.test(document.querySelector('[data-testid=cabecera-fecha]')?.textContent ?? '') && !/ 1 de diciembre/.test(document.querySelector('[data-testid=cabecera-fecha]')?.textContent ?? ''), null, { timeout: 8000 }).catch(() => undefined);
+  await page.getByRole('button', { name: /Pausa/ }).click();
+  const paused = await head();
+  await page.waitForTimeout(2200);
+  if ((await head()) !== paused || (await state()) !== 'paused') fail(`${label}: la pausa no conserva el cuadro (${paused} → ${await head()}, estado ${await state()})`);
+  // 2) seguir hasta el final: la cabecera queda en «hasta» y el mapa conserva el agua
+  await page.getByRole('button', { name: /Seguir|Ver día por día/ }).click();
+  await page.waitForFunction(() => document.querySelector('[data-testid=rango-fechas]')?.getAttribute('data-playback') === 'finished', null, { timeout: 15000 }).catch(() => fail(`${label}: ▶ nunca llegó al final`));
+  const waterAtEnd = await waterPixels(page, mapSel);
+  await page.waitForTimeout(3500);
+  const headEnd = await head();
+  const waterLater = await waterPixels(page, mapSel);
+  if (!headEnd.includes(toHeader)) fail(`${label}: al terminar la cabecera no queda en «hasta» (${headEnd}, esperaba ${toHeader})`);
+  if ((await state()) !== 'finished') fail(`${label}: al terminar el estado no queda «finished» (${await state()})`);
+  if (!/mostrando:|Mostrando/.test((await page.getByTestId('fecha-mostrada').textContent()) ?? '')) fail(`${label}: sin «Mostrando» al terminar`);
+  if (waterLater.blue < 1500) fail(`${label}: al terminar el mapa quedó sin agua (${waterLater.blue} px azules)`);
+  if (waterAtEnd.blue > 0 && Math.abs(waterLater.blue - waterAtEnd.blue) > waterAtEnd.blue * 0.1) fail(`${label}: el mapa cambió después de terminar (${waterAtEnd.blue} → ${waterLater.blue} px azules)`);
+  const q = new URLSearchParams(await page.evaluate(() => window.location.search));
+  if (q.get('hasta') !== to || (q.get('fecha') && q.get('fecha') !== to)) fail(`${label}: el enlace no quedó en el último cuadro (${q.toString()})`);
+  answersLog.push(`${label}: ▶ ${from}→${to} termina en «${headEnd}», azul ${waterAtEnd.blue}→${waterLater.blue} px tras 3,5 s, estado finished; pausa conserva «${paused}»`);
+}
 async function e2eRetro(width) {
   const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
@@ -565,6 +599,7 @@ async function e2eRetro(width) {
   }
   if (![...tags].some((t) => /reconstruido/.test(t))) fail(`▶ 1983 no rotula la fuente de cada cuadro (${[...tags].join(' | ')})`);
   await assertZoomFreeDuringPlay(page, '.citizen-map .map', fail, `/me-llega-el-agua @${width}`);
+  await assertPlaybackPersists(page, { prefix: 'rango', mapSel: '.citizen-map .map', label: `/me-llega-el-agua @${width}`, fail });
   // Un mes hacia atrás: lecturas medidas por la DMH
   await page.getByRole('button', { name: 'Hace 1 mes', exact: true }).click();
   await page.locator('#rango-hasta').fill(await page.evaluate(() => new Date(Date.now() - 3 * 3600e3 - 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' })));
@@ -621,6 +656,38 @@ async function e2eRetro(width) {
 await e2eRetro(390);
 await e2eRetro(1440);
 
+// S19 — /eventos/1983: replay diario reconstruido (banda ±σ, máximo documentado aparte, diferencia) y botón al mapa de /escenarios
+async function e2eEvento1983(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `evento 1983 @${width}`);
+  const fail = (m) => failures.push(`E2E /eventos/1983 @${width}: ${m}`);
+  await page.goto(`${origin}${BASE}/eventos/1983/`, { waitUntil: 'networkidle' });
+  const sec = page.locator('#replay');
+  if ((await sec.count()) === 0) return fail('sin la sección «Replay diario de 1983»');
+  const txt = ((await page.locator('main').first().textContent()) ?? '').replace(/\s+/g, ' ');
+  if (!/Reconstruido a partir de Puerto Pilcomayo \(INA\), no medido/.test(txt)) fail('sin el rótulo «reconstruido a partir de Puerto Pilcomayo (INA), no medido»');
+  if (!/9,01 m/.test(txt) || !/8,83 m/.test(txt)) fail('no muestra el máximo documentado (9,01 m) y el reconstruido (8,83 m)');
+  const dif = ((await page.getByTestId('diferencia-1983').textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+  if (!/−0,18 m/.test(dif) || !/offset|ajuste/.test(dif)) fail(`sin la diferencia −0,18 m y su causa: ${dif.slice(0, 160)}`);
+  try { await page.waitForSelector('.chart canvas', { timeout: 15000 }); } catch { fail('el gráfico del replay no creó canvas'); }
+  if (!/relieve de hoy/.test(txt)) fail('sin la nota de que el relieve es el de hoy');
+  const href = (await page.getByTestId('ver-en-mapa').getAttribute('href')) ?? '';
+  if (!/fuente=combinada/.test(href) || !/desde=1983-04-01/.test(href) || !/hasta=1983-07-30/.test(href)) fail(`el botón no lleva el rango de 1983: ${href}`);
+  await page.screenshot({ path: join(shots, `evento-1983-${width}.png`), fullPage: true });
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  await page.getByTestId('ver-en-mapa').click();
+  await page.waitForSelector('[data-testid=cabecera-simulacion]', { timeout: 20000 }).catch(() => fail('el botón no abrió /escenarios'));
+  await page.waitForTimeout(1500);
+  const head = ((await page.getByTestId('cabecera-simulacion').textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+  if (!/1 de abril de 1983 al 30 de julio de 1983/.test(head) || !/29 de mayo de 1983/.test(head)) fail(`/escenarios no abre con el rango y el día del máximo de 1983: ${head.slice(0, 200)}`);
+  for (const e of errors) consoleNotes.push(`evento 1983 @${width}: ${e}`);
+  await ctx.close();
+}
+await e2eEvento1983(390);
+await e2eEvento1983(1440);
+
 // S22 — /escenarios con la fuente «Histórico» (fecha pasada) y la capa del satélite que se propone sola
 async function e2eEscenariosRetro(width) {
   const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1 });
@@ -641,6 +708,7 @@ async function e2eEscenariosRetro(width) {
   await page.locator('#esc-desde').fill('2026-12-01');
   await page.locator('#esc-hasta').fill('2026-12-21');
   await assertZoomFreeDuringPlay(page, '.scen-main .map', fail, `/escenarios @${width}`);
+  await assertPlaybackPersists(page, { prefix: 'esc', mapSel: '.scen-main .map', label: `/escenarios @${width}`, fail });
   await page.locator('#esc-fuente').selectOption('historico');
   await page.locator('#esc-hasta').fill('1983-05-29');
   await page.waitForTimeout(800);

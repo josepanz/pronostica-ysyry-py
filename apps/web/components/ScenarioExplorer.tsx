@@ -75,8 +75,6 @@ function Loaded({ data }: { data: ScenarioData }) {
     window.history.replaceState(null, '', `${window.location.pathname}?${q.toString()}`);
   }, [state, point]);
 
-  const patch = useCallback((p: Partial<ScenarioState>) => setState((s) => ({ ...s, ...p })), []);
-
   // Descarga de los rasters.
   useEffect(() => {
     let alive = true;
@@ -151,6 +149,22 @@ function Loaded({ data }: { data: ScenarioData }) {
     raf.current = requestAnimationFrame(frame);
   }, []);
   useEffect(() => () => stop(), [stop]);
+
+  /**
+   * Cambia el escenario. Si cambia la fecha o el rango (por ejemplo cada cuadro de ▶ día por día), el mapa muestra el estado
+   * COMPLETO de esa fecha: se corta el barrido de «Animación» y se lleva a t = 1, para que nunca quede un cuadro a medias.
+   */
+  const patch = useCallback(
+    (p: Partial<ScenarioState>) => {
+      if ('date' in p || 'from' in p || 'to' in p) {
+        stop();
+        tRef.current = 1;
+        setT(1);
+      }
+      setState((s) => ({ ...s, ...p }));
+    },
+    [stop],
+  );
 
   const setProgress = (v: number) => {
     stop();
