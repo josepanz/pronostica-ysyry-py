@@ -1,0 +1,37 @@
+{
+ "synthetic": true,
+ "latitude": -25.275,
+ "longitude": -57.675,
+ "daily": {
+  "time": [
+   "2026-12-19",
+   "2026-12-20",
+   "2026-12-21"
+  ],
+  "river_discharge": [
+   110.0,
+   120.0,
+   130.0
+  ],
+  "river_discharge_member01": [
+   100.0,
+   100.0,
+   100.0
+  ],
+  "river_discharge_member02": [
+   110.0,
+   120.0,
+   140.0
+  ],
+  "river_discharge_member03": [
+   120.0,
+   130.0,
+   150.0
+  ],
+  "river_discharge_member04": [
+   130.0,
+   140.0,
+   null
+  ]
+ }
+}

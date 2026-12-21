@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -34,6 +35,15 @@ def dumps(data: Any) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
+_SCALAR = r'(?:"(?:[^"\\]|\\.)*"|-?\d[\d.eE+-]*|null|true|false)'
+_FLAT_ARRAY = re.compile(r"\[\s*" + _SCALAR + r"(?:\s*,\s*" + _SCALAR + r")*\s*\]")
+
+
+def dumps_compact(data: Any) -> str:
+    """Como `dumps`, pero cada arreglo de escalares (una fila de serie) queda en una sola línea."""
+    return _FLAT_ARRAY.sub(lambda m: re.sub(r"\s*\n\s*", "", m.group(0)), dumps(data))
+
+
 def write_text_if_changed(path: Path, text: str) -> bool:
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists() and path.read_text("utf-8") == text:
@@ -42,10 +52,10 @@ def write_text_if_changed(path: Path, text: str) -> bool:
     return True
 
 
-def write_validated(path: Path, schema_name: str, data: Any) -> bool:
-    """Valida y escribe JSON. Devuelve True si el archivo cambió."""
+def write_validated(path: Path, schema_name: str, data: Any, compact: bool = False) -> bool:
+    """Valida y escribe JSON. Devuelve True si el archivo cambió. `compact`: filas de series en una línea."""
     validate(schema_name, data)
-    return write_text_if_changed(path, dumps(data))
+    return write_text_if_changed(path, dumps_compact(data) if compact else dumps(data))
 
 
 def read_json(path: Path) -> Any | None:

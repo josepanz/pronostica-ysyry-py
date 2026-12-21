@@ -8,6 +8,7 @@ Versión 0.1 en curso.
 
 ### Added
 
+- S14 fuentes hidrológicas complementarias: caudal modelado GloFAS v4 (Open-Meteo Flood API, 10 puntos, reanálisis + archivo operativo + ensamble a ~200 días, `ingest glofas` diario), niveles ANA Brasil (Ladário, Porto Murtinho) e INA Argentina (Puerto Pilcomayo, Puerto Formosa) (`ingest ana`/`ingest ina`), 61 registros periodísticos curados y verificados (`ingest press`), evaluación caudal↔nivel (`evaluate glofas-fit`, ajuste pobre), contratos nuevos, migración `0003` y sección en la ficha de estación.
 - Vista ciudadana `/me-llega-el-agua`: proyección prudente por tramos (observado → DMH → DMH sostenido → tendencia amortiguada) con «peor caso» opcional; `trend-error` incorpora el bloque opcional `damped` (φ = 0,9 por backtest).
 - Lluvia: migración de CHIRPS v2.0 a v3.0 (`final/rnl`, 2021-01-01 → 2026-11-30, 2160 días sin huecos) y serie preliminar aparte (`rain/*.prelim.json`); comparación v2/v3 en `docs/methodology/rain.md`.
 - Base: migración `0002` (lluvia, capas hidrográficas, evaluación de modelos) y RPC `nearest_water`; `db sync` carga los artefactos nuevos.

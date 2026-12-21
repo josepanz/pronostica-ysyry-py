@@ -445,6 +445,58 @@ TABLES: tuple[TableSpec, ...] = (
             )
         ),
     ),  # fmt: skip
+    TableSpec(
+        "glofas_point",
+        (
+            ("id", "text"), ("station_id", "text"), ("name", "text"), ("river", "text"), ("grid_lat", "double precision"),
+            ("grid_lon", "double precision"), ("mean_discharge_m3s", "double precision"), ("selection_note", "text"),
+            ("attribution", "text"),
+        ),
+        ("id",),
+        tuple((c, f"s.{c}") for c in ("id", "station_id", "name", "river", "grid_lat", "grid_lon", "mean_discharge_m3s", "selection_note", "attribution")),
+    ),  # fmt: skip
+    TableSpec(
+        "glofas_discharge",
+        (("point_id", "text"), ("observed_on", "date"), ("kind", "text"), ("value_m3s", "double precision")),
+        ("point_id", "observed_on", "kind"),
+        tuple((c, f"s.{c}") for c in ("point_id", "observed_on", "kind", "value_m3s")),
+    ),  # fmt: skip
+    TableSpec(
+        "glofas_forecast",
+        (
+            ("point_id", "text"), ("valid_on", "date"), ("fetched_at", "timestamptz"), ("control", "double precision"),
+            ("mean", "double precision"), ("p10", "double precision"), ("p25", "double precision"),
+            ("p50", "double precision"), ("p75", "double precision"), ("p90", "double precision"),
+            ("min_value", "double precision"), ("max_value", "double precision"),
+        ),
+        ("point_id", "valid_on"),
+        tuple((c, f"s.{c}") for c in ("point_id", "valid_on", "fetched_at", "control", "mean", "p10", "p25", "p50", "p75", "p90", "min_value", "max_value")),
+    ),  # fmt: skip
+    TableSpec(
+        "upstream_station",
+        (
+            ("id", "text"), ("source_id", "text"), ("name", "text"), ("river", "text"), ("country", "text"),
+            ("lat", "double precision"), ("lon", "double precision"), ("datum_note", "text"), ("attribution", "text"),
+        ),
+        ("id",),
+        tuple((c, f"s.{c}") for c in ("id", "source_id", "name", "river", "country", "lat", "lon", "datum_note", "attribution")),
+    ),  # fmt: skip
+    TableSpec(
+        "upstream_observation",
+        (("station_id", "text"), ("observed_on", "date"), ("level_m", "numeric"), ("quality", "text")),
+        ("station_id", "observed_on"),
+        tuple((c, f"s.{c}") for c in ("station_id", "observed_on", "level_m", "quality")),
+    ),  # fmt: skip
+    TableSpec(
+        "press_level",
+        (
+            ("station_id", "text"), ("reading_date", "date"), ("url", "text"), ("level_m", "numeric"), ("quote", "text"),
+            ("published_date", "date"), ("outlet", "text"), ("date_inferred", "boolean"), ("notes", "text"),
+            ("quote_verified", "boolean"),
+        ),
+        ("station_id", "reading_date", "url"),
+        tuple((c, f"s.{c}") for c in ("station_id", "reading_date", "url", "level_m", "quote", "published_date", "outlet", "date_inferred", "notes", "quote_verified")),
+    ),  # fmt: skip
 )
 SPEC_BY_NAME = {t.name: t for t in TABLES}
 
@@ -554,6 +606,7 @@ def build_rows(paths: Paths | None = None) -> dict[str, list[tuple]]:
     _build_rain(pub, rows)
     _build_hydro_layers(pub, rows)
     _build_evaluations(pub, rows)
+    _build_s14(pub, rows)
     return rows
 
 
@@ -612,6 +665,49 @@ def _build_evaluations(pub: Path, rows: dict[str, list[tuple]]) -> None:
             rows["model_metric"].append((
                 sid, gen, x["period"], x["model"], x["horizon"], x["subset"], x["mae"], x["rmse"], x["bias"],
                 x["mase"], x["n"], x["coverage_p10_p90"],
+            ))  # fmt: skip
+
+
+def _build_s14(pub: Path, rows: dict[str, list[tuple]]) -> None:
+    """S14: caudal GloFAS (modelado), niveles aguas arriba (ANA/INA) y prensa."""
+    for f in sorted((pub / "glofas").glob("*.json")):
+        if f.name.endswith(".forecast.json"):
+            continue
+        g = json.loads(f.read_text("utf-8"))
+        validate("glofas-series", g)
+        pid = g["point_id"]
+        rows["glofas_point"].append((
+            pid, g["station_id"], g["name"], g["river"], g["grid"]["lat"], g["grid"]["lon"],
+            g["mean_discharge_m3s"], g.get("selection_note"), g["attribution"],
+        ))  # fmt: skip
+        for d, v in g["reanalysis"]:
+            rows["glofas_discharge"].append((pid, d, "reanalysis", v))
+        for d, v in g["operational"]:
+            rows["glofas_discharge"].append((pid, d, "operational", v))
+        fc = read_json(pub / "glofas" / f"{pid}.forecast.json")
+        if fc is not None:
+            validate("glofas-forecast", fc)
+            for r in fc["rows"]:
+                rows["glofas_forecast"].append((pid, r[0], fc["fetched_at"], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9]))
+    for f in sorted((pub / "upstream").glob("*.json")):
+        if f.name == "index.json":
+            continue
+        u = json.loads(f.read_text("utf-8"))
+        validate("upstream-series", u)
+        loc = u["location"] or {}
+        rows["upstream_station"].append((
+            u["id"], u["source_id"], u["name"], u["river"], u["country"], loc.get("lat"), loc.get("lon"),
+            u["datum_note"], u["attribution"],
+        ))  # fmt: skip
+        for d, v, q in u["observations"]:
+            rows["upstream_observation"].append((u["id"], d, v, q))
+    for f in sorted((pub / "press").glob("*.json")):
+        p = json.loads(f.read_text("utf-8"))
+        validate("press-levels", p)
+        for r in p["records"]:
+            rows["press_level"].append((
+                p["station_id"], r["reading_date"], r["url"], r["level_m"], r["quote"], r["published_date"],
+                r["outlet"], r["date_inferred"], r["notes"], r["quote_verified"],
             ))  # fmt: skip
 
 

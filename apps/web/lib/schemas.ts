@@ -3,6 +3,10 @@ import type {
   AnnualExtremes,
   Evaluation,
   Forecast,
+  GlofasFit,
+  GlofasForecast,
+  GlofasSeries,
+  PressLevels,
   CorrectionsFile,
   DemManifest,
   HydroManifest,
@@ -524,5 +528,109 @@ export const trendErrorSchema: z.ZodType<TrendError> = z
       .optional(),
     warnings: z.array(z.string()),
     generated_at: dateTime,
+  })
+  .strict();
+
+const glofasRow = z.tuple([date, z.number()]);
+const nullNum = z.number().nullable();
+
+export const glofasSeriesSchema: z.ZodType<GlofasSeries> = z
+  .object({
+    point_id: z.string().regex(/^[a-z0-9-]+$/),
+    station_id: z.string().nullable(),
+    name: z.string(),
+    river: z.string(),
+    kind: z.literal('modelado'),
+    unit: z.literal('m3/s'),
+    source_id: z.string(),
+    models: z.object({ reanalysis: z.string(), operational: z.string() }).strict(),
+    requested: z.object({ lat: z.number(), lon: z.number() }).strict(),
+    grid: z.object({ lat: z.number(), lon: z.number() }).strict(),
+    selection_note: z.string().nullable().optional(),
+    mean_discharge_m3s: z.number().nullable(),
+    reanalysis: z.array(glofasRow),
+    operational: z.array(glofasRow),
+    limitations: z.array(z.string()),
+    attribution: z.string(),
+  })
+  .strict();
+
+export const glofasForecastSchema: z.ZodType<GlofasForecast> = z
+  .object({
+    point_id: z.string(),
+    station_id: z.string().nullable(),
+    kind: z.literal('modelado'),
+    unit: z.literal('m3/s'),
+    model: z.string(),
+    ensemble_members: z.number().int().min(1),
+    fetched_at: dateTime,
+    columns: z.array(z.string()),
+    rows: z.array(z.tuple([date, nullNum, nullNum, nullNum, nullNum, nullNum, nullNum, nullNum, nullNum, nullNum])),
+    limitations: z.array(z.string()),
+    attribution: z.string(),
+  })
+  .strict();
+
+export const pressLevelsSchema: z.ZodType<PressLevels> = z
+  .object({
+    station_id: z.string().nullable(),
+    station_name: z.string(),
+    quality: z.literal('press'),
+    unit: z.literal('m'),
+    compiled_on: date,
+    method: z.string(),
+    records: z.array(
+      z
+        .object({
+          reading_date: date,
+          level_m: z.number(),
+          quote: z.string().min(1),
+          url: z.url(),
+          published_date: date,
+          outlet: z.string(),
+          date_inferred: z.boolean(),
+          notes: z.string().nullable(),
+          quote_verified: z.boolean().nullable(),
+        })
+        .strict(),
+    ),
+    limitations: z.array(z.string()),
+    verified_on: date.nullable(),
+  })
+  .strict();
+
+export const glofasFitSchema: z.ZodType<GlofasFit> = z
+  .object({
+    station_id: z.string(),
+    point_id: z.string(),
+    kind: z.literal('evaluacion'),
+    method: z.string(),
+    overlap: z.object({ from: date, to: date }).strict(),
+    n: z.number().int(),
+    pearson_r: z.number(),
+    spearman_rho: z.number(),
+    best_lag_days: z.number().int(),
+    lag_search: z.array(z.object({ lag: z.number().int(), spearman_rho: z.number() }).strict()),
+    fit: z
+      .object({
+        type: z.literal('isotonic'),
+        discharge_m3s: z.array(z.number()),
+        level_m: z.array(z.number()),
+        discharge_range_m3s: z.array(z.number()).optional(),
+      })
+      .strict(),
+    residual: z
+      .object({
+        mae_m: z.number(),
+        rmse_m: z.number(),
+        bias_m: z.number(),
+        mae_m_train_half: z.number(),
+        mae_m_test_half: z.number(),
+        n_test: z.number().int(),
+      })
+      .strict(),
+    subperiods: z.array(z.object({ label: z.string(), from: date, to: date, n: z.number().int(), best_lag_days: z.number().int(), pearson_r: z.number(), spearman_rho: z.number() }).strict()),
+    verdict: z.string(),
+    limitations: z.array(z.string()),
   })
   .strict();

@@ -416,3 +416,77 @@ export interface TrendError {
   warnings: string[];
   generated_at: string;
 }
+
+export type GlofasRow = [string, number];
+export interface GlofasSeries {
+  point_id: string;
+  station_id: string | null;
+  name: string;
+  river: string;
+  kind: 'modelado';
+  unit: 'm3/s';
+  source_id: string;
+  models: { reanalysis: string; operational: string };
+  requested: { lat: number; lon: number };
+  grid: { lat: number; lon: number };
+  selection_note?: string | null;
+  mean_discharge_m3s: number | null;
+  reanalysis: GlofasRow[];
+  operational: GlofasRow[];
+  limitations: string[];
+  attribution: string;
+}
+/** [fecha, control, media, p10, p25, p50, p75, p90, mín, máx] */
+export type GlofasForecastRow = [string, number | null, number | null, number | null, number | null, number | null, number | null, number | null, number | null, number | null];
+export interface GlofasForecast {
+  point_id: string;
+  station_id: string | null;
+  kind: 'modelado';
+  unit: 'm3/s';
+  model: string;
+  ensemble_members: number;
+  fetched_at: string;
+  columns: string[];
+  rows: GlofasForecastRow[];
+  limitations: string[];
+  attribution: string;
+}
+export interface PressRecord {
+  reading_date: string;
+  level_m: number;
+  quote: string;
+  url: string;
+  published_date: string;
+  outlet: string;
+  date_inferred: boolean;
+  notes: string | null;
+  quote_verified: boolean | null;
+}
+export interface PressLevels {
+  station_id: string | null;
+  station_name: string;
+  quality: 'press';
+  unit: 'm';
+  compiled_on: string;
+  method: string;
+  records: PressRecord[];
+  limitations: string[];
+  verified_on: string | null;
+}
+export interface GlofasFit {
+  station_id: string;
+  point_id: string;
+  kind: 'evaluacion';
+  method: string;
+  overlap: { from: string; to: string };
+  n: number;
+  pearson_r: number;
+  spearman_rho: number;
+  best_lag_days: number;
+  lag_search: { lag: number; spearman_rho: number }[];
+  fit: { type: 'isotonic'; discharge_m3s: number[]; level_m: number[]; discharge_range_m3s?: number[] };
+  residual: { mae_m: number; rmse_m: number; bias_m: number; mae_m_train_half: number; mae_m_test_half: number; n_test: number };
+  subperiods: { label: string; from: string; to: string; n: number; best_lag_days: number; pearson_r: number; spearman_rho: number }[];
+  verdict: string;
+  limitations: string[];
+}

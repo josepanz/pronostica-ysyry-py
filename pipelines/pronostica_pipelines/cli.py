@@ -1,6 +1,6 @@
 """CLI de pronostica_pipelines.
 
-ingest {dmh,dem,anuarios,hydro-osm,chirps,catalog,all} | db sync | evaluate {baselines,operational}
+ingest {dmh,dem,anuarios,hydro-osm,chirps,glofas,ana,ina,press,catalog,all} | db sync | evaluate {baselines,operational}
 | forecast run | scenarios build
 """
 
@@ -31,12 +31,15 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="pronostica_pipelines")
     sub = ap.add_subparsers(dest="cmd", required=True)
     ing = sub.add_parser("ingest")
-    ing.add_argument("target", choices=["dmh", "dem", "anuarios", "hydro-osm", "chirps", "catalog", "all"])
+    ing.add_argument("target", choices=["dmh", "dem", "anuarios", "hydro-osm", "chirps", "glofas", "ana", "ina", "press", "catalog", "all"])
+    ing.add_argument("--backfill", action="store_true", help="glofas: rebajar la reanálisis completa (por defecto, incremental)")
+    ing.add_argument("--verify", action="store_true", help="press: re-descargar cada URL y verificar la cita")
+    ing.add_argument("--point", help="glofas: solo este punto")
     ing.add_argument("--layer", action="append", help="hydro-osm: solo esta capa (osm-pilot | osm-py-rivers)")
     db = sub.add_parser("db", help="base de datos Postgres/Supabase")
     db.add_argument("action", choices=["sync"])
     ev = sub.add_parser("evaluate", help="evaluación retrospectiva (no publica pronósticos)")
-    ev.add_argument("target", choices=["baselines", "operational"])
+    ev.add_argument("target", choices=["baselines", "operational", "glofas-fit"])
     ev.add_argument("--station", help="solo esta estación (por defecto, todas las elegibles)")
     fc = sub.add_parser("forecast", help="pronóstico operativo experimental de nivel (con salvaguardas)")
     fc.add_argument("action", choices=["run"])
@@ -53,6 +56,12 @@ def main(argv: list[str] | None = None) -> int:
             f"scenarios build: {m['file']['path']} {m['file']['bytes']} bytes, semillas={m['seeds']['cell_count']}, "
             f"rango {m['suggested_range']['min_m']}–{m['suggested_range']['max_m']} m, tiempos {t}"
         )
+        return 0
+    if args.cmd == "evaluate" and args.target == "glofas-fit":
+        from .glofas_fit import run_fits
+
+        for sid, r in run_fits(Paths()):
+            print(f"evaluate glofas-fit {sid}: " + ("sin solapamiento suficiente" if r is None else f"r={r['pearson_r']} lag={r['best_lag_days']} MAE={r['residual']['mae_m']} m (test {r['residual']['mae_m_test_half']} m)"))
         return 0
     if args.cmd == "evaluate":
         from .forecast.evaluate import run_baselines, run_operational_eval
@@ -131,6 +140,27 @@ def main(argv: list[str] | None = None) -> int:
                 f"sin_dato={run['records_rejected']}"
                 + (f" error={run['error_message']}" if run["error_message"] else "")
             )
+    if t in ("glofas", "all"):  # pronóstico/archivo diario; la reanálisis es incremental (o completa con --backfill)
+        from .glofas import ingest_glofas
+
+        for run in ingest_glofas(paths, backfill=args.backfill, only=args.point):
+            print(
+                f"{run['dataset']}: {run['status']} leídos={run['records_read']} escritos={run['records_written']}"
+                + (f" error={run['error_message']}" if run["error_message"] else "")
+            )
+    if t in ("ana", "ina", "all"):
+        from .upstream import ingest_upstream
+
+        for run in ingest_upstream(paths, only_source=None if t == "all" else t):
+            print(
+                f"{run['dataset']}: {run['status']} leídos={run['records_read']} escritos={run['records_written']}"
+                + (f" error={run['error_message']}" if run["error_message"] else "")
+            )
+    if t == "press":  # curado a mano: no forma parte de `all`
+        from .press import build_press
+
+        for sid, n in build_press(paths, verify=args.verify).items():
+            print(f"press {sid}: {n} registros")
     if t in ("catalog", "all"):
         from .catalog import build_catalog
 
