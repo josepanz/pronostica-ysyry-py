@@ -242,6 +242,35 @@ function syntheticRainBody() {
 }
 async function mockRain(page) {
   await page.route('**/api.open-meteo.com/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(syntheticRainBody()) }));
+  await mockEmas(page);
+}
+// S23 — estaciones automáticas de la DMH SINTÉTICAS (no son datos reales; la verificación no depende de la hora ni del feed real).
+// Alrededor de CIUDADANO (-25,28 / -57,63): una al día a ~3 km con 2,4 mm hoy, una MÁS cercana que no transmite desde hace días, una lejana al día con un valor ayer muy alto y una sin lecturas.
+function syntheticEmas() {
+  const now = Date.now();
+  const iso = (ms) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  const local = (ms) => new Date(ms).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' });
+  const st = (code, name, lat, lon, extra = {}) => ({ code, omm_code: null, name, city: 'Ciudad sintética', department: 'Central', network: 'Red sintética', lat, lon, elevation_m: 100, station_type: 'Meteorológica Automática', source_status: 'activo', ...extra });
+  const row = (code, status, minAgo, rest = {}) => ({ code, status, obs_at: minAgo === null ? null : iso(now - minAgo * 60000), delay_hours: minAgo === null ? null : Math.round((minAgo / 60) * 100) / 100, rain_mm: 0, temp_c: 27.5, humidity_pct: 70, wind_ms: 3, today_mm: null, today_last_at: null, yesterday_mm: null, ...rest });
+  const stations = { generated_at: iso(now), source_id: 'dmh-emas', source_url: 'https://example.invalid/emas/data.json', stations: [
+    st('S0001', 'Estación sintética Centro', -25.3, -57.63),
+    st('S0002', 'Estación sintética Cercana sin transmitir', -25.281, -57.631),
+    st('S0003', 'Estación sintética Lejana', -25.84, -54.97),
+    st('S0004', 'Estación sintética Sin lecturas', -24.0, -56.0),
+  ], rejected_stations: 0, limitations: ['Sintético'] };
+  const latest = { generated_at: iso(now), source_updated_at: iso(now), today: local(now), yesterday: local(now - 86400000), thresholds: [{ id: 'actualizado', name: 'Actualizado', min_hours: 0, max_hours: 2 }],
+    run: { status: 'success', at: iso(now), error: null }, stations: [
+    row('S0001', 'actualizado', 10, { today_mm: 2.4, today_last_at: iso(now - 3 * 3600e3), yesterday_mm: 0 }),
+    row('S0002', 'retraso_persistente', 100 * 60, { today_mm: null, yesterday_mm: null }),
+    row('S0003', 'actualizado', 20, { today_mm: 0, yesterday_mm: 236.2 }),
+    row('S0004', 'sin_datos', null, { rain_mm: null, temp_c: null, humidity_pct: null, wind_ms: null }),
+  ] };
+  return { stations, latest };
+}
+async function mockEmas(page) {
+  const e = syntheticEmas();
+  await page.route('**/data/v1/emas/stations.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(e.stations) }));
+  await page.route('**/data/v1/emas/latest.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(e.latest) }));
 }
 // Cuenta píxeles «agua azul» y «rayado ámbar» de la capa WebGL dentro del mapa ciudadano (captura del elemento, decodificada en el navegador).
 async function waterPixels(page, selector) {
@@ -924,6 +953,95 @@ async function e2ePerspectiva(width) {
 }
 await e2ePerspectiva(390);
 await e2ePerspectiva(1440);
+// S23 — lluvia observada (estaciones automáticas DMH, feed SINTÉTICO): capa en /mapa, tarjeta del punto, línea ciudadana y /pronostico
+async function e2eEmas(width, scheme = 'light') {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, colorScheme: scheme, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `EMAS @${width} ${scheme}`);
+  const fail = (m) => failures.push(`EMAS @${width} ${scheme}: ${m}`);
+  await mockRain(page);
+  // Ficha del punto de /mapa: estación al día (S0001) usada; la más cercana (S0002) no transmite y se avisa
+  await page.goto(`${origin}${BASE}/mapa/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
+  const res = page.getByTestId('lluvia-medida-punto-resumen');
+  await res.waitFor({ timeout: 20000 }).catch(() => fail('/mapa: la ficha no muestra «Lluvia medida cerca»'));
+  const card = (await page.getByTestId('lluvia-medida-punto').textContent().catch(() => '')) ?? '';
+  if (!/Estaci[oó]n sint[eé]tica Centro/.test(card) || !/hoy 2,4 mm/.test(card) || !/ayer sin lluvia registrada/.test(card)) fail(`/mapa: tarjeta sin estación/hoy/ayer: ${card.slice(0, 220)}`);
+  if (!/medido por la DMH \(estaci[oó]n autom[aá]tica\)/.test(card) || !/25 km/.test(card) || !/sin control de calidad/.test(card)) fail('/mapa: tarjeta sin rótulo «medido por la DMH», regla de 25 km o «sin control de calidad»');
+  if (!/Cercana sin transmitir.*no transmite al día.*No se usa/s.test((await page.getByTestId('lluvia-medida-punto-lejana').textContent().catch(() => '')) ?? '')) fail('/mapa: no avisa que la estación más cercana no transmite');
+  if (/Lejana/.test(card)) fail('/mapa: usó una estación fuera de 25 km');
+  if (!/Datos de las estaciones actualizados el \d\d\/\d\d \d\d:\d\d \(hora de Paraguay\)/.test(card)) fail('/mapa: sin hora local de actualización');
+  if ((await page.getByTestId('emas-viejo').count()) !== 0) fail('/mapa: avisa datos viejos con datos recientes');
+  await page.screenshot({ path: join(shots, `emas-ficha-${width}-${scheme}.png`), fullPage: true });
+  // Capa del mapa
+  await page.goto(`${origin}${BASE}/mapa/`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('canvas.maplibregl-canvas', { timeout: 20000 }).catch(() => fail('/mapa sin canvas'));
+  const box = page.locator('#mapa-emas');
+  await box.waitFor({ timeout: 20000 }).catch(() => fail('/mapa: falta la casilla «Lluvia observada (estaciones DMH)»'));
+  if (!/Lluvia observada \(estaciones DMH\)/.test((await page.getByTestId('emas-panel').textContent().catch(() => '')) ?? '')) fail('/mapa: rótulo de la capa incorrecto');
+  if ((await page.locator('.emas-marker').count()) !== 0) fail('/mapa: la capa debería estar apagada por defecto');
+  await page.waitForFunction(() => { const c = document.querySelector('#mapa-emas'); return c && !c.disabled; }, null, { timeout: 20000 }).catch(() => fail('/mapa: la casilla de EMAS no se habilitó'));
+  await box.check();
+  await page.waitForSelector('.emas-marker', { timeout: 20000 }).catch(() => fail('/mapa: no aparecen marcadores EMAS'));
+  const markers = await page.locator('.emas-marker').evaluateAll((els) => els.map((e) => ({ text: e.textContent, cls: e.className })));
+  if (markers.length !== 4) fail(`/mapa: se esperaban 4 marcadores (los 4 sintéticos activos) y hay ${markers.length}`);
+  if (markers.filter((m) => m.cls.includes('emas-tone-stale') && m.text === '—').length !== 2) fail(`/mapa: las 2 estaciones sin transmitir deben ir en gris con «—»: ${JSON.stringify(markers)}`);
+  if (!markers.some((m) => m.text === '2,4' && m.cls.includes('emas-tone-light'))) fail(`/mapa: falta el marcador de 2,4 mm: ${JSON.stringify(markers)}`);
+  const legend = (await page.getByTestId('emas-leyenda').textContent().catch(() => '')) ?? '';
+  if (!/Sin transmitir al d[ií]a/.test(legend) || !/medido por la DMH/.test(legend) || !/sin control de calidad/.test(legend) || !/de 4 estaciones transmiten al d[ií]a|\d de \d estaciones transmiten al d[ií]a/.test(legend)) fail(`/mapa: leyenda incompleta: ${legend.slice(0, 200)}`);
+  // Contraste de los marcadores antes de abrir popups (el botón × de MapLibre es del componente base)
+  await assertButtonContrast(page, `/mapa/ EMAS @${width} ${scheme}`);
+  // A zoom 5 los marcadores cercanos se solapan: se dispara el clic sobre el elemento, no sobre unas coordenadas
+  await page.locator('.emas-marker', { hasText: '2,4' }).first().dispatchEvent('click');
+  const pop = (await page.locator('.maplibregl-popup', { hasText: 'Estación sintética Centro' }).first().textContent({ timeout: 5000 }).catch(() => '')) ?? '';
+  if (!/hoy 2,4 mm/.test(pop) || !/hora de Paraguay/.test(pop) || !/medido por la DMH/.test(pop)) fail(`/mapa: popup incompleto: ${pop.slice(0, 200)}`);
+  await page.locator('.emas-marker.emas-tone-stale').first().dispatchEvent('click');
+  const pop2 = (await page.locator('.maplibregl-popup', { hasText: 'No transmite al día' }).first().textContent({ timeout: 5000 }).catch(() => '')) ?? '';
+  if (!/No transmite al d[ií]a/.test(pop2) || !/No se muestra lluvia de hoy/.test(pop2)) fail(`/mapa: popup de estación sin transmitir sin aviso: ${pop2.slice(0, 200)}`);
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('/mapa: desborde horizontal con la capa EMAS');
+  await page.screenshot({ path: join(shots, `emas-capa-${width}-${scheme}.png`), fullPage: true });
+  await box.uncheck();
+  if ((await page.locator('.emas-marker').count()) !== 0) fail('/mapa: al apagar la capa quedan marcadores');
+  // Línea ciudadana en /me-llega-el-agua
+  await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
+  const cit = page.getByTestId('lluvia-medida-lugar-resumen');
+  await cit.waitFor({ timeout: 20000 }).catch(() => fail('/me-llega-el-agua: sin «Lluvia medida cerca»'));
+  const ct = (await page.getByTestId('lluvia-medida-lugar').textContent().catch(() => '')) ?? '';
+  if (!/Lluvia medida cerca \(estaci[oó]n Estaci[oó]n sint[eé]tica Centro, a \d+(,\d)? km\): hoy 2,4 mm/.test(ct) || !/25 km/.test(ct)) fail(`/me-llega-el-agua: línea ciudadana incompleta: ${ct.slice(0, 240)}`);
+  await page.screenshot({ path: join(shots, `emas-ciudadano-${width}-${scheme}.png`), fullPage: true });
+  // Sin estación al día a ≤ 25 km: lo dice y no inventa
+  await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=-22.5&lon=-55.7`, { waitUntil: 'networkidle' });
+  const sin = page.getByTestId('lluvia-medida-lugar-sin');
+  await sin.waitFor({ timeout: 20000 }).catch(() => fail('/me-llega-el-agua lejos de toda estación: no dice que no hay estación'));
+  if ((await page.getByTestId('lluvia-medida-lugar-resumen').count()) !== 0) fail('/me-llega-el-agua lejos de toda estación: muestra lluvia medida');
+  // /pronostico: medido frente a pronosticado
+  await page.goto(`${origin}${BASE}/pronostico/`, { waitUntil: 'networkidle' });
+  const vs = page.getByTestId('lluvia-medida-vs-pronostico');
+  await vs.waitFor({ timeout: 20000 }).catch(() => fail('/pronostico: sin comparación medido/pronosticado'));
+  const vt = (await page.getByTestId('lluvia-medida-asuncion').textContent().catch(() => '')) ?? '';
+  if (!/medido hasta ahora/.test(vt) || !/pronosticado para todo el d[ií]a/.test(vt) || !/2,4 mm/.test(vt) || !/medido por la DMH/.test(vt)) fail(`/pronostico: comparación incompleta: ${vt.slice(0, 300)}`);
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('/pronostico: desborde horizontal');
+  await page.screenshot({ path: join(shots, `emas-pronostico-${width}-${scheme}.png`), fullPage: true });
+  for (const e of errors) consoleNotes.push(`EMAS @${width} ${scheme}: ${e}`);
+  await ctx.close();
+}
+// Datos de las estaciones publicados viejos (> 6 h) o última corrida fallida: se avisa y no se oculta
+async function e2eEmasStale(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const fail = (m) => failures.push(`EMAS viejo @${width}: ${m}`);
+  await mockRain(page);
+  const e = syntheticEmas();
+  e.latest.source_updated_at = new Date(Date.now() - 9 * 3600e3).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  await page.route('**/data/v1/emas/latest.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(e.latest) }));
+  await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
+  await page.getByTestId('lluvia-medida-lugar-resumen').waitFor({ timeout: 20000 }).catch(() => fail('sin línea ciudadana'));
+  if (!/m[aá]s de 6 horas/.test((await page.getByTestId('emas-viejo').first().textContent().catch(() => '')) ?? '')) fail('no avisa que los datos tienen más de 6 horas');
+  await ctx.close();
+}
+for (const w of [390, 1440]) await e2eEmas(w);
+await e2eEmas(390, 'dark');
+await e2eEmasStale(390);
 await browser.close();
 server.close();
 if (answersLog.length) console.log('\nRespuestas del flujo e2e (centro de Asunción, coordenadas genéricas):\n  ' + answersLog.join('\n  '));

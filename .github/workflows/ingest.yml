@@ -116,7 +116,14 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/published
             git commit -m "data: ingesta DMH $(date -u +%F)"
-            git push
+            # emas.yml (cada hora) también empuja a main: si el push se rechaza, se rebasa y se reintenta.
+            for i in 1 2 3 4 5; do
+              if git push; then break; fi
+              echo "push rechazado (intento $i); se rebasa sobre origin/${GITHUB_REF_NAME}"
+              git pull --rebase origin "${GITHUB_REF_NAME}" || { git rebase --abort; exit 1; }
+              sleep $((i * 5))
+              if [ "$i" = "5" ]; then echo "::error::No se pudo publicar"; exit 1; fi
+            done
           else
             echo "Sin cambios en data/published"
           fi

@@ -31,4 +31,4 @@ publica lo necesario (código de estación, coordenadas ni serie). No se adivin�
 ## Pista para más adelante
 
 1. Pedir a la DMH (DINAC) por correo el listado de estaciones automáticas con código, coordenadas y el acceso a las lecturas de 10 minutos.
-2. El feed `emas/data.json` ya trae código + latitud/longitud para las **meteorológicas**: sería la base de una slice de lluvia/temperatura observada por estación (otra variable, otros términos), no de nivel.
+2. El feed `emas/data.json` trae código + latitud/longitud para las **meteorológicas**: se implementó en S23 (lluvia observada por estación; otra variable): ver [dmh-emas.md](dmh-emas.md). No resuelve el nivel de las automáticas del río.

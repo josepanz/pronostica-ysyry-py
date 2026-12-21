@@ -32,6 +32,10 @@ Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/
 | `upstream/{id}.json` | `upstream-series.schema.json` |
 | `upstream/index.json` | `upstream-index.schema.json` |
 | `press/{station_id}.json` | `press-levels.schema.json` |
+| `emas/stations.json` | `emas-stations.schema.json` |
+| `emas/latest.json` | `emas-latest.schema.json` |
+| `emas/daily/{año}.json` | `emas-daily.schema.json` |
+| `emas/recent.json` | `emas-recent.schema.json` |
 
 Convenciones: fechas `YYYY-MM-DD` (día local de la fuente, `America/Asuncion`), instantes ISO-8601
 UTC con `Z`; unidades explícitas; `null` cuando un dato no se conoce (nunca un valor inventado).

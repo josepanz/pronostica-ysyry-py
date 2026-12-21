@@ -9,6 +9,7 @@ import { openDemReader } from '@/lib/geo/demReader';
 import { formatDistance } from '@/lib/geo/haversine';
 import type { LatLon } from '@/lib/location/parse';
 import { formatDate, formatMeters } from '@/lib/series';
+import { EmasNearby } from './EmasNearby';
 import { RainOutlook } from './RainOutlook';
 import { clientData } from '@/lib/data/client';
 import { pondingAt, type PondingResult } from '@/lib/citizen/pluvial';
@@ -338,6 +339,7 @@ function PointRain({ point }: { point: LatLon }) {
   const ponding = res && res.key === key ? res.r : null;
   return (
     <>
+      <EmasNearby lat={point.lat} lon={point.lon} heading="Lluvia medida cerca" testId="lluvia-medida-punto" />
       <RainOutlook lat={point.lat} lon={point.lon} days={16} heading="Lluvia" testId="lluvia-punto" ponding={ponding} />
       <h3>Anegamiento por lluvia (hondonadas del relieve)</h3>
       <p data-testid="hondonada-punto">{describePonding(ponding)}</p>

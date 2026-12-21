@@ -128,3 +128,11 @@ valores recientes pueden cambiar de forma apreciable; la web ya los rotula como 
 - En `/pronostico` se aclara que la lluvia local **no es una variable** del pronóstico del nivel (ni de la perspectiva) y se resume sin recalcular el análisis de la cuenca alta (CHIRPS v3 mensual, evaluado y **no integrado**:
   cifras en `docs/methodology/outlook-rain-backtest.json`, explicación en `seasonal-outlook.md`).
 - Si Open-Meteo falla (sin red, HTTP ≠ 200, formato inesperado) el bloque lo dice y no muestra valores de reemplazo; la atribución CC BY 4.0 se muestra siempre.
+
+## S23 — lluvia observada por las estaciones automáticas de la DMH
+- **Qué es**: lluvia medida (no pronosticada ni estimada por satélite) por las estaciones meteorológicas automáticas (EMAS) de la DMH, acumulada por **día local de Paraguay** (listado «Precipitación Acumulada» de la DMH) y reconsultada cada hora (`emas.yml`). Semántica, evidencia y términos: [docs/data-sources/dmh-emas.md](../data-sources/dmh-emas.md).
+- **Qué NO es**: no es lluvia areal (como CHIRPS) ni se compara con ella; una estación mide un punto; no tiene control de calidad; ausente del listado = «sin lluvia registrada» o «sin transmisión». No entra en el pronóstico del nivel del río ni en la perspectiva.
+- **Dónde se ve**: `/mapa` (capa «Lluvia observada (estaciones DMH)»: número = lluvia de hoy hasta ahora; gris = no transmite al día), ficha del punto de `/mapa` y `/me-llega-el-agua` («Lluvia medida cerca»), `/pronostico` (medido hoy frente al pronóstico de hoy para Gran Asunción) y el aviso de Telegram (ayer y hoy, estación más cercana al centro de Gran Asunción).
+- **Regla de «cerca»**: la estación más cercana a **25 km o menos** (criterio propio) cuya última lectura tenga **menos de 3 horas** (clase `actualizado` del feed de la DMH). Si la más cercana no transmite al día se avisa y no se usa; si no hay ninguna, se dice y no se muestra lluvia medida.
+- **Hoy y ayer, no «últimas 24 h»**: la DMH publica totales por día local; no hay lecturas intermedias para armar una ventana móvil exacta. Hoy = 00:00 hasta la última lectura.
+- Valores ≥ 150 mm en un día se rotulan «muy alto, sin control de calidad» (criterio propio; el 2026-12-20 una estación figura con 236,2 mm y no se validó).

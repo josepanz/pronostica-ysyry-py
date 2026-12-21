@@ -9,6 +9,7 @@ import { configureMapLibreWorker } from '@/lib/maplibreWorker';
 import type { LatLon } from '@/lib/location/parse';
 import { PRECISION_LABEL } from '@/lib/labels';
 import { countWithoutLocation } from '@/lib/stations';
+import { EmasLayerPanel } from './EmasLayerPanel';
 import { PondingLayerPanel } from './PondingLayerPanel';
 import { SarLayerPanel } from './SarLayerPanel';
 import { SiaguapyLayerPanel } from './SiaguapyLayerPanel';
@@ -223,6 +224,7 @@ export default function MapView({ stations, manifest, hydro, point, flyTo, onCen
         {hydroState === 'loading' && <span className="help" role="status">Cargando cursos de agua…</span>}
         {hydroState === 'error' && <span className="help" role="alert">No se pudo cargar la capa de cursos de agua.</span>}
       </div>
+      <EmasLayerPanel map={mapObj} ready={ready} idPrefix="mapa" />
       <SarLayerPanel map={mapObj} ready={ready} idPrefix="mapa" />
       <PondingLayerPanel map={mapObj} ready={ready} idPrefix="mapa" />
       <SiaguapyLayerPanel map={mapObj} ready={ready} idPrefix="mapa" />

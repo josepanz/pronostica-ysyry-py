@@ -1,0 +1,357 @@
+{
+ "synthetic": true,
+ "actualizado": {
+  "utc": "2026-01-15T14:20:00+0000",
+  "local": "2026-01-15T11:20:00-0300"
+ },
+ "estados": {
+  "actualizado": {
+   "name": "Actualizado",
+   "min_value": 0,
+   "max_value": 2,
+   "color": "#32c914"
+  },
+  "retraso_normal": {
+   "name": "Retraso Normal",
+   "min_value": 3,
+   "max_value": 72,
+   "color": "#fcf526"
+  },
+  "retraso_persistente": {
+   "name": "Retraso Persistente",
+   "min_value": 73,
+   "max_value": 240,
+   "color": "#fc5426"
+  },
+  "retraso_correctivo": {
+   "name": "Retraso Correctivo",
+   "min_value": 241,
+   "max_value": 720,
+   "color": "#9e1102"
+  },
+  "inactivo": {
+   "name": "Inactivo",
+   "min_value": 721,
+   "max_value": null,
+   "color": "#6d706d"
+  }
+ },
+ "estaciones": {
+  "T000000001": {
+   "metadatos": {
+    "id": 1,
+    "codigo": "T000000001",
+    "codigo_omm": "00001",
+    "nombre": "Estación Sintética Centro",
+    "ciudad": "Ciudad 1",
+    "departamento": "Central",
+    "estado": "activo",
+    "altura": 100,
+    "latitud": -25.28,
+    "longitud": -57.63,
+    "tipo_estacion_id": 1,
+    "tipo_estacion": "Meteorológica Automática",
+    "red_id": 1,
+    "red": "Dirección de Meteorología e Hidrología",
+    "estado_transmision": {
+     "estado": "actualizado",
+     "intervalo_en_segundos": 0,
+     "etiqueta": "actualizado",
+     "minimo": 0,
+     "maximo": 2,
+     "color": "#32c914"
+    }
+   },
+   "tiene_datos": "si",
+   "ultima_observacion": {
+    "fecha": {
+     "utc": "2026-01-15T14:10:00+0000",
+     "local": "2026-01-15T14:10:00+0000"
+    },
+    "temperatura_aire": {
+     "valor": 28.5,
+     "unidad_medida": "°C"
+    },
+    "humedad_relativa": {
+     "valor": 70,
+     "unidad_medida": "%"
+    },
+    "precipitacion": {
+     "valor": 0.2,
+     "unidad_medida": "mm"
+    },
+    "direccion_viento": {
+     "valor": 90,
+     "texto": "E",
+     "unidad_medida": "°"
+    },
+    "velocidad_viento": {
+     "valor": 2.5,
+     "unidad_medida": "m/s"
+    },
+    "indice_uv": {
+     "valor": null,
+     "unidad_medida": ""
+    },
+    "radiacion": {
+     "valor": null,
+     "unidad_medida": ""
+    }
+   }
+  },
+  "T000000002": {
+   "metadatos": {
+    "id": 2,
+    "codigo": "T000000002",
+    "codigo_omm": "00002",
+    "nombre": "Estación Sintética Retraso",
+    "ciudad": "Ciudad 2",
+    "departamento": "Central",
+    "estado": "activo",
+    "altura": 100,
+    "latitud": -25.5,
+    "longitud": -57.4,
+    "tipo_estacion_id": 1,
+    "tipo_estacion": "Meteorológica Automática",
+    "red_id": 1,
+    "red": "Dirección de Meteorología e Hidrología",
+    "estado_transmision": null
+   },
+   "tiene_datos": "si",
+   "ultima_observacion": {
+    "fecha": {
+     "utc": "2026-01-15T09:00:00+0000",
+     "local": "2026-01-15T09:00:00+0000"
+    },
+    "temperatura_aire": {
+     "valor": 28.5,
+     "unidad_medida": "°C"
+    },
+    "humedad_relativa": {
+     "valor": 70,
+     "unidad_medida": "%"
+    },
+    "precipitacion": {
+     "valor": 0.0,
+     "unidad_medida": "mm"
+    },
+    "direccion_viento": {
+     "valor": 90,
+     "texto": "E",
+     "unidad_medida": "°"
+    },
+    "velocidad_viento": {
+     "valor": 2.5,
+     "unidad_medida": "m/s"
+    },
+    "indice_uv": {
+     "valor": null,
+     "unidad_medida": ""
+    },
+    "radiacion": {
+     "valor": null,
+     "unidad_medida": ""
+    }
+   }
+  },
+  "T000000003": {
+   "metadatos": {
+    "id": 3,
+    "codigo": "T000000003",
+    "codigo_omm": "00003",
+    "nombre": "Estación Sintética Vieja",
+    "ciudad": "Ciudad 3",
+    "departamento": "Central",
+    "estado": "activo",
+    "altura": 100,
+    "latitud": -22.0,
+    "longitud": -56.0,
+    "tipo_estacion_id": 1,
+    "tipo_estacion": "Meteorológica Automática",
+    "red_id": 1,
+    "red": "Dirección de Meteorología e Hidrología",
+    "estado_transmision": null
+   },
+   "tiene_datos": "si",
+   "ultima_observacion": {
+    "fecha": {
+     "utc": "2025-08-04T02:00:00+0000",
+     "local": "2025-08-04T02:00:00+0000"
+    },
+    "temperatura_aire": {
+     "valor": 28.5,
+     "unidad_medida": "°C"
+    },
+    "humedad_relativa": {
+     "valor": 70,
+     "unidad_medida": "%"
+    },
+    "precipitacion": {
+     "valor": 1.6,
+     "unidad_medida": "mm"
+    },
+    "direccion_viento": {
+     "valor": 90,
+     "texto": "E",
+     "unidad_medida": "°"
+    },
+    "velocidad_viento": {
+     "valor": 2.5,
+     "unidad_medida": "m/s"
+    },
+    "indice_uv": {
+     "valor": null,
+     "unidad_medida": ""
+    },
+    "radiacion": {
+     "valor": null,
+     "unidad_medida": ""
+    }
+   }
+  },
+  "T000000004": {
+   "metadatos": {
+    "id": 4,
+    "codigo": "T000000004",
+    "codigo_omm": "00004",
+    "nombre": "Estación Sintética Sin Coordenadas",
+    "ciudad": "Ciudad 4",
+    "departamento": "Central",
+    "estado": "activo",
+    "altura": 100,
+    "latitud": null,
+    "longitud": null,
+    "tipo_estacion_id": 1,
+    "tipo_estacion": "Meteorológica Automática",
+    "red_id": 1,
+    "red": "Dirección de Meteorología e Hidrología",
+    "estado_transmision": {
+     "estado": "actualizado",
+     "intervalo_en_segundos": 0,
+     "etiqueta": "actualizado",
+     "minimo": 0,
+     "maximo": 2,
+     "color": "#32c914"
+    }
+   },
+   "tiene_datos": "si",
+   "ultima_observacion": {
+    "fecha": {
+     "utc": "2026-01-15T14:10:00+0000",
+     "local": "2026-01-15T14:10:00+0000"
+    },
+    "temperatura_aire": {
+     "valor": 28.5,
+     "unidad_medida": "°C"
+    },
+    "humedad_relativa": {
+     "valor": 70,
+     "unidad_medida": "%"
+    },
+    "precipitacion": {
+     "valor": 0.0,
+     "unidad_medida": "mm"
+    },
+    "direccion_viento": {
+     "valor": 90,
+     "texto": "E",
+     "unidad_medida": "°"
+    },
+    "velocidad_viento": {
+     "valor": 2.5,
+     "unidad_medida": "m/s"
+    },
+    "indice_uv": {
+     "valor": null,
+     "unidad_medida": ""
+    },
+    "radiacion": {
+     "valor": null,
+     "unidad_medida": ""
+    }
+   }
+  },
+  "T000000005": {
+   "metadatos": {
+    "id": 5,
+    "codigo": "T000000005",
+    "codigo_omm": "00005",
+    "nombre": "Estación Sintética Sin Lecturas",
+    "ciudad": "Ciudad 5",
+    "departamento": "Central",
+    "estado": "activo",
+    "altura": 100,
+    "latitud": -24.0,
+    "longitud": -55.0,
+    "tipo_estacion_id": 1,
+    "tipo_estacion": "Meteorológica Automática",
+    "red_id": 1,
+    "red": "Dirección de Meteorología e Hidrología",
+    "estado_transmision": null
+   },
+   "tiene_datos": "no"
+  },
+  "T000000006": {
+   "metadatos": {
+    "id": 6,
+    "codigo": "T000000006",
+    "codigo_omm": "00006",
+    "nombre": "Estación Sintética Valor Imposible",
+    "ciudad": "Ciudad 6",
+    "departamento": "Central",
+    "estado": "activo",
+    "altura": 100,
+    "latitud": -23.0,
+    "longitud": -58.0,
+    "tipo_estacion_id": 1,
+    "tipo_estacion": "Meteorológica Automática",
+    "red_id": 1,
+    "red": "Dirección de Meteorología e Hidrología",
+    "estado_transmision": {
+     "estado": "actualizado",
+     "intervalo_en_segundos": 0,
+     "etiqueta": "actualizado",
+     "minimo": 0,
+     "maximo": 2,
+     "color": "#32c914"
+    }
+   },
+   "tiene_datos": "si",
+   "ultima_observacion": {
+    "fecha": {
+     "utc": "2026-01-15T14:00:00+0000",
+     "local": "2026-01-15T14:00:00+0000"
+    },
+    "temperatura_aire": {
+     "valor": 28.5,
+     "unidad_medida": "°C"
+    },
+    "humedad_relativa": {
+     "valor": 70,
+     "unidad_medida": "%"
+    },
+    "precipitacion": {
+     "valor": 999.0,
+     "unidad_medida": "mm"
+    },
+    "direccion_viento": {
+     "valor": 90,
+     "texto": "E",
+     "unidad_medida": "°"
+    },
+    "velocidad_viento": {
+     "valor": 2.5,
+     "unidad_medida": "m/s"
+    },
+    "indice_uv": {
+     "valor": null,
+     "unidad_medida": ""
+    },
+    "radiacion": {
+     "valor": null,
+     "unidad_medida": ""
+    }
+   }
+  }
+ }
+}

@@ -207,3 +207,15 @@ Si detectás que una atribución o licencia de esta lista es incorrecta, abrí u
 | Restricciones | Solo contexto: no es la red pluvial oficial (no pública) y está muy incompleta; la capacidad de desagüe no se modela. |
 
 Otros usos nuevos de S20 ya cubiertos arriba: Open-Meteo (§9, ahora también a 16 días por lugar) y CHIRPS v3.0 (§8, además el producto mensual para la lluvia areal de la cuenca alta).
+
+### 14. DMH — Estaciones meteorológicas automáticas (EMAS) y lluvia observada (S23)
+
+| Campo | Valor |
+|---|---|
+| Organismo | Dirección de Meteorología e Hidrología (DMH), Paraguay (incluye estaciones de Itaipú Binacional, colaboradores y cooperativas que la DMH publica en su feed) |
+| URL | https://www.meteorologia.gov.py/emas/data.json (feed) y https://www.meteorologia.gov.py/precipitacion-automatica/data.php?fecha=AAAA-MM-DD (lluvia acumulada por día) |
+| Uso en el proyecto | Cada hora: 1 pedido al feed + 1 por día local reconsultado (hoy y ayer). Se publica el catálogo con coordenadas de la fuente, la última lectura, los totales diarios por estación (con revisiones) y una ventana de 48 h. Web: capa «Lluvia observada (estaciones DMH)», «Lluvia medida cerca» y línea del aviso de Telegram. |
+| Licencia | desconocida — pendiente de verificación. La página del feed dice «puede consumir directamente el archivo JSON generado por nuestro sistema»; no hay licencia ni términos de uso publicados. |
+| Atribución | Dirección de Meteorología e Hidrología (DMH), Paraguay — estaciones meteorológicas automáticas |
+| Restricciones | Sin control de calidad (valores extremos se publican tal cual); la semántica de `precipitacion` no está documentada y se infirió (ver [docs/data-sources/dmh-emas.md](docs/data-sources/dmh-emas.md)). `data.php` no está anunciado como feed (es el pedido de la propia página): uso moderado, se retira si la DMH lo pide. |
+| Correcciones | Ninguna: valores fuera de rango físico se descartan (null), no se corrigen. |

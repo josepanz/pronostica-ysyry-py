@@ -691,3 +691,69 @@ export interface ReconstructedSeries {
   limitations: string[];
   attribution: string;
 }
+
+// ---- EMAS: estaciones meteorológicas automáticas de la DMH (S23) ----
+export type EmasStatus = 'actualizado' | 'retraso_normal' | 'retraso_persistente' | 'retraso_correctivo' | 'inactivo' | 'sin_datos';
+export interface EmasStation {
+  code: string;
+  omm_code: string | null;
+  name: string;
+  city: string | null;
+  department: string | null;
+  network: string;
+  lat: number;
+  lon: number;
+  elevation_m: number | null;
+  station_type: string | null;
+  source_status: 'activo' | 'inactivo';
+}
+export interface EmasStations {
+  generated_at: string;
+  source_id: 'dmh-emas';
+  source_url: string;
+  stations: EmasStation[];
+  rejected_stations: number;
+  limitations: string[];
+}
+export interface EmasLatestRow {
+  code: string;
+  status: EmasStatus;
+  obs_at: string | null;
+  delay_hours: number | null;
+  rain_mm: number | null;
+  temp_c: number | null;
+  humidity_pct: number | null;
+  wind_ms: number | null;
+  today_mm: number | null;
+  today_last_at: string | null;
+  yesterday_mm: number | null;
+}
+export interface EmasLatest {
+  generated_at: string;
+  source_updated_at: string;
+  today: string;
+  yesterday: string;
+  thresholds: { id: string; name: string; min_hours: number; max_hours: number | null }[];
+  run: { status: RunStatus; at: string; error: string | null };
+  stations: EmasLatestRow[];
+}
+/** [code, mm, first_at, last_at, rev, prev_mm] */
+export type EmasDailyRow = [string, number, string, string, number, number | null];
+export interface EmasDaily {
+  year: number;
+  source_id: 'dmh-emas';
+  timezone: 'America/Asuncion';
+  unit: 'mm';
+  columns: ['code', 'mm', 'first_at', 'last_at', 'rev', 'prev_mm'];
+  days: Record<string, EmasDailyRow[]>;
+  limitations: string[];
+}
+/** [code, obs_at, rain_mm, temp_c, humidity_pct, wind_ms] */
+export type EmasRecentRow = [string, string, number | null, number | null, number | null, number | null];
+export interface EmasRecent {
+  generated_at: string;
+  window_hours: 48;
+  columns: ['code', 'obs_at', 'rain_mm', 'temp_c', 'humidity_pct', 'wind_ms'];
+  rows: EmasRecentRow[];
+  limitations: string[];
+}

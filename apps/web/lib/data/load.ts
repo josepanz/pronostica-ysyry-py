@@ -1,9 +1,13 @@
 import type { z } from 'zod';
-import type { Outlook, OutlookHistory, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, PluvialManifest, ScenarioManifest, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
+import type { EmasDaily, EmasLatest, EmasRecent, EmasStations, Outlook, OutlookHistory, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, PluvialManifest, ScenarioManifest, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
 import {
   annualExtremesSchema,
   correctionsSchema,
   demManifestSchema,
+  emasDailySchema,
+  emasLatestSchema,
+  emasRecentSchema,
+  emasStationsSchema,
   evaluationSchema,
   forecastSchema,
   glofasFitSchema,
@@ -91,6 +95,10 @@ export interface DataLoader {
   outlook(stationId: string): Promise<Loaded<Outlook>>;
   outlookHistory(stationId: string): Promise<Loaded<OutlookHistory>>;
   reconstructed(stationId: string): Promise<Loaded<ReconstructedSeries>>;
+  emasStations(): Promise<Loaded<EmasStations>>;
+  emasLatest(): Promise<Loaded<EmasLatest>>;
+  emasDaily(year: number): Promise<Loaded<EmasDaily>>;
+  emasRecent(): Promise<Loaded<EmasRecent>>;
 }
 
 export function createDataLoader(read: ReadText): DataLoader {
@@ -119,5 +127,9 @@ export function createDataLoader(read: ReadText): DataLoader {
     trendError: (id) => load(read, `scenarios/trend-error-${id}.json`, trendErrorSchema),
     sarManifest: () => load(read, 'sar/manifest.json', sarManifestSchema),
     sarFloodedArea: () => load(read, 'sar/flooded-area.json', sarFloodedAreaSchema),
+    emasStations: () => load(read, 'emas/stations.json', emasStationsSchema),
+    emasLatest: () => load(read, 'emas/latest.json', emasLatestSchema),
+    emasDaily: (year) => load(read, `emas/daily/${year}.json`, emasDailySchema),
+    emasRecent: () => load(read, 'emas/recent.json', emasRecentSchema),
   };
 }

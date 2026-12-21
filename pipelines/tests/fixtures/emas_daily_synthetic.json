@@ -1,0 +1,43 @@
+{
+ "synthetic": true,
+ "status": "success",
+ "message": null,
+ "data": [
+  {
+   "station_id": 1,
+   "station_name": "Estación Sintética Centro",
+   "dmh_code": "T000000001",
+   "department_name": "Central",
+   "network": "DMH",
+   "first_occurrence": "2026-01-15 06:00:00",
+   "last_occurrence": "2026-01-15 14:10:00",
+   "value": 12.4,
+   "symbol": "mm",
+   "last_observed": "2026-01-15 14:10:00",
+   "difference_in_hours": 0,
+   "tx_status": "actualizado"
+  },
+  {
+   "station_id": 3,
+   "station_name": "Estación Sintética Vieja",
+   "dmh_code": "T000000003",
+   "department_name": "Central",
+   "network": "DMH",
+   "first_occurrence": "2026-01-15 08:00:00",
+   "last_occurrence": "2026-01-16 03:50:00",
+   "value": 0.4,
+   "symbol": "mm",
+   "last_observed": "2025-08-04 02:00:00",
+   "difference_in_hours": 3000,
+   "tx_status": "retraso_correctivo"
+  },
+  {
+   "station_id": 9,
+   "station_name": "Fila rota",
+   "dmh_code": "T000000009",
+   "first_occurrence": "x",
+   "last_occurrence": "y",
+   "value": 3
+  }
+ ]
+}

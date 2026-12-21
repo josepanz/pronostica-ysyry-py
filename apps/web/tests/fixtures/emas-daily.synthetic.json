@@ -1,0 +1,12 @@
+{
+  "year": 2026,
+  "source_id": "dmh-emas",
+  "timezone": "America/Asuncion",
+  "unit": "mm",
+  "columns": ["code", "mm", "first_at", "last_at", "rev", "prev_mm"],
+  "days": {
+    "2026-12-20": [["S0003", 236.2, "2026-12-20T07:50:00Z", "2026-12-20T21:30:00Z", 1, 200.1]],
+    "2026-12-21": [["S0001", 2.4, "2026-12-21T09:10:00Z", "2026-12-21T11:30:00Z", 0, null]]
+  },
+  "limitations": ["Fixture sintético: no son datos reales."]
+}

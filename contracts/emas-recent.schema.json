@@ -1,0 +1,8 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-ysyry-py/v1/emas-recent","type":"object",
+"description":"Muestras horarias recientes (últimas 48 h) de las lecturas de las EMAS: una lectura por estación y corrida, NO la serie completa de 10 minutos.",
+"required":["generated_at","window_hours","columns","rows","limitations"],"additionalProperties":false,
+"properties":{"generated_at":{"type":"string","format":"date-time"},"window_hours":{"const":48},
+"columns":{"const":["code","obs_at","rain_mm","temp_c","humidity_pct","wind_ms"]},
+"rows":{"type":"array","description":"Ordenadas por código y hora. Clave única (code, obs_at).","items":{"type":"array","minItems":6,"maxItems":6,
+ "prefixItems":[{"type":"string"},{"type":"string","format":"date-time"},{"type":["number","null"]},{"type":["number","null"]},{"type":["number","null"]},{"type":["number","null"]}],"items":false}},
+"limitations":{"type":"array","items":{"type":"string"}}}}
