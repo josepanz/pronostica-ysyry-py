@@ -22,7 +22,8 @@ convencionales), CI en cada push. Pendiente de cierre formal: probar `docker com
   aguas arriba (ANA Brasil, INA Argentina; INA Puerto Pilcomayo desde 1910 correlaciona 0,996 con Asunción), 61 registros periodísticos con cita.
 - 🟡 S15 Detección de agua con radar Sentinel-1.
 - ⬜ S16 Perspectiva estacional hasta marzo 2027, con reentrenamiento diario.
-- 🟡 S17 Arreglos menores (contraste de botones, 404 de precarga, CHIRPS `rnl`/`sat`, pausa de Supabase).
+- ⬜ S20 Lluvia por zona y anegamiento pluvial; lluvia de la cuenca alta en la perspectiva.
+- ✅ S17 Arreglos menores (contraste de botones, 404 de precarga, CHIRPS `rnl`/`sat`, pausa de Supabase).
 
 Todo pronóstico o perspectiva se publica como **experimental, no oficial, solo de referencia**, con su
 validación a la vista; el modelo se reentrena cada día con los datos nuevos.
