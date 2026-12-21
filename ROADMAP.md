@@ -32,7 +32,7 @@ validación a la vista; el modelo se reentrena cada día con los datos nuevos.
 ## Baja prioridad
 
 - ~~S18 Cauces SIAGUAPY/MADES~~ ✅ hecho: cuencas, unidades hidrográficas y red hídrica del piloto como contexto (ver `docs/data-sources/siaguapy.md`).
-- S19 Replay diario de 1983 y estaciones automáticas DMH (sin fuente o sin código por ahora).
+- ~~S19 Replay diario de 1983~~ ✅ (reconstruido a partir de Puerto Pilcomayo, con banda ±σ y el máximo documentado aparte) y ▶ que conserva el último cuadro. Estaciones automáticas DMH: **sin datos** (sin código, coordenadas ni serie; ver `docs/data-sources/dmh-automaticas.md`).
 
 ## 2.x — Módulos adicionales (⬜)
 

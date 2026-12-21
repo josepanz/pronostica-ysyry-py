@@ -81,7 +81,15 @@ export function ProjectionControls({
   const range: DateRange = clampRange({ from: state.from ?? today, to: state.to ?? hasta }, rangeMin, rangeMax);
   const shown = state.date ?? range.to;
   const setShown = useCallback((d: string) => onChange({ date: d }), [onChange]);
-  const player = useRangePlayer(range, shown, setShown);
+  const basePlayer = useRangePlayer(range, shown, setShown);
+  // Con solo `fecha` en el enlace, «hasta» se deducía de la fecha mostrada y cambiaba en cada cuadro: se fija el rango antes de ▶.
+  const player = {
+    ...basePlayer,
+    toggle: () => {
+      if (!state.from || !state.to) onChange({ from: range.from, to: range.to });
+      basePlayer.toggle();
+    },
+  };
   const presets = data.manifest.presets.filter((p) => p.kind === 'observed_peak');
   const dmh = data.manifest.presets.find((p) => p.kind === 'projection');
   const last = data.obs[data.obs.length - 1];

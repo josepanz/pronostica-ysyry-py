@@ -26,5 +26,6 @@ events:
         kind: official_table
     limitations:
       - Es la lectura de escala del río en Asunción, no una profundidad de inundación en Limpio.
-      - No hay serie diaria descargable verificada todavía.
-      - No se reconstruye el perímetro de inundación.
+      - "No hay serie diaria MEDIDA de 1983 (la DMH no la publica). La web muestra una reconstrucción diaria a partir de Puerto Pilcomayo (INA) con banda ±σ; no es una lectura de Asunción."
+      - "La reconstrucción da 8,83 m el 29-05-1983, 0,18 m por debajo del máximo documentado (9,01 m): el ajuste de época (offset) no captura ese año; no se corrige una serie con la otra."
+      - "No se reconstruye el perímetro histórico de 1983: el mapa de Escenarios dibuja el nivel sobre el relieve (DSM) de hoy, no el de 1983."

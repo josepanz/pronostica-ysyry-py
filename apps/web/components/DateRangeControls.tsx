@@ -1,11 +1,10 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   atajoRange,
   canPlay,
   clampRange,
   matchingQuick,
-  nextPlaybackDate,
   pastQuickRanges,
   playbackPosition,
   quickRanges,
@@ -15,35 +14,45 @@ import {
   type DateRange,
   type QuickRange,
 } from '@/lib/citizen/range';
+import { reducePlayback, type PlaybackAction, type PlaybackStatus } from '@/lib/citizen/playback';
 import type { LevelHistory } from '@/lib/history/level';
 import { useSar } from '@/lib/sar/useSar';
 import { longDate, shortDate } from '@/lib/citizen/simple';
 import { diffDays } from '@/lib/scenarios/trend';
 
-/** ▶ recorre el rango elegido: pausa/seguir, y al terminar vuelve a «desde». `setDate` mueve la fecha que se muestra. */
+/**
+ * ▶ recorre el rango elegido (máquina de estados en `lib/citizen/playback.ts`). Al terminar NO vuelve a «desde»: se queda en el
+ * último cuadro («hasta») hasta que la persona cambie algo; «Pausa» conserva el cuadro actual. `setDate` mueve la fecha que se muestra.
+ */
 export function useRangePlayer(range: DateRange, date: string, setDate: (d: string) => void, intervalMs = 900) {
-  const [playing, setPlaying] = useState(false);
+  const [status, setStatus] = useState<PlaybackStatus>('idle');
+  // El intervalo es estable: lee siempre lo último desde refs (el rango suele ser un objeto nuevo en cada render).
+  const latest = useRef({ status, range, date, setDate });
   useEffect(() => {
-    if (!playing) return;
-    const t = setInterval(() => {
-      const next = nextPlaybackDate(date, range);
-      if (!next) setPlaying(false);
-      else setDate(next);
-    }, intervalMs);
+    latest.current = { status, range, date, setDate };
+  });
+  const apply = useCallback((action: PlaybackAction) => {
+    const cur = latest.current;
+    const next = reducePlayback({ status: cur.status, date: cur.date }, action, cur.range);
+    latest.current = { ...cur, status: next.status, date: next.date };
+    setStatus(next.status);
+    if (next.date !== cur.date) cur.setDate(next.date);
+  }, []);
+  useEffect(() => {
+    if (status !== 'playing') return;
+    const t = setInterval(() => apply({ type: 'tick' }), intervalMs);
     return () => clearInterval(t);
-  }, [playing, date, range, setDate, intervalMs]);
+  }, [status, apply, intervalMs]);
   const playable = canPlay(range);
+  const playing = status === 'playing';
   return {
+    status,
     playing,
     playable,
     pos: playbackPosition(date, range),
-    stop: () => setPlaying(false),
-    toggle: () => {
-      if (playing) return setPlaying(false);
-      if (!playable) return;
-      if (date >= range.to || date < range.from) setDate(range.from);
-      setPlaying(true);
-    },
+    /** Corta ▶ sin tocar la fecha mostrada (el host cambia el rango o la fecha a continuación). */
+    stop: () => setStatus('idle'),
+    toggle: () => apply({ type: playing ? 'pause' : 'play' }),
   };
 }
 
@@ -90,7 +99,7 @@ export function DateRangeControls({ idPrefix, today, min: minProp, max, history,
   const span = diffDays(range.from, range.to);
   const midway = date > range.from && date < range.to;
   return (
-    <div className="date-range" data-testid="rango-fechas">
+    <div className="date-range" data-testid="rango-fechas" data-playback={player.status}>
       <div className="date-row" role="group" aria-label="Rango de fechas">
         <label htmlFor={`${idPrefix}-desde`}>Desde</label>
         <input id={`${idPrefix}-desde`} type="date" min={min} max={max} value={range.from} onChange={(e) => e.target.value && apply(setFrom(range, e.target.value, min, max))} />

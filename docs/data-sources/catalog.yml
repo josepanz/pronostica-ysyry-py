@@ -51,9 +51,9 @@ sources:
     autenticacion: ninguna
     cuotas: null
     metodo_ingesta: "HTML sin enlaces de detalle"
-    limitaciones: "Sin serie accesible; Alberdi difiere de la convencional (8,88 vs 8,83 m)"
+    limitaciones: "Sin serie accesible, sin código ni coordenadas (reverificado 2026-12-21, ver docs/data-sources/dmh-automaticas.md); Alberdi difiere de la convencional (8,88 vs 8,83 m)"
     estado: parcial
-    ultima_verificacion: 2026-12-20
+    ultima_verificacion: 2026-12-21
   - id: dmh-anuarios-hidrologicos
     organismo: DMH / DINAC
     dataset: Anuario Hidrológico 2021-2025 (valores diarios por estación)

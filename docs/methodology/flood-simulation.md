@@ -201,7 +201,7 @@ línea «hoy»          = cero + último nivel observado + pendiente_media · di
 |---|---|
 | Hace 1 semana / Hace 1 mes | de hoy − 7 (o − 30) días hasta hoy |
 | Inicio de la crecida (1 oct) | desde `event_window_start` del radar (2026-10-01) hasta hoy: **convención del proyecto**, no un umbral hidrológico |
-| Pico 1983 / 1992 / 2014 / 2019 | ±10 días alrededor del máximo diario de ese año en la serie (medida o reconstruida), solo si la serie tiene ese año. Nota: el máximo reconstruido de 1983 es 8,83 m (29-05) vs. 9,01 m documentado (ANNP/DMH) |
+| Pico 1983 / 1992 / 2014 / 2019 | ±10 días alrededor del máximo diario de ese año en la serie (medida o reconstruida), solo si la serie tiene ese año. Nota: el máximo reconstruido de 1983 es 8,83 m (29-05, meseta hasta el 31-05) vs. 9,01 m documentado (ANNP/DMH); `/eventos/1983` muestra ambos por separado (S19: diferencia −0,18 m = offset de época −0,39 m aplicado vs −0,21 m que implicaría el máximo de ese año) |
 
 El botón se marca solo si «desde» y «hasta» coinciden exactamente con la regla (también al elegir en el calendario).
 
