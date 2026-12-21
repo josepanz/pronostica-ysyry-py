@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sys
 from datetime import date, timedelta
@@ -113,6 +114,50 @@ def outlook_line(doc: dict | None, today: date) -> str | None:
         return None
 
 
+OBSERVED_RADIUS_KM = 25.0  # misma regla que la web (apps/web/lib/emas/nearby.ts)
+OBSERVED_MAX_AGE_DAYS = 1  # el latest.json de las EMAS debe ser de hoy o ayer
+
+
+def _km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
+    return 6371.0 * 2 * math.asin(math.sqrt(a))
+
+
+def observed_rain_line(latest: dict | None, catalog: dict | None, today: date, point: tuple[float, float] = RAIN_POINT) -> str | None:
+    """Lluvia MEDIDA (estación automática de la DMH) cerca de Gran Asunción: ayer y lo que va de hoy.
+
+    No hay «últimas 24 h» exactas: la DMH publica totales por día local (docs/data-sources/dmh-emas.md). Elige la estación
+    más cercana (≤ 25 km) que tenga el total de ayer; devuelve None si no hay datos recientes o ninguna estación sirve."""
+    if not latest or not catalog:
+        return None
+    try:
+        if (today - date.fromisoformat(latest["today"])).days > OBSERVED_MAX_AGE_DAYS:
+            return None
+        meta = {s["code"]: s for s in catalog["stations"]}
+        best = None
+        for s in latest["stations"]:
+            m = meta.get(s["code"])
+            if not m or s["yesterday_mm"] is None:
+                continue
+            km = _km(point[0], point[1], m["lat"], m["lon"])
+            if km <= OBSERVED_RADIUS_KM and (best is None or km < best[0]):
+                best = (km, m, s)
+        if best is None:
+            return None
+        km, m, s = best
+        yd, td = s["yesterday_mm"], s["today_mm"]
+        parts = ["ayer " + ("sin lluvia registrada" if yd == 0 else f"{_fmt(yd).rstrip('0').rstrip(',')} mm")]
+        if td is not None:
+            parts.append("hoy, hasta ahora, " + ("sin lluvia registrada" if td == 0 else f"{_fmt(td).rstrip('0').rstrip(',')} mm"))
+        return (
+            f"📏 Lluvia medida cerca de Gran Asunción (estación automática de la DMH «{m['name']}», a {km:.0f} km): "
+            + "; ".join(parts) + ". Dato crudo de la estación, sin control de calidad."
+        )
+    except (KeyError, ValueError, TypeError):
+        return None
+
+
 def build_message(site: str = DEFAULT_SITE, rain: dict | None = None, today: date | None = None) -> str:
     stations = _load("stations.json")["stations"]
     st = next(s for s in stations if s["id"] == STATION_ID)
@@ -143,6 +188,12 @@ def build_message(site: str = DEFAULT_SITE, rain: dict | None = None, today: dat
         ol = None
     if ol:
         lines.append(ol)
+    try:
+        obs_line = observed_rain_line(_load("emas/latest.json"), _load("emas/stations.json"), today or date.today())
+    except (FileNotFoundError, ValueError):
+        obs_line = None
+    if obs_line:
+        lines += ["", obs_line]
     rl = heavy_rain_lines(rain)
     if rl:
         lines += ["", *rl]

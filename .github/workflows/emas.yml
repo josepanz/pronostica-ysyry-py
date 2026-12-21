@@ -1,0 +1,67 @@
+name: emas
+
+# S23: lluvia observada por las estaciones automáticas de la DMH. La fuente (emas/data.json) es una FOTO de la última
+# lectura, así que se acumula cada hora; el historial diario sale del listado «Precipitación Acumulada» de la propia DMH.
+# Corrida liviana (≈3 pedidos a la DMH), separada de la ingesta diaria; falla suave: si la DMH no responde no se pisa nada.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Reconsultar el listado diario desde esta fecha AAAA-MM-DD (≈2 s por día; vacío = solo hoy y ayer)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: emas
+  cancel-in-progress: false
+
+jobs:
+  emas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipelines/pyproject.toml
+      - name: Instalar
+        run: pip install -e pipelines
+      # A las 07 UTC (04 h en Paraguay) se reconsultan los últimos 8 días: la DMH puede completar totales con datos tardíos.
+      - name: Ingesta EMAS (falla suave)
+        continue-on-error: true
+        env:
+          SINCE: ${{ inputs.since }}
+        run: |
+          if [ -n "$SINCE" ]; then
+            python -m pronostica_pipelines ingest emas --since "$SINCE"
+          elif [ "$(date -u +%H)" = "07" ]; then
+            python -m pronostica_pipelines ingest emas --days 8
+          else
+            python -m pronostica_pipelines ingest emas
+          fi
+      # Solo toca data/published/v1/emas; si la ingesta diaria empujó entretanto, se rebasa y se reintenta.
+      - name: Publicar cambios
+        run: |
+          if [ -z "$(git status --porcelain data/published/v1/emas)" ]; then
+            echo "Sin cambios en data/published/v1/emas"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/published/v1/emas
+          git commit -m "data: EMAS DMH $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            echo "push rechazado (intento $i); se rebasa sobre origin/${GITHUB_REF_NAME}"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || { git rebase --abort; exit 1; }
+            sleep $((i * 5))
+          done
+          echo "::error::No se pudo publicar tras 5 intentos"
+          exit 1

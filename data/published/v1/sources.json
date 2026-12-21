@@ -23,6 +23,31 @@
       ]
     },
     {
+      "id": "dmh-emas",
+      "organization": "Dirección de Meteorología e Hidrología (DMH), Paraguay",
+      "name": "Estaciones meteorológicas automáticas (EMAS) y lluvia acumulada por día",
+      "url": "https://www.meteorologia.gov.py/emas/",
+      "terms_url": null,
+      "license": "desconocida — pendiente de verificación",
+      "attribution": "Dirección de Meteorología e Hidrología (DMH), Paraguay — estaciones meteorológicas automáticas",
+      "variables": [
+        "precipitacion",
+        "temperatura_aire",
+        "humedad_relativa",
+        "viento"
+      ],
+      "status": "active",
+      "ingestion_method": "Cada hora (emas.yml): 1 pedido a emas/data.json (foto de la última lectura, se actualiza cada ~3 min) y 1 por día local reconsultado a precipitacion-automatica/data.php?fecha= (lluvia acumulada del día, con historial); acumulación con revisiones",
+      "last_verified_at": "2026-12-21T00:00:00Z",
+      "limitations": [
+        "emas/data.json es una foto (solo la última lectura); el historial de lluvia sale del listado diario de la DMH, que lista solo estaciones con lluvia (ausente = sin lluvia registrada o sin transmisión).",
+        "La semántica de `precipitacion` no está documentada por la DMH; se infirió (incremento de una lectura de ~10 min; total diario = suma) con evidencia en docs/data-sources/dmh-emas.md.",
+        "Sin control de calidad; valores extremos se publican tal cual. Muchas estaciones no transmiten al día (en 2026-12-21, 47 de 97 sí).",
+        "Las estaciones que no transmiten al día se muestran en gris y no se usan para «lluvia medida cerca» (≤ 25 km, criterio propio).",
+        "La página invita a consumir emas/data.json directamente, pero no publica licencia ni términos de uso."
+      ]
+    },
+    {
       "id": "dmh-anuarios",
       "organization": "Dirección de Meteorología e Hidrología (DMH), Paraguay",
       "name": "Anuarios Hidrológicos (valores diarios del nivel del río, 16 estaciones, 2021–2025)",
@@ -326,5 +351,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-21T10:00:55Z"
+  "generated_at": "2026-12-21T12:50:23Z"
 }

@@ -12,6 +12,10 @@ import type {
   PressLevels,
   CorrectionsFile,
   DemManifest,
+  EmasDaily,
+  EmasLatest,
+  EmasRecent,
+  EmasStations,
   HydroManifest,
   HydroEvent,
   RainSeries,
@@ -892,3 +896,84 @@ export const reconstructedSchema: z.ZodType<ReconstructedSeries> = z
     attribution: z.string(),
   })
   .strict() as unknown as z.ZodType<ReconstructedSeries>;
+
+// ---- EMAS (S23) ----
+const nullableNumber = z.number().nullable();
+const nullableText = z.string().nullable();
+
+export const emasStationsSchema: z.ZodType<EmasStations> = z
+  .object({
+    generated_at: dateTime,
+    source_id: z.literal('dmh-emas'),
+    source_url: z.string(),
+    stations: z.array(
+      z
+        .object({
+          code: z.string().regex(/^[0-9A-Za-z]+$/),
+          omm_code: nullableText,
+          name: z.string(),
+          city: nullableText,
+          department: nullableText,
+          network: z.string(),
+          lat: z.number().min(-28).max(-19),
+          lon: z.number().min(-63).max(-54),
+          elevation_m: nullableNumber,
+          station_type: nullableText,
+          source_status: z.enum(['activo', 'inactivo']),
+        })
+        .strict(),
+    ),
+    rejected_stations: z.number().int().min(0),
+    limitations: z.array(z.string()),
+  })
+  .strict();
+
+export const emasLatestSchema: z.ZodType<EmasLatest> = z
+  .object({
+    generated_at: dateTime,
+    source_updated_at: dateTime,
+    today: date,
+    yesterday: date,
+    thresholds: z.array(z.object({ id: z.string(), name: z.string(), min_hours: z.number(), max_hours: nullableNumber }).strict()),
+    run: z.object({ status: z.enum(['success', 'partial', 'failed']), at: dateTime, error: nullableText }).strict(),
+    stations: z.array(
+      z
+        .object({
+          code: z.string(),
+          status: z.enum(['actualizado', 'retraso_normal', 'retraso_persistente', 'retraso_correctivo', 'inactivo', 'sin_datos']),
+          obs_at: dateTime.nullable(),
+          delay_hours: z.number().min(0).nullable(),
+          rain_mm: z.number().min(0).nullable(),
+          temp_c: nullableNumber,
+          humidity_pct: nullableNumber,
+          wind_ms: nullableNumber,
+          today_mm: z.number().min(0).nullable(),
+          today_last_at: dateTime.nullable(),
+          yesterday_mm: z.number().min(0).nullable(),
+        })
+        .strict(),
+    ),
+  })
+  .strict();
+
+export const emasDailySchema: z.ZodType<EmasDaily> = z
+  .object({
+    year: z.number().int().min(2000).max(2100),
+    source_id: z.literal('dmh-emas'),
+    timezone: z.literal('America/Asuncion'),
+    unit: z.literal('mm'),
+    columns: z.tuple([z.literal('code'), z.literal('mm'), z.literal('first_at'), z.literal('last_at'), z.literal('rev'), z.literal('prev_mm')]),
+    days: z.record(z.string().regex(/^\d{4}-\d{2}-\d{2}$/), z.array(z.tuple([z.string(), z.number().min(0), dateTime, dateTime, z.number().int().min(0), nullableNumber]))),
+    limitations: z.array(z.string()),
+  })
+  .strict();
+
+export const emasRecentSchema: z.ZodType<EmasRecent> = z
+  .object({
+    generated_at: dateTime,
+    window_hours: z.literal(48),
+    columns: z.tuple([z.literal('code'), z.literal('obs_at'), z.literal('rain_mm'), z.literal('temp_c'), z.literal('humidity_pct'), z.literal('wind_ms')]),
+    rows: z.array(z.tuple([z.string(), dateTime, nullableNumber, nullableNumber, nullableNumber, nullableNumber])),
+    limitations: z.array(z.string()),
+  })
+  .strict();

@@ -1,6 +1,6 @@
 """CLI de pronostica_pipelines.
 
-ingest {dmh,dem,anuarios,hydro-osm,hydro-siaguapy,chirps,sentinel1,glofas,ana,ina,press,catalog,all} | db sync | evaluate {baselines,operational}
+ingest {dmh,emas,dem,anuarios,hydro-osm,hydro-siaguapy,chirps,sentinel1,glofas,ana,ina,press,catalog,all} | db sync | evaluate {baselines,operational}
 | forecast {run,outlook} | scenarios build | analyze chirps-sensitivity
 """
 
@@ -45,6 +45,7 @@ def main(argv: list[str] | None = None) -> int:
             "ana",
             "ina",
             "press",
+            "emas",
             "catalog",
             "all",
         ],
@@ -57,13 +58,14 @@ def main(argv: list[str] | None = None) -> int:
     ing.add_argument("--verify", action="store_true", help="press: re-descargar cada URL y verificar la cita")
     ing.add_argument("--point", help="glofas: solo este punto")
     ing.add_argument(
-        "--since", help="sentinel1: buscar pasadas desde esta fecha (AAAA-MM-DD); por defecto incremental"
+        "--since", help="sentinel1: buscar pasadas desde esta fecha (AAAA-MM-DD); emas: reconsultar el listado diario desde esa fecha; por defecto incremental"
     )
     ing.add_argument(
         "--max-new",
         type=int,
         help="sentinel1: máximo de pasadas nuevas a procesar (las más recientes primero)",
     )
+    ing.add_argument("--days", type=int, default=2, help="emas: días locales (hoy hacia atrás) cuyo listado diario se vuelve a pedir")
     ing.add_argument("--workers", type=int, default=4, help="sentinel1: lecturas en paralelo")
     ing.add_argument("--layer", action="append", help="hydro-osm: solo esta capa (osm-pilot | osm-pilot-drainage | osm-py-rivers)")
     ing.add_argument("--refresh", action="store_true", help="hydro-siaguapy: volver a descargar los ZIP")
@@ -267,6 +269,17 @@ def main(argv: list[str] | None = None) -> int:
 
         for sid, n in build_press(paths, verify=args.verify).items():
             print(f"press {sid}: {n} registros")
+    if t == "emas":  # horario (emas.yml): no forma parte de `all`; falla suave
+        from datetime import date as _date
+
+        from .emas import ingest_emas
+
+        r = ingest_emas(paths, days=args.days, since=_date.fromisoformat(args.since) if args.since else None)
+        print(
+            f"emas: {r['status']} estaciones={r['stations']} al_día={r.get('fresh')} sin_transmitir={r.get('stale')} "
+            f"días_consultados={r['fetched_days']} días_cambiados={r.get('changed_days')} revisiones={r.get('revised_rows')}"
+            + (f" errores={r['errors']}" if r["errors"] else "")
+        )
     if t in ("catalog", "all"):
         from .catalog import build_catalog
 

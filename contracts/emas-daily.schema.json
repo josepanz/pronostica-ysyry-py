@@ -1,0 +1,8 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-ysyry-py/v1/emas-daily","type":"object",
+"description":"Lluvia acumulada por día local (America/Asuncion) y estación, del listado «Precipitación Acumulada» de la DMH. Solo figuran estaciones con lluvia; un día presente con lista vacía = consultado, sin lluvia registrada.",
+"required":["year","source_id","timezone","unit","columns","days","limitations"],"additionalProperties":false,
+"properties":{"year":{"type":"integer","minimum":2000,"maximum":2100},"source_id":{"const":"dmh-emas"},"timezone":{"const":"America/Asuncion"},"unit":{"const":"mm"},
+"columns":{"const":["code","mm","first_at","last_at","rev","prev_mm"]},
+"days":{"type":"object","additionalProperties":false,"patternProperties":{"^\\d{4}-\\d{2}-\\d{2}$":{"type":"array","items":{"type":"array","minItems":6,"maxItems":6,
+ "prefixItems":[{"type":"string"},{"type":"number","minimum":0},{"type":"string","format":"date-time"},{"type":"string","format":"date-time"},{"type":"integer","minimum":0,"description":"veces que la DMH cambió el total"},{"type":["number","null"],"description":"total anterior si hubo revisión"}],"items":false}}}},
+"limitations":{"type":"array","items":{"type":"string"}}}}

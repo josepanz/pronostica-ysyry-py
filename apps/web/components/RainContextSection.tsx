@@ -1,3 +1,4 @@
+import { EmasObservedVsForecast } from './EmasObservedVsForecast';
 import { RainOutlook } from './RainOutlook';
 import { GRAN_ASUNCION } from '@/lib/rain/summary';
 
@@ -9,6 +10,7 @@ export function RainContextSection() {
   return (
     <>
       <h2 id="lluvia-contexto">Lluvia en Gran Asunción (contexto)</h2>
+      <EmasObservedVsForecast />
       <RainOutlook lat={GRAN_ASUNCION.lat} lon={GRAN_ASUNCION.lon} days={16} heading="Próximos 16 días" headingLevel={3} testId="lluvia-asuncion" />
       <div className="msg msg-info" role="note" data-testid="lluvia-no-integrada">
         <p>

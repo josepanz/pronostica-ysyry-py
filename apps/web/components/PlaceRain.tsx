@@ -13,6 +13,7 @@ import { OPEN_METEO_ATTRIBUTION, OPEN_METEO_LINK } from '@/lib/openMeteo';
 import { dayMonth } from '@/lib/citizen/simple';
 import { PLUVIAL_NOTE, assessPluvial, type PondingResult } from '@/lib/citizen/pluvial';
 import { useRainForecast } from '@/lib/rain/useRainForecast';
+import { EmasNearby } from './EmasNearby';
 import { IconCloudRain } from './Icons';
 
 /** Lluvia pronosticada para el lugar (Open-Meteo, hasta 16 días) en las fechas del rango elegido. */
@@ -21,6 +22,7 @@ export function PlaceRain({ name, lat, lon, today, range, date, ponding }: { nam
   const last = rainWindowLastDay(today);
 
   return (
+    <>
     <section className="rain-place" aria-labelledby="lluvia-lugar" data-testid="lluvia-lugar">
       <h3 id="lluvia-lugar"><IconCloudRain className="note-icon" /> Lluvia en {name}</h3>
       {!r && <p role="status">Consultando el pronóstico de lluvia…</p>}
@@ -70,5 +72,7 @@ export function PlaceRain({ name, lat, lon, today, range, date, ponding }: { nam
         {OPEN_METEO_ATTRIBUTION} — <a href={OPEN_METEO_LINK} rel="noreferrer">open-meteo.com</a>.
       </p>
     </section>
+    <EmasNearby lat={lat} lon={lon} heading={`Lluvia medida cerca de ${name}`} testId="lluvia-medida-lugar" />
+    </>
   );
 }

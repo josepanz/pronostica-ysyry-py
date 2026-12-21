@@ -40,3 +40,22 @@ def test_linea_de_perspectiva_solo_si_vigente():
     assert line and "no oficial" in line and "8,00" in line
     assert notify.outlook_line(doc, date(2027, 1, 20)) is None  # vencida
     assert notify.outlook_line({"status": "withheld"}, date(2026, 12, 20)) is None
+
+
+def _emas(yd, td, today="2026-12-21", lat=-25.286, lon=-57.655):
+    latest = {"today": today, "stations": [{"code": "T1", "yesterday_mm": yd, "today_mm": td}]}  # sintético
+    cat = {"stations": [{"code": "T1", "name": "Estación Sintética", "lat": lat, "lon": lon}]}
+    return latest, cat
+
+
+def test_lluvia_medida_cerca_con_regla_de_radio_y_vigencia():
+    from datetime import date
+
+    d = date(2026, 12, 21)
+    line = notify.observed_rain_line(*_emas(12.4, 0.0), d)
+    assert line and "ayer 12,4 mm" in line and "hoy, hasta ahora, sin lluvia registrada" in line and "DMH" in line
+    assert "sin lluvia registrada" in notify.observed_rain_line(*_emas(0.0, None), d) and "hoy" not in notify.observed_rain_line(*_emas(0.0, None), d)
+    assert notify.observed_rain_line(*_emas(None, 1.0), d) is None  # sin total de ayer no se afirma nada
+    assert notify.observed_rain_line(*_emas(3.0, 0.0, lat=-24.0, lon=-57.0), d) is None  # fuera de 25 km
+    assert notify.observed_rain_line(*_emas(3.0, 0.0), date(2026, 12, 25)) is None  # dato vencido
+    assert notify.observed_rain_line(None, None, d) is None

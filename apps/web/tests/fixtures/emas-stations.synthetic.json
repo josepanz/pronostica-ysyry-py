@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-21T12:45:00Z",
+  "source_id": "dmh-emas",
+  "source_url": "https://example.invalid/emas/data.json",
+  "stations": [
+    { "code": "S0001", "omm_code": "00001", "name": "Estación sintética Centro", "city": "Ciudad ficticia", "department": "Central", "network": "Red de prueba", "lat": -25.286, "lon": -57.655, "elevation_m": 121, "station_type": "Meteorológica Automática", "source_status": "activo" },
+    { "code": "S0002", "omm_code": null, "name": "Estación sintética Cercana sin transmitir", "city": null, "department": null, "network": "Red de prueba", "lat": -25.29, "lon": -57.64, "elevation_m": null, "station_type": null, "source_status": "activo" },
+    { "code": "S0003", "omm_code": "00003", "name": "Estación sintética Lejana", "city": "Otra ciudad", "department": "Alto Paraná", "network": "Red de prueba", "lat": -25.84, "lon": -54.97, "elevation_m": 302, "station_type": "Meteorológica Automática", "source_status": "activo" },
+    { "code": "S0004", "omm_code": null, "name": "Estación sintética Sin lecturas", "city": null, "department": null, "network": "Red de prueba", "lat": -25.3, "lon": -57.6, "elevation_m": null, "station_type": null, "source_status": "inactivo" }
+  ],
+  "rejected_stations": 1,
+  "limitations": ["Fixture sintético: no son datos reales."]
+}

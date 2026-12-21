@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-21T12:45:00Z",
+  "source_updated_at": "2026-12-21T12:42:00Z",
+  "today": "2026-12-21",
+  "yesterday": "2026-12-20",
+  "thresholds": [
+    { "id": "actualizado", "name": "Actualizado", "min_hours": 0, "max_hours": 2 },
+    { "id": "retraso_normal", "name": "Retraso Normal", "min_hours": 3, "max_hours": 72 },
+    { "id": "inactivo", "name": "Inactivo", "min_hours": 721, "max_hours": null }
+  ],
+  "run": { "status": "success", "at": "2026-12-21T12:45:00Z", "error": null },
+  "stations": [
+    { "code": "S0001", "status": "actualizado", "obs_at": "2026-12-21T12:40:00Z", "delay_hours": 0.03, "rain_mm": 0, "temp_c": 27.6, "humidity_pct": 74, "wind_ms": 3.5, "today_mm": 2.4, "today_last_at": "2026-12-21T11:30:00Z", "yesterday_mm": 0 },
+    { "code": "S0002", "status": "retraso_normal", "obs_at": "2026-12-21T07:00:00Z", "delay_hours": 5.7, "rain_mm": 0, "temp_c": null, "humidity_pct": null, "wind_ms": null, "today_mm": null, "today_last_at": null, "yesterday_mm": 0 },
+    { "code": "S0003", "status": "actualizado", "obs_at": "2026-12-21T12:30:00Z", "delay_hours": 0.2, "rain_mm": 0, "temp_c": 26.4, "humidity_pct": 80, "wind_ms": 2.7, "today_mm": 0, "today_last_at": null, "yesterday_mm": 236.2 },
+    { "code": "S0004", "status": "sin_datos", "obs_at": null, "delay_hours": null, "rain_mm": null, "temp_c": null, "humidity_pct": null, "wind_ms": null, "today_mm": null, "today_last_at": null, "yesterday_mm": null }
+  ]
+}

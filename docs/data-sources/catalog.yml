@@ -50,9 +50,27 @@ sources:
     atribucion: "DINAC/DMH"
     autenticacion: ninguna
     cuotas: null
-    metodo_ingesta: "HTML sin enlaces de detalle"
+    metodo_ingesta: "HTML sin enlaces de detalle (las meteorológicas automáticas, otra variable, sí tienen feed: ver dmh-emas)"
     limitaciones: "Sin serie accesible, sin código ni coordenadas (reverificado 2026-12-21, ver docs/data-sources/dmh-automaticas.md); Alberdi difiere de la convencional (8,88 vs 8,83 m)"
     estado: parcial
+    ultima_verificacion: 2026-12-21
+  - id: dmh-emas
+    organismo: DMH / DINAC
+    dataset: Estaciones meteorológicas automáticas (feed) y lluvia acumulada por día local
+    url: https://www.meteorologia.gov.py/emas/data.json
+    variable: precipitación (mm), temperatura, humedad, viento
+    unidad: mm
+    crs: EPSG:4326 (latitud/longitud de la fuente)
+    datum_vertical: null
+    cobertura: "97 estaciones (81 DMH, 11 Itaipú, 3 colaboradores, 2 cooperativas); listado diario con historial desde al menos 2015"
+    frecuencia: "lecturas de ~10 min; feed actualizado cada 3 min; listado diario por día local"
+    licencia: null       # no declarada; la página invita a consumir el JSON
+    atribucion: "DINAC/DMH"
+    autenticacion: ninguna
+    cuotas: null         # sin robots.txt; 3 pedidos por hora + 2 s de pausa
+    metodo_ingesta: "JSON; ver docs/data-sources/dmh-emas.md (emas.yml, cada hora)"
+    limitaciones: "Semántica de precipitacion inferida, sin control de calidad, ausente del listado = sin lluvia o sin transmisión"
+    estado: activa
     ultima_verificacion: 2026-12-21
   - id: dmh-anuarios-hidrologicos
     organismo: DMH / DINAC

@@ -94,3 +94,6 @@ El mapa base usa teselas de OpenFreeMap (configurable con `NEXT_PUBLIC_MAP_STYLE
 
 ## S18 — datos añadidos
 - MADES – SIAGUAPY (capas `siaguapy-unidades`, `siaguapy-cuencas`, `siaguapy-hidro-pilot`): Ministerio del Ambiente y Desarrollo Sostenible, Paraguay; red hídrica del Servicio Geográfico Militar vía INE (2022, preliminar). Sin licencia explícita: se usa como información pública (Ley 5282/2014) con atribución. Ver `DATA_LICENSES.md` §9 y `docs/data-sources/siaguapy.md`.
+
+## S23 — datos añadidos
+- Estaciones meteorológicas automáticas (EMAS) de la DMH (`emas/data.json` y listado «Precipitación Acumulada»): licencia desconocida — pendiente de verificación; atribución a la DMH. Ver DATA_LICENSES §14.
