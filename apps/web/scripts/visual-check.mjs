@@ -13,7 +13,7 @@ const shots = join(root, '.visual');
 const BASE = '/pronostica-ysyry-py';
 const PAGES = ['/', '/mapa/', '/estaciones/', '/estaciones/dmh-2000086218/', '/eventos/1983/', '/pronostico/', '/datos/', '/metodologia/', '/escenarios/', '/me-llega-el-agua/'];
 const WIDTHS = [360, 390, 768, 1024, 1440];
-const DARK = [['/', 390], ['/', 1440], ['/mapa/', 390], ['/metodologia/', 390], ['/escenarios/', 390], ['/me-llega-el-agua/', 390]];
+const DARK = [['/', 390], ['/', 1440], ['/mapa/', 390], ['/mapa/', 1440], ['/metodologia/', 390], ['/escenarios/', 390], ['/escenarios/', 1440], ['/me-llega-el-agua/', 390], ['/estaciones/dmh-2000086218/', 390], ['/pronostico/', 390], ['/datos/', 390], ['/eventos/1983/', 390]];
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.csv': 'text/csv', '.tif': 'image/tiff', '.txt': 'text/plain' };
 
 if (!existsSync(join(out, 'index.html'))) {
@@ -42,23 +42,116 @@ const browser = await chromium.launch();
 const failures = [];
 const consoleNotes = [];
 const rows = [];
-let prefetchTotal = 0;
+const stats = { buttons: 0, minText: 21, minBoundary: 21 };
+
+// Errores de consola y de red; los 4xx de mismo origen son fallos duros (no hay 404 «inocuos»).
+function watch(page, errors, label) {
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
+  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+  page.on('requestfailed', (r) => errors.push(`requestfailed: ${r.url()} (${r.failure()?.errorText})`));
+  page.on('response', (r) => {
+    if (r.status() < 400) return;
+    const msg = `http ${r.status()}: ${r.url()}`;
+    errors.push(msg);
+    if (r.url().startsWith(origin)) failures.push(`HTTP ${r.status()} (${label}): ${r.url().replace(origin, '')}`);
+  });
+}
+
+// Contraste WCAG de todos los botones visibles (texto >= 4.5:1; borde/relleno frente al fondo >= 3:1).
+const BUTTON_SELECTOR = 'button, a.btn, [role="button"], input[type="button"], input[type="submit"], summary';
+async function assertButtonContrast(page, label, { hover = false } = {}) {
+  const evalAll = (idx) => page.evaluate(({ sel, idx }) => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+    const cx = cv.getContext('2d', { willReadFrequently: true });
+    const rgba = (c) => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#000'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+    const over = (f, b) => [f[0] * f[3] + b[0] * (1 - f[3]), f[1] * f[3] + b[1] * (1 - f[3]), f[2] * f[3] + b[2] * (1 - f[3]), 1];
+    const lum = (c) => { const [r, g, b] = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    // Paradas de un degradado; si hay opacas se usan solo esas (las translúcidas son realces sobre ellas).
+    const gradientColors = (img) => {
+      if (!img.includes('gradient')) return [];
+      const all = (img.match(/(rgba?\([^)]*\)|color\([^)]*\))/g) ?? []).map(rgba);
+      const opaque = all.filter((c) => c[3] >= 0.99);
+      return opaque.length ? opaque : all;
+    };
+    // Fondos efectivos posibles (con degradado: el peor caso entre sus paradas).
+    const bgs = (el) => {
+      if (!el) return [[255, 255, 255, 1]];
+      const cs = getComputedStyle(el);
+      const base = rgba(cs.backgroundColor);
+      const isRoot = el === document.body || el === document.documentElement;
+      const g = isRoot ? [] : gradientColors(cs.backgroundImage);
+      const layers = g.length ? g : [base];
+      let parent = null;
+      return layers.flatMap((l) => {
+        if (l[3] >= 0.999) return [l];
+        parent = parent ?? bgs(el.parentElement);
+        return parent.map((p) => over(l, p));
+      });
+    };
+    const els = [...document.querySelectorAll(sel)].filter((e) => {
+      const r = e.getBoundingClientRect(); const cs = getComputedStyle(e);
+      return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none';
+    });
+    els.forEach((e, i) => e.setAttribute('data-vc', String(i)));
+    const list = idx == null ? els.map((_, i) => i) : [idx];
+    return { count: els.length, out: list.map((i) => {
+      const e = els[i]; const cs = getComputedStyle(e);
+      let op = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) op *= parseFloat(getComputedStyle(n).opacity);
+      // Borde/relleno: los controles de MapLibre y los <summary> se miden contra su contenedor visible (grupo / tarjeta).
+      const box = e.closest('.maplibregl-ctrl-group') ?? (e.tagName === 'SUMMARY' ? e.parentElement : e);
+      const bcs = getComputedStyle(box);
+      const surround = bgs(box.parentElement);
+      const own = rgba(bcs.backgroundColor); const ownG = gradientColors(bcs.backgroundImage);
+      const mine = ownG.length ? ownG : [own];
+      const text = (e.textContent ?? '').trim();
+      const fgRaw = rgba(cs.color); fgRaw[3] *= op;
+      let minText = 99;
+      if (text) for (const s of surround) for (const m of mine) { const bg = m[3] >= 0.999 ? m : over(m, s); minText = Math.min(minText, ratio(over(fgRaw, bg), bg)); }
+      const bw = parseFloat(bcs.borderTopWidth) > 0 && bcs.borderTopStyle !== 'none';
+      const bc = bw ? rgba(bcs.borderTopColor) : null;
+      let boundary = 0;
+      for (const s of surround) {
+        let best = 1;
+        for (const m of mine) if (m[3] > 0.05) best = Math.max(best, ratio(m[3] >= 0.999 ? m : over(m, s), s));
+        if (bc && bc[3] > 0.05) best = Math.max(best, ratio(over(bc, s), s));
+        boundary = boundary === 0 ? best : Math.min(boundary, best);
+      }
+      const tag = `${e.tagName.toLowerCase()}${e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : ''} «${(text || e.getAttribute('aria-label') || e.title || '').slice(0, 40)}»`;
+      return { i, tag, text: Boolean(text), disabled: e.disabled === true || e.getAttribute('aria-disabled') === 'true', minText, boundary, fg: cs.color, bg: cs.backgroundColor };
+    }) };
+  }, { sel: BUTTON_SELECTOR, idx });
+  const { count, out } = await evalAll(null);
+  const report = (r, state) => {
+    const needText = r.disabled ? 3 : 4.5;
+    stats.buttons++;
+    if (r.text) stats.minText = Math.min(stats.minText, r.disabled ? 21 : r.minText);
+    if (r.text && r.minText < needText) failures.push(`CONTRASTE TEXTO ${label}${state}: ${r.tag} ${r.minText.toFixed(2)}:1 < ${needText} (color ${r.fg} sobre ${r.bg})`);
+    if (!r.disabled && !r.tag.startsWith('summary')) stats.minBoundary = Math.min(stats.minBoundary, r.boundary);
+    if (!r.disabled && !r.tag.startsWith('summary') && r.boundary < 3) failures.push(`BOTÓN SIN BORDE/RELLENO VISIBLE ${label}${state}: ${r.tag} ${r.boundary.toFixed(2)}:1 < 3 frente a su fondo`);
+  };
+  for (const r of out) report(r, '');
+  if (hover) {
+    const seen = new Set();
+    for (const r of out) {
+      if (r.disabled || seen.has(r.tag) || seen.size >= 25) continue;
+      seen.add(r.tag);
+      const loc = page.locator(`[data-vc="${r.i}"]`);
+      try { await loc.hover({ timeout: 1500 }); } catch { continue; }
+      const h = await evalAll(r.i);
+      report(h.out[0], ' [hover]');
+      await page.mouse.move(0, 0);
+    }
+  }
+  return count;
+}
 
 async function check(path, width, scheme) {
   const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, colorScheme: scheme, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   const errors = [];
-  // Prefetch RSC de Next 16 en hosting estático: pide `__next.x.__PAGE__.txt` pero el export emite `__next.x/__PAGE__.txt`.
-  // Es un 404 inocuo (la navegación cae a carga normal y se verifica con un clic); se cuenta aparte, no ensucia el reporte.
-  const isPrefetch = (u) => /\/__next\.[^/]*\.txt\?_rsc=/.test(u);
-  page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource.*404/.test(m.text())) errors.push(`console: ${m.text()}`); });
-  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-  page.on('requestfailed', (r) => isPrefetch(r.url()) || errors.push(`requestfailed: ${r.url()} (${r.failure()?.errorText})`));
-  page.on('response', (r) => {
-    if (r.status() < 400) return;
-    if (isPrefetch(r.url())) { prefetchTotal++; return; }
-    errors.push(`http ${r.status()}: ${r.url()}`);
-  });
+  // Cualquier 404/4xx de mismo origen (incluido el prefetch RSC `__next.*.txt`) hace fallar la verificación.
+  watch(page, errors, `${path} @${width}${scheme === 'dark' ? ' dark' : ''}`);
   await page.goto(`${origin}${BASE}${path}`, { waitUntil: 'networkidle' });
   const isMap = path === '/mapa/';
   let mapState = '';
@@ -87,6 +180,7 @@ async function check(path, width, scheme) {
   });
   const tag = `${scheme === 'dark' ? 'dark-' : ''}${path === '/' ? 'inicio' : path.replace(/^\/|\/$/g, '').replace(/\//g, '_')}-${width}`;
   await page.screenshot({ path: join(shots, `${tag}.png`), fullPage: true });
+  await assertButtonContrast(page, `${path} @${width}${scheme === 'dark' ? ' dark' : ''}`, { hover: width === 1440 });
   const overflow = m.sw > m.iw;
   const row = { path, width, scheme, overflow, scrollWidth: m.sw, mapState, errors: errors.length };
   rows.push(row);
@@ -126,15 +220,11 @@ for (const [path, width] of DARK) await check(path, width, 'dark');
 // Flujo e2e de «¿Me llega el agua?»: coordenadas genéricas del centro de Asunción por URL (no son una vivienda real).
 const CIUDADANO = { lat: -25.28, lon: -57.63 };
 const answersLog = [];
-async function e2eCiudadano(width) {
-  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1 });
+async function e2eCiudadano(width, scheme = 'light') {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, colorScheme: scheme, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   const errors = [];
-  const isPrefetch = (u) => /\/__next\.[^/]*\.txt\?_rsc=/.test(u);
-  page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource.*404/.test(m.text())) errors.push(`console: ${m.text()}`); });
-  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-  page.on('requestfailed', (r) => isPrefetch(r.url()) || errors.push(`requestfailed: ${r.url()} (${r.failure()?.errorText})`));
-  page.on('response', (r) => { if (r.status() >= 400 && !isPrefetch(r.url())) errors.push(`http ${r.status()}: ${r.url()}`); });
+  watch(page, errors, `e2e @${width}${scheme === 'dark' ? ' dark' : ''}`);
   const fail = (m) => failures.push(`E2E ciudadano @${width}: ${m}`);
   await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
   const resp = page.getByTestId('respuesta');
@@ -169,18 +259,21 @@ async function e2eCiudadano(width) {
   const wa = await page.getByRole('link', { name: 'Compartir por WhatsApp' }).getAttribute('href');
   if (!wa?.startsWith('https://wa.me/?text=') || !decodeURIComponent(wa).includes('lat=')) fail('enlace de WhatsApp inválido');
   if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  await assertButtonContrast(page, `/me-llega-el-agua/ con lugar guardado @${width} ${scheme}`, { hover: width >= 1024 });
   for (const e of errors) consoleNotes.push(`/me-llega-el-agua/ e2e @${width}: ${e}`);
   await ctx.close();
 }
 await e2eCiudadano(390);
 await e2eCiudadano(1440);
+await e2eCiudadano(390, 'dark');
+await e2eCiudadano(1440, 'dark');
 await browser.close();
 server.close();
 if (answersLog.length) console.log('\nRespuestas del flujo e2e (centro de Asunción, coordenadas genéricas):\n  ' + answersLog.join('\n  '));
 
 console.log('\nRuta | ancho | tema | scrollWidth | mapa | errores');
 for (const r of rows) console.log(`${r.path} | ${r.width} | ${r.scheme} | ${r.scrollWidth} ${r.overflow ? 'DESBORDE' : 'ok'} | ${r.mapState || '-'} | ${r.errors}`);
-console.log(`\n404 de prefetch RSC ignorados (inocuos): ${prefetchTotal}`);
+console.log(`\nBotones verificados (contraste): ${stats.buttons}; peor contraste de texto ${stats.minText.toFixed(2)}:1 (mín. 4.5); peor borde/relleno ${stats.minBoundary.toFixed(2)}:1 (mín. 3)`);
 if (consoleNotes.length) {
   console.log(`\nErrores de consola / red (${consoleNotes.length}):`);
   for (const n of [...new Set(consoleNotes)]) console.log(`  - ${n}`);

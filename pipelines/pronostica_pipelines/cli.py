@@ -1,7 +1,7 @@
 """CLI de pronostica_pipelines.
 
 ingest {dmh,dem,anuarios,hydro-osm,chirps,catalog,all} | db sync | evaluate {baselines,operational}
-| forecast run | scenarios build
+| forecast run | scenarios build | analyze chirps-sensitivity
 """
 
 from __future__ import annotations
@@ -43,7 +43,24 @@ def main(argv: list[str] | None = None) -> int:
     fc.add_argument("--station", help="solo esta estación")
     sc = sub.add_parser("scenarios", help="escenarios hipotéticos de screening topográfico (manual)")
     sc.add_argument("action", choices=["build"])
+    an = sub.add_parser("analyze", help="análisis manuales reproducibles (no publican datos)")
+    an.add_argument("target", choices=["chirps-sensitivity"])
+    an.add_argument("--area", help="área de lluvia (por defecto, la primera de rain_areas.yml)")
+    an.add_argument("--out", help="escribe el resultado completo en este JSON")
     args = ap.parse_args(argv)
+    if args.cmd == "analyze":
+        import json
+
+        from .sensitivity import run_sensitivity
+
+        res = run_sensitivity(Paths(), args.area)
+        text = json.dumps(res, ensure_ascii=False, indent=2)
+        if args.out:
+            from pathlib import Path
+
+            Path(args.out).write_text(text + "\n", encoding="utf-8")
+        print(text)
+        return 0
     if args.cmd == "scenarios":
         from .scenarios.build import build
 
