@@ -5,7 +5,7 @@ name: emas
 # Corrida liviana (≈3 pedidos a la DMH), separada de la ingesta diaria; falla suave: si la DMH no responde no se pisa nada.
 on:
   schedule:
-    - cron: "7 * * * *"
+    - cron: "7 1-23/3 * * *"   # cada 3 h (incluye las 07 UTC del repaso de 8 días); menos commits y despliegues
   workflow_dispatch:
     inputs:
       since:

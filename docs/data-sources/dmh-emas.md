@@ -56,9 +56,9 @@ Lo que **no** se pudo comprobar: la fórmula exacta del total (la DMH no la publ
 | Archivo | Contrato | Contenido |
 |---|---|---|
 | `stations.json` | `emas-stations` | Catálogo (código, código OMM, nombre, ciudad, departamento, red, `lat`/`lon`, altura, tipo, estado administrativo). Coordenadas **solo las de la fuente**; las estaciones sin coordenadas válidas en Paraguay se descartan y se cuentan (`rejected_stations`). |
-| `latest.json` | `emas-latest` | Por estación: clase de transmisión **calculada** (`actualizado`, `retraso_normal`, `retraso_persistente`, `retraso_correctivo`, `inactivo`, `sin_datos`), hora UTC y retraso en horas de la última lectura, `rain_mm` de esa lectura, temperatura, humedad y viento, y lluvia de **hoy** y **ayer** (día local) derivada de `daily`. Incluye `run` (éxito/falla de la última corrida). Se reescribe cada hora. |
+| `latest.json` | `emas-latest` | Por estación: clase de transmisión **calculada** (`actualizado`, `retraso_normal`, `retraso_persistente`, `retraso_correctivo`, `inactivo`, `sin_datos`), hora UTC y retraso en horas de la última lectura, `rain_mm` de esa lectura, temperatura, humedad y viento, y lluvia de **hoy** y **ayer** (día local) derivada de `daily`. Incluye `run` (éxito/falla de la última corrida). Se reescribe en cada corrida (cada 3 h). |
 | `daily/AAAA.json` | `emas-daily` | Totales por día local y estación (`[código, mm, primera lluvia UTC, última lluvia UTC, rev, mm anterior]`). Un día presente con lista vacía = consultado y sin lluvia en ninguna estación. **`rev`** cuenta las veces que la DMH cambió el total ya publicado (datos que llegan tarde); `prev_mm` es el valor anterior. |
-| `recent.json` | `emas-recent` | Ventana móvil de 48 h de la última lectura de cada estación **por corrida** (muestra horaria, no la serie de 10 min). Upsert por (estación, hora UTC). |
+| `recent.json` | `emas-recent` | Ventana móvil de 48 h de la última lectura de cada estación **por corrida** (muestra cada 3 h, no la serie de 10 min). Upsert por (estación, hora UTC). |
 
 Reglas:
 - **Estación al día** = clase `actualizado` (última lectura de hace menos de 3 h); `retraso_normal` = 3–72 h. Para «Lluvia medida cerca» la web solo usa estaciones **al día**.
@@ -71,9 +71,9 @@ Reglas:
 
 - Por corrida: **1** pedido a `emas/data.json` + **1 por día local reconsultado** (por defecto hoy y ayer; 2 s de pausa entre pedidos de `data.php`).
 - Falla suave: si la DMH no responde se conservan los archivos publicados y `latest.json › run` queda en `failed`/`partial` con el error; el comando termina en 0.
-- Idempotente: reejecutar con los mismos datos no cambia ningún archivo (la hora de generación solo cambia si cambia el contenido; `latest.json` cambia cada hora por la hora de lectura).
+- Idempotente: reejecutar con los mismos datos no cambia ningún archivo (la hora de generación solo cambia si cambia el contenido; `latest.json` cambia en cada corrida por la hora de lectura).
 - `--since` reconsulta el listado diario desde una fecha (relleno histórico: ~2 s por día).
-- Flujo `emas.yml`: cron `7 * * * *` (cada hora, minuto 7), grupo de concurrencia propio, `--days 8` a las 07 UTC (completar datos tardíos), commit solo de `data/published/v1/emas` con reintento `git pull --rebase`; la ingesta diaria también reintenta el push. `pages.yml` se vuelve a ejecutar al terminar `emas`.
+- Flujo `emas.yml`: cron `7 1-23/3 * * *` (cada 3 h, minuto 7; incluye las 07 UTC), grupo de concurrencia propio, `--days 8` a las 07 UTC (completar datos tardíos), commit solo de `data/published/v1/emas` con reintento `git pull --rebase`; la ingesta diaria también reintenta el push. `pages.yml` se vuelve a ejecutar al terminar `emas`.
 
 ## Crecimiento esperado
 
