@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086218",
-  "generated_at": "2026-12-21T13:05:40Z",
+  "generated_at": "2026-12-21T20:22:12Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
@@ -1861,7 +1861,7 @@
     {
       "year": 2003,
       "origin_date": "2003-12-26",
-      "distance": 3.786,
+      "distance": 3.785,
       "level_m": 4.74,
       "change_30d_m": 3.17,
       "levels_at_horizon_m": {

@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086218",
-  "generated_at": "2026-12-21T13:05:40Z",
+  "generated_at": "2026-12-21T20:22:12Z",
   "model_version": "0.1.0",
   "protocol": {
     "origins": "octubre–marzo, cada 3 días",
@@ -935,7 +935,7 @@
       "model": "persist",
       "n": 82,
       "mae_m": 1.5,
-      "pinball_m": 0.503,
+      "pinball_m": 0.504,
       "coverage": 0.805,
       "width_m": 4.676,
       "pinball_cal_m": 0.511,
@@ -4112,7 +4112,7 @@
       "horizon_days": 7,
       "model": "analog",
       "n": 256,
-      "mae_m": 0.352,
+      "mae_m": 0.351,
       "pinball_m": 0.116,
       "coverage": 0.695,
       "width_m": 0.904,

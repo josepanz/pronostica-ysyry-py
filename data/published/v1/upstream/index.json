@@ -50,11 +50,11 @@
         "note": "Coordenadas del listado de estaciones del INA (red PNA, estación 55, río PARAGUAY)."
       },
       "latest": {
-        "date": "2026-12-20",
-        "value": 8.66
+        "date": "2026-12-21",
+        "value": 8.83
       },
       "first_date": "1910-01-02",
-      "count": 39809,
+      "count": 39810,
       "glofas_point": null
     },
     {
@@ -69,11 +69,11 @@
         "note": "Coordenadas del listado de estaciones del INA (red PNA, estación 57, río PARAGUAY). Nivel de alerta publicado por el INA: 7,8 m; de evacuación: 8,3 m (escala PNA)."
       },
       "latest": {
-        "date": "2026-12-20",
-        "value": 8.78
+        "date": "2026-12-21",
+        "value": 9.06
       },
       "first_date": "2006-01-01",
-      "count": 7554,
+      "count": 7555,
       "glofas_point": null
     }
   ]
