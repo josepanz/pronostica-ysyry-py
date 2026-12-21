@@ -113,3 +113,9 @@ valores recientes pueden cambiar de forma apreciable; la web ya los rotula como 
   solo para uso no comercial (<10 000 llamadas/día, 5 000/hora, 600/min). Si el proyecto muestra
   publicidad o cobra suscripciones, hay que pasar a plan de pago o autoalojar.
 - Si falla, la web lo dice; no hay valores de reemplazo.
+
+## S20 — lluvia pronosticada por lugar y lluvia de la cuenca alta
+- **Por lugar** (web, en el navegador): Open-Meteo a 16 días (diaria + horaria) en `/me-llega-el-agua`, en lenguaje simple («jueves: 70 % de probabilidad, ~45 mm»),
+  con umbrales de lluvia fuerte generales y no oficiales. Detalle y fuentes en `docs/methodology/pluvial.md`.
+- **Resumen en el aviso de Telegram**: una consulta diaria a Open-Meteo para el centro de Gran Asunción; avisa solo con ≥ 20 mm/día o ≥ 7,6 mm/h y ≥ 50 % de probabilidad.
+- **Cuenca alta (CHIRPS v3 mensual)**: ver `docs/methodology/seasonal-outlook.md` (análisis `analyze outlook-rain`).

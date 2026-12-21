@@ -35,7 +35,85 @@ def _value_on(obs: dict[str, float], d: date) -> float | None:
     return obs.get(d.isoformat())
 
 
-def build_message(site: str = DEFAULT_SITE) -> str:
+# Gran Asunción (centro). Punto genérico, no es una vivienda.
+RAIN_POINT = (-25.28, -57.63)
+OPEN_METEO = "https://api.open-meteo.com/v1/forecast"
+# Mismos umbrales que la web (apps/web/lib/citizen/rain.ts): generales y NO oficiales (ETCCDI R20mm, AMS 7,6 mm/h,
+# 50 mm = orden de los avisos recientes de la DMH, 50 % de probabilidad). La DMH no publica un umbral local único.
+HEAVY_DAY_MM, VERY_HEAVY_DAY_MM, HEAVY_HOUR_MM, LIKELY_PCT = 20.0, 50.0, 7.6, 50
+RAIN_DAYS = 5
+DAYS_ES = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+USER_AGENT = "PronosticaYsyryPY/0.1 (+https://github.com/josepanz/pronostica-ysyry-py)"
+
+
+def fetch_rain_forecast(client: httpx.Client | None = None) -> dict | None:
+    """Una sola consulta a Open-Meteo (CC BY 4.0); None si falla (el aviso sale igual, sin lluvia)."""
+    try:
+        r = (client or httpx).get(
+            OPEN_METEO,
+            params={
+                "latitude": RAIN_POINT[0], "longitude": RAIN_POINT[1], "timezone": "America/Asuncion",
+                "daily": "precipitation_sum,precipitation_probability_max", "hourly": "precipitation",
+                "forecast_days": RAIN_DAYS + 1,
+            },
+            headers={"User-Agent": USER_AGENT},
+            timeout=20,
+        )  # fmt: skip
+        r.raise_for_status()
+        return r.json()
+    except Exception:
+        return None
+
+
+def heavy_rain_lines(fc: dict | None) -> list[str]:
+    """Aviso de lluvia fuerte en los próximos días para Gran Asunción (vacío si no hay o no se pudo consultar)."""
+    if not fc:
+        return []
+    try:
+        daily, hourly = fc["daily"], fc["hourly"]
+        max_hour: dict[str, float] = {}
+        for t, v in zip(hourly["time"], hourly["precipitation"], strict=False):
+            if v is not None:
+                max_hour[t[:10]] = max(max_hour.get(t[:10], 0.0), v)
+        out = []
+        for d, mm, p in zip(daily["time"], daily["precipitation_sum"], daily["precipitation_probability_max"], strict=False):
+            if mm is None or (p is not None and p < LIKELY_PCT):
+                continue
+            if mm >= HEAVY_DAY_MM or max_hour.get(d, 0.0) >= HEAVY_HOUR_MM:
+                wd = DAYS_ES[date.fromisoformat(d).weekday()]
+                tag = "muy fuerte" if mm >= VERY_HEAVY_DAY_MM else "fuerte"
+                prob = "" if p is None else f", {p:.0f} % de probabilidad"
+                out.append(f"{wd} {date.fromisoformat(d).strftime('%d/%m')}: lluvia {tag} (~{mm:.0f} mm{prob})")
+        if not out:
+            return []
+        return [
+            "🌧️ Lluvia fuerte pronosticada en Gran Asunción: " + "; ".join(out[:3]) + ". Las calles pueden anegarse aunque el río no llegue.",
+            "Pronóstico del modelo Open-Meteo (CC BY 4.0), no oficial; umbrales generales, no de la DMH.",
+        ]
+    except (KeyError, ValueError, TypeError):
+        return []
+
+
+def outlook_line(doc: dict | None, today: date) -> str | None:
+    """Una línea de la perspectiva estacional publicada (None si no hay una vigente)."""
+    if not doc or doc.get("status") != "published" or not doc.get("rows"):
+        return None
+    rows = doc["rows"]
+    try:
+        if (today - date.fromisoformat(doc["generated_at"][:10])).days > 7:
+            return None
+        target = today + timedelta(days=30)
+        row = next((r for r in rows if r[0] == target.isoformat()), None) or rows[min(29, len(rows) - 1)]
+        d, _h, p10, p50, p90 = row[:5]
+        return (
+            f"🔭 Perspectiva experimental (muy incierta): hacia el {date.fromisoformat(d).strftime('%d/%m')}, lo más probable "
+            f"{_fmt(p50)} m (10–90 %: {_fmt(p10)}–{_fmt(p90)} m). Experimental, no oficial; el modelo se reentrena cada día."
+        )
+    except (KeyError, ValueError, TypeError, IndexError):
+        return None
+
+
+def build_message(site: str = DEFAULT_SITE, rain: dict | None = None, today: date | None = None) -> str:
     stations = _load("stations.json")["stations"]
     st = next(s for s in stations if s["id"] == STATION_ID)
     series = _load(f"series/{STATION_ID}.json")
@@ -59,6 +137,15 @@ def build_message(site: str = DEFAULT_SITE) -> str:
         lines.append(f"📈 Máximo histórico registrado: {_fmt(peak['max'])} m ({peak['year']}, ANNP)")
     except (FileNotFoundError, KeyError, ValueError):
         pass
+    try:
+        ol = outlook_line(_load(f"outlook/{STATION_ID}.json"), today or date.today())
+    except (FileNotFoundError, ValueError):
+        ol = None
+    if ol:
+        lines.append(ol)
+    rl = heavy_rain_lines(rain)
+    if rl:
+        lines += ["", *rl]
     fresh = st["freshness"]["status"]
     if fresh != "fresh":
         lines.append(f"⚠️ Dato no actualizado (estado: {fresh}).")
@@ -85,8 +172,9 @@ def send(text: str, token: str, chat_id: str) -> None:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--dry-run", action="store_true", help="solo imprime el mensaje")
+    p.add_argument("--no-rain", action="store_true", help="no consulta Open-Meteo (sin aviso de lluvia fuerte)")
     args = p.parse_args(argv)
-    text = build_message(os.environ.get("SITE_URL", DEFAULT_SITE))
+    text = build_message(os.environ.get("SITE_URL", DEFAULT_SITE), rain=None if args.no_rain else fetch_rain_forecast())
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if args.dry_run or not token or not chat:
         print(text)

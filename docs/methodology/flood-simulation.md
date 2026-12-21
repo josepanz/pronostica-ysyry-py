@@ -166,3 +166,27 @@ python -m pronostica_pipelines scenarios build      # connect-level COG + manife
 cd pipelines && python -m pytest tests/test_scenarios.py
 cd apps/web && npm run lint && npm run typecheck && npm test && npm run build
 ```
+
+## S20 — qué se dibuja en el mapa (azul = lo más probable)
+
+Antes (S11–S16) el azul era la banda **baja** (`nivel_bajo − U`) y el ámbar la **alta**. Con la perspectiva a meses el azul casi
+desaparecía y el ámbar no cambiaba de una fecha a otra, así que el mapa no respondía «¿llega o no llega?». Desde S20:
+
+```
+cota central (azul)  = cero + nivel_central + pendiente_media · distancia_norte        (pendiente_media = (min+max)/2)
+cota peor caso (ámbar rayado) = cero + nivel_alto + U + pendiente_máx · distancia_norte  (visible por defecto, se puede ocultar)
+línea «hoy»          = cero + último nivel observado + pendiente_media · distancia_norte
+```
+
+- **Cómo entra la incertidumbre vertical (U = ±2,5 m de datum y DEM):** NO desplaza el azul. Es un error desconocido y simétrico:
+  restarla (el «seguro» anterior) borraba el agua; sumarla afirmaría agua que no es lo más probable. Entra en (a) el rayado ámbar
+  «podría llegar» (nivel alto + U) y (b) la regla 🟢🟡🔴 (margen de 1 m sobre ese peor caso). El nivel central es la mediana de la
+  perspectiva, el central de la DMH o la tendencia amortiguada; el nivel alto, el p90 o el extremo del rango.
+- **Regla 🟢🟡🔴 (`classifyPlain`, con tests):** 🔴 si `connect_level ≤ cota central` (llega con lo más probable); 🟡 si no llega con
+  lo más probable pero `connect_level ≤ cota peor caso + 1 m` (llega solo en el peor caso o el margen es menor de 1 m); 🟢 si queda
+  más de 1 m sobre el peor caso. En la perspectiva (> 14 días) el 🟢 exige 0,5 m más.
+- **Texto, color y mapa salen de la misma banda** (`waterBand` / `mapWaterParams` en `apps/web/lib/scenarios/`; `paintClassAt` es el
+  espejo en TypeScript del shader y se prueba contra `answerForPlace`). Cada lugar dice primero sí/no para lo más probable, con la
+  altura del agua sobre el relieve del DSM en cm (redondeada a propósito: el DSM incluye edificios y árboles), y aparte el peor caso.
+- `/escenarios` usa el mismo azul y el mismo rayado ámbar opcional; el modo «cota hipotética» sigue con clases de profundidad.
+- Rango «desde / hasta» y ▶: ver `apps/web/lib/citizen/range.ts` (diario hasta 21 días, semanal después; el enlace lleva `desde`, `hasta`, `fecha`).

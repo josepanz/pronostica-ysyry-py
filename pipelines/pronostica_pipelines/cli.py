@@ -78,10 +78,23 @@ def main(argv: list[str] | None = None) -> int:
     pl = sub.add_parser("pluvial", help="hondonadas y acumulación de flujo sobre el DSM (manual)")
     pl.add_argument("action", choices=["build"])
     an = sub.add_parser("analyze", help="análisis manuales reproducibles (no publican datos)")
-    an.add_argument("target", choices=["chirps-sensitivity"])
+    an.add_argument("target", choices=["chirps-sensitivity", "outlook-rain"])
     an.add_argument("--area", help="área de lluvia (por defecto, la primera de rain_areas.yml)")
     an.add_argument("--out", help="escribe el resultado completo en este JSON")
     args = ap.parse_args(argv)
+    if args.cmd == "analyze" and args.target == "outlook-rain":
+        import json
+
+        from .outlook.rainfeat import run_analysis
+
+        res = run_analysis(Paths())
+        text = json.dumps(res, ensure_ascii=False, indent=2)
+        if args.out:
+            from pathlib import Path
+
+            Path(args.out).write_text(text + "\n", encoding="utf-8")
+        print(text)
+        return 0
     if args.cmd == "analyze":
         import json
 

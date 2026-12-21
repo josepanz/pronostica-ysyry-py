@@ -197,3 +197,13 @@ Si detectás que una atribución o licencia de esta lista es incorrecta, abrí u
 | Uso en el proyecto | Cifras de nivel citadas en notas de 2026, con oración citada, URL, medio y fecha de publicación (`press/*.json`, curado en `pipelines/curated/press_levels.yml`). Serie aparte, calidad `press`. |
 | Licencia | Citas breves con fuente y enlace; el texto de las notas es de cada medio y no se redistribuye completo. |
 | Restricciones | Segunda mano, muestreo irregular; nunca reemplaza observaciones DMH. Ver [docs/data-sources/press.md](docs/data-sources/press.md). |
+
+### 11. OpenStreetMap — drenes, zanjas y alcantarillas (S20)
+
+| Campo | Valor |
+|---|---|
+| Qué se usa | `waterway=drain|ditch` y `tunnel=culvert` del área piloto (Overpass), capa `hydro/osm-pilot-drainage` |
+| Licencia | ODbL 1.0 — © colaboradores de OpenStreetMap |
+| Restricciones | Solo contexto: no es la red pluvial oficial (no pública) y está muy incompleta; la capacidad de desagüe no se modela. |
+
+Otros usos nuevos de S20 ya cubiertos arriba: Open-Meteo (§9, ahora también a 16 días por lugar) y CHIRPS v3.0 (§8, además el producto mensual para la lluvia areal de la cuenca alta).
