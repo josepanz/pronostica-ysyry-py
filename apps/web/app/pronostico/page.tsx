@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { EvaluationView, type StationEvaluation } from '@/components/EvaluationView';
 import { Disclaimer } from '@/components/Notices';
 import { dataUrl } from '@/lib/config';
+import { OutlookSection } from '@/components/OutlookSection';
 import { ForecastBlock } from '@/components/ForecastBlock';
 import { forecastArchive, serverData } from '@/lib/data/server';
 import type { Forecast, Series } from '@/lib/contracts';
@@ -34,11 +35,13 @@ export default async function Pronostico() {
         Number(b.fc.status === 'published') - Number(a.fc.status === 'published') || a.name.localeCompare(b.name, 'es'),
     );
   const badForecasts = fcs.filter(({ fc }) => fc.status === 'invalid');
+  const [ol, olHist, recon] = await Promise.all([serverData.outlook('dmh-2000086218'), serverData.outlookHistory('dmh-2000086218'), serverData.reconstructed('dmh-2000086218')]);
 
   return (
     <>
       <h1>Pronóstico</h1>
       <Disclaimer />
+      <OutlookSection outlook={ol.status === 'ok' ? ol.data : null} history={olHist.status === 'ok' ? olHist.data : null} recon={recon.status === 'ok' ? recon.data : null} stationName="Asunción" />
       <h2>Pronóstico experimental por estación</h2>
       <p className="lead">
         Cada día, para las estaciones con modelo evaluado, calculamos el nivel esperado a 1 a 7 días. Si alguna salvaguarda falla

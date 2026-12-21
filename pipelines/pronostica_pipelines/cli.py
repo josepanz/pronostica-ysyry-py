@@ -1,7 +1,7 @@
 """CLI de pronostica_pipelines.
 
 ingest {dmh,dem,anuarios,hydro-osm,chirps,glofas,ana,ina,press,catalog,all} | db sync | evaluate {baselines,operational}
-| forecast run | scenarios build
+| forecast {run,outlook} | scenarios build
 """
 
 from __future__ import annotations
@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     ev.add_argument("target", choices=["baselines", "operational", "glofas-fit"])
     ev.add_argument("--station", help="solo esta estación (por defecto, todas las elegibles)")
     fc = sub.add_parser("forecast", help="pronóstico operativo experimental de nivel (con salvaguardas)")
-    fc.add_argument("action", choices=["run"])
+    fc.add_argument("action", choices=["run", "outlook"])
     fc.add_argument("--station", help="solo esta estación")
     sc = sub.add_parser("scenarios", help="escenarios hipotéticos de screening topográfico (manual)")
     sc.add_argument("action", choices=["build"])
@@ -73,6 +73,12 @@ def main(argv: list[str] | None = None) -> int:
         if not res:
             print(f"evaluate {args.target}: ninguna estación elegible", file=sys.stderr)
             return 2
+        return 0
+    if args.cmd == "forecast" and args.action == "outlook":
+        from .outlook.run import format_report as outlook_report
+        from .outlook.run import run_outlook
+
+        print(outlook_report(run_outlook(Paths())))
         return 0
     if args.cmd == "forecast":
         from .forecast.operational import format_report, run_forecasts

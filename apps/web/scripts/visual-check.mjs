@@ -157,7 +157,10 @@ async function e2eCiudadano(width) {
   // Más allá de 14 días
   await page.locator('#fecha').fill(await page.evaluate(() => { const d = new Date(Date.now() + 40 * 86400000); return d.toISOString().slice(0, 10); }));
   await page.waitForTimeout(600);
-  if ((await resp.textContent())?.includes('Más allá de 2 semanas') !== true) fail('no muestra el mensaje de más allá de 2 semanas');
+  const txt = (await resp.textContent()) ?? '';
+  if (!txt.includes('Perspectiva, muy incierta') || !/no oficial/i.test(txt)) fail('a +40 días no muestra la perspectiva rotulada como muy incierta / no oficial');
+  if (!/peor caso razonable/.test(txt)) fail('a +40 días falta la frase con el peor caso razonable');
+  if ((await page.locator('.answer .answer-title').first().textContent())?.includes('perspectiva') !== true) fail('el título de la respuesta no aclara que es perspectiva');
   await page.screenshot({ path: join(shots, `ciudadano-mas-alla-${width}.png`) });
   // Guardar un lugar y que sobreviva a la recarga (solo localStorage)
   await page.getByRole('button', { name: 'En 1 semana', exact: true }).click();
@@ -174,6 +177,28 @@ async function e2eCiudadano(width) {
 }
 await e2eCiudadano(390);
 await e2eCiudadano(1440);
+
+// /escenarios con la perspectiva como fuente (fecha > 14 días) y /pronostico con la sección de perspectiva
+async function e2ePerspectiva(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const fail = (m) => failures.push(`E2E perspectiva @${width}: ${m}`);
+  const d60 = new Date(Date.now() + 60 * 86400000).toISOString().slice(0, 10);
+  await page.goto(`${origin}${BASE}/escenarios/?fuente=perspectiva&fecha=${d60}&caso=pesimista`, { waitUntil: 'networkidle' });
+  try { await page.waitForSelector('.est-ok', { timeout: 20000 }); } catch { fail('/escenarios no calculó el nivel con la perspectiva'); }
+  const est = (await page.locator('.est').first().textContent()) ?? '';
+  if (!/Perspectiva experimental/.test(est) || !/pesimista/.test(est)) fail('/escenarios no rotula la perspectiva / caso pesimista');
+  if (!/no oficial/i.test((await page.locator('fieldset.proj').first().textContent()) ?? '')) fail('/escenarios sin aviso no oficial');
+  await page.screenshot({ path: join(shots, `escenarios-perspectiva-${width}.png`) });
+  await page.goto(`${origin}${BASE}/pronostico/`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('#perspectiva', { timeout: 20000 }).catch(() => fail('/pronostico sin sección de perspectiva'));
+  try { await page.waitForSelector('#perspectiva ~ .chart canvas, .chart canvas', { timeout: 20000 }); } catch { fail('/pronostico sin gráfico de perspectiva'); }
+  if (!/puede fallar/i.test((await page.locator('main').textContent()) ?? '')) fail('/pronostico sin el aviso «puede fallar»');
+  await page.screenshot({ path: join(shots, `pronostico-perspectiva-${width}.png`) });
+  await ctx.close();
+}
+await e2ePerspectiva(390);
+await e2ePerspectiva(1440);
 await browser.close();
 server.close();
 if (answersLog.length) console.log('\nRespuestas del flujo e2e (centro de Asunción, coordenadas genéricas):\n  ' + answersLog.join('\n  '));

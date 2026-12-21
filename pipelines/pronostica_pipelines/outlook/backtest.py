@@ -1,0 +1,157 @@
+"""Backtest rolling-origin de la perspectiva estacional (origen en octubre–marzo, h hasta 110 días).
+
+Bloques de 5 años: el entrenamiento de cada bloque usa solo filas cuyo objetivo cae antes del inicio del bloque.
+Selección por horizonte con orígenes de nov–ene 2010–2017 (comunes a todos los modelos); 2018+ confirma.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+
+import numpy as np
+
+from .models import BASELINES, CANDIDATES, GRID_H, MODELS, QS, SEASON_MONTHS, Data, predict_models
+
+FIRST_TEST_YEAR = 1945
+BLOCK_YEARS = 5
+TEST_STRIDE, TRAIN_STRIDE = 3, 2
+MIN_GAIN = 0.02  # un candidato debe mejorar ≥ 2 % la pérdida de la mejor línea base
+REPORT_H = (7, 14, 30, 60, 90, 100)
+
+
+def pinball(y: np.ndarray, q: np.ndarray) -> np.ndarray:
+    """Pérdida pinball media sobre p10/p50/p90 (≈ 2·CRPS aproximado por 3 cuantiles), en metros."""
+    loss = 0.0
+    for k, tau in enumerate(QS):
+        e = y - q[:, k]
+        loss = loss + np.maximum(tau * e, (tau - 1) * e)
+    return loss / len(QS)
+
+
+def run_backtest(d: Data, horizons: tuple[int, ...] = GRID_H, first_test_year: int = FIRST_TEST_YEAR,
+                 last_year: int | None = None, models: tuple[str, ...] = MODELS) -> dict:
+    doy, year, month = d.doy(), d.year(), d.month()
+    last_year = last_year or int(year[-1])
+    rows: dict[tuple[str, int], list] = {}
+    idx_all = np.arange(d.n)
+    in_season = np.isin(month, SEASON_MONTHS)
+    for y0 in range(first_test_year, last_year + 1, BLOCK_YEARS):
+        y1 = min(y0 + BLOCK_YEARS - 1, last_year)
+        start = (date(y0, 1, 1) - d.first).days
+        test_all = idx_all[(year >= y0) & (year <= y1) & in_season & (idx_all >= 100) & (idx_all % TEST_STRIDE == 0)]
+        train_all = idx_all[(idx_all >= 100) & (idx_all % TRAIN_STRIDE == 0) & np.isfinite(d.x)]
+        for h in horizons:
+            tgt = test_all + h
+            tests = test_all[(tgt < d.n)]
+            tests = tests[np.isfinite(d.x[tests]) & np.isfinite(d.x[tests + h])]
+            train = train_all[train_all + h < start]
+            if len(tests) == 0 or len(train) < 2000:
+                continue
+            for m in SEASON_MONTHS:
+                te = tests[month[tests] == m]
+                if len(te) == 0:
+                    continue
+                preds = predict_models(d, train, te, h, m, models, doy=doy, year=year)
+                for name, q in preds.items():
+                    ok = np.isfinite(q).all(axis=1)
+                    for k in np.nonzero(ok)[0]:
+                        rows.setdefault((name, h), []).append((te[k], d.x[te[k] + h], q[k, 0], q[k, 1], q[k, 2]))
+    return {k: np.array(v) for k, v in rows.items()}
+
+
+PERIODS = {  # (desde, hasta) año de origen
+    "larga": (1945, 2009),  # sin GloFAS (el reanálisis empieza en 1997)
+    "seleccion": (2010, 2017),
+    "confirmacion": (2018, 2026),
+}
+SUBSETS = {"nov_ene": (11, 12, 1), "dic": (12,), "oct_mar": (10, 11, 12, 1, 2, 3)}
+CAL_FROM_YEAR = 1990  # el margen de calibración se estima con el régimen reciente
+COVER_TARGET = 0.80
+
+
+def _common_origins(res: dict, h: int, names: tuple[str, ...]) -> set[int]:
+    sets = [set(res[(m, h)][:, 0].astype(int)) for m in names if (m, h) in res]
+    return set.intersection(*sets) if sets else set()
+
+
+def conformal_margin(arr: np.ndarray, d: Data, from_year: int = CAL_FROM_YEAR, until_year: int = 9999) -> float | None:
+    """Margen CQR (m) para llevar la cobertura p10–p90 a 80 %: cuantil de max(q10 − y, y − q90) en nov–ene."""
+    year, month = d.year(), d.month()
+    o = arr[:, 0].astype(int)
+    m = np.isin(month[o], SUBSETS["nov_ene"]) & (year[o] >= from_year) & (year[o] <= until_year)
+    if m.sum() < 60:
+        return None
+    sc = np.maximum(arr[m, 2] - arr[m, 1], arr[m, 1] - arr[m, 4])
+    n = len(sc)
+    k = min(int(np.ceil((n + 1) * COVER_TARGET)), n)
+    return float(np.sort(sc)[k - 1])
+
+
+def apply_margin(q: np.ndarray, delta: float | None) -> np.ndarray:
+    if delta is None:
+        return q
+    out = q.copy()
+    out[:, 0] -= delta
+    out[:, 2] += delta
+    return out
+
+
+def summarize(res: dict, d: Data, horizons: tuple[int, ...]) -> dict:
+    """Métricas por (subset, periodo, h, modelo) sobre orígenes comunes a los modelos del periodo.
+
+    Para `larga`, los modelos sin GloFAS; para `seleccion`/`confirmacion`, todos. Cada métrica va sin calibrar y
+    con el margen CQR (`pinball_cal`, `coverage_cal`): en `confirmacion` el margen sale de orígenes ≤ 2017 (holdout).
+    """
+    year, month = d.year(), d.month()
+    out: dict = {}
+    no_gf = tuple(m for m in MODELS if m != "ridge_glofas")
+    for h in horizons:
+        for pname, (ya, yb) in PERIODS.items():
+            names = no_gf if pname == "larga" else MODELS
+            common = _common_origins(res, h, names)
+            if not common:
+                continue
+            for sname, ms in SUBSETS.items():
+                for name in names:
+                    if (name, h) not in res:
+                        continue
+                    arr = res[(name, h)]
+                    o = arr[:, 0].astype(int)
+                    m = np.isin(o, list(common)) & np.isin(month[o], ms) & (year[o] >= ya) & (year[o] <= yb)
+                    if m.sum() < 20:
+                        continue
+                    y, q = arr[m, 1], arr[m, 2:5]
+                    cal_until = 2009 if pname == "larga" else 2017
+                    delta = conformal_margin(arr, d, 1945 if pname == "larga" else 2010, cal_until)
+                    if pname == "confirmacion" and delta is None:
+                        delta = conformal_margin(arr, d, 1990, 2017)
+                    qc = apply_margin(q, delta)
+                    out.setdefault((sname, pname, h), {})[name] = {
+                        "n": int(m.sum()), "mae": float(np.mean(np.abs(y - q[:, 1]))),
+                        "pinball": float(np.mean(pinball(y, q))), "coverage": float(np.mean((y >= q[:, 0]) & (y <= q[:, 2]))),
+                        "width": float(np.mean(q[:, 2] - q[:, 0])),
+                        "pinball_cal": float(np.mean(pinball(y, qc))), "coverage_cal": float(np.mean((y >= qc[:, 0]) & (y <= qc[:, 2]))),
+                        "width_cal": float(np.mean(qc[:, 2] - qc[:, 0])),
+                    }  # fmt: skip
+    return out
+
+
+def select(summary: dict, horizons: tuple[int, ...]) -> dict[int, dict]:
+    """Modelo por horizonte (nov–ene): la mejor línea base, salvo que un candidato la supere ≥ 2 % en `seleccion`
+    y no la empeore en `confirmacion` (orígenes comunes a todos los modelos)."""
+    sel: dict[int, dict] = {}
+    for h in horizons:
+        s = summary.get(("nov_ene", "seleccion", h))
+        c = summary.get(("nov_ene", "confirmacion", h))
+        if not s:
+            continue
+        best_base = min((m for m in BASELINES if m in s), key=lambda m: s[m]["pinball"])
+        chosen, reason = best_base, "ningún candidato supera a la línea base en la selección"
+        cands = [m for m in CANDIDATES if m in s and s[m]["pinball"] <= (1 - MIN_GAIN) * s[best_base]["pinball"]]
+        if c:
+            cands = [m for m in cands if m in c and best_base in c and c[m]["pinball"] <= c[best_base]["pinball"]]
+        if cands:
+            chosen = min(cands, key=lambda m: s[m]["pinball"])
+            reason = f"supera a {best_base} en selección (≥ 2 %) y no empeora en confirmación"
+        sel[h] = {"model": chosen, "best_baseline": best_base, "reason": reason}
+    return sel

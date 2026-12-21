@@ -21,6 +21,10 @@ Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/
 | `rain/{area_id}.prelim.json` (+ `.prelim.csv`) | `rain-series.schema.json` (mismo contrato; `dataset_version` dice «PRELIMINAR») |
 | `glofas/{point_id}.json` | `glofas-series.schema.json` |
 | `glofas/{point_id}.forecast.json` | `glofas-forecast.schema.json` |
+| `outlook/{station_id}.json` | `outlook.schema.json` |
+| `outlook/{station_id}.evaluation.json` | `outlook-evaluation.schema.json` |
+| `outlook/{station_id}.history.json` | `outlook-history.schema.json` |
+| `outlook/{station_id}.reconstructed.json` | `reconstructed-series.schema.json` |
 | `glofas-fit/{station_id}.json` | `glofas-fit.schema.json` |
 | `upstream/{id}.json` | `upstream-series.schema.json` |
 | `upstream/index.json` | `upstream-index.schema.json` |

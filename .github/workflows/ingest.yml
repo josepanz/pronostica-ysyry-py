@@ -84,6 +84,12 @@ jobs:
       # pronósticos archivados contra lo observado. Las salvaguardas retienen la cifra si algo no cuadra.
       - name: Pronóstico experimental de nivel
         run: python -m pronostica_pipelines forecast run
+      # S16: perspectiva estacional hasta 31-03-2027. Reconstruye la serie extendida, repite el backtest y REENTRENA con
+      # los datos de hoy (≈ 1 min); archiva el pronóstico y lo verifica contra lo observado. Falla suave: si algo
+      # sale mal no frena la ingesta ni borra la perspectiva anterior.
+      - name: Perspectiva estacional (reentrenamiento diario)
+        continue-on-error: true
+        run: python -m pronostica_pipelines forecast outlook
       - name: Catálogo
         run: python -m pronostica_pipelines ingest catalog
       - name: Publicar cambios
