@@ -33,7 +33,20 @@ const server = createServer((req, res) => {
   if (!file.startsWith(site)) { res.writeHead(403).end(); return; }
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
   if (!existsSync(file)) { res.writeHead(404).end('not found'); return; }
-  res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file));
+  const body = readFileSync(file);
+  const type = MIME[extname(file)] ?? 'application/octet-stream';
+  // Soporte de Range como GitHub Pages: geotiff.js lee el DEM por ventanas (206 Partial Content).
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
+  if (m && (m[1] || m[2])) {
+    const size = body.length;
+    let start = m[1] ? Number(m[1]) : size - Number(m[2]);
+    let end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+    if (start < 0) start = 0;
+    if (start >= size || start > end) { res.writeHead(416, { 'content-range': `bytes */${size}` }).end(); return; }
+    res.writeHead(206, { 'content-type': type, 'accept-ranges': 'bytes', 'content-range': `bytes ${start}-${end}/${size}`, 'content-length': end - start + 1 }).end(body.subarray(start, end + 1));
+    return;
+  }
+  res.writeHead(200, { 'content-type': type, 'accept-ranges': 'bytes' }).end(body);
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
@@ -459,6 +472,10 @@ async function e2eRainTechnical(width) {
   const ht = (await hond.textContent().catch(() => '')) ?? '';
   if (!/hondonada|piloto/.test(ht)) fail(`/mapa: estado de hondonada inesperado: ${ht.slice(0, 120)}`);
   answersLog.push(`@${width} ficha /mapa hondonada: ${ht}`);
+  await page.waitForFunction(() => /m s\.n\.m\.|No se pudo leer el DEM/.test(document.querySelector('main')?.textContent ?? ''), null, { timeout: 20000 }).catch(() => {});
+  const mainTxt = (await page.locator('main').textContent()) ?? '';
+  if (/No se pudo leer el DEM/.test(mainTxt)) fail('/mapa: la ficha no pudo leer el DEM (elevación)');
+  else if (!/m s\.n\.m\./.test(mainTxt)) fail('/mapa: la ficha no muestra la elevación DSM');
   // Fuera del área piloto: lo dice y no inventa
   await page.goto(`${origin}${BASE}/mapa/?lat=-22.5&lon=-55.7`, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => { const e = document.querySelector('[data-testid=hondonada-punto]'); return e && !/Consultando/.test(e.textContent ?? ''); }, null, { timeout: 20000 }).catch(() => fail('/mapa fuera del piloto: sin estado de hondonada'));
