@@ -1,0 +1,50 @@
+{
+  "station_id": "dmh-2000086255",
+  "station_name": "Pilar",
+  "quality": "press",
+  "unit": "m",
+  "compiled_on": "2026-12-20",
+  "method": "Búsqueda manual en medios paraguayos (ABC Color, Hoy, La Nación, RDN, Revista Plus y otros). Cada registro es una cifra leída en una página web con su fecha de publicación, la oración citada y la URL. Las páginas se leyeron a través de una herramienta que las resume (modelo intermedio): por eso `quote_verified` indica si la cita se encontró textual en el HTML descargado por este proyecto. `date_inferred` = el texto dice «hoy», «este lunes», etc. y la fecha de la lectura se dedujo de la fecha de publicación.",
+  "records": [
+    {
+      "reading_date": "2026-02-16",
+      "level_m": 2.44,
+      "quote": "En Pilar el nivel del río quedó en 2,44 m",
+      "url": "https://www.abc.com.py/clima/2026/02/16/asi-esta-el-nivel-de-los-rios-en-el-pais/",
+      "published_date": "2026-02-16",
+      "outlet": "ABC Color",
+      "date_inferred": true,
+      "notes": "fuente citada: Dirección de Hidrología (DMH)",
+      "quote_verified": false
+    },
+    {
+      "reading_date": "2026-12-18",
+      "level_m": 7.75,
+      "quote": "Isla Margarita (6,98 metros), Alberdi (8,25 metros) y Pilar (7,75 metros)",
+      "url": "https://revistaplus.com.py/2026/12/18/rio-paraguay-alcanza-los-770-metros-en-asuncion-y-supera-las-10-000-familias-afectadas/",
+      "published_date": "2026-12-18",
+      "outlet": "Revista Plus",
+      "date_inferred": false,
+      "notes": "cita parcial (listado por categoría); informe hidrométrico DMH",
+      "quote_verified": true
+    },
+    {
+      "reading_date": "2026-12-20",
+      "level_m": 8.28,
+      "quote": "Pilar (8,28 m)",
+      "url": "https://www.abc.com.py/nacionales/2026/12/20/crecida-sigue-imparable-estos-son-niveles-del-rio-paraguay-a-lo-largo-del-pais/",
+      "published_date": "2026-12-20",
+      "outlet": "ABC Color",
+      "date_inferred": false,
+      "notes": "cita parcial; fuente citada: DMH",
+      "quote_verified": false
+    }
+  ],
+  "limitations": [
+    "Calidad `press`: cifras de segunda mano (los medios citan a la DMH, la ANNP u otras fuentes) sin control de calidad; no reemplazan ni corrigen la serie DMH.",
+    "Muestreo irregular (no diario): meses sin registros no implican que no hubo datos, sino que no se encontró nota.",
+    "La estación puede ser el «puerto» o la «bahía» y no la regla de la DMH: posible diferencia de cero de escala.",
+    "Registros curados a mano: pueden contener errores de transcripción; `quote_verified` ayuda a detectarlos."
+  ],
+  "verified_on": "2026-12-21"
+}

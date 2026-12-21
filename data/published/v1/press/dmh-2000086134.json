@@ -1,0 +1,94 @@
+{
+  "station_id": "dmh-2000086134",
+  "station_name": "Concepción",
+  "quality": "press",
+  "unit": "m",
+  "compiled_on": "2026-12-20",
+  "method": "Búsqueda manual en medios paraguayos (ABC Color, Hoy, La Nación, RDN, Revista Plus y otros). Cada registro es una cifra leída en una página web con su fecha de publicación, la oración citada y la URL. Las páginas se leyeron a través de una herramienta que las resume (modelo intermedio): por eso `quote_verified` indica si la cita se encontró textual en el HTML descargado por este proyecto. `date_inferred` = el texto dice «hoy», «este lunes», etc. y la fecha de la lectura se dedujo de la fecha de publicación.",
+  "records": [
+    {
+      "reading_date": "2026-02-16",
+      "level_m": 1.68,
+      "quote": "En Concepción el nivel del río llegó a los 1,68 m",
+      "url": "https://www.abc.com.py/clima/2026/02/16/asi-esta-el-nivel-de-los-rios-en-el-pais/",
+      "published_date": "2026-02-16",
+      "outlet": "ABC Color",
+      "date_inferred": true,
+      "notes": "fuente citada: Dirección de Hidrología (DMH)",
+      "quote_verified": false
+    },
+    {
+      "reading_date": "2026-09-13",
+      "level_m": 1.76,
+      "quote": "En Concepción, donde el nivel retrocedió 3 centímetros para ubicarse en 1,76 metros",
+      "url": "https://www.abc.com.py/nacionales/2026/09/13/rio-paraguay-mantiene-descenso-generalizado-en-sus-principales-puertos/",
+      "published_date": "2026-09-13",
+      "outlet": "ABC Color",
+      "date_inferred": true,
+      "notes": null,
+      "quote_verified": false
+    },
+    {
+      "reading_date": "2026-11-23",
+      "level_m": 3.08,
+      "quote": "Concepción lidera los repuntes diarios con un salto de 68 centímetros que lo ubica en 3,08 metros",
+      "url": "https://www.abc.com.py/nacionales/2026/11/23/el-rio-paraguay-sigue-en-ascenso-y-supera-los-dos-metros-en-asuncion/",
+      "published_date": "2026-11-23",
+      "outlet": "ABC Color",
+      "date_inferred": true,
+      "notes": "'este lunes' resuelto con fecha de publicación",
+      "quote_verified": true
+    },
+    {
+      "reading_date": "2026-12-14",
+      "level_m": 7.69,
+      "quote": "En Concepción, el nivel pasó de 7,54 metros el domingo a 7,69 metros el lunes",
+      "url": "https://www.rdn.com.py/2026/12/14/rio-paraguay-se-acerca-a-los-7-metros-en-asuncion",
+      "published_date": "2026-12-14",
+      "outlet": "RDN",
+      "date_inferred": false,
+      "notes": "cita según WebFetch",
+      "quote_verified": true
+    },
+    {
+      "reading_date": "2026-12-15",
+      "level_m": 7.87,
+      "quote": "Concepción se encuentra ostentando el pico más alto, con 7.87 metros",
+      "url": "https://www.lanacion.com.py/negocios/2026/12/15/estiman-que-el-rio-paraguay-rondara-los-8-metros-y-mas-en-asuncion/",
+      "published_date": "2026-12-15",
+      "outlet": "La Nación",
+      "date_inferred": true,
+      "notes": "cita parcial",
+      "quote_verified": true
+    },
+    {
+      "reading_date": "2026-12-18",
+      "level_m": 8.47,
+      "quote": "Vallemí (7,54 metros), Concepción (8,47 metros), Rosario (8,40 metros), Asunción (7,70 metros) y Villeta (7,67 metros)",
+      "url": "https://revistaplus.com.py/2026/12/18/rio-paraguay-alcanza-los-770-metros-en-asuncion-y-supera-las-10-000-familias-afectadas/",
+      "published_date": "2026-12-18",
+      "outlet": "Revista Plus",
+      "date_inferred": false,
+      "notes": "cita parcial (listado por categoría); informe hidrométrico DMH",
+      "quote_verified": true
+    },
+    {
+      "reading_date": "2026-12-20",
+      "level_m": 9.04,
+      "quote": "el nivel más alto de la fecha está en Concepción con 9,04 m",
+      "url": "https://www.abc.com.py/nacionales/2026/12/20/crecida-sigue-imparable-estos-son-niveles-del-rio-paraguay-a-lo-largo-del-pais/",
+      "published_date": "2026-12-20",
+      "outlet": "ABC Color",
+      "date_inferred": false,
+      "notes": "cita parcial; fuente citada: DMH",
+      "quote_verified": true
+    }
+  ],
+  "limitations": [
+    "Calidad `press`: cifras de segunda mano (los medios citan a la DMH, la ANNP u otras fuentes) sin control de calidad; no reemplazan ni corrigen la serie DMH.",
+    "Muestreo irregular (no diario): meses sin registros no implican que no hubo datos, sino que no se encontró nota.",
+    "La estación puede ser el «puerto» o la «bahía» y no la regla de la DMH: posible diferencia de cero de escala.",
+    "Registros curados a mano: pueden contener errores de transcripción; `quote_verified` ayuda a detectarlos."
+  ],
+  "verified_on": "2026-12-21"
+}
