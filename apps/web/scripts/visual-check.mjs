@@ -217,6 +217,39 @@ async function check(path, width, scheme) {
 for (const path of PAGES) for (const width of WIDTHS) await check(path, width, 'light');
 for (const [path, width] of DARK) await check(path, width, 'dark');
 
+// Pronóstico de Open-Meteo SINTÉTICO (solo para esta verificación; no son datos reales): 16 días con un día de lluvia muy fuerte.
+function syntheticRainBody() {
+  const days = Array.from({ length: 16 }, (_, k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }));
+  return {
+    daily_units: { time: 'iso8601', precipitation_sum: 'mm', precipitation_probability_max: '%' },
+    daily: { time: days, precipitation_sum: days.map((_, k) => (k === 2 ? 62 : k === 5 ? 25 : 0.4)), precipitation_probability_max: days.map((_, k) => (k === 2 ? 85 : k === 5 ? 60 : 10)) },
+    hourly: { time: days.flatMap((d) => [`${d}T12:00`, `${d}T13:00`]), precipitation: days.flatMap((_, k) => [k === 2 ? 14 : 0.1, 0.1]) },
+  };
+}
+async function mockRain(page) {
+  await page.route('**/api.open-meteo.com/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(syntheticRainBody()) }));
+}
+// Cuenta píxeles «agua azul» y «rayado ámbar» de la capa WebGL dentro del mapa ciudadano (captura del elemento, decodificada en el navegador).
+async function waterPixels(page, selector) {
+  const buf = await page.locator(selector).first().screenshot();
+  return page.evaluate(async (b64) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${b64}`;
+    await img.decode();
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height).data;
+    let blue = 0, amber = 0, line = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      if (b > 120 && b - r > 80 && b - g > 40) blue++;
+      else if (r > 215 && g > 130 && g < 200 && b < 90) amber++;
+      else if (r < 30 && g < 35 && b < 40) line++;
+    }
+    return { blue, amber, line, total: img.width * img.height };
+  }, buf.toString('base64'));
+}
+
 // Flujo e2e de «¿Me llega el agua?»: coordenadas genéricas del centro de Asunción por URL (no son una vivienda real).
 const CIUDADANO = { lat: -25.28, lon: -57.63 };
 const answersLog = [];
@@ -226,6 +259,7 @@ async function e2eCiudadano(width, scheme = 'light') {
   const errors = [];
   watch(page, errors, `e2e @${width}${scheme === 'dark' ? ' dark' : ''}`);
   const fail = (m) => failures.push(`E2E ciudadano @${width}: ${m}`);
+  await mockRain(page);
   await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
   const resp = page.getByTestId('respuesta');
   await resp.waitFor({ timeout: 20000 });
@@ -245,13 +279,79 @@ async function e2eCiudadano(width, scheme = 'light') {
     await page.screenshot({ path: join(shots, `ciudadano-${shot}-${width}.png`), fullPage: true });
   }
   // Más allá de 14 días
-  await page.locator('#fecha').fill(await page.evaluate(() => { const d = new Date(Date.now() + 40 * 86400000); return d.toISOString().slice(0, 10); }));
+  await page.locator('#rango-hasta').fill(await page.evaluate(() => { const d = new Date(Date.now() + 40 * 86400000); return d.toISOString().slice(0, 10); }));
   await page.waitForTimeout(600);
   const txt = (await resp.textContent()) ?? '';
   if (!txt.includes('Perspectiva, muy incierta') || !/no oficial/i.test(txt)) fail('a +40 días no muestra la perspectiva rotulada como muy incierta / no oficial');
   if (!/peor caso razonable/.test(txt)) fail('a +40 días falta la frase con el peor caso razonable');
   if ((await page.locator('.answer .answer-title').first().textContent())?.includes('perspectiva') !== true) fail('el título de la respuesta no aclara que es perspectiva');
   await page.screenshot({ path: join(shots, `ciudadano-mas-alla-${width}.png`) });
+  // S20 — el mapa muestra AGUA (azul) y no una banda amarilla: con la fecha de hoy y con el fin de la perspectiva
+  const mapSel = '.citizen-map';
+  await page.getByRole('button', { name: 'Hoy', exact: true }).click();
+  await page.waitForTimeout(1500);
+  const wHoy = await waterPixels(page, mapSel);
+  answersLog.push(`@${width} agua azul hoy: ${wHoy.blue} px (ámbar ${wHoy.amber}, línea ${wHoy.line})`);
+  if (wHoy.blue < 1500) fail(`el mapa de hoy casi no muestra agua azul (${wHoy.blue} px)`);
+  if (wHoy.amber < 200) fail(`el rayado ámbar «podría llegar» no se ve por defecto (${wHoy.amber} px)`);
+  const fin = page.getByRole('button', { name: /^Fin de (marzo|febrero|enero)/ }).last();
+  if ((await fin.count()) > 0) {
+    await fin.click();
+    await page.waitForTimeout(1500);
+    const wFin = await waterPixels(page, mapSel);
+    answersLog.push(`@${width} agua azul al fin de la perspectiva: ${wFin.blue} px`);
+    if (wFin.blue < 1500) fail(`al fin de la perspectiva el mapa casi no muestra agua azul (${wFin.blue} px)`);
+    if (await fin.getAttribute('aria-pressed') !== 'true') fail('el botón «Fin de …» no queda marcado');
+    // El interruptor oculta el rayado ámbar
+    await page.getByLabel(/peor caso razonable \(rayado ámbar\)/).uncheck();
+    await page.waitForTimeout(1200);
+    const wAmb = await waterPixels(page, mapSel);
+    if (wAmb.amber > 50) fail(`con el peor caso oculto sigue el rayado ámbar (${wAmb.amber} px)`);
+    await page.getByLabel(/peor caso razonable \(rayado ámbar\)/).check();
+  } else fail('no hay botón «Fin de …» (¿perspectiva publicada?)');
+  // S20 — rango «desde / hasta»: el calendario marca (o no) el atajo y ▶ recorre SOLO ese rango, con fecha en el enlace
+  await page.getByRole('button', { name: 'En 1 semana', exact: true }).click();
+  if ((await page.getByRole('button', { name: 'En 1 semana', exact: true }).getAttribute('aria-pressed')) !== 'true') fail('«En 1 semana» no queda marcado');
+  const isoPlus = (n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+  await page.locator('#rango-hasta').fill(await isoPlus(8));
+  if ((await page.locator('[data-testid=rango-fechas] button[aria-pressed=true]').count()) !== 0) fail('con «hasta» = hoy + 8 no debería haber atajo marcado');
+  await page.locator('#rango-hasta').fill(await isoPlus(3));
+  if ((await page.getByRole('button', { name: 'En 3 días', exact: true }).getAttribute('aria-pressed')) !== 'true') fail('al elegir hoy + 3 en el calendario no se marcó «En 3 días»');
+  const d1 = await isoPlus(1); const d5 = await isoPlus(5);
+  await page.locator('#rango-desde').fill(d1);
+  await page.locator('#rango-hasta').fill(d5);
+  if ((await page.locator('[data-testid=rango-fechas] button[aria-pressed=true]').count()) !== 0) fail('con «desde» ≠ hoy ningún atajo debe quedar marcado');
+  await page.getByRole('button', { name: /Ver día por día/ }).click();
+  const seen = new Set();
+  for (let i = 0; i < 14; i++) {
+    const f = new URLSearchParams(await page.evaluate(() => window.location.search)).get('fecha');
+    if (f) seen.add(f);
+    const lbl = (await page.getByTestId('fecha-mostrada').textContent()) ?? '';
+    if (/paso 5 de 5/.test(lbl)) break;
+    await page.waitForTimeout(500);
+  }
+  const qs = new URLSearchParams(await page.evaluate(() => window.location.search));
+  if (qs.get('desde') !== d1 || qs.get('hasta') !== d5) fail(`el enlace no lleva el rango (${qs.get('desde')} → ${qs.get('hasta')}, esperaba ${d1} → ${d5})`);
+  for (const f of seen) if (f < d1 || f > d5) fail(`▶ salió del rango: ${f} no está entre ${d1} y ${d5}`);
+  if (seen.size < 2) fail(`▶ no avanzó por los días del rango (vio ${[...seen].join(', ') || 'ninguno'})`);
+  if (!/paso 5 de 5/.test((await page.getByTestId('fecha-mostrada').textContent()) ?? '')) fail('▶ no llegó al último día del rango');
+  answersLog.push(`@${width} ▶ ${d1} → ${d5}: fechas vistas ${[...seen].sort().join(', ')}`);
+  // Un enlace compartido reproduce el rango
+  const shared = await page.evaluate(() => window.location.href);
+  await page.goto(shared, { waitUntil: 'networkidle' });
+  if ((await page.locator('#rango-desde').inputValue()) !== d1 || (await page.locator('#rango-hasta').inputValue()) !== d5) fail('el enlace compartido no reproduce el rango');
+  // Lluvia por lugar (Open-Meteo sintético) y selector de ubicación único
+  await page.getByTestId('lluvia-lugar').waitFor({ timeout: 15000 }).catch(() => fail('sin bloque de lluvia por lugar'));
+  const rainTxt = (await page.getByTestId('lluvia-lugar').textContent().catch(() => '')) ?? '';
+  if (!/probabilidad/.test(rainTxt) || !/Open-Meteo/.test(rainTxt)) fail(`bloque de lluvia sin probabilidad/atribución: ${rainTxt.slice(0, 120)}`);
+  if ((await page.getByTestId('location-picker').count()) < 1) fail('sin LocationPicker');
+  await page.locator('#loc').fill('https://www.google.com/maps/place/X/@-25.30,-57.60,17z');
+  await page.getByRole('button', { name: 'Buscar', exact: true }).click();
+  await page.waitForTimeout(800);
+  if (!/lat=-25\.30000&lon=-57\.60000/.test(await page.evaluate(() => window.location.search))) fail('pegar un enlace de Google Maps no movió el punto (URL)');
+  await page.locator('#loc').fill('https://maps.app.goo.gl/AbCdEf123');
+  await page.getByRole('button', { name: 'Buscar', exact: true }).click();
+  if (!(await page.getByText(/enlace corto/).count())) fail('el enlace corto no explica qué hacer');
   // Evidencia satelital de apoyo (S15): una frase en español sobre la última pasada, con la cautela del radar
   await page.locator('.sar-evidence p').first().waitFor({ timeout: 20000 }).catch(() => fail('sin evidencia satelital (.sar-evidence)'));
   const sarText = (await page.locator('.sar-evidence').first().textContent().catch(() => '')) ?? '';
@@ -308,6 +408,28 @@ async function e2eSar(path, width) {
   await ctx.close();
 }
 for (const w of [390, 1440]) for (const p of ['/mapa/', '/escenarios/']) await e2eSar(p, w);
+// S20 — el mismo selector de ubicación en /mapa/ y /escenarios/: enlace de Google Maps → mismo parámetro ?lat=&lon=
+async function e2eLocationPicker(path, width) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  await mockRain(page);
+  const fail = (m) => failures.push(`LocationPicker ${path} @${width}: ${m}`);
+  await page.goto(`${origin}${BASE}${path}`, { waitUntil: 'networkidle' });
+  const picker = page.getByTestId('location-picker').first();
+  await picker.waitFor({ timeout: 20000 }).catch(() => fail('no aparece el selector de ubicación'));
+  if ((await picker.getByRole('button', { name: /Usar mi ubicación/ }).count()) !== 1) fail('falta «Usar mi ubicación»');
+  const input = picker.locator('input[type=text]').first();
+  await input.fill('-25.2867, -57.647');
+  await picker.getByRole('button', { name: 'Buscar', exact: true }).click();
+  await page.waitForTimeout(1500);
+  if (!/lat=-25\.28670&lon=-57\.64700/.test(await page.evaluate(() => window.location.search))) fail('las coordenadas no quedaron en la URL (?lat=&lon=)');
+  await input.fill('https://maps.app.goo.gl/AbCdEf123');
+  await picker.getByRole('button', { name: 'Buscar', exact: true }).click();
+  if (!(await page.getByText(/enlace corto/).count())) fail('el enlace corto no explica qué hacer');
+  if ((await picker.getByRole('button', { name: /Copiar enlace de este punto/ }).count()) !== 1) fail('falta «Copiar enlace de este punto»');
+  await ctx.close();
+}
+for (const p of ['/mapa/', '/escenarios/']) for (const w of [390, 1440]) await e2eLocationPicker(p, w);
 await e2eCiudadano(390);
 await e2eCiudadano(1440);
 await e2eCiudadano(390, 'dark');

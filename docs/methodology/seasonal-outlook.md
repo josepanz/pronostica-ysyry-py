@@ -85,3 +85,38 @@ Mediana y banda 10–90 % publicadas (ver `outlook/dmh-2000086218.json`): **31-0
 - Diferencias de datum entre estaciones (Ladário y Porto Murtinho usan su cero ANA; solo entran como rasgos).
 - La banda no es una probabilidad garantizada; cobertura reportada arriba.
 - Solo Asunción (estación DMH con serie larga vía Pilcomayo). Para otras estaciones DMH no hay proxy equivalente: no se publican perspectivas (pendiente: relación con Asunción).
+
+## S20 — lluvia de la cuenca alta como rasgo candidato (evaluado, NO integrado)
+
+**Pregunta:** ¿mejora la perspectiva incorporar la lluvia areal de la cuenca alta del río Paraguay (Pantanal, aguas arriba de Ladário)?
+
+**Rasgo.** CHIRPS v3.0 *mensual* (`monthly/global/tifs/chirps-v3.0.AAAA.MM.tif`, 1981-01 → 2026-11, 551 meses, lectura por ventana HTTP-range), media simple de las
+celdas de 0,05° dentro de un **bbox documentado y aproximado** lon −59,5…−54,5, lat −19,0…−14,0 (la Bacia do Alto Paraguai/Pantanal ocupa ~14–23° S y 55–60° O según
+Embrapa/ANA; se corta a la latitud de Ladário ≈ 19° S). **No es un polígono hidrográfico** (no se usó HydroBASINS) e incluye algo de terreno fuera de la cuenca.
+Rasgos por origen (solo meses completos anteriores al mes del origen, porque el producto final llega ~2 semanas tarde): `rain1` (último mes) y `rain3` (suma de 3 meses).
+Se probó mensual y no diario porque el diario 1981–hoy son ~16 000 archivos; el mensual son 551.
+
+**Protocolo.** El mismo backtest rolling-origin (bloques de 5 años, orígenes cada 3 días, entrenamiento solo con objetivos anteriores al bloque), orígenes de nov–ene comunes a los
+cinco modelos comparados: `ridge_loc`, `ridge_loc_rain`, `ridge_up`, `ridge_up_rain`, `clim_change`. Los modelos con lluvia entrenan solo desde 1981 (sin lluvia no hay rasgo), los otros desde 1945:
+parte de la diferencia puede deberse al período de entrenamiento. Comando: `python -m pronostica_pipelines analyze outlook-rain --out docs/methodology/outlook-rain-backtest.json`.
+
+**Resultados** (pérdida pinball media en m — menor es mejor — / cobertura p10–p90, objetivo 0,80; n = orígenes comunes):
+
+| Periodo | h (días) | n | ridge_up | ridge_up + lluvia | ridge_loc | ridge_loc + lluvia |
+|---|---|---|---|---|---|---|
+| selección 2010–17 | 30 | 207 | 0,331 | **0,319** | 0,325 | 0,336 |
+| selección | 60 | 208 | 0,414 | **0,392** | 0,403 | 0,417 |
+| selección | 90 | 208 | 0,409 | 0,409 | **0,392** | 0,407 |
+| selección | 100 | 208 | **0,404** | 0,409 | **0,386** | 0,403 |
+| confirmación 2018–26 | 30 | 256 | **0,254** | **0,254** | 0,269 | 0,277 |
+| confirmación | 60 | 256 | 0,367 | **0,354** | 0,372 | 0,387 |
+| confirmación | 90 | 256 | 0,406 | **0,396** | 0,425 | **0,413** |
+| confirmación | 100 | 256 | 0,409 | **0,396** | 0,423 | **0,398** |
+
+(En confirmación `ridge_up` y `ridge_up_rain` son los mejores en 30–60 d; ver el JSON completo con MAE y cobertura.)
+
+**Decisión: no se incorpora al pronóstico diario.** La lluvia mejora `ridge_up` a 30–60 días (−3,6 % y −5,3 % en selección; −3,5 % a 60 días en confirmación), no lo mejora a 90 días
+en selección y lo empeora a 100 (+1,2 %); con `ridge_loc` empeora en selección en los cuatro horizontes. El mejor modelo de selección a 90–100 días sigue siendo `ridge_loc` sin lluvia.
+Con ~200 orígenes de 8 temporadas muy autocorrelacionados (en la práctica, 8 años), las diferencias de 2–5 % no son distinguibles del azar; y la regla del proyecto exige que un candidato supere ≥ 2 % en selección
+y no empeore en confirmación frente a la mejor alternativa. El código (`outlook/rainfeat.py`, modelos `ridge_*_rain` en `models.py`) queda como análisis reproducible: **no entra en `MODELS` ni en `forecast outlook`**.
+Se reevaluará cuando haya más temporadas. No se agrega pronóstico de lluvia estacional: no hay uno gratuito, documentado y evaluable con histórico comparable.

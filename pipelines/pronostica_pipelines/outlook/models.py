@@ -44,6 +44,8 @@ class Data:
     lad: np.ndarray  # Ladário (cero de escala ANA)
     pm: np.ndarray  # Porto Murtinho (cero de escala ANA)
     lq: np.ndarray | None = None  # ln del caudal GloFAS de Asunción (reanálisis, luego archivo operativo); NaN antes de 1997
+    rain1: np.ndarray | None = None  # lluvia areal (mm) del último mes completo, cuenca alta del río Paraguay (CHIRPS v3; S20)
+    rain3: np.ndarray | None = None  # ídem, suma de los últimos 3 meses completos
 
     @property
     def n(self) -> int:
@@ -72,6 +74,8 @@ def features(d: Data, o: np.ndarray) -> dict[str, np.ndarray]:
         "lad_lvl": d.lad[o], "lad_d30": _d(d.lad, o, 30), "lad_d90": _d(d.lad, o, 90),
         "lq": d.lq[o] if d.lq is not None else np.full(len(o), np.nan),
         "pm_lvl": d.pm[o], "pm_d10": _d(d.pm, o, 10), "pm_d30": _d(d.pm, o, 30),
+        "rain1": d.rain1[o] if d.rain1 is not None else np.full(len(o), np.nan),
+        "rain3": d.rain3[o] if d.rain3 is not None else np.full(len(o), np.nan),
     }  # fmt: skip
 
 
@@ -79,6 +83,9 @@ FEATS = {
     "loc": ("lvl", "d7", "d30", "d90"),
     "up": ("lvl", "d7", "d30", "d90", "lad_lvl", "lad_d30", "lad_d90", "pm_lvl", "pm_d10", "pm_d30"),
     "gf": ("lvl", "d7", "d30", "d90", "lq"),
+    # S20 (experimental, solo en el análisis `analyze outlook-rain`; no entra en MODELS ni en el pronóstico diario)
+    "loc_rain": ("lvl", "d7", "d30", "d90", "rain1", "rain3"),
+    "up_rain": ("lvl", "d7", "d30", "d90", "lad_lvl", "lad_d30", "lad_d90", "pm_lvl", "pm_d10", "pm_d30", "rain1", "rain3"),
 }
 
 
@@ -179,7 +186,10 @@ def predict_models(
                 rows = idx[R[keep, best[keep]]]
                 res[k] = lvl_te[k] + _wq(y_all[rows])
         out["analog"] = res
-    for name, key in (("ridge_loc", "loc"), ("ridge_up", "up"), ("ridge_glofas", "gf")):
+    for name, key in (
+        ("ridge_loc", "loc"), ("ridge_up", "up"), ("ridge_glofas", "gf"),
+        ("ridge_loc_rain", "loc_rain"), ("ridge_up_rain", "up_rain"),
+    ):  # fmt: skip
         if name not in models:
             continue
         names = FEATS[key]

@@ -4,11 +4,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { DemManifest, ScenarioManifest } from '@/lib/contracts';
 import type { LatLon } from '@/lib/location/parse';
 import { areaAt, SCENARIO_NOTICE, UNOFFICIAL_NOTICE, waterBand } from '@/lib/scenarios/model';
+import { appendLocation, parseLocationQuery } from '@/lib/location/url';
+import { mapWaterParams, noWaterParams } from '@/lib/scenarios/waterParams';
 import { loadRasterField } from '@/lib/scenarios/rasterLoad';
 import { todayInAsuncion } from '@/lib/scenarios/trend';
 import { parseScenarioQuery, serializeScenarioQuery, type ScenarioState } from '@/lib/scenarios/url';
 import { useScenarioData, type ScenarioData } from '@/lib/scenarios/useScenarioData';
 import type { RasterField, TextureMode, WaterParams } from '@/lib/scenarios/waterLayer';
+import { LocationPicker } from './LocationPicker';
 import { PointScenario } from './PointScenario';
 import { SarLayerPanel } from './SarLayerPanel';
 import { SarSection } from './SarSection';
@@ -46,7 +49,8 @@ function Loaded({ data }: { data: ScenarioData }) {
   const [loadProblem, setProblem] = useState<string | null>(null);
   const problem = dem ? loadProblem : 'Falta el manifest del DEM: no se puede dibujar el escenario.';
   const [texMode, setTexMode] = useState<TextureMode | null>(null);
-  const [point, setPoint] = useState<LatLon | null>(null);
+  const [point, setPoint] = useState<LatLon | null>(() => parseLocationQuery(window.location.search));
+  const [flyKey, setFlyKey] = useState(0);
   const [t, setT] = useState(1);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
@@ -62,8 +66,10 @@ function Loaded({ data }: { data: ScenarioData }) {
 
   // Estado en la URL para compartir el escenario.
   useEffect(() => {
-    window.history.replaceState(null, '', `${window.location.pathname}?${serializeScenarioQuery(state)}`);
-  }, [state]);
+    const q = new URLSearchParams(serializeScenarioQuery(state));
+    appendLocation(q, point);
+    window.history.replaceState(null, '', `${window.location.pathname}?${q.toString()}`);
+  }, [state, point]);
 
   const patch = useCallback((p: Partial<ScenarioState>) => setState((s) => ({ ...s, ...p })), []);
 
@@ -85,29 +91,22 @@ function Loaded({ data }: { data: ScenarioData }) {
   const defaultH = Math.round((gauge.zero_msnm + (last?.value ?? 8)) * 4) / 4;
   const hTarget = Math.min(range.max_m, Math.max(range.min_m, state.h ?? defaultH));
   const u = gauge.vertical_uncertainty_m;
-  const slopes = { min: gauge.slope_cm_per_km.min / 100, max: gauge.slope_cm_per_km.max / 100 };
   const riverLevel = manifest.seeds.elevation_m.p50 - gauge.zero_msnm; // nivel de escala equivalente al cauce en el DSM
 
-  /** Parámetros del shader en el instante t∈[0,1] de la animación (t=1: estado final elegido). */
+  /** Parámetros del shader en el instante t∈[0,1] de la animación (t=1: estado final elegido). Azul = nivel central; ámbar/línea opcionales. */
+  const todayLevel = last?.value ?? null;
   const paramsAt = useCallback(
     (tt: number): Partial<WaterParams> => {
       if (state.mode === 'cota') {
         const h = range.min_m + tt * (hTarget - range.min_m);
-        return { low0: h, high0: h, slopeMin: 0, slopeMax: 0, portLat: gauge.port.lat, depth: true };
+        return { central0: h, sMid: 0, worst0: h, slopeMin: 0, slopeMax: 0, today0: -1e4, showWorst: false, showToday: false, portLat: gauge.port.lat, depth: true };
       }
-      if (!estimate.ok) return { low0: -1e4, high0: -1e4, slopeMin: 0, slopeMax: 0 };
+      if (!estimate.ok) return noWaterParams();
       const at = (x: number) => riverLevel + tt * (x - riverLevel);
-      return {
-        low0: gauge.zero_msnm + at(estimate.level.low) - u * tt,
-        high0: gauge.zero_msnm + at(estimate.level.high) + u * tt,
-        slopeMin: slopes.min * tt,
-        slopeMax: slopes.max * tt,
-        portLat: gauge.port.lat,
-        depth: false,
-      };
+      const g = { ...gauge, vertical_uncertainty_m: u * tt, slope_cm_per_km: { min: gauge.slope_cm_per_km.min * tt, max: gauge.slope_cm_per_km.max * tt } };
+      return mapWaterParams(g, { central: at(estimate.level.central), low: at(estimate.level.low), high: at(estimate.level.high) }, { showWorst: state.showWorst, showToday: state.showToday, todayLevel });
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [state.mode, hTarget, estimate, range.min_m, riverLevel, gauge, u],
+    [state.mode, state.showWorst, state.showToday, hTarget, estimate, range.min_m, riverLevel, gauge, u, todayLevel],
   );
   const paramsAtRef = useRef(paramsAt);
   useEffect(() => {
@@ -163,11 +162,11 @@ function Loaded({ data }: { data: ScenarioData }) {
 
   // Valores en vivo
   const live = paramsAt(t);
-  const liveLow = live.low0 ?? 0;
-  const liveHigh = live.high0 ?? 0;
-  const areaLow = areaAt(manifest.aggregates, liveLow);
-  const areaHigh = areaAt(manifest.aggregates, liveHigh);
-  const liveLevel = state.mode === 'cota' ? liveLow : estimate.ok ? gauge.zero_msnm + riverLevel + t * (estimate.level.central - riverLevel) : null;
+  const liveCentral = live.central0 ?? 0;
+  const liveWorst = live.worst0 ?? 0;
+  const areaLow = areaAt(manifest.aggregates, liveCentral);
+  const areaHigh = areaAt(manifest.aggregates, liveWorst);
+  const liveLevel = state.mode === 'cota' ? liveCentral : estimate.ok ? gauge.zero_msnm + riverLevel + t * (estimate.level.central - riverLevel) : null;
 
   const bandAtPort = estimate.ok && state.mode === 'escala' ? waterBand(gauge, estimate.level, gauge.port.lat) : null;
   const params = serializeScenarioQuery(state);
@@ -203,7 +202,7 @@ function Loaded({ data }: { data: ScenarioData }) {
       nivel_escala: estimate.ok && state.mode === 'escala' ? { ...estimate.level, source: state.source, date: state.date ?? today, label: estimate.label } : null,
       cota_agua_en_puerto_msnm: bandAtPort,
       supuestos: { cero_escala_msnm: gauge.zero_msnm, incertidumbre_vertical_m: u, pendiente_cm_por_km: gauge.slope_cm_per_km, distancia: gauge.distance_assumption },
-      area_conectada_km2: { baja: areaLow, alta: areaHigh },
+      area_conectada_km2: { nivel_mas_probable: areaLow, peor_caso_razonable: areaHigh },
     };
     download(new Blob([JSON.stringify(doc, null, 2)], { type: 'application/json' }), 'escenario-hipotetico.json');
   };
@@ -237,7 +236,7 @@ function Loaded({ data }: { data: ScenarioData }) {
   };
 
   const showChart = state.source === 'tendencia' || state.source === 'dmh' || state.source === 'ultimo';
-  const marker = state.mode === 'cota' ? { low: liveLow, high: liveLow } : { low: liveLow, high: liveHigh };
+  const marker = state.mode === 'cota' ? { low: liveCentral, high: liveCentral } : { low: liveCentral, high: liveWorst };
 
   return (
     <div className="explorer scen">
@@ -245,6 +244,17 @@ function Loaded({ data }: { data: ScenarioData }) {
         <div className="notice-strong" role="note">
           <strong>Escenario hipotético, no un pronóstico.</strong> {SCENARIO_NOTICE}
         </div>
+        <LocationPicker
+          heading="Tu lugar (opcional)"
+          idPrefix="esc-loc"
+          point={point}
+          getReference={() => ({ lat: -25.28, lon: -57.63 })}
+          onSelect={(p) => {
+            setPoint(p);
+            setFlyKey((k) => k + 1);
+          }}
+          mapHint="También podés hacer clic en el mapa o arrastrar el punto."
+        />
         <fieldset className="modes">
           <legend>Qué querés simular</legend>
           <label>
@@ -296,15 +306,15 @@ function Loaded({ data }: { data: ScenarioData }) {
             <dd>{liveLevel !== null ? `${f2(liveLevel)} m s.n.m.` : '—'}</dd>
             {state.mode === 'escala' && bandAtPort && (
               <>
-                <dt>Banda con incertidumbre (puerto)</dt>
-                <dd>{f2(bandAtPort.low)}–{f2(bandAtPort.high)} m s.n.m. (±{u} m datum+DEM, más pendiente 0–{gauge.slope_cm_per_km.max} cm/km al norte)</dd>
+                <dt>Peor caso razonable (puerto)</dt>
+                <dd>{f2(bandAtPort.high)} m s.n.m. (nivel alto + {u} m de incertidumbre de datum y DEM, más pendiente 0–{gauge.slope_cm_per_km.max} cm/km al norte). El azul usa solo el nivel central, sin sumar esa incertidumbre.</dd>
               </>
             )}
-            <dt>{state.mode === 'cota' ? 'Área conectada al río' : 'Área «seguro conectado»'}</dt>
+            <dt>{state.mode === 'cota' ? 'Área conectada al río' : 'Área con agua (nivel más probable, azul)'}</dt>
             <dd>{areaLow === null ? 'fuera del rango calculado' : `${Math.round(areaLow)} km²`}</dd>
             {state.mode === 'escala' && (
               <>
-                <dt>Área adicional «posible»</dt>
+                <dt>Área adicional en el peor caso razonable</dt>
                 <dd>{areaLow === null || areaHigh === null ? '—' : `${Math.round(areaHigh - areaLow)} km²`} (sin pendiente)</dd>
               </>
             )}
@@ -336,9 +346,16 @@ function Loaded({ data }: { data: ScenarioData }) {
             }}
             onTextureMode={setTexMode}
             onPick={setPoint}
+            focus={point && flyKey > 0 ? { lat: point.lat, lon: point.lon, n: flyKey } : null}
             onError={setProblem}
           />
-          <Legend mode={state.mode} />
+          {state.mode === 'escala' && (
+            <div className="map-toggles">
+              <label className="worst-toggle"><input type="checkbox" checked={state.showToday} onChange={(e) => patch({ showToday: e.target.checked })} /> Línea oscura: hasta dónde llega el agua hoy</label>
+              <label className="worst-toggle"><input type="checkbox" checked={state.showWorst} onChange={(e) => patch({ showWorst: e.target.checked })} /> Mostrar también hasta dónde podría llegar en el peor caso razonable (rayado ámbar)</label>
+            </div>
+          )}
+          <Legend mode={state.mode} showToday={state.showToday} showWorst={state.showWorst} />
           {texMode === 'rgba8' && <p className="help">Texturas float no disponibles en este navegador: se usa la codificación RGBA8 (misma precisión práctica).</p>}
           <p className="help">Hacé clic en el mapa para ver la cota a la que ese punto queda conectado al río. Mapa base © OpenStreetMap contributors (OpenFreeMap); relieve Copernicus GLO-30.</p>
           <p className="help">Vista 3D del terreno: no incluida. La capa de agua se dibuja plana sobre el mapa y no se adapta al relieve en 3D; no se usan teselas comerciales.</p>
@@ -386,14 +403,15 @@ function Loaded({ data }: { data: ScenarioData }) {
   );
 }
 
-function Legend({ mode }: { mode: 'cota' | 'escala' }) {
+function Legend({ mode, showToday, showWorst }: { mode: 'cota' | 'escala'; showToday: boolean; showWorst: boolean }) {
   return (
     <div className="legend scen-legend" aria-label="Leyenda del escenario">
       {mode === 'escala' ? (
         <>
-          <span><i className="sw sw-safe" /> Seguro conectado (sólido azul)</span>
-          <span><i className="sw sw-poss" /> Posible, zona de incertidumbre (rayado ámbar)</span>
-          <span><i className="sw sw-none" /> No conectado según el relieve (sin color)</span>
+          <span><i className="sw sw-safe" /> Azul: agua con el nivel más probable de la fecha</span>
+          {showToday && <span><i className="sw sw-today" /> Línea oscura: hasta dónde llega el agua hoy</span>}
+          {showWorst && <span><i className="sw sw-poss" /> Rayado ámbar: podría llegar (peor caso razonable)</span>}
+          <span><i className="sw sw-none" /> Sin color: no conectado según el relieve</span>
         </>
       ) : (
         <>

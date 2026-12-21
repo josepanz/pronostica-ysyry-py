@@ -7,10 +7,10 @@
 import type { Outlook, ScenarioGauge, ScenarioPreset, TrendBandRow, TrendError } from '../contracts';
 import { OUTLOOK_NOTICE, outlookEnd, outlookLevelOn, outlookSentence, usableOutlook, type OutlookMode } from '../outlook/shared';
 import { estimateLevel } from '../scenarios/estimate';
-import { classifyConnect, connectMargin, waterBand, type LevelEstimate, type WaterBand } from '../scenarios/model';
+import { connectMargin, waterBand, type LevelEstimate, type WaterBand } from '../scenarios/model';
 import { MAX_HORIZON_DAYS, addDays, diffDays, trendProjection, type Obs } from '../scenarios/trend';
 
-/** Para el «verde» el terreno debe quedar al menos esto (m) por encima de la zona «posible». */
+/** Para el «verde» el terreno debe quedar al menos esto (m) por encima del peor caso razonable. */
 export const SAFETY_MARGIN_M = 1.0;
 
 export type Tone = 'safe' | 'near' | 'likely' | 'unknown';
@@ -19,18 +19,18 @@ export type Tone = 'safe' | 'near' | 'likely' | 'unknown';
 export const OUTLOOK_EXTRA_MARGIN_M = 0.5;
 
 export const TONE_TITLE: Record<Tone, string> = {
-  safe: 'No le llegaría el agua del río',
-  near: 'Podría llegar cerca. Estate atento y preparate',
-  likely: 'Es probable que le llegue el agua del río',
+  safe: 'No le llegaría el agua del río, ni en el peor caso razonable',
+  near: 'Con lo más probable no llega, pero queda cerca. Estate atento y preparate',
+  likely: 'Con lo más probable, el agua del río sí le llega',
   unknown: 'Sin datos suficientes',
 };
 
 /** Título de la respuesta; para la perspectiva se aclara que es muy incierta. */
 export function toneTitleFor(tone: Tone, perspective: boolean): string {
   if (!perspective || tone === 'unknown') return TONE_TITLE[tone];
-  if (tone === 'safe') return 'Según la perspectiva, probablemente no le llegaría (muy incierto)';
-  if (tone === 'near') return 'Según la perspectiva, podría llegar cerca (muy incierto). Estate atento';
-  return 'Según la perspectiva, es probable que le llegue (muy incierto)';
+  if (tone === 'safe') return 'Según la perspectiva, no le llegaría ni en el peor caso razonable (muy incierto)';
+  if (tone === 'near') return 'Según la perspectiva, con lo más probable no llega pero queda cerca (muy incierto). Estate atento';
+  return 'Según la perspectiva, con lo más probable sí le llega (muy incierto)';
 }
 
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -222,17 +222,38 @@ export function worstCaseRiver(i: RiverInput): RiverForDate {
 
 /* ---------- Respuesta por lugar ---------- */
 
-export type PlaceTerrain = { status: 'ok'; connectLevel: number } | { status: 'outside' } | { status: 'nodata' } | { status: 'error'; message: string };
+export type PlaceTerrain =
+  | { status: 'ok'; connectLevel: number; /** Altura del DSM en el punto (m s.n.m.), si se pudo leer. */ elevation?: number | null }
+  | { status: 'outside' }
+  | { status: 'nodata' }
+  | { status: 'error'; message: string };
 
 export type PlaceAnswer =
-  | { tone: 'safe' | 'near' | 'likely'; band: WaterBand; marginCentral: number; marginMin: number; marginMax: number }
+  | {
+      tone: 'safe' | 'near' | 'likely';
+      band: WaterBand;
+      marginCentral: number;
+      marginMin: number;
+      marginMax: number;
+      /** ¿El agua del nivel más probable llega al lugar? (la misma cota que pinta el mapa en azul) */
+      reachesCentral: boolean;
+      /** ¿Llega en el peor caso razonable? (la misma cota del rayado ámbar) */
+      reachesWorst: boolean;
+      /** Altura del agua sobre el relieve del DSM en el punto, si llega (m); si no hay altura de DSM, mínimo conocido. */
+      depthCentralM: number | null;
+      depthWorstM: number | null;
+    }
   | { tone: 'unknown'; why: 'outside' | 'nodata' | 'river' | 'error'; detail: string };
 
-/** Clasificación en lenguaje simple (verde/amarillo/rojo) a partir del relieve y la banda del agua. */
+/**
+ * Regla 🟢🟡🔴 (única, usada por texto, color de marcador y tira de días):
+ * 🔴 `likely`: el agua del nivel MÁS PROBABLE llega (conexión ≤ cota central) — es lo que pinta el mapa en azul.
+ * 🟡 `near`:   con lo más probable no llega, pero sí en el peor caso razonable (conexión ≤ cota alta + incertidumbre),
+ *              o el margen sobre ese peor caso es menor que `SAFETY_MARGIN_M`.
+ * 🟢 `safe`:   el terreno queda más de `SAFETY_MARGIN_M` por encima del peor caso razonable.
+ */
 export function classifyPlain(connectLevel: number, band: WaterBand): 'safe' | 'near' | 'likely' {
-  const c = classifyConnect(connectLevel, band);
-  if (c === 'connected') return 'likely';
-  if (c === 'possible') return 'near';
+  if (connectLevel <= band.central) return 'likely';
   return connectLevel > band.high + SAFETY_MARGIN_M ? 'safe' : 'near';
 }
 
@@ -244,9 +265,45 @@ export function answerForPlace(gauge: ScenarioGauge, river: RiverForDate, terrai
   const band = waterBand(gauge, river.level, lat);
   const m = connectMargin(terrain.connectLevel, band);
   let tone = classifyPlain(terrain.connectLevel, band);
-  // Perspectiva (> 14 días): conservadora. El verde exige un margen extra sobre el borde alto de la banda.
+  // Perspectiva (> 14 días): conservadora. El verde exige un margen extra sobre el peor caso razonable.
   if (river.source === 'perspectiva' && tone === 'safe' && terrain.connectLevel <= band.high + SAFETY_MARGIN_M + OUTLOOK_EXTRA_MARGIN_M) tone = 'near';
-  return { tone, band, marginCentral: m.central, marginMin: m.min, marginMax: m.max };
+  const ground = terrain.elevation ?? terrain.connectLevel;
+  const reachesCentral = terrain.connectLevel <= band.central;
+  const reachesWorst = terrain.connectLevel <= band.high;
+  return {
+    tone,
+    band,
+    marginCentral: m.central,
+    marginMin: m.min,
+    marginMax: m.max,
+    reachesCentral,
+    reachesWorst,
+    depthCentralM: reachesCentral ? Math.max(0, band.central - ground) : null,
+    depthWorstM: reachesWorst ? Math.max(0, band.high - ground) : null,
+  };
+}
+
+/** «unos 40 cm» / «unos 1,3 m» / «menos de 10 cm». El DSM incluye edificios y árboles: se redondea a propósito. */
+export function depthText(m: number): string {
+  if (m < 0.05) return 'menos de 10 cm';
+  if (m < 1) return `unos ${Math.max(10, Math.round((m * 100) / 10) * 10)} cm`;
+  return `unos ${meters(Math.round(m * 10) / 10, 1)} m`;
+}
+
+/** Primera línea de la tarjeta: respuesta sí/no para el caso MÁS PROBABLE. */
+export function centralVerdict(a: PlaceAnswer, perspective: boolean): string {
+  if (a.tone === 'unknown') return a.why === 'outside' ? 'Fuera del área que podemos calcular' : 'Sin datos suficientes';
+  const pre = perspective ? 'Según la perspectiva (muy incierta), con' : 'Con';
+  if (a.reachesCentral) return `${pre} lo más probable, el agua SÍ llega a este lugar, ${depthText(a.depthCentralM ?? 0)}`;
+  return `${pre} lo más probable, el agua NO llega a este lugar`;
+}
+
+/** Segunda línea, aparte: el peor caso razonable. */
+export function worstVerdict(a: PlaceAnswer): string {
+  if (a.tone === 'unknown') return '';
+  if (a.reachesWorst) return `En el peor caso razonable: SÍ llega, ${depthText(a.depthWorstM ?? 0)}.`;
+  if (a.tone === 'near') return `En el peor caso razonable no llega, pero queda cerca (menos de ${meters(SAFETY_MARGIN_M, 0)} m de margen).`;
+  return 'En el peor caso razonable tampoco llega.';
 }
 
 /* ---------- Referencias históricas ---------- */

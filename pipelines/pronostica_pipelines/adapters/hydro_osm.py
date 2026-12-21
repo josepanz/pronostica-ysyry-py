@@ -16,6 +16,7 @@ SOURCE_ID = "osm-hydro"
 LICENSE = "ODbL 1.0 (Open Database License)"
 ATTRIBUTION = "© OpenStreetMap contributors (ODbL)"
 PILOT_LAYER_ID = "osm-pilot"
+DRAINAGE_LAYER_ID = "osm-pilot-drainage"
 COUNTRY_LAYER_ID = "osm-py-rivers"
 PILOT_SIMPLIFY_M = 5.0
 COUNTRY_SIMPLIFY_M = 150.0
@@ -34,6 +35,18 @@ def pilot_query(bbox: list[float]) -> str:
         f'  way["waterway"~"^({"|".join(WATERWAYS)})$"]({b});\n'
         f'  way["natural"="water"]({b});\n'
         f'  relation["natural"="water"]({b});\n'
+        ");\nout geom tags;"
+    )
+
+
+def drainage_query(bbox: list[float]) -> str:
+    """Solo contexto pluvial: drenes, zanjas y alcantarillas (tunnel=culvert) del piloto."""
+    w, s, e, n = bbox[0], bbox[1], bbox[2], bbox[3]
+    b = f"{s},{w},{n},{e}"
+    return (
+        "[out:json][timeout:300];\n(\n"
+        f'  way["waterway"~"^(drain|ditch)$"]({b});\n'
+        f'  way["tunnel"="culvert"]({b});\n'
         ");\nout geom tags;"
     )
 
@@ -163,7 +176,10 @@ def osm_to_features(data: dict[str, Any], tol_m: float) -> tuple[list[dict], dic
                 skipped["sin_geometria"] += 1
                 continue
             ww = tags.get("waterway")
-            if ww in WATERWAYS:
+            if tags.get("tunnel") == "culvert" and ww in (*WATERWAYS, "culvert", None):
+                geom = {"type": "LineString", "coordinates": _round(simplify(c, tol_m))}
+                feats.append({"type": "Feature", "properties": props(el, "culvert"), "geometry": geom})
+            elif ww in WATERWAYS:
                 geom = {"type": "LineString", "coordinates": _round(simplify(c, tol_m))}
                 feats.append({"type": "Feature", "properties": props(el, ww), "geometry": geom})
             elif tags.get("natural") == "water":
@@ -268,6 +284,11 @@ COMMON_LIMITATIONS = [
 PILOT_LIMITATIONS = [
     "Incluye waterway=river|stream|canal|drain|ditch y natural=water (espejos de agua); los polígonos de agua se miden por su borde.",
     "Los canales y drenajes urbanos suelen estar muy incompletos en OSM.",
+    *COMMON_LIMITATIONS,
+]
+DRAINAGE_LIMITATIONS = [
+    "Solo contexto: waterway=drain|ditch y tunnel=culvert de OpenStreetMap en el área piloto. NO es la red pluvial oficial (municipalidades, ESSAP, MOPC), que no es pública: la capacidad de desagüe NO está modelada.",
+    "Los drenajes y alcantarillas urbanos están muy incompletos en OSM: que no aparezca un desagüe no significa que no exista, y que aparezca no significa que funcione.",
     *COMMON_LIMITATIONS,
 ]
 COUNTRY_LIMITATIONS = [

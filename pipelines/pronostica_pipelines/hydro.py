@@ -79,6 +79,13 @@ def ingest_hydro_osm(
             h.PILOT_LIMITATIONS,
         ),
         (
+            h.DRAINAGE_LAYER_ID,
+            h.drainage_query(pilot_bbox()),
+            h.PILOT_SIMPLIFY_M,
+            h.PILOT_MAX_BYTES,
+            h.DRAINAGE_LIMITATIONS,
+        ),
+        (
             h.COUNTRY_LAYER_ID,
             h.country_query(),
             h.COUNTRY_SIMPLIFY_M,
@@ -117,7 +124,7 @@ def ingest_hydro_osm(
             limit=limit,
             limitations=lims,
             now=started,
-            coverage_bbox=pilot_bbox() if layer_id == h.PILOT_LAYER_ID else None,
+            coverage_bbox=pilot_bbox() if layer_id in (h.PILOT_LAYER_ID, h.DRAINAGE_LAYER_ID) else None,
         )
         record_run(
             paths,

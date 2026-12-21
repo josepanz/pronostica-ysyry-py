@@ -5,7 +5,7 @@ export interface LatLon {
   lon: number;
 }
 
-export type ParsedKind = 'decimal' | 'dms' | 'google-maps' | 'plus-code' | 'plus-code-short';
+export type ParsedKind = 'decimal' | 'dms' | 'google-maps' | 'osm' | 'apple-maps' | 'geo-uri' | 'plus-code' | 'plus-code-short';
 
 export type ParseErrorCode =
   | 'out_of_range'
@@ -128,45 +128,137 @@ function parseDms(input: string): ParseOutcome | null {
   return { status: 'coords', kind: 'dms', lat, lon, notes: isInParaguayBox(lat, lon) ? [] : ['El punto queda fuera de Paraguay.'] };
 }
 
-const SHORT_HOSTS = ['goo.gl', 'maps.app.goo.gl', 'g.co'];
+/** Enlaces cortos: llevan a otra URL y resolverlos exige pedirle la página a Google/OSM/Apple, algo que una página estática no puede hacer (CORS). */
+const SHORT_HOSTS = ['goo.gl', 'maps.app.goo.gl', 'g.co', 'app.goo.gl'];
 
-function parseGoogleUrl(input: string): ParseOutcome | null {
-  if (!/^https?:\/\//i.test(input) && !/^(www\.)?(google\.[a-z.]+\/maps|goo\.gl|maps\.app\.goo\.gl)/i.test(input)) {
-    return null;
+export const SHORT_LINK_MESSAGE =
+  'Ese es un enlace corto (como maps.app.goo.gl o goo.gl): no se pueden resolver desde esta página (el navegador no deja abrirlos). Abrilo en tu navegador, copiá la dirección larga de la barra (la que contiene «@» y números) y pegala acá, o pegá las coordenadas.';
+
+function isShortLink(host: string, path: string): boolean {
+  if (host === 'osm.org') return path.startsWith('/go/');
+  if (host === 'maps.apple') return path.startsWith('/p/');
+  return SHORT_HOSTS.includes(host);
+}
+
+const isGoogleHost = (h: string) => /(^|\.)google\.[a-z.]+$/.test(h);
+const isOsmHost = (h: string) => h === 'openstreetmap.org' || h.endsWith('.openstreetmap.org') || h === 'osm.org';
+const isAppleHost = (h: string) => h === 'maps.apple.com' || h === 'maps.apple';
+
+const PAIR = String.raw`(${NUM})\s*,\s*\+?(${NUM})`;
+
+function firstPair(text: string, res: RegExp[]): [number, number] | null {
+  for (const re of res) {
+    const m = re.exec(text);
+    if (m) return [Number(m[1]), Number(m[2])];
   }
+  return null;
+}
+
+function parseMapUrl(input: string): ParseOutcome | null {
+  const looksUrl = /^https?:\/\//i.test(input) || /^(www\.)?(google\.[a-z.]+\/maps|maps\.google\.|goo\.gl|maps\.app\.goo\.gl|openstreetmap\.org|osm\.org|maps\.apple)/i.test(input);
+  if (!looksUrl) return null;
   let url: URL;
   try {
     url = new URL(/^https?:\/\//i.test(input) ? input : `https://${input}`);
   } catch {
     return { status: 'error', code: 'unrecognized_url', message: 'No pude interpretar ese enlace.' };
   }
-  const host = url.hostname.toLowerCase();
-  if (SHORT_HOSTS.includes(host)) {
-    return {
-      status: 'error',
-      code: 'short_link',
-      message:
-        'Los enlaces cortos de Google Maps (goo.gl, maps.app.goo.gl) no se pueden resolver desde acá: hacerlo requeriría contactar a Google. Abrí el enlace en tu navegador y pegá la dirección larga (la que contiene "@lat,lon"), o copiá las coordenadas.',
-    };
+  const host = url.hostname.toLowerCase().replace(/^www\./, '');
+  if (isShortLink(host, url.pathname)) return { status: 'error', code: 'short_link', message: SHORT_LINK_MESSAGE };
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(url.href.replace(/%2C/gi, ','));
+  } catch {
+    decoded = url.href;
   }
-  if (!/(^|\.)google\.[a-z.]+$/.test(host)) {
-    return { status: 'error', code: 'unrecognized_url', message: 'Solo reconozco enlaces de Google Maps.' };
+  const q = url.searchParams;
+
+  if (isGoogleHost(host)) {
+    const hit = firstPair(decoded, [
+      new RegExp(`!3d(${NUM})!4d(${NUM})`),
+      new RegExp(`@(${NUM}),(${NUM})`),
+      new RegExp(`[?&](?:q|ll|query|center|destination|daddr|saddr|sll|viewpoint)=(?:loc:)?\\s*${PAIR}`),
+      new RegExp(`/maps/(?:place|search|dir)/(?:[^/@]*/)*?${PAIR}(?:[/?&@]|$)`),
+    ]);
+    if (hit) return coords('google-maps', hit[0], hit[1]);
+    return { status: 'error', code: 'unrecognized_url', message: 'El enlace de Google Maps no contiene coordenadas que pueda leer sin consultar a Google. Pegá las coordenadas o un enlace que tenga «@» y números.' };
   }
-  const decoded = decodeURIComponent(url.href.replace(/%2C/gi, ','));
-  const patterns: RegExp[] = [
-    new RegExp(`!3d(${NUM})!4d(${NUM})`),
-    new RegExp(`@(${NUM}),(${NUM})`),
-    new RegExp(`[?&](?:q|ll|query|center|destination)=\\s*(${NUM})\\s*,\\s*(${NUM})`),
-  ];
-  for (const re of patterns) {
-    const m = re.exec(decoded);
-    if (m) return coords('google-maps', Number(m[1]), Number(m[2]));
+
+  if (isOsmHost(host)) {
+    const mlat = q.get('mlat');
+    const mlon = q.get('mlon');
+    if (mlat !== null && mlon !== null && Number.isFinite(Number(mlat)) && Number.isFinite(Number(mlon))) return coords('osm', Number(mlat), Number(mlon));
+    const m = new RegExp(`map=\\d+(?:\\.\\d+)?/(${NUM})/(${NUM})`).exec(decoded);
+    if (m) return coords('osm', Number(m[1]), Number(m[2]));
+    const route = firstPair(decoded, [new RegExp(`[?&](?:lat|y)=(${NUM}).*?[?&](?:lon|lng|x)=(${NUM})`)]);
+    if (route) return coords('osm', route[0], route[1]);
+    return { status: 'error', code: 'unrecognized_url', message: 'El enlace de OpenStreetMap no trae coordenadas (busco «#map=zoom/lat/lon» o «mlat/mlon»). Pegá las coordenadas.' };
   }
-  return {
-    status: 'error',
-    code: 'unrecognized_url',
-    message: 'El enlace de Google Maps no contiene coordenadas que pueda leer sin consultar a Google.',
+
+  if (isAppleHost(host)) {
+    for (const key of ['ll', 'coordinate', 'sll', 'q', 'daddr']) {
+      const v = q.get(key);
+      const m = v ? new RegExp(`^\\s*${PAIR}\\s*$`).exec(v) : null;
+      if (m) return coords('apple-maps', Number(m[1]), Number(m[2]));
+    }
+    return { status: 'error', code: 'unrecognized_url', message: 'El enlace de Apple Maps no trae coordenadas (busco «ll=», «coordinate=» o «q=» con números). Pegá las coordenadas.' };
+  }
+
+  return { status: 'error', code: 'unrecognized_url', message: 'Solo reconozco enlaces de Google Maps, OpenStreetMap y Apple Maps.' };
+}
+
+/** `geo:-25.28,-57.63` (URI que comparten las apps de Android). */
+function parseGeoUri(input: string): ParseOutcome | null {
+  const m = new RegExp(`^geo:\\s*(${NUM})\\s*,\\s*(${NUM})(?:[,;?].*)?$`, 'i').exec(input);
+  return m ? coords('geo-uri', Number(m[1]), Number(m[2])) : null;
+}
+
+/** «lat: -25.28, lon: -57.63», «latitud -25.28 longitud -57.63», «-25.28°, -57.63°», «(-25.28, -57.63)». */
+function parseLabelledDecimal(input: string): ParseOutcome | null {
+  const cleaned = input.replace(/[()[\]]/g, ' ').replace(/[°º˚]/g, ' ').trim();
+  const lab = new RegExp(String.raw`^(?:lat(?:itud)?|latitude)\s*[:=]?\s*(-?\d+(?:[.,]\d+)?)\s*[,;]?\s*(?:lon(?:g|gitud|gitude)?|lng)\s*[:=]?\s*(-?\d+(?:[.,]\d+)?)$`, 'i').exec(cleaned);
+  if (lab) return coords('decimal', Number((lab[1] ?? '').replace(',', '.')), Number((lab[2] ?? '').replace(',', '.')));
+  if (cleaned !== input.trim() || /[()[\]]/.test(input)) {
+    const plain = parseDecimal(cleaned.replace(/\s+/g, ' '));
+    if (plain) return plain;
+  }
+  return null;
+}
+
+/**
+ * Hemisferios en cualquier posición, con o sin símbolos: «25 17 12 S, 57 38 49 W», «S 25° 17.2' W 57° 38.8'»,
+ * «25.28 S 57.63 W», «S25.28 W57.63». Grados-minutos-segundos o grados-minutos decimales.
+ */
+function parseHemisphereCoords(input: string): ParseOutcome | null {
+  const text = input.replace(/[º˚]/g, '°').replace(/[′’‘´]/g, "'").replace(/[″”“]/g, '"').replace(/''/g, '"');
+  const letters = [...text.matchAll(/(?<![A-Za-zÀ-ÿ])([NSEWOnsewo])(?![A-Za-zÀ-ÿ])/g)];
+  if (letters.length !== 2) return null;
+  const [l1, l2] = letters as [RegExpMatchArray, RegExpMatchArray];
+  const prefix = (l1.index ?? 0) < (text.search(/\d/) === -1 ? Infinity : text.search(/\d/));
+  const segs: { hemi: string; nums: number[] }[] = [];
+  const numsIn = (t: string) => [...t.matchAll(/\d+(?:[.,]\d+)?/g)].map((x) => Number((x[0] ?? '').replace(',', '.')));
+  if (prefix) {
+    segs.push({ hemi: (l1[1] ?? '').toUpperCase(), nums: numsIn(text.slice((l1.index ?? 0) + 1, l2.index ?? 0)) });
+    segs.push({ hemi: (l2[1] ?? '').toUpperCase(), nums: numsIn(text.slice((l2.index ?? 0) + 1)) });
+  } else {
+    segs.push({ hemi: (l1[1] ?? '').toUpperCase(), nums: numsIn(text.slice(0, l1.index ?? 0)) });
+    segs.push({ hemi: (l2[1] ?? '').toUpperCase(), nums: numsIn(text.slice((l1.index ?? 0) + 1, l2.index ?? 0)) });
+  }
+  if (segs.some((g) => g.nums.length < 1 || g.nums.length > 3)) return null;
+  const conv = (g: { hemi: string; nums: number[] }) => {
+    const [d = 0, mi = 0, se = 0] = g.nums;
+    if (mi >= 60 || se >= 60) return null;
+    const sign = g.hemi === 'S' || g.hemi === 'W' || g.hemi === 'O' ? -1 : 1;
+    return { value: sign * (d + mi / 60 + se / 3600), axis: g.hemi === 'N' || g.hemi === 'S' ? ('lat' as const) : ('lon' as const) };
   };
+  const a = conv(segs[0] as { hemi: string; nums: number[] });
+  const b = conv(segs[1] as { hemi: string; nums: number[] });
+  if (!a || !b) return { status: 'error', code: 'invalid_dms', message: 'En grados-minutos-segundos, los minutos y segundos deben ser menores a 60.' };
+  if (a.axis === b.axis) return { status: 'error', code: 'invalid_dms', message: 'Hace falta un hemisferio de latitud (N/S) y uno de longitud (E/O/W).' };
+  const lat = a.axis === 'lat' ? a.value : b.value;
+  const lon = a.axis === 'lon' ? a.value : b.value;
+  if (Math.abs(lat) > 90 || Math.abs(lon) > 180) return { status: 'error', code: 'out_of_range', message: 'Coordenadas fuera de rango: la latitud va hasta 90° y la longitud hasta 180°.' };
+  return { status: 'coords', kind: 'dms', lat, lon, notes: isInParaguayBox(lat, lon) ? [] : ['El punto queda fuera de Paraguay.'] };
 }
 
 const olc = new OpenLocationCode();
@@ -212,9 +304,12 @@ export function parseLocationInput(raw: string, reference?: LatLon): ParseOutcom
   if (input === '') return { status: 'error', code: 'empty', message: 'Escribí una ubicación.' };
 
   return (
-    parseGoogleUrl(input) ??
+    parseGeoUri(input) ??
+    parseMapUrl(input) ??
     parseDms(input) ??
+    parseHemisphereCoords(input) ??
     parseDecimal(input) ??
+    parseLabelledDecimal(input) ??
     parsePlusCode(input, reference) ?? { status: 'search', query: input }
   );
 }

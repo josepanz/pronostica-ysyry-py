@@ -64,7 +64,7 @@ def main(argv: list[str] | None = None) -> int:
         help="sentinel1: máximo de pasadas nuevas a procesar (las más recientes primero)",
     )
     ing.add_argument("--workers", type=int, default=4, help="sentinel1: lecturas en paralelo")
-    ing.add_argument("--layer", action="append", help="hydro-osm: solo esta capa (osm-pilot | osm-py-rivers)")
+    ing.add_argument("--layer", action="append", help="hydro-osm: solo esta capa (osm-pilot | osm-pilot-drainage | osm-py-rivers)")
     db = sub.add_parser("db", help="base de datos Postgres/Supabase")
     db.add_argument("action", choices=["sync"])
     ev = sub.add_parser("evaluate", help="evaluación retrospectiva (no publica pronósticos)")
@@ -75,11 +75,26 @@ def main(argv: list[str] | None = None) -> int:
     fc.add_argument("--station", help="solo esta estación")
     sc = sub.add_parser("scenarios", help="escenarios hipotéticos de screening topográfico (manual)")
     sc.add_argument("action", choices=["build"])
+    pl = sub.add_parser("pluvial", help="hondonadas y acumulación de flujo sobre el DSM (manual)")
+    pl.add_argument("action", choices=["build"])
     an = sub.add_parser("analyze", help="análisis manuales reproducibles (no publican datos)")
-    an.add_argument("target", choices=["chirps-sensitivity"])
+    an.add_argument("target", choices=["chirps-sensitivity", "outlook-rain"])
     an.add_argument("--area", help="área de lluvia (por defecto, la primera de rain_areas.yml)")
     an.add_argument("--out", help="escribe el resultado completo en este JSON")
     args = ap.parse_args(argv)
+    if args.cmd == "analyze" and args.target == "outlook-rain":
+        import json
+
+        from .outlook.rainfeat import run_analysis
+
+        res = run_analysis(Paths())
+        text = json.dumps(res, ensure_ascii=False, indent=2)
+        if args.out:
+            from pathlib import Path
+
+            Path(args.out).write_text(text + "\n", encoding="utf-8")
+        print(text)
+        return 0
     if args.cmd == "analyze":
         import json
 
@@ -92,6 +107,12 @@ def main(argv: list[str] | None = None) -> int:
 
             Path(args.out).write_text(text + "\n", encoding="utf-8")
         print(text)
+        return 0
+    if args.cmd == "pluvial":
+        from .pluvial.build import build as pluvial_build
+
+        pm = pluvial_build(Paths())
+        print(f"pluvial build: {pm['file']['path']} {pm['file']['bytes']} bytes, {pm['stats']}")
         return 0
     if args.cmd == "scenarios":
         from .scenarios.build import build
@@ -185,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
                 f"hydro-osm {m['layer_id']}: {m['feature_count']} features, {f['bytes']} bytes, "
                 f"sha256={f['sha256'][:12]}"
             )
-        if len(ms) < (len(args.layer) if args.layer else 2):
+        if len(ms) < (len(args.layer) if args.layer else 3):
             print("hydro-osm: alguna capa falló (ver ingestion/runs.json)", file=sys.stderr)
     if t == "chirps":  # manual: no forma parte de `all` (cron diario); incremental
         from .chirps import ingest_chirps
