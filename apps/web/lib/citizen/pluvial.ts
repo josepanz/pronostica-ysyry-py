@@ -6,6 +6,7 @@
 import { fromArrayBuffer } from 'geotiff';
 import type { PluvialManifest } from '../contracts';
 import { dataUrl } from '../config';
+import { pondingCellOf } from '../pluvial/raster';
 import { classifyRainDay, type PlaceRainDay, type RainLevel } from './rain';
 
 export type PondingClass = 0 | 1 | 2;
@@ -40,10 +41,9 @@ async function open(path: string) {
 
 /** Lee la clase de hondonada en el lugar y su entorno inmediato. */
 export async function pondingAt(m: PluvialManifest, lat: number, lon: number): Promise<PondingResult> {
-  const [w, s, e, n] = m.bbox;
-  if (lon < w || lon > e || lat < s || lat > n) return { status: 'outside' };
-  const col = Math.min(m.width - 1, Math.floor(((lon - w) / (e - w)) * m.width));
-  const row = Math.min(m.height - 1, Math.floor(((n - lat) / (n - s)) * m.height));
+  const cell = pondingCellOf(m, lat, lon);
+  if (!cell) return { status: 'outside' };
+  const { col, row } = cell;
   try {
     const image = await open(m.file.path);
     const x0 = Math.max(0, col - WINDOW_RADIUS);

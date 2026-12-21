@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { EvaluationView, type StationEvaluation } from '@/components/EvaluationView';
 import { Disclaimer } from '@/components/Notices';
 import { dataUrl } from '@/lib/config';
+import { RainContextSection } from '@/components/RainContextSection';
 import { OutlookSection } from '@/components/OutlookSection';
 import { ForecastBlock } from '@/components/ForecastBlock';
 import { forecastArchive, serverData } from '@/lib/data/server';
@@ -42,6 +43,7 @@ export default async function Pronostico() {
       <h1>Pronóstico</h1>
       <Disclaimer />
       <OutlookSection outlook={ol.status === 'ok' ? ol.data : null} history={olHist.status === 'ok' ? olHist.data : null} recon={recon.status === 'ok' ? recon.data : null} stationName="Asunción" />
+      <RainContextSection />
       <h2>Pronóstico experimental por estación</h2>
       <p className="lead">
         Cada día, para las estaciones con modelo evaluado, calculamos el nivel esperado a 1 a 7 días. Si alguna salvaguarda falla

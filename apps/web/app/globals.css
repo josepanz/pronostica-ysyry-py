@@ -20,6 +20,8 @@
   --color-brand-ink: #ffffff;
   --color-aqua: #0a7580;         /* turquesa (texto/íconos sobre superficie) */
   --color-aqua-bright: #2cc6d2;  /* turquesa decorativo (no texto) */
+  --color-ponding-shallow: #e58fb8; /* hondonada somera (capa de lluvia) */
+  --color-ponding-deep: #a3125f;    /* hondonada profunda */
   --color-accent: #b3390a;       /* tierra/naranja: lo destacado */
   --color-accent-strong: #8f2d07;
   --color-accent-ink: #ffffff;
@@ -86,6 +88,8 @@
     --color-brand-ink: #06202b;
     --color-aqua: #5cc8d6;
     --color-aqua-bright: #2cc6d2;
+    --color-ponding-shallow: #f2a7cb;
+    --color-ponding-deep: #ff5fa8;
     --color-accent: #ff9a62;
     --color-accent-strong: #ffb084;
     --color-accent-ink: #2b1204;
@@ -519,3 +523,11 @@ fieldset.modes label { font-weight: 500; display: flex; gap: .5rem; align-items:
 .rain-list li.rain-heavy { border-left-color: var(--color-warn); font-weight: 700; }
 .rain-list li.rain-very-heavy { border-left-color: var(--color-bad); font-weight: 800; }
 .pluvial-box { border: 2px solid var(--color-warn); border-radius: var(--radius); padding: .6rem 1rem; background: var(--color-notice-bg); color: var(--color-notice-ink); margin: .6rem 0; }
+
+/* Lluvia en las pantallas técnicas y capa de hondonadas (S21) */
+.rain-bars li.rain-day-heavy .rain-bar-track { border-color: var(--color-warn); box-shadow: 0 0 0 1px var(--color-warn); }
+.rain-outlook .rain-bars { overflow-x: auto; }
+.rain-outlook .rain-bars li { min-width: 2.6rem; }
+.ponding-legend .sw { width: 18px; height: 18px; display: inline-block; border: 1px solid var(--color-line-strong); flex: none; }
+.sw-pond-shallow { background: color-mix(in srgb, var(--color-ponding-shallow) 60%, transparent); }
+.sw-pond-deep { background: color-mix(in srgb, var(--color-ponding-deep) 80%, transparent); }

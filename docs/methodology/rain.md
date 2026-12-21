@@ -119,3 +119,12 @@ valores recientes pueden cambiar de forma apreciable; la web ya los rotula como 
   con umbrales de lluvia fuerte generales y no oficiales. Detalle y fuentes en `docs/methodology/pluvial.md`.
 - **Resumen en el aviso de Telegram**: una consulta diaria a Open-Meteo para el centro de Gran Asunción; avisa solo con ≥ 20 mm/día o ≥ 7,6 mm/h y ≥ 50 % de probabilidad.
 - **Cuenca alta (CHIRPS v3 mensual)**: ver `docs/methodology/seasonal-outlook.md` (análisis `analyze outlook-rain`).
+
+## S21 — lluvia en las pantallas técnicas
+- Mismo servicio, umbrales y frases que la vista ciudadana (`lib/citizen/rain.ts` es la única definición; `lib/rain/summary.ts` resume totales y días de lluvia fuerte; `lib/rain/useRainForecast.ts` hace la consulta, con una sola
+  petición por lugar y sesión).
+- **Ficha del punto de `/mapa`**: 16 días (mm diarios, probabilidad, días de lluvia fuerte marcados) y estado de hondonada. **Estaciones** (`/estaciones/[id]`): 7 días en la ubicación de la estación cuando la fuente publicó
+  coordenadas; sin ubicación se muestra una nota y nada más. **`/pronostico`**: contexto de lluvia de Gran Asunción (mismo punto que el aviso de Telegram, −25,28 / −57,63), 16 días.
+- En `/pronostico` se aclara que la lluvia local **no es una variable** del pronóstico del nivel (ni de la perspectiva) y se resume sin recalcular el análisis de la cuenca alta (CHIRPS v3 mensual, evaluado y **no integrado**:
+  cifras en `docs/methodology/outlook-rain-backtest.json`, explicación en `seasonal-outlook.md`).
+- Si Open-Meteo falla (sin red, HTTP ≠ 200, formato inesperado) el bloque lo dice y no muestra valores de reemplazo; la atribución CC BY 4.0 se muestra siempre.

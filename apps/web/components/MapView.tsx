@@ -9,6 +9,7 @@ import { configureMapLibreWorker } from '@/lib/maplibreWorker';
 import type { LatLon } from '@/lib/location/parse';
 import { PRECISION_LABEL } from '@/lib/labels';
 import { countWithoutLocation } from '@/lib/stations';
+import { PondingLayerPanel } from './PondingLayerPanel';
 import { SarLayerPanel } from './SarLayerPanel';
 
 interface Props {
@@ -17,8 +18,6 @@ interface Props {
   hydro: { pilot: HydroManifest | null; country: HydroManifest | null };
   point: LatLon | null;
   flyTo: { lat: number; lon: number; n: number } | null;
-  /** Drenes, zanjas y alcantarillas de OSM (solo contexto; no es la red pluvial oficial). */
-  drainage: HydroManifest | null;
   onCenterChange: (c: LatLon) => void;
   onPick: (p: LatLon) => void;
 }
@@ -26,7 +25,7 @@ interface Props {
 const DEM_SRC = 'dem-bbox';
 const HYDRO_COLOR = '#1d6fb8';
 
-export default function MapView({ stations, manifest, hydro, drainage, point, flyTo, onCenterChange, onPick }: Props) {
+export default function MapView({ stations, manifest, hydro, point, flyTo, onCenterChange, onPick }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const loaded = useRef(false);
@@ -39,8 +38,6 @@ export default function MapView({ stations, manifest, hydro, drainage, point, fl
   const withoutLocation = countWithoutLocation(stations);
   const [showDem, setShowDem] = useState(true);
   const [showHydro, setShowHydro] = useState(false);
-  const [showDrain, setShowDrain] = useState(false);
-  const drainAdded = useRef(false);
   const [hydroState, setHydroState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const hydroAdded = useRef(false);
   const [error, setError] = useState<string | null>(null);
@@ -211,27 +208,6 @@ export default function MapView({ stations, manifest, hydro, drainage, point, fl
     };
   }, [showHydro, ready, hydro]);
 
-  // Drenes y alcantarillas (OSM): contexto del anegamiento por lluvia
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !ready) return;
-    if (drainAdded.current) {
-      if (map.getLayer('drain-line')) map.setLayoutProperty('drain-line', 'visibility', showDrain ? 'visible' : 'none');
-      return;
-    }
-    if (!showDrain || !drainage) return;
-    let alive = true;
-    void loadHydroCollection(drainage).then((fc) => {
-      if (!alive || drainAdded.current) return;
-      map.addSource('drain', { type: 'geojson', data: fc as never });
-      map.addLayer({ id: 'drain-line', type: 'line', source: 'drain', minzoom: 10, paint: { 'line-color': '#7a2e8e', 'line-width': ['match', ['get', 'kind'], 'culvert', 2.5, 1.2], 'line-dasharray': [2, 1.5] } });
-      drainAdded.current = true;
-    }).catch(() => undefined);
-    return () => {
-      alive = false;
-    };
-  }, [showDrain, ready, drainage]);
-
   return (
     <>
       <div className="map-tools">
@@ -243,14 +219,11 @@ export default function MapView({ stations, manifest, hydro, drainage, point, fl
           <input type="checkbox" checked={showHydro} onChange={(e) => setShowHydro(e.target.checked)} disabled={!hydro.country} /> Cursos de agua (OSM)
         </label>
         {!hydro.country && <span className="help">Capa hidrográfica no publicada todavía.</span>}
-        <label>
-          <input type="checkbox" checked={showDrain} onChange={(e) => setShowDrain(e.target.checked)} disabled={!drainage} /> Drenes y alcantarillas (OSM, solo contexto)
-        </label>
-        {showDrain && <span className="help" role="note">Aviso: la red pluvial oficial (municipalidad, ESSAP, MOPC) no es pública. Estos trazos de OpenStreetMap están muy incompletos y la capacidad de desagüe NO está modelada. {drainage?.attribution}</span>}
         {hydroState === 'loading' && <span className="help" role="status">Cargando cursos de agua…</span>}
         {hydroState === 'error' && <span className="help" role="alert">No se pudo cargar la capa de cursos de agua.</span>}
       </div>
       <SarLayerPanel map={mapObj} ready={ready} idPrefix="mapa" />
+      <PondingLayerPanel map={mapObj} ready={ready} idPrefix="mapa" />
       {error && <div className="msg msg-error" role="alert">{error}</div>}
       <div ref={box} className="map" aria-label="Mapa interactivo" />
       <div className="legend" aria-label="Leyenda">

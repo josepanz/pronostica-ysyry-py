@@ -13,6 +13,7 @@ import { useScenarioData, type ScenarioData } from '@/lib/scenarios/useScenarioD
 import type { RasterField, TextureMode, WaterParams } from '@/lib/scenarios/waterLayer';
 import { LocationPicker } from './LocationPicker';
 import { PointScenario } from './PointScenario';
+import { PondingLayerPanel } from './PondingLayerPanel';
 import { SarLayerPanel } from './SarLayerPanel';
 import { SarSection } from './SarSection';
 import { ProjectionControls, useEstimate } from './ProjectionControls';
@@ -335,6 +336,7 @@ function Loaded({ data }: { data: ScenarioData }) {
         {problem && <div className="msg msg-error" role="alert">{problem}</div>}
         <div className="map-wrap">
           <SarLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" />
+          <PondingLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" />
           <ScenarioMap
             field={field}
             forceTexture={forceTex}
