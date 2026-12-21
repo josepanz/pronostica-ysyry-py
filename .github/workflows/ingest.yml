@@ -109,3 +109,10 @@ jobs:
           else
             python -m pronostica_pipelines db sync
           fi
+      - name: Supabase keep-alive (lectura REST pública, evita la pausa del plan Free)
+        if: always()
+        continue-on-error: true
+        run: |
+          curl -fsS -o /dev/null -w "supabase REST %{http_code}\n" \
+            -H "apikey: sb_publishable_U_wIAEqJVoLvxueI-GVX0g_MaILOGe5" \
+            "https://ibhbmoyoxkiepzmtvqwz.supabase.co/rest/v1/station_latest?select=station_id&limit=1"
