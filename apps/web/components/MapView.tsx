@@ -117,8 +117,13 @@ export default function MapView({ stations, manifest, hydro, point, flyTo, onCen
       const el = document.createElement('div');
       el.className = 'marker marker-point';
       el.setAttribute('role', 'img');
-      el.setAttribute('aria-label', 'Punto consultado');
-      pointMarker.current = new maplibregl.Marker({ element: el }).setLngLat([point.lon, point.lat]).addTo(map);
+      el.setAttribute('aria-label', 'Punto consultado (podés arrastrarlo)');
+      const mk = new maplibregl.Marker({ element: el, draggable: true }).setLngLat([point.lon, point.lat]).addTo(map);
+      mk.on('dragend', () => {
+        const ll = mk.getLngLat();
+        cbs.current.onPick({ lat: ll.lat, lon: ll.lng });
+      });
+      pointMarker.current = mk;
     }
   }, [point, ready]);
 

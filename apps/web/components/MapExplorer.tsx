@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DemManifest, HydroManifest, Station } from '@/lib/contracts';
 import { clientData } from '@/lib/data/client';
 import type { LatLon } from '@/lib/location/parse';
-import { LocationInput } from './LocationInput';
+import { appendLocation, parseLocationQuery } from '@/lib/location/url';
+import { LocationPicker } from './LocationPicker';
 import { PointPanel } from './PointPanel';
 
 const MapView = dynamic(() => import('./MapView'), {
@@ -33,13 +34,11 @@ export function MapExplorer() {
         clientData.hydroManifest('osm-py-rivers'),
       ]);
       if (!alive) return;
-      // Enlace desde «¿Me llega el agua?»: ?lat=…&lon=… deja el punto consultado.
-      const q = new URLSearchParams(window.location.search);
-      const qlat = Number(q.get('lat'));
-      const qlon = Number(q.get('lon'));
-      if (q.get('lat') && q.get('lon') && Number.isFinite(qlat) && Number.isFinite(qlon) && Math.abs(qlat) <= 90 && Math.abs(qlon) <= 180) {
-        setPoint({ lat: qlat, lon: qlon });
-        setFlyTo({ lat: qlat, lon: qlon, n: Date.now() });
+      // Enlace compartido o desde «¿Me llega el agua?»: ?lat=…&lon=… deja el punto consultado.
+      const q = parseLocationQuery(window.location.search);
+      if (q) {
+        setPoint(q);
+        setFlyTo({ ...q, n: Date.now() });
       }
       if (st.status === 'ok') setStations(st.data.stations);
       if (dem.status === 'ok') setManifest(dem.data);
@@ -55,12 +54,15 @@ export function MapExplorer() {
   const select = useCallback((p: LatLon, fly: boolean) => {
     setPoint(p);
     if (fly) setFlyTo({ ...p, n: Date.now() });
+    const q = new URLSearchParams(window.location.search);
+    appendLocation(q, p);
+    window.history.replaceState(null, '', `${window.location.pathname}?${q.toString()}`);
   }, []);
 
   return (
     <div className="explorer">
       <div>
-        <LocationInput getReference={() => center.current} onSelect={(p) => select(p, true)} />
+        <LocationPicker getReference={() => center.current} onSelect={(p) => select(p, true)} point={point} />
         {problem && <div className="msg msg-error" role="alert">{problem}</div>}
         <PointPanel point={point} stations={stations} manifest={manifest} hydro={hydro} />
       </div>

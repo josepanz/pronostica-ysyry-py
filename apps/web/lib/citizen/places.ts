@@ -26,13 +26,21 @@ const valid = (p: unknown): p is SavedPlace => {
   );
 };
 
+/** Lugares guardados a partir del texto crudo del almacenamiento (descarta lo corrupto). */
+export function parsePlaces(raw: string | null): SavedPlace[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter(valid).slice(0, MAX_PLACES) : [];
+  } catch {
+    return [];
+  }
+}
+
 export function loadPlaces(store: KeyValueStore | null): SavedPlace[] {
   if (!store) return [];
   try {
-    const raw = store.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter(valid).slice(0, MAX_PLACES) : [];
+    return parsePlaces(store.getItem(STORAGE_KEY));
   } catch {
     return [];
   }
