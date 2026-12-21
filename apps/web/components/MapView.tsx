@@ -11,6 +11,7 @@ import { PRECISION_LABEL } from '@/lib/labels';
 import { countWithoutLocation } from '@/lib/stations';
 import { PondingLayerPanel } from './PondingLayerPanel';
 import { SarLayerPanel } from './SarLayerPanel';
+import { SiaguapyLayerPanel } from './SiaguapyLayerPanel';
 
 interface Props {
   stations: Station[];
@@ -224,6 +225,7 @@ export default function MapView({ stations, manifest, hydro, point, flyTo, onCen
       </div>
       <SarLayerPanel map={mapObj} ready={ready} idPrefix="mapa" />
       <PondingLayerPanel map={mapObj} ready={ready} idPrefix="mapa" />
+      <SiaguapyLayerPanel map={mapObj} ready={ready} idPrefix="mapa" />
       {error && <div className="msg msg-error" role="alert">{error}</div>}
       <div ref={box} className="map" aria-label="Mapa interactivo" />
       <div className="legend" aria-label="Leyenda">

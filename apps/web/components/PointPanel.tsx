@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { DemManifest, HydroManifest, Station } from '@/lib/contracts';
 import { findDemFile, sampleDem, type DemSample, type RasterReader } from '@/lib/geo/dem';
-import { HYDRO_KIND_LABEL, nearestWater, type NearestWater } from '@/lib/geo/hydro';
+import { basinAt, HYDRO_KIND_LABEL, nearestWater, type BasinHit, type NearestWater } from '@/lib/geo/hydro';
 import { loadHydroCollection } from '@/lib/geo/hydroData';
 import { bboxContains } from '@/lib/geo/dem';
 import { openDemReader } from '@/lib/geo/demReader';
@@ -31,6 +31,17 @@ type HydroState =
   | { status: 'error'; message: string }
   | { status: 'done'; scope: 'pilot' | 'country'; nearest: NearestWater | null; attribution: string };
 
+type SiagState =
+  | { status: 'idle' | 'loading' | 'unavailable' }
+  | { status: 'error'; message: string }
+  | {
+      status: 'done';
+      unit: BasinHit | null;
+      basin: BasinHit | null;
+      named: { meters: number; name: string; label: string | null; source: 'OpenStreetMap' | 'MADES – SIAGUAPY' } | null;
+      attribution: string;
+    };
+
 const readers = new Map<string, Promise<RasterReader>>();
 
 interface HydroLayers {
@@ -51,6 +62,7 @@ export function PointPanel({
 }) {
   const [dem, setDem] = useState<DemState>({ status: 'idle' });
   const [water, setWater] = useState<HydroState>({ status: 'idle' });
+  const [siag, setSiag] = useState<SiagState>({ status: 'idle' });
 
   useEffect(() => {
     if (!point) return;
@@ -74,6 +86,45 @@ export function PointPanel({
     };
   }, [point, hydro]);
 
+  // MADES – SIAGUAPY: cuenca/unidad hidrográfica del punto y curso con nombre más cercano (OSM o MADES, se indica la fuente del nombre)
+  useEffect(() => {
+    if (!point) return;
+    let alive = true;
+    void (async () => {
+      const [u, c, r] = await Promise.all([
+        clientData.hydroManifest('siaguapy-unidades'),
+        clientData.hydroManifest('siaguapy-cuencas'),
+        clientData.hydroManifest('siaguapy-hidro-pilot'),
+      ]);
+      const um = u.status === 'ok' ? u.data : null;
+      const cm = c.status === 'ok' ? c.data : null;
+      const rm = r.status === 'ok' ? r.data : null;
+      if (!um && !cm && !rm) return alive && setSiag({ status: 'unavailable' });
+      setSiag({ status: 'loading' });
+      const inPilot = hydro.pilot !== null && bboxContains(hydro.pilot.bbox, point.lat, point.lon);
+      const osmLayer = inPilot ? hydro.pilot : hydro.country;
+      const [uf, cf, rf, of] = await Promise.all([
+        um ? loadHydroCollection(um) : null,
+        cm ? loadHydroCollection(cm) : null,
+        rm && bboxContains(rm.bbox, point.lat, point.lon) ? loadHydroCollection(rm) : null,
+        osmLayer ? loadHydroCollection(osmLayer) : null,
+      ]);
+      if (!alive) return;
+      const osm = of ? nearestWater(point.lat, point.lon, of.features, { namedOnly: true }) : null;
+      const mades = rf ? nearestWater(point.lat, point.lon, rf.features, { namedOnly: true }) : null;
+      const pick = osm && (!mades || osm.meters <= mades.meters) ? { w: osm, source: 'OpenStreetMap' as const } : mades ? { w: mades, source: 'MADES – SIAGUAPY' as const } : null;
+      setSiag({
+        status: 'done',
+        unit: uf ? basinAt(point.lat, point.lon, uf.features) : null,
+        basin: cf ? basinAt(point.lat, point.lon, cf.features) : null,
+        named: pick && pick.w.name ? { meters: pick.w.meters, name: pick.w.name, label: pick.source === 'OpenStreetMap' ? HYDRO_KIND_LABEL[pick.w.kind] : null, source: pick.source } : null,
+        attribution: (cm ?? um ?? rm)!.attribution,
+      });
+    })().catch((e: unknown) => alive && setSiag({ status: 'error', message: e instanceof Error ? e.message : 'error desconocido' }));
+    return () => {
+      alive = false;
+    };
+  }, [point, hydro]);
 
   useEffect(() => {
     if (!point) return;
@@ -145,7 +196,39 @@ export function PointPanel({
             </>
           )}
         </dd>
+        <dt>Curso de agua con nombre más cercano</dt>
+        <dd data-testid="siag-nombre">
+          {(siag.status === 'loading' || siag.status === 'idle') && 'Calculando…'}
+          {siag.status === 'unavailable' && 'Sin capas con nombres publicadas.'}
+          {siag.status === 'error' && `No se pudo leer: ${siag.message}`}
+          {siag.status === 'done' && !siag.named && 'Sin cursos con nombre en las capas publicadas.'}
+          {siag.status === 'done' && siag.named && (
+            <>
+              {formatDistance(siag.named.meters)} — {siag.named.label ? `${siag.named.label} «${siag.named.name}»` : `«${siag.named.name}»`}{' '}
+              (nombre según {siag.named.source})
+            </>
+          )}
+        </dd>
+        <dt>Cuenca (MADES, 2012)</dt>
+        <dd data-testid="siag-cuenca">
+          {(siag.status === 'loading' || siag.status === 'idle') && 'Calculando…'}
+          {siag.status === 'unavailable' && 'Capa de cuencas no publicada todavía.'}
+          {siag.status === 'error' && 'No disponible.'}
+          {siag.status === 'done' && (siag.basin ? `${siag.basin.name} (MADES – SIAGUAPY)` : 'Sin cuenca con nombre en la fuente para este punto (el archivo cubre la Región Oriental y varios polígonos no tienen nombre).')}
+        </dd>
+        <dt>Unidad hidrográfica (MADES)</dt>
+        <dd data-testid="siag-unidad">
+          {(siag.status === 'loading' || siag.status === 'idle') && 'Calculando…'}
+          {siag.status === 'done' && (siag.unit ? `${siag.unit.name} (MADES – SIAGUAPY, división de gestión del agua)` : 'Fuera de las unidades publicadas.')}
+          {(siag.status === 'unavailable' || siag.status === 'error') && 'No disponible.'}
+        </dd>
       </dl>
+      {siag.status === 'done' && (
+        <p className="msg msg-warn">
+          Cuenca y unidad hidrográfica son divisiones de gestión simplificadas, no la cuenca topográfica exacta del punto; pertenecer a una cuenca no
+          implica que se inunde. {siag.attribution}; sin licencia explícita en la fuente, se usa como información pública con atribución.
+        </p>
+      )}
       <p className="msg msg-warn">
         Es la elevación de la superficie del modelo (DSM, ~30 m por celda). <strong>No es la altura de la vivienda ni la cota
         del piso.</strong>

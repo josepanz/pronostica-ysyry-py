@@ -1,0 +1,32 @@
+{
+  "layer_id": "siaguapy-hidro-pilot",
+  "source_id": "siaguapy-mades",
+  "extracted_at": "2026-12-21T09:57:04Z",
+  "query": "GET https://siaguapy.mades.gov.py/storage/inventory/01M6E0D7BY2X0AMBTYT0N5QZZC.zip (página https://siaguapy.mades.gov.py/inventario-nacional-del-agua; «Hidrología (red hídrica)», declarado: Dirección del Servicio Geográfico Militar / INE, 2022 (archivo HIDROGRAFIA_PY_2022_PRELIMINAR_INE)); sha256 del ZIP descargado = b910854ffb1fbcffb11c4d05342b142499a5ec00e8bc6b69c6890af7b6ef8f6f; reproyección EPSG:32721→EPSG:4326; recorte al bbox piloto [-57.75, -25.4, -57.35, -25.05]; simplificación 10.0 m",
+  "license": "Sin licencia explícita en la fuente («acceso libre y gratuito»); se usa como información pública (Ley 5282/2014) con atribución, por decisión del dueño del proyecto (2026-12-20)",
+  "attribution": "Fuente: MADES – SIAGUAPY (Inventario Nacional del Agua)",
+  "feature_count": 365,
+  "bbox": [
+    -57.75,
+    -25.4,
+    -57.35,
+    -25.05
+  ],
+  "simplification_m": 10.0,
+  "files": [
+    {
+      "path": "hydro/siaguapy-hidro-pilot.geojson",
+      "sha256": "bb2a381ae23daaa048b3be30016a06fa76fe364cc64203a60f7240e8bac765a8",
+      "bytes": 261303
+    }
+  ],
+  "limitations": [
+    "210 entidades con nombre y 155 sin nombre (1 con el nombre ya corrupto en la fuente, no publicado).",
+    "Red hídrica «Hidrología»: Dirección del Servicio Geográfico Militar vía INE, 2022; el archivo se llama HIDROGRAFIA_PY_2022_PRELIMINAR_INE, es decir, preliminar. Sin categoría (río/arroyo) ni escala en la fuente.",
+    "Recortada al bbox del área piloto; los nombres vienen en mayúsculas en la fuente (se muestran en formato título sin corregir ortografía).",
+    "Los ejes de los ríos grandes son líneas centrales, no cauces con orillas.",
+    "El sitio no declara licencia ni términos de reutilización ni la escala de la cartografía: se usa como información pública (Ley 5282/2014) con atribución, por decisión del dueño del proyecto (2026-12-20). No es una licencia abierta.",
+    "Geometrías simplificadas (Douglas-Peucker) y reproyectadas de UTM 21S a WGS84; no sirven para delimitar cauces, cuencas ni franjas de dominio público.",
+    "La pertenencia de un punto a una cuenca no implica que se inunde ni descarta que se inunde."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "note": "Datos inventados para pruebas; coordenadas en EPSG:32721 (UTM 21S). No son datos del MADES.",
+  "unidades": [
+    {"ring": [[439000, 7201000], [450000, 7201000], [450000, 7213000], [439000, 7213000], [439000, 7201000]],
+     "attrs": {"ID": 1, "Region": "Oriental", "Unid_Hidro": "UNIDAD SINTETICA", "Vertiente": "Rio Paraguay", "Codigo": 0.0, "Area_km2": 100.0, "Numero": 7}}
+  ],
+  "cuencas": [
+    {"ring": [[439000, 7201000], [445000, 7201000], [445000, 7213000], [439000, 7213000], [439000, 7201000]],
+     "attrs": {"ID": 1, "NUMOTTO1": 8.0, "NUMOTTO2": 87.0, "NUMOTTO3": 871.0, "NUMOTTO4": 0.0, "NUMOTTO5": 0.0, "NUMOTTO6": 0.0, "NUMOTTO7": 0.0, "Area": 5.0, "Nombre": "Cuenca Arroyo Sintético", "VERTIENTE": "Rio Paraguay", "VERSION": "20111120"}},
+    {"ring": [[445000, 7201000], [450000, 7201000], [450000, 7213000], [445000, 7213000], [445000, 7201000]],
+     "attrs": {"ID": 2, "NUMOTTO1": 8.0, "NUMOTTO2": 87.0, "NUMOTTO3": 0.0, "NUMOTTO4": 0.0, "NUMOTTO5": 0.0, "NUMOTTO6": 0.0, "NUMOTTO7": 0.0, "Area": 5.0, "Nombre": "", "VERTIENTE": "Rio Paraguay", "VERSION": "20111120"}}
+  ],
+  "hidrologia": [
+    {"line": [[439601, 7201698], [449668, 7201739], [454683, 7207294]], "attrs": {"NOMBRE": "ARROYO MBOI'Y"}},
+    {"line": [[439552, 7212771], [449627, 7212813]], "attrs": {"NOMBRE": ""}},
+    {"line": [[479859, 7207355], [500000, 7235052]], "attrs": {"NOMBRE": "RIO FUERA DEL PILOTO"}}
+  ]
+}

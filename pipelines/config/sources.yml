@@ -82,22 +82,24 @@ sources:
       - La cercanía a un curso de agua no implica que un punto se inunde.
   - id: siaguapy-mades
     organization: Ministerio del Ambiente y Desarrollo Sostenible (MADES) – SIAGUAPY
-    name: Inventario Nacional del Agua (capas hidrográficas en shapefile)
+    name: Inventario Nacional del Agua (cuencas, unidades hidrográficas y red hídrica, shapefiles)
     url: https://siaguapy.mades.gov.py/inventario-nacional-del-agua
     terms_url: null
     license: >-
-      desconocida — la página dice «acceso libre y gratuito» pero no indica licencia ni términos de reutilización
+      Sin licencia explícita: la página dice solo «acceso libre y gratuito» y no declara términos de reutilización ni escala.
+      Se usa como información pública (Ley 5282/2014) con atribución, por decisión del dueño del proyecto (2026-12-20). No es una licencia abierta.
     attribution: >-
-      MADES – SIAGUAPY (capa «Hidrología»: Dirección del Servicio Geográfico Militar, vía Geoportal INE, 2022)
+      Fuente: MADES – SIAGUAPY (Inventario Nacional del Agua). Red hídrica: Dirección del Servicio Geográfico Militar vía INE, 2022 (preliminar); cuencas: MADES, 2012; unidades hidrográficas: MADES, Res. 376/2012 y 521/2019
     variables: [hidrografia, cuencas]
-    status: planned
+    status: manual
     ingestion_method: >-
-      Por evaluar - descarga directa de shapefiles comprimidos (/storage/inventory/*.zip); la capa «Hidrología» (red hídrica) pesa ~23,8 MB
-    last_verified_at: "2026-12-20T00:00:00Z"
+      Manual (python -m pronostica_pipelines ingest hydro-siaguapy) - descarga única de 3 ZIP (/storage/inventory/*.zip, ~32 MB), lectura de shapefile (UTM 21S), reproyección a EPSG:4326, simplificación y recorte de la red hídrica al área piloto; el manifest guarda el sha256 de cada ZIP. Detalle en docs/data-sources/siaguapy.md
+    last_verified_at: "2026-12-21T00:00:00Z"
     limitations:
-      - Verificado 2026-12-20 con 3 solicitudes. La página lista 7 capas nacionales descargables sin login (incluye Hidrología/red hídrica, Cuencas Hidrográficas 2012, Hidrogeología 2016, Balance Hídrico) y capas por unidad hidrográfica; formato shapefile en ZIP.
-      - No declara licencia, términos de reutilización ni escala de la cartografía; solo indica fuente (SGM/INE 2022 para la red hídrica, MADES 2012 para cuencas).
-      - Por esa falta de claridad de licencia no se redistribuye ni se deriva en este repositorio todavía (pendiente consultar al MADES).
+      - Sin licencia, términos ni escala declarados por la fuente; se publica solo lo útil (cuencas, unidades hidrográficas y red hídrica del piloto) con atribución. El archivo de Humedales NO se usa porque su metadato embebido restringe el uso a «uso oficial» sin entrega a terceros.
+      - La red hídrica es preliminar (archivo HIDROGRAFIA_PY_2022_PRELIMINAR_INE) y no tiene categoría río/arroyo; las cuencas (2012) cubren solo la Región Oriental y muchas no tienen nombre.
+      - Geometrías simplificadas; no sirven para delimitar cauces, cuencas ni franjas de dominio público.
+      - La pertenencia a una cuenca o la cercanía a un curso de agua no implica que un punto se inunde.
   - id: copernicus-dem-glo30
     organization: ESA / Unión Europea (Copernicus), distribuido en AWS Open Data
     name: Copernicus DEM GLO-30 (DSM, ~30 m)

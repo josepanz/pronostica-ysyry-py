@@ -1,0 +1,30 @@
+{
+  "layer_id": "siaguapy-unidades",
+  "source_id": "siaguapy-mades",
+  "extracted_at": "2026-12-21T09:57:04Z",
+  "query": "GET https://siaguapy.mades.gov.py/storage/inventory/01K3HV5PBKA6ZB5GN4SN35E5ED.zip (página https://siaguapy.mades.gov.py/inventario-nacional-del-agua; «Unidades hidrográficas», declarado: MADES, Resoluciones N° 376/2012 y 521/2019 (archivo UH_2019_Res_521_Modificado)); sha256 del ZIP descargado = c1c28a06561c3a452aaa52d3ee72b2bb67ecb52fdb38814f445eb585e449f460; reproyección EPSG:32721→EPSG:4326; simplificación 200.0 m",
+  "license": "Sin licencia explícita en la fuente («acceso libre y gratuito»); se usa como información pública (Ley 5282/2014) con atribución, por decisión del dueño del proyecto (2026-12-20)",
+  "attribution": "Fuente: MADES – SIAGUAPY (Inventario Nacional del Agua)",
+  "feature_count": 20,
+  "bbox": [
+    -62.64462,
+    -27.46355,
+    -54.26593,
+    -19.2896
+  ],
+  "simplification_m": 200.0,
+  "files": [
+    {
+      "path": "hydro/siaguapy-unidades.geojson",
+      "sha256": "f2ff1e81e66007adfe5b5bfb313fe40d14e700530e1d9cefd3658fdcd3ad7178",
+      "bytes": 187226
+    }
+  ],
+  "limitations": [
+    "Unidades hidrográficas de gestión del agua aprobadas por el MADES (Resoluciones N° 376/2012 y 521/2019; la página las lista como 20 unidades, 2012–2024). Archivo UH_2019_Res_521_Modificado.",
+    "Las unidades son divisiones administrativas de gestión, no la cuenca topográfica exacta de un arroyo.",
+    "El sitio no declara licencia ni términos de reutilización ni la escala de la cartografía: se usa como información pública (Ley 5282/2014) con atribución, por decisión del dueño del proyecto (2026-12-20). No es una licencia abierta.",
+    "Geometrías simplificadas (Douglas-Peucker) y reproyectadas de UTM 21S a WGS84; no sirven para delimitar cauces, cuencas ni franjas de dominio público.",
+    "La pertenencia de un punto a una cuenca no implica que se inunde ni descarta que se inunde."
+  ]
+}

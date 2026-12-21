@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formatDistance, haversineMeters, nearest } from '@/lib/geo/haversine';
-import { distanceToSegmentMeters, nearestWater, type HydroFeature } from '@/lib/geo/hydro';
+import { basinAt, distanceToSegmentMeters, nearestWater, pointInGeometry, type HydroFeature } from '@/lib/geo/hydro';
 import {
   cellSizeMeters,
   findDemFile,
@@ -177,5 +177,53 @@ describe('hidrografía: curso de agua más cercano', () => {
     const many = [...features, ...Array.from({ length: 50 }, (_, i) =>
       f(`way/x${i}`, 'ditch', undefined, { type: 'LineString', coordinates: [[-56.0 + i * 0.01, -24.0], [-55.9 + i * 0.01, -24.0]] }))];
     expect(nearestWater(-25.002, -56.995, many)?.id).toBe('way/1');
+  });
+});
+
+describe('capas MADES – SIAGUAPY (datos sintéticos)', () => {
+  const sq = (x0: number, y0: number, x1: number, y1: number): [number, number][] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]];
+  const cuencaA: HydroFeature = { type: 'Feature', properties: { id: 'cuenca/0', kind: 'cuenca', name: 'Cuenca Arroyo Sintético' }, geometry: { type: 'Polygon', coordinates: [sq(-57.7, -25.4, -57.5, -25.2)] } };
+  const sinNombre: HydroFeature = { type: 'Feature', properties: { id: 'cuenca/1', kind: 'cuenca' }, geometry: { type: 'Polygon', coordinates: [sq(-57.5, -25.4, -57.3, -25.2)] } };
+  const conHueco: HydroFeature = {
+    type: 'Feature',
+    properties: { id: 'cuenca/2', kind: 'cuenca', name: 'Con hueco' },
+    geometry: { type: 'Polygon', coordinates: [sq(-58, -26, -57.8, -25.8), sq(-57.95, -25.95, -57.85, -25.85)] },
+  };
+  const multi: HydroFeature = {
+    type: 'Feature',
+    properties: { id: 'uh/0', kind: 'unidad-hidrografica', name: 'Unidad Multi' },
+    geometry: { type: 'MultiPolygon', coordinates: [[sq(-56, -24, -55.9, -23.9)], [sq(-55.5, -24, -55.4, -23.9)]] },
+  };
+
+  it('punto en polígono: dentro, fuera, hueco y multipolígono', () => {
+    expect(pointInGeometry(-25.3, -57.6, cuencaA.geometry)).toBe(true);
+    expect(pointInGeometry(-25.3, -57.4, cuencaA.geometry)).toBe(false);
+    expect(pointInGeometry(-25.9, -57.9, conHueco.geometry)).toBe(false);
+    expect(pointInGeometry(-25.82, -57.99, conHueco.geometry)).toBe(true);
+    expect(pointInGeometry(-23.95, -55.45, multi.geometry)).toBe(true);
+    expect(pointInGeometry(-23.95, -55.7, multi.geometry)).toBe(false);
+  });
+
+  it('basinAt devuelve solo polígonos con nombre (no inventa cuenca)', () => {
+    expect(basinAt(-25.3, -57.6, [sinNombre, cuencaA])?.name).toBe('Cuenca Arroyo Sintético');
+    expect(basinAt(-25.3, -57.4, [sinNombre, cuencaA])).toBeNull(); // cae en un polígono sin nombre
+    expect(basinAt(-23.95, -55.45, [multi])?.id).toBe('uh/0');
+  });
+
+  it('nearestWater ignora cuencas y respeta namedOnly; acepta MultiLineString', () => {
+    const sinNom: HydroFeature = { type: 'Feature', properties: { id: 'hid/1', kind: 'watercourse' }, geometry: { type: 'LineString', coordinates: [[-57.6, -25.3], [-57.6, -25.31]] } };
+    const conNom: HydroFeature = {
+      type: 'Feature',
+      properties: { id: 'hid/2', kind: 'watercourse', name: 'Arroyo Itay' },
+      geometry: { type: 'MultiLineString', coordinates: [[[-57.55, -25.3], [-57.55, -25.31]], [[-57.5, -25.3], [-57.5, -25.31]]] },
+    };
+    const all = [cuencaA, sinNom, conNom];
+    expect(nearestWater(-25.305, -57.6, all)?.id).toBe('hid/1'); // la cuenca (distancia 0 al borde) no cuenta
+    const named = nearestWater(-25.305, -57.6, all, { namedOnly: true });
+    expect(named?.id).toBe('hid/2');
+    expect(named?.name).toBe('Arroyo Itay');
+    expect(named?.meters).toBeGreaterThan(4500);
+    expect(named?.meters).toBeLessThan(5200);
+    expect(nearestWater(-25.3, -57.6, [cuencaA, multi])).toBeNull();
   });
 });
