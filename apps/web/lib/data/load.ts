@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { Outlook, OutlookHistory, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, ScenarioManifest, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
+import type { Outlook, OutlookHistory, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, ScenarioManifest, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
 import {
   annualExtremesSchema,
   correctionsSchema,
@@ -17,6 +17,8 @@ import {
   hydroManifestSchema,
   rainSeriesSchema,
   runsSchema,
+  sarFloodedAreaSchema,
+  sarManifestSchema,
   scenarioManifestSchema,
   seriesSchema,
   sourcesSchema,
@@ -82,6 +84,8 @@ export interface DataLoader {
   press(stationId: string): Promise<Loaded<PressLevels>>;
   scenarioManifest(): Promise<Loaded<ScenarioManifest>>;
   trendError(stationId: string): Promise<Loaded<TrendError>>;
+  sarManifest(): Promise<Loaded<SarManifest>>;
+  sarFloodedArea(): Promise<Loaded<SarFloodedArea>>;
   outlook(stationId: string): Promise<Loaded<Outlook>>;
   outlookHistory(stationId: string): Promise<Loaded<OutlookHistory>>;
   reconstructed(stationId: string): Promise<Loaded<ReconstructedSeries>>;
@@ -110,5 +114,7 @@ export function createDataLoader(read: ReadText): DataLoader {
     outlookHistory: (id) => load(read, `outlook/${id}.history.json`, outlookHistorySchema),
     reconstructed: (id) => load(read, `outlook/${id}.reconstructed.json`, reconstructedSchema),
     trendError: (id) => load(read, `scenarios/trend-error-${id}.json`, trendErrorSchema),
+    sarManifest: () => load(read, 'sar/manifest.json', sarManifestSchema),
+    sarFloodedArea: () => load(read, 'sar/flooded-area.json', sarFloodedAreaSchema),
   };
 }

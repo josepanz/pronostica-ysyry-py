@@ -16,6 +16,8 @@ import type {
   HydroEvent,
   RainSeries,
   RunsFile,
+  SarFloodedArea,
+  SarManifest,
   ScenarioManifest,
   Series,
   SourcesFile,
@@ -534,6 +536,125 @@ export const trendErrorSchema: z.ZodType<TrendError> = z
   })
   .strict();
 
+/* ---- Agua observada por radar (S15) ---- */
+
+const sarStat = z.object({ n: z.number().int(), median: nullableNum, p10: nullableNum, p90: nullableNum }).strict();
+const sarCorr = z.object({ n: z.number().int(), pearson: nullableNum, spearman: nullableNum }).strict();
+
+export const sarFloodedAreaSchema: z.ZodType<SarFloodedArea> = z
+  .object({
+    dataset: z.literal('sentinel-1-rtc'),
+    version: z.literal('1'),
+    synthetic: z.literal(true).optional(),
+    region_id: z.string(),
+    bbox: bbox4,
+    notice: z.string(),
+    generated_at: dateTime,
+    level_station_id: z.string(),
+    area_aoi_km2: z.number(),
+    unit: z.literal('km2'),
+    event_window_start: date,
+    passes: z.array(
+      z
+        .object({
+          id: z.string(),
+          datetime: dateTime,
+          date,
+          orbit: z.number().int(),
+          direction: z.string(),
+          platform: z.string(),
+          scenes: z.array(z.string()).min(1),
+          coverage: z.number().min(0).max(1),
+          status: z.enum(['ok', 'partial', 'low_coverage']),
+          threshold_db: nullableNum,
+          otsu_db: nullableNum,
+          threshold_clamped: z.boolean().nullable(),
+          valid_km2: nullableNum,
+          flooded_km2: nullableNum,
+          channel_water_km2: nullableNum,
+          jrc_precision: nullableNum,
+          jrc_recall: nullableNum,
+          level_m: nullableNum,
+          mask: z.string().nullable(),
+        })
+        .strict(),
+    ),
+  })
+  .strict();
+
+export const sarManifestSchema: z.ZodType<SarManifest> = z
+  .object({
+    dataset: z.literal('sentinel-1-rtc'),
+    version: z.literal('1'),
+    synthetic: z.literal(true).optional(),
+    region_id: z.string(),
+    bbox: bbox4,
+    notice: z.string(),
+    generated_at: dateTime,
+    source: z
+      .object({
+        stac_url: z.string(),
+        collection: z.string(),
+        polarization: z.string(),
+        source_url: z.string(),
+        terms_url: z.string(),
+        license: z.string(),
+        attribution: z.string(),
+        validation_reference: z.string(),
+      })
+      .strict(),
+    grid: z.object({ crs: z.literal('EPSG:4326'), width: z.number().int(), height: z.number().int(), approx_resolution_m: z.number() }).strict(),
+    classification: z
+      .object({
+        method: z.string(),
+        threshold_bounds_db: z.tuple([z.number(), z.number()]),
+        classes: z.array(z.object({ value: z.number().int(), label: z.string() }).strict()),
+      })
+      .strict(),
+    permanent_water_file: z.object({ path: z.string(), sha256: z.string(), bytes: z.number().int() }).strict(),
+    event_window_start: date,
+    counts: z
+      .object({
+        passes: z.number().int(),
+        passes_ok: z.number().int(),
+        passes_partial: z.number().int(),
+        masks: z.number().int(),
+        first_date: z.string().nullable(),
+        last_date: z.string().nullable(),
+      })
+      .strict(),
+    masks: z.array(
+      z
+        .object({
+          id: z.string(),
+          date,
+          datetime: dateTime,
+          path: z.string(),
+          reason: z.enum(['evento', 'pico-nivel', 'pico-area-sar']),
+          sha256: z.string(),
+          bytes: z.number().int(),
+        })
+        .strict(),
+    ),
+    validation: z
+      .object({
+        reference: z.string(),
+        low_water_level_max_m: nullableNum,
+        channel_recall_low_water: sarStat,
+        channel_recall_all: sarStat,
+        jrc_precision_low_water: sarStat,
+        jrc_f1_low_water: sarStat,
+        level_vs_flooded_km2: sarCorr,
+        upper_quartile_level_min_m: nullableNum,
+        level_vs_flooded_km2_upper_quartile: sarCorr,
+        level_vs_total_water_km2: sarCorr,
+        threshold_clamped_fraction: nullableNum,
+        notes: z.array(z.string()),
+      })
+      .strict(),
+    limitations: z.array(z.string()),
+  })
+  .strict();
 const glofasRow = z.tuple([date, z.number()]);
 const nullNum = z.number().nullable();
 

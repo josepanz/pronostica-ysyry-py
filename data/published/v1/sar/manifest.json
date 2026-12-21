@@ -1,0 +1,382 @@
+{
+  "dataset": "sentinel-1-rtc",
+  "version": "1",
+  "region_id": "gran-asuncion-limpio",
+  "bbox": [
+    -57.750139,
+    -25.399861,
+    -57.350139,
+    -25.049861
+  ],
+  "notice": "Observado por satélite (radar), estimación automática, puede fallar. Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las autoridades.",
+  "generated_at": "2026-12-21T01:18:09Z",
+  "source": {
+    "stac_url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+    "collection": "sentinel-1-rtc",
+    "polarization": "VV",
+    "source_url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc",
+    "terms_url": "https://planetarycomputer.microsoft.com/terms",
+    "license": "Sentinel-1 RTC (Planetary Computer): CC-BY-4.0 según el campo `license` de la colección STAC; datos Copernicus Sentinel de acceso libre y gratuito (aviso legal Copernicus). JRC GSW: la colección STAC lo declara «proprietary»; el JRC lo ofrece de acceso libre con cita obligatoria (Pekel et al., 2016). Solo se publica una máscara derivada del cauce permanente.",
+    "attribution": "Contains modified Copernicus Sentinel data 2015–2026 processed by ESA; Sentinel-1 RTC by Catalyst, distributed by Microsoft Planetary Computer. JRC Global Surface Water (Pekel et al., 2016), European Commission JRC.",
+    "validation_reference": "JRC Global Surface Water (collection jrc-gsw), occurrence v1.4"
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "width": 1440,
+    "height": 1260,
+    "approx_resolution_m": 30
+  },
+  "classification": {
+    "method": "Sentinel-1 IW RTC (γ⁰, VV) promediado a la grilla del DEM (≈30 m); dB = 10·log10(VV). Umbral por pasada: Otsu sobre las celdas de la zona de planicie (nivel de conexión DSM ≤ 62 m), acotado a [-17, -14] dB. Agua = VV < umbral y nivel de conexión DSM ≤ 70 m (descarta sombras y zonas altas). Cauce permanente = JRC GSW occurrence ≥ 50 %.",
+    "threshold_bounds_db": [
+      -17.0,
+      -14.0
+    ],
+    "classes": [
+      {
+        "value": 0,
+        "label": "Sin agua detectada"
+      },
+      {
+        "value": 1,
+        "label": "Agua observada fuera del cauce permanente"
+      },
+      {
+        "value": 2,
+        "label": "Agua dentro del cauce permanente"
+      },
+      {
+        "value": 255,
+        "label": "Sin dato (sombra o fuera de la pasada)"
+      }
+    ]
+  },
+  "permanent_water_file": {
+    "path": "sar/permanent-water-gran-asuncion-limpio.tif",
+    "sha256": "df89a694380c5b7c11533ef4251ced78272bd9e329b7cc3f24ca54e6bf6d6eb1",
+    "bytes": 12913
+  },
+  "event_window_start": "2026-10-01",
+  "counts": {
+    "passes": 504,
+    "passes_ok": 276,
+    "passes_partial": 225,
+    "masks": 28,
+    "first_date": "2015-05-14",
+    "last_date": "2026-12-19"
+  },
+  "masks": [
+    {
+      "id": "20160414T0912-o68",
+      "date": "2016-04-14",
+      "datetime": "2016-04-14T09:12:18Z",
+      "path": "sar/masks/20160414T0912-o68.tif",
+      "reason": "pico-area-sar",
+      "sha256": "7138484ca6f617a55dafea9a1061e5eaa9a17309df752eb9c3af152782ef3226",
+      "bytes": 38977
+    },
+    {
+      "id": "20170906T0912-o68",
+      "date": "2017-09-06",
+      "datetime": "2017-09-06T09:12:01Z",
+      "path": "sar/masks/20170906T0912-o68.tif",
+      "reason": "pico-area-sar",
+      "sha256": "95937822f8506f369a6d96c32b77e894399647b396f6bda21ff76baabd3bf717",
+      "bytes": 56071
+    },
+    {
+      "id": "20180209T0911-o68",
+      "date": "2018-02-09",
+      "datetime": "2018-02-09T09:11:59Z",
+      "path": "sar/masks/20180209T0911-o68.tif",
+      "reason": "pico-area-sar",
+      "sha256": "2388ac3723821aecb8ea35ce4eda87c3b4c7585ebf3cb163bb05b1dc290685ce",
+      "bytes": 56050
+    },
+    {
+      "id": "20180422T0912-o68",
+      "date": "2018-04-22",
+      "datetime": "2018-04-22T09:12:00Z",
+      "path": "sar/masks/20180422T0912-o68.tif",
+      "reason": "pico-area-sar",
+      "sha256": "119939bcd2c0ad50ace4545bee338b7748710918be7d41d86ff41d4c27e86995",
+      "bytes": 53465
+    },
+    {
+      "id": "20190405T0912-o68",
+      "date": "2019-04-05",
+      "datetime": "2019-04-05T09:12:06Z",
+      "path": "sar/masks/20190405T0912-o68.tif",
+      "reason": "pico-area-sar",
+      "sha256": "0ae55b2b3b7134d0693c898c15c992c224805faa4af9ea875dd84e68b52fc225",
+      "bytes": 38048
+    },
+    {
+      "id": "20200223T0912-o68",
+      "date": "2020-02-23",
+      "datetime": "2020-02-23T09:12:12Z",
+      "path": "sar/masks/20200223T0912-o68.tif",
+      "reason": "pico-area-sar",
+      "sha256": "dc67ba9cf953f4cf2e58bc579ccf1a2e39854fa6e15e5df4aef6d9a88da8a4b5",
+      "bytes": 53669
+    },
+    {
+      "id": "20210217T0912-o68",
+      "date": "2021-02-17",
+      "datetime": "2021-02-17T09:12:17Z",
+      "path": "sar/masks/20210217T0912-o68.tif",
+      "reason": "pico-nivel",
+      "sha256": "9b44d4a8e1cfa32ea335632df53cc8ec1df1515049c4905e4785d07ea39392cd",
+      "bytes": 32413
+    },
+    {
+      "id": "20221121T0913-o68",
+      "date": "2022-11-21",
+      "datetime": "2022-11-21T09:13:15Z",
+      "path": "sar/masks/20221121T0913-o68.tif",
+      "reason": "pico-nivel",
+      "sha256": "623b560bbe5d2b97dd5413de76acfb8eac27074ff1cdb8a65bb1c3887c0c8f85",
+      "bytes": 23186
+    },
+    {
+      "id": "20230321T0913-o68",
+      "date": "2023-03-21",
+      "datetime": "2023-03-21T09:13:11Z",
+      "path": "sar/masks/20230321T0913-o68.tif",
+      "reason": "pico-nivel",
+      "sha256": "58ce470289e252eda66da6876a5caa305fe0e111f95890edfcfdfbdcbaba4072",
+      "bytes": 38936
+    },
+    {
+      "id": "20230414T0913-o68",
+      "date": "2023-04-14",
+      "datetime": "2023-04-14T09:13:11Z",
+      "path": "sar/masks/20230414T0913-o68.tif",
+      "reason": "pico-nivel",
+      "sha256": "06eaa8657539e1feeaeeab59679dcb7b17461fc7df55675d90184b5821b2e513",
+      "bytes": 26809
+    },
+    {
+      "id": "20230508T0913-o68",
+      "date": "2023-05-08",
+      "datetime": "2023-05-08T09:13:12Z",
+      "path": "sar/masks/20230508T0913-o68.tif",
+      "reason": "pico-nivel",
+      "sha256": "edf43992d627d99cfc4ff247a94d9248d3a1e0c1d189f9edbb93bd56ad102285",
+      "bytes": 25718
+    },
+    {
+      "id": "20250515T0911-o68",
+      "date": "2025-05-15",
+      "datetime": "2025-05-15T09:11:56Z",
+      "path": "sar/masks/20250515T0911-o68.tif",
+      "reason": "pico-nivel",
+      "sha256": "b85c69954d4713a61ef55c4470c6a7e3eeb16012f58e608aafe8d4c09c933134",
+      "bytes": 58849
+    },
+    {
+      "id": "20250608T0911-o68",
+      "date": "2025-06-08",
+      "datetime": "2025-06-08T09:11:59Z",
+      "path": "sar/masks/20250608T0911-o68.tif",
+      "reason": "pico-nivel",
+      "sha256": "06e63013f11b0f9d7fd136cd04690fcc62424bf8b36241b916d48bd967eae880",
+      "bytes": 31612
+    },
+    {
+      "id": "20250702T0912-o68",
+      "date": "2025-07-02",
+      "datetime": "2025-07-02T09:12:00Z",
+      "path": "sar/masks/20250702T0912-o68.tif",
+      "reason": "pico-nivel",
+      "sha256": "301718075a5574595eeafc5b538a5f8a86bcdf31983d542ac2a93c2245903843",
+      "bytes": 33963
+    },
+    {
+      "id": "20261001T0920-o141",
+      "date": "2026-10-01",
+      "datetime": "2026-10-01T09:20:15Z",
+      "path": "sar/masks/20261001T0920-o141.tif",
+      "reason": "evento",
+      "sha256": "1f6eec1b114137df546214970510769778cedf3c4f5fa947c56e11a53e250850",
+      "bytes": 27010
+    },
+    {
+      "id": "20261008T0911-o68",
+      "date": "2026-10-08",
+      "datetime": "2026-10-08T09:11:49Z",
+      "path": "sar/masks/20261008T0911-o68.tif",
+      "reason": "evento",
+      "sha256": "d2c4f84aca84c5cb4f9b67b3c35fd0d9bd06049f4144d8e591dd6555a67db745",
+      "bytes": 26116
+    },
+    {
+      "id": "20261013T0920-o141",
+      "date": "2026-10-13",
+      "datetime": "2026-10-13T09:20:15Z",
+      "path": "sar/masks/20261013T0920-o141.tif",
+      "reason": "evento",
+      "sha256": "4987340fac422d6df555f7306c5eff657b3bdc87479102586813106d8f66c30b",
+      "bytes": 23665
+    },
+    {
+      "id": "20261020T0911-o68",
+      "date": "2026-10-20",
+      "datetime": "2026-10-20T09:11:49Z",
+      "path": "sar/masks/20261020T0911-o68.tif",
+      "reason": "evento",
+      "sha256": "a7ca9ff56c94b94aba486c58af0f599851bc1be065010eadaa0507385cde2cf1",
+      "bytes": 28909
+    },
+    {
+      "id": "20261025T0920-o141",
+      "date": "2026-10-25",
+      "datetime": "2026-10-25T09:20:14Z",
+      "path": "sar/masks/20261025T0920-o141.tif",
+      "reason": "evento",
+      "sha256": "4cf3bbd91098eb8874b40a73b76176c1d2bb848ad235eaa2bc85b3aaa4f3556c",
+      "bytes": 29152
+    },
+    {
+      "id": "20261101T0911-o68",
+      "date": "2026-11-01",
+      "datetime": "2026-11-01T09:11:49Z",
+      "path": "sar/masks/20261101T0911-o68.tif",
+      "reason": "evento",
+      "sha256": "e192920b4d797e67a1d640804a1422fd36839524fd7f2f4d443d47ca7e395f40",
+      "bytes": 29926
+    },
+    {
+      "id": "20261106T0920-o141",
+      "date": "2026-11-06",
+      "datetime": "2026-11-06T09:20:14Z",
+      "path": "sar/masks/20261106T0920-o141.tif",
+      "reason": "evento",
+      "sha256": "acc6bcbbd7882986d453d0b98fc8e101b580c693f80518d9c3b76c0ff34764d1",
+      "bytes": 26246
+    },
+    {
+      "id": "20261113T0911-o68",
+      "date": "2026-11-13",
+      "datetime": "2026-11-13T09:11:49Z",
+      "path": "sar/masks/20261113T0911-o68.tif",
+      "reason": "evento",
+      "sha256": "a23f7fade8e0aca8ef3f7cff9a7c339d527d9bb8828ef61e9bfea2c5a82d2db2",
+      "bytes": 28245
+    },
+    {
+      "id": "20261118T0920-o141",
+      "date": "2026-11-18",
+      "datetime": "2026-11-18T09:20:14Z",
+      "path": "sar/masks/20261118T0920-o141.tif",
+      "reason": "evento",
+      "sha256": "2b1eb850872b556a758ed3b8f38e99d2ce974752fb3af17fdde822e810432ebb",
+      "bytes": 25939
+    },
+    {
+      "id": "20261125T0911-o68",
+      "date": "2026-11-25",
+      "datetime": "2026-11-25T09:11:48Z",
+      "path": "sar/masks/20261125T0911-o68.tif",
+      "reason": "evento",
+      "sha256": "4b1a81f70b16ffa5bc79e831b6367cdafa28478011ace02a219a1d96b457383a",
+      "bytes": 25546
+    },
+    {
+      "id": "20261130T0920-o141",
+      "date": "2026-11-30",
+      "datetime": "2026-11-30T09:20:13Z",
+      "path": "sar/masks/20261130T0920-o141.tif",
+      "reason": "evento",
+      "sha256": "db517b36afc9b44954e6e78e0d14d0f331246a7c9ed7e7ae7659a3f73653744a",
+      "bytes": 27525
+    },
+    {
+      "id": "20261207T0911-o68",
+      "date": "2026-12-07",
+      "datetime": "2026-12-07T09:11:48Z",
+      "path": "sar/masks/20261207T0911-o68.tif",
+      "reason": "evento",
+      "sha256": "df0a692b530a423cc7ada35678f13480d104d22fdfe4eb7a62c2a08af1d1665c",
+      "bytes": 38580
+    },
+    {
+      "id": "20261212T0920-o141",
+      "date": "2026-12-12",
+      "datetime": "2026-12-12T09:20:13Z",
+      "path": "sar/masks/20261212T0920-o141.tif",
+      "reason": "evento",
+      "sha256": "3f3e41551fdab559c7918410e83a6a79f689523c3628459fbfb62e93244a947b",
+      "bytes": 39295
+    },
+    {
+      "id": "20261219T0911-o68",
+      "date": "2026-12-19",
+      "datetime": "2026-12-19T09:11:47Z",
+      "path": "sar/masks/20261219T0911-o68.tif",
+      "reason": "evento",
+      "sha256": "4568649256dc578266907b3917ebaf1e8a6f32d3cc7faf622ee193c714551f63",
+      "bytes": 62387
+    }
+  ],
+  "validation": {
+    "reference": "JRC GSW occurrence ≥ 50 % (1984–2021)",
+    "low_water_level_max_m": 0.08,
+    "channel_recall_low_water": {
+      "n": 33,
+      "median": 0.744,
+      "p10": 0.699,
+      "p90": 0.781
+    },
+    "channel_recall_all": {
+      "n": 276,
+      "median": 0.833,
+      "p10": 0.751,
+      "p90": 0.896
+    },
+    "jrc_precision_low_water": {
+      "n": 33,
+      "median": 0.691,
+      "p10": 0.45,
+      "p90": 0.868
+    },
+    "jrc_f1_low_water": {
+      "n": 33,
+      "median": 0.696,
+      "p10": 0.562,
+      "p90": 0.796
+    },
+    "level_vs_flooded_km2": {
+      "n": 129,
+      "pearson": 0.044,
+      "spearman": -0.022
+    },
+    "upper_quartile_level_min_m": 2.13,
+    "level_vs_flooded_km2_upper_quartile": {
+      "n": 33,
+      "pearson": 0.485,
+      "spearman": -0.026
+    },
+    "level_vs_total_water_km2": {
+      "n": 129,
+      "pearson": 0.184,
+      "spearman": 0.176
+    },
+    "threshold_clamped_fraction": 0.79,
+    "notes": [
+      "El nivel es el de la estación DMH Asunción (río Paraguay) del mismo día local; solo hay nivel diario 2021–2025 y los últimos días de 2026: el resto de la serie no tiene contraparte de nivel.",
+      "La correlación mide si el área anegada observada sube con el nivel del río; no valida la forma ni la profundidad de la inundación. Las pasadas son pocas y el nivel puede cambiar entre la pasada (06 h) y el promedio del día.",
+      "La concordancia con JRC es en celdas de ≈30 m: la orilla mezcla agua y tierra y penaliza la precisión; JRC es un compuesto histórico, no el estado del día."
+    ]
+  },
+  "limitations": [
+    "Un radar ve rugosidad, no «inundación»: el viento sobre el agua abierta la hace brillar y puede ocultarla.",
+    "En zona urbana el rebote doble (suelo inundado + paredes) hace que el agua entre edificios se vea brillante: el área anegada en barrios construidos está subestimada.",
+    "La vegetación alta o el monte inundado dispersan la señal: tampoco se detecta el agua bajo copas.",
+    "Superficies lisas (asfalto, pistas, techos metálicos) y sombras de radar pueden dar falsos positivos.",
+    "Resolución efectiva ≈ 30 m: no resuelve calles ni viviendas; no mide profundidad.",
+    "Una pasada cada 6 a 12 días (a las ~06 h hora local): la crecida entre pasadas no se observa.",
+    "El área «anegada» excluye el cauce permanente según JRC Global Surface Water (≥ 50 % de ocurrencia), que cubre 1984–2021: cambios posteriores del cauce o de lagunas cuentan como anegamiento.",
+    "El archivo RTC de Planetary Computer tiene huecos (p. ej. pocas pasadas en 2022–2024): la serie no es diaria."
+  ]
+}

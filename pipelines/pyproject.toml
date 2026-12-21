@@ -21,6 +21,8 @@ dependencies = [
   "openpyxl>=3.1",
   "psycopg[binary]>=3.2",
   "scikit-learn>=1.5",
+  "pystac-client>=0.8",
+  "planetary-computer>=1.0",
 ]
 
 [project.optional-dependencies]
@@ -43,6 +45,8 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.ruff.lint.per-file-ignores]
 "pronostica_pipelines/adapters/hydro_osm.py" = ["E501"]
 "pronostica_pipelines/scenarios/*" = ["E501"]
+"pronostica_pipelines/sar/*" = ["E501"]
+"tests/test_sar.py" = ["E501"]
 "pronostica_pipelines/cli.py" = ["E501"]
 "pronostica_pipelines/glofas*.py" = ["E501"]  # textos de limitaciones en español
 "pronostica_pipelines/upstream.py" = ["E501"]

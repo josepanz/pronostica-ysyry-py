@@ -9,6 +9,7 @@ import { configureMapLibreWorker } from '@/lib/maplibreWorker';
 import type { LatLon } from '@/lib/location/parse';
 import { PRECISION_LABEL } from '@/lib/labels';
 import { countWithoutLocation } from '@/lib/stations';
+import { SarLayerPanel } from './SarLayerPanel';
 
 interface Props {
   stations: Station[];
@@ -40,6 +41,7 @@ export default function MapView({ stations, manifest, hydro, point, flyTo, onCen
   const hydroAdded = useRef(false);
   const [error, setError] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  const [mapObj, setMapObj] = useState<maplibregl.Map | null>(null);
 
   useEffect(() => {
     if (!box.current) return;
@@ -56,6 +58,7 @@ export default function MapView({ stations, manifest, hydro, point, flyTo, onCen
     map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
     map.on('load', () => {
       loaded.current = true;
+      setMapObj(map);
       setReady(true);
     });
     map.on('error', (e) => {
@@ -213,6 +216,7 @@ export default function MapView({ stations, manifest, hydro, point, flyTo, onCen
         {hydroState === 'loading' && <span className="help" role="status">Cargando cursos de agua…</span>}
         {hydroState === 'error' && <span className="help" role="alert">No se pudo cargar la capa de cursos de agua.</span>}
       </div>
+      <SarLayerPanel map={mapObj} ready={ready} idPrefix="mapa" />
       {error && <div className="msg msg-error" role="alert">{error}</div>}
       <div ref={box} className="map" aria-label="Mapa interactivo" />
       <div className="legend" aria-label="Leyenda">

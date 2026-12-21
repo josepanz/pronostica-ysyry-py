@@ -162,3 +162,39 @@ sources:
     limitaciones: "No se intenta eludir el bloqueo"
     estado: solo_manual
     ultima_verificacion: 2026-12-20
+  - id: sentinel1-rtc-planetary-computer
+    organismo: ESA / Copernicus (Sentinel-1), RTC por Catalyst, Microsoft Planetary Computer
+    dataset: Sentinel-1 RTC IW, polarización VV (colección sentinel-1-rtc)
+    url: https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc
+    variable: retrodispersión γ⁰ (potencia lineal) → agua observada
+    unidad: adimensional (dB tras 10·log10)
+    crs: "EPSG:32721 (UTM 21S) en origen; se remuestrea a EPSG:4326 (grilla del DEM, ~30 m)"
+    datum_vertical: null
+    cobertura: "2015-05-14 → hoy; 704 escenas sobre el área piloto (2026-12-20), con huecos 2022–2024"
+    frecuencia: "6–12 días por punto (2 órbitas relativas: 68 completa, 141 parcial)"
+    licencia: "CC-BY-4.0 (campo license del STAC); términos de PC pendientes de revisión manual"
+    atribucion: "Contains modified Copernicus Sentinel data [año] processed by ESA; RTC by Catalyst, Microsoft Planetary Computer"
+    autenticacion: "ninguna (firma anónima de URL con el paquete planetary-computer)"
+    cuotas: "límites de tasa del servicio, sin cifras publicadas verificadas; lecturas por ventana (HTTP range)"
+    metodo_ingesta: "STAC + lectura por ventana de COG; incremental; falla en suave en CI"
+    limitaciones: "Radar: agua entre edificios y bajo vegetación subestimada; falsos positivos en superficies lisas; resolución efectiva ~30 m"
+    estado: experimental
+    ultima_verificacion: 2026-12-20
+  - id: jrc-gsw-planetary-computer
+    organismo: Comisión Europea – JRC (Global Surface Water), vía Planetary Computer
+    dataset: JRC Global Surface Water, occurrence (v1.4, 1984–2021)
+    url: https://planetarycomputer.microsoft.com/dataset/jrc-gsw
+    variable: ocurrencia de agua superficial (%)
+    unidad: "%"
+    crs: "EPSG:4326, 25 m"
+    datum_vertical: null
+    cobertura: "global, 1984–2021 (teselas 10°)"
+    frecuencia: estática (compuesto histórico)
+    licencia: "el STAC declara proprietary; el JRC lo ofrece de acceso libre con cita (Pekel et al., 2016); política no verificada"
+    atribucion: "Pekel, Cottam, Gorelick & Belward (2016), Nature 540:418–422, https://doi.org/10.1038/nature20584"
+    autenticacion: ninguna (firma anónima)
+    cuotas: null
+    metodo_ingesta: "Una lectura por ventana para derivar la máscara binaria del cauce permanente (se publica solo la máscara derivada)"
+    limitaciones: "Termina en 2021; compuesto, no el estado de un día"
+    estado: experimental
+    ultima_verificacion: 2026-12-20

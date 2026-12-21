@@ -20,7 +20,7 @@ convencionales), CI en cada push. Pendiente de cierre formal: probar `docker com
 - ✅ Aviso diario por Telegram.
 - 🟡 S14 Fuentes complementarias (implementado, pendiente de validar): GloFAS (caudal 1997–hoy y pronóstico a ~200 días, 10 puntos), niveles
   aguas arriba (ANA Brasil, INA Argentina; INA Puerto Pilcomayo desde 1910 correlaciona 0,996 con Asunción), 61 registros periodísticos con cita.
-- 🟡 S15 Detección de agua con radar Sentinel-1.
+- ✅ S15 Detección de agua con radar Sentinel-1 (observada, con validación parcial: no se confirmó la relación área–nivel).
 - ✅ S16 Perspectiva estacional de Asunción (mínimo marzo 2027, publicada hasta ~200 días), con reentrenamiento diario.
 - ⬜ S20 Lluvia por zona y anegamiento pluvial; lluvia de la cuenca alta en la perspectiva; selector de ubicación unificado.
 - ✅ S17 Arreglos menores (contraste de botones, 404 de precarga, CHIRPS `rnl`/`sat`, pausa de Supabase).

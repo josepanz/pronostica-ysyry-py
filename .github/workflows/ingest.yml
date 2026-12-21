@@ -13,6 +13,10 @@ on:
         description: "Reingestar los Anuarios Hidrológicos DMH 2021–2025 (5 PDFs, manual)"
         type: boolean
         default: false
+      sentinel1_since:
+        description: "Agua observada (Sentinel-1): reprocesar desde esta fecha AAAA-MM-DD (vacío = incremental). El archivo desde 2015 tarda ~1 h: preferir correrlo local"
+        type: string
+        default: ""
       chirps:
         description: "Actualizar lluvia areal CHIRPS v3.0 (incremental, final + preliminar, lectura por ventana de GeoTIFF)"
         type: boolean
@@ -60,6 +64,19 @@ jobs:
       - name: Lluvia CHIRPS (solo manual, incremental)
         if: github.event_name == 'workflow_dispatch' && inputs.chirps
         run: python -m pronostica_pipelines ingest chirps
+      # Agua observada por radar (S15). Incremental y en suave: si Planetary Computer falla o tarda, la ingesta DMH
+      # y el resto del flujo siguen (continue-on-error + timeout propio + tope de pasadas nuevas por corrida).
+      - name: Agua observada por satélite (Sentinel-1, en suave)
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          SINCE: ${{ inputs.sentinel1_since }}
+        run: |
+          if [ -n "$SINCE" ]; then
+            python -m pronostica_pipelines ingest sentinel1 --since "$SINCE" --max-new 60
+          else
+            python -m pronostica_pipelines ingest sentinel1 --max-new 8
+          fi
       # S14: caudal modelado GloFAS v4 (pronóstico de ensamble + archivo operativo, diario; reanálisis incremental)
       # y niveles aguas arriba/vecinos (ANA Brasil, INA Argentina). Una falla de fuente se registra en runs.json
       # y no frena el resto (ni borra datos previos).

@@ -1,6 +1,6 @@
 """CLI de pronostica_pipelines.
 
-ingest {dmh,dem,anuarios,hydro-osm,chirps,glofas,ana,ina,press,catalog,all} | db sync | evaluate {baselines,operational}
+ingest {dmh,dem,anuarios,hydro-osm,chirps,sentinel1,glofas,ana,ina,press,catalog,all} | db sync | evaluate {baselines,operational}
 | forecast {run,outlook} | scenarios build | analyze chirps-sensitivity
 """
 
@@ -31,10 +31,39 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="pronostica_pipelines")
     sub = ap.add_subparsers(dest="cmd", required=True)
     ing = sub.add_parser("ingest")
-    ing.add_argument("target", choices=["dmh", "dem", "anuarios", "hydro-osm", "chirps", "glofas", "ana", "ina", "press", "catalog", "all"])
-    ing.add_argument("--backfill", action="store_true", help="glofas: rebajar la reanálisis completa (por defecto, incremental)")
+    ing.add_argument(
+        "target",
+        choices=[
+            "dmh",
+            "dem",
+            "anuarios",
+            "hydro-osm",
+            "chirps",
+            "sentinel1",
+            "glofas",
+            "ana",
+            "ina",
+            "press",
+            "catalog",
+            "all",
+        ],
+    )
+    ing.add_argument(
+        "--backfill",
+        action="store_true",
+        help="glofas: rebajar la reanálisis completa (por defecto, incremental)",
+    )
     ing.add_argument("--verify", action="store_true", help="press: re-descargar cada URL y verificar la cita")
     ing.add_argument("--point", help="glofas: solo este punto")
+    ing.add_argument(
+        "--since", help="sentinel1: buscar pasadas desde esta fecha (AAAA-MM-DD); por defecto incremental"
+    )
+    ing.add_argument(
+        "--max-new",
+        type=int,
+        help="sentinel1: máximo de pasadas nuevas a procesar (las más recientes primero)",
+    )
+    ing.add_argument("--workers", type=int, default=4, help="sentinel1: lecturas en paralelo")
     ing.add_argument("--layer", action="append", help="hydro-osm: solo esta capa (osm-pilot | osm-py-rivers)")
     db = sub.add_parser("db", help="base de datos Postgres/Supabase")
     db.add_argument("action", choices=["sync"])
@@ -78,7 +107,14 @@ def main(argv: list[str] | None = None) -> int:
         from .glofas_fit import run_fits
 
         for sid, r in run_fits(Paths()):
-            print(f"evaluate glofas-fit {sid}: " + ("sin solapamiento suficiente" if r is None else f"r={r['pearson_r']} lag={r['best_lag_days']} MAE={r['residual']['mae_m']} m (test {r['residual']['mae_m_test_half']} m)"))
+            print(
+                f"evaluate glofas-fit {sid}: "
+                + (
+                    "sin solapamiento suficiente"
+                    if r is None
+                    else f"r={r['pearson_r']} lag={r['best_lag_days']} MAE={r['residual']['mae_m']} m (test {r['residual']['mae_m_test_half']} m)"
+                )
+            )
         return 0
     if args.cmd == "evaluate":
         from .forecast.evaluate import run_baselines, run_operational_eval
@@ -163,7 +199,22 @@ def main(argv: list[str] | None = None) -> int:
                 f"sin_dato={run['records_rejected']}"
                 + (f" error={run['error_message']}" if run["error_message"] else "")
             )
-    if t in ("glofas", "all"):  # pronóstico/archivo diario; la reanálisis es incremental (o completa con --backfill)
+    if (
+        t == "sentinel1"
+    ):  # no forma parte de `all`; en CI corre como paso aparte que no puede romper la ingesta DMH
+        from .sar.run import run_sentinel1
+
+        r = run_sentinel1(paths, since=args.since, max_new=args.max_new, workers=args.workers)
+        c = r["manifest"]["counts"]
+        print(
+            f"sentinel1: encontradas={r['found']} nuevas={r['new']} máscaras={r['written']} "
+            f"baja_cobertura={r['low_coverage']} parciales={r['partial']} fallidas={r['failed']} | total pasadas={c['passes']} "
+            f"(ok={c['passes_ok']}) máscaras publicadas={c['masks']}"
+        )
+    if t in (
+        "glofas",
+        "all",
+    ):  # pronóstico/archivo diario; la reanálisis es incremental (o completa con --backfill)
         from .glofas import ingest_glofas
 
         for run in ingest_glofas(paths, backfill=args.backfill, only=args.point):

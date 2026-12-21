@@ -146,6 +146,16 @@ Si detectás que una atribución o licencia de esta lista es incorrecta, abrí u
 | Atribución | Weather data by Open-Meteo.com (CC BY 4.0) — https://open-meteo.com/ |
 | Restricciones | La API gratuita es solo para uso no comercial (menos de 10 000 llamadas/día, 5 000/hora y 600/minuto); sitios con publicidad o suscripciones requieren plan de pago. |
 
+### 10. Sentinel-1 RTC (Microsoft Planetary Computer) y JRC Global Surface Water — agua observada por radar
+
+| Campo | Valor |
+|---|---|
+| Organismo | ESA / Unión Europea (Copernicus, misión Sentinel-1); RTC procesado por Catalyst y distribuido por Microsoft Planetary Computer; JRC (Comisión Europea) para Global Surface Water |
+| URL | https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc ; STAC https://planetarycomputer.microsoft.com/api/stac/v1 ; https://planetarycomputer.microsoft.com/dataset/jrc-gsw |
+| Uso en el proyecto | Lectura por ventana del recorte del área piloto (`ingest sentinel1`), clasificación de agua por pasada y publicación de máscaras derivadas (`sar/masks/*.tif`), la serie de área (`sar/flooded-area.json`) y el cauce permanente derivado de JRC. No se redistribuyen las escenas ni el raster del JRC. |
+| Licencia | Sentinel-1 RTC: `CC-BY-4.0` según el campo `license` de la colección STAC (leído 2026-12-20); datos Copernicus Sentinel de acceso libre y gratuito. Términos de Planetary Computer: https://planetarycomputer.microsoft.com/terms (página con JavaScript, no leída automáticamente: pendiente de revisión manual). JRC GSW: el STAC lo declara `proprietary`; el JRC lo ofrece de acceso libre con cita obligatoria (no se verificó su página de política de datos). |
+| Atribución | «Contains modified Copernicus Sentinel data 2015–2026 processed by ESA»; Sentinel-1 RTC by Catalyst, distributed by Microsoft Planetary Computer. Pekel, J.-F., Cottam, A., Gorelick, N. & Belward, A. S. (2016), High-resolution mapping of global surface water and its long-term changes, *Nature* 540, 418–422, https://doi.org/10.1038/nature20584. |
+| Restricciones | Producto derivado automático («observado por satélite (radar), estimación automática, puede fallar»): subestima el agua entre edificios y bajo vegetación y puede confundir superficies lisas con agua. Planetary Computer pide cuenta para algunos usos de tokens SAS; la firma anónima funcionó al 2026-12-20, sujeta a límites de tasa del servicio. |
 ### 10. GloFAS v4 vía Open-Meteo Flood API — Caudal modelado (S14)
 
 | Campo | Valor |

@@ -252,6 +252,11 @@ async function e2eCiudadano(width, scheme = 'light') {
   if (!/peor caso razonable/.test(txt)) fail('a +40 días falta la frase con el peor caso razonable');
   if ((await page.locator('.answer .answer-title').first().textContent())?.includes('perspectiva') !== true) fail('el título de la respuesta no aclara que es perspectiva');
   await page.screenshot({ path: join(shots, `ciudadano-mas-alla-${width}.png`) });
+  // Evidencia satelital de apoyo (S15): una frase en español sobre la última pasada, con la cautela del radar
+  await page.locator('.sar-evidence p').first().waitFor({ timeout: 20000 }).catch(() => fail('sin evidencia satelital (.sar-evidence)'));
+  const sarText = (await page.locator('.sar-evidence').first().textContent().catch(() => '')) ?? '';
+  if (!/pasada del sat[eé]lite/i.test(sarText) || !/radar/i.test(sarText)) fail(`evidencia satelital sin la frase esperada: ${sarText.slice(0, 120)}`);
+  answersLog.push(`@${width} satélite: ${sarText.replace(/\s+/g, ' ').slice(0, 160)}`);
   // Guardar un lugar y que sobreviva a la recarga (solo localStorage)
   await page.getByRole('button', { name: 'En 1 semana', exact: true }).click();
   await page.locator('#place-name').fill('Mi casa');
@@ -266,6 +271,43 @@ async function e2eCiudadano(width, scheme = 'light') {
   for (const e of errors) consoleNotes.push(`/me-llega-el-agua/ e2e @${width}: ${e}`);
   await ctx.close();
 }
+// Capa «Agua observada por satélite» (S15) en /mapa/ y /escenarios/: casilla, selector de pasadas, leyenda, pie con fecha y fuente
+async function e2eSar(path, width) {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  const isPrefetch = (u) => /\/__next\.[^/]*\.txt\?_rsc=/.test(u);
+  page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource.*404/.test(m.text())) errors.push(`console: ${m.text()}`); });
+  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+  page.on('requestfailed', (r) => isPrefetch(r.url()) || errors.push(`requestfailed: ${r.url()} (${r.failure()?.errorText})`));
+  page.on('response', (r) => { if (r.status() >= 400 && !isPrefetch(r.url())) errors.push(`http ${r.status()}: ${r.url()}`); });
+  const fail = (m) => failures.push(`SAR ${path} @${width}: ${m}`);
+  await page.goto(`${origin}${BASE}${path}`, { waitUntil: 'networkidle' });
+  try { await page.waitForSelector('canvas.maplibregl-canvas', { timeout: 20000 }); await page.waitForTimeout(2500); } catch { fail('el mapa no creó canvas'); }
+  const box = page.getByLabel('Agua observada por satélite (radar)');
+  await box.waitFor({ timeout: 15000 }).catch(() => fail('no aparece la casilla de la capa'));
+  await box.check();
+  const select = page.locator('.sar-date select');
+  await select.waitFor({ timeout: 15000 }).catch(() => fail('no aparece el selector de fecha de pasada'));
+  const n = await select.locator('option').count();
+  if (n < 2) fail(`el selector tiene ${n} pasadas`);
+  await page.waitForTimeout(2500);
+  const legend = await page.locator('.sar-legend').isVisible().catch(() => false);
+  const caption = (await page.locator('.sar-panel .help[role=status]').first().textContent().catch(() => '')) ?? '';
+  if (!legend) fail('sin leyenda');
+  if (!/radar/.test(caption) || !/estimaci[oó]n autom[aá]tica/.test(caption)) fail(`pie sin rótulo de radar: ${caption.slice(0, 100)}`);
+  if ((await page.locator('.msg-error').count()) > 0) fail('hay un mensaje de error');
+  // La imagen de la capa debe estar en el estilo del mapa (fuente image visible)
+  await page.screenshot({ path: join(shots, `sar-${path.replace(/\//g, '')}-${width}.png`), fullPage: true });
+  if (path === '/escenarios/') {
+    await page.locator('#sar-h').waitFor({ timeout: 15000 }).catch(() => fail('sin la sección de serie de agua observada'));
+    await page.locator('.sar-chart canvas').first().waitFor({ timeout: 15000 }).catch(() => fail('el gráfico de área vs nivel no dibujó'));
+  }
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  for (const e of errors) consoleNotes.push(`${path} sar @${width}: ${e}`);
+  await ctx.close();
+}
+for (const w of [390, 1440]) for (const p of ['/mapa/', '/escenarios/']) await e2eSar(p, w);
 await e2eCiudadano(390);
 await e2eCiudadano(1440);
 await e2eCiudadano(390, 'dark');
