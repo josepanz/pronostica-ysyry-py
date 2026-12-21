@@ -5,7 +5,7 @@ import { clampDate, isIsoDate, type DateRange } from './range';
 export interface CitizenQuery {
   lat: number | null;
   lon: number | null;
-  /** Rango «desde / hasta» ya validado (no anterior a hoy, tope un año). null si el enlace no trae fechas. */
+  /** Rango «desde / hasta» ya validado (entre `min` —por defecto hoy— y un año adelante). null si el enlace no trae fechas. */
   range: DateRange | null;
   /** Fecha que se estaba mostrando (dentro del rango). null = «hasta». */
   shown: string | null;
@@ -16,13 +16,15 @@ export interface CitizenQuery {
 /**
  * `?lat=…&lon=…&desde=…&hasta=…&fecha=…&caso=pesimista&n=…`.
  * Compatibilidad: un enlace viejo con solo `fecha` equivale a desde = hoy, hasta = fecha.
- * Valores inválidos se descartan; fechas pasadas se llevan a hoy; tope un año.
+ * Valores inválidos se descartan; las fechas se llevan a [min, hoy + 1 año]. `min` (S22) es la fecha más antigua con un nivel
+ * usable (serie reconstruida); sin ella, hoy (como antes).
+ * Un `fecha` suelta del pasado equivale a ese solo día.
  */
-export function parseCitizenQuery(search: string, today: string): CitizenQuery {
+export function parseCitizenQuery(search: string, today: string, min: string = today): CitizenQuery {
   const q = new URLSearchParams(search);
   const loc = parseLocationQuery(search);
   const max = addDays(today, 365);
-  const fix = (v: string | null): string | null => (isIsoDate(v) ? clampDate(v, today, max) : null);
+  const fix = (v: string | null): string | null => (isIsoDate(v) ? clampDate(v, min, max) : null);
   const desde = fix(q.get('desde'));
   const hasta = fix(q.get('hasta'));
   const fecha = fix(q.get('fecha'));
@@ -32,7 +34,7 @@ export function parseCitizenQuery(search: string, today: string): CitizenQuery {
     const from = desde ?? today;
     range = to < from ? { from: to, to } : { from, to };
   } else if (fecha) {
-    range = { from: today, to: fecha };
+    range = fecha < today ? { from: fecha, to: fecha } : { from: today, to: fecha };
   }
   let shown: string | null = null;
   if (range && fecha && (desde || hasta)) shown = clampDate(fecha, range.from, range.to);

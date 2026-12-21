@@ -87,6 +87,13 @@ export default function ScenarioMap({ field, forceTexture, point, onReady, onTex
     map.on('error', (e) => {
       if (!handle.current) cbs.current.onError(`No se pudo cargar el mapa base: ${e.error?.message ?? 'error de red'}.`);
     });
+    // Cámara visible en el DOM (la verificación visual comprueba que ▶ no la mueve).
+    const publishCamera = () => {
+      const c = map.getCenter();
+      box.current?.setAttribute('data-camera', `${c.lng.toFixed(5)},${c.lat.toFixed(5)},${map.getZoom().toFixed(2)}`);
+    };
+    map.on('load', publishCamera);
+    map.on('moveend', publishCamera);
     map.on('click', (e) => cbs.current.onPick({ lat: e.lngLat.lat, lon: e.lngLat.lng }));
     return () => {
       map.remove();

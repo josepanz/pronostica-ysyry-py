@@ -5,6 +5,7 @@
  * (c) textos, referencias históricas y equivalencias cotidianas.
  */
 import type { Outlook, ScenarioGauge, ScenarioPreset, TrendBandRow, TrendError } from '../contracts';
+import { pastLevel, pastSentence, type LevelHistory, type PastSource } from '../history/level';
 import { OUTLOOK_NOTICE, outlookEnd, outlookLevelOn, outlookSentence, usableOutlook, type OutlookMode } from '../outlook/shared';
 import { estimateLevel } from '../scenarios/estimate';
 import { connectMargin, waterBand, type LevelEstimate, type WaterBand } from '../scenarios/model';
@@ -26,7 +27,12 @@ export const TONE_TITLE: Record<Tone, string> = {
 };
 
 /** Título de la respuesta; para la perspectiva se aclara que es muy incierta. */
-export function toneTitleFor(tone: Tone, perspective: boolean): string {
+export function toneTitleFor(tone: Tone, perspective: boolean, past = false): string {
+  if (past && tone !== 'unknown') {
+    if (tone === 'safe') return 'Ese día no le llegó el agua del río, ni contando la incertidumbre';
+    if (tone === 'near') return 'Ese día el agua del río no llegó, pero quedó cerca';
+    return 'Ese día el agua del río sí llegó';
+  }
   if (!perspective || tone === 'unknown') return TONE_TITLE[tone];
   if (tone === 'safe') return 'Según la perspectiva, no le llegaría ni en el peor caso razonable (muy incierto)';
   if (tone === 'near') return 'Según la perspectiva, con lo más probable no llega pero queda cerca (muy incierto). Estate atento';
@@ -66,9 +72,38 @@ export interface RiverInput {
   /** Perspectiva estacional publicada: se usa SOLO para fechas a más de 14 días. */
   outlook?: Outlook | null;
   outlookMode?: OutlookMode;
+  /** Serie histórica (DMH + reconstruida): para fechas anteriores a hoy (S22). Sin ella solo se usan las lecturas de la DMH. */
+  history?: LevelHistory | null;
 }
 
-export type RiverSource = 'observado' | 'dmh' | 'dmh-sostenido' | 'amortiguada' | 'lineal' | 'perspectiva';
+export type RiverSource = 'observado' | 'dmh' | 'dmh-sostenido' | 'amortiguada' | 'lineal' | 'perspectiva' | PastSource;
+
+/** «río en Asunción 8,26 m» (o con rango «entre a y b m») para la cabecera de la simulación. */
+export function levelSummary(l: LevelEstimate): string {
+  return Math.abs(l.high - l.low) < 0.005 ? `río en Asunción ${meters(l.central)} m` : `río en Asunción ${meters(l.central)} m (entre ${meters(l.low)} y ${meters(l.high)})`;
+}
+
+/** Etiqueta corta de la fuente de un día, para el ▶ («medido», «reconstruido», «pronóstico»…). */
+export function riverSourceTag(r: RiverForDate): string {
+  if (!r.ok) return 'sin dato';
+  switch (r.source) {
+    case 'medido':
+    case 'observado':
+      return 'medido (DMH)';
+    case 'reconstruido':
+      return 'reconstruido';
+    case 'interpolado':
+      return 'reconstruido (interpolado)';
+    case 'prensa':
+      return 'prensa';
+    case 'dmh':
+      return 'pronóstico oficial DMH';
+    case 'perspectiva':
+      return 'perspectiva';
+    default:
+      return 'estimación propia';
+  }
+}
 
 export type RiverForDate =
   | {
@@ -85,7 +120,7 @@ export type RiverForDate =
       /** Frase lista para mostrar (solo `perspectiva`). */
       sentence?: string;
     }
-  | { ok: false; kind: 'horizon' | 'insufficient'; reason: string };
+  | { ok: false; kind: 'horizon' | 'insufficient' | 'nodata'; reason: string };
 
 const NO_HORIZON = 'Más allá de 2 semanas nadie puede estimarlo con datos; ni nosotros ni el pronóstico oficial.';
 
@@ -108,6 +143,12 @@ function activeDmh(presets: readonly ScenarioPreset[], today: string): ScenarioP
  */
 export function riverForDate(i: RiverInput): RiverForDate {
   const daysAhead = diffDays(i.today, i.date);
+  if (daysAhead < 0) {
+    // Pasado (S22): medido por la DMH → reconstruido con su σ → interpolado → sin dato. El futuro sigue igual, más abajo.
+    const p = pastLevel(i.date, i.history ?? null, i.observations);
+    if (!p.ok) return { ok: false, kind: 'nodata', reason: p.reason };
+    return { ok: true, source: p.source, level: p.level, sourceText: p.sourceText, assumption: p.assumption, cautions: p.cautions, daysAhead, sentence: pastSentence(i.date, p) };
+  }
   if (daysAhead > MAX_HORIZON_DAYS) {
     const o = usableOutlook(i.outlook, i.today);
     if (!o) return { ok: false, kind: 'horizon', reason: NO_HORIZON };
@@ -207,6 +248,7 @@ function linearRiver(i: RiverInput): RiverForDate {
  */
 export function worstCaseRiver(i: RiverInput): RiverForDate {
   const daysAhead = diffDays(i.today, i.date);
+  if (daysAhead < 0) return { ok: false, kind: 'insufficient', reason: 'El peor caso se calcula solo hacia adelante.' };
   if (daysAhead > MAX_HORIZON_DAYS) return { ok: false, kind: 'horizon', reason: NO_HORIZON };
   const r = linearRiver(i);
   if (!r.ok) return r;
@@ -290,17 +332,26 @@ export function depthText(m: number): string {
   return `unos ${meters(Math.round(m * 10) / 10, 1)} m`;
 }
 
-/** Primera línea de la tarjeta: respuesta sí/no para el caso MÁS PROBABLE. */
-export function centralVerdict(a: PlaceAnswer, perspective: boolean): string {
-  if (a.tone === 'unknown') return a.why === 'outside' ? 'Fuera del área que podemos calcular' : 'Sin datos suficientes';
+/** Primera línea de la tarjeta: respuesta sí/no para el caso MÁS PROBABLE (en pasado si la fecha ya pasó). */
+export function centralVerdict(a: PlaceAnswer, perspective: boolean, past = false): string {
+  if (a.tone === 'unknown') return a.why === 'outside' ? 'Fuera del área que podemos calcular' : a.why === 'river' && past ? 'Sin dato del río ese día' : 'Sin datos suficientes';
+  if (past) {
+    if (a.reachesCentral) return `Ese día el agua del río SÍ llegó a este lugar, ${depthText(a.depthCentralM ?? 0)}, según el relieve`;
+    return 'Ese día el agua del río NO llegó a este lugar, según el relieve';
+  }
   const pre = perspective ? 'Según la perspectiva (muy incierta), con' : 'Con';
   if (a.reachesCentral) return `${pre} lo más probable, el agua SÍ llega a este lugar, ${depthText(a.depthCentralM ?? 0)}`;
   return `${pre} lo más probable, el agua NO llega a este lugar`;
 }
 
-/** Segunda línea, aparte: el peor caso razonable. */
-export function worstVerdict(a: PlaceAnswer): string {
+/** Segunda línea, aparte: el peor caso razonable (en pasado: contando la incertidumbre de la reconstrucción y del relieve). */
+export function worstVerdict(a: PlaceAnswer, past = false): string {
   if (a.tone === 'unknown') return '';
+  if (past) {
+    if (a.reachesWorst) return `Contando la incertidumbre, ese día SÍ habría llegado, ${depthText(a.depthWorstM ?? 0)}.`;
+    if (a.tone === 'near') return `Contando la incertidumbre, no habría llegado, pero quedó cerca (menos de ${meters(SAFETY_MARGIN_M, 0)} m de margen).`;
+    return 'Contando la incertidumbre, tampoco habría llegado.';
+  }
   if (a.reachesWorst) return `En el peor caso razonable: SÍ llega, ${depthText(a.depthWorstM ?? 0)}.`;
   if (a.tone === 'near') return `En el peor caso razonable no llega, pero queda cerca (menos de ${meters(SAFETY_MARGIN_M, 0)} m de margen).`;
   return 'En el peor caso razonable tampoco llega.';
@@ -359,13 +410,13 @@ export function everydayEquivalent(m: number): string {
   return `como ${meters(floors, 1).replace(',0', '')} pisos de una casa`;
 }
 
-export function gapSentence(marginCentral: number): string {
+export function gapSentence(marginCentral: number, past = false): string {
   const r = round05(marginCentral);
-  if (Math.abs(marginCentral) < 0.25) return 'El agua llegaría aproximadamente al mismo nivel que tu lugar.';
+  if (Math.abs(marginCentral) < 0.25) return past ? 'El agua llegó aproximadamente al mismo nivel que tu lugar.' : 'El agua llegaría aproximadamente al mismo nivel que tu lugar.';
   const txt = meters(Math.abs(r), 1).replace(',0', '');
   const unit = Math.abs(r) === 1 ? 'metro' : 'metros';
-  if (marginCentral > 0) return `Al agua le faltarían aproximadamente ${txt} ${unit} para llegar a tu lugar (${everydayEquivalent(r)}).`;
-  return `El agua podría superar ese punto por aproximadamente ${txt} ${unit} (${everydayEquivalent(r)}).`;
+  if (marginCentral > 0) return past ? `Al agua le faltaron aproximadamente ${txt} ${unit} para llegar a tu lugar (${everydayEquivalent(r)}).` : `Al agua le faltarían aproximadamente ${txt} ${unit} para llegar a tu lugar (${everydayEquivalent(r)}).`;
+  return past ? `El agua superó ese punto por aproximadamente ${txt} ${unit} (${everydayEquivalent(r)}).` : `El agua podría superar ese punto por aproximadamente ${txt} ${unit} (${everydayEquivalent(r)}).`;
 }
 
 /* ---------- Frases ---------- */

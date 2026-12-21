@@ -1,9 +1,11 @@
 import type { Outlook, ScenarioPreset, TrendError } from '../contracts';
+import type { RiverForDate } from '../citizen/simple';
+import { pastLevel, pastSentence, type LevelHistory, type PastSource } from '../history/level';
 import { OUTLOOK_NOTICE, outlookEnd, outlookLevelOn, outlookSentence, usableOutlook, type OutlookMode } from '../outlook/shared';
 import type { LevelEstimate } from './model';
 import { MAX_HORIZON_DAYS, diffDays, trendProjection, type Obs } from './trend';
 
-export type LevelSource = 'ultimo' | 'dmh' | 'tendencia' | 'manual' | 'preset' | 'perspectiva';
+export type LevelSource = 'ultimo' | 'dmh' | 'tendencia' | 'manual' | 'preset' | 'perspectiva' | 'historico' | 'combinada';
 
 export interface EstimateInput {
   source: LevelSource;
@@ -19,10 +21,12 @@ export interface EstimateInput {
   /** Perspectiva estacional publicada (fuente `perspectiva`). */
   outlook?: Outlook | null;
   outlookMode?: OutlookMode;
+  /** Serie histórica (DMH + reconstruida) para fechas anteriores a hoy (fuente `historico`, y tendencia/perspectiva con fecha pasada). */
+  history?: LevelHistory | null;
 }
 
 export type Estimate =
-  | { ok: true; level: LevelEstimate; label: string; notes: string[]; kind: 'observed' | 'official' | 'trend' | 'manual' | 'preset' | 'outlook' }
+  | { ok: true; level: LevelEstimate; label: string; notes: string[]; kind: 'observed' | 'official' | 'trend' | 'manual' | 'preset' | 'outlook' | 'historic' | 'combined'; /** Etiqueta corta de la fuente (fuente combinada). */ tag?: string; /** Respuesta del helper de la vista ciudadana (fuente combinada): permite el mismo veredicto por lugar. */ river?: Extract<RiverForDate, { ok: true }>; /** Fuente de un nivel histórico (`medido`/`reconstruido`…). */ pastSource?: PastSource }
   | { ok: false; reason: string };
 
 const m2 = (n: number) => n.toFixed(2).replace('.', ',');
@@ -30,7 +34,24 @@ const m2 = (n: number) => n.toFixed(2).replace('.', ',');
 export const MANUAL_MIN = -2;
 export const MANUAL_MAX = 15;
 
+/** Nivel de una fecha pasada (histórico). Mismo ayudante que la vista ciudadana (`pastLevel`). */
+function historicEstimate(i: EstimateInput): Estimate {
+  const p = pastLevel(i.date, i.history ?? null, i.observations);
+  if (!p.ok) return { ok: false, reason: p.reason };
+  const notes = [...p.cautions];
+  if (p.assumption) notes.unshift(p.assumption);
+  return { ok: true, kind: 'historic', level: p.level, label: pastSentence(i.date, p), notes, pastSource: p.source };
+}
+
 export function estimateLevel(i: EstimateInput): Estimate {
+  if (i.source === 'combinada') return { ok: false, reason: 'La fuente combinada se calcula con estimateAny (misma regla que ¿Me llega el agua?).' };
+  const past = diffDays(i.today, i.date) < 0;
+  if (i.source === 'historico') {
+    if (!past && i.date !== i.today) return { ok: false, reason: 'La fuente «Histórico» es para hoy o fechas pasadas.' };
+    return historicEstimate({ ...i, date: i.date });
+  }
+  // Una fecha pasada con tendencia o perspectiva se resuelve con el histórico (el ▶ cruza del pasado al futuro).
+  if (past && (i.source === 'tendencia' || i.source === 'perspectiva')) return historicEstimate(i);
   switch (i.source) {
     case 'ultimo': {
       const last = i.observations[i.observations.length - 1];
@@ -91,4 +112,27 @@ export function estimateLevel(i: EstimateInput): Estimate {
 export function dateInHorizon(date: string, today: string): boolean {
   const d = diffDays(today, date);
   return d >= 0 && d <= MAX_HORIZON_DAYS;
+}
+
+/** Etiqueta corta de la fuente del cuadro mostrado (para el ▶ de /escenarios). */
+export function estimateTag(e: Estimate): string {
+  if (!e.ok) return 'sin dato';
+  switch (e.kind) {
+    case 'historic':
+      return e.pastSource === 'medido' ? 'medido (DMH)' : e.pastSource === 'prensa' ? 'prensa' : e.pastSource === 'interpolado' ? 'reconstruido (interpolado)' : 'reconstruido';
+    case 'observed':
+      return 'medido (DMH)';
+    case 'official':
+      return 'pronóstico oficial DMH';
+    case 'trend':
+      return 'tendencia (estimación propia)';
+    case 'outlook':
+      return 'perspectiva';
+    case 'manual':
+      return 'nivel manual';
+    case 'preset':
+      return 'nivel de referencia';
+    case 'combined':
+      return e.tag ?? 'combinada';
+  }
 }

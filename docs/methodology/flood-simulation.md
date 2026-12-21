@@ -190,3 +190,32 @@ línea «hoy»          = cero + último nivel observado + pendiente_media · di
   altura del agua sobre el relieve del DSM en cm (redondeada a propósito: el DSM incluye edificios y árboles), y aparte el peor caso.
 - `/escenarios` usa el mismo azul y el mismo rayado ámbar opcional; el modo «cota hipotética» sigue con clases de profundidad.
 - Rango «desde / hasta» y ▶: ver `apps/web/lib/citizen/range.ts` (diario hasta 21 días, semanal después; el enlace lleva `desde`, `hasta`, `fecha`).
+
+## S22 — retrospectiva (fechas pasadas)
+
+**Rango.** «Desde» y «hasta» pueden ir hacia atrás hasta la primera fecha con nivel usable de la estación que maneja la simulación (Asunción): `min = history.start` = **1910-01-02** (serie reconstruida `outlook/dmh-2000086218.reconstructed.json`; la DMH publicada empieza el 2021-01-01). El resto de las estaciones no maneja la simulación (el modelo usa solo Asunción). Los rangos pueden cruzar de pasado a futuro (p. ej. 1 dic → fin de enero). Sin serie reconstruida, el mínimo vuelve a ser hoy (comportamiento anterior). El enlace (`desde`, `hasta`, `fecha`) se acota a `[min, hoy + 1 año]`; un `fecha` suelto del pasado equivale a ese solo día.
+
+**Atajos del pasado** (`pastQuickRanges`, solo los que caen en `[min, hoy]`):
+
+| Botón | Regla |
+|---|---|
+| Hace 1 semana / Hace 1 mes | de hoy − 7 (o − 30) días hasta hoy |
+| Inicio de la crecida (1 oct) | desde `event_window_start` del radar (2026-10-01) hasta hoy: **convención del proyecto**, no un umbral hidrológico |
+| Pico 1983 / 1992 / 2014 / 2019 | ±10 días alrededor del máximo diario de ese año en la serie (medida o reconstruida), solo si la serie tiene ese año. Nota: el máximo reconstruido de 1983 es 8,83 m (29-05) vs. 9,01 m documentado (ANNP/DMH) |
+
+El botón se marca solo si «desde» y «hasta» coinciden exactamente con la regla (también al elegir en el calendario).
+
+**Nivel de una fecha pasada** (`lib/history/level.ts → pastLevel`, usado por `riverForDate` —texto, color, mapa— y por `/escenarios`):
+1. lectura de la DMH → «medido por la DMH», sin banda;
+2. serie reconstruida `p` → «reconstruido a partir de Puerto Pilcomayo (INA), ±σ m»; banda = valor ± σ (0,11 m desde 1980; 0,186 m antes);
+3. `i` (hueco ≤ 5 días interpolado) con su σ; `r` (prensa) se contempla pero hoy no hay filas;
+4. sin dato → no se dibuja agua. Antes de 1980: aviso de que no hay verificación independiente. La DMH siempre pisa al proxy del mismo día. La lógica de futuro (hoy en adelante) no cambió.
+La respuesta se redacta en pasado («ese día el río estaba en… / el agua llegó / no llegó a este lugar, según el relieve»); el rayado ámbar se lee «podría haber llegado (contando la incertidumbre)»; el «peor caso» de tendencia solo existe hacia adelante.
+
+**▶.** Hasta 21 días: de a 1 día; hasta 366 días: semanal; más: mensual; más de ~10 años: trimestral. Cada cuadro muestra su fuente (medido / reconstruido / pronóstico oficial / estimación propia / perspectiva) y si hay imagen del satélite. La cámara del mapa no se mueve durante ▶.
+
+**`/escenarios`.** Fuente nueva «Histórico (medido o reconstruido, fechas pasadas)» (hoy o antes). «Tendencia» y «Perspectiva» con una fecha pasada se resuelven con el mismo histórico para que ▶ cruce del pasado al futuro. La capa del satélite propone sola la pasada con máscara a ±3 días de la fecha.
+
+**Límites.** Antes de 2021 todo nivel es una reconstrucción con un offset ajustado (no lecturas); sin validar la forma del agua en eventos pasados; el DSM actual no refleja cambios de relieve ni defensas de épocas pasadas.
+
+**Cabecera y fuente combinada (S22).** Ambas pantallas muestran sobre el mapa una cabecera siempre visible: «Simulación del 1 de diciembre de 2026 al 31 de enero de 2027 · mostrando: martes 24 de diciembre de 2026 — río en Asunción 8,75 m (fuente)», con barra de avance y los extremos del rango, que cambia en cada cuadro de ▶. `/escenarios` abre por defecto con la fuente **Combinada (recomendada)**, que llama al mismo `riverForDate` de la vista ciudadana (`lib/scenarios/combined.ts`): misma fecha ⇒ mismo nivel, misma banda y mismo azul/ámbar; en la ficha del punto repite el veredicto de «¿Me llega el agua?». Las demás fuentes quedan en el grupo «Avanzado», con una línea de explicación y el aviso «Esta fuente puede diferir de ¿Me llega el agua?». Durante ▶ el mapa se puede alejar/mover: solo se reencuadra cuando el usuario elige un lugar (`focus.n`), nunca por cuadro.

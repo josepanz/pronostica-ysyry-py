@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { DemManifest, ScenarioManifest } from '@/lib/contracts';
 import type { LatLon } from '@/lib/location/parse';
+import { estimateTag } from '@/lib/scenarios/estimate';
 import { areaAt, SCENARIO_NOTICE, UNOFFICIAL_NOTICE, waterBand } from '@/lib/scenarios/model';
 import { appendLocation, parseLocationQuery } from '@/lib/location/url';
 import { mapWaterParams, noWaterParams } from '@/lib/scenarios/waterParams';
@@ -11,6 +12,8 @@ import { todayInAsuncion } from '@/lib/scenarios/trend';
 import { parseScenarioQuery, serializeScenarioQuery, type ScenarioState } from '@/lib/scenarios/url';
 import { useScenarioData, type ScenarioData } from '@/lib/scenarios/useScenarioData';
 import type { RasterField, TextureMode, WaterParams } from '@/lib/scenarios/waterLayer';
+import { SimulationHeader } from './SimulationHeader';
+import { levelSummary } from '@/lib/citizen/simple';
 import { LocationPicker } from './LocationPicker';
 import { PointScenario } from './PointScenario';
 import { PondingLayerPanel } from './PondingLayerPanel';
@@ -236,6 +239,9 @@ function Loaded({ data }: { data: ScenarioData }) {
     h.map.triggerRepaint();
   };
 
+  const dated = state.source === 'combinada' || state.source === 'tendencia' || state.source === 'perspectiva' || state.source === 'historico' || state.source === 'dmh';
+  const headerDate = state.date ?? today;
+  const headerRange = dated ? { from: state.from ?? headerDate, to: state.to ?? headerDate } : { from: headerDate, to: headerDate };
   const showChart = state.source === 'tendencia' || state.source === 'dmh' || state.source === 'ultimo';
   const marker = state.mode === 'cota' ? { low: liveCentral, high: liveCentral } : { low: liveCentral, high: liveWorst };
 
@@ -335,7 +341,12 @@ function Loaded({ data }: { data: ScenarioData }) {
       <div className="scen-main">
         {problem && <div className="msg msg-error" role="alert">{problem}</div>}
         <div className="map-wrap">
-          <SarLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" />
+          {state.mode === 'escala' ? (
+            <SimulationHeader range={headerRange} date={headerDate} levelText={estimate.ok ? levelSummary(estimate.level) : null} tag={estimate.ok ? estimateTag(estimate) : null} />
+          ) : (
+            <div className="sim-header" data-testid="cabecera-simulacion"><p><strong>Cota hipotética</strong> de {f2(hTarget)} m s.n.m.: no es una fecha ni un nivel medido.</p></div>
+          )}
+          <SarLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" date={state.mode === 'escala' ? (state.date ?? null) : null} today={today} />
           <PondingLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" />
           <ScenarioMap
             field={field}
@@ -366,7 +377,7 @@ function Loaded({ data }: { data: ScenarioData }) {
         {point && (
           <section className="card" aria-labelledby="pt-h">
             <h2 id="pt-h">Punto elegido ({point.lat.toFixed(5)}, {point.lon.toFixed(5)})</h2>
-            <PointScenario point={point} manifest={manifest as ScenarioManifest} estimate={estimate} hypothetical={hypo} />
+            <PointScenario point={point} manifest={manifest as ScenarioManifest} estimate={estimate} hypothetical={hypo} dem={dem as DemManifest | null} />
           </section>
         )}
 

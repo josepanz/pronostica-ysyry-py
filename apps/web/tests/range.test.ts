@@ -42,13 +42,13 @@ describe('atajos de fecha', () => {
   });
   it('el botón se marca solo si desde = hoy y hasta coincide; elegir en el calendario lo marca o lo desmarca', () => {
     const q = quickRanges(TODAY, MAX);
-    expect(matchingQuick({ from: TODAY, to: '2026-12-27' }, TODAY, q)?.id).toBe('1s');
-    expect(matchingQuick({ from: TODAY, to: '2027-02-28' }, TODAY, q)?.id).toBe('fin-2');
-    expect(matchingQuick({ from: TODAY, to: '2026-12-28' }, TODAY, q)).toBeNull();
-    expect(matchingQuick({ from: '2026-12-21', to: '2026-12-27' }, TODAY, q)).toBeNull();
+    expect(matchingQuick({ from: TODAY, to: '2026-12-27' }, q)?.id).toBe('1s');
+    expect(matchingQuick({ from: TODAY, to: '2027-02-28' }, q)?.id).toBe('fin-2');
+    expect(matchingQuick({ from: TODAY, to: '2026-12-28' }, q)).toBeNull();
+    expect(matchingQuick({ from: '2026-12-21', to: '2026-12-27' }, q)).toBeNull();
     const first = q[2];
     if (!first) throw new Error('x');
-    expect(atajoRange(first, TODAY)).toEqual({ from: TODAY, to: '2026-12-27' });
+    expect(atajoRange(first)).toEqual({ from: TODAY, to: '2026-12-27' });
   });
 });
 
