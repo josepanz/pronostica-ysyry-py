@@ -145,8 +145,13 @@ export default function ScenarioMap({ field, forceTexture, point, onReady, onTex
     });
   }, [markers, ready]);
 
+  // Solo se mueve la cámara cuando cambia el pedido de enfoque (focus.n), no en cada render
+  // (p. ej. durante la animación ▶, el padre recrea el objeto `focus` en cada cuadro).
+  const lastFocusN = useRef<number | null>(null);
   useEffect(() => {
-    if (focus && handle.current) handle.current.map.flyTo({ center: [focus.lon, focus.lat], zoom: 13.5, duration: 600 });
+    if (!focus || !handle.current || lastFocusN.current === focus.n) return;
+    lastFocusN.current = focus.n;
+    handle.current.map.flyTo({ center: [focus.lon, focus.lat], zoom: 13.5, duration: 600 });
   }, [focus, ready]);
 
   return <div ref={box} className="map" aria-label={ariaLabel ?? 'Mapa del escenario hipotético'} />;
