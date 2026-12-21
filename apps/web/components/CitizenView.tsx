@@ -48,6 +48,8 @@ import { clientData } from '@/lib/data/client';
 import type { PluvialManifest } from '@/lib/contracts';
 import { SarEvidence } from './SarEvidence';
 import type { MapHandle, PlaceMarker } from './ScenarioMap';
+import type * as maplibregl from 'maplibre-gl';
+import { PondingLayerPanel } from './PondingLayerPanel';
 
 const ScenarioMap = dynamic(() => import('./ScenarioMap'), { ssr: false, loading: () => <div className="map" role="status">Cargando mapa…</div> });
 
@@ -102,6 +104,7 @@ function Loaded({ data }: { data: ScenarioData }) {
   const [field, setField] = useState<RasterField | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [mapReady, setMapReady] = useState(false);
+  const [mapObj, setMapObj] = useState<maplibregl.Map | null>(null);
   const handle = useRef<MapHandle | null>(null);
   const [msg, setMsg] = useState<{ kind: 'info' | 'warn' | 'error'; text: string } | null>(null);
   const [saveName, setSaveName] = useState('');
@@ -452,6 +455,7 @@ function Loaded({ data }: { data: ScenarioData }) {
             ariaLabel={`Mapa con la zona donde el agua del río podría llegar el ${dayMonth(date)}`}
             onReady={(h) => {
               handle.current = h;
+              setMapObj(h.map);
               setMapReady(true);
             }}
             onTextureMode={() => undefined}
@@ -463,6 +467,7 @@ function Loaded({ data }: { data: ScenarioData }) {
           <label className="worst-toggle"><input type="checkbox" checked={showTodayLine} onChange={(e) => setShowTodayLine(e.target.checked)} /> Mostrar con una línea oscura hasta dónde llega el agua hoy</label>
           <label className="worst-toggle"><input type="checkbox" checked={showWorstMap} onChange={(e) => setShowWorstMap(e.target.checked)} /> Mostrar también hasta dónde podría llegar en el peor caso razonable (rayado ámbar)</label>
         </div>
+        <PondingLayerPanel map={mapObj} ready={mapReady} idPrefix="ciud" />
         <div className="legend citizen-legend" aria-label="Leyenda del mapa">
           <span><i className="sw sw-safe" /> Azul: el agua del río con el nivel más probable de esa fecha</span>
           {showTodayLine && <span><i className="sw sw-today" /> Línea oscura: hasta dónde llega el agua hoy</span>}

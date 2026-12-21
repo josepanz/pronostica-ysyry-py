@@ -1,34 +1,23 @@
 'use client';
-import { useEffect, useState } from 'react';
 import { longDate } from '@/lib/citizen/simple';
 import type { DateRange } from '@/lib/citizen/range';
 import {
   RAIN_THRESHOLD_NOTE,
   classifyRainDay,
-  fetchPlaceRain,
   inRainWindow,
   rainDaySentence,
   rainForRange,
   rainWindowLastDay,
-  type PlaceRainResult,
 } from '@/lib/citizen/rain';
 import { OPEN_METEO_ATTRIBUTION, OPEN_METEO_LINK } from '@/lib/openMeteo';
 import { dayMonth } from '@/lib/citizen/simple';
 import { PLUVIAL_NOTE, assessPluvial, type PondingResult } from '@/lib/citizen/pluvial';
+import { useRainForecast } from '@/lib/rain/useRainForecast';
 import { IconCloudRain } from './Icons';
 
 /** Lluvia pronosticada para el lugar (Open-Meteo, hasta 16 días) en las fechas del rango elegido. */
 export function PlaceRain({ name, lat, lon, today, range, date, ponding }: { name: string; lat: number; lon: number; today: string; range: DateRange; date: string; ponding: PondingResult | null }) {
-  const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
-  const [res, setRes] = useState<{ key: string; r: PlaceRainResult } | null>(null);
-  useEffect(() => {
-    let alive = true;
-    void fetchPlaceRain(lat, lon).then((r) => alive && setRes({ key, r }));
-    return () => {
-      alive = false;
-    };
-  }, [lat, lon, key]);
-  const r: PlaceRainResult | null = res && res.key === key ? res.r : null;
+  const r = useRainForecast(lat, lon);
   const last = rainWindowLastDay(today);
 
   return (

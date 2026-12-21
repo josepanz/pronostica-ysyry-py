@@ -152,6 +152,7 @@ async function check(path, width, scheme) {
   const errors = [];
   // Cualquier 404/4xx de mismo origen (incluido el prefetch RSC `__next.*.txt`) hace fallar la verificación.
   watch(page, errors, `${path} @${width}${scheme === 'dark' ? ' dark' : ''}`);
+  await mockRain(page); // Open-Meteo SINTÉTICO: la verificación no depende de la red ni de datos reales
   await page.goto(`${origin}${BASE}${path}`, { waitUntil: 'networkidle' });
   const isMap = path === '/mapa/';
   let mapState = '';
@@ -434,6 +435,145 @@ await e2eCiudadano(390);
 await e2eCiudadano(1440);
 await e2eCiudadano(390, 'dark');
 await e2eCiudadano(1440, 'dark');
+
+
+// S21 — lluvia en las pantallas técnicas (ficha del punto, estación, /pronostico) con el Open-Meteo SINTÉTICO de arriba
+async function e2eRainTechnical(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `lluvia técnica @${width}`);
+  const fail = (m) => failures.push(`Lluvia técnica @${width}: ${m}`);
+  await mockRain(page);
+  // Ficha del punto en /mapa
+  await page.goto(`${origin}${BASE}/mapa/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
+  const punto = page.getByTestId('lluvia-punto');
+  await punto.waitFor({ timeout: 20000 }).catch(() => fail('/mapa: la ficha del punto no tiene el bloque de lluvia'));
+  await page.getByTestId('lluvia-resumen').first().waitFor({ timeout: 20000 }).catch(() => fail('/mapa: sin resumen de lluvia a 16 días'));
+  const pt = (await punto.textContent().catch(() => '')) ?? '';
+  if (!/pr[oó]ximos 16 d[ií]as/.test(pt) || !/lluvia fuerte/.test(pt) || !/Open-Meteo/.test(pt) || !/CC BY 4\.0/.test(pt)) fail(`/mapa: bloque de lluvia sin resumen/lluvia fuerte/atribución: ${pt.slice(0, 160)}`);
+  if (!/no es un pron[oó]stico del nivel del r[ií]o/.test(pt)) fail('/mapa: el bloque de lluvia no aclara que no es pronóstico del nivel');
+  if ((await punto.locator('.rain-bars li').count()) !== 16) fail('/mapa: la ficha no dibuja 16 días');
+  const hond = page.getByTestId('hondonada-punto');
+  await page.waitForFunction(() => { const e = document.querySelector('[data-testid=hondonada-punto]'); return e && !/Consultando/.test(e.textContent ?? ''); }, null, { timeout: 20000 }).catch(() => fail('/mapa: el estado de hondonada no salió de «Consultando…»'));
+  const ht = (await hond.textContent().catch(() => '')) ?? '';
+  if (!/hondonada|piloto/.test(ht)) fail(`/mapa: estado de hondonada inesperado: ${ht.slice(0, 120)}`);
+  answersLog.push(`@${width} ficha /mapa hondonada: ${ht}`);
+  // Fuera del área piloto: lo dice y no inventa
+  await page.goto(`${origin}${BASE}/mapa/?lat=-22.5&lon=-55.7`, { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => { const e = document.querySelector('[data-testid=hondonada-punto]'); return e && !/Consultando/.test(e.textContent ?? ''); }, null, { timeout: 20000 }).catch(() => fail('/mapa fuera del piloto: sin estado de hondonada'));
+  if (!/Fuera del área piloto/.test((await page.getByTestId('hondonada-punto').textContent().catch(() => '')) ?? '')) fail('/mapa fuera del piloto: no dice que está fuera del área piloto');
+  await page.screenshot({ path: join(shots, `lluvia-ficha-${width}.png`), fullPage: true });
+  // Estación con ubicación (Asunción) y estación sin ubicación
+  await page.goto(`${origin}${BASE}/estaciones/dmh-2000086218/`, { waitUntil: 'networkidle' });
+  const est = page.getByTestId('lluvia-estacion');
+  await est.waitFor({ timeout: 20000 }).catch(() => fail('estación con ubicación sin bloque de lluvia'));
+  await page.getByTestId('lluvia-resumen').first().waitFor({ timeout: 20000 }).catch(() => fail('estación: sin resumen de lluvia'));
+  const et = (await est.textContent().catch(() => '')) ?? '';
+  if (!/pr[oó]ximos 7 d[ií]as/.test(et) || !/Open-Meteo/.test(et) || !/CC BY 4\.0/.test(et) || !/lluvia fuerte/.test(et)) fail(`estación: bloque de lluvia incompleto: ${et.slice(0, 160)}`);
+  const stations = JSON.parse(readFileSync(resolve(root, '..', '..', 'data', 'published', 'v1', 'stations.json'), 'utf8')).stations;
+  const noLoc = stations.find((x) => !x.location);
+  if (noLoc) {
+    await page.goto(`${origin}${BASE}/estaciones/${noLoc.id}/`, { waitUntil: 'networkidle' });
+    if ((await page.getByTestId('lluvia-estacion-sin-ubicacion').count()) !== 1) fail(`estación sin ubicación (${noLoc.id}): falta la nota`);
+    if ((await page.getByTestId('lluvia-estacion').count()) !== 0) fail(`estación sin ubicación (${noLoc.id}): no debería mostrar lluvia`);
+  } else fail('no hay una estación sin ubicación para verificar la nota');
+  await page.goto(`${origin}${BASE}/estaciones/dmh-2000086218/`, { waitUntil: 'networkidle' });
+  await page.screenshot({ path: join(shots, `lluvia-estacion-${width}.png`) });
+  // /pronostico
+  await page.goto(`${origin}${BASE}/pronostico/`, { waitUntil: 'networkidle' });
+  const pr = page.getByTestId('lluvia-asuncion');
+  await pr.waitFor({ timeout: 20000 }).catch(() => fail('/pronostico sin bloque de lluvia de Gran Asunción'));
+  await page.getByTestId('lluvia-resumen').first().waitFor({ timeout: 20000 }).catch(() => fail('/pronostico: sin resumen de lluvia'));
+  const prt = (await pr.textContent().catch(() => '')) ?? '';
+  if (!/pr[oó]ximos 16 d[ií]as/.test(prt) || !/Open-Meteo/.test(prt) || !/CC BY 4\.0/.test(prt)) fail(`/pronostico: bloque de lluvia incompleto: ${prt.slice(0, 160)}`);
+  const ni = (await page.getByTestId('lluvia-no-integrada').textContent().catch(() => '')) ?? '';
+  if (!/no es un dato del pron[oó]stico del nivel/.test(ni) || !/se evalu[oó] y no se integr[oó]/.test(ni) || !/0,331/.test(ni)) fail('/pronostico: falta la aclaración de que la lluvia no entra al pronóstico del nivel / cuenca alta evaluada');
+  if ((await page.locator('a[href$="outlook-rain-backtest.json"]').count()) !== 1) fail('/pronostico: falta el enlace al JSON del backtest');
+  await page.screenshot({ path: join(shots, `lluvia-pronostico-${width}.png`), fullPage: true });
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('/pronostico: desborde horizontal');
+  await ctx.close();
+}
+// Si Open-Meteo falla o no hay red, el bloque lo dice y no muestra valores de reemplazo
+async function e2eRainOffline(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const fail = (m) => failures.push(`Lluvia sin red @${width}: ${m}`);
+  await page.route('**/api.open-meteo.com/**', (route) => route.abort('internetdisconnected'));
+  await page.goto(`${origin}${BASE}/pronostico/`, { waitUntil: 'networkidle' });
+  const pr = page.getByTestId('lluvia-asuncion');
+  await pr.waitFor({ timeout: 20000 }).catch(() => fail('sin bloque'));
+  await pr.getByText(/No pudimos consultar el pron[oó]stico de lluvia/).waitFor({ timeout: 20000 }).catch(() => fail('no muestra el error de red'));
+  if ((await pr.locator('.rain-bars').count()) !== 0) fail('muestra barras de lluvia sin datos');
+  if (!/CC BY 4\.0/.test((await pr.textContent()) ?? '')) fail('sin atribución en el estado de error');
+  await ctx.close();
+}
+// S21 — capa «Zonas donde se junta el agua de lluvia» en /mapa, /me-llega-el-agua y /escenarios (apagada por defecto)
+async function pixelDiff(page, bufA, bufB) {
+  return page.evaluate(async ([a, b]) => {
+    const load = async (x) => { const i = new Image(); i.src = `data:image/png;base64,${x}`; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; };
+    const [da, db] = await Promise.all([load(a), load(b)]);
+    let n = 0;
+    for (let i = 0; i < da.length; i += 4) if (Math.abs(da[i] - db[i]) + Math.abs(da[i + 1] - db[i + 1]) + Math.abs(da[i + 2] - db[i + 2]) > 60) n++;
+    return n;
+  }, [bufA.toString('base64'), bufB.toString('base64')]);
+}
+async function e2ePonding(path, width, scheme = 'light') {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, colorScheme: scheme, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `hondonadas ${path} @${width}`);
+  const fail = (m) => failures.push(`Hondonadas ${path} @${width} ${scheme}: ${m}`);
+  await mockRain(page);
+  await page.goto(`${origin}${BASE}${path}?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
+  try { await page.waitForSelector('canvas.maplibregl-canvas', { timeout: 20000 }); await page.waitForTimeout(2500); } catch { fail('el mapa no creó canvas'); }
+  const panel = page.getByTestId('ponding-panel');
+  await panel.waitFor({ timeout: 15000 }).catch(() => fail('no aparece el panel de la capa'));
+  const box = page.getByRole('checkbox', { name: 'Zonas donde se junta el agua de lluvia' });
+  if ((await box.count()) !== 1) { fail('no aparece la casilla'); await ctx.close(); return; }
+  if (await box.isChecked()) fail('la capa debe estar apagada por defecto');
+  if ((await panel.getAttribute('data-ponding-state')) !== 'off') fail('estado inicial distinto de «off»');
+  if ((await page.locator('.ponding-legend').count()) !== 0) fail('la leyenda no debería verse con la capa apagada');
+  const mapSel = path === '/me-llega-el-agua/' ? '.citizen-map' : '.map';
+  const before = path === '/mapa/' ? await page.locator(mapSel).first().screenshot() : null;
+  await box.check();
+  await page.waitForFunction(() => document.querySelector('[data-testid=ponding-panel]')?.getAttribute('data-ponding-state') === 'ready' && document.querySelector('[data-testid=ponding-panel]')?.getAttribute('data-ponding-applied') === 'true', null, { timeout: 20000 }).catch(() => fail('la capa no llegó a «ready»/aplicada al mapa'));
+  await page.waitForTimeout(1500);
+  const legend = page.locator('.ponding-legend');
+  if (!(await legend.isVisible().catch(() => false))) fail('sin leyenda');
+  const lt = (await legend.textContent().catch(() => '')) ?? '';
+  if (!/somera/.test(lt) || !/profunda/.test(lt) || !/0,5 m/.test(lt) || !/1,0 m/.test(lt)) fail(`leyenda sin las dos clases/umbrales: ${lt.slice(0, 140)}`);
+  const pt = (await panel.textContent().catch(() => '')) ?? '';
+  if (!/DSM/.test(pt) || !/edificios y [aá]rboles/.test(pt) || !/[aá]rea\s+piloto/.test(pt) || !/validado/.test(pt) || !/No se modela el desag[uü]e/.test(pt) || !/no es p[uú]blica/.test(pt)) fail('el pie no declara los límites del método');
+  // los colores de la leyenda salen de los tokens (claro/oscuro): el relleno no es transparente
+  const sw = await page.locator('.sw-pond-deep').evaluate((e) => getComputedStyle(e).backgroundColor);
+  if (!sw || /rgba\(0, 0, 0, 0\)|transparent/.test(sw)) fail(`el color de la clase profunda no viene del token (${sw})`);
+  if (path === '/mapa/') {
+    const during = await page.locator(mapSel).first().screenshot();
+    const diff = await pixelDiff(page, before, during);
+    answersLog.push(`@${width} ${scheme} /mapa hondonadas: ${diff} px distintos con la capa encendida`);
+    if (diff < 2000) fail(`la capa encendida casi no cambia el mapa (${diff} px)`);
+  }
+  await page.screenshot({ path: join(shots, `hondonadas-${path.replace(/\//g, '')}-${width}-${scheme}.png`), fullPage: true });
+  // Drenes de OSM: contexto, con el aviso de que no es la red oficial
+  const drain = page.getByLabel('Drenes y alcantarillas (OSM, solo contexto)');
+  if ((await drain.count()) === 1 && !(await drain.isDisabled())) {
+    await drain.check();
+    if (!/no es p[uú]blica/.test((await panel.textContent()) ?? '') || !/NO est[aá] modelada/.test((await panel.textContent()) ?? '')) fail('los drenes no llevan el aviso de red pluvial oficial');
+    await drain.uncheck();
+  }
+  await box.uncheck();
+  if ((await panel.getAttribute('data-ponding-state')) !== 'off' || (await panel.getAttribute('data-ponding-applied')) !== 'false') fail('al apagar, la capa sigue aplicada');
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  await assertButtonContrast(page, `${path} hondonadas @${width} ${scheme}`);
+  for (const e of errors) consoleNotes.push(`${path} hondonadas @${width}: ${e}`);
+  await ctx.close();
+}
+for (const w of [390, 1440]) await e2eRainTechnical(w);
+await e2eRainOffline(390);
+for (const p of ['/mapa/', '/me-llega-el-agua/', '/escenarios/']) for (const w of [390, 1440]) await e2ePonding(p, w);
+await e2ePonding('/mapa/', 390, 'dark');
+await e2ePonding('/escenarios/', 1440, 'dark');
 
 // /escenarios con la perspectiva como fuente (fecha > 14 días) y /pronostico con la sección de perspectiva
 async function e2ePerspectiva(width) {

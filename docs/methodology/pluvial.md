@@ -43,3 +43,13 @@ hondonada y hay lluvia fuerte; sin lluvia fuerte no hay aviso. Código: `apps/we
 Se consulta desde el navegador (`api.open-meteo.com/v1/forecast`, `forecast_days=16`, `daily=precipitation_sum,precipitation_probability_max`,
 `hourly=precipitation`, zona `America/Asuncion`); atribución «Weather data by Open-Meteo.com (CC BY 4.0)». Cantidad y probabilidad son de un modelo y
 fallan más cuanto más lejos. Más allá de 16 días no se muestra lluvia (no hay pronóstico estacional de lluvia gratuito y evaluable incorporado).
+
+## Dónde se ve (S21)
+- **Capa del mapa** «Zonas donde se junta el agua de lluvia» (opcional, apagada por defecto) en `/mapa`, `/me-llega-el-agua` y `/escenarios`: el raster publicado
+  (`pluvial/ponding-gran-asuncion-limpio.tif`, banda 1) se decodifica en el navegador con geotiff.js y se dibuja como fuente `image` de MapLibre con los límites del manifest
+  (mismo enfoque que las máscaras SAR). Dos clases: **somera** (relleno ≥ 0,5 m) y **profunda** (≥ 1,0 m), con los umbrales leídos del manifest; los colores salen de los tokens
+  `--color-ponding-shallow` / `--color-ponding-deep` (claro y oscuro). El pie repite los límites: DSM con edificios y árboles, solo área piloto, sin validar con eventos reales, y
+  desagüe no modelado porque la red pluvial oficial no es pública. Los drenes y alcantarillas de OSM (solo contexto, línea violeta punteada, desde el zoom 10) se activan desde el mismo panel.
+- **Ficha del punto de `/mapa`**: «Anegamiento por lluvia»: dentro de una hondonada somera/profunda, a menos de 60 m de una, o ninguna; «fuera del área piloto» fuera del recorte del manifest.
+  Más el aviso (hondonada + lluvia fuerte en los 16 días) con la misma regla de arriba.
+- Código: `lib/pluvial/{raster,overlay}.ts` (consulta por coordenadas y dibujo; tests `pluvialRaster`, que además comprueba el raster publicado contra `stats` del manifest), `components/PondingLayerPanel.tsx`.

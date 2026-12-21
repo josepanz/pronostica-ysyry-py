@@ -9,7 +9,9 @@ import { openDemReader } from '@/lib/geo/demReader';
 import { formatDistance } from '@/lib/geo/haversine';
 import type { LatLon } from '@/lib/location/parse';
 import { formatDate, formatMeters } from '@/lib/series';
-import { RainForecast } from './RainForecast';
+import { RainOutlook } from './RainOutlook';
+import { clientData } from '@/lib/data/client';
+import { pondingAt, type PondingResult } from '@/lib/citizen/pluvial';
 import { PointScenario } from './PointScenario';
 import { ProjectionControls, useEstimate } from './ProjectionControls';
 import { todayInAsuncion } from '@/lib/scenarios/trend';
@@ -174,7 +176,7 @@ export function PointPanel({
           )}
         </>
       )}
-      <RainForecast point={point} />
+      <PointRain point={point} />
       <ScenarioSection point={point} />
       <h3>Estación más cercana</h3>
       {near ? (
@@ -215,6 +217,49 @@ function ScenarioBody({ point, data }: { point: LatLon; data: ScenarioData }) {
       <PointScenario point={point} manifest={data.manifest} estimate={estimate} />
       <p className="help">
         <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/escenarios/`}>Ver el mapa animado de escenarios</a>.
+      </p>
+    </>
+  );
+}
+
+const PONDING_LABEL: Record<1 | 2, string> = { 1: 'hondonada somera', 2: 'hondonada profunda' };
+
+function describePonding(p: PondingResult | null): string {
+  if (!p) return 'Consultando…';
+  if (p.status === 'outside') return 'Fuera del área piloto (Gran Asunción y Limpio): sin cálculo de hondonadas.';
+  if (p.status === 'nodata') return 'Sin dato en esa celda.';
+  if (p.status === 'error') return `No se pudo leer la capa de hondonadas: ${p.message}`;
+  const { here, near } = p.ponding;
+  if (here > 0) return `El punto está dentro de una ${PONDING_LABEL[here as 1 | 2]} del relieve.`;
+  if (near > 0) return `El punto no está en una hondonada, pero hay una ${PONDING_LABEL[near as 1 | 2]} a menos de 60 m.`;
+  return 'El punto no está en una hondonada del relieve ni cerca de una.';
+}
+
+/** Lluvia a 16 días del punto + estado de anegamiento por lluvia (hondonadas del DSM, solo área piloto). */
+function PointRain({ point }: { point: LatLon }) {
+  const key = `${point.lat},${point.lon}`;
+  const [res, setRes] = useState<{ key: string; r: PondingResult } | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void clientData
+      .pluvialManifest()
+      .then(async (m) => {
+        const r: PondingResult = m.status === 'ok' ? await pondingAt(m.data, point.lat, point.lon) : { status: 'error', message: m.status === 'missing' ? 'capa no publicada todavía.' : m.message };
+        if (alive) setRes({ key, r });
+      })
+      .catch((e: unknown) => alive && setRes({ key, r: { status: 'error', message: e instanceof Error ? e.message : 'error desconocido' } }));
+    return () => {
+      alive = false;
+    };
+  }, [point, key]);
+  const ponding = res && res.key === key ? res.r : null;
+  return (
+    <>
+      <RainOutlook lat={point.lat} lon={point.lon} days={16} heading="Lluvia" testId="lluvia-punto" ponding={ponding} />
+      <h3>Anegamiento por lluvia (hondonadas del relieve)</h3>
+      <p data-testid="hondonada-punto">{describePonding(ponding)}</p>
+      <p className="muted">
+        Indicador de terreno bajo calculado solo con el relieve (DSM de 30 m, que incluye edificios y árboles): no es un mapa de agua real, no está validado con eventos reales y no considera los desagües, porque la red pluvial oficial no es pública. Se puede ver en el mapa con la casilla «Zonas donde se junta el agua de lluvia».
       </p>
     </>
   );

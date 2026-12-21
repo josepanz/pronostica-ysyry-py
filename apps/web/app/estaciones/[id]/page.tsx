@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { AnnualExtremesSection } from '@/components/AnnualExtremesSection';
 import { GlofasPressSection } from '@/components/GlofasPressSection';
+import { StationRain } from '@/components/StationRain';
 import { RainAreaSection } from '@/components/RainAreaSection';
 import { CorrectionsSection } from '@/components/CorrectionsSection';
 import { SeriesChartLoader } from '@/components/SeriesChartLoader';
@@ -79,6 +80,12 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
         <p className="muted">
           Ubicación {PRECISION_LABEL[station.location.precision]}: {station.location.lat.toFixed(5)}, {station.location.lon.toFixed(5)}. {station.location.note}
         </p>
+      )}
+
+      {station.location ? (
+        <StationRain lat={station.location.lat} lon={station.location.lon} stationName={station.name} />
+      ) : (
+        <p className="muted" data-testid="lluvia-estacion-sin-ubicacion">Esta estación no tiene ubicación publicada por la fuente: no mostramos pronóstico de lluvia local.</p>
       )}
 
       <h2>Serie de nivel (m)</h2>
