@@ -11,6 +11,7 @@ import {
   SEASON_TEXT,
   TONE_TITLE,
   answerForPlace,
+  centralVerdict,
   dayMonth,
   gapSentence,
   longDate,
@@ -22,6 +23,7 @@ import {
   riverSentence,
   shortDate,
   toneTitleFor,
+  worstVerdict,
   type PlaceAnswer,
   type PlaceTerrain,
   type RiverForDate,
@@ -30,13 +32,17 @@ import {
 import { OUTLOOK_NOTICE, outlookEnd, usableOutlook } from '@/lib/outlook/shared';
 import { MAX_PLACES, addPlace, loadPlaces, removePlace, samePlace, savePlaces, type SavedPlace } from '@/lib/citizen/places';
 import { parseCitizenQuery, serializeCitizenQuery } from '@/lib/citizen/url';
+import { clampRange, setTo, type DateRange } from '@/lib/citizen/range';
 import type { LatLon } from '@/lib/location/parse';
-import { connectLevelAt, loadRasterField } from '@/lib/scenarios/rasterLoad';
+import { connectLevelAt, elevationAt, loadRasterField } from '@/lib/scenarios/rasterLoad';
 import { addDays, diffDays, todayInAsuncion } from '@/lib/scenarios/trend';
+import { mapWaterParams, noWaterParams } from '@/lib/scenarios/waterParams';
 import { useScenarioData, type ScenarioData } from '@/lib/scenarios/useScenarioData';
 import type { RasterField } from '@/lib/scenarios/waterLayer';
 import { IconCloudRain, IconPin } from './Icons';
-import { LocationInput } from './LocationInput';
+import { DateRangeControls, useRangePlayer } from './DateRangeControls';
+import { LocationPicker } from './LocationPicker';
+import { PlaceRain } from './PlaceRain';
 import { SarEvidence } from './SarEvidence';
 import type { MapHandle, PlaceMarker } from './ScenarioMap';
 
@@ -81,7 +87,8 @@ function Loaded({ data }: { data: ScenarioData }) {
   const lastMax = outlook ? outlookEnd(outlook) : addDays(today, HORIZON);
 
   const [initial] = useState(() => parseCitizenQuery(window.location.search, today));
-  const [date, setDate] = useState<string>(initial.date ?? today);
+  const [range, setRange] = useState<DateRange>(() => clampRange(initial.range ?? { from: today, to: today }, today, lastMax));
+  const [date, setDate] = useState<string>(() => initial.shown ?? initial.range?.to ?? today);
   const [saved, setSaved] = useState<SavedPlace[]>(() => loadPlaces(window.localStorage));
   const [candidate, setCandidate] = useState<LatLon | null>(() => (initial.lat !== null && initial.lon !== null ? { lat: initial.lat, lon: initial.lon } : null));
   const [candidateName] = useState(initial.name);
@@ -93,18 +100,17 @@ function Loaded({ data }: { data: ScenarioData }) {
   const [problem, setProblem] = useState<string | null>(null);
   const [mapReady, setMapReady] = useState(false);
   const handle = useRef<MapHandle | null>(null);
-  const [playing, setPlaying] = useState(false);
   const [msg, setMsg] = useState<{ kind: 'info' | 'warn' | 'error'; text: string } | null>(null);
   const [saveName, setSaveName] = useState('');
   const [toast, setToast] = useState<string | null>(null);
-  const [geoBusy, setGeoBusy] = useState(false);
   const [worst, setWorst] = useState(false);
-  const [pess, setPess] = useState(false);
+  const [pess, setPess] = useState(initial.pessimistic);
+  const [showWorstMap, setShowWorstMap] = useState(true);
+  const [showTodayLine, setShowTodayLine] = useState(true);
   const outlookMode = pess ? 'pesimista' : 'probable';
 
   const offset = diffDays(today, date);
   const beyond = offset > HORIZON;
-  const sliderValue = Math.min(HORIZON, Math.max(0, offset));
 
   /* ---- lugares ---- */
   const entries = useMemo<Entry[]>(() => {
@@ -122,28 +128,6 @@ function Loaded({ data }: { data: ScenarioData }) {
     setFocus({ ...p, n: Date.now() });
     setMsg(null);
   }, []);
-
-  const useMyLocation = () => {
-    if (!('geolocation' in navigator)) {
-      setMsg({ kind: 'warn', text: 'Tu navegador no permite usar la ubicación. Buscá la dirección o tocá el mapa.' });
-      return;
-    }
-    setGeoBusy(true);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setGeoBusy(false);
-        pick({ lat: pos.coords.latitude, lon: pos.coords.longitude });
-      },
-      (err) => {
-        setGeoBusy(false);
-        setMsg({
-          kind: 'warn',
-          text: err.code === err.PERMISSION_DENIED ? 'No diste permiso para usar tu ubicación. Podés buscar la dirección o tocar el mapa.' : 'No pudimos obtener tu ubicación. Probá buscar la dirección o tocar el mapa.',
-        });
-      },
-      { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 },
-    );
-  };
 
   const savePlace = () => {
     if (!candidate) return;
@@ -172,15 +156,15 @@ function Loaded({ data }: { data: ScenarioData }) {
       if (requested.current.has(k)) continue;
       requested.current.add(k);
       const set = (t: PlaceTerrain) => setTerrain((prev) => ({ ...prev, [k]: t }));
-      connectLevelAt(manifest, e.lat, e.lon)
-        .then((v) => {
+      Promise.all([connectLevelAt(manifest, e.lat, e.lon), elevationAt(manifest, dem as DemManifest | null, e.lat, e.lon).catch(() => null)])
+        .then(([v, elev]) => {
           const [w, s, ee, n] = manifest.bbox;
           const inside = e.lon >= w && e.lon <= ee && e.lat >= s && e.lat <= n;
-          set(!inside ? { status: 'outside' } : v === null ? { status: 'nodata' } : { status: 'ok', connectLevel: v });
+          set(!inside ? { status: 'outside' } : v === null ? { status: 'nodata' } : { status: 'ok', connectLevel: v, elevation: elev });
         })
         .catch((err: unknown) => set({ status: 'error', message: err instanceof Error ? err.message : 'No se pudo leer el relieve.' }));
     }
-  }, [entries, manifest]);
+  }, [entries, manifest, dem]);
 
   /* ---- raster para el mapa ---- */
   useEffect(() => {
@@ -215,72 +199,52 @@ function Loaded({ data }: { data: ScenarioData }) {
   );
   const answers = useMemo(() => entries.map((e) => ({ e, a: answerFor(e, river), loading: terrain[keyOf(e)] === undefined })), [entries, answerFor, river, terrain]);
 
-  /* ---- mapa: agua para la fecha ---- */
+  /* ---- mapa: agua del nivel más probable de la fecha (misma banda que el texto y el color) ---- */
   useEffect(() => {
     const h = handle.current;
     if (!h) return;
-    if (river.ok) {
-      const u = gauge.vertical_uncertainty_m;
-      h.layer.setParams({
-        low0: gauge.zero_msnm + river.level.low - u,
-        high0: gauge.zero_msnm + river.level.high + u,
-        slopeMin: gauge.slope_cm_per_km.min / 100,
-        slopeMax: gauge.slope_cm_per_km.max / 100,
-        portLat: gauge.port.lat,
-        depth: false,
-      });
-    } else {
-      h.layer.setParams({ low0: -1e4, high0: -1e4, slopeMin: 0, slopeMax: 0, depth: false });
-    }
-  }, [river, gauge, mapReady, field]);
+    if (river.ok) h.layer.setParams(mapWaterParams(gauge, river.level, { showWorst: showWorstMap, showToday: showTodayLine, todayLevel: last?.value ?? null }));
+    else h.layer.setParams(noWaterParams());
+  }, [river, gauge, mapReady, field, showWorstMap, showTodayLine, last]);
 
   const markers = useMemo<PlaceMarker[]>(
     () =>
       answers.map(({ e, a, loading }) => {
         const tone: Tone = loading ? 'unknown' : a.tone;
-        return { id: e.id, lat: e.lat, lon: e.lon, tone, symbol: SYMBOL[tone], active: e.id === active?.id, label: `${e.name}: ${loading ? 'calculando' : TONE_TITLE[tone]}` };
+        return { id: e.id, lat: e.lat, lon: e.lon, tone, symbol: SYMBOL[tone], active: e.id === active?.id, draggable: !e.saved, label: `${e.name}: ${loading ? 'calculando' : TONE_TITLE[tone]}` };
       }),
     [answers, active?.id],
   );
 
-  /* ---- ▶ avanzar días ---- */
-  useEffect(() => {
-    if (!playing) return;
-    const t = setInterval(() => {
-      setDate((d) => {
-        const next = addDays(d, 1);
-        if (diffDays(today, next) > HORIZON) {
-          setPlaying(false);
-          return d;
-        }
-        return next;
-      });
-    }, 900);
-    return () => clearInterval(t);
-  }, [playing, today]);
-  const togglePlay = () => {
-    if (playing) return setPlaying(false);
-    if (offset >= HORIZON) setDate(today);
-    setPlaying(true);
+  /* ---- ▶ recorrer el rango elegido (de a 1 día; de a 7 si dura más de 21 días) ---- */
+  const player = useRangePlayer(range, date, setDate);
+  const playing = player.playing;
+  /** Cambia el rango: se muestra «hasta». */
+  const applyRange = (r: DateRange) => {
+    const c = clampRange(r, today, lastMax);
+    setRange(c);
+    setDate(c.to);
   };
   const chooseDate = (d: string) => {
-    setPlaying(false);
-    setDate(d);
+    player.stop();
+    applyRange(setTo(range, d, today, lastMax));
   };
 
   /* ---- URL (para recargar / compartir) ---- */
   useEffect(() => {
-    const q = serializeCitizenQuery({ lat: active?.lat, lon: active?.lon, date });
+    const q = serializeCitizenQuery({ lat: active?.lat, lon: active?.lon, range, shown: date, pessimistic: pess });
     window.history.replaceState(null, '', `${window.location.pathname}${q ? `?${q}` : ''}`);
-  }, [active?.lat, active?.lon, date]);
+  }, [active?.lat, active?.lon, range, date, pess]);
 
   /* ---- compartir ---- */
   const activeAnswer = active ? answers.find((x) => x.e.id === active.id) : undefined;
-  const shareUrl = () => `${window.location.origin}${window.location.pathname}?${serializeCitizenQuery({ lat: active?.lat, lon: active?.lon, date })}`;
+  const shareUrl = () => `${window.location.origin}${window.location.pathname}?${serializeCitizenQuery({ lat: active?.lat, lon: active?.lon, range, shown: date, pessimistic: pess })}`;
   const shareText = () => {
     const tone: Tone = activeAnswer?.a.tone ?? 'unknown';
     const who = active ? `${active.saved ? active.name : 'Mi lugar'}: ` : '';
-    return `${EMOJI[tone]} ${who}${toneTitleFor(tone, river.ok && river.source === 'perspectiva')} (para el ${dayMonth(date)}).\nEstimación EXPERIMENTAL, no oficial, puede fallar. Seguí a la DMH, la SEN y tu municipalidad.\nMirá el tuyo: ${shareUrl()}`;
+    const a = activeAnswer?.a;
+    const head = a && a.tone !== 'unknown' ? `${centralVerdict(a, river.ok && river.source === 'perspectiva')}. ${worstVerdict(a)}` : toneTitleFor(tone, false);
+    return `${EMOJI[tone]} ${who}${head} (para el ${dayMonth(date)}).\nEstimación EXPERIMENTAL, no oficial, puede fallar. Seguí a la DMH, la SEN y tu municipalidad.\nMirá el tuyo: ${shareUrl()}`;
   };
   const copyLink = async () => {
     const url = shareUrl();
@@ -304,21 +268,18 @@ function Loaded({ data }: { data: ScenarioData }) {
       {/* Paso 1 */}
       <section className="step" aria-labelledby="paso1">
         <h2 id="paso1"><span className="step-n" aria-hidden="true">1</span> Tu lugar</h2>
-        <LocationInput
+        <LocationPicker
           heading={null}
-          label="Escribí una dirección, pegá un link de Google Maps o poné las coordenadas"
-          submitText="Buscar"
+          idPrefix="loc"
+          saved={saved}
+          point={active ? { lat: active.lat, lon: active.lon } : null}
           getReference={() => ({ lat: -25.28, lon: -57.63 })}
           onSelect={(p) => pick(p)}
-          help={<>También funciona un Plus Code. Lo que escribís se busca solo cuando tocás «Buscar».</>}
+          mapHint="También podés tocar un punto en el mapa de más abajo o arrastrar el punto."
         />
         <div className="actions">
-          <button type="button" className="btn btn-secondary" onClick={useMyLocation} disabled={geoBusy}>
-            <IconPin /> {geoBusy ? 'Buscando tu ubicación…' : 'Usar mi ubicación'}
-          </button>
-          <a className="btn btn-secondary" href="#mapa-ciudadano">O tocá un punto en el mapa ↓</a>
+          <a className="btn btn-secondary" href="#mapa-ciudadano">Ir al mapa ↓</a>
         </div>
-        <p className="help">Tu ubicación se usa solo en tu navegador para este cálculo. No se envía a ningún servidor.</p>
         {msg && <div className={`msg msg-${msg.kind}`} role="status">{msg.text}</div>}
 
         {entries.length > 0 && (
@@ -346,34 +307,7 @@ function Loaded({ data }: { data: ScenarioData }) {
       {/* Paso 2 */}
       <section className="step" aria-labelledby="paso2">
         <h2 id="paso2"><span className="step-n" aria-hidden="true">2</span> ¿Para qué fecha?</h2>
-        <div className="date-row">
-          <label htmlFor="fecha">Fecha</label>
-          <input id="fecha" type="date" min={today} max={lastMax} value={date} onChange={(e) => e.target.value && chooseDate(e.target.value < today ? today : e.target.value > lastMax ? lastMax : e.target.value)} />
-          <span className="date-long">{longDate(date)}{offset === 0 ? ' (hoy)' : ''}</span>
-        </div>
-        <div className="actions" role="group" aria-label="Atajos de fecha">
-          <button type="button" className="btn btn-secondary" onClick={() => chooseDate(today)} aria-pressed={offset === 0}>Hoy</button>
-          <button type="button" className="btn btn-secondary" onClick={() => chooseDate(addDays(today, 3))} aria-pressed={offset === 3}>En 3 días</button>
-          <button type="button" className="btn btn-secondary" onClick={() => chooseDate(addDays(today, 7))} aria-pressed={offset === 7}>En 1 semana</button>
-          <button type="button" className="btn btn-secondary" onClick={() => chooseDate(addDays(today, 14))} aria-pressed={offset === 14}>En 2 semanas</button>
-          {outlook && ['2027-01-31', '2027-02-28', '2027-03-31'].filter((d) => d <= lastMax && d > today).map((d) => (
-            <button key={d} type="button" className="btn btn-secondary" onClick={() => chooseDate(d)} aria-pressed={date === d}>Fin de {dayMonth(d).split(' de ')[1]} (perspectiva)</button>
-          ))}
-        </div>
-        <div className="timeline">
-          <button type="button" className="btn btn-accent play" onClick={togglePlay} aria-pressed={playing}>{playing ? '⏸ Pausa' : '▶ Ver día por día'}</button>
-          <label htmlFor="linea">Día</label>
-          <input
-            id="linea"
-            type="range"
-            min={0}
-            max={HORIZON}
-            step={1}
-            value={sliderValue}
-            onChange={(e) => chooseDate(addDays(today, Number(e.target.value)))}
-            aria-valuetext={beyond ? 'más allá de 2 semanas (perspectiva)' : `${longDate(date)}, dentro de ${offset} días`}
-          />
-        </div>
+        <DateRangeControls idPrefix="rango" today={today} max={lastMax} range={range} date={date} player={player} onRange={applyRange} />
         <div className="day-strip" role="group" aria-label={active ? `Cómo se ve cada día para ${active.name}` : 'Días'}>
           {days.map((d) => {
             const r = riverBy.get(d);
@@ -426,15 +360,16 @@ function Loaded({ data }: { data: ScenarioData }) {
                 <ToneIcon tone={tone} />
                 <div className="answer-body">
                   <p className="answer-place" id={`ans-${e.id}`}>{e.name}{e.saved ? '' : ' (sin guardar)'}</p>
-                  <p className="answer-title">{loading ? 'Calculando…' : a.tone === 'unknown' && a.why === 'outside' ? 'Fuera del área que podemos calcular' : toneTitleFor(tone, river.ok && river.source === 'perspectiva')}</p>
+                  <p className="answer-title">{loading ? 'Calculando…' : centralVerdict(a, river.ok && river.source === 'perspectiva')}</p>
                   {!loading && a.tone === 'unknown' && <p>{a.detail}</p>}
                   {!loading && a.tone !== 'unknown' && (
                     <>
+                      <p className="answer-worst">{worstVerdict(a)}</p>
                       <p>{gapSentence(a.marginCentral)}</p>
                       <p className="muted">
-                        {a.tone === 'safe' && 'Hay buen margen, incluso contando la incertidumbre. Igual, seguí los avisos oficiales.'}
-                        {a.tone === 'near' && 'El resultado depende de la incertidumbre: podría quedar a salvo o ser alcanzado.'}
-                        {a.tone === 'likely' && 'Incluso en el caso más favorable de la estimación, el agua llegaría a ese punto.'}
+                        {a.tone === 'safe' && 'Hay buen margen, incluso en el peor caso razonable. Igual, seguí los avisos oficiales.'}
+                        {a.tone === 'near' && 'Con lo más probable queda a salvo, pero la incertidumbre es grande: podría ser alcanzado.'}
+                        {a.tone === 'likely' && 'La altura es la del relieve del mapa (incluye edificios y árboles): no es la altura de tu piso. Podría variar.'}
                       </p>
                     </>
                   )}
@@ -448,6 +383,7 @@ function Loaded({ data }: { data: ScenarioData }) {
           })}
         </div>
         {active && <SarEvidence name={active.name} lat={active.lat} lon={active.lon} />}
+        {active && <PlaceRain name={active.name} lat={active.lat} lon={active.lon} today={today} range={range} date={date} />}
         {!beyond && <div className="worst">
           <label className="worst-toggle">
             <input type="checkbox" checked={worst} onChange={(e) => setWorst(e.target.checked)} /> ¿Y si sigue subiendo al ritmo de la última semana?
@@ -498,10 +434,15 @@ function Loaded({ data }: { data: ScenarioData }) {
             onError={setProblem}
           />
         </div>
+        <div className="map-toggles">
+          <label className="worst-toggle"><input type="checkbox" checked={showTodayLine} onChange={(e) => setShowTodayLine(e.target.checked)} /> Mostrar con una línea oscura hasta dónde llega el agua hoy</label>
+          <label className="worst-toggle"><input type="checkbox" checked={showWorstMap} onChange={(e) => setShowWorstMap(e.target.checked)} /> Mostrar también hasta dónde podría llegar en el peor caso razonable (rayado ámbar)</label>
+        </div>
         <div className="legend citizen-legend" aria-label="Leyenda del mapa">
-          <span><i className="sw sw-safe" /> Zona donde probablemente llegue el agua</span>
-          <span><i className="sw sw-poss" /> Zona donde podría llegar</span>
-          <span><i className="sw sw-none" /> Sin color: el río no llegaría según el relieve</span>
+          <span><i className="sw sw-safe" /> Azul: el agua del río con el nivel más probable de esa fecha</span>
+          {showTodayLine && <span><i className="sw sw-today" /> Línea oscura: hasta dónde llega el agua hoy</span>}
+          {showWorstMap && <span><i className="sw sw-poss" /> Rayado ámbar: podría llegar (peor caso razonable)</span>}
+          <span><i className="sw sw-none" /> Sin color: el agua no llegaría según el relieve</span>
         </div>
         <p className="help">Tocá un punto del mapa para ver ese lugar. {river.ok ? '' : 'Para esta fecha no se dibuja agua porque no hay estimación.'} Mapa base © OpenStreetMap contributors (OpenFreeMap); relieve Copernicus GLO-30.</p>
       </section>
@@ -560,7 +501,7 @@ function TechDetails({
         {activeAnswer && activeAnswer.tone !== 'unknown' && (
           <>
             <dt>Altura del agua en ese lugar</dt>
-            <dd>≈ {meters(activeAnswer.band.central, 1)} m s.n.m. (rango {meters(activeAnswer.band.low, 1)}–{meters(activeAnswer.band.high, 1)} m s.n.m.)</dd>
+            <dd>Más probable ≈ {meters(activeAnswer.band.central, 1)} m s.n.m. (azul). Peor caso razonable ≈ {meters(activeAnswer.band.high, 1)} m s.n.m. (ámbar). El rango bajo, {meters(activeAnswer.band.low, 1)} m, ya no se usa para pintar.</dd>
             <dt>Margen (terreno − agua)</dt>
             <dd>≈ {meters(activeAnswer.marginCentral, 1)} m (de {meters(activeAnswer.marginMin, 1)} a {meters(activeAnswer.marginMax, 1)} m)</dd>
           </>
@@ -568,7 +509,7 @@ function TechDetails({
       </dl>
       <p>
         Método: el nivel de la escala se convierte en altura sobre el nivel del mar sumando el cero de la escala, una pendiente del agua río arriba (0–{gauge.slope_cm_per_km.max} cm/km) y una incertidumbre de ±{gauge.vertical_uncertainty_m} m (datum y relieve).
-        El agua «llega» donde el relieve queda conectado al río por debajo de esa altura. Verde: el terreno queda al menos 1 m por encima de la zona «podría llegar».
+        El agua «llega» donde el relieve queda conectado al río por debajo de esa altura. El agua se pinta en azul donde el relieve queda conectado al río por debajo de la altura del nivel más probable. Rojo: ese nivel llega. Amarillo: no llega, pero sí en el peor caso razonable (nivel alto + incertidumbre) o queda a menos de 1 m de margen. Verde: el terreno queda más de 1 m por encima del peor caso razonable.
         El relieve es un modelo de 30 m que incluye edificios y árboles: no es la altura de tu piso.
       </p>
       <p>

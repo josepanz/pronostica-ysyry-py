@@ -1,9 +1,11 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { estimateLevel, type Estimate, type LevelSource } from '@/lib/scenarios/estimate';
 import { UNOFFICIAL_NOTICE } from '@/lib/scenarios/model';
 import { OUTLOOK_NOTICE, outlookEnd, usableOutlook } from '@/lib/outlook/shared';
-import { addDays, diffDays } from '@/lib/scenarios/trend';
+import { addDays } from '@/lib/scenarios/trend';
+import { clampRange, type DateRange } from '@/lib/citizen/range';
+import { DateRangeControls, useRangePlayer } from './DateRangeControls';
 import type { ScenarioState } from '@/lib/scenarios/url';
 import type { ScenarioData } from '@/lib/scenarios/useScenarioData';
 
@@ -55,16 +57,12 @@ export function ProjectionControls({
   const outlook = usableOutlook(data.outlook, today);
   const needsDate = state.source === 'dmh' || state.source === 'tendencia' || state.source === 'perspectiva';
   const maxDate = state.source === 'perspectiva' && outlook ? outlookEnd(outlook) : addDays(today, 14);
-  const [playing, setPlaying] = useState(false);
-  useEffect(() => {
-    if (!playing) return;
-    const t = setInterval(() => {
-      const cur = state.date ?? today;
-      if (diffDays(cur, maxDate) <= 0) return setPlaying(false);
-      onChange({ date: addDays(cur, Math.min(7, diffDays(cur, maxDate))) });
-    }, 900);
-    return () => clearInterval(t);
-  }, [playing, state.date, today, maxDate, onChange]);
+  const rangeMax = maxDate;
+  const hasta = state.date ?? today;
+  const range: DateRange = clampRange({ from: state.from ?? today, to: state.to ?? hasta }, today, rangeMax);
+  const shown = state.date ?? range.to;
+  const setShown = useCallback((d: string) => onChange({ date: d }), [onChange]);
+  const player = useRangePlayer(range, shown, setShown);
   const presets = data.manifest.presets.filter((p) => p.kind === 'observed_peak');
   const dmh = data.manifest.presets.find((p) => p.kind === 'projection');
   const last = data.obs[data.obs.length - 1];
@@ -90,18 +88,22 @@ export function ProjectionControls({
           </option>
         ))}
       </select>
-      {needsDate && (
+      {needsDate && state.source === 'dmh' && (
         <>
-          <label htmlFor={`${idPrefix}-fecha`}>{state.source === 'perspectiva' ? `Fecha objetivo (hasta el ${maxDate})` : 'Fecha objetivo (de hoy a +14 días)'}</label>
-          <input
-            id={`${idPrefix}-fecha`}
-            type="date"
-            min={today}
-            max={maxDate}
-            value={state.date ?? today}
-            onChange={(e) => e.target.value && onChange({ date: e.target.value })}
-          />
+          <label htmlFor={`${idPrefix}-fecha`}>Fecha objetivo (la del pronóstico oficial cargado)</label>
+          <input id={`${idPrefix}-fecha`} type="date" min={today} max={maxDate} value={state.date ?? today} onChange={(e) => e.target.value && onChange({ date: e.target.value })} />
         </>
+      )}
+      {needsDate && state.source !== 'dmh' && (
+        <DateRangeControls
+          idPrefix={idPrefix}
+          today={today}
+          max={rangeMax}
+          range={range}
+          date={shown}
+          player={player}
+          onRange={(r) => onChange({ from: r.from, to: r.to, date: r.to })}
+        />
       )}
       {state.source === 'perspectiva' && (
         <>
@@ -110,9 +112,6 @@ export function ProjectionControls({
             <option value="probable">Probable (mediana, con banda 10–90 %)</option>
             <option value="pesimista">Pesimista razonable (percentil 90)</option>
           </select>
-          <button type="button" className="btn btn-secondary" aria-pressed={playing} onClick={() => setPlaying((v) => !v)}>
-            {playing ? '⏸ Pausa' : '▶ Avanzar semana por semana'}
-          </button>
           <p className="help" role="note">{OUTLOOK_NOTICE}</p>
         </>
       )}

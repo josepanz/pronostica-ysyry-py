@@ -2,19 +2,31 @@ import { MercatorCoordinate, type CustomLayerInterface, type CustomRenderMethodI
 import { encodeRgba8 } from './encode';
 import { KM_PER_DEG_LAT } from './model';
 
-/** Parámetros de dibujo (uniforms). Todo el cálculo por píxel ocurre en el fragment shader. */
+/**
+ * Parámetros de dibujo (uniforms). Todo el cálculo por píxel ocurre en el fragment shader.
+ * Semántica (S20): AZUL = agua del nivel central (más probable) de la fecha; RAYADO ÁMBAR opcional = peor caso razonable
+ * (nivel alto + incertidumbre vertical); LÍNEA oscura opcional = hasta dónde llega el agua hoy.
+ */
 export interface WaterParams {
-  /** Cota base (m s.n.m.) del borde "seguro" y del borde "posible" en la latitud del puerto. */
-  low0: number;
-  high0: number;
-  /** Pendiente de la superficie del agua hacia el norte (m/km): mínima y máxima de la banda. */
+  /** Cota (m s.n.m.) del agua central en la latitud del puerto y pendiente media (m/km) hacia el norte. */
+  central0: number;
+  sMid: number;
+  /** Cota del peor caso razonable en el puerto y pendientes mínima/máxima (m/km) de esa banda. */
+  worst0: number;
   slopeMin: number;
   slopeMax: number;
+  /** Cota del agua de hoy en el puerto (línea de comparación). */
+  today0: number;
+  showWorst: boolean;
+  showToday: boolean;
   portLat: number;
   /** true: colorea por clases anchas de profundidad (solo escenario hipotético). */
   depth: boolean;
   opacity: number;
 }
+
+/** Sin agua en ningún lado (cota muy baja). */
+export const NO_WATER: Partial<WaterParams> = { central0: -1e4, sMid: 0, worst0: -1e4, slopeMin: 0, slopeMax: 0, today0: -1e4, showWorst: false, showToday: false, depth: false };
 
 export interface RasterField {
   width: number;
@@ -38,7 +50,7 @@ void main() {
   gl_Position = u_matrix * vec4(a_merc, 0.0, 1.0);
 }`;
 
-// Colores: azul oscuro (seguro / profundo), ámbar con rayado (posible), celeste con rayado fino (somero).
+// Colores: azul = agua del nivel más probable; ámbar con rayado = peor caso razonable (opcional); línea oscura = agua de hoy (opcional).
 // Azul vs ámbar se distingue con deuteranopía/protanopía; además cada clase tiene textura distinta.
 const FRAG = `#version 300 es
 precision highp float;
@@ -51,15 +63,20 @@ uniform sampler2D u_elev;
 uniform int u_enc;
 uniform vec2 u_connRange;
 uniform vec2 u_elevRange;
-uniform float u_low0;
-uniform float u_high0;
+uniform vec2 u_texel;
+uniform float u_cen0;
+uniform float u_sMid;
+uniform float u_worst0;
 uniform float u_sMin;
 uniform float u_sMax;
+uniform float u_today0;
 uniform float u_portLat;
 uniform float u_north;
 uniform float u_south;
 uniform float u_opacity;
 uniform int u_depth;
+uniform int u_showWorst;
+uniform int u_showToday;
 
 bool fetchValue(sampler2D t, vec2 uv, vec2 range, out float v) {
   vec4 s = texture(t, uv);
@@ -74,29 +91,46 @@ bool fetchValue(sampler2D t, vec2 uv, vec2 range, out float v) {
 
 vec4 paint(vec3 rgb, float a) { return vec4(rgb * a, a); }
 
+float kmNorth(vec2 uv) {
+  float lat = u_north - uv.y * (u_north - u_south);
+  return (lat - u_portLat) * ${KM_PER_DEG_LAT.toFixed(2)};
+}
+
+// 0 = sin dato, 1 = seco, 2 = con agua (nivel de hoy) en esa celda.
+int todayState(vec2 uv) {
+  float c;
+  if (!fetchValue(u_conn, uv, u_connRange, c)) return 0;
+  return c <= u_today0 + u_sMid * kmNorth(uv) ? 2 : 1;
+}
+
 void main() {
   float conn;
   if (!fetchValue(u_conn, v_uv, u_connRange, conn)) { outColor = vec4(0.0); return; }
-  float lat = u_north - v_uv.y * (u_north - u_south);
-  float d = (lat - u_portLat) * ${KM_PER_DEG_LAT.toFixed(2)};
+  float d = kmNorth(v_uv);
+  float central = u_cen0 + u_sMid * d;
   float e1 = u_sMin * d;
   float e2 = u_sMax * d;
-  float low = u_low0 + min(e1, e2);
-  float high = u_high0 + max(e1, e2);
+  float worst = u_worst0 + max(e1, e2);
   float stripe = step(0.5, fract((gl_FragCoord.x + gl_FragCoord.y) / 7.0));
   if (u_depth == 1) {
-    if (conn > low) { outColor = vec4(0.0); return; }
+    if (conn > central) { outColor = vec4(0.0); return; }
     float elev;
     if (!fetchValue(u_elev, v_uv, u_elevRange, elev)) { outColor = vec4(0.0); return; }
-    float depth = low - elev;
+    float depth = central - elev;
     if (depth <= 0.5) { outColor = paint(vec3(0.62, 0.79, 0.93), u_opacity * mix(0.35, 0.9, stripe)); return; }
     if (depth <= 1.5) { outColor = paint(vec3(0.26, 0.55, 0.80), u_opacity); return; }
     outColor = paint(vec3(0.03, 0.25, 0.55), u_opacity);
     return;
   }
-  if (conn <= low) { outColor = paint(vec3(0.03, 0.25, 0.60), u_opacity); return; }
-  if (conn <= high) { outColor = paint(vec3(0.96, 0.62, 0.04), u_opacity * mix(0.15, 0.85, stripe)); return; }
-  outColor = vec4(0.0);
+  vec4 col = vec4(0.0);
+  if (conn <= central) col = paint(vec3(0.03, 0.25, 0.60), u_opacity);
+  else if (u_showWorst == 1 && conn <= worst) col = paint(vec3(0.96, 0.62, 0.04), u_opacity * mix(0.15, 0.85, stripe));
+  if (u_showToday == 1 && todayState(v_uv) == 2) {
+    bool edge = todayState(v_uv + vec2(u_texel.x, 0.0)) == 1 || todayState(v_uv - vec2(u_texel.x, 0.0)) == 1
+             || todayState(v_uv + vec2(0.0, u_texel.y)) == 1 || todayState(v_uv - vec2(0.0, u_texel.y)) == 1;
+    if (edge) col = vec4(0.07, 0.09, 0.12, 1.0);
+  }
+  outColor = col;
 }`;
 
 function compile(gl: WebGL2RenderingContext, type: number, src: string): WebGLShader {
@@ -135,7 +169,7 @@ export class WaterLayer implements CustomLayerInterface {
   private forceMode: TextureMode | null;
   private connRange: [number, number] = [0, 1];
   private elevRange: [number, number] = [0, 1];
-  private params: WaterParams = { low0: 0, high0: 0, slopeMin: 0, slopeMax: 0, portLat: 0, depth: false, opacity: 0.8 };
+  private params: WaterParams = { ...(NO_WATER as WaterParams), portLat: 0, opacity: 0.8 };
 
   constructor(forceMode: TextureMode | null = null) {
     this.forceMode = forceMode;
@@ -285,15 +319,20 @@ export class WaterLayer implements CustomLayerInterface {
     gl.uniform2f(this.loc(gl, 'u_connRange'), this.connRange[0], this.connRange[1]);
     gl.uniform2f(this.loc(gl, 'u_elevRange'), this.elevRange[0], this.elevRange[1]);
     gl.uniformMatrix4fv(this.loc(gl, 'u_matrix'), false, new Float32Array(args.defaultProjectionData.mainMatrix));
-    gl.uniform1f(this.loc(gl, 'u_low0'), p.low0);
-    gl.uniform1f(this.loc(gl, 'u_high0'), p.high0);
+    gl.uniform1f(this.loc(gl, 'u_cen0'), p.central0);
+    gl.uniform1f(this.loc(gl, 'u_sMid'), p.sMid);
+    gl.uniform1f(this.loc(gl, 'u_worst0'), p.worst0);
     gl.uniform1f(this.loc(gl, 'u_sMin'), p.slopeMin);
     gl.uniform1f(this.loc(gl, 'u_sMax'), p.slopeMax);
+    gl.uniform1f(this.loc(gl, 'u_today0'), p.today0);
+    gl.uniform2f(this.loc(gl, 'u_texel'), 1 / f.width, 1 / f.height);
     gl.uniform1f(this.loc(gl, 'u_portLat'), p.portLat);
     gl.uniform1f(this.loc(gl, 'u_north'), f.bbox[3]);
     gl.uniform1f(this.loc(gl, 'u_south'), f.bbox[1]);
     gl.uniform1f(this.loc(gl, 'u_opacity'), p.opacity);
     gl.uniform1i(this.loc(gl, 'u_depth'), p.depth ? 1 : 0);
+    gl.uniform1i(this.loc(gl, 'u_showWorst'), p.showWorst ? 1 : 0);
+    gl.uniform1i(this.loc(gl, 'u_showToday'), p.showToday ? 1 : 0);
     gl.bindVertexArray(this.vao);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, this.count);
     gl.bindVertexArray(null);

@@ -22,6 +22,8 @@ export interface PlaceMarker {
   symbol: string;
   tone: 'safe' | 'near' | 'likely' | 'unknown';
   active?: boolean;
+  /** Se puede arrastrar para mover el lugar (solo el lugar sin guardar). */
+  draggable?: boolean;
 }
 
 interface Props {
@@ -111,8 +113,13 @@ export default function ScenarioMap({ field, forceTexture, point, onReady, onTex
     const el = document.createElement('div');
     el.className = 'marker marker-point';
     el.setAttribute('role', 'img');
-    el.setAttribute('aria-label', 'Punto consultado');
-    marker.current = new maplibregl.Marker({ element: el }).setLngLat([point.lon, point.lat]).addTo(h.map);
+    el.setAttribute('aria-label', 'Punto consultado (podés arrastrarlo)');
+    const mk = new maplibregl.Marker({ element: el, draggable: true }).setLngLat([point.lon, point.lat]).addTo(h.map);
+    mk.on('dragend', () => {
+      const ll = mk.getLngLat();
+      cbs.current.onPick({ lat: ll.lat, lon: ll.lng });
+    });
+    marker.current = mk;
   }, [point, ready]);
 
   useEffect(() => {
@@ -127,7 +134,14 @@ export default function ScenarioMap({ field, forceTexture, point, onReady, onTex
       el.setAttribute('aria-label', mk.label);
       el.title = mk.label;
       el.textContent = mk.symbol;
-      return new maplibregl.Marker({ element: el }).setLngLat([mk.lon, mk.lat]).addTo(h.map);
+      const m = new maplibregl.Marker({ element: el, draggable: mk.draggable === true }).setLngLat([mk.lon, mk.lat]).addTo(h.map);
+      if (mk.draggable) {
+        m.on('dragend', () => {
+          const ll = m.getLngLat();
+          cbs.current.onPick({ lat: ll.lat, lon: ll.lng });
+        });
+      }
+      return m;
     });
   }, [markers, ready]);
 

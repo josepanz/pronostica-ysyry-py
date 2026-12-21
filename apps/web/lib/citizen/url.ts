@@ -1,41 +1,54 @@
-import { addDays, diffDays } from '../scenarios/trend';
+import { addDays } from '../scenarios/trend';
+import { appendLocation, parseLocationQuery } from '../location/url';
+import { clampDate, isIsoDate, type DateRange } from './range';
 
 export interface CitizenQuery {
   lat: number | null;
   lon: number | null;
-  /** Fecha YYYY-MM-DD ya validada (no anterior a hoy). */
-  date: string | null;
+  /** Rango «desde / hasta» ya validado (no anterior a hoy, tope un año). null si el enlace no trae fechas. */
+  range: DateRange | null;
+  /** Fecha que se estaba mostrando (dentro del rango). null = «hasta». */
+  shown: string | null;
   name: string | null;
+  pessimistic: boolean;
 }
 
-const num = (v: string | null, min: number, max: number): number | null => {
-  if (v === null || v.trim() === '') return null;
-  const n = Number(v.replace(',', '.'));
-  return Number.isFinite(n) && n >= min && n <= max ? n : null;
-};
-
-/** `?lat=…&lon=…&fecha=…&n=…`. Valores inválidos se descartan; fechas pasadas se llevan a hoy; tope un año. */
+/**
+ * `?lat=…&lon=…&desde=…&hasta=…&fecha=…&caso=pesimista&n=…`.
+ * Compatibilidad: un enlace viejo con solo `fecha` equivale a desde = hoy, hasta = fecha.
+ * Valores inválidos se descartan; fechas pasadas se llevan a hoy; tope un año.
+ */
 export function parseCitizenQuery(search: string, today: string): CitizenQuery {
   const q = new URLSearchParams(search);
-  const lat = num(q.get('lat'), -90, 90);
-  const lon = num(q.get('lon'), -180, 180);
-  const f = q.get('fecha');
-  let date: string | null = null;
-  if (f && /^\d{4}-\d{2}-\d{2}$/.test(f) && !Number.isNaN(Date.parse(f))) {
-    const d = diffDays(today, f);
-    date = d < 0 ? today : d > 365 ? addDays(today, 365) : f;
+  const loc = parseLocationQuery(search);
+  const max = addDays(today, 365);
+  const fix = (v: string | null): string | null => (isIsoDate(v) ? clampDate(v, today, max) : null);
+  const desde = fix(q.get('desde'));
+  const hasta = fix(q.get('hasta'));
+  const fecha = fix(q.get('fecha'));
+  let range: DateRange | null = null;
+  if (desde || hasta) {
+    const to = hasta ?? fecha ?? desde ?? today;
+    const from = desde ?? today;
+    range = to < from ? { from: to, to } : { from, to };
+  } else if (fecha) {
+    range = { from: today, to: fecha };
   }
+  let shown: string | null = null;
+  if (range && fecha && (desde || hasta)) shown = clampDate(fecha, range.from, range.to);
   const n = q.get('n')?.trim().slice(0, 30) || null;
-  return { lat: lat !== null && lon !== null ? lat : null, lon: lat !== null && lon !== null ? lon : null, date, name: n };
+  return { lat: loc?.lat ?? null, lon: loc?.lon ?? null, range, shown, name: n, pessimistic: q.get('caso') === 'pesimista' };
 }
 
-export function serializeCitizenQuery(c: { lat?: number | null; lon?: number | null; date?: string | null; name?: string | null }): string {
+export function serializeCitizenQuery(c: { lat?: number | null; lon?: number | null; range?: DateRange | null; shown?: string | null; name?: string | null; pessimistic?: boolean }): string {
   const q = new URLSearchParams();
-  if (c.lat != null && c.lon != null) {
-    q.set('lat', c.lat.toFixed(5));
-    q.set('lon', c.lon.toFixed(5));
+  appendLocation(q, c.lat != null && c.lon != null ? { lat: c.lat, lon: c.lon } : null);
+  if (c.range) {
+    q.set('desde', c.range.from);
+    q.set('hasta', c.range.to);
+    if (c.shown && c.shown !== c.range.to) q.set('fecha', c.shown);
   }
-  if (c.date) q.set('fecha', c.date);
+  if (c.pessimistic) q.set('caso', 'pesimista');
   if (c.name) q.set('n', c.name);
   return q.toString();
 }

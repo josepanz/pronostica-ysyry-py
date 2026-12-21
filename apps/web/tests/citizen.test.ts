@@ -6,7 +6,9 @@ import { MAX_PLACES, STORAGE_KEY, addPlace, loadPlaces, removePlace, savePlaces,
 import {
   SAFETY_MARGIN_M,
   answerForPlace,
+  centralVerdict,
   classifyPlain,
+  depthText,
   dayMonth,
   everydayEquivalent,
   gapSentence,
@@ -14,6 +16,7 @@ import {
   riverForDate,
   riverSentence,
   worstCaseRiver,
+  worstVerdict,
 } from '@/lib/citizen/simple';
 import { parseCitizenQuery, serializeCitizenQuery } from '@/lib/citizen/url';
 
@@ -137,24 +140,57 @@ describe('proyección ciudadana por tramos', () => {
   });
 });
 
-describe('clasificación en lenguaje simple', () => {
-  const band = waterBand(gauge, { central: 8.26, low: 8.26, high: 8.26 }, gauge.port.lat); // 59,8 | 62,3 | 64,8
-  it('rojo: conectado aun en el caso bajo', () => expect(classifyPlain(59.8, band)).toBe('likely'));
-  it('amarillo: zona de incertidumbre', () => {
-    expect(classifyPlain(60, band)).toBe('near');
+describe('clasificación en lenguaje simple (regla 🟢🟡🔴 de S20)', () => {
+  const band = waterBand(gauge, { central: 8.26, low: 8.26, high: 8.26 }, gauge.port.lat); // central 62,3 | peor caso 64,8
+  it('rojo: el agua del nivel más probable llega (conexión ≤ cota central)', () => {
+    expect(classifyPlain(62.3, band)).toBe('likely');
+    expect(classifyPlain(59.8, band)).toBe('likely');
+  });
+  it('amarillo: no llega con lo más probable pero sí en el peor caso razonable', () => {
+    expect(classifyPlain(62.31, band)).toBe('near');
     expect(classifyPlain(64.8, band)).toBe('near');
   });
-  it('amarillo también dentro del margen de seguridad', () => {
+  it('amarillo también dentro del margen de seguridad sobre el peor caso', () => {
     expect(classifyPlain(64.8 + SAFETY_MARGIN_M, band)).toBe('near');
   });
-  it('verde: más allá de banda alta + margen de seguridad', () => {
+  it('verde: más allá del peor caso razonable + margen de seguridad', () => {
     expect(classifyPlain(64.8 + SAFETY_MARGIN_M + 0.01, band)).toBe('safe');
   });
   const river = riverForDate({ ...base, date: TODAY });
-  it('respuesta completa con margen', () => {
+  it('respuesta completa con margen, sí/no y alturas', () => {
     const a = answerForPlace(gauge, river, { status: 'ok', connectLevel: 70 }, gauge.port.lat);
     expect(a.tone).toBe('safe');
-    if (a.tone !== 'unknown') expect(a.marginCentral).toBeCloseTo(70 - 62.04, 6);
+    if (a.tone !== 'unknown') {
+      expect(a.marginCentral).toBeCloseTo(70 - 62.04, 6);
+      expect(a.reachesCentral).toBe(false);
+      expect(a.reachesWorst).toBe(false);
+      expect(a.depthCentralM).toBeNull();
+    }
+  });
+  it('si llega: altura del agua sobre el relieve del DSM (no sobre la conexión)', () => {
+    const a = answerForPlace(gauge, river, { status: 'ok', connectLevel: 61, elevation: 60.5 }, gauge.port.lat); // agua central 62,04
+    expect(a.tone).toBe('likely');
+    if (a.tone !== 'unknown') {
+      expect(a.reachesCentral && a.reachesWorst).toBe(true);
+      expect(a.depthCentralM).toBeCloseTo(62.04 - 60.5, 6);
+      expect(a.depthWorstM).toBeCloseTo(64.54 - 60.5, 6);
+    }
+  });
+  it('frases: sí/no para lo más probable y, aparte, el peor caso', () => {
+    const yes = answerForPlace(gauge, river, { status: 'ok', connectLevel: 61.8, elevation: 61.6 }, gauge.port.lat);
+    expect(centralVerdict(yes, false)).toBe('Con lo más probable, el agua SÍ llega a este lugar, unos 40 cm');
+    const mid = answerForPlace(gauge, river, { status: 'ok', connectLevel: 63, elevation: 62.5 }, gauge.port.lat);
+    expect(mid.tone).toBe('near');
+    expect(centralVerdict(mid, false)).toBe('Con lo más probable, el agua NO llega a este lugar');
+    expect(worstVerdict(mid)).toBe('En el peor caso razonable: SÍ llega, unos 2,0 m.');
+    const no = answerForPlace(gauge, river, { status: 'ok', connectLevel: 70 }, gauge.port.lat);
+    expect(worstVerdict(no)).toBe('En el peor caso razonable tampoco llega.');
+    expect(centralVerdict(no, true)).toMatch(/Según la perspectiva \(muy incierta\), con lo más probable, el agua NO llega/);
+  });
+  it('depthText redondea a propósito (el DSM incluye edificios y árboles)', () => {
+    expect(depthText(0.02)).toBe('menos de 10 cm');
+    expect(depthText(0.43)).toBe('unos 40 cm');
+    expect(depthText(1.26)).toBe('unos 1,3 m');
   });
   it('fuera del DEM / sin dato / sin río → blanco con motivo', () => {
     expect(answerForPlace(gauge, river, { status: 'outside' }, -25.3)).toMatchObject({ tone: 'unknown', why: 'outside' });
@@ -254,15 +290,29 @@ describe('lugares guardados (localStorage)', () => {
   });
 });
 
-describe('URL de la vista', () => {
-  it('ida y vuelta', () => {
-    const q = serializeCitizenQuery({ lat: -25.28, lon: -57.63, date: '2026-12-27' });
-    expect(q).toBe('lat=-25.28000&lon=-57.63000&fecha=2026-12-27');
-    expect(parseCitizenQuery(q, TODAY)).toEqual({ lat: -25.28, lon: -57.63, date: '2026-12-27', name: null });
+describe('URL de la vista (rango desde/hasta)', () => {
+  it('ida y vuelta con rango y fecha mostrada: el enlace reproduce la simulación', () => {
+    const range = { from: '2026-12-22', to: '2027-01-10' };
+    const q = serializeCitizenQuery({ lat: -25.28, lon: -57.63, range, shown: '2026-12-29', pessimistic: true });
+    expect(q).toBe('lat=-25.28000&lon=-57.63000&desde=2026-12-22&hasta=2027-01-10&fecha=2026-12-29&caso=pesimista');
+    expect(parseCitizenQuery(q, TODAY)).toEqual({ lat: -25.28, lon: -57.63, range, shown: '2026-12-29', name: null, pessimistic: true });
   });
-  it('descarta lo inválido y lleva fechas pasadas a hoy', () => {
-    expect(parseCitizenQuery('lat=abc&lon=1&fecha=2020-01-01', TODAY)).toEqual({ lat: null, lon: null, date: TODAY, name: null });
+  it('si se muestra «hasta», no repite `fecha`', () => {
+    const q = serializeCitizenQuery({ range: { from: TODAY, to: '2026-12-27' }, shown: '2026-12-27' });
+    expect(q).toBe('desde=2026-12-20&hasta=2026-12-27');
+    expect(parseCitizenQuery(q, TODAY).shown).toBeNull();
+  });
+  it('compatibilidad: un enlace viejo con solo `fecha` es hoy → fecha', () => {
+    expect(parseCitizenQuery('lat=-25.28&lon=-57.63&fecha=2026-12-27', TODAY).range).toEqual({ from: TODAY, to: '2026-12-27' });
+  });
+  it('descarta lo inválido, lleva fechas pasadas a hoy y fija tope de un año', () => {
+    expect(parseCitizenQuery('lat=abc&lon=1&fecha=2020-01-01', TODAY)).toMatchObject({ lat: null, lon: null, range: { from: TODAY, to: TODAY } });
     expect(parseCitizenQuery('lat=100&lon=1', TODAY).lat).toBeNull();
-    expect(parseCitizenQuery('fecha=basura', TODAY).date).toBeNull();
+    expect(parseCitizenQuery('fecha=basura', TODAY).range).toBeNull();
+    expect(parseCitizenQuery('desde=2026-12-25&hasta=2026-12-22', TODAY).range).toEqual({ from: '2026-12-22', to: '2026-12-22' });
+    expect(parseCitizenQuery('hasta=2031-01-01', TODAY).range?.to).toBe('2027-12-20');
+  });
+  it('la fecha mostrada se mantiene dentro del rango', () => {
+    expect(parseCitizenQuery('desde=2026-12-22&hasta=2026-12-30&fecha=2027-02-01', TODAY).shown).toBe('2026-12-30');
   });
 });
