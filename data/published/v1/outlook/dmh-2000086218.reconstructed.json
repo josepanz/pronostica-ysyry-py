@@ -2,7 +2,7 @@
   "station_id": "dmh-2000086218",
   "kind": "reconstruido",
   "unit": "m",
-  "generated_at": "2026-12-21T00:58:48Z",
+  "generated_at": "2026-12-21T12:42:05Z",
   "qualities": {
     "d": "DMH observado (serie publicada `series/dmh-2000086218.json`: anuarios y nivel-río; tiene prioridad)",
     "p": "Proxy: nivel de Puerto Pilcomayo (INA) del día siguiente + offset de época; incertidumbre en `sigma_m`",
@@ -24,13 +24,13 @@
   },
   "period": {
     "start": "1910-01-02",
-    "end": "2026-12-20"
+    "end": "2026-12-21"
   },
   "coverage": {
-    "days_with_value": 40189,
-    "days_in_period": 42722,
+    "days_with_value": 40190,
+    "days_in_period": 42723,
     "by_quality": {
-      "d": 1841,
+      "d": 1842,
       "p": 38258,
       "r": 0,
       "i": 90
@@ -40442,7 +40442,8 @@
     ["2026-12-17",7.5,"d",null],
     ["2026-12-18",7.7,"d",null],
     ["2026-12-19",8.07,"d",null],
-    ["2026-12-20",8.26,"d",null]
+    ["2026-12-20",8.26,"d",null],
+    ["2026-12-21",8.5,"d",null]
   ],
   "limitations": ["RECONSTRUCCIÓN, no observación: antes de 2021 (y entre 2026-01 y 2026-12-05) los valores `p` son el nivel de Puerto Pilcomayo (INA, Argentina) más un offset; no son lecturas de la DMH.","El offset Pilcomayo→Asunción no es constante: ≈ -0,39 m según los extremos anuales ANNP 1980-2019 y ≈ -0,57 m según la DMH 2021-2026 (salto ≈ 0,18 m de origen desconocido: cero de escala o cauce). Cada época usa su offset.","Antes de 1980 no hay verificación independiente: se asume el offset de 1980-2019 con incertidumbre mayor.","Los extremos anuales ANNP son una transcripción manual de un gráfico (sin segundo lector)."],
   "attribution": "DMH Paraguay (series publicadas por este proyecto); Instituto Nacional del Agua (INA), Argentina, estación Puerto Pilcomayo; extremos anuales: ANNP; prensa: ver `press/`."

@@ -10301,12 +10301,28 @@
       "first_seen_at": "2026-12-20T17:31:24Z"
     },
     {
+      "date": "2026-12-19",
+      "value": 9.8,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "9.80m",
+      "first_seen_at": "2026-12-21T12:40:29Z"
+    },
+    {
       "date": "2026-12-20",
       "value": 9.74,
       "quality": "raw",
       "source_dataset": "dmh-nivel-rio-convencional",
       "raw_value": "9.74m",
       "first_seen_at": "2026-12-20T17:31:24Z"
+    },
+    {
+      "date": "2026-12-21",
+      "value": 9.8,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "9.80m",
+      "first_seen_at": "2026-12-21T12:40:29Z"
     }
   ],
   "gaps": [
@@ -10681,10 +10697,6 @@
     {
       "from": "2026-12-06",
       "to": "2026-12-07"
-    },
-    {
-      "from": "2026-12-19",
-      "to": "2026-12-19"
     }
   ],
   "revisions": []
