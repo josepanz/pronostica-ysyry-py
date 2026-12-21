@@ -1,0 +1,161 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/glofas-series",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "point_id",
+  "station_id",
+  "name",
+  "river",
+  "kind",
+  "unit",
+  "source_id",
+  "models",
+  "requested",
+  "grid",
+  "mean_discharge_m3s",
+  "reanalysis",
+  "operational",
+  "limitations",
+  "attribution"
+ ],
+ "properties": {
+  "point_id": {
+   "type": "string",
+   "pattern": "^[a-z0-9-]+$"
+  },
+  "station_id": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Estación DMH asociada (stations.json) o null si el punto es aguas arriba sin estación DMH"
+  },
+  "name": {
+   "type": "string"
+  },
+  "river": {
+   "type": "string"
+  },
+  "kind": {
+   "const": "modelado",
+   "description": "Siempre modelado (GloFAS), nunca observado"
+  },
+  "unit": {
+   "const": "m3/s"
+  },
+  "source_id": {
+   "type": "string"
+  },
+  "models": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "reanalysis",
+    "operational"
+   ],
+   "properties": {
+    "reanalysis": {
+     "type": "string"
+    },
+    "operational": {
+     "type": "string"
+    }
+   }
+  },
+  "requested": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "lat",
+    "lon"
+   ],
+   "properties": {
+    "lat": {
+     "type": "number"
+    },
+    "lon": {
+     "type": "number"
+    }
+   }
+  },
+  "grid": {
+   "description": "Coordenadas de la celda que devolvió la API",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "lat",
+    "lon"
+   ],
+   "properties": {
+    "lat": {
+     "type": "number"
+    },
+    "lon": {
+     "type": "number"
+    }
+   }
+  },
+  "selection_note": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "mean_discharge_m3s": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Media de la reanálisis publicada (control de cordura del cauce)"
+  },
+  "reanalysis": {
+   "type": "array",
+   "description": "[fecha, caudal] diario, GloFAS v4 consolidado (reanálisis)",
+   "items": {
+    "type": "array",
+    "prefixItems": [
+     {
+      "type": "string",
+      "format": "date"
+     },
+     {
+      "type": "number"
+     }
+    ],
+    "items": false,
+    "minItems": 2,
+    "maxItems": 2
+   }
+  },
+  "operational": {
+   "type": "array",
+   "description": "[fecha, caudal] diario, GloFAS v4 operativo archivado (cubre lo posterior a la reanálisis)",
+   "items": {
+    "type": "array",
+    "prefixItems": [
+     {
+      "type": "string",
+      "format": "date"
+     },
+     {
+      "type": "number"
+     }
+    ],
+    "items": false,
+    "minItems": 2,
+    "maxItems": 2
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "attribution": {
+   "type": "string"
+  }
+ }
+}

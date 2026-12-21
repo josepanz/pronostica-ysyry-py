@@ -1,0 +1,140 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/glofas-forecast",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "point_id",
+  "station_id",
+  "kind",
+  "unit",
+  "model",
+  "ensemble_members",
+  "fetched_at",
+  "columns",
+  "rows",
+  "limitations",
+  "attribution"
+ ],
+ "properties": {
+  "point_id": {
+   "type": "string"
+  },
+  "station_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "kind": {
+   "const": "modelado"
+  },
+  "unit": {
+   "const": "m3/s"
+  },
+  "model": {
+   "type": "string"
+  },
+  "ensemble_members": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "fetched_at": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "columns": {
+   "const": [
+    "date",
+    "control",
+    "mean",
+    "p10",
+    "p25",
+    "p50",
+    "p75",
+    "p90",
+    "min",
+    "max"
+   ]
+  },
+  "rows": {
+   "type": "array",
+   "description": "Un renglón por día con ≥ 1 miembro; cuantiles empíricos del ensamble (lineales)",
+   "items": {
+    "type": "array",
+    "minItems": 10,
+    "maxItems": 10,
+    "prefixItems": [
+     {
+      "type": "string",
+      "format": "date"
+     },
+     {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    ],
+    "items": false
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "attribution": {
+   "type": "string"
+  }
+ }
+}

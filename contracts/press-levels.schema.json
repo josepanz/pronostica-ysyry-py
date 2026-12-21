@@ -1,0 +1,112 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/press-levels",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "station_id",
+  "station_name",
+  "quality",
+  "unit",
+  "compiled_on",
+  "method",
+  "records",
+  "limitations",
+  "verified_on"
+ ],
+ "properties": {
+  "station_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "station_name": {
+   "type": "string"
+  },
+  "quality": {
+   "const": "press"
+  },
+  "unit": {
+   "const": "m"
+  },
+  "compiled_on": {
+   "type": "string",
+   "format": "date"
+  },
+  "method": {
+   "type": "string"
+  },
+  "records": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "reading_date",
+     "level_m",
+     "quote",
+     "url",
+     "published_date",
+     "outlet",
+     "date_inferred",
+     "notes",
+     "quote_verified"
+    ],
+    "properties": {
+     "reading_date": {
+      "type": "string",
+      "format": "date"
+     },
+     "level_m": {
+      "type": "number"
+     },
+     "quote": {
+      "type": "string",
+      "minLength": 1
+     },
+     "url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "published_date": {
+      "type": "string",
+      "format": "date"
+     },
+     "outlet": {
+      "type": "string"
+     },
+     "date_inferred": {
+      "type": "boolean"
+     },
+     "notes": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "quote_verified": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "true: la cita (o su cifra con el contexto citado) se encontró textual en el HTML que bajó este proyecto; false: no se encontró (puede ser fragmento reformulado o página cambiada); null: no verificada"
+     }
+    }
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "verified_on": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "format": "date"
+  }
+ }
+}

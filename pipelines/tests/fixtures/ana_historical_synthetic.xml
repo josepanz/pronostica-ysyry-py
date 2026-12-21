@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SINTÉTICO (synthetic: true): estructura de HidroSerieHistorica con valores inventados para tests -->
+<DataTable><diffgr:diffgram><DocumentElement>
+<SerieHistorica><EstacaoCodigo>1</EstacaoCodigo><NivelConsistencia>1</NivelConsistencia><DataHora>2024-02-01 00:00:00</DataHora><Cota01>100</Cota01><Cota02>110</Cota02><Cota03 /><Cota29>150</Cota29><Cota30>160</Cota30></SerieHistorica>
+<SerieHistorica><EstacaoCodigo>1</EstacaoCodigo><NivelConsistencia>2</NivelConsistencia><DataHora>2024-02-01 00:00:00</DataHora><Cota01>101</Cota01><Cota02>111</Cota02><Cota03>121</Cota03></SerieHistorica>
+</DocumentElement></diffgr:diffgram></DataTable>

@@ -1,0 +1,25 @@
+{
+ "synthetic": true,
+ "rows": [
+  {
+   "series_id": 57,
+   "timestart": "2026-12-10T03:00:00.000Z",
+   "valor": 6.6
+  },
+  {
+   "series_id": 57,
+   "timestart": "2026-12-11T01:00:00.000Z",
+   "valor": 6.5
+  },
+  {
+   "series_id": 57,
+   "timestart": "2026-12-11T15:00:00.000Z",
+   "valor": 6.7
+  },
+  {
+   "series_id": 57,
+   "timestart": "2026-12-12T03:00:00.000Z",
+   "valor": null
+  }
+ ]
+}
