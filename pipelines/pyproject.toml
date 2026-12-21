@@ -56,3 +56,5 @@ select = ["E", "F", "I", "B", "UP"]
 "tests/test_forecast.py" = ["E501"]
 "tests/test_forecast_operational.py" = ["E501"]
 "scripts/build_forecast_docs.py" = ["E501"]
+"pronostica_pipelines/outlook/*" = ["E501"]  # textos en español
+"tests/test_outlook.py" = ["E501"]

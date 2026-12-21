@@ -1,0 +1,492 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/outlook",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "station_id",
+  "generated_at",
+  "model_version",
+  "disclaimer",
+  "limitations",
+  "sources",
+  "unit",
+  "training",
+  "status",
+  "origin"
+ ],
+ "properties": {
+  "station_id": {
+   "type": "string"
+  },
+  "generated_at": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "model_version": {
+   "type": "string"
+  },
+  "target_end": {
+   "type": "string",
+   "format": "date"
+  },
+  "disclaimer": {
+   "type": "string"
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "unit": {
+   "const": "m"
+  },
+  "training": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "days_with_data",
+    "days_dmh_observed",
+    "period_start",
+    "period_end",
+    "runs_to_date"
+   ],
+   "properties": {
+    "days_with_data": {
+     "type": "integer"
+    },
+    "days_dmh_observed": {
+     "type": "integer"
+    },
+    "period_start": {
+     "type": "string",
+     "format": "date"
+    },
+    "period_end": {
+     "type": "string",
+     "format": "date"
+    },
+    "runs_to_date": {
+     "type": "integer"
+    }
+   }
+  },
+  "status": {
+   "enum": [
+    "published",
+    "withheld"
+   ]
+  },
+  "withheld_reasons": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "origin": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "date",
+    "level_m"
+   ],
+   "properties": {
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "level_m": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "quality": {
+     "type": "string"
+    }
+   }
+  },
+  "horizon_days": {
+   "type": "integer"
+  },
+  "columns": {
+   "const": [
+    "date",
+    "horizon_days",
+    "p10",
+    "p50",
+    "p90"
+   ]
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "prefixItems": [
+     {
+      "type": "string",
+      "format": "date"
+     },
+     {
+      "type": "integer"
+     },
+     {
+      "type": "number"
+     },
+     {
+      "type": "number"
+     },
+     {
+      "type": "number"
+     }
+    ],
+    "items": false,
+    "minItems": 5
+   }
+  },
+  "model_by_horizon": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "horizon_days",
+     "model"
+    ],
+    "properties": {
+     "horizon_days": {
+      "type": "integer"
+     },
+     "model": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "key_dates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "date",
+     "horizon_days",
+     "model",
+     "p10",
+     "p50",
+     "p90",
+     "models_raw"
+    ],
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "horizon_days": {
+      "type": "integer"
+     },
+     "model": {
+      "type": "string"
+     },
+     "p10": {
+      "type": "number"
+     },
+     "p50": {
+      "type": "number"
+     },
+     "p90": {
+      "type": "number"
+     },
+     "models_raw": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "model",
+        "p10",
+        "p50",
+        "p90"
+       ],
+       "properties": {
+        "model": {
+         "type": "string"
+        },
+        "p10": {
+         "type": "number"
+        },
+        "p50": {
+         "type": "number"
+        },
+        "p90": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "analogs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "year",
+     "origin_date",
+     "distance",
+     "level_m",
+     "change_30d_m",
+     "levels_at_horizon_m"
+    ],
+    "properties": {
+     "year": {
+      "type": "integer"
+     },
+     "origin_date": {
+      "type": "string",
+      "format": "date"
+     },
+     "distance": {
+      "type": "number"
+     },
+     "level_m": {
+      "type": "number"
+     },
+     "change_30d_m": {
+      "type": "number"
+     },
+     "levels_at_horizon_m": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     }
+    }
+   }
+  },
+  "official_projections": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "date",
+     "level_m",
+     "label",
+     "issued_on",
+     "source",
+     "source_url"
+    ],
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "level_m": {
+      "type": "number"
+     },
+     "label": {
+      "type": "string"
+     },
+     "issued_on": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "source": {
+      "type": "string"
+     },
+     "source_url": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "glofas_signal": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "reference_date",
+      "reference_discharge_m3s",
+      "fetched_at",
+      "note",
+      "points"
+     ],
+     "properties": {
+      "reference_date": {
+       "type": "string",
+       "format": "date"
+      },
+      "reference_discharge_m3s": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "fetched_at": {
+       "type": "string",
+       "format": "date-time"
+      },
+      "note": {
+       "type": "string"
+      },
+      "points": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "date",
+         "ratio_p10",
+         "ratio_p50",
+         "ratio_p90"
+        ],
+        "properties": {
+         "date": {
+          "type": "string",
+          "format": "date"
+         },
+         "ratio_p10": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "ratio_p50": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "ratio_p90": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "skill": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": true,
+    "required": [
+     "horizon_days",
+     "model",
+     "best_baseline",
+     "reason"
+    ],
+    "properties": {
+     "horizon_days": {
+      "type": "integer"
+     },
+     "model": {
+      "type": "string"
+     },
+     "best_baseline": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "band": {
+   "type": "string"
+  },
+  "history": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "runs",
+    "first_origin_date",
+    "verified_points",
+    "mae_7d_m",
+    "mae_7d_n",
+    "backtest_mae_7d_m"
+   ],
+   "properties": {
+    "runs": {
+     "type": "integer"
+    },
+    "first_origin_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "verified_points": {
+     "type": "integer"
+    },
+    "mae_7d_m": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "mae_7d_n": {
+     "type": "integer"
+    },
+    "backtest_mae_7d_m": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   }
+  },
+  "extrapolation": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "flag",
+    "reasons",
+    "note"
+   ],
+   "properties": {
+    "flag": {
+     "type": "boolean"
+    },
+    "reasons": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "minimum_end": {
+   "type": "string",
+   "format": "date"
+  },
+  "long_range_from_days": {
+   "type": "integer"
+  }
+ }
+}

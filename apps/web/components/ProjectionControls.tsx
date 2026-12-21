@@ -1,8 +1,9 @@
 'use client';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { estimateLevel, type Estimate, type LevelSource } from '@/lib/scenarios/estimate';
 import { UNOFFICIAL_NOTICE } from '@/lib/scenarios/model';
-import { addDays } from '@/lib/scenarios/trend';
+import { OUTLOOK_NOTICE, outlookEnd, usableOutlook } from '@/lib/outlook/shared';
+import { addDays, diffDays } from '@/lib/scenarios/trend';
 import type { ScenarioState } from '@/lib/scenarios/url';
 import type { ScenarioData } from '@/lib/scenarios/useScenarioData';
 
@@ -12,6 +13,7 @@ export const SOURCE_LABEL: Record<LevelSource, string> = {
   tendencia: 'Tendencia observada (extrapolación)',
   manual: 'Nivel manual',
   preset: 'Nivel histórico de referencia',
+  perspectiva: 'Perspectiva estacional (experimental, hasta meses)',
 };
 
 export function useEstimate(state: ScenarioState, data: ScenarioData, today: string): Estimate {
@@ -24,11 +26,13 @@ export function useEstimate(state: ScenarioState, data: ScenarioData, today: str
         windowDays: state.windowDays,
         manualLevel: state.manualLevel,
         presetId: state.presetId,
+        outlook: data.outlook,
+        outlookMode: state.outlookMode,
         observations: data.obs,
         presets: data.manifest.presets,
         trend: data.trend,
       }),
-    [state.source, state.date, state.windowDays, state.manualLevel, state.presetId, data, today],
+    [state.source, state.date, state.windowDays, state.manualLevel, state.presetId, state.outlookMode, data, today],
   );
 }
 
@@ -48,15 +52,26 @@ export function ProjectionControls({
   today: string;
   estimate: Estimate;
 }) {
-  const needsDate = state.source === 'dmh' || state.source === 'tendencia';
-  const maxDate = addDays(today, 14);
+  const outlook = usableOutlook(data.outlook, today);
+  const needsDate = state.source === 'dmh' || state.source === 'tendencia' || state.source === 'perspectiva';
+  const maxDate = state.source === 'perspectiva' && outlook ? outlookEnd(outlook) : addDays(today, 14);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (!playing) return;
+    const t = setInterval(() => {
+      const cur = state.date ?? today;
+      if (diffDays(cur, maxDate) <= 0) return setPlaying(false);
+      onChange({ date: addDays(cur, Math.min(7, diffDays(cur, maxDate))) });
+    }, 900);
+    return () => clearInterval(t);
+  }, [playing, state.date, today, maxDate, onChange]);
   const presets = data.manifest.presets.filter((p) => p.kind === 'observed_peak');
   const dmh = data.manifest.presets.find((p) => p.kind === 'projection');
   const last = data.obs[data.obs.length - 1];
   const setSource = (source: LevelSource) => {
     const patch: Partial<ScenarioState> = { source };
     if (source === 'dmh' && dmh?.target_date) patch.date = dmh.target_date;
-    if (source === 'tendencia' && (!state.date || state.date < today)) patch.date = today;
+    if ((source === 'tendencia' || source === 'perspectiva') && (!state.date || state.date < today)) patch.date = today;
     if (source === 'preset' && !state.presetId) patch.presetId = presets[0]?.id ?? null;
     onChange(patch);
   };
@@ -77,7 +92,7 @@ export function ProjectionControls({
       </select>
       {needsDate && (
         <>
-          <label htmlFor={`${idPrefix}-fecha`}>Fecha objetivo (de hoy a +14 días)</label>
+          <label htmlFor={`${idPrefix}-fecha`}>{state.source === 'perspectiva' ? `Fecha objetivo (hasta el ${maxDate})` : 'Fecha objetivo (de hoy a +14 días)'}</label>
           <input
             id={`${idPrefix}-fecha`}
             type="date"
@@ -86,6 +101,19 @@ export function ProjectionControls({
             value={state.date ?? today}
             onChange={(e) => e.target.value && onChange({ date: e.target.value })}
           />
+        </>
+      )}
+      {state.source === 'perspectiva' && (
+        <>
+          <label htmlFor={`${idPrefix}-caso`}>Caso</label>
+          <select id={`${idPrefix}-caso`} value={state.outlookMode} onChange={(e) => onChange({ outlookMode: e.target.value === 'pesimista' ? 'pesimista' : 'probable' })}>
+            <option value="probable">Probable (mediana, con banda 10–90 %)</option>
+            <option value="pesimista">Pesimista razonable (percentil 90)</option>
+          </select>
+          <button type="button" className="btn btn-secondary" aria-pressed={playing} onClick={() => setPlaying((v) => !v)}>
+            {playing ? '⏸ Pausa' : '▶ Avanzar semana por semana'}
+          </button>
+          <p className="help" role="note">{OUTLOOK_NOTICE}</p>
         </>
       )}
       {state.source === 'tendencia' && (

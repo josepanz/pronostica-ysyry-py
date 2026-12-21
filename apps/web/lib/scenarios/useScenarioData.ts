@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import type { DemManifest, ScenarioManifest, TrendError } from '../contracts';
+import type { DemManifest, Outlook, ScenarioManifest, TrendError } from '../contracts';
 import { clientData } from '../data/client';
 import { HIGHLIGHT_STATION_ID } from '../stations';
 import type { Obs } from './trend';
@@ -10,6 +10,8 @@ export interface ScenarioData {
   dem: DemManifest | null;
   obs: Obs[];
   trend: TrendError | null;
+  /** Perspectiva estacional (null si no está publicada o no valida). */
+  outlook: Outlook | null;
   issues: string[];
 }
 
@@ -22,11 +24,12 @@ export type ScenarioDataState =
 let cached: Promise<ScenarioDataState> | null = null;
 
 async function load(): Promise<ScenarioDataState> {
-  const [m, dem, series, trend] = await Promise.all([
+  const [m, dem, series, trend, outlook] = await Promise.all([
     clientData.scenarioManifest(),
     clientData.demManifest(),
     clientData.series(HIGHLIGHT_STATION_ID),
     clientData.trendError(HIGHLIGHT_STATION_ID),
+    clientData.outlook(HIGHLIGHT_STATION_ID).catch(() => ({ status: 'missing' }) as const),
   ]);
   if (m.status === 'missing') return { status: 'missing' };
   if (m.status === 'invalid') return { status: 'error', message: m.message };
@@ -42,6 +45,7 @@ async function load(): Promise<ScenarioDataState> {
       dem: dem.status === 'ok' ? dem.data : null,
       obs: series.status === 'ok' ? series.data.observations.map((o) => ({ date: o.date, value: o.value })) : [],
       trend: trend.status === 'ok' ? trend.data : null,
+      outlook: outlook.status === 'ok' ? outlook.data : null,
       issues,
     },
   };

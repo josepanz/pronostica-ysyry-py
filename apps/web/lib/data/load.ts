@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { GlofasFit, GlofasForecast, GlofasSeries, PressLevels, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, ScenarioManifest, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
+import type { Outlook, OutlookHistory, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, ScenarioManifest, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
 import {
   annualExtremesSchema,
   correctionsSchema,
@@ -9,6 +9,9 @@ import {
   glofasFitSchema,
   glofasForecastSchema,
   glofasSeriesSchema,
+  outlookHistorySchema,
+  outlookSchema,
+  reconstructedSchema,
   pressLevelsSchema,
   eventSchema,
   hydroManifestSchema,
@@ -79,6 +82,9 @@ export interface DataLoader {
   press(stationId: string): Promise<Loaded<PressLevels>>;
   scenarioManifest(): Promise<Loaded<ScenarioManifest>>;
   trendError(stationId: string): Promise<Loaded<TrendError>>;
+  outlook(stationId: string): Promise<Loaded<Outlook>>;
+  outlookHistory(stationId: string): Promise<Loaded<OutlookHistory>>;
+  reconstructed(stationId: string): Promise<Loaded<ReconstructedSeries>>;
 }
 
 export function createDataLoader(read: ReadText): DataLoader {
@@ -100,6 +106,9 @@ export function createDataLoader(read: ReadText): DataLoader {
     press: (id) => load(read, `press/${id}.json`, pressLevelsSchema),
     rain: (id) => load(read, `rain/${id}.json`, rainSeriesSchema),
     scenarioManifest: () => load(read, 'scenarios/manifest.json', scenarioManifestSchema),
+    outlook: (id) => load(read, `outlook/${id}.json`, outlookSchema),
+    outlookHistory: (id) => load(read, `outlook/${id}.history.json`, outlookHistorySchema),
+    reconstructed: (id) => load(read, `outlook/${id}.reconstructed.json`, reconstructedSchema),
     trendError: (id) => load(read, `scenarios/trend-error-${id}.json`, trendErrorSchema),
   };
 }

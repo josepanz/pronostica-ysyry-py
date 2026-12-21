@@ -4,7 +4,8 @@
  * Solo agrega (a) la elección de fuente por fecha, (b) un margen de seguridad para el «verde»,
  * (c) textos, referencias históricas y equivalencias cotidianas.
  */
-import type { ScenarioGauge, ScenarioPreset, TrendBandRow, TrendError } from '../contracts';
+import type { Outlook, ScenarioGauge, ScenarioPreset, TrendBandRow, TrendError } from '../contracts';
+import { OUTLOOK_NOTICE, outlookEnd, outlookLevelOn, outlookSentence, usableOutlook, type OutlookMode } from '../outlook/shared';
 import { estimateLevel } from '../scenarios/estimate';
 import { classifyConnect, connectMargin, waterBand, type LevelEstimate, type WaterBand } from '../scenarios/model';
 import { MAX_HORIZON_DAYS, addDays, diffDays, trendProjection, type Obs } from '../scenarios/trend';
@@ -14,12 +15,23 @@ export const SAFETY_MARGIN_M = 1.0;
 
 export type Tone = 'safe' | 'near' | 'likely' | 'unknown';
 
+/** Para la perspectiva (> 14 días) el «verde» exige además este margen extra sobre el p90: es conservadora a propósito. */
+export const OUTLOOK_EXTRA_MARGIN_M = 0.5;
+
 export const TONE_TITLE: Record<Tone, string> = {
   safe: 'No le llegaría el agua del río',
   near: 'Podría llegar cerca. Estate atento y preparate',
   likely: 'Es probable que le llegue el agua del río',
   unknown: 'Sin datos suficientes',
 };
+
+/** Título de la respuesta; para la perspectiva se aclara que es muy incierta. */
+export function toneTitleFor(tone: Tone, perspective: boolean): string {
+  if (!perspective || tone === 'unknown') return TONE_TITLE[tone];
+  if (tone === 'safe') return 'Según la perspectiva, probablemente no le llegaría (muy incierto)';
+  if (tone === 'near') return 'Según la perspectiva, podría llegar cerca (muy incierto). Estate atento';
+  return 'Según la perspectiva, es probable que le llegue (muy incierto)';
+}
 
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -51,9 +63,12 @@ export interface RiverInput {
   observations: readonly Obs[];
   presets: readonly ScenarioPreset[];
   trend: TrendError | null;
+  /** Perspectiva estacional publicada: se usa SOLO para fechas a más de 14 días. */
+  outlook?: Outlook | null;
+  outlookMode?: OutlookMode;
 }
 
-export type RiverSource = 'observado' | 'dmh' | 'dmh-sostenido' | 'amortiguada' | 'lineal';
+export type RiverSource = 'observado' | 'dmh' | 'dmh-sostenido' | 'amortiguada' | 'lineal' | 'perspectiva';
 
 export type RiverForDate =
   | {
@@ -67,6 +82,8 @@ export type RiverForDate =
       /** Avisos propios de esta estimación. */
       cautions: string[];
       daysAhead: number;
+      /** Frase lista para mostrar (solo `perspectiva`). */
+      sentence?: string;
     }
   | { ok: false; kind: 'horizon' | 'insufficient'; reason: string };
 
@@ -91,7 +108,25 @@ function activeDmh(presets: readonly ScenarioPreset[], today: string): ScenarioP
  */
 export function riverForDate(i: RiverInput): RiverForDate {
   const daysAhead = diffDays(i.today, i.date);
-  if (daysAhead > MAX_HORIZON_DAYS) return { ok: false, kind: 'horizon', reason: NO_HORIZON };
+  if (daysAhead > MAX_HORIZON_DAYS) {
+    const o = usableOutlook(i.outlook, i.today);
+    if (!o) return { ok: false, kind: 'horizon', reason: NO_HORIZON };
+    const l = outlookLevelOn(o, i.date, i.outlookMode ?? 'probable');
+    if (!l) return { ok: false, kind: 'horizon', reason: `La perspectiva publicada llega hasta el ${dayMonth(outlookEnd(o))}; para esa fecha no hay estimación.` };
+    const cautions = [OUTLOOK_NOTICE, 'Perspectiva a meses: muy incierta. No sabe cuánto va a llover.'];
+    if (l.longRange) cautions.push('Horizonte largo: la evaluación del modelo es más débil.');
+    if (o.extrapolation?.flag) cautions.push(o.extrapolation.note);
+    return {
+      ok: true,
+      source: 'perspectiva',
+      level: l.level,
+      sourceText: `Perspectiva experimental, no oficial (${i.outlookMode === 'pesimista' ? 'caso pesimista razonable: percentil 90' : 'mediana con banda 10–90 %'})`,
+      assumption: 'Más allá de 2 semanas no hay pronóstico oficial: esto es una perspectiva estadística (años parecidos y estado actual del río y la cuenca), muy incierta.',
+      cautions,
+      daysAhead,
+      sentence: outlookSentence(i.date, l),
+    };
+  }
   const last = i.observations[i.observations.length - 1];
   if (!last) return { ok: false, kind: 'insufficient', reason: 'No hay lecturas publicadas del río.' };
   if (diffDays(last.date, i.date) < 0) return { ok: false, kind: 'insufficient', reason: 'La fecha es anterior a la última lectura.' };
@@ -208,7 +243,10 @@ export function answerForPlace(gauge: ScenarioGauge, river: RiverForDate, terrai
   if (!river.ok) return { tone: 'unknown', why: 'river', detail: river.reason };
   const band = waterBand(gauge, river.level, lat);
   const m = connectMargin(terrain.connectLevel, band);
-  return { tone: classifyPlain(terrain.connectLevel, band), band, marginCentral: m.central, marginMin: m.min, marginMax: m.max };
+  let tone = classifyPlain(terrain.connectLevel, band);
+  // Perspectiva (> 14 días): conservadora. El verde exige un margen extra sobre el borde alto de la banda.
+  if (river.source === 'perspectiva' && tone === 'safe' && terrain.connectLevel <= band.high + SAFETY_MARGIN_M + OUTLOOK_EXTRA_MARGIN_M) tone = 'near';
+  return { tone, band, marginCentral: m.central, marginMin: m.min, marginMax: m.max };
 }
 
 /* ---------- Referencias históricas ---------- */

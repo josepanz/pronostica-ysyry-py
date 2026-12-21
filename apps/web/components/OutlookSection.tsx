@@ -1,0 +1,125 @@
+import type { Outlook, OutlookHistory, ReconstructedSeries } from '@/lib/contracts';
+import { dataUrl } from '@/lib/config';
+import { dayMonth, meters } from '@/lib/citizen/simple';
+import { OUTLOOK_NOTICE } from '@/lib/outlook/shared';
+import { OutlookChartLoader } from './OutlookChartLoader';
+
+const MODEL_NAME: Record<string, string> = {
+  persist: 'persistencia', clim: 'climatología', clim_change: 'cambio climatológico', analog: 'años análogos',
+  ridge_loc: 'regresión con el propio río', ridge_up: 'regresión + aguas arriba', ridge_glofas: 'regresión + caudal GloFAS de hoy',
+};
+const f2 = (n: number | null | undefined) => (typeof n === 'number' ? meters(n) : '—');
+
+export function OutlookSection({ outlook, history, recon, stationName }: { outlook: Outlook | null; history: OutlookHistory | null; recon: ReconstructedSeries | null; stationName: string }) {
+  if (!outlook) {
+    return (
+      <>
+        <h2 id="perspectiva">Perspectiva hasta marzo (y más allá)</h2>
+        <div className="empty" role="status"><strong>Sin perspectiva publicada todavía.</strong> Se genera con <code>python -m pronostica_pipelines forecast outlook</code>.</div>
+      </>
+    );
+  }
+  const hist = recon ? recon.observations.slice(-400).map((o) => [o[0], o[1], o[2]] as [string, number, string]) : [];
+  return (
+    <>
+      <h2 id="perspectiva">Perspectiva hasta marzo (y más allá)</h2>
+      <div className="big-disclaimer" role="note"><strong>EXPERIMENTAL · NO OFICIAL · SOLO DE REFERENCIA · PUEDE FALLAR.</strong> {OUTLOOK_NOTICE}</div>
+      <p className="lead">
+        Hasta dónde puede llegar el río en {stationName} en los próximos meses, usando todo lo disponible: la serie de la DMH, el nivel del río en Puerto Pilcomayo (INA, desde 1910) para completar el pasado y el hueco de 2026,
+        los niveles aguas arriba (Ladário, Porto Murtinho), el caudal modelado GloFAS y los años que se parecieron al actual. <strong>No sabe cuánto va a llover</strong>: a meses de distancia nadie lo sabe.
+      </p>
+      {outlook.status === 'withheld' ? (
+        <div className="msg msg-warn" role="status"><strong>Perspectiva retenida hoy:</strong> {outlook.withheld_reasons?.join(' ')}</div>
+      ) : (
+        <>
+          {outlook.extrapolation?.flag && (
+            <div className="msg msg-warn" role="note"><strong>Estado fuera de lo visto en esta época.</strong> {outlook.extrapolation.reasons.join('; ')}. {outlook.extrapolation.note}</div>
+          )}
+          <div className="cards" aria-label="Fechas clave de la perspectiva">
+            {outlook.key_dates?.map((k) => (
+              <article key={k.date} className="card">
+                <h3>Fin de {dayMonth(k.date).split(' de ')[1]}</h3>
+                <p>Lo más probable: <strong>{f2(k.p50)} m</strong></p>
+                <p className="muted">Rango razonable 10–90 %: {f2(k.p10)} a {f2(k.p90)} m · a {k.horizon_days} días · {MODEL_NAME[k.model] ?? k.model}</p>
+              </article>
+            ))}
+          </div>
+          {outlook.rows && (
+            <OutlookChartLoader
+              history={hist}
+              rows={outlook.rows}
+              projections={(outlook.official_projections ?? []).map((p) => ({ date: p.date, level_m: p.level_m, label: p.label }))}
+              stationName={stationName}
+            />
+          )}
+          <p className="help">
+            Línea azul: observado por la DMH. Gris punteado: reconstruido a partir de Puerto Pilcomayo (no es lectura de la DMH). Naranja: mediana de la perspectiva con su banda 10–90 %.
+            {(outlook.official_projections ?? []).map((p) => ` Rombo violeta: ${p.label} (${meters(p.level_m)} m, ${dayMonth(p.date)}; ${p.source}).`).join('')}
+            {' '}Perspectiva publicada hasta el {outlook.target_end ? dayMonth(outlook.target_end) : '—'} (mínimo prometido: {outlook.minimum_end ? dayMonth(outlook.minimum_end) : '—'}); desde los {outlook.long_range_from_days ?? 110} días la evaluación es más débil y la incertidumbre, mayor.
+          </p>
+          <p className="muted">
+            Actualizado hoy con {outlook.training.days_with_data.toLocaleString('es')} días de datos ({outlook.training.days_dmh_observed.toLocaleString('es')} observados por la DMH). El modelo se reentrena cada día con lo nuevo y va mejorando.
+            {outlook.history && (
+              <> Desde que empezó a archivarse ({dayMonth(outlook.history.first_origin_date)}) hay {outlook.history.runs} corrida(s); {outlook.history.mae_7d_m !== null ? `a 7 días erró en promedio ${(outlook.history.mae_7d_m * 100).toFixed(0)} cm (${outlook.history.mae_7d_n} comparaciones).` : `todavía no hay pronósticos a 7 días para comparar con lo observado (en el backtest histórico el error a 7 días fue de ${outlook.history.backtest_mae_7d_m !== null ? (outlook.history.backtest_mae_7d_m * 100).toFixed(0) : '—'} cm).`}</>
+            )}
+          </p>
+          {history && history.verification.by_horizon.length > 0 && (
+            <div className="table-wide" tabIndex={0} role="region" aria-label="Tabla desplazable"><table>
+              <caption>Verificación en vivo contra lo observado por la DMH</caption>
+              <thead><tr><th>Horizonte</th><th>Comparaciones</th><th>Error medio (m)</th><th>Sesgo (m)</th><th>Dentro de la banda</th></tr></thead>
+              <tbody>{history.verification.by_horizon.map((v) => (
+                <tr key={v.horizon_days}><td>{v.horizon_days} d</td><td>{v.n}</td><td>{f2(v.mae_m)}</td><td>{f2(v.bias_m)}</td><td>{v.coverage !== null ? `${Math.round(v.coverage * 100)} %` : '—'}</td></tr>
+              ))}</tbody>
+            </table></div>
+          )}
+          <h3>¿Qué tan bien acierta? (en simple)</h3>
+          <p>Probamos cada método en el pasado (1945–2026), siempre con lo que se sabía hasta ese día. «Error típico» es cuánto se equivocó la mediana, en metros. Para cada plazo publicamos lo que mejor funciona; si nada le gana a la climatología o a los años análogos, publicamos eso y lo decimos.</p>
+          <div className="table-wide" tabIndex={0} role="region" aria-label="Tabla desplazable"><table>
+            <caption>Habilidad por plazo (orígenes de noviembre a enero)</caption>
+            <thead><tr><th>Plazo</th><th>Método elegido</th><th>Error típico (2018–2026)</th><th>Si el río se quedara igual</th><th>Si se usara el clima típico</th><th>Banda 10–90 % acertó</th></tr></thead>
+            <tbody>
+              {outlook.skill?.map((s) => {
+                const rec = s as unknown as Record<string, unknown>;
+                const v = (k: string) => (typeof rec[k] === 'number' ? (rec[k] as number) : null);
+                const mae = v('recent_mae_m') ?? v('historic_mae_m');
+                const pers = v('recent_persistence_mae_m') ?? v('historic_persistence_mae_m');
+                const clim = v('recent_climatology_mae_m') ?? v('historic_climatology_mae_m');
+                const cov = v('recent_coverage_cal') ?? v('historic_coverage_cal');
+                return (
+                  <tr key={s.horizon_days}>
+                    <td>{s.horizon_days} días</td>
+                    <td>{MODEL_NAME[s.model] ?? s.model}{s.model === s.best_baseline ? ' (línea base: nada la superó)' : ''}</td>
+                    <td>{f2(mae)} m</td><td>{f2(pers)} m</td><td>{f2(clim)} m</td><td>{cov !== null ? `${Math.round(cov * 100)} %` : '—'} (objetivo 80 %)</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table></div>
+          <p className="help">Detalle completo, con todos los modelos, cobertura y calibración: <a href={dataUrl('outlook/dmh-2000086218.evaluation.json')}>evaluación</a> · <a href={dataUrl('outlook/dmh-2000086218.json')}>perspectiva</a> · <a href={dataUrl('outlook/dmh-2000086218.history.json')}>historial</a> · <a href={dataUrl('outlook/dmh-2000086218.reconstructed.json')}>serie reconstruida</a>.</p>
+          {outlook.analogs && outlook.analogs.length > 0 && (
+            <>
+              <h3>Años que se parecieron al actual</h3>
+              <div className="table-wide" tabIndex={0} role="region" aria-label="Tabla desplazable"><table>
+                <caption>Mismo nivel y tendencia en la misma época (serie reconstruida)</caption>
+                <thead><tr><th>Año</th><th>Fecha parecida</th><th>Nivel entonces</th><th>Subida 30 d</th>{Object.keys(outlook.analogs[0]?.levels_at_horizon_m ?? {}).map((h) => <th key={h}>A {h} días</th>)}</tr></thead>
+                <tbody>{outlook.analogs.map((a) => (
+                  <tr key={a.year}><td>{a.year}</td><td>{a.origin_date}</td><td>{f2(a.level_m)} m</td><td>{f2(a.change_30d_m)} m</td>{Object.values(a.levels_at_horizon_m).map((v, i) => <td key={i}>{f2(v)} m</td>)}</tr>
+                ))}</tbody>
+              </table></div>
+            </>
+          )}
+          {outlook.glofas_signal && <p className="help"><strong>Caudal modelado GloFAS (ensamble):</strong> {outlook.glofas_signal.points.map((p) => `${dayMonth(p.date)}: ${p.ratio_p50 !== null ? Math.round(p.ratio_p50 * 100) : '—'} % del caudal de hoy`).join(' · ')}. {outlook.glofas_signal.note}</p>}
+        </>
+      )}
+      {recon && (
+        <p className="help">
+          Serie reconstruida: {recon.coverage.days_with_value.toLocaleString('es')} días ({recon.period.start} a {recon.period.end}); proxy Puerto Pilcomayo, r = {recon.method.overlap_pearson_r.toFixed(3).replace('.', ',')} con la DMH en {recon.method.overlap_days} días; error del proxy ≈ {f2(recon.method.sigma_new_m)} m; contra la prensa verificada: error medio absoluto {f2(recon.press_check.mae_m)} m ({recon.press_check.n} datos).
+        </p>
+      )}
+      <details>
+        <summary>Límites de esta perspectiva</summary>
+        <ul>{outlook.limitations.map((l) => <li key={l}>{l}</li>)}</ul>
+      </details>
+    </>
+  );
+}

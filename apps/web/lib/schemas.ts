@@ -4,6 +4,9 @@ import type {
   Evaluation,
   Forecast,
   GlofasFit,
+  Outlook,
+  OutlookHistory,
+  ReconstructedSeries,
   GlofasForecast,
   GlofasSeries,
   PressLevels,
@@ -634,3 +637,115 @@ export const glofasFitSchema: z.ZodType<GlofasFit> = z
     limitations: z.array(z.string()),
   })
   .strict();
+
+/* ---------- S16: perspectiva estacional ---------- */
+const nn = z.number().nullable();
+export const outlookSchema: z.ZodType<Outlook> = z
+  .object({
+    station_id: z.string(),
+    generated_at: dateTime,
+    model_version: z.string(),
+    target_end: date.optional(),
+    minimum_end: date.optional(),
+    long_range_from_days: z.number().int().optional(),
+    disclaimer: z.string(),
+    limitations: z.array(z.string()),
+    sources: z.array(z.string()),
+    unit: z.literal('m'),
+    training: z.object({ days_with_data: z.number().int(), days_dmh_observed: z.number().int(), period_start: date, period_end: date, runs_to_date: z.number().int() }).strict(),
+    status: z.enum(['published', 'withheld']),
+    withheld_reasons: z.array(z.string()).optional(),
+    origin: z.object({ date, level_m: nn, quality: z.string().optional() }).strict(),
+    horizon_days: z.number().int().optional(),
+    columns: z.tuple([z.literal('date'), z.literal('horizon_days'), z.literal('p10'), z.literal('p50'), z.literal('p90')]).optional(),
+    rows: z.array(z.tuple([date, z.number().int(), z.number(), z.number(), z.number()])).optional(),
+    model_by_horizon: z.array(z.object({ horizon_days: z.number().int(), model: z.string() }).strict()).optional(),
+    key_dates: z
+      .array(
+        z
+          .object({
+            date,
+            horizon_days: z.number().int(),
+            model: z.string(),
+            p10: z.number(),
+            p50: z.number(),
+            p90: z.number(),
+            models_raw: z.array(z.object({ model: z.string(), p10: z.number(), p50: z.number(), p90: z.number() }).strict()),
+          })
+          .strict(),
+      )
+      .optional(),
+    analogs: z
+      .array(
+        z
+          .object({ year: z.number().int(), origin_date: date, distance: z.number(), level_m: z.number(), change_30d_m: z.number(), levels_at_horizon_m: z.record(z.string(), z.number()) })
+          .strict(),
+      )
+      .optional(),
+    official_projections: z
+      .array(z.object({ date, level_m: z.number(), label: z.string(), issued_on: z.string().nullable(), source: z.string(), source_url: z.string().nullable() }).strict())
+      .optional(),
+    glofas_signal: z
+      .object({
+        reference_date: date,
+        reference_discharge_m3s: nn,
+        fetched_at: dateTime,
+        note: z.string(),
+        points: z.array(z.object({ date, ratio_p10: nn, ratio_p50: nn, ratio_p90: nn }).strict()),
+      })
+      .strict()
+      .nullable()
+      .optional(),
+    skill: z.array(z.object({ horizon_days: z.number().int(), model: z.string(), best_baseline: z.string(), reason: z.string() }).catchall(z.union([z.number(), z.string(), z.null()]))).optional(),
+    extrapolation: z.object({ flag: z.boolean(), reasons: z.array(z.string()), note: z.string() }).strict().optional(),
+    band: z.string().optional(),
+    history: z
+      .object({ runs: z.number().int(), first_origin_date: date, verified_points: z.number().int(), mae_7d_m: nn, mae_7d_n: z.number().int(), backtest_mae_7d_m: nn })
+      .strict()
+      .optional(),
+  })
+  .strict() as unknown as z.ZodType<Outlook>;
+
+export const outlookHistorySchema: z.ZodType<OutlookHistory> = z
+  .object({
+    station_id: z.string(),
+    generated_at: dateTime,
+    note: z.string(),
+    runs: z.array(
+      z
+        .object({
+          origin_date: date,
+          run_at: dateTime,
+          origin_level_m: nn,
+          days_with_data: z.number().int(),
+          days_dmh_observed: z.number().int(),
+          points: z.array(z.tuple([z.number().int(), nn, nn, nn])),
+        })
+        .strict(),
+    ),
+    verification: z
+      .object({
+        by_horizon: z.array(z.object({ horizon_days: z.number().int(), n: z.number().int(), mae_m: nn, bias_m: nn, coverage: nn }).strict()),
+        verified_points: z.number().int(),
+      })
+      .strict(),
+  })
+  .strict();
+
+export const reconstructedSchema: z.ZodType<ReconstructedSeries> = z
+  .object({
+    station_id: z.string(),
+    kind: z.literal('reconstruido'),
+    unit: z.literal('m'),
+    generated_at: dateTime,
+    qualities: z.record(z.string(), z.string()),
+    press_check: z.object({ n: z.number().int(), mean_error_m: nn, mae_m: nn, max_abs_error_m: nn, note: z.string() }).strict(),
+    annual_extremes_check: z.object({ years: z.number().int(), mean_error_m: nn, mae_m: nn, note: z.string() }).strict(),
+    period: z.object({ start: date, end: date }).strict(),
+    coverage: z.object({ days_with_value: z.number().int(), days_in_period: z.number().int(), by_quality: z.record(z.string(), z.number().int()) }).strict(),
+    method: z.object({ offset_new_m: z.number(), offset_old_m: z.number(), sigma_new_m: z.number(), overlap_days: z.number().int(), overlap_pearson_r: z.number() }).passthrough(),
+    observations: z.array(z.tuple([date, z.number(), z.enum(['d', 'p', 'r', 'i']), nn])),
+    limitations: z.array(z.string()),
+    attribution: z.string(),
+  })
+  .strict() as unknown as z.ZodType<ReconstructedSeries>;
