@@ -1,6 +1,6 @@
 """CLI de pronostica_pipelines.
 
-ingest {dmh,dem,anuarios,hydro-osm,chirps,catalog,all} | db sync | evaluate {baselines,operational}
+ingest {dmh,dem,anuarios,hydro-osm,chirps,sentinel1,catalog,all} | db sync | evaluate {baselines,operational}
 | forecast run | scenarios build
 """
 
@@ -31,7 +31,18 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="pronostica_pipelines")
     sub = ap.add_subparsers(dest="cmd", required=True)
     ing = sub.add_parser("ingest")
-    ing.add_argument("target", choices=["dmh", "dem", "anuarios", "hydro-osm", "chirps", "catalog", "all"])
+    ing.add_argument(
+        "target", choices=["dmh", "dem", "anuarios", "hydro-osm", "chirps", "sentinel1", "catalog", "all"]
+    )
+    ing.add_argument(
+        "--since", help="sentinel1: buscar pasadas desde esta fecha (AAAA-MM-DD); por defecto incremental"
+    )
+    ing.add_argument(
+        "--max-new",
+        type=int,
+        help="sentinel1: máximo de pasadas nuevas a procesar (las más recientes primero)",
+    )
+    ing.add_argument("--workers", type=int, default=4, help="sentinel1: lecturas en paralelo")
     ing.add_argument("--layer", action="append", help="hydro-osm: solo esta capa (osm-pilot | osm-py-rivers)")
     db = sub.add_parser("db", help="base de datos Postgres/Supabase")
     db.add_argument("action", choices=["sync"])
@@ -131,6 +142,18 @@ def main(argv: list[str] | None = None) -> int:
                 f"sin_dato={run['records_rejected']}"
                 + (f" error={run['error_message']}" if run["error_message"] else "")
             )
+    if (
+        t == "sentinel1"
+    ):  # no forma parte de `all`; en CI corre como paso aparte que no puede romper la ingesta DMH
+        from .sar.run import run_sentinel1
+
+        r = run_sentinel1(paths, since=args.since, max_new=args.max_new, workers=args.workers)
+        c = r["manifest"]["counts"]
+        print(
+            f"sentinel1: encontradas={r['found']} nuevas={r['new']} máscaras={r['written']} "
+            f"baja_cobertura={r['low_coverage']} parciales={r['partial']} fallidas={r['failed']} | total pasadas={c['passes']} "
+            f"(ok={c['passes_ok']}) máscaras publicadas={c['masks']}"
+        )
     if t in ("catalog", "all"):
         from .catalog import build_catalog
 

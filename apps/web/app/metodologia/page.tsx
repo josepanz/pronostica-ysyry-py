@@ -24,6 +24,14 @@ export default function Metodologia() {
         <li>La cercanía a una estación no implica relación hidráulica con el punto consultado.</li>
         <li>Los huecos en las series se muestran como huecos; nunca se interpolan.</li>
       </ul>
+      <h2>Agua observada por satélite (radar)</h2>
+      <p>
+        En el <a href="../mapa/">mapa</a> y en <a href="../escenarios/">escenarios</a> podés activar una capa con el agua que vio el
+        radar del satélite Sentinel-1 en cada pasada (cada 6 a 12 días, desde 2015). Es <strong>observado por satélite (radar), una
+        estimación automática que puede fallar</strong>: no ve bien el agua entre edificios ni bajo árboles, puede confundir superficies
+        lisas con agua y no mide profundidad. Complementa los niveles del río, no los reemplaza, y no cambia la respuesta de{' '}
+        <a href="../me-llega-el-agua/">¿Me llega el agua?</a>. Método, validación y límites en <code>docs/methodology/sar-water.md</code>.
+      </p>
       <h2>Categorías de información</h2>
       <ul className="cat-list">
         {CATEGORIES.map((c) => (

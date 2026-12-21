@@ -1,6 +1,48 @@
 {
   "runs": [
     {
+      "id": "sentinel-1-rtc-20261221T011809Z",
+      "source_id": "sentinel1-rtc",
+      "dataset": "sentinel-1-rtc",
+      "started_at": "2026-12-21T01:18:09Z",
+      "finished_at": "2026-12-21T01:21:16Z",
+      "status": "success",
+      "records_read": 0,
+      "records_written": 6,
+      "records_rejected": 0,
+      "source_sha256": null,
+      "error_message": null,
+      "code_version": "0.1.0"
+    },
+    {
+      "id": "sentinel-1-rtc-20261221T004419Z",
+      "source_id": "sentinel1-rtc",
+      "dataset": "sentinel-1-rtc",
+      "started_at": "2026-12-21T00:44:19Z",
+      "finished_at": "2026-12-21T01:16:30Z",
+      "status": "success",
+      "records_read": 229,
+      "records_written": 226,
+      "records_rejected": 3,
+      "source_sha256": null,
+      "error_message": null,
+      "code_version": "0.1.0"
+    },
+    {
+      "id": "sentinel-1-rtc-20261220T235843Z",
+      "source_id": "sentinel1-rtc",
+      "dataset": "sentinel-1-rtc",
+      "started_at": "2026-12-20T23:58:43Z",
+      "finished_at": "2026-12-21T00:41:20Z",
+      "status": "partial",
+      "records_read": 504,
+      "records_written": 275,
+      "records_rejected": 0,
+      "source_sha256": null,
+      "error_message": "20150514T0912-o68: RasterioIOError: HTTP response code: 403",
+      "code_version": "0.1.0"
+    },
+    {
       "id": "dmh-convencional-2000086029-20261220T205015Z",
       "source_id": "dmh",
       "dataset": "dmh-convencional-2000086029",

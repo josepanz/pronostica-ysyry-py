@@ -10,6 +10,8 @@ import { parseScenarioQuery, serializeScenarioQuery, type ScenarioState } from '
 import { useScenarioData, type ScenarioData } from '@/lib/scenarios/useScenarioData';
 import type { RasterField, TextureMode, WaterParams } from '@/lib/scenarios/waterLayer';
 import { PointScenario } from './PointScenario';
+import { SarLayerPanel } from './SarLayerPanel';
+import { SarSection } from './SarSection';
 import { ProjectionControls, useEstimate } from './ProjectionControls';
 import type { MapHandle } from './ScenarioMap';
 
@@ -50,6 +52,7 @@ function Loaded({ data }: { data: ScenarioData }) {
   const [speed, setSpeed] = useState(1);
   const handle = useRef<MapHandle | null>(null);
   const [mapReady, setMapReady] = useState(false);
+  const [mapObj, setMapObj] = useState<MapHandle['map'] | null>(null);
   const tRef = useRef(1);
   const raf = useRef<number | null>(null);
   const speedRef = useRef(speed);
@@ -321,12 +324,14 @@ function Loaded({ data }: { data: ScenarioData }) {
       <div className="scen-main">
         {problem && <div className="msg msg-error" role="alert">{problem}</div>}
         <div className="map-wrap">
+          <SarLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" />
           <ScenarioMap
             field={field}
             forceTexture={forceTex}
             point={point}
             onReady={(h) => {
               handle.current = h;
+              setMapObj(h.map);
               setMapReady(true);
             }}
             onTextureMode={setTexMode}
@@ -362,6 +367,8 @@ function Loaded({ data }: { data: ScenarioData }) {
             <p className="help">Línea continua: observado. Línea punteada y banda naranja: proyección no oficial. Rombo violeta: pronóstico oficial DMH.</p>
           </section>
         )}
+
+        <SarSection levels={data.obs} />
 
         <section className="card" aria-labelledby="sup-h">
           <h2 id="sup-h">Supuestos y límites</h2>

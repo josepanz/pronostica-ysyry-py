@@ -15,6 +15,8 @@ Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/
 | `dem/manifest.json` (+ `dem/*.tif`) | `dem-manifest.schema.json` |
 | `hydro/{layer_id}.manifest.json` (+ `hydro/{layer_id}.geojson`) | `hydro-layer.schema.json` |
 
+| `sar/manifest.json` (+ `sar/masks/*.tif`, `sar/permanent-water-*.tif`) | `sar-manifest.schema.json` |
+| `sar/flooded-area.json` | `sar-flooded-area.schema.json` |
 | `scenarios/manifest.json` (+ `scenarios/connect-level-*.tif`) | `scenario-manifest.schema.json` |
 | `scenarios/trend-error-{station_id}.json` | `trend-error.schema.json` |
 | `rain/{area_id}.json` (+ `rain/{area_id}.csv`) | `rain-series.schema.json` |
@@ -64,3 +66,13 @@ exactos; `gaps` lista rangos que la fuente no publica (no se interpolan); `limit
 El día es el **día UTC** de la fuente (no se desplaza a hora local). CSV: `date,value,unit,cells_used,source_dataset`.
 Agregar la ruta es un cambio compatible de v1. El pronóstico Open-Meteo no se publica: lo consulta el
 navegador directamente y no tiene contrato propio.
+
+`sar/` (S15, agua observada por radar Sentinel-1): `flooded-area.json` trae un registro por pasada sobre el área piloto
+(`status` = `ok` si cubre ≥ 95 % del área, `partial` si es una franja, `low_coverage` si no sirve) con umbral dB (Otsu
+crudo y aplicado, `threshold_clamped`), `flooded_km2` (agua fuera del cauce permanente), `channel_water_km2`,
+concordancia con JRC (`jrc_precision`, `jrc_recall`), `level_m` (nivel DMH Asunción del mismo día local, `null` si no
+hay) y `mask` (ruta o `null`). `manifest.json` indexa las máscaras publicadas (`reason` = `evento` | `pico-nivel` |
+`pico-area-sar`, con `sha256`/`bytes`), la fuente/licencia/atribución, el método, la validación calculada y las
+limitaciones. Máscaras COG `uint8` en la grilla del DEM (EPSG:4326, 1440×1260): 0 sin agua · 1 agua fuera del cauce ·
+2 agua en el cauce permanente · 255 sin dato. Rotular siempre «observado por satélite (radar), estimación automática,
+puede fallar». Agregar la ruta es un cambio compatible de v1.

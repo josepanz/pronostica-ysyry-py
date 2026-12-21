@@ -21,6 +21,8 @@ Las dependencias de `pipelines/` se declaran en [pipelines/pyproject.toml](pipel
 | pypdf | BSD-3-Clause |
 | pdfplumber | MIT |
 | openpyxl | MIT |
+| pystac-client | Apache-2.0 |
+| planetary-computer | MIT |
 
 ### Dependencias de desarrollo
 
@@ -65,6 +67,8 @@ No se redistribuyen en el repositorio salvo lo que su licencia permite. El detal
 | DMH (nivel del río, anuarios) | desconocida — pendiente de verificación |
 | ANNP (extremos anuales) | desconocida — pendiente de verificación |
 | Copernicus DEM GLO-30 | GLO-30 Public (licencia Copernicus/ESA; exige aviso de fuente) |
+| Sentinel-1 RTC (Copernicus/ESA; Catalyst; Planetary Computer) | CC-BY-4.0 (campo `license` del STAC); aviso «Contains modified Copernicus Sentinel data» |
+| JRC Global Surface Water | acceso libre con cita (Pekel et al., 2016); el STAC lo declara `proprietary` (solo validación y máscara derivada) |
 | OpenStreetMap (datos) | ODbL 1.0 |
 | OpenFreeMap (teselas, mapa base) | ODbL 1.0 (datos © OpenStreetMap contributors) |
 | Nominatim (geocodificación) | ODbL 1.0 |

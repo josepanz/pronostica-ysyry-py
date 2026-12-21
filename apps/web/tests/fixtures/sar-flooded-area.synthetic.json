@@ -1,0 +1,27 @@
+{
+  "dataset": "sentinel-1-rtc",
+  "version": "1",
+  "synthetic": true,
+  "region_id": "test-region",
+  "bbox": [-57.6, -25.2, -57.5, -25.1],
+  "notice": "Dato sintético de prueba.",
+  "generated_at": "2026-01-01T00:00:00Z",
+  "level_station_id": "test-0001",
+  "area_aoi_km2": 100,
+  "unit": "km2",
+  "event_window_start": "2026-10-01",
+  "passes": [
+    {
+      "id": "20261001T0911-o68", "datetime": "2026-10-01T09:11:00Z", "date": "2026-10-01", "orbit": 68, "direction": "descending",
+      "platform": "sentinel-1c", "scenes": ["synthetic-scene-1"], "coverage": 1, "status": "ok", "threshold_db": -14, "otsu_db": -12.5,
+      "threshold_clamped": true, "valid_km2": 100, "flooded_km2": 2.5, "channel_water_km2": 10, "jrc_precision": 0.8, "jrc_recall": 0.9,
+      "level_m": 3.2, "mask": "sar/masks/20261001T0911-o68.tif"
+    },
+    {
+      "id": "20261013T0920-o141", "datetime": "2026-10-13T09:20:00Z", "date": "2026-10-13", "orbit": 141, "direction": "descending",
+      "platform": "sentinel-1c", "scenes": ["synthetic-scene-2"], "coverage": 0.6, "status": "partial", "threshold_db": -14, "otsu_db": null,
+      "threshold_clamped": false, "valid_km2": 60, "flooded_km2": 1.1, "channel_water_km2": 6, "jrc_precision": null, "jrc_recall": null,
+      "level_m": null, "mask": null
+    }
+  ]
+}

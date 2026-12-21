@@ -179,3 +179,21 @@ sources:
       - Es un pronóstico de lluvia, no un pronóstico del nivel del río.
       - Servicio externo sin garantías; si no responde, la web lo informa y no muestra datos.
       - Si el proyecto pasara a uso comercial (publicidad, suscripciones) requeriría plan de pago.
+  - id: sentinel1-rtc
+    organization: ESA / Copernicus (Sentinel-1); RTC por Catalyst; distribuido por Microsoft Planetary Computer
+    name: Sentinel-1 RTC (γ⁰ VV, IW) – agua observada por radar sobre el área piloto
+    url: https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc
+    terms_url: https://planetarycomputer.microsoft.com/terms
+    license: CC-BY-4.0 según el campo license de la colección STAC (leído 2026-12-20); términos de Planetary Computer pendientes de revisión manual (la página requiere JavaScript)
+    attribution: Contains modified Copernicus Sentinel data 2015–2026 processed by ESA; Sentinel-1 RTC by Catalyst, distributed by Microsoft Planetary Computer
+    variables: [agua_observada_radar, area_anegada_km2]
+    status: experimental
+    ingestion_method: >-
+      python -m pronostica_pipelines ingest sentinel1 (incremental; paso aparte y en suave del workflow diario): búsqueda STAC anónima en la colección sentinel-1-rtc, lectura por ventana de vv (COG) promediada a la grilla del DEM, umbral Otsu acotado por pasada y máscara de agua COG; validación contra JRC Global Surface Water (jrc-gsw) y contra el nivel DMH de Asunción
+    last_verified_at: "2026-12-20T00:00:00Z"
+    limitations:
+      - Observado por satélite (radar), estimación automática, puede fallar; no es un mapa oficial ni mide profundidad.
+      - El agua entre edificios (rebote doble), bajo vegetación o rizada por el viento no se detecta bien; superficies lisas pueden dar falsos positivos.
+      - Una pasada cada 6–12 días (~06 h local) y el archivo RTC tiene huecos (pocas pasadas 2022–2024); la órbita 141 solo cubre una franja del área piloto.
+      - El cauce permanente se excluye con JRC Global Surface Water (1984–2021, ocurrencia ≥ 50 %); cambios posteriores cuentan como anegamiento.
+      - La colección jrc-gsw figura como proprietary en el STAC; se usa solo para validar y derivar la máscara del cauce (acceso libre con cita según el JRC, sin verificar su página de política de datos).

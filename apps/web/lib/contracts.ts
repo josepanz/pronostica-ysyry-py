@@ -416,3 +416,106 @@ export interface TrendError {
   warnings: string[];
   generated_at: string;
 }
+
+/* ---- Agua observada por radar (Sentinel-1), S15 ---- */
+
+export type SarPassStatus = 'ok' | 'partial' | 'low_coverage';
+export type SarMaskReason = 'evento' | 'pico-nivel' | 'pico-area-sar';
+
+export interface SarPass {
+  id: string;
+  datetime: string;
+  /** Día local (America/Asuncion). */
+  date: string;
+  orbit: number;
+  direction: string;
+  platform: string;
+  scenes: string[];
+  coverage: number;
+  status: SarPassStatus;
+  threshold_db: number | null;
+  otsu_db: number | null;
+  threshold_clamped: boolean | null;
+  valid_km2: number | null;
+  /** Agua observada fuera del cauce permanente. */
+  flooded_km2: number | null;
+  channel_water_km2: number | null;
+  jrc_precision: number | null;
+  jrc_recall: number | null;
+  level_m: number | null;
+  mask: string | null;
+}
+export interface SarFloodedArea {
+  dataset: 'sentinel-1-rtc';
+  version: '1';
+  synthetic?: true;
+  region_id: string;
+  bbox: [number, number, number, number];
+  notice: string;
+  generated_at: string;
+  level_station_id: string;
+  area_aoi_km2: number;
+  unit: 'km2';
+  event_window_start: string;
+  passes: SarPass[];
+}
+export interface SarStat {
+  n: number;
+  median: number | null;
+  p10: number | null;
+  p90: number | null;
+}
+export interface SarCorr {
+  n: number;
+  pearson: number | null;
+  spearman: number | null;
+}
+export interface SarMaskEntry {
+  id: string;
+  date: string;
+  datetime: string;
+  path: string;
+  reason: SarMaskReason;
+  sha256: string;
+  bytes: number;
+}
+export interface SarManifest {
+  dataset: 'sentinel-1-rtc';
+  version: '1';
+  synthetic?: true;
+  region_id: string;
+  bbox: [number, number, number, number];
+  notice: string;
+  generated_at: string;
+  source: {
+    stac_url: string;
+    collection: string;
+    polarization: string;
+    source_url: string;
+    terms_url: string;
+    license: string;
+    attribution: string;
+    validation_reference: string;
+  };
+  grid: { crs: 'EPSG:4326'; width: number; height: number; approx_resolution_m: number };
+  classification: { method: string; threshold_bounds_db: [number, number]; classes: { value: number; label: string }[] };
+  permanent_water_file: { path: string; sha256: string; bytes: number };
+  event_window_start: string;
+  counts: { passes: number; passes_ok: number; passes_partial: number; masks: number; first_date: string | null; last_date: string | null };
+  masks: SarMaskEntry[];
+  validation: {
+    reference: string;
+    low_water_level_max_m: number | null;
+    channel_recall_low_water: SarStat;
+    channel_recall_all: SarStat;
+    jrc_precision_low_water: SarStat;
+    jrc_f1_low_water: SarStat;
+    level_vs_flooded_km2: SarCorr;
+    upper_quartile_level_min_m: number | null;
+    level_vs_flooded_km2_upper_quartile: SarCorr;
+    level_vs_total_water_km2: SarCorr;
+    threshold_clamped_fraction: number | null;
+    notes: string[];
+  };
+  limitations: string[];
+}

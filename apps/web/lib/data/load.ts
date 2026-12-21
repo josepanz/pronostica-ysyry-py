@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, ScenarioManifest, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
+import type { AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, ScenarioManifest, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
 import {
   annualExtremesSchema,
   correctionsSchema,
@@ -10,6 +10,8 @@ import {
   hydroManifestSchema,
   rainSeriesSchema,
   runsSchema,
+  sarFloodedAreaSchema,
+  sarManifestSchema,
   scenarioManifestSchema,
   seriesSchema,
   sourcesSchema,
@@ -71,6 +73,8 @@ export interface DataLoader {
   rain(areaId: string): Promise<Loaded<RainSeries>>;
   scenarioManifest(): Promise<Loaded<ScenarioManifest>>;
   trendError(stationId: string): Promise<Loaded<TrendError>>;
+  sarManifest(): Promise<Loaded<SarManifest>>;
+  sarFloodedArea(): Promise<Loaded<SarFloodedArea>>;
 }
 
 export function createDataLoader(read: ReadText): DataLoader {
@@ -89,5 +93,7 @@ export function createDataLoader(read: ReadText): DataLoader {
     rain: (id) => load(read, `rain/${id}.json`, rainSeriesSchema),
     scenarioManifest: () => load(read, 'scenarios/manifest.json', scenarioManifestSchema),
     trendError: (id) => load(read, `scenarios/trend-error-${id}.json`, trendErrorSchema),
+    sarManifest: () => load(read, 'sar/manifest.json', sarManifestSchema),
+    sarFloodedArea: () => load(read, 'sar/flooded-area.json', sarFloodedAreaSchema),
   };
 }

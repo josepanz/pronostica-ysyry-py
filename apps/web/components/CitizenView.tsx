@@ -35,6 +35,7 @@ import { useScenarioData, type ScenarioData } from '@/lib/scenarios/useScenarioD
 import type { RasterField } from '@/lib/scenarios/waterLayer';
 import { IconCloudRain, IconPin } from './Icons';
 import { LocationInput } from './LocationInput';
+import { SarEvidence } from './SarEvidence';
 import type { MapHandle, PlaceMarker } from './ScenarioMap';
 
 const ScenarioMap = dynamic(() => import('./ScenarioMap'), { ssr: false, loading: () => <div className="map" role="status">Cargando mapa…</div> });
@@ -434,6 +435,7 @@ function Loaded({ data }: { data: ScenarioData }) {
             );
           })}
         </div>
+        {active && <SarEvidence name={active.name} lat={active.lat} lon={active.lon} />}
         <div className="worst">
           <label className="worst-toggle">
             <input type="checkbox" checked={worst} onChange={(e) => setWorst(e.target.checked)} /> ¿Y si sigue subiendo al ritmo de la última semana?
