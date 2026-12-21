@@ -18,6 +18,15 @@ on:
         type: boolean
         default: false
 
+      glofas_backfill:
+        description: "GloFAS: rebajar la reanálisis completa (por defecto, el cron diario solo agrega lo nuevo)"
+        type: boolean
+        default: false
+      press:
+        description: "Republicar y re-verificar los registros de prensa (pipelines/curated/press_levels.yml; 1 solicitud por URL)"
+        type: boolean
+        default: false
+
 permissions:
   contents: write
 
@@ -51,6 +60,25 @@ jobs:
       - name: Lluvia CHIRPS (solo manual, incremental)
         if: github.event_name == 'workflow_dispatch' && inputs.chirps
         run: python -m pronostica_pipelines ingest chirps
+      # S14: caudal modelado GloFAS v4 (pronóstico de ensamble + archivo operativo, diario; reanálisis incremental)
+      # y niveles aguas arriba/vecinos (ANA Brasil, INA Argentina). Una falla de fuente se registra en runs.json
+      # y no frena el resto (ni borra datos previos).
+      - name: Caudal GloFAS (Open-Meteo, pronóstico diario; reanálisis completa solo manual)
+        run: |
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.glofas_backfill }}" = "true" ]; then
+            python -m pronostica_pipelines ingest glofas --backfill
+          else
+            python -m pronostica_pipelines ingest glofas
+          fi
+      - name: Niveles aguas arriba (ANA Brasil e INA Argentina)
+        run: |
+          python -m pronostica_pipelines ingest ana
+          python -m pronostica_pipelines ingest ina
+      - name: Prensa (solo manual)
+        if: github.event_name == 'workflow_dispatch' && inputs.press
+        run: python -m pronostica_pipelines ingest press --verify
+      - name: Relación caudal GloFAS ↔ nivel DMH (evaluación)
+        run: python -m pronostica_pipelines evaluate glofas-fit
       # Pronóstico experimental de nivel (S10). Reentrena en cada corrida (≈ 2 s por estación con los modelos
       # elegidos por la evaluación operativa publicada; no se guardan artefactos de modelo) y verifica los
       # pronósticos archivados contra lo observado. Las salvaguardas retienen la cifra si algo no cuadra.

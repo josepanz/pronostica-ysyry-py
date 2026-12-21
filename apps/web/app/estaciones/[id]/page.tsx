@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { AnnualExtremesSection } from '@/components/AnnualExtremesSection';
+import { GlofasPressSection } from '@/components/GlofasPressSection';
 import { RainAreaSection } from '@/components/RainAreaSection';
 import { CorrectionsSection } from '@/components/CorrectionsSection';
 import { SeriesChartLoader } from '@/components/SeriesChartLoader';
@@ -10,6 +11,7 @@ import { ForecastBlock } from '@/components/ForecastBlock';
 import { forecastArchive, serverData } from '@/lib/data/server';
 import { PRECISION_LABEL, formatDateTime } from '@/lib/labels';
 import { formatDate, formatMeters } from '@/lib/series';
+import { STATION_GLOFAS_POINT } from '@/lib/glofas';
 import { STATION_RAIN_AREA } from '@/lib/rain';
 import { anuarioYears, countByQuality, formatYearRanges } from '@/lib/stations';
 
@@ -52,6 +54,11 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
   const archive = forecast.status === 'ok' ? await forecastArchive(id) : [];
   const rainAreaId = STATION_RAIN_AREA[id];
   const rain = rainAreaId ? await serverData.rain(rainAreaId) : null;
+  const glofasPointId = STATION_GLOFAS_POINT[id];
+  const glofas = glofasPointId ? await serverData.glofas(glofasPointId) : null;
+  const glofasForecast = glofasPointId ? await serverData.glofasForecast(glofasPointId) : null;
+  const glofasFit = glofasPointId ? await serverData.glofasFit(id) : null;
+  const press = await serverData.press(id);
   const obs = series.status === 'ok' ? series.data.observations : [];
   const lastObs = obs[obs.length - 1];
   const years = series.status === 'ok' ? anuarioYears(series.data) : [];
@@ -144,6 +151,18 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
         <RainAreaSection rain={rain.data} level={series.data} stationName={station.name} />
       )}
       {rain && rain.status === 'invalid' && <DataProblem loaded={rain} what="lluvia areal" />}
+      {glofas && glofas.status === 'ok' && series.status === 'ok' && (
+        <GlofasPressSection
+          stationName={station.name}
+          level={series.data}
+          glofas={glofas.data}
+          forecast={glofasForecast && glofasForecast.status === 'ok' ? glofasForecast.data : null}
+          press={press.status === 'ok' ? press.data : null}
+          fit={glofasFit && glofasFit.status === 'ok' ? glofasFit.data : null}
+        />
+      )}
+      {glofas && glofas.status === 'invalid' && <DataProblem loaded={glofas} what="caudal modelado GloFAS" />}
+      {press.status === 'invalid' && <DataProblem loaded={press} what="registros de prensa" />}
       {corrections.status === 'ok' && <CorrectionsSection corrections={corrections.data} />}
       {corrections.status === 'invalid' && <DataProblem loaded={corrections} what="correcciones" />}
       {extremes.status !== 'missing' && <AnnualExtremesSection loaded={extremes} highlightYear={1983} />}
