@@ -1,0 +1,168 @@
+{
+  "area_id": "gran-asuncion-limpio",
+  "rnl_source": "serie publicada (data/published/v1/rain)",
+  "sat_source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat",
+  "rnl_days_published": 2160,
+  "sat_days_read": 2160,
+  "rnl_vs_sat": {
+    "days": 2160,
+    "from": "2021-01-01",
+    "to": "2026-11-30",
+    "total_a_mm": 7401.4,
+    "total_b_mm": 7401.4,
+    "ratio_total_b_over_a": 1.0,
+    "mean_diff_mm_day": -0.0,
+    "mae_mm_day": 2.095,
+    "rmse_mm_day": 5.455,
+    "pearson_daily": 0.806,
+    "spearman_daily": 0.715,
+    "pentads_complete": 426,
+    "pearson_pentad": 1.0,
+    "max_abs_pentad_diff_mm": 0.0,
+    "mean_abs_pentad_diff_mm": 0.001,
+    "months_complete": 71,
+    "pearson_month": 1.0,
+    "wet_days_a": 683,
+    "wet_days_b": 600,
+    "wet_day_agreement_pct": 86.6,
+    "heavy_days_a": 105,
+    "heavy_days_b": 110,
+    "heavy_days_in_both": 68,
+    "heavy_days_either": 147,
+    "max_daily_a_mm": 81.9,
+    "max_daily_b_mm": 101.0,
+    "by_year": {
+      "2021": {
+        "days": 365,
+        "total_a_mm": 1122.7,
+        "total_b_mm": 1122.6,
+        "wet_days_a": 106,
+        "wet_days_b": 94
+      },
+      "2022": {
+        "days": 365,
+        "total_a_mm": 1188.6,
+        "total_b_mm": 1188.6,
+        "wet_days_a": 106,
+        "wet_days_b": 91
+      },
+      "2023": {
+        "days": 365,
+        "total_a_mm": 1344.6,
+        "total_b_mm": 1344.6,
+        "wet_days_a": 129,
+        "wet_days_b": 110
+      },
+      "2024": {
+        "days": 366,
+        "total_a_mm": 1096.2,
+        "total_b_mm": 1096.1,
+        "wet_days_a": 100,
+        "wet_days_b": 90
+      },
+      "2025": {
+        "days": 365,
+        "total_a_mm": 1314.2,
+        "total_b_mm": 1314.2,
+        "wet_days_a": 124,
+        "wet_days_b": 115
+      },
+      "2026": {
+        "days": 334,
+        "total_a_mm": 1335.3,
+        "total_b_mm": 1335.3,
+        "wet_days_a": 118,
+        "wet_days_b": 100
+      }
+    }
+  },
+  "prelim_sat_days_read": 690,
+  "final_sat_vs_prelim_sat": {
+    "days": 690,
+    "from": "2025-01-01",
+    "to": "2026-11-30",
+    "total_a_mm": 2560.3,
+    "total_b_mm": 2539.7,
+    "ratio_total_b_over_a": 0.9919,
+    "mean_diff_mm_day": -0.03,
+    "mae_mm_day": 0.917,
+    "rmse_mm_day": 3.502,
+    "pearson_daily": 0.932,
+    "spearman_daily": 0.995,
+    "pentads_complete": 136,
+    "pearson_pentad": 0.9137,
+    "max_abs_pentad_diff_mm": 52.92,
+    "mean_abs_pentad_diff_mm": 4.652,
+    "months_complete": 21,
+    "pearson_month": 0.8612,
+    "wet_days_a": 208,
+    "wet_days_b": 203,
+    "wet_day_agreement_pct": 98.1,
+    "heavy_days_a": 36,
+    "heavy_days_b": 39,
+    "heavy_days_in_both": 31,
+    "heavy_days_either": 44,
+    "max_daily_a_mm": 101.0,
+    "max_daily_b_mm": 99.5,
+    "by_year": {
+      "2025": {
+        "days": 356,
+        "total_a_mm": 1225.1,
+        "total_b_mm": 1297.7,
+        "wet_days_a": 108,
+        "wet_days_b": 108
+      },
+      "2026": {
+        "days": 334,
+        "total_a_mm": 1335.3,
+        "total_b_mm": 1242.0,
+        "wet_days_a": 100,
+        "wet_days_b": 95
+      }
+    }
+  },
+  "final_rnl_vs_prelim_sat": {
+    "days": 690,
+    "from": "2025-01-01",
+    "to": "2026-11-30",
+    "total_a_mm": 2560.3,
+    "total_b_mm": 2539.7,
+    "ratio_total_b_over_a": 0.9919,
+    "mean_diff_mm_day": -0.03,
+    "mae_mm_day": 2.499,
+    "rmse_mm_day": 6.479,
+    "pearson_daily": 0.749,
+    "spearman_daily": 0.745,
+    "pentads_complete": 136,
+    "pearson_pentad": 0.9137,
+    "max_abs_pentad_diff_mm": 52.92,
+    "mean_abs_pentad_diff_mm": 4.652,
+    "months_complete": 21,
+    "pearson_month": 0.8612,
+    "wet_days_a": 235,
+    "wet_days_b": 203,
+    "wet_day_agreement_pct": 87.0,
+    "heavy_days_a": 35,
+    "heavy_days_b": 39,
+    "heavy_days_in_both": 22,
+    "heavy_days_either": 52,
+    "max_daily_a_mm": 81.9,
+    "max_daily_b_mm": 99.5,
+    "by_year": {
+      "2025": {
+        "days": 356,
+        "total_a_mm": 1225.1,
+        "total_b_mm": 1297.7,
+        "wet_days_a": 117,
+        "wet_days_b": 108
+      },
+      "2026": {
+        "days": 334,
+        "total_a_mm": 1335.3,
+        "total_b_mm": 1242.0,
+        "wet_days_a": 118,
+        "wet_days_b": 95
+      }
+    }
+  }
+}
