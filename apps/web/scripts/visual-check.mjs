@@ -449,6 +449,142 @@ await e2eCiudadano(1440);
 await e2eCiudadano(390, 'dark');
 await e2eCiudadano(1440, 'dark');
 
+// S22 — retrospectiva: rango hacia atrás, atajos del pasado, nivel reconstruido/medido, ▶ de pasado a futuro y agua del satélite
+async function diffPixels(page, a, b) {
+  return page.evaluate(async ([x, y]) => {
+    const load = async (t) => { const i = new Image(); i.src = `data:image/png;base64,${t}`; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const k = c.getContext('2d', { willReadFrequently: true }); k.drawImage(i, 0, 0); return k.getImageData(0, 0, c.width, c.height).data; };
+    const [d1, d2] = [await load(x), await load(y)];
+    let n = 0;
+    for (let i = 0; i < Math.min(d1.length, d2.length); i += 4) if (Math.abs(d1[i] - d2[i]) + Math.abs(d1[i + 1] - d2[i + 1]) + Math.abs(d1[i + 2] - d2[i + 2]) > 60) n++;
+    return n;
+  }, [a.toString('base64'), b.toString('base64')]);
+}
+async function e2eRetro(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `retro @${width}`);
+  const fail = (m) => failures.push(`E2E retrospectiva @${width}: ${m}`);
+  await mockRain(page);
+  await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
+  await page.getByTestId('respuesta').waitFor({ timeout: 20000 });
+  await page.waitForFunction(() => { const t = document.querySelector('.answer .answer-title'); return t && !/Calculando/.test(t.textContent ?? ''); }, null, { timeout: 20000 }).catch(() => fail('la tarjeta nunca salió de «Calculando…»'));
+  try { await page.waitForSelector('canvas.maplibregl-canvas', { timeout: 20000 }); await page.waitForTimeout(2500); } catch { fail('el mapa no creó canvas'); }
+  // El calendario deja ir hacia atrás hasta la primera fecha con dato
+  const min = await page.locator('#rango-desde').getAttribute('min');
+  if (!min || min > '1950-01-01') fail(`«desde» no deja ir hacia atrás (min=${min})`);
+  if ((await page.getByTestId('atajos-pasado').count()) === 0) fail('sin atajos del pasado');
+  // «Pico 1983»: reconstruido, con aviso, en pasado, con agua y sin imagen satelital (el radar empieza en 2015)
+  await page.getByRole('button', { name: 'Pico 1983', exact: true }).click();
+  await page.waitForTimeout(1500);
+  if ((await page.getByRole('button', { name: 'Pico 1983', exact: true }).getAttribute('aria-pressed')) !== 'true') fail('«Pico 1983» no queda marcado');
+  const d1983 = await page.locator('#rango-desde').inputValue();
+  if (d1983 !== '1983-05-19' || (await page.locator('#rango-hasta').inputValue()) !== '1983-06-08') fail(`«Pico 1983» no fija 19 may–8 jun 1983 (${d1983})`);
+  const t83 = (await page.getByTestId('respuesta').textContent()) ?? '';
+  if (!/de 1983, el río en Asunción estaba/.test(t83) || !/reconstruido a partir de Puerto Pilcomayo \(INA\)/.test(t83)) fail(`1983: sin frase en pasado y fuente reconstruida: ${t83.slice(0, 200)}`);
+  if ((await page.getByTestId('aviso-reconstruido').count()) === 0) fail('1983: sin el aviso «Reconstruido, no medido»');
+  if (!/Ese día el agua del río (SÍ|NO) llegó/.test(t83)) fail('1983: la respuesta no está en pasado');
+  const w83 = await waterPixels(page, '.citizen-map');
+  answersLog.push(`@${width} retro 1983: azul ${w83.blue} px; ${t83.replace(/\s+/g, ' ').slice(0, 140)}`);
+  if (w83.blue < 1500) fail(`1983: el mapa casi no muestra agua (${w83.blue} px)`);
+  const sar83 = (await page.getByTestId('sar-retro-resumen').first().textContent().catch(() => '')) ?? '';
+  if (!/empieza el 14 de mayo de 2015/.test(sar83)) fail(`1983: no aclara que no hay satélite: ${sar83.slice(0, 120)}`);
+  await page.screenshot({ path: join(shots, `retro-1983-${width}.png`), fullPage: true });
+  // ▶ recorre 19 may → 8 jun de 1983 de a un día y cada cuadro dice su fuente
+  await page.getByRole('button', { name: /Ver día por día/ }).click();
+  const tags = new Set();
+  for (let i = 0; i < 26; i++) {
+    const lbl = (await page.getByTestId('fecha-mostrada').textContent()) ?? '';
+    tags.add(((await page.getByTestId('fuente-cuadro').textContent().catch(() => '')) ?? '').trim());
+    if (/paso 21 de 21/.test(lbl)) break;
+    await page.waitForTimeout(400);
+  }
+  if (![...tags].some((t) => /reconstruido/.test(t))) fail(`▶ 1983 no rotula la fuente de cada cuadro (${[...tags].join(' | ')})`);
+  // Un mes hacia atrás: lecturas medidas por la DMH
+  await page.getByRole('button', { name: 'Hace 1 mes', exact: true }).click();
+  await page.waitForTimeout(1200);
+  const tMes = (await page.getByTestId('respuesta').textContent()) ?? '';
+  if (!/medido por la DMH/.test(tMes)) fail(`«Hace 1 mes»: el último día no dice «medido por la DMH»: ${tMes.slice(0, 160)}`);
+  if (!/medido/.test((await page.getByTestId('fuente-cuadro').textContent()) ?? '')) fail('«Hace 1 mes»: el cuadro no dice que es medido');
+  // Con el calendario: de un día pasado hasta fin de enero cruza pasado → futuro; ▶ marca la fuente de cada cuadro
+  await page.locator('#rango-desde').fill('2026-12-01');
+  const finEne = page.getByRole('button', { name: /^Fin de enero/ });
+  if ((await finEne.count()) > 0) {
+    await page.locator('#rango-hasta').fill('2027-01-31');
+    await page.getByRole('button', { name: /Ver día por día/ }).click();
+    const srcs = new Set();
+    for (let i = 0; i < 16; i++) {
+      srcs.add(((await page.getByTestId('fuente-cuadro').textContent().catch(() => '')) ?? '').trim());
+      if (/paso 10 de 10/.test((await page.getByTestId('fecha-mostrada').textContent()) ?? '')) break;
+      await page.waitForTimeout(450);
+    }
+    const all = [...srcs].join(' | ');
+    answersLog.push(`@${width} ▶ 1 dic → 31 ene: ${all}`);
+    if (!/medido|reconstruido/.test(all) || !/(pron[oó]stico|estimaci[oó]n propia|perspectiva)/.test(all)) fail(`▶ pasado→futuro no mezcla fuentes de ambos lados: ${all}`);
+    const q = new URLSearchParams(await page.evaluate(() => window.location.search));
+    if (q.get('desde') !== '2026-12-01' || q.get('hasta') !== '2027-01-31') fail('el enlace no lleva el rango pasado→futuro');
+  }
+  // Agua que vio el satélite ese día (hay máscara publicada del 19-12-2026): se superpone y se puede apagar
+  await page.locator('#rango-desde').fill('2026-12-19');
+  await page.locator('#rango-hasta').fill('2026-12-19');
+  await page.waitForTimeout(3000);
+  const chk = page.getByLabel(/Agua vista por el satélite ese día/);
+  if (!(await chk.isChecked()) || (await chk.isDisabled())) fail('con máscara de ese día, la capa del satélite no está encendida por defecto');
+  const sarTxt = (await page.locator('.sar-evidence').first().textContent().catch(() => '')) ?? '';
+  if (!/pasada del sat[eé]lite de ese d[ií]a \(19 de diciembre de 2026\)/.test(sarTxt)) fail(`evidencia del lugar no nombra la pasada de ese día: ${sarTxt.slice(0, 160)}`);
+  const withSar = await page.locator('.citizen-map').first().screenshot();
+  await chk.uncheck();
+  await page.waitForTimeout(1200);
+  const noSar = await page.locator('.citizen-map').first().screenshot();
+  const diff = await diffPixels(page, withSar, noSar);
+  answersLog.push(`@${width} satélite 19-12-2026: ${diff} px cambian al apagar la capa`);
+  if (diff < 800) fail(`apagar la capa del satélite casi no cambia el mapa (${diff} px): ¿no se superpuso?`);
+  await chk.check();
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: join(shots, `retro-satelite-${width}.png`), fullPage: true });
+  // Un día sin máscara cercana: lo dice y da la pasada más cercana con su área, sin inventar imagen
+  await page.locator('#rango-desde').fill('2026-11-27');
+  await page.locator('#rango-hasta').fill('2026-11-27');
+  await page.waitForTimeout(1500);
+  const none = (await page.getByTestId('sar-retro-resumen').first().textContent().catch(() => '')) ?? '';
+  if (!/La pasada más cercana fue el|Hay una imagen de agua observada/.test(none)) fail(`sin resumen satelital para un día sin pasada: ${none.slice(0, 120)}`);
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  for (const e of errors) consoleNotes.push(`/me-llega-el-agua/ retro @${width}: ${e}`);
+  await ctx.close();
+}
+await e2eRetro(390);
+await e2eRetro(1440);
+
+// S22 — /escenarios con la fuente «Histórico» (fecha pasada) y la capa del satélite que se propone sola
+async function e2eEscenariosRetro(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `escenarios retro @${width}`);
+  const fail = (m) => failures.push(`E2E /escenarios retrospectiva @${width}: ${m}`);
+  await page.goto(`${origin}${BASE}/escenarios/?fuente=historico&fecha=2026-12-19&desde=2026-12-12&hasta=2026-12-19`, { waitUntil: 'networkidle' });
+  try { await page.waitForSelector('.est-ok', { timeout: 20000 }); } catch { fail('no calculó el nivel histórico'); }
+  const est = (await page.locator('.est').first().textContent()) ?? '';
+  if (!/19 de diciembre de 2026, el río en Asunción estaba/.test(est) || !/medido por la DMH/.test(est)) fail(`estimación histórica sin frase en pasado / fuente: ${est.slice(0, 160)}`);
+  if (!/2026-12-12|medido/.test((await page.getByTestId('fuente-cuadro').textContent().catch(() => '')) ?? '')) fail('sin fuente del cuadro');
+  if ((await page.locator('#esc-desde').getAttribute('min')) > '1950-01-01') fail('«desde» de /escenarios no deja ir hacia atrás');
+  await page.waitForTimeout(2500);
+  const chk = page.getByLabel(/Agua observada por satélite/);
+  if (!(await chk.isChecked())) fail('la capa del satélite no se encendió sola para una fecha con pasada');
+  if (!/pasada del 19 de diciembre de 2026/.test((await page.getByTestId('sar-retro-resumen').first().textContent().catch(() => '')) ?? '')) fail('no aclara qué pasada muestra');
+  await page.locator('#esc-fuente').selectOption('historico');
+  await page.locator('#esc-hasta').fill('1983-05-29');
+  await page.waitForTimeout(800);
+  const e83 = (await page.locator('.est').first().textContent()) ?? '';
+  if (!/29 de mayo de 1983/.test(e83) || !/reconstruido/.test(e83)) fail(`1983 en /escenarios sin fuente reconstruida: ${e83.slice(0, 160)}`);
+  await page.screenshot({ path: join(shots, `escenarios-retro-${width}.png`), fullPage: true });
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  for (const e of errors) consoleNotes.push(`/escenarios retro @${width}: ${e}`);
+  await ctx.close();
+}
+await e2eEscenariosRetro(390);
+await e2eEscenariosRetro(1440);
+
 
 // S21 — lluvia en las pantallas técnicas (ficha del punto, estación, /pronostico) con el Open-Meteo SINTÉTICO de arriba
 async function e2eRainTechnical(width) {

@@ -3,13 +3,14 @@ import type * as maplibregl from 'maplibre-gl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { applySarOverlay } from '@/lib/sar/overlay';
 import { loadSarMask, type SarMask } from '@/lib/sar/mask';
+import { sarForDate } from '@/lib/sar/retro';
 import { SAR_ATTRIBUTION_SHORT, SAR_LABEL, SAR_REASON, sarDate } from '@/lib/sar/text';
 import { useSar } from '@/lib/sar/useSar';
 
 const f1 = (n: number) => n.toFixed(1).replace('.', ',');
 
 /** Capa «Agua observada por satélite»: casilla, selector de fecha de pasada, leyenda y pie con fecha/fuente. */
-export function SarLayerPanel({ map, ready, idPrefix }: { map: maplibregl.Map | null; ready: boolean; idPrefix: string }) {
+export function SarLayerPanel({ map, ready, idPrefix, date, today }: { map: maplibregl.Map | null; ready: boolean; idPrefix: string; date?: string | null; today?: string }) {
   const st = useSar();
   const [on, setOn] = useState(false);
   const [sel, setSel] = useState<string | null>(null);
@@ -18,7 +19,18 @@ export function SarLayerPanel({ map, ready, idPrefix }: { map: maplibregl.Map | 
   const centered = useRef(false);
 
   const masks = useMemo(() => (st.status === 'ready' ? [...st.data.manifest.masks].sort((a, b) => b.datetime.localeCompare(a.datetime)) : []), [st]);
-  const current = masks.find((m) => m.id === sel) ?? masks[0] ?? null;
+  // Retrospectiva (S22): con una fecha pasada, la pasada con máscara a ±3 días se propone sola (y enciende la capa la primera vez).
+  const retro = st.status === 'ready' && date && today && date < today ? sarForDate(st.data.manifest, st.data.series, date) : null;
+  const suggestedId = retro?.mask?.entry.id ?? null;
+  const [userPicked, setUserPicked] = useState(false);
+  const current = masks.find((m) => m.id === (userPicked ? sel : (suggestedId ?? sel))) ?? masks[0] ?? null;
+  const autoOn = useRef(false);
+  useEffect(() => {
+    if (suggestedId && !autoOn.current) {
+      autoOn.current = true;
+      setOn(true);
+    }
+  }, [suggestedId]);
   const pass = st.status === 'ready' && current ? st.data.series.passes.find((p) => p.id === current.id) : undefined;
 
   useEffect(() => {
@@ -61,7 +73,7 @@ export function SarLayerPanel({ map, ready, idPrefix }: { map: maplibregl.Map | 
         {on && (
           <span className="sar-date">
             <label htmlFor={selectId}>Fecha de la pasada</label>
-            <select id={selectId} value={current?.id ?? ''} onChange={(e) => setSel(e.target.value)}>
+            <select id={selectId} value={current?.id ?? ''} onChange={(e) => { setUserPicked(true); setSel(e.target.value); }}>
               {masks.map((m) => (
                 <option key={m.id} value={m.id}>
                   {sarDate(m.date)} · {SAR_REASON[m.reason]}
@@ -79,6 +91,11 @@ export function SarLayerPanel({ map, ready, idPrefix }: { map: maplibregl.Map | 
             <span><i className="sw sw-sar-channel" /> Agua dentro del cauce permanente (tenue)</span>
             <span><i className="sw sw-sar-none" /> Sin color: el radar no vio agua (o no puede verla)</span>
           </div>
+          {retro && date && (
+            <p className="help" role="status" data-testid="sar-retro-resumen">
+              {retro.mask ? `Para el ${sarDate(date)} se muestra la pasada del ${sarDate(retro.mask.entry.date)} (${retro.mask.offsetDays === 0 ? 'ese mismo día' : `a ${Math.abs(retro.mask.offsetDays)} ${Math.abs(retro.mask.offsetDays) === 1 ? 'día' : 'días'}`}).` : 'No hay una pasada con imagen publicada cerca de la fecha elegida: elegí otra en la lista.'}
+            </p>
+          )}
           {current && (
             <p className="help" role="status">
               <strong>{sarDate(current.date)}</strong> (pasada ~06 h, hora local) · {SAR_LABEL}.

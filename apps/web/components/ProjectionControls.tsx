@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useMemo } from 'react';
-import { estimateLevel, type Estimate, type LevelSource } from '@/lib/scenarios/estimate';
+import { estimateLevel, estimateTag, type Estimate, type LevelSource } from '@/lib/scenarios/estimate';
 import { UNOFFICIAL_NOTICE } from '@/lib/scenarios/model';
 import { OUTLOOK_NOTICE, outlookEnd, usableOutlook } from '@/lib/outlook/shared';
 import { addDays } from '@/lib/scenarios/trend';
@@ -16,6 +16,7 @@ export const SOURCE_LABEL: Record<LevelSource, string> = {
   manual: 'Nivel manual',
   preset: 'Nivel histórico de referencia',
   perspectiva: 'Perspectiva estacional (experimental, hasta meses)',
+  historico: 'Histórico (medido o reconstruido, fechas pasadas)',
 };
 
 export function useEstimate(state: ScenarioState, data: ScenarioData, today: string): Estimate {
@@ -31,6 +32,7 @@ export function useEstimate(state: ScenarioState, data: ScenarioData, today: str
         outlook: data.outlook,
         outlookMode: state.outlookMode,
         observations: data.obs,
+        history: data.history,
         presets: data.manifest.presets,
         trend: data.trend,
       }),
@@ -55,11 +57,14 @@ export function ProjectionControls({
   estimate: Estimate;
 }) {
   const outlook = usableOutlook(data.outlook, today);
-  const needsDate = state.source === 'dmh' || state.source === 'tendencia' || state.source === 'perspectiva';
-  const maxDate = state.source === 'perspectiva' && outlook ? outlookEnd(outlook) : addDays(today, 14);
+  const needsDate = state.source === 'dmh' || state.source === 'tendencia' || state.source === 'perspectiva' || state.source === 'historico';
+  const maxDate = state.source === 'historico' ? today : state.source === 'perspectiva' && outlook ? outlookEnd(outlook) : addDays(today, 14);
   const rangeMax = maxDate;
+  /** Retrospectiva (S22): el histórico, la tendencia y la perspectiva dejan elegir fechas pasadas hasta la primera con nivel medido o reconstruido. */
+  const hist = data.history;
+  const rangeMin = state.source !== 'dmh' && state.source !== 'manual' && hist && hist.start < today ? hist.start : today;
   const hasta = state.date ?? today;
-  const range: DateRange = clampRange({ from: state.from ?? today, to: state.to ?? hasta }, today, rangeMax);
+  const range: DateRange = clampRange({ from: state.from ?? today, to: state.to ?? hasta }, rangeMin, rangeMax);
   const shown = state.date ?? range.to;
   const setShown = useCallback((d: string) => onChange({ date: d }), [onChange]);
   const player = useRangePlayer(range, shown, setShown);
@@ -69,7 +74,8 @@ export function ProjectionControls({
   const setSource = (source: LevelSource) => {
     const patch: Partial<ScenarioState> = { source };
     if (source === 'dmh' && dmh?.target_date) patch.date = dmh.target_date;
-    if ((source === 'tendencia' || source === 'perspectiva') && (!state.date || state.date < today)) patch.date = today;
+    if ((source === 'tendencia' || source === 'perspectiva') && !state.date) patch.date = today;
+    if (source === 'historico' && (!state.date || state.date > today)) patch.date = today;
     if (source === 'preset' && !state.presetId) patch.presetId = presets[0]?.id ?? null;
     onChange(patch);
   };
@@ -98,7 +104,11 @@ export function ProjectionControls({
         <DateRangeControls
           idPrefix={idPrefix}
           today={today}
+          min={rangeMin}
           max={rangeMax}
+          history={hist}
+          showFuture={state.source !== 'historico'}
+          frameTag={`fuente: ${estimateTag(estimate)}`}
           range={range}
           date={shown}
           player={player}

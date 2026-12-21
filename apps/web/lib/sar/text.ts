@@ -19,9 +19,8 @@ export function sarDate(iso: string): string {
 export const SAR_ATTRIBUTION_SHORT = (m: SarManifest) =>
   `${m.source.attribution.split(';')[0]}. Radar Sentinel-1 RTC (Planetary Computer, CC-BY-4.0).`;
 
-/** Frase simple para «¿Me llega el agua?»: solo evidencia de apoyo, no cambia el 🟢🟡🔴. */
-export function sarSentence(r: SarPointResult, date: string): string {
-  const when = `la última pasada del satélite (${sarDate(date)})`;
+/** Frase simple para «¿Me llega el agua?»: solo evidencia de apoyo, no cambia el 🟢🟡🔴. `when` = cómo se nombra la pasada («ese día (…)» en retrospectiva). */
+export function sarSentence(r: SarPointResult, date: string, when: string = `la última pasada del satélite (${sarDate(date)})`): string {
   switch (r.kind) {
     case 'outside':
       return `Este lugar queda fuera del área que mira el satélite en este sitio (solo cubrimos Gran Asunción y Limpio).`;

@@ -24,7 +24,7 @@ export interface ScenarioState {
 
 export const DEFAULT_STATE: ScenarioState = { mode: 'escala', h: null, source: 'ultimo', date: null, windowDays: 7, manualLevel: null, presetId: null, outlookMode: 'probable', from: null, to: null, showWorst: true, showToday: true };
 
-const SOURCES: readonly LevelSource[] = ['ultimo', 'dmh', 'tendencia', 'manual', 'preset', 'perspectiva'];
+const SOURCES: readonly LevelSource[] = ['ultimo', 'dmh', 'tendencia', 'manual', 'preset', 'perspectiva', 'historico'];
 
 function num(v: string | null, min: number, max: number): number | null {
   if (v === null || v.trim() === '') return null;

@@ -335,7 +335,7 @@ function Loaded({ data }: { data: ScenarioData }) {
       <div className="scen-main">
         {problem && <div className="msg msg-error" role="alert">{problem}</div>}
         <div className="map-wrap">
-          <SarLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" />
+          <SarLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" date={state.mode === 'escala' ? (state.date ?? null) : null} today={today} />
           <PondingLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" />
           <ScenarioMap
             field={field}

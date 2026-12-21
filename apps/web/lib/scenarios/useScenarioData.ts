@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { DemManifest, Outlook, ScenarioManifest, TrendError } from '../contracts';
 import { clientData } from '../data/client';
+import { buildHistory, type LevelHistory } from '../history/level';
 import { HIGHLIGHT_STATION_ID } from '../stations';
 import type { Obs } from './trend';
 
@@ -12,6 +13,8 @@ export interface ScenarioData {
   trend: TrendError | null;
   /** Perspectiva estacional (null si no está publicada o no valida). */
   outlook: Outlook | null;
+  /** Serie histórica de Asunción (DMH + reconstruida a partir de Puerto Pilcomayo, desde 1910) para las fechas pasadas; null si no está publicada. */
+  history: LevelHistory | null;
   issues: string[];
 }
 
@@ -24,12 +27,13 @@ export type ScenarioDataState =
 let cached: Promise<ScenarioDataState> | null = null;
 
 async function load(): Promise<ScenarioDataState> {
-  const [m, dem, series, trend, outlook] = await Promise.all([
+  const [m, dem, series, trend, outlook, recon] = await Promise.all([
     clientData.scenarioManifest(),
     clientData.demManifest(),
     clientData.series(HIGHLIGHT_STATION_ID),
     clientData.trendError(HIGHLIGHT_STATION_ID),
     clientData.outlook(HIGHLIGHT_STATION_ID).catch(() => ({ status: 'missing' }) as const),
+    clientData.reconstructed(HIGHLIGHT_STATION_ID).catch(() => ({ status: 'missing' }) as const),
   ]);
   if (m.status === 'missing') return { status: 'missing' };
   if (m.status === 'invalid') return { status: 'error', message: m.message };
@@ -38,12 +42,15 @@ async function load(): Promise<ScenarioDataState> {
   if (series.status !== 'ok') issues.push(series.status === 'invalid' ? series.message : 'Serie de Asunción no publicada: no hay nivel observado ni tendencia.');
   if (trend.status === 'invalid') issues.push(trend.message);
   if (trend.status === 'missing') issues.push('Falta el cálculo de error de la tendencia: la fuente «Tendencia observada» no está disponible.');
+  if (recon.status === 'invalid') issues.push(`Serie reconstruida: ${recon.message} (no se podrá elegir fechas anteriores a las lecturas de la DMH).`);
+  const obs = series.status === 'ok' ? series.data.observations.map((o) => ({ date: o.date, value: o.value })) : [];
   return {
     status: 'ready',
     data: {
       manifest: m.data,
       dem: dem.status === 'ok' ? dem.data : null,
-      obs: series.status === 'ok' ? series.data.observations.map((o) => ({ date: o.date, value: o.value })) : [],
+      obs,
+      history: buildHistory(recon.status === 'ok' ? recon.data : null, obs),
       trend: trend.status === 'ok' ? trend.data : null,
       outlook: outlook.status === 'ok' ? outlook.data : null,
       issues,
