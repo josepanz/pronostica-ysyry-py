@@ -13,6 +13,9 @@ Las dependencias de `pipelines/` se declaran en [pipelines/pyproject.toml](pipel
 | httpx | BSD-3-Clause |
 | selectolax | MIT |
 | rasterio | BSD-3-Clause |
+| pyshp | MIT |
+| pyproj | MIT |
+| shapely | BSD-3-Clause |
 | numpy | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 (expresión compuesta de sus metadatos) |
 | PyYAML | MIT |
 | jsonschema | MIT |
@@ -72,6 +75,7 @@ No se redistribuyen en el repositorio salvo lo que su licencia permite. El detal
 | OpenStreetMap (datos) | ODbL 1.0 |
 | OpenFreeMap (teselas, mapa base) | ODbL 1.0 (datos © OpenStreetMap contributors) |
 | Nominatim (geocodificación) | ODbL 1.0 |
+| MADES – SIAGUAPY (cuencas, unidades hidrográficas, red hídrica) | sin licencia explícita; información pública (Ley 5282/2014) con atribución, decisión del dueño 2026-12-20 (ver DATA_LICENSES §9) |
 | SIAP — INE | desconocida — pendiente de verificación (no se usa en 0.1) |
 | GloFAS v4 vía Open-Meteo Flood API | CC BY 4.0 (uso no comercial de la API gratuita) |
 | ANA Brasil (Telemetría/HidroWeb) | sin licencia explícita para estos datos; sitio CC BY-ND 3.0 — pendiente de verificación |
@@ -87,3 +91,6 @@ El mapa base usa teselas de OpenFreeMap (configurable con `NEXT_PUBLIC_MAP_STYLE
 - CHIRPS v3.0 mensual (lluvia areal de la cuenca alta; análisis `analyze outlook-rain`): ver DATA_LICENSES §8.
 - OpenStreetMap (drenes, zanjas y alcantarillas, capa `osm-pilot-drainage`): © colaboradores de OpenStreetMap, ODbL 1.0.
 - Barnes, Lehman y Mulla (2014), *Priority-Flood*, Computers & Geosciences 62: algoritmo implementado de forma propia (sin código de terceros).
+
+## S18 — datos añadidos
+- MADES – SIAGUAPY (capas `siaguapy-unidades`, `siaguapy-cuencas`, `siaguapy-hidro-pilot`): Ministerio del Ambiente y Desarrollo Sostenible, Paraguay; red hídrica del Servicio Geográfico Militar vía INE (2022, preliminar). Sin licencia explícita: se usa como información pública (Ley 5282/2014) con atribución. Ver `DATA_LICENSES.md` §9 y `docs/data-sources/siaguapy.md`.

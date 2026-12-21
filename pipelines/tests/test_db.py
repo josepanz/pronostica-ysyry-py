@@ -83,6 +83,12 @@ def test_migration_0002_function_is_invoker_and_not_public():
     assert "USING gist (geom)" in sql
 
 
+def test_migration_0004_excludes_basin_polygons_from_nearest_water():
+    sql = (db.MIGRATIONS_DIR / "0004_siaguapy_basins.sql").read_text("utf-8")
+    assert "CREATE OR REPLACE FUNCTION nearest_water" in sql and "SECURITY INVOKER" in sql
+    assert "NOT IN ('cuenca', 'unidad-hidrografica')" in sql and "SECURITY DEFINER" not in sql
+
+
 def test_rain_rows_cover_final_and_prelim_files():
     rows = db.build_rows(Paths())
     want = sum(

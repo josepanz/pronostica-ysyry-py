@@ -110,10 +110,10 @@ Los textos de licencia y atribución se copian literalmente de `sources.yml`. Do
 |---|---|
 | Organismo | Ministerio del Ambiente y Desarrollo Sostenible (MADES) |
 | URL | https://siaguapy.mades.gov.py/inventario-nacional-del-agua |
-| Uso en el proyecto | **Planificada, no se usa ni se redistribuye.** Verificado 2026-12-20: shapefiles descargables sin login. |
-| Licencia | desconocida — la página dice «acceso libre y gratuito» pero no indica licencia ni términos de reutilización |
-| Atribución | MADES – SIAGUAPY (capa «Hidrología»: Servicio Geográfico Militar vía Geoportal INE, 2022) |
-| Restricciones | Escala y términos de reutilización sin declarar; pendiente consultar al MADES. |
+| Uso en el proyecto | **Se usa y se redistribuye (S18)**: unidades hidrográficas, cuencas (2012) y red hídrica del área piloto, como capas de contexto (`siaguapy-*`). El archivo de Humedales **no** se usa. Detalle en `docs/data-sources/siaguapy.md`. |
+| Licencia | **Sin licencia explícita.** La página dice «acceso libre y gratuito» y `robots.txt` dice que «su reutilizacion es bienvenida», pero no declara licencia, términos ni escala. Se usa como información pública (Ley 5282/2014) con atribución, por decisión del dueño del proyecto (2026-12-20). No es una licencia abierta. |
+| Atribución | Fuente: MADES – SIAGUAPY (Inventario Nacional del Agua). Red hídrica: Servicio Geográfico Militar vía INE, 2022 (preliminar); cuencas: MADES, 2012; unidades: MADES, Res. 376/2012 y 521/2019 |
+| Restricciones | Escala sin declarar. Humedales trae en su metadato «solo dará uso oficial a la misma y no entregará la información a terceros»: excluido. Si el MADES indica condiciones por escrito, prevalecen y la capa se retira o se ajusta. |
 
 ## Correcciones y evidencia
 

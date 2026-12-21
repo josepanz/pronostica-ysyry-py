@@ -25,8 +25,27 @@ alerta oficial ni sustituye indicaciones de las autoridades.
 - Coordenadas a 5 decimales (~1 m). Cada entidad guarda `id` OSM (`way/…`), `kind` y `name` si existe.
 - **Licencia**: ODbL 1.0, © OpenStreetMap contributors. Las capas derivadas se redistribuyen con la misma licencia y
   la atribución se muestra en el mapa y en la ficha.
-- **SIAGUAPY/MADES** (inventario nacional del agua) se evaluó el 2026-12-20: hay shapefiles descargables sin login,
-  pero la página no indica licencia ni escala; **no se publica** y figura como `planned` en `sources.yml`.
+- **SIAGUAPY/MADES**: ver §2b.
+
+## 2b. Cuencas, unidades hidrográficas y red hídrica del MADES (SIAGUAPY)
+
+- **Fuente**: shapefiles del Inventario Nacional del Agua del MADES (<https://siaguapy.mades.gov.py/inventario-nacional-del-agua>),
+  comando manual `python -m pronostica_pipelines ingest hydro-siaguapy`: lectura del shapefile (UTM 21S), reproyección a
+  EPSG:4326, simplificación Douglas-Peucker y, para la red hídrica, recorte al bbox piloto. Capas: `siaguapy-unidades`
+  (20, 200 m), `siaguapy-cuencas` (781, 100 m; solo Región Oriental, 2012) y `siaguapy-hidro-pilot` (365 líneas, 10 m).
+- **Condiciones**: la fuente **no declara licencia, términos ni escala**. Se usa como información pública (Ley 5282/2014)
+  con atribución «Fuente: MADES – SIAGUAPY», por decisión del dueño del proyecto (2026-12-20); no es una licencia abierta.
+  El archivo de Humedales trae en su metadato una restricción de «uso oficial, sin entrega a terceros»: no se usa.
+  Detalle, comparación con OSM y citas en `docs/data-sources/siaguapy.md`.
+- **En la ficha**: «Cuenca (MADES, 2012)» y «Unidad hidrográfica (MADES)» por punto en polígono (cuencas solapadas: la
+  primera con nombre que contiene el punto; un polígono sin nombre no se rotula) y «Curso de agua con nombre más
+  cercano», que toma el más próximo entre OSM y MADES e indica de cuál viene el nombre.
+- **Qué aporta frente a OSM** (piloto): trazos y nombres complementarios (50 % de la red MADES está a más de 100 m de
+  cualquier línea OSM; 12 nombres ausentes en OSM, varios son variantes de ortografía) y, sobre todo, la pertenencia a
+  cuenca y unidad hidrográfica oficiales, que OSM no tiene. No es más exacta que OSM.
+- **Limitaciones**: red hídrica «preliminar» y sin categoría; cuencas de 2012 sin el Chaco y muchas sin nombre; unidades
+  y cuencas son divisiones de gestión simplificadas, no la cuenca topográfica exacta; pertenecer a una cuenca no implica
+  que un punto se inunde; nombres en formato título sin corregir ortografía (los ya corruptos en origen se descartan).
 
 ## 3. Distancia al curso de agua más cercano
 
@@ -52,3 +71,4 @@ en un índice ni en un semáforo: no hay umbrales validados.
 - La simplificación desplaza los trazados hasta la tolerancia indicada (5 m piloto, 150 m nacional): no usar para
   delimitar cauces, riberas ni franjas de dominio público.
 - Las capas son una foto de la fecha de extracción; se actualizan solo al correr el comando manual.
+- Las capas SIAGUAPY son contexto: no se mezclan con OSM en un único mapa de agua ni en un índice de riesgo.

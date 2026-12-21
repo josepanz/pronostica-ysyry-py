@@ -1,6 +1,6 @@
 """CLI de pronostica_pipelines.
 
-ingest {dmh,dem,anuarios,hydro-osm,chirps,sentinel1,glofas,ana,ina,press,catalog,all} | db sync | evaluate {baselines,operational}
+ingest {dmh,dem,anuarios,hydro-osm,hydro-siaguapy,chirps,sentinel1,glofas,ana,ina,press,catalog,all} | db sync | evaluate {baselines,operational}
 | forecast {run,outlook} | scenarios build | analyze chirps-sensitivity
 """
 
@@ -38,6 +38,7 @@ def main(argv: list[str] | None = None) -> int:
             "dem",
             "anuarios",
             "hydro-osm",
+            "hydro-siaguapy",
             "chirps",
             "sentinel1",
             "glofas",
@@ -65,6 +66,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     ing.add_argument("--workers", type=int, default=4, help="sentinel1: lecturas en paralelo")
     ing.add_argument("--layer", action="append", help="hydro-osm: solo esta capa (osm-pilot | osm-pilot-drainage | osm-py-rivers)")
+    ing.add_argument("--refresh", action="store_true", help="hydro-siaguapy: volver a descargar los ZIP")
     db = sub.add_parser("db", help="base de datos Postgres/Supabase")
     db.add_argument("action", choices=["sync"])
     ev = sub.add_parser("evaluate", help="evaluación retrospectiva (no publica pronósticos)")
@@ -208,6 +210,15 @@ def main(argv: list[str] | None = None) -> int:
             )
         if len(ms) < (len(args.layer) if args.layer else 3):
             print("hydro-osm: alguna capa falló (ver ingestion/runs.json)", file=sys.stderr)
+    if t == "hydro-siaguapy":  # manual: descarga única de 3 ZIP (~32 MB); no forma parte de `all`
+        from .hydro_siaguapy import ingest_hydro_siaguapy
+
+        for m in ingest_hydro_siaguapy(paths, refresh=args.refresh):
+            f = m["files"][0]
+            print(
+                f"hydro-siaguapy {m['layer_id']}: {m['feature_count']} features, {f['bytes']} bytes, "
+                f"sha256={f['sha256'][:12]}"
+            )
     if t == "chirps":  # manual: no forma parte de `all` (cron diario); incremental
         from .chirps import ingest_chirps
 

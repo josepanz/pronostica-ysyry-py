@@ -1,0 +1,31 @@
+{
+  "layer_id": "siaguapy-cuencas",
+  "source_id": "siaguapy-mades",
+  "extracted_at": "2026-12-21T09:57:04Z",
+  "query": "GET https://siaguapy.mades.gov.py/storage/inventory/01M6E06GYD6TPTX1A3DFNCKR5K.zip (página https://siaguapy.mades.gov.py/inventario-nacional-del-agua; «Cuencas hidrográficas», declarado: MADES, 2012 (archivo Lim_Cuencas2013; campo VERSION 2011-11-20)); sha256 del ZIP descargado = 457a977dd5290e66bcee1e049299f7229c3d0f2ac1d338c2e348bbed6e7f693f; reproyección EPSG:32721→EPSG:4326; simplificación 100.0 m",
+  "license": "Sin licencia explícita en la fuente («acceso libre y gratuito»); se usa como información pública (Ley 5282/2014) con atribución, por decisión del dueño del proyecto (2026-12-20)",
+  "attribution": "Fuente: MADES – SIAGUAPY (Inventario Nacional del Agua)",
+  "feature_count": 781,
+  "bbox": [
+    -58.66146,
+    -27.46355,
+    -54.26616,
+    -22.07458
+  ],
+  "simplification_m": 100.0,
+  "files": [
+    {
+      "path": "hydro/siaguapy-cuencas.geojson",
+      "sha256": "6cd2e57bd6d1ba0f76eb6689593027230b665e99e9eafe407850598bc7a22cd0",
+      "bytes": 1307310
+    }
+  ],
+  "limitations": [
+    "299 de 781 polígonos tienen nombre.",
+    "Cuencas hidrográficas del MADES, 2012 (archivo Lim_Cuencas2013; campo VERSION 2011-11-20). Cubre solo la Región Oriental; el Chaco no figura en el archivo.",
+    "Muchos polígonos no tienen nombre en la fuente (se publican sin nombre) y hay polígonos solapados con el mismo ID: se usa el primero con nombre que contenga el punto.",
+    "El sitio no declara licencia ni términos de reutilización ni la escala de la cartografía: se usa como información pública (Ley 5282/2014) con atribución, por decisión del dueño del proyecto (2026-12-20). No es una licencia abierta.",
+    "Geometrías simplificadas (Douglas-Peucker) y reproyectadas de UTM 21S a WGS84; no sirven para delimitar cauces, cuencas ni franjas de dominio público.",
+    "La pertenencia de un punto a una cuenca no implica que se inunde ni descarta que se inunde."
+  ]
+}

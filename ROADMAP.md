@@ -30,7 +30,7 @@ validación a la vista; el modelo se reentrena cada día con los datos nuevos.
 
 ## Baja prioridad
 
-- S18 Cauces SIAGUAPY/MADES, si aportan lo que falta.
+- ~~S18 Cauces SIAGUAPY/MADES~~ ✅ hecho: cuencas, unidades hidrográficas y red hídrica del piloto como contexto (ver `docs/data-sources/siaguapy.md`).
 - S19 Replay diario de 1983 y estaciones automáticas DMH (sin fuente o sin código por ahora).
 
 ## 2.x — Módulos adicionales (⬜)

@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "id": "siaguapy-hydro-20261221T095704Z",
+      "source_id": "siaguapy-mades",
+      "dataset": "siaguapy-hydro",
+      "started_at": "2026-12-21T09:57:04Z",
+      "finished_at": "2026-12-21T09:57:13Z",
+      "status": "success",
+      "records_read": 1166,
+      "records_written": 1166,
+      "records_rejected": 0,
+      "source_sha256": null,
+      "error_message": null,
+      "code_version": "0.1.0"
+    },
+    {
+      "id": "siaguapy-hydro-20261221T095636Z",
+      "source_id": "siaguapy-mades",
+      "dataset": "siaguapy-hydro",
+      "started_at": "2026-12-21T09:56:36Z",
+      "finished_at": "2026-12-21T09:56:45Z",
+      "status": "success",
+      "records_read": 1166,
+      "records_written": 1166,
+      "records_rejected": 0,
+      "source_sha256": null,
+      "error_message": null,
+      "code_version": "0.1.0"
+    },
+    {
       "id": "osm-hydro-osm-pilot-drainage-20261221T021322Z",
       "source_id": "osm-hydro",
       "dataset": "osm-hydro-osm-pilot-drainage",
@@ -2770,34 +2798,6 @@
       "records_rejected": 0,
       "source_sha256": "6ec55bdd03d0fed83c08a0e981fbc44375d35907cd4a5901128871f6199fc7be",
       "error_message": "Año 2021: estaciones NO publicadas: Isla Margarita: fila de día 31 repetida ; Fuerte Olimpo: fila de día 30 repetida ; Bahía Negra: fila de día 29 repetida",
-      "code_version": "0.1.0"
-    },
-    {
-      "id": "dmh-anuario-hidrologico-2025-20261220T172556Z",
-      "source_id": "dmh-anuarios",
-      "dataset": "dmh-anuario-hidrologico-2025",
-      "started_at": "2026-12-20T17:25:56Z",
-      "finished_at": "2026-12-20T17:25:57Z",
-      "status": "partial",
-      "records_read": 5110,
-      "records_written": 2190,
-      "records_rejected": 2555,
-      "source_sha256": "b2e51da0a535dcb200c787ecc586a9e7f79661d081fe9985b50bf9e725cf2f7b",
-      "error_message": "Año 2025: estaciones NO publicadas: Isla Margarita: mes 11: máximo PDF=2.33 calculado=2.360 (tol 0.01) | mes 12: mínimo PDF=1.4 calculado=1.420 (tol 0.01) ; Fuerte Olimpo: celda no numérica: '*' ; Bahía Negra: celda no numérica: '*' ; Alberdi: mes 5: promedio PDF=4.38 calculado=4.405 (tol 0.02) ; Pilar: mes 8: máximo PDF=3.55 calculado=3.360 (tol 0.01) ; Ciudad del Este: mes 1: máximo PDF=14.3 calculado=15.100 (tol 0.01) | mes 2: promedio PDF=11.8 calculado=11.721 (tol 0.02) | mes 2: máximo PDF=13.4 calculado=13.100 (tol 0.01) | mes 3: promedio PDF=9.68 calculado=9.577 (tol 0.02) ; Ayolas: mes 2: máximo PDF=2.1 calculado=1.820 (tol 0.01) ; Ita Corá: mes 9: máximo PDF=2.4 calculado=2.550 (tol 0.01) ; Encarnación: mes 3: promedio PDF=9.82 calculado=9.753 (tol 0.02) | mes 3: mínimo PDF=9.66 calculado=8.850 (tol 0.01) | mes 7: promedio PDF=10.0 calculado=10.023 (tol 0.02) | mes 11: promedio ",
-      "code_version": "0.1.0"
-    },
-    {
-      "id": "dmh-anuario-hidrologico-2024-20261220T172553Z",
-      "source_id": "dmh-anuarios",
-      "dataset": "dmh-anuario-hidrologico-2024",
-      "started_at": "2026-12-20T17:25:53Z",
-      "finished_at": "2026-12-20T17:25:56Z",
-      "status": "partial",
-      "records_read": 4392,
-      "records_written": 3294,
-      "records_rejected": 732,
-      "source_sha256": "dcc403c9212c01dbe52264052ce963d0a2a1fa278b2ca3774893d3ce02c85e6e",
-      "error_message": "Año 2024: estaciones NO publicadas: Fuerte Olimpo: celda no numérica: '*' ; Bahía Negra: celda no numérica: '*' ; Pilar: mes 1: promedio PDF=4.39 calculado=4.347 (tol 0.02) | mes 1: mínimo PDF=3.11 calculado=2.960 (tol 0.01) ; Salto del Guairá: mes 12: promedio PDF=5.2 calculado=5.164 (tol 0.02) ; Ciudad del Este: celda no numérica: '*' ; Ita Corá: celda no numérica: '*'",
       "code_version": "0.1.0"
     }
   ]
