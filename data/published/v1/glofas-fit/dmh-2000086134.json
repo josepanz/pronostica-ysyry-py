@@ -1,0 +1,416 @@
+{
+  "station_id": "dmh-2000086134",
+  "point_id": "concepcion",
+  "kind": "evaluacion",
+  "method": "Pares (nivel DMH del día t, caudal GloFAS del día t−lag); rezago elegido por máxima correlación de Spearman entre -5 y 60 días; ajuste isotónico creciente nivel = f(caudal) con extremos recortados al rango de entrenamiento; corte temporal 50/50 para el error fuera de muestra.",
+  "overlap": {
+    "from": "2021-01-01",
+    "to": "2026-12-20"
+  },
+  "n": 1841,
+  "pearson_r": 0.4461,
+  "spearman_rho": 0.6004,
+  "best_lag_days": 48,
+  "lag_search": [
+    {
+      "lag": -5,
+      "spearman_rho": 0.4325
+    },
+    {
+      "lag": -4,
+      "spearman_rho": 0.444
+    },
+    {
+      "lag": -3,
+      "spearman_rho": 0.4549
+    },
+    {
+      "lag": -2,
+      "spearman_rho": 0.4653
+    },
+    {
+      "lag": -1,
+      "spearman_rho": 0.475
+    },
+    {
+      "lag": 0,
+      "spearman_rho": 0.4831
+    },
+    {
+      "lag": 1,
+      "spearman_rho": 0.4905
+    },
+    {
+      "lag": 2,
+      "spearman_rho": 0.4971
+    },
+    {
+      "lag": 3,
+      "spearman_rho": 0.5028
+    },
+    {
+      "lag": 4,
+      "spearman_rho": 0.508
+    },
+    {
+      "lag": 5,
+      "spearman_rho": 0.5129
+    },
+    {
+      "lag": 6,
+      "spearman_rho": 0.5177
+    },
+    {
+      "lag": 7,
+      "spearman_rho": 0.5221
+    },
+    {
+      "lag": 8,
+      "spearman_rho": 0.5261
+    },
+    {
+      "lag": 9,
+      "spearman_rho": 0.5297
+    },
+    {
+      "lag": 10,
+      "spearman_rho": 0.5329
+    },
+    {
+      "lag": 11,
+      "spearman_rho": 0.5358
+    },
+    {
+      "lag": 12,
+      "spearman_rho": 0.538
+    },
+    {
+      "lag": 13,
+      "spearman_rho": 0.54
+    },
+    {
+      "lag": 14,
+      "spearman_rho": 0.5418
+    },
+    {
+      "lag": 15,
+      "spearman_rho": 0.5435
+    },
+    {
+      "lag": 16,
+      "spearman_rho": 0.545
+    },
+    {
+      "lag": 17,
+      "spearman_rho": 0.5464
+    },
+    {
+      "lag": 18,
+      "spearman_rho": 0.5477
+    },
+    {
+      "lag": 19,
+      "spearman_rho": 0.549
+    },
+    {
+      "lag": 20,
+      "spearman_rho": 0.5504
+    },
+    {
+      "lag": 21,
+      "spearman_rho": 0.5517
+    },
+    {
+      "lag": 22,
+      "spearman_rho": 0.5531
+    },
+    {
+      "lag": 23,
+      "spearman_rho": 0.5545
+    },
+    {
+      "lag": 24,
+      "spearman_rho": 0.5559
+    },
+    {
+      "lag": 25,
+      "spearman_rho": 0.558
+    },
+    {
+      "lag": 26,
+      "spearman_rho": 0.5605
+    },
+    {
+      "lag": 27,
+      "spearman_rho": 0.564
+    },
+    {
+      "lag": 28,
+      "spearman_rho": 0.5675
+    },
+    {
+      "lag": 29,
+      "spearman_rho": 0.571
+    },
+    {
+      "lag": 30,
+      "spearman_rho": 0.5745
+    },
+    {
+      "lag": 31,
+      "spearman_rho": 0.5775
+    },
+    {
+      "lag": 32,
+      "spearman_rho": 0.5799
+    },
+    {
+      "lag": 33,
+      "spearman_rho": 0.5823
+    },
+    {
+      "lag": 34,
+      "spearman_rho": 0.5846
+    },
+    {
+      "lag": 35,
+      "spearman_rho": 0.5867
+    },
+    {
+      "lag": 36,
+      "spearman_rho": 0.5885
+    },
+    {
+      "lag": 37,
+      "spearman_rho": 0.5899
+    },
+    {
+      "lag": 38,
+      "spearman_rho": 0.5913
+    },
+    {
+      "lag": 39,
+      "spearman_rho": 0.5927
+    },
+    {
+      "lag": 40,
+      "spearman_rho": 0.5938
+    },
+    {
+      "lag": 41,
+      "spearman_rho": 0.5947
+    },
+    {
+      "lag": 42,
+      "spearman_rho": 0.5956
+    },
+    {
+      "lag": 43,
+      "spearman_rho": 0.5969
+    },
+    {
+      "lag": 44,
+      "spearman_rho": 0.5981
+    },
+    {
+      "lag": 45,
+      "spearman_rho": 0.599
+    },
+    {
+      "lag": 46,
+      "spearman_rho": 0.5997
+    },
+    {
+      "lag": 47,
+      "spearman_rho": 0.6002
+    },
+    {
+      "lag": 48,
+      "spearman_rho": 0.6004
+    },
+    {
+      "lag": 49,
+      "spearman_rho": 0.6003
+    },
+    {
+      "lag": 50,
+      "spearman_rho": 0.5997
+    },
+    {
+      "lag": 51,
+      "spearman_rho": 0.5987
+    },
+    {
+      "lag": 52,
+      "spearman_rho": 0.5969
+    },
+    {
+      "lag": 53,
+      "spearman_rho": 0.5945
+    },
+    {
+      "lag": 54,
+      "spearman_rho": 0.5919
+    },
+    {
+      "lag": 55,
+      "spearman_rho": 0.5893
+    },
+    {
+      "lag": 56,
+      "spearman_rho": 0.5869
+    },
+    {
+      "lag": 57,
+      "spearman_rho": 0.5846
+    },
+    {
+      "lag": 58,
+      "spearman_rho": 0.5821
+    },
+    {
+      "lag": 59,
+      "spearman_rho": 0.5791
+    },
+    {
+      "lag": 60,
+      "spearman_rho": 0.5749
+    }
+  ],
+  "fit": {
+    "type": "isotonic",
+    "discharge_m3s": [
+      707.0,
+      708.6,
+      718.5,
+      721.8,
+      766.4,
+      769.9,
+      928.0,
+      930.1,
+      932.2,
+      934.4,
+      1058.2,
+      1060.7,
+      1068.0,
+      1070.5,
+      1073.0,
+      1206.8,
+      1209.6,
+      1263.7,
+      1266.7,
+      1302.2,
+      1305.2,
+      1308.2,
+      1332.5,
+      1335.6,
+      1338.7,
+      1341.8,
+      1382.6,
+      1385.8,
+      1464.5,
+      1467.9,
+      2703.0,
+      2709.2,
+      3175.9,
+      3183.2,
+      3333.3,
+      3340.9,
+      3356.4,
+      3379.7,
+      3989.2,
+      4007.7,
+      4580.4,
+      4633.5,
+      4953.5,
+      4976.4,
+      4999.3
+    ],
+    "level_m": [
+      0.98,
+      1.014,
+      1.014,
+      1.015,
+      1.015,
+      1.109,
+      1.109,
+      1.12,
+      1.12,
+      1.306,
+      1.306,
+      1.375,
+      1.375,
+      1.676,
+      1.71,
+      1.71,
+      1.832,
+      1.832,
+      2.093,
+      2.093,
+      2.093,
+      2.248,
+      2.248,
+      2.32,
+      2.32,
+      2.343,
+      2.343,
+      2.424,
+      2.424,
+      2.582,
+      2.582,
+      3.073,
+      3.073,
+      3.373,
+      3.373,
+      3.498,
+      3.498,
+      4.035,
+      4.035,
+      4.18,
+      4.18,
+      4.22,
+      4.22,
+      4.245,
+      4.245
+    ],
+    "discharge_range_m3s": [
+      707.0,
+      4999.3
+    ]
+  },
+  "residual": {
+    "mae_m": 0.77,
+    "rmse_m": 1.07,
+    "bias_m": 0.0,
+    "mae_m_train_half": 0.765,
+    "mae_m_test_half": 0.807,
+    "n_test": 921
+  },
+  "subperiods": [
+    {
+      "label": "hasta 2025-05-31 (reanálisis consolidada)",
+      "from": "2021-01-01",
+      "to": "2025-05-31",
+      "n": 1612,
+      "best_lag_days": 31,
+      "pearson_r": 0.6015,
+      "spearman_rho": 0.7235
+    },
+    {
+      "label": "desde 2025-06-01 (archivo operativo)",
+      "from": "2025-06-01",
+      "to": "2026-12-20",
+      "n": 229,
+      "best_lag_days": 52,
+      "pearson_r": 0.6326,
+      "spearman_rho": 0.9148
+    }
+  ],
+  "verdict": "AJUSTE POBRE: con corte temporal el error medio (0.81 m) apenas mejora al de predecir el promedio (1.06 m); no usar para convertir caudal en nivel.",
+  "limitations": [
+    "Evaluación retrospectiva sobre el solapamiento disponible; el solapamiento incluye solo los días con nivel DMH publicado (anuarios 2021–2025 y acumulación diaria).",
+    "La relación caudal-nivel real tiene histéresis y cambia con el lecho; el ajuste monótono la ignora. Fuera del rango de entrenamiento el ajuste se recorta (no extrapola).",
+    "El caudal GloFAS es modelado y puede tener sesgo respecto del caudal real en la sección de la estación.",
+    "No es un pronóstico: es una evaluación de si el caudal modelado sirve para estimar nivel."
+  ]
+}

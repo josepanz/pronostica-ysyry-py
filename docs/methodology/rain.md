@@ -12,7 +12,7 @@
   reparten entre los 5 días (ERA5 vs IMERG Late V07); el CHC no recomienda una (README diario). Se eligió `rnl`
   porque usa la misma fuente de reparto en todo el período (1981→hoy; `sat` empieza en 1998 y depende de IMERG)
   y da una serie temporalmente consistente; `sat` conserva más variabilidad fina pero no es independiente de
-  `rnl`. Pendiente (no hecho): medir la sensibilidad `rnl` vs `sat` en el área piloto.
+  `rnl`. Sensibilidad medida en el área piloto: ver «Sensibilidad rnl vs sat» más abajo.
 - **Latencia**: el final de un mes llega ~2 semanas después (final 2026 llega hasta el 2026-11-30 a 2026-12-20).
   El **preliminar** (`daily/prelim/sat`, siempre IMERG) llega ~2 días después de cada pentada.
 - **Preliminar**: se publica **aparte**, en `rain/{area}.prelim.json/.csv` (mismo contrato `rain-series`,
@@ -59,6 +59,50 @@ La serie v2.0 se tomó de la que estaba publicada antes de la migración (mismas
   ~21 % más días con ≥ 1 mm. En esta área el total 2021–2026 de v3 es ~5 % menor que el de v2.0 (varía de −15 %
   a +10 % según el año); no se generaliza a otras áreas. No se publica v2.0: v3 es la serie vigente y las dos
   no se mezclan.
+
+### Sensibilidad rnl vs sat
+
+Calculada el 2026-12-20 sobre `gran-asuncion-limpio` con `python -m pronostica_pipelines analyze chirps-sensitivity
+--out docs/methodology/rain-sensitivity.json` (código: `pipelines/pronostica_pipelines/sensitivity.py`; tests con series
+sintéticas en `pipelines/tests/test_sensitivity.py`). Compara la serie `final/rnl` publicada con la `final/sat` leída de
+la fuente con el mismo lector y la misma media areal (56 celdas), sobre los **2160 días comunes** 2021-01-01 → 2026-11-30
+(`sat` final existe para todos esos días). Resultado completo: `docs/methodology/rain-sensitivity.json`. Es un solo
+área piloto; no se generaliza.
+
+| Medida (rnl vs sat, 2160 días) | Valor |
+|---|---|
+| Total acumulado rnl / sat | 7401,4 mm / 7401,4 mm (cociente 1,000; por año difieren ≤ 0,1 mm) |
+| Total de cada pentada (426 completas) | idéntico: diferencia máxima 0,0 mm; correlación 1,000 |
+| Total mensual (71 meses completos) | correlación 1,000 |
+| Correlación diaria Pearson / Spearman | 0,806 / 0,715 |
+| Error absoluto medio / RMSE diario | 2,10 / 5,46 mm |
+| Días ≥ 1 mm: rnl / sat | 683 / 600 (el 86,6 % de los días coincide en seco vs húmedo) |
+| Días ≥ 20 mm: rnl / sat / en ambas | 105 / 110 / 68 (147 días ≥ 20 mm en alguna de las dos) |
+| Máximo diario rnl / sat | 81,9 / 101,0 mm |
+
+Por año (días ≥ 1 mm rnl / sat): 2021 106/94, 2022 106/91, 2023 129/110, 2024 100/90, 2025 124/115, 2026 (a 30-nov) 118/100.
+
+Lectura:
+- Confirma lo esperado por construcción: ambas variantes comparten el total de pentada, así que **totales de 5 días,
+  mensuales y anuales son equivalentes**; la elección entre `rnl` y `sat` solo importa a escala diaria.
+- A escala diaria **no son intercambiables**: ~13 % de los días cambia de seco a húmedo (o al revés); `sat` tiene
+  ~12 % menos días ≥ 1 mm (600 vs 683) y 5 más días ≥ 20 mm, pero solo 68 de los 147 días ≥ 20 mm coinciden en ambas. El máximo
+  diario del período es 81,9 mm con `rnl` y 101,0 mm con `sat`. Cualquier umbral diario (extremos, rachas húmedas/secas)
+  depende de la variante; por eso no se mezclan en una misma serie y se publica el preliminar aparte.
+- No se midió cuál reproduce mejor la lluvia real (no hay pluviómetros de referencia en el repo): solo cuánto difieren.
+
+**Preliminar (`prelim/sat`) vs final**, días donde el preliminar sigue publicado en la fuente (690 días,
+2025-01-01 → 2026-11-30; de 699 posibles, 9 no se pudieron leer y se omiten):
+
+| Comparación (690 días) | Corr. diaria Pearson | Total de pentada: corr. / dif. media abs. / dif. máx. | Totales (mm) |
+|---|---|---|---|
+| `prelim/sat` vs `final/sat` | 0,932 (Spearman 0,995) | 0,914 / 4,65 mm / 52,9 mm | final 2560,3; prelim 2539,7 (cociente 0,992) |
+| `prelim/sat` vs `final/rnl` | 0,749 | igual que arriba (mismo total de pentada que `final/sat`) | igual |
+
+Por año, el total del preliminar frente al final: 2025 1297,7 vs 1225,1 mm (+5,9 %); 2026 1242,0 vs 1335,3 mm
+(−7,0 %). Es decir, el preliminar puede apartarse varios por ciento del final en el total, y hasta ~53 mm en una pentada;
+sus días ≥ 1 mm coinciden con los del final-sat en el 98,1 % de los días. Cuando el final reemplaza al preliminar, los
+valores recientes pueden cambiar de forma apreciable; la web ya los rotula como preliminares.
 
 ## Pronóstico de lluvia: Open-Meteo (no publicado)
 - Lo consulta el **navegador** por punto (`/v1/forecast`, `precipitation_sum`,

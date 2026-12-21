@@ -1,0 +1,202 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/glofas-fit",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "station_id",
+  "point_id",
+  "kind",
+  "method",
+  "overlap",
+  "n",
+  "pearson_r",
+  "spearman_rho",
+  "best_lag_days",
+  "lag_search",
+  "fit",
+  "residual",
+  "verdict",
+  "limitations",
+  "subperiods"
+ ],
+ "properties": {
+  "station_id": {
+   "type": "string"
+  },
+  "point_id": {
+   "type": "string"
+  },
+  "kind": {
+   "const": "evaluacion"
+  },
+  "method": {
+   "type": "string"
+  },
+  "overlap": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "from",
+    "to"
+   ],
+   "properties": {
+    "from": {
+     "type": "string",
+     "format": "date"
+    },
+    "to": {
+     "type": "string",
+     "format": "date"
+    }
+   }
+  },
+  "n": {
+   "type": "integer"
+  },
+  "pearson_r": {
+   "type": "number"
+  },
+  "spearman_rho": {
+   "type": "number"
+  },
+  "best_lag_days": {
+   "type": "integer",
+   "description": "días que el nivel DMH va atrasado respecto del caudal GloFAS (lag>0: caudal adelanta)"
+  },
+  "lag_search": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "lag",
+     "spearman_rho"
+    ],
+    "properties": {
+     "lag": {
+      "type": "integer"
+     },
+     "spearman_rho": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "fit": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "discharge_m3s",
+    "level_m"
+   ],
+   "properties": {
+    "type": {
+     "const": "isotonic"
+    },
+    "discharge_m3s": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "level_m": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "discharge_range_m3s": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "residual": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "mae_m",
+    "rmse_m",
+    "bias_m",
+    "mae_m_train_half",
+    "mae_m_test_half",
+    "n_test"
+   ],
+   "properties": {
+    "mae_m": {
+     "type": "number"
+    },
+    "rmse_m": {
+     "type": "number"
+    },
+    "bias_m": {
+     "type": "number"
+    },
+    "mae_m_train_half": {
+     "type": "number"
+    },
+    "mae_m_test_half": {
+     "type": "number"
+    },
+    "n_test": {
+     "type": "integer"
+    }
+   }
+  },
+  "verdict": {
+   "type": "string"
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "subperiods": {
+   "type": "array",
+   "description": "Mismo cálculo por tramo, para ver si la relación es estable",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "label",
+     "from",
+     "to",
+     "n",
+     "best_lag_days",
+     "pearson_r",
+     "spearman_rho"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "from": {
+      "type": "string",
+      "format": "date"
+     },
+     "to": {
+      "type": "string",
+      "format": "date"
+     },
+     "n": {
+      "type": "integer"
+     },
+     "best_lag_days": {
+      "type": "integer"
+     },
+     "pearson_r": {
+      "type": "number"
+     },
+     "spearman_rho": {
+      "type": "number"
+     }
+    }
+   }
+  }
+ }
+}

@@ -519,3 +519,155 @@ export interface SarManifest {
   };
   limitations: string[];
 }
+export type GlofasRow = [string, number];
+export interface GlofasSeries {
+  point_id: string;
+  station_id: string | null;
+  name: string;
+  river: string;
+  kind: 'modelado';
+  unit: 'm3/s';
+  source_id: string;
+  models: { reanalysis: string; operational: string };
+  requested: { lat: number; lon: number };
+  grid: { lat: number; lon: number };
+  selection_note?: string | null;
+  mean_discharge_m3s: number | null;
+  reanalysis: GlofasRow[];
+  operational: GlofasRow[];
+  limitations: string[];
+  attribution: string;
+}
+/** [fecha, control, media, p10, p25, p50, p75, p90, mín, máx] */
+export type GlofasForecastRow = [string, number | null, number | null, number | null, number | null, number | null, number | null, number | null, number | null, number | null];
+export interface GlofasForecast {
+  point_id: string;
+  station_id: string | null;
+  kind: 'modelado';
+  unit: 'm3/s';
+  model: string;
+  ensemble_members: number;
+  fetched_at: string;
+  columns: string[];
+  rows: GlofasForecastRow[];
+  limitations: string[];
+  attribution: string;
+}
+export interface PressRecord {
+  reading_date: string;
+  level_m: number;
+  quote: string;
+  url: string;
+  published_date: string;
+  outlet: string;
+  date_inferred: boolean;
+  notes: string | null;
+  quote_verified: boolean | null;
+}
+export interface PressLevels {
+  station_id: string | null;
+  station_name: string;
+  quality: 'press';
+  unit: 'm';
+  compiled_on: string;
+  method: string;
+  records: PressRecord[];
+  limitations: string[];
+  verified_on: string | null;
+}
+export interface GlofasFit {
+  station_id: string;
+  point_id: string;
+  kind: 'evaluacion';
+  method: string;
+  overlap: { from: string; to: string };
+  n: number;
+  pearson_r: number;
+  spearman_rho: number;
+  best_lag_days: number;
+  lag_search: { lag: number; spearman_rho: number }[];
+  fit: { type: 'isotonic'; discharge_m3s: number[]; level_m: number[]; discharge_range_m3s?: number[] };
+  residual: { mae_m: number; rmse_m: number; bias_m: number; mae_m_train_half: number; mae_m_test_half: number; n_test: number };
+  subperiods: { label: string; from: string; to: string; n: number; best_lag_days: number; pearson_r: number; spearman_rho: number }[];
+  verdict: string;
+  limitations: string[];
+}
+
+/* ---------- S16: perspectiva estacional ---------- */
+/** [fecha, días desde el origen, p10, p50, p90] (m) */
+export type OutlookRow = [string, number, number, number, number];
+export interface OutlookKeyDate {
+  date: string;
+  horizon_days: number;
+  model: string;
+  p10: number;
+  p50: number;
+  p90: number;
+  models_raw: { model: string; p10: number; p50: number; p90: number }[];
+}
+export interface OutlookSkill {
+  horizon_days: number;
+  model: string;
+  best_baseline: string;
+  reason: string;
+  historic_mae_m?: number | null;
+  historic_persistence_mae_m?: number | null;
+  historic_climatology_mae_m?: number | null;
+  historic_coverage_cal?: number | null;
+  recent_mae_m?: number | null;
+  recent_persistence_mae_m?: number | null;
+  recent_climatology_mae_m?: number | null;
+  recent_coverage_cal?: number | null;
+}
+export interface Outlook {
+  station_id: string;
+  generated_at: string;
+  model_version: string;
+  target_end?: string;
+  minimum_end?: string;
+  long_range_from_days?: number;
+  disclaimer: string;
+  limitations: string[];
+  sources: string[];
+  unit: 'm';
+  training: { days_with_data: number; days_dmh_observed: number; period_start: string; period_end: string; runs_to_date: number };
+  status: 'published' | 'withheld';
+  withheld_reasons?: string[];
+  origin: { date: string; level_m: number | null; quality?: string };
+  horizon_days?: number;
+  columns?: ['date', 'horizon_days', 'p10', 'p50', 'p90'];
+  rows?: OutlookRow[];
+  model_by_horizon?: { horizon_days: number; model: string }[];
+  key_dates?: OutlookKeyDate[];
+  analogs?: { year: number; origin_date: string; distance: number; level_m: number; change_30d_m: number; levels_at_horizon_m: Record<string, number> }[];
+  official_projections?: { date: string; level_m: number; label: string; issued_on: string | null; source: string; source_url: string | null }[];
+  glofas_signal?: { reference_date: string; reference_discharge_m3s: number | null; fetched_at: string; note: string; points: { date: string; ratio_p10: number | null; ratio_p50: number | null; ratio_p90: number | null }[] } | null;
+  skill?: OutlookSkill[];
+  extrapolation?: { flag: boolean; reasons: string[]; note: string };
+  band?: string;
+  history?: { runs: number; first_origin_date: string; verified_points: number; mae_7d_m: number | null; mae_7d_n: number; backtest_mae_7d_m: number | null };
+}
+export interface OutlookHistory {
+  station_id: string;
+  generated_at: string;
+  note: string;
+  runs: { origin_date: string; run_at: string; origin_level_m: number | null; days_with_data: number; days_dmh_observed: number; points: [number, number | null, number | null, number | null][] }[];
+  verification: { by_horizon: { horizon_days: number; n: number; mae_m: number | null; bias_m: number | null; coverage: number | null }[]; verified_points: number };
+}
+/** [fecha, nivel, calidad (d|p|r|i), sigma] */
+export type ReconstructedRow = [string, number, 'd' | 'p' | 'r' | 'i', number | null];
+export interface ReconstructedSeries {
+  station_id: string;
+  kind: 'reconstruido';
+  unit: 'm';
+  generated_at: string;
+  qualities: Record<string, string>;
+  press_check: { n: number; mean_error_m: number | null; mae_m: number | null; max_abs_error_m: number | null; note: string };
+  annual_extremes_check: { years: number; mean_error_m: number | null; mae_m: number | null; note: string };
+  period: { start: string; end: string };
+  coverage: { days_with_value: number; days_in_period: number; by_quality: Record<string, number> };
+  method: { offset_new_m: number; offset_old_m: number; sigma_new_m: number; overlap_days: number; overlap_pearson_r: number } & Record<string, unknown>;
+  observations: ReconstructedRow[];
+  limitations: string[];
+  attribution: string;
+}

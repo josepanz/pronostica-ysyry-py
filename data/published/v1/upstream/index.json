@@ -1,0 +1,80 @@
+{
+  "stations": [
+    {
+      "id": "ana-66825000",
+      "source_id": "ana",
+      "name": "Ladário (Base Naval)",
+      "river": "Paraguay (Paraguai)",
+      "country": "Brasil",
+      "location": {
+        "lat": -19.0017,
+        "lon": -57.5942,
+        "note": "Coordenadas del listado ListaEstacoesTelemetricas de la ANA (estación 66825000, RIO PARAGUAI, Ladário-MS)."
+      },
+      "latest": {
+        "date": "2026-12-19",
+        "value": 1.526
+      },
+      "first_date": "1900-01-01",
+      "count": 46251,
+      "glofas_point": "ladario"
+    },
+    {
+      "id": "ana-67100000",
+      "source_id": "ana",
+      "name": "Porto Murtinho",
+      "river": "Paraguay (Paraguai)",
+      "country": "Brasil",
+      "location": {
+        "lat": -21.7003,
+        "lon": -57.8911,
+        "note": "Coordenadas del listado ListaEstacoesTelemetricas de la ANA (estación 67100000, RIO PARAGUAI, Porto Murtinho-MS)."
+      },
+      "latest": {
+        "date": "2026-12-20",
+        "value": 7.279
+      },
+      "first_date": "1939-01-01",
+      "count": 31515,
+      "glofas_point": null
+    },
+    {
+      "id": "ina-55",
+      "source_id": "ina",
+      "name": "Puerto Pilcomayo (Clorinda)",
+      "river": "Paraguay",
+      "country": "Argentina",
+      "location": {
+        "lat": -25.36667,
+        "lon": -57.65,
+        "note": "Coordenadas del listado de estaciones del INA (red PNA, estación 55, río PARAGUAY)."
+      },
+      "latest": {
+        "date": "2026-12-20",
+        "value": 8.66
+      },
+      "first_date": "1910-01-02",
+      "count": 39809,
+      "glofas_point": null
+    },
+    {
+      "id": "ina-57",
+      "source_id": "ina",
+      "name": "Puerto Formosa",
+      "river": "Paraguay",
+      "country": "Argentina",
+      "location": {
+        "lat": -26.18333,
+        "lon": -58.18333,
+        "note": "Coordenadas del listado de estaciones del INA (red PNA, estación 57, río PARAGUAY). Nivel de alerta publicado por el INA: 7,8 m; de evacuación: 8,3 m (escala PNA)."
+      },
+      "latest": {
+        "date": "2026-12-20",
+        "value": 8.78
+      },
+      "first_date": "2006-01-01",
+      "count": 7554,
+      "glofas_point": null
+    }
+  ]
+}

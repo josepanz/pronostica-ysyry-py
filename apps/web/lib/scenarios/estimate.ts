@@ -1,8 +1,9 @@
-import type { ScenarioPreset, TrendError } from '../contracts';
+import type { Outlook, ScenarioPreset, TrendError } from '../contracts';
+import { OUTLOOK_NOTICE, outlookEnd, outlookLevelOn, outlookSentence, usableOutlook, type OutlookMode } from '../outlook/shared';
 import type { LevelEstimate } from './model';
 import { MAX_HORIZON_DAYS, diffDays, trendProjection, type Obs } from './trend';
 
-export type LevelSource = 'ultimo' | 'dmh' | 'tendencia' | 'manual' | 'preset';
+export type LevelSource = 'ultimo' | 'dmh' | 'tendencia' | 'manual' | 'preset' | 'perspectiva';
 
 export interface EstimateInput {
   source: LevelSource;
@@ -15,10 +16,13 @@ export interface EstimateInput {
   observations: readonly Obs[];
   presets: readonly ScenarioPreset[];
   trend: TrendError | null;
+  /** Perspectiva estacional publicada (fuente `perspectiva`). */
+  outlook?: Outlook | null;
+  outlookMode?: OutlookMode;
 }
 
 export type Estimate =
-  | { ok: true; level: LevelEstimate; label: string; notes: string[]; kind: 'observed' | 'official' | 'trend' | 'manual' | 'preset' }
+  | { ok: true; level: LevelEstimate; label: string; notes: string[]; kind: 'observed' | 'official' | 'trend' | 'manual' | 'preset' | 'outlook' }
   | { ok: false; reason: string };
 
 const m2 = (n: number) => n.toFixed(2).replace('.', ',');
@@ -57,6 +61,18 @@ export function estimateLevel(i: EstimateInput): Estimate {
         notes.push(`Los datos de entrenamiento llegan a ${m2(i.trend.training.max_level_m)} m: este nivel está fuera de lo visto y la banda puede subestimar la incertidumbre.`);
       }
       return { ok: true, kind: 'trend', level: { central: r.central, low: r.low, high: r.high }, label: `Tendencia (${i.windowDays} días) a ${r.horizonDays} d: ${m2(r.central)} m (banda ${m2(r.low)}–${m2(r.high)})`, notes };
+    }
+    case 'perspectiva': {
+      const o = usableOutlook(i.outlook, i.today);
+      if (!o) return { ok: false, reason: 'No hay una perspectiva estacional vigente publicada.' };
+      if (diffDays(i.today, i.date) < 0) return { ok: false, reason: 'La fecha es anterior a hoy.' };
+      const l = outlookLevelOn(o, i.date, i.outlookMode ?? 'probable');
+      if (!l) return { ok: false, reason: `La perspectiva publicada cubre hasta el ${outlookEnd(o)}.` };
+      const notes = [OUTLOOK_NOTICE, 'Perspectiva a meses: muy incierta. No incluye pronóstico de lluvia; la banda p10–p90 sale del backtest histórico (ver /pronostico).'];
+      if (l.longRange) notes.push('Horizonte largo: la evaluación es más débil y la incertidumbre real, mayor.');
+      if (o.extrapolation?.flag) notes.push(o.extrapolation.note);
+      const tag = i.outlookMode === 'pesimista' ? 'pesimista razonable (p90)' : 'probable (mediana, banda p10–p90)';
+      return { ok: true, kind: 'outlook', level: l.level, label: `Perspectiva experimental, ${tag}, para el ${i.date}: ${m2(l.level.central)} m. ${outlookSentence(i.date, l)}`, notes };
     }
     case 'manual': {
       const v = i.manualLevel;

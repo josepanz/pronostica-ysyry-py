@@ -66,8 +66,24 @@ export function sarAtPoint(m: SarMask, lat: number, lon: number): SarPointResult
   return near > 0 ? { kind: 'water-near', cells: near } : { kind: 'dry' };
 }
 
-/** Colores RGBA de cada clase (el cauce permanente va muy tenue: es contexto, no el anegamiento). */
-export const SAR_COLORS = { flood: [0, 150, 136, 190], channel: [90, 150, 200, 70] } as const;
+type Rgba = readonly [number, number, number, number];
+
+/** Lee un token CSS de color en hex (#rrggbb) y devuelve RGB; `fallback` si no existe o no es hex. */
+function tokenRgb(name: string, fallback: readonly [number, number, number]): readonly [number, number, number] {
+  if (typeof document === 'undefined') return fallback;
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const m = /^#([0-9a-f]{6})$/i.exec(v);
+  if (!m?.[1]) return fallback;
+  const n = parseInt(m[1], 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+/** Colores RGBA de cada clase tomados de los tokens (--color-aqua / --color-brand); el cauce va tenue: es contexto. */
+export function sarColors(): { flood: Rgba; channel: Rgba } {
+  const [fr, fg, fb] = tokenRgb('--color-aqua', [10, 117, 128]);
+  const [cr, cg, cb] = tokenRgb('--color-brand', [11, 83, 148]);
+  return { flood: [fr, fg, fb, 190], channel: [cr, cg, cb, 70] };
+}
 
 /** Convierte la máscara a un canvas RGBA transparente (para una fuente `canvas`/`image` de MapLibre). */
 export function maskToCanvas(m: SarMask): HTMLCanvasElement {
@@ -78,9 +94,10 @@ export function maskToCanvas(m: SarMask): HTMLCanvasElement {
   if (!ctx) throw new Error('Canvas 2D no disponible.');
   const img = ctx.createImageData(m.width, m.height);
   const px = img.data;
+  const colors = sarColors();
   for (let i = 0; i < m.data.length; i++) {
     const v = m.data[i];
-    const col = v === SAR_FLOOD ? SAR_COLORS.flood : v === SAR_CHANNEL ? SAR_COLORS.channel : null;
+    const col = v === SAR_FLOOD ? colors.flood : v === SAR_CHANNEL ? colors.channel : null;
     if (!col) continue;
     px[i * 4] = col[0];
     px[i * 4 + 1] = col[1];

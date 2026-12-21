@@ -73,6 +73,10 @@ No se redistribuyen en el repositorio salvo lo que su licencia permite. El detal
 | OpenFreeMap (teselas, mapa base) | ODbL 1.0 (datos © OpenStreetMap contributors) |
 | Nominatim (geocodificación) | ODbL 1.0 |
 | SIAP — INE | desconocida — pendiente de verificación (no se usa en 0.1) |
+| GloFAS v4 vía Open-Meteo Flood API | CC BY 4.0 (uso no comercial de la API gratuita) |
+| ANA Brasil (Telemetría/HidroWeb) | sin licencia explícita para estos datos; sitio CC BY-ND 3.0 — pendiente de verificación |
+| INA Argentina (Sistema de Alerta) | desconocida — pendiente de verificación |
+| Registros de prensa (citas breves) | derechos de cada medio; citas con fuente y URL |
 
 ## Mapa base
 

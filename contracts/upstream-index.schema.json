@@ -1,0 +1,72 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/upstream-index",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "stations"
+ ],
+ "properties": {
+  "stations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "source_id",
+     "name",
+     "river",
+     "country",
+     "location",
+     "latest",
+     "first_date",
+     "count",
+     "glofas_point"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "source_id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "river": {
+      "type": "string"
+     },
+     "country": {
+      "type": "string"
+     },
+     "location": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "latest": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "first_date": {
+      "type": "string",
+      "format": "date"
+     },
+     "count": {
+      "type": "integer"
+     },
+     "glofas_point": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/outlook-history",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "station_id",
+  "generated_at",
+  "note",
+  "runs",
+  "verification"
+ ],
+ "properties": {
+  "station_id": {
+   "type": "string"
+  },
+  "generated_at": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "note": {
+   "type": "string"
+  },
+  "runs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "origin_date",
+     "run_at",
+     "origin_level_m",
+     "days_with_data",
+     "days_dmh_observed",
+     "points"
+    ],
+    "properties": {
+     "origin_date": {
+      "type": "string",
+      "format": "date"
+     },
+     "run_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "origin_level_m": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "days_with_data": {
+      "type": "integer"
+     },
+     "days_dmh_observed": {
+      "type": "integer"
+     },
+     "points": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "prefixItems": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       ],
+       "items": false,
+       "minItems": 4
+      }
+     }
+    }
+   }
+  },
+  "verification": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "by_horizon",
+    "verified_points"
+   ],
+   "properties": {
+    "by_horizon": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "horizon_days",
+       "n",
+       "mae_m",
+       "bias_m",
+       "coverage"
+      ],
+      "properties": {
+       "horizon_days": {
+        "type": "integer"
+       },
+       "n": {
+        "type": "integer"
+       },
+       "mae_m": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "bias_m": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "coverage": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "verified_points": {
+     "type": "integer"
+    }
+   }
+  }
+ }
+}

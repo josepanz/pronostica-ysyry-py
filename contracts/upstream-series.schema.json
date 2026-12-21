@@ -1,0 +1,134 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/upstream-series",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "source_id",
+  "source_station_code",
+  "name",
+  "river",
+  "country",
+  "location",
+  "unit",
+  "datum_note",
+  "kind",
+  "observations",
+  "qualities",
+  "limitations",
+  "attribution"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9-]+$"
+  },
+  "source_id": {
+   "type": "string"
+  },
+  "source_station_code": {
+   "type": "string"
+  },
+  "name": {
+   "type": "string"
+  },
+  "river": {
+   "type": "string"
+  },
+  "country": {
+   "type": "string"
+  },
+  "location": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "lat",
+    "lon",
+    "note"
+   ],
+   "properties": {
+    "lat": {
+     "type": "number"
+    },
+    "lon": {
+     "type": "number"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "unit": {
+   "const": "m"
+  },
+  "datum_note": {
+   "type": "string",
+   "description": "El cero de escala es local: NO es comparable con el de las estaciones DMH"
+  },
+  "kind": {
+   "const": "observado"
+  },
+  "observations": {
+   "type": "array",
+   "description": "[fecha, nivel en m, código de calidad] ascendente, una por fecha",
+   "items": {
+    "type": "array",
+    "prefixItems": [
+     {
+      "type": "string",
+      "format": "date"
+     },
+     {
+      "type": "number"
+     },
+     {
+      "type": "string"
+     }
+    ],
+    "items": false,
+    "minItems": 3,
+    "maxItems": 3
+   }
+  },
+  "qualities": {
+   "type": "object",
+   "description": "código → significado",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "latest": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "date",
+    "value"
+   ],
+   "properties": {
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "value": {
+     "type": "number"
+    }
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "attribution": {
+   "type": "string"
+  }
+ }
+}

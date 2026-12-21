@@ -21,11 +21,13 @@ import {
   worstCaseRiver,
   riverSentence,
   shortDate,
+  toneTitleFor,
   type PlaceAnswer,
   type PlaceTerrain,
   type RiverForDate,
   type Tone,
 } from '@/lib/citizen/simple';
+import { OUTLOOK_NOTICE, outlookEnd, usableOutlook } from '@/lib/outlook/shared';
 import { MAX_PLACES, addPlace, loadPlaces, removePlace, samePlace, savePlaces, type SavedPlace } from '@/lib/citizen/places';
 import { parseCitizenQuery, serializeCitizenQuery } from '@/lib/citizen/url';
 import type { LatLon } from '@/lib/location/parse';
@@ -75,7 +77,8 @@ function Loaded({ data }: { data: ScenarioData }) {
   const { manifest, dem, obs, trend } = data;
   const { gauge, presets } = manifest;
   const today = useMemo(() => todayInAsuncion(new Date()), []);
-  const lastMax = addDays(today, 365);
+  const outlook = useMemo(() => usableOutlook(data.outlook, today), [data.outlook, today]);
+  const lastMax = outlook ? outlookEnd(outlook) : addDays(today, HORIZON);
 
   const [initial] = useState(() => parseCitizenQuery(window.location.search, today));
   const [date, setDate] = useState<string>(initial.date ?? today);
@@ -96,6 +99,8 @@ function Loaded({ data }: { data: ScenarioData }) {
   const [toast, setToast] = useState<string | null>(null);
   const [geoBusy, setGeoBusy] = useState(false);
   const [worst, setWorst] = useState(false);
+  const [pess, setPess] = useState(false);
+  const outlookMode = pess ? 'pesimista' : 'probable';
 
   const offset = diffDays(today, date);
   const beyond = offset > HORIZON;
@@ -193,10 +198,10 @@ function Loaded({ data }: { data: ScenarioData }) {
   const days = useMemo(() => nextDays(today, HORIZON), [today]);
   const riverBy = useMemo(() => {
     const m = new Map<string, RiverForDate>();
-    for (const d of days) m.set(d, riverForDate({ date: d, today, observations: obs, presets, trend }));
+    for (const d of days) m.set(d, riverForDate({ date: d, today, observations: obs, presets, trend, outlook, outlookMode }));
     return m;
-  }, [days, today, obs, presets, trend]);
-  const river: RiverForDate = riverBy.get(date) ?? riverForDate({ date, today, observations: obs, presets, trend });
+  }, [days, today, obs, presets, trend, outlook, outlookMode]);
+  const river: RiverForDate = riverBy.get(date) ?? riverForDate({ date, today, observations: obs, presets, trend, outlook, outlookMode });
   const last = obs[obs.length - 1] ?? null;
   const worstRiver = useMemo(() => (worst ? worstCaseRiver({ date, today, observations: obs, presets, trend }) : null), [worst, date, today, obs, presets, trend]);
 
@@ -275,7 +280,7 @@ function Loaded({ data }: { data: ScenarioData }) {
   const shareText = () => {
     const tone: Tone = activeAnswer?.a.tone ?? 'unknown';
     const who = active ? `${active.saved ? active.name : 'Mi lugar'}: ` : '';
-    return `${EMOJI[tone]} ${who}${TONE_TITLE[tone]} (para el ${dayMonth(date)}).\nEstimación EXPERIMENTAL, no oficial, puede fallar. Seguí a la DMH, la SEN y tu municipalidad.\nMirá el tuyo: ${shareUrl()}`;
+    return `${EMOJI[tone]} ${who}${toneTitleFor(tone, river.ok && river.source === 'perspectiva')} (para el ${dayMonth(date)}).\nEstimación EXPERIMENTAL, no oficial, puede fallar. Seguí a la DMH, la SEN y tu municipalidad.\nMirá el tuyo: ${shareUrl()}`;
   };
   const copyLink = async () => {
     const url = shareUrl();
@@ -343,7 +348,7 @@ function Loaded({ data }: { data: ScenarioData }) {
         <h2 id="paso2"><span className="step-n" aria-hidden="true">2</span> ¿Para qué fecha?</h2>
         <div className="date-row">
           <label htmlFor="fecha">Fecha</label>
-          <input id="fecha" type="date" min={today} max={lastMax} value={date} onChange={(e) => e.target.value && chooseDate(e.target.value < today ? today : e.target.value)} />
+          <input id="fecha" type="date" min={today} max={lastMax} value={date} onChange={(e) => e.target.value && chooseDate(e.target.value < today ? today : e.target.value > lastMax ? lastMax : e.target.value)} />
           <span className="date-long">{longDate(date)}{offset === 0 ? ' (hoy)' : ''}</span>
         </div>
         <div className="actions" role="group" aria-label="Atajos de fecha">
@@ -351,6 +356,9 @@ function Loaded({ data }: { data: ScenarioData }) {
           <button type="button" className="btn btn-secondary" onClick={() => chooseDate(addDays(today, 3))} aria-pressed={offset === 3}>En 3 días</button>
           <button type="button" className="btn btn-secondary" onClick={() => chooseDate(addDays(today, 7))} aria-pressed={offset === 7}>En 1 semana</button>
           <button type="button" className="btn btn-secondary" onClick={() => chooseDate(addDays(today, 14))} aria-pressed={offset === 14}>En 2 semanas</button>
+          {outlook && ['2027-01-31', '2027-02-28', '2027-03-31'].filter((d) => d <= lastMax && d > today).map((d) => (
+            <button key={d} type="button" className="btn btn-secondary" onClick={() => chooseDate(d)} aria-pressed={date === d}>Fin de {dayMonth(d).split(' de ')[1]} (perspectiva)</button>
+          ))}
         </div>
         <div className="timeline">
           <button type="button" className="btn btn-accent play" onClick={togglePlay} aria-pressed={playing}>{playing ? '⏸ Pausa' : '▶ Ver día por día'}</button>
@@ -363,7 +371,7 @@ function Loaded({ data }: { data: ScenarioData }) {
             step={1}
             value={sliderValue}
             onChange={(e) => chooseDate(addDays(today, Number(e.target.value)))}
-            aria-valuetext={beyond ? 'más allá de 2 semanas' : `${longDate(date)}, dentro de ${offset} días`}
+            aria-valuetext={beyond ? 'más allá de 2 semanas (perspectiva)' : `${longDate(date)}, dentro de ${offset} días`}
           />
         </div>
         <div className="day-strip" role="group" aria-label={active ? `Cómo se ve cada día para ${active.name}` : 'Días'}>
@@ -389,12 +397,16 @@ function Loaded({ data }: { data: ScenarioData }) {
           <div className="river-box">
             {river.ok ? (
               <>
-                <p className="river-main">{riverSentence(date, river.level, last, today)}</p>
+                <p className="river-main">{river.sentence ?? riverSentence(date, river.level, last, today)}</p>
+                {river.source === 'perspectiva' && <p className="msg msg-warn" role="note"><strong>Perspectiva, muy incierta.</strong> {OUTLOOK_NOTICE}</p>}
                 {refText && <p>{refText}</p>}
                 <p className="muted">Dato: {river.sourceText}.</p>
                 {river.cautions.map((c) => <p key={c} className="msg msg-warn">{c}</p>)}
                 {river.assumption && <p className="msg msg-info">{river.assumption}</p>}
-                {river.daysAhead > 7 && <p className="muted">Cuanto más lejos la fecha, menos confiable es la estimación.</p>}
+                {river.source === 'perspectiva' && (
+                  <label className="worst-toggle"><input type="checkbox" checked={pess} onChange={(e) => setPess(e.target.checked)} /> Ver el caso pesimista razonable (el nivel que se superaría solo 1 de cada 10 veces)</label>
+                )}
+                {river.daysAhead > 7 && river.source !== 'perspectiva' && <p className="muted">Cuanto más lejos la fecha, menos confiable es la estimación.</p>}
               </>
             ) : (
               <>
@@ -414,7 +426,7 @@ function Loaded({ data }: { data: ScenarioData }) {
                 <ToneIcon tone={tone} />
                 <div className="answer-body">
                   <p className="answer-place" id={`ans-${e.id}`}>{e.name}{e.saved ? '' : ' (sin guardar)'}</p>
-                  <p className="answer-title">{loading ? 'Calculando…' : a.tone === 'unknown' && a.why === 'outside' ? 'Fuera del área que podemos calcular' : TONE_TITLE[tone]}</p>
+                  <p className="answer-title">{loading ? 'Calculando…' : a.tone === 'unknown' && a.why === 'outside' ? 'Fuera del área que podemos calcular' : toneTitleFor(tone, river.ok && river.source === 'perspectiva')}</p>
                   {!loading && a.tone === 'unknown' && <p>{a.detail}</p>}
                   {!loading && a.tone !== 'unknown' && (
                     <>
@@ -436,7 +448,7 @@ function Loaded({ data }: { data: ScenarioData }) {
           })}
         </div>
         {active && <SarEvidence name={active.name} lat={active.lat} lon={active.lon} />}
-        <div className="worst">
+        {!beyond && <div className="worst">
           <label className="worst-toggle">
             <input type="checkbox" checked={worst} onChange={(e) => setWorst(e.target.checked)} /> ¿Y si sigue subiendo al ritmo de la última semana?
           </label>
@@ -458,7 +470,7 @@ function Loaded({ data }: { data: ScenarioData }) {
               <p className="muted">La respuesta de arriba no usa este escenario.</p>
             </div>
           )}
-        </div>
+        </div>}
         <p className="msg msg-info" role="note">
           <IconCloudRain className="note-icon" /> {NOT_ONLY_RIVER}{' '}
           <Link href={rain} prefetch={false}>Ver el pronóstico de lluvia de este punto</Link>.

@@ -1,0 +1,275 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/reconstructed-series",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "station_id",
+  "kind",
+  "unit",
+  "generated_at",
+  "qualities",
+  "annual_extremes_check",
+  "press_check",
+  "period",
+  "coverage",
+  "method",
+  "observations",
+  "limitations",
+  "attribution"
+ ],
+ "properties": {
+  "station_id": {
+   "type": "string"
+  },
+  "kind": {
+   "const": "reconstruido"
+  },
+  "unit": {
+   "const": "m"
+  },
+  "generated_at": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "qualities": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "annual_extremes_check": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "years",
+    "mean_error_m",
+    "mae_m",
+    "note"
+   ],
+   "properties": {
+    "years": {
+     "type": "integer"
+    },
+    "mean_error_m": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "mae_m": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "press_check": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "n",
+    "mean_error_m",
+    "mae_m",
+    "max_abs_error_m",
+    "note"
+   ],
+   "properties": {
+    "n": {
+     "type": "integer"
+    },
+    "mean_error_m": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "mae_m": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "max_abs_error_m": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "period": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "start",
+    "end"
+   ],
+   "properties": {
+    "start": {
+     "type": "string",
+     "format": "date"
+    },
+    "end": {
+     "type": "string",
+     "format": "date"
+    }
+   }
+  },
+  "coverage": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "days_with_value",
+    "days_in_period",
+    "by_quality"
+   ],
+   "properties": {
+    "days_with_value": {
+     "type": "integer"
+    },
+    "days_in_period": {
+     "type": "integer"
+    },
+    "by_quality": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "method": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "proxy_station",
+    "lag_days",
+    "slope",
+    "epoch_split",
+    "offset_new_m",
+    "offset_new_drift_m_per_year",
+    "offset_old_m",
+    "sigma_new_m",
+    "sigma_old_m",
+    "sigma_pre1980_m",
+    "overlap_days",
+    "overlap_pearson_r",
+    "max_interp_gap_days",
+    "offsets_implied_by_annual_extremes"
+   ],
+   "properties": {
+    "proxy_station": {
+     "type": "string"
+    },
+    "lag_days": {
+     "type": "integer"
+    },
+    "slope": {
+     "type": "number"
+    },
+    "epoch_split": {
+     "type": "string",
+     "format": "date"
+    },
+    "offset_new_m": {
+     "type": "number"
+    },
+    "offset_new_drift_m_per_year": {
+     "type": "number"
+    },
+    "offset_old_m": {
+     "type": "number"
+    },
+    "sigma_new_m": {
+     "type": "number"
+    },
+    "sigma_old_m": {
+     "type": "number"
+    },
+    "sigma_pre1980_m": {
+     "type": "number"
+    },
+    "overlap_days": {
+     "type": "integer"
+    },
+    "overlap_pearson_r": {
+     "type": "number"
+    },
+    "max_interp_gap_days": {
+     "type": "integer"
+    },
+    "offsets_implied_by_annual_extremes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "year",
+       "offset_from_max_m",
+       "offset_from_min_m"
+      ],
+      "properties": {
+       "year": {
+        "type": "integer"
+       },
+       "offset_from_max_m": {
+        "type": "number"
+       },
+       "offset_from_min_m": {
+        "type": "number"
+       }
+      }
+     }
+    }
+   }
+  },
+  "observations": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "prefixItems": [
+     {
+      "type": "string",
+      "format": "date"
+     },
+     {
+      "type": "number"
+     },
+     {
+      "enum": [
+       "d",
+       "p",
+       "r",
+       "i"
+      ]
+     },
+     {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    ],
+    "items": false,
+    "minItems": 4
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "attribution": {
+   "type": "string"
+  }
+ }
+}

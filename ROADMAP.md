@@ -18,11 +18,12 @@ convencionales), CI en cada push. Pendiente de cierre formal: probar `docker com
 - ✅ Pronóstico operativo experimental con salvaguardas (S10); hoy solo Fuerte Olimpo.
 - ✅ Escenarios de screening topográfico animados (S11) y vista ciudadana "¿Me llega el agua?" (S13).
 - ✅ Aviso diario por Telegram.
-- 🟡 S14 Fuentes complementarias: GloFAS (caudal desde 1984 y pronóstico a 210 días), niveles aguas
-  arriba (ANA Brasil, INA Argentina), registros periodísticos con cita.
-- 🟡 S15 Detección de agua con radar Sentinel-1.
-- ⬜ S16 Perspectiva estacional hasta marzo 2027, con reentrenamiento diario.
-- 🟡 S17 Arreglos menores (contraste de botones, 404 de precarga, CHIRPS `rnl`/`sat`, pausa de Supabase).
+- 🟡 S14 Fuentes complementarias (implementado, pendiente de validar): GloFAS (caudal 1997–hoy y pronóstico a ~200 días, 10 puntos), niveles
+  aguas arriba (ANA Brasil, INA Argentina; INA Puerto Pilcomayo desde 1910 correlaciona 0,996 con Asunción), 61 registros periodísticos con cita.
+- ✅ S15 Detección de agua con radar Sentinel-1 (observada, con validación parcial: no se confirmó la relación área–nivel).
+- ✅ S16 Perspectiva estacional de Asunción (mínimo marzo 2027, publicada hasta ~200 días), con reentrenamiento diario.
+- ⬜ S20 Lluvia por zona y anegamiento pluvial; lluvia de la cuenca alta en la perspectiva; selector de ubicación unificado.
+- ✅ S17 Arreglos menores (contraste de botones, 404 de precarga, CHIRPS `rnl`/`sat`, pausa de Supabase).
 
 Todo pronóstico o perspectiva se publica como **experimental, no oficial, solo de referencia**, con su
 validación a la vista; el modelo se reentrena cada día con los datos nuevos.

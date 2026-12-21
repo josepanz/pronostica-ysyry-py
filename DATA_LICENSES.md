@@ -156,3 +156,44 @@ Si detectás que una atribución o licencia de esta lista es incorrecta, abrí u
 | Licencia | Sentinel-1 RTC: `CC-BY-4.0` según el campo `license` de la colección STAC (leído 2026-12-20); datos Copernicus Sentinel de acceso libre y gratuito. Términos de Planetary Computer: https://planetarycomputer.microsoft.com/terms (página con JavaScript, no leída automáticamente: pendiente de revisión manual). JRC GSW: el STAC lo declara `proprietary`; el JRC lo ofrece de acceso libre con cita obligatoria (no se verificó su página de política de datos). |
 | Atribución | «Contains modified Copernicus Sentinel data 2015–2026 processed by ESA»; Sentinel-1 RTC by Catalyst, distributed by Microsoft Planetary Computer. Pekel, J.-F., Cottam, A., Gorelick, N. & Belward, A. S. (2016), High-resolution mapping of global surface water and its long-term changes, *Nature* 540, 418–422, https://doi.org/10.1038/nature20584. |
 | Restricciones | Producto derivado automático («observado por satélite (radar), estimación automática, puede fallar»): subestima el agua entre edificios y bajo vegetación y puede confundir superficies lisas con agua. Planetary Computer pide cuenta para algunos usos de tokens SAS; la firma anónima funcionó al 2026-12-20, sujeta a límites de tasa del servicio. |
+### 10. GloFAS v4 vía Open-Meteo Flood API — Caudal modelado (S14)
+
+| Campo | Valor |
+|---|---|
+| Organismo | Copernicus Emergency Management Service (GloFAS v4, JRC/ECMWF), servido por Open-Meteo |
+| URL | https://open-meteo.com/en/docs/flood-api |
+| Uso en el proyecto | Caudal diario modelado (m³/s) en 10 puntos del río Paraguay: reanálisis `consolidated_v4`, archivo operativo `forecast_v4` y cuantiles del ensamble de 50 miembros a 210 días (`glofas/*.json`, `ingest glofas`, diario). Siempre rotulado «modelado». |
+| Licencia | Datos bajo CC BY 4.0 (https://open-meteo.com/en/terms). |
+| Atribución | Datos GloFAS v4 (Copernicus Emergency Management Service, JRC/ECMWF) servidos por Open-Meteo.com (CC BY 4.0) — https://open-meteo.com/ — Uso no comercial. |
+| Restricciones | API gratuita solo para uso no comercial (menos de 10 000 llamadas/día, 5 000/hora y 600/minuto). Caudal modelado en celdas de ~5 km, no observado. |
+
+### 11. ANA Brasil — Niveles del río Paraguay (Ladário, Porto Murtinho)
+
+| Campo | Valor |
+|---|---|
+| Organismo | Agência Nacional de Águas e Saneamento Básico (ANA), Brasil — SGB-CPRM |
+| URL | https://telemetriaws1.ana.gov.br/ServiceANA.asmx (términos: https://www.gov.br/ana/pt-br/acesso-a-informacao/dados-abertos) |
+| Uso en el proyecto | Niveles diarios (cm → m) de Ladário (desde 1900) y Porto Murtinho (desde 1939) (`upstream/ana-*.json`, `ingest ana`, diario). Lo reciente, sin consistir, se marca como tal. |
+| Licencia | Sin licencia explícita para estos datos; el sitio de la ANA declara su contenido bajo CC BY-ND 3.0 y una política de datos abiertos — **pendiente de verificación** |
+| Atribución | Agência Nacional de Águas e Saneamento Básico (ANA), Brasil — Rede Hidrometeorológica Nacional / Telemetria (SGB-CPRM) |
+| Restricciones | Cero de escala local: no comparable con la DMH. Se publican los valores diarios de la ANA sin modificarlos (salvo la media diaria de la telemetría de 15 min); la cláusula «sin derivaciones» no se ha aclarado con la ANA. |
+
+### 12. INA Argentina — Alturas del río Paraguay (Puerto Pilcomayo, Puerto Formosa)
+
+| Campo | Valor |
+|---|---|
+| Organismo | Instituto Nacional del Agua (INA), Argentina — Sistema de Alerta Hidrológico (escalas de la Prefectura Naval Argentina) |
+| URL | https://alerta.ina.gob.ar/a5/secciones (API: https://alerta.ina.gob.ar/a5/obs/puntual/observaciones; documentación: https://www.argentina.gob.ar/ina/recursos/aplicacionweb-datos-hidrologicos) |
+| Uso en el proyecto | Altura diaria (m) de Puerto Pilcomayo (desde 1910) y Puerto Formosa (desde 2006) (`upstream/ina-*.json`, `ingest ina`, diario). |
+| Licencia | desconocida — pendiente de verificación (API pública documentada, sin licencia ni términos declarados) |
+| Atribución | Instituto Nacional del Agua (INA), Argentina — Sistema de Alerta Hidrológico |
+| Restricciones | Cero de escala local: no comparable con la DMH. Si el INA lo solicita, se retira. |
+
+### 13. Registros periodísticos del nivel del río (2026)
+
+| Campo | Valor |
+|---|---|
+| Organismo | Medios paraguayos (ABC Color, Hoy, La Nación, RDN, Revista Plus y otros) |
+| Uso en el proyecto | Cifras de nivel citadas en notas de 2026, con oración citada, URL, medio y fecha de publicación (`press/*.json`, curado en `pipelines/curated/press_levels.yml`). Serie aparte, calidad `press`. |
+| Licencia | Citas breves con fuente y enlace; el texto de las notas es de cada medio y no se redistribuye completo. |
+| Restricciones | Segunda mano, muestreo irregular; nunca reemplaza observaciones DMH. Ver [docs/data-sources/press.md](docs/data-sources/press.md). |

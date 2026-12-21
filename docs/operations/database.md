@@ -153,3 +153,28 @@ Tamaño actual: ~25 mil observaciones (muy por debajo de 500 MB).
 curl "https://ibhbmoyoxkiepzmtvqwz.supabase.co/rest/v1/station_latest?select=*" \
   -H "apikey: sb_publishable_U_wIAEqJVoLvxueI-GVX0g_MaILOGe5"
 ```
+
+## Pausa por inactividad del plan Free (verificado 2026-12-20)
+
+**Regla oficial** (fuente: <https://supabase.com/kb/faqs/platform/free-project-pausing>, «Do Supabase projects pause when they're inactive?», última actualización de la página: 2026-10-27; consultada el 2026-12-20):
+
+- «If a Free project gets too little database activity over a week, Supabase pauses it.»
+- «Opening the project in the dashboard or sending real requests from your app both count as activity.»
+- «A few requests a day is usually enough to keep a project running, though that isn't a guarantee.»
+- Avisan por correo «about a week before a pause, and another once it happens»; un proyecto pausado conserva datos y configuración.
+- La página de precios (<https://supabase.com/pricing>, consultada el 2026-12-20) lo resume: «Free projects are paused after 1 week of inactivity.» Los planes de pago no se pausan.
+
+**¿El `db sync` diario lo mantiene activo?** Es probable, pero no está garantizado por la documentación:
+
+- `.github/workflows/ingest.yml` corre todos los días (cron `0 11 * * *`) y, si existe el secreto `SUPABASE_DB_URL`,
+  ejecuta `db sync`: abre una conexión por el Session pooler y hace upserts en una transacción. Eso es actividad
+  de base de datos diaria, mucho más que «unas pocas solicitudes por día».
+- Lo que la documentación **no** dice es si las conexiones directas/por pooler de Postgres cuentan igual que las
+  solicitudes de la API o la apertura del dashboard (solo enumera estas dos). Y aclara que «no es una garantía».
+- Casos en los que **no** habría actividad: el secreto no está cargado (el paso se omite con un aviso), o una
+  falla previa del workflow impide llegar al paso. Si el workflow falla una semana seguida, el proyecto puede pausarse.
+- Si el proyecto llegara a pausarse: se restaura desde el dashboard (los datos se conservan) y el `db sync` lo
+  reconstruye desde `data/published/v1`; la web estática no depende de la base.
+- Recomendación (no implementada): confirmar en el dashboard que el proyecto sigue «Active» tras una semana con el
+  `db sync` diario, y, si se quiere una segunda señal independiente, agregar al workflow una lectura por la API REST
+  (`GET /rest/v1/station_latest?limit=1`, que sí encaja en «sending real requests from your app»).

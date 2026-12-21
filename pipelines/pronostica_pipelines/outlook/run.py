@@ -1,0 +1,348 @@
+"""`forecast outlook`: reconstruye la serie, hace el backtest, reentrena con TODOS los datos de hoy y publica la
+perspectiva hasta el 31-03-2027, más el historial de corridas verificado contra lo observado."""
+
+from __future__ import annotations
+
+import math
+import os  # noqa: E402
+from datetime import UTC, date, datetime, timedelta
+
+import numpy as np
+import yaml
+
+from .. import __version__
+from ..io import iso, read_json, write_validated
+from ..paths import CURATED_DIR, Paths
+from . import backtest as bt
+from .data import build_data
+from .models import (
+    GRID_H,
+    MODEL_LABELS,
+    MODELS,
+    SEASON_MONTHS,
+    Data,
+    analog_detail,
+    features,
+    predict_models,
+)  # fmt: skip
+from .reconstruct import STATION_ID, Reconstruction, build
+
+MIN_END = date.fromisoformat(os.environ.get("OUTLOOK_MIN_END", "2027-03-31"))  # horizonte MÍNIMO (piso, no tope)
+MAX_HORIZON = int(os.environ.get("OUTLOOK_MAX_DAYS", "200"))  # alcance del ensamble GloFAS (≈ julio 2027)
+LONG_RANGE_FROM_DAYS = 110  # más allá de esto la evaluación tiene menos orígenes independientes: más incierto
+KEY_DATES = (date(2027, 1, 31), date(2027, 2, 28), date(2027, 3, 31), date(2027, 4, 30), date(2027, 5, 31), date(2027, 6, 30))
+ANALOG_KEYS = 3
+MAX_AGE_DAYS = 3
+HISTORY_H = tuple(range(7, 206, 7))
+REPORT_H = (7, 14, 30, 60, 90, 100, 130, 150, 175, 200)
+DISCLAIMER = (
+    "Experimental, no oficial, solo de referencia, puede fallar. El modelo se reentrena cada día con los datos "
+    "nuevos y va mejorando. Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones "
+    "de las autoridades."
+)
+LIMITATIONS = [
+    "No hay habilidad de pronóstico de lluvia a 3 meses: lo que aporta el modelo es el estado actual del río y de la cuenca (nivel, tendencia, caudal modelado) y cómo evolucionaron años parecidos; no sabe cuánto va a llover.",
+    "El historial (1910–2020) es una reconstrucción a partir de Puerto Pilcomayo (INA) con un offset que cambió ≈ 0,18 m entre épocas; los niveles de años distintos no son exactamente comparables.",
+    "Las bandas p10–p90 se calibran con el backtest de 1945–2026; si el régimen cambia (cauce, cero de escala, clima), pueden quedar cortas: la cobertura real figura en la evaluación.",
+    "El nivel actual está en el borde superior de lo visto en el entrenamiento reciente: los modelos lineales pueden subestimar o sobrestimar en extremos nunca vistos.",
+    "No es profundidad de agua en ningún barrio ni una alerta oficial.",
+]
+SOURCES = [
+    "Serie reconstruida de Asunción (DMH + Puerto Pilcomayo INA + prensa verificada)",
+    "Niveles aguas arriba: ANA Brasil (Ladário, Porto Murtinho)", "Caudal modelado GloFAS v4 (Open-Meteo)",
+]
+
+
+def _r(x, nd=3):
+    return None if x is None or not math.isfinite(x) else round(float(x), nd)
+
+
+def _metrics_rows(summary: dict, grid_h: tuple[int, ...]) -> list[dict]:
+    rows = []
+    for (sname, pname, h), models in sorted(summary.items()):
+        if sname not in ("nov_ene", "dic") or h not in grid_h:
+            continue
+        for m, v in models.items():
+            rows.append({
+                "subset": sname, "period": pname, "horizon_days": h, "model": m, "n": v["n"], "mae_m": _r(v["mae"]),
+                "pinball_m": _r(v["pinball"]), "coverage": _r(v["coverage"]), "width_m": _r(v["width"]),
+                "pinball_cal_m": _r(v["pinball_cal"]), "coverage_cal": _r(v["coverage_cal"]), "width_cal_m": _r(v["width_cal"]),
+            })  # fmt: skip
+    return rows
+
+
+def _glofas_oracle(d: Data, horizons=(30, 60, 90)) -> list[dict]:
+    """¿Aporta el cambio FUTURO de caudal GloFAS (reanálisis, 'bola de cristal') al nivel de Asunción? Validación cruzada por años."""
+    from sklearn.linear_model import Ridge
+    from sklearn.preprocessing import StandardScaler
+
+    from .models import FEATS, features, target_change
+
+    if d.lq is None or not np.isfinite(d.lq).any():
+        return []
+    year, month = d.year(), d.month()
+    out = []
+    for h in horizons:
+        o = np.arange(100, d.n - h)
+        o = o[np.isin(month[o], SEASON_MONTHS) & (year[o] >= 1998) & (year[o] <= 2024) & (o % 2 == 0)]
+        y = target_change(d, o, h)
+        f = features(d, o)
+        X0 = np.column_stack([f[k] for k in FEATS["loc"]])
+        gh = d.lq[o + h] - d.lq[o]
+        X1 = np.column_stack([X0, gh])
+        ok = np.isfinite(X1).all(axis=1) & np.isfinite(y)
+        if ok.sum() < 300:
+            continue
+        err = {"sin": [], "con": []}
+        for yy in np.unique(year[o][ok]):
+            te = ok & (year[o] == yy)
+            tr = ok & (np.abs(year[o] - yy) > 1)
+            for nm, X in (("sin", X0), ("con", X1)):
+                sc = StandardScaler().fit(X[tr])
+                p = Ridge(alpha=10).fit(sc.transform(X[tr]), y[tr]).predict(sc.transform(X[te]))
+                err[nm] += list(np.abs(y[te] - p))
+        out.append({"horizon_days": h, "n": int(ok.sum()), "mae_without_m": _r(np.mean(err["sin"])), "mae_with_future_glofas_m": _r(np.mean(err["con"]))})
+    return out
+
+
+def _glofas_signal(paths: Paths, origin: date) -> dict | None:
+    doc = read_json(paths.published / "glofas" / "asuncion.forecast.json")
+    if not doc:
+        return None
+    rows = doc["rows"]
+    cols = doc["columns"]
+    ip50, ip10, ip90 = cols.index("p50"), cols.index("p10"), cols.index("p90")
+    base = next((r for r in rows if r[0] >= origin.isoformat()), None)
+    if not base or not base[ip50]:
+        return None
+    pts = []
+    for dt in (*KEY_DATES,):
+        r = next((x for x in rows if x[0] == dt.isoformat()), None)
+        if r and r[ip50]:
+            pts.append({"date": dt.isoformat(), "ratio_p10": _r(r[ip10] / base[ip50]), "ratio_p50": _r(r[ip50] / base[ip50]), "ratio_p90": _r(r[ip90] / base[ip50])})
+    return {
+        "reference_date": base[0], "reference_discharge_m3s": _r(base[ip50], 1), "fetched_at": doc["fetched_at"], "points": pts,
+        "note": "Cambio relativo del caudal GloFAS (ensamble de 50 miembros) respecto de hoy. NO entra en las bandas: con el cambio futuro del reanálisis como 'bola de cristal' no mejora el nivel de Asunción (ver `glofas_oracle` en la evaluación) y no hay archivo de pronósticos pasados para validarlo. El caudal de HOY sí es un rasgo del modelo `ridge_glofas`.",  # noqa: E501
+    }  # fmt: skip
+
+
+def _official_projections(origin: date) -> list[dict]:
+    out = []
+    presets = yaml.safe_load((CURATED_DIR / "level_presets.yml").read_text("utf-8"))["presets"]
+    for p in presets:
+        if p.get("kind") == "projection" and p.get("target_date"):
+            td = date.fromisoformat(p["target_date"])
+            if td >= origin:
+                out.append({"date": p["target_date"], "level_m": p["level_m"], "label": p["label"], "issued_on": p.get("issued_on"), "source": p["source"], "source_url": p.get("source_url")})
+    return out
+
+
+def _interp_path(hs: list[int], qs: np.ndarray, hmax: int) -> np.ndarray:
+    full = np.arange(0, hmax + 1)
+    out = np.column_stack([np.interp(full, hs, qs[:, k]) for k in range(3)])
+    k = 15  # suaviza los empalmes entre modelos de distintos horizontes (media móvil centrada, extremos replicados)
+    pad = np.pad(out, ((k // 2, k // 2), (0, 0)), mode="edge")
+    sm = np.column_stack([np.convolve(pad[:, j], np.ones(k) / k, mode="valid") for j in range(3)])
+    sm[0] = out[0]
+    return np.sort(sm, axis=1)
+
+
+def load_history(paths: Paths) -> dict:
+    return read_json(paths.published / "outlook" / f"{STATION_ID}.history.json") or {"runs": []}
+
+
+def verify(runs: list[dict], rec: Reconstruction) -> dict:
+    """Compara cada pronóstico archivado con lo OBSERVADO por la DMH (calidad `d`) cuando llega el día objetivo."""
+    by_h: dict[int, list[tuple[float, bool, float]]] = {}
+    for run in runs:
+        o = date.fromisoformat(run["origin_date"])
+        for h, q10, q50, q90 in run["points"]:
+            t = o + timedelta(days=h)
+            i = (t - rec.first).days
+            if 0 <= i < len(rec.value) and str(rec.qual[i]) == "d" and math.isfinite(rec.value[i]):
+                y = float(rec.value[i])
+                by_h.setdefault(h, []).append((y - q50, q10 <= y <= q90, y))
+    rows = []
+    for h in sorted(by_h):
+        e = np.array([a for a, _, _ in by_h[h]])
+        rows.append({"horizon_days": h, "n": len(e), "mae_m": _r(np.mean(np.abs(e))), "bias_m": _r(np.mean(e)), "coverage": _r(np.mean([c for _, c, _ in by_h[h]]))})
+    return {"by_horizon": rows, "verified_points": int(sum(len(v) for v in by_h.values()))}
+
+
+def run_outlook(paths: Paths, now: datetime | None = None, grid_h: tuple[int, ...] = GRID_H) -> dict:
+    now = now or datetime.now(UTC)
+    out_dir = paths.published / "outlook"
+    rec = build(paths, now)
+    if rec is None:
+        return {"status": "skipped", "reason": "sin series de entrada (DMH/INA)"}
+    write_validated(out_dir / f"{STATION_ID}.reconstructed.json", "reconstructed-series", rec.to_artifact(now), compact=True)
+    d = build_data(paths, rec)
+    fin = np.nonzero(np.isfinite(d.x))[0]
+    origin = int(fin[-1])
+    origin_date = d.first + timedelta(days=origin)
+    month = origin_date.month
+    age = (now.date() - origin_date).days
+
+    # ---- backtest y selección ----
+    res = bt.run_backtest(d, grid_h)
+    summary = bt.summarize(res, d, grid_h)
+    sel = bt.select(summary, grid_h)
+    margins = {k: bt.conformal_margin(v, d) for k, v in res.items()}
+    evaluation = {
+        "station_id": STATION_ID, "generated_at": iso(now), "model_version": __version__,
+        "protocol": {
+            "origins": "octubre–marzo, cada 3 días", "horizons_days": list(grid_h), "block_years": bt.BLOCK_YEARS,
+            "first_test_year": bt.FIRST_TEST_YEAR, "season_months": list(SEASON_MONTHS), "periods": {k: list(v) for k, v in bt.PERIODS.items()},
+            "metrics": "mae_m = error absoluto medio de la mediana; pinball_m = pérdida pinball media sobre p10/p50/p90 (≈ CRPS aproximado); coverage = fracción de observaciones dentro de p10–p90 (objetivo 0,80); *_cal = con el margen de calibración CQR.",  # noqa: E501
+            "selection_rule": "Por horizonte: la mejor línea base, salvo que un candidato la supere ≥ 2 % en `seleccion` (2010–2017) y no la empeore en `confirmacion` (2018–2026), con orígenes de nov–ene comunes a todos los modelos.",  # noqa: E501
+            "calibration": f"Margen CQR por (modelo, horizonte): cuantil 80 % de max(p10 − y, y − p90) en orígenes nov–ene desde {bt.CAL_FROM_YEAR}. En `confirmacion` el margen sale solo de orígenes ≤ 2017 (holdout honesto).",  # noqa: E501
+        },
+        "models": {m: MODEL_LABELS[m] for m in MODELS},
+        "selected": [{"horizon_days": h, **v} for h, v in sorted(sel.items())],
+        "metrics": _metrics_rows(summary, grid_h),
+        "margins": [{"model": m, "horizon_days": h, "margin_m": _r(v)} for (m, h), v in sorted(margins.items()) if v is not None],
+        "glofas_oracle": _glofas_oracle(d),
+        "limitations": LIMITATIONS,
+    }  # fmt: skip
+    write_validated(out_dir / f"{STATION_ID}.evaluation.json", "outlook-evaluation", evaluation)
+
+    # ---- pronóstico de hoy (reentrenado con todos los datos) ----
+    hist = load_history(paths)
+    dmh_days = int((rec.qual == "d").sum())
+    n_days = int(np.isfinite(rec.value).sum())
+    base = {
+        "station_id": STATION_ID, "generated_at": iso(now), "model_version": __version__, "minimum_end": MIN_END.isoformat(), "long_range_from_days": LONG_RANGE_FROM_DAYS,
+        "disclaimer": DISCLAIMER, "limitations": LIMITATIONS, "sources": SOURCES, "unit": "m",
+        "training": {"days_with_data": n_days, "days_dmh_observed": dmh_days, "period_start": rec.meta["period"]["start"], "period_end": rec.meta["period"]["end"], "runs_to_date": len(hist["runs"]) + 1},  # noqa: E501
+    }  # fmt: skip
+    reasons = []
+    if month not in SEASON_MONTHS:
+        reasons.append("El origen está fuera de la temporada evaluada (octubre–marzo): no hay backtest que respalde la perspectiva.")
+    if age > MAX_AGE_DAYS:
+        reasons.append(f"La última observación tiene {age} días de antigüedad (máximo {MAX_AGE_DAYS}).")
+    if not sel:
+        reasons.append("El backtest no produjo horizontes evaluables.")
+    if reasons:
+        doc = {**base, "status": "withheld", "withheld_reasons": reasons, "origin": {"date": origin_date.isoformat(), "level_m": _r(d.x[origin], 2)}}
+        write_validated(out_dir / f"{STATION_ID}.json", "outlook", doc)
+        return doc
+
+    hmax = min(max(grid_h), MAX_HORIZON)
+    grid = [h for h in grid_h if h <= hmax]
+    if hmax not in grid:
+        grid.append(hmax)
+    train_all = np.arange(100, d.n)
+    train_all = train_all[(train_all % 2 == 0) & np.isfinite(d.x[train_all])]
+    # ¿el estado de hoy está fuera de lo visto en esta época? (nivel o tendencia de 30 días > p99 de la ventana estacional)
+    doy_all = d.doy()
+    wo = np.arange(100, origin - 120)
+    wo = wo[(np.minimum(np.abs(doy_all[wo] - doy_all[origin]), 365 - np.abs(doy_all[wo] - doy_all[origin])) <= 45) & np.isfinite(d.x[wo])]
+    f_now = features(d, np.array([origin]))
+    f_win = features(d, wo)
+    out_range = []
+    for k, label in (("lvl", "el nivel"), ("d30", "la subida de los últimos 30 días")):
+        v = f_win[k][np.isfinite(f_win[k])]
+        if np.isfinite(f_now[k][0]) and f_now[k][0] > np.percentile(v, 99):
+            out_range.append(f"{label} de hoy ({_r(f_now[k][0], 2)} m) supera el percentil 99 de esta época del año en 1910–{origin_date.year - 1} ({_r(np.percentile(v, 99), 2)} m)")  # noqa: E501
+    extrapolation = bool(out_range)
+    q_grid = [np.full(3, d.x[origin])]
+    model_at: list[str] = ["-"]
+    for h in grid:
+        near = min(sel, key=lambda k: abs(k - h))
+        name = sel[near]["model"]
+        tr = train_all[train_all + h < d.n]
+        pr = predict_models(d, tr, np.array([origin]), h, month, (name,))[name][0]
+        if not np.isfinite(pr).all():  # p. ej. sin GloFAS hoy: caer a la mejor línea base del horizonte cercano
+            name = sel[near]["best_baseline"]
+            pr = predict_models(d, tr, np.array([origin]), h, month, (name,))[name][0]
+        delta = margins.get((name, near))
+        if delta is not None:
+            pr = pr + np.array([-delta, 0.0, delta])
+        if extrapolation and name != "analog":  # fuera de rango: la banda abarca también a los años análogos (más conservador)
+            pa = predict_models(d, tr, np.array([origin]), h, month, ("analog",))["analog"][0]
+            if np.isfinite(pa).all():
+                da = margins.get(("analog", near))
+                pa = pa + (np.array([-da, 0.0, da]) if da is not None else 0.0)
+                pr = np.array([min(pr[0], pa[0]), pr[1], max(pr[2], pa[2])])
+        q_grid.append(pr)
+        model_at.append(name)
+    hs = [0, *grid]
+    path = _interp_path(hs, np.array(q_grid), hmax)
+    model_of = [model_at[int(np.argmin([abs(g - h) for g in hs[1:]])) + 1] if h > 0 else "-" for h in range(hmax + 1)]
+    rows = []
+    for h in range(hmax + 1):
+        rows.append([(origin_date + timedelta(days=h)).isoformat(), h, _r(path[h, 0], 2), _r(path[h, 1], 2), _r(path[h, 2], 2)])
+
+    key = []
+    detail_h = []
+    for kd in KEY_DATES:
+        h = (kd - origin_date).days
+        if h < 1 or h > hmax:
+            continue
+        detail_h.append(h)
+        cmp_ = {}
+        tr = train_all[train_all + h < d.n]
+        allp = predict_models(d, tr, np.array([origin]), h, month, MODELS)
+        for m, v in allp.items():
+            if np.isfinite(v).all():
+                cmp_[m] = [_r(x, 2) for x in v[0]]
+        key.append({
+            "date": kd.isoformat(), "horizon_days": h, "model": model_of[h], "p10": rows[h][2], "p50": rows[h][3], "p90": rows[h][4],
+            "models_raw": [{"model": m, "p10": v[0], "p50": v[1], "p90": v[2]} for m, v in sorted(cmp_.items())],
+        })  # fmt: skip
+    analogs = analog_detail(d, origin, tuple(detail_h[:ANALOG_KEYS])) if detail_h else []
+    skill = []
+    for h in REPORT_H:
+        s = summary.get(("nov_ene", "larga", h))
+        c = summary.get(("nov_ene", "confirmacion", h))
+        if not s or h not in sel:
+            continue
+        mname = sel[h]["model"]
+        ref = c if (c and mname in c) else s
+        sk = {"horizon_days": h, "model": mname, "best_baseline": sel[h]["best_baseline"], "reason": sel[h]["reason"]}
+        for tag, tbl in (("historic", s), ("recent", c)):
+            if tbl and mname in tbl:
+                sk[f"{tag}_mae_m"] = _r(tbl[mname]["mae"], 2)
+                sk[f"{tag}_persistence_mae_m"] = _r(tbl["persist"]["mae"], 2)
+                sk[f"{tag}_climatology_mae_m"] = _r(tbl["clim"]["mae"], 2)
+                sk[f"{tag}_coverage_cal"] = _r(tbl[mname]["coverage_cal"], 2)
+        del ref
+        skill.append(sk)
+
+    doc = {
+        **base, "target_end": (origin_date + timedelta(days=hmax)).isoformat(), "status": "published",
+        "origin": {"date": origin_date.isoformat(), "level_m": _r(d.x[origin], 2), "quality": str(rec.qual[origin])},
+        "horizon_days": hmax, "columns": ["date", "horizon_days", "p10", "p50", "p90"], "rows": rows,
+        "model_by_horizon": [{"horizon_days": h, "model": sel[min(sel, key=lambda k: abs(k - h))]["model"]} for h in grid],
+        "key_dates": key, "analogs": analogs, "official_projections": _official_projections(origin_date),
+        "glofas_signal": _glofas_signal(paths, origin_date), "skill": skill,
+        "extrapolation": {"flag": extrapolation, "reasons": out_range, "note": "Si es verdadero, el estado actual está fuera de lo visto en esta época del año: la banda p10–p90 se ensancha con la de los años análogos y la incertidumbre real es mayor que la del backtest." if extrapolation else "El estado actual está dentro del rango visto en esta época del año."},  # noqa: E501
+        "band": "p10–p90 calibrada con margen CQR del backtest (ver evaluación); la línea es la mediana p50.",
+    }  # fmt: skip
+
+    # ---- historial y verificación ----
+    pts = []
+    for h in sorted({*HISTORY_H, *detail_h}):
+        if h <= hmax:
+            pts.append([h, rows[h][2], rows[h][3], rows[h][4]])
+    run_rec = {"origin_date": origin_date.isoformat(), "run_at": iso(now), "origin_level_m": _r(d.x[origin], 2), "days_with_data": n_days, "days_dmh_observed": dmh_days, "points": pts}  # noqa: E501
+    runs = [r for r in hist["runs"] if r["origin_date"] != run_rec["origin_date"]] + [run_rec]
+    runs.sort(key=lambda r: r["origin_date"])
+    ver = verify(runs, rec)
+    r7 = next((x for x in ver["by_horizon"] if x["horizon_days"] == 7), None)
+    bt7 = next((x for x in skill if x["horizon_days"] == 7), None)
+    doc["history"] = {
+        "runs": len(runs), "first_origin_date": runs[0]["origin_date"], "verified_points": ver["verified_points"],
+        "mae_7d_m": r7["mae_m"] if r7 else None, "mae_7d_n": r7["n"] if r7 else 0, "backtest_mae_7d_m": (bt7 or {}).get("recent_mae_m") or (bt7 or {}).get("historic_mae_m"),
+    }  # fmt: skip
+    hist_doc = {"station_id": STATION_ID, "generated_at": iso(now), "note": "Una corrida por día (por fecha de origen). Cada pronóstico archivado se compara con lo observado por la DMH cuando llega la fecha objetivo.", "runs": runs, "verification": ver}  # noqa: E501
+    write_validated(out_dir / f"{STATION_ID}.history.json", "outlook-history", hist_doc)
+    write_validated(out_dir / f"{STATION_ID}.json", "outlook", doc)
+    return doc
+
+
+def format_report(doc: dict) -> str:
+    if doc.get("status") != "published":
+        return f"forecast outlook: {doc.get('status')} {doc.get('withheld_reasons') or doc.get('reason')}"
+    ks = "; ".join(f"{k['date']}: {k['p50']} m ({k['p10']}–{k['p90']})" for k in doc["key_dates"])
+    return f"forecast outlook {doc['station_id']}: origen {doc['origin']['date']} {doc['origin']['level_m']} m → {ks}"

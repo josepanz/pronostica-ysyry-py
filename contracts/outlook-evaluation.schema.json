@@ -1,0 +1,271 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/outlook-evaluation",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "station_id",
+  "generated_at",
+  "model_version",
+  "protocol",
+  "models",
+  "selected",
+  "metrics",
+  "margins",
+  "glofas_oracle",
+  "limitations"
+ ],
+ "properties": {
+  "station_id": {
+   "type": "string"
+  },
+  "generated_at": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "model_version": {
+   "type": "string"
+  },
+  "protocol": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "origins",
+    "horizons_days",
+    "block_years",
+    "first_test_year",
+    "season_months",
+    "periods",
+    "metrics",
+    "selection_rule",
+    "calibration"
+   ],
+   "properties": {
+    "origins": {
+     "type": "string"
+    },
+    "horizons_days": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "block_years": {
+     "type": "integer"
+    },
+    "first_test_year": {
+     "type": "integer"
+    },
+    "season_months": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "periods": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     }
+    },
+    "metrics": {
+     "type": "string"
+    },
+    "selection_rule": {
+     "type": "string"
+    },
+    "calibration": {
+     "type": "string"
+    }
+   }
+  },
+  "models": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "selected": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "horizon_days",
+     "model",
+     "best_baseline",
+     "reason"
+    ],
+    "properties": {
+     "horizon_days": {
+      "type": "integer"
+     },
+     "model": {
+      "type": "string"
+     },
+     "best_baseline": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "metrics": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "subset",
+     "period",
+     "horizon_days",
+     "model",
+     "n",
+     "mae_m",
+     "pinball_m",
+     "coverage",
+     "width_m",
+     "pinball_cal_m",
+     "coverage_cal",
+     "width_cal_m"
+    ],
+    "properties": {
+     "subset": {
+      "enum": [
+       "nov_ene",
+       "dic"
+      ]
+     },
+     "period": {
+      "enum": [
+       "larga",
+       "seleccion",
+       "confirmacion"
+      ]
+     },
+     "horizon_days": {
+      "type": "integer"
+     },
+     "model": {
+      "type": "string"
+     },
+     "n": {
+      "type": "integer"
+     },
+     "mae_m": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "pinball_m": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "coverage": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "width_m": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "pinball_cal_m": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "coverage_cal": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "width_cal_m": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "margins": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "model",
+     "horizon_days",
+     "margin_m"
+    ],
+    "properties": {
+     "model": {
+      "type": "string"
+     },
+     "horizon_days": {
+      "type": "integer"
+     },
+     "margin_m": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "glofas_oracle": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "horizon_days",
+     "n",
+     "mae_without_m",
+     "mae_with_future_glofas_m"
+    ],
+    "properties": {
+     "horizon_days": {
+      "type": "integer"
+     },
+     "n": {
+      "type": "integer"
+     },
+     "mae_without_m": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "mae_with_future_glofas_m": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

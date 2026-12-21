@@ -21,6 +21,16 @@ Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/
 | `scenarios/trend-error-{station_id}.json` | `trend-error.schema.json` |
 | `rain/{area_id}.json` (+ `rain/{area_id}.csv`) | `rain-series.schema.json` |
 | `rain/{area_id}.prelim.json` (+ `.prelim.csv`) | `rain-series.schema.json` (mismo contrato; `dataset_version` dice «PRELIMINAR») |
+| `glofas/{point_id}.json` | `glofas-series.schema.json` |
+| `glofas/{point_id}.forecast.json` | `glofas-forecast.schema.json` |
+| `outlook/{station_id}.json` | `outlook.schema.json` |
+| `outlook/{station_id}.evaluation.json` | `outlook-evaluation.schema.json` |
+| `outlook/{station_id}.history.json` | `outlook-history.schema.json` |
+| `outlook/{station_id}.reconstructed.json` | `reconstructed-series.schema.json` |
+| `glofas-fit/{station_id}.json` | `glofas-fit.schema.json` |
+| `upstream/{id}.json` | `upstream-series.schema.json` |
+| `upstream/index.json` | `upstream-index.schema.json` |
+| `press/{station_id}.json` | `press-levels.schema.json` |
 
 Convenciones: fechas `YYYY-MM-DD` (día local de la fuente, `America/Asuncion`), instantes ISO-8601
 UTC con `Z`; unidades explícitas; `null` cuando un dato no se conoce (nunca un valor inventado).
@@ -76,3 +86,9 @@ hay) y `mask` (ruta o `null`). `manifest.json` indexa las máscaras publicadas (
 limitaciones. Máscaras COG `uint8` en la grilla del DEM (EPSG:4326, 1440×1260): 0 sin agua · 1 agua fuera del cauce ·
 2 agua en el cauce permanente · 255 sin dato. Rotular siempre «observado por satélite (radar), estimación automática,
 puede fallar». Agregar la ruta es un cambio compatible de v1.
+S14 (fuentes hidrológicas complementarias; todas son rutas nuevas ⇒ cambio compatible de v1):
+
+- `glofas/{point_id}.json`: caudal diario **modelado** (m³/s) de GloFAS v4 vía Open-Meteo, `kind: "modelado"` siempre. `reanalysis` (`consolidated_v4`) y `operational` (`forecast_v4` archivado) son arreglos de filas `[fecha, caudal]` (los días sin dato se omiten); `grid` es la celda realmente usada (la API ajusta a su grilla de ~5 km) y `selection_note` explica la elección. `glofas/{point_id}.forecast.json`: cuantiles del ensamble de 50 miembros, `columns` fija el orden `[date, control, mean, p10, p25, p50, p75, p90, min, max]`; se reemplaza en cada corrida diaria.
+- `glofas-fit/{station_id}.json`: **evaluación** (no pronóstico) de la relación caudal GloFAS ↔ nivel DMH en el solapamiento: correlaciones, mejor rezago, ajuste isotónico (nudos `discharge_m3s` → `level_m`), error en metros con corte temporal 50/50, desglose por tramo y `verdict` generado por el código con reglas fijas.
+- `upstream/{id}.json`: nivel **observado** de estaciones aguas arriba/vecinas (ANA Brasil, INA Argentina) como filas `[fecha, nivel_m, calidad]`; `qualities` explica cada código (`c` consistido ANA, `b` bruto ANA, `t` media diaria de telemetría ANA, `o` lectura INA). `datum_note`: el cero de escala es local y **no** es comparable con la DMH. `upstream/index.json` lista las estaciones publicadas.
+- `press/{station_id}.json`: niveles citados por la prensa en 2026 (`quality: "press"`, menor que la DMH), cada uno con oración citada, URL, medio, fecha de publicación y `quote_verified` (la cita se encontró textual en la página). Es una serie **aparte**: nunca se mezcla con `series/`.

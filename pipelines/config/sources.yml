@@ -197,3 +197,67 @@ sources:
       - Una pasada cada 6–12 días (~06 h local) y el archivo RTC tiene huecos (pocas pasadas 2022–2024); la órbita 141 solo cubre una franja del área piloto.
       - El cauce permanente se excluye con JRC Global Surface Water (1984–2021, ocurrencia ≥ 50 %); cambios posteriores cuentan como anegamiento.
       - La colección jrc-gsw figura como proprietary en el STAC; se usa solo para validar y derivar la máscara del cauce (acceso libre con cita según el JRC, sin verificar su página de política de datos).
+  - id: glofas-openmeteo
+    organization: Copernicus Emergency Management Service (GloFAS v4, JRC/ECMWF) servido por Open-Meteo
+    name: GloFAS v4 vía Open-Meteo Flood API – caudal diario modelado (reanálisis, archivo operativo y pronóstico de ensamble)
+    url: https://open-meteo.com/en/docs/flood-api
+    terms_url: https://open-meteo.com/en/terms
+    license: Datos bajo CC BY 4.0 (open-meteo.com/en/terms). API gratuita solo para uso no comercial (sitios sin publicidad ni suscripciones; menos de 10 000 llamadas/día, 5 000/hora y 600/minuto)
+    attribution: Datos GloFAS v4 (Copernicus Emergency Management Service, JRC/ECMWF) servidos por Open-Meteo.com (CC BY 4.0) – https://open-meteo.com/ – Uso no comercial.
+    variables: [caudal_modelado]
+    status: active
+    ingestion_method: >-
+      Diario e incremental (python -m pronostica_pipelines ingest glofas): por cada uno de 10 puntos (config/glofas_points.yml) pide models=consolidated_v4 (reanálisis; solo lo nuevo, o completa con --backfill), models=forecast_v4 desde 2023-06 (archivo operativo) y el ensamble de 50 miembros a 210 días; publica los cuantiles del ensamble. Pausa de 1,5 s entre puntos
+    last_verified_at: "2026-12-20T00:00:00Z"
+    limitations:
+      - Caudal MODELADO (m³/s) en celdas de ~5 km; no es una medición. La celda puede caer en otro cauce (se eligió comparando el caudal de las celdas vecinas; ver docs/data-sources/glofas.md). Rosario no tiene celda de río cerca y usa una ~20 km aguas arriba.
+      - La reanálisis consolidada (consolidated_v4) arranca en 1997 en los puntos usados (aunque la documentación dice 1984) y termina ~1,5 años antes de hoy (2025-05-31); lo posterior viene del archivo operativo forecast_v4 (desde 2023-06), que es otra corrida.
+      - La dispersión del ensamble crece con el plazo y no es una probabilidad calibrada.
+      - Si el proyecto pasara a uso comercial requeriría plan de pago de Open-Meteo.
+  - id: ana
+    organization: Agência Nacional de Águas e Saneamento Básico (ANA), Brasil – SGB-CPRM
+    name: ANA Brasil – Telemetría / HidroWeb, niveles diarios (Ladário 66825000 desde 1900; Porto Murtinho 67100000 desde 1939)
+    url: https://telemetriaws1.ana.gov.br/ServiceANA.asmx
+    terms_url: https://www.gov.br/ana/pt-br/acesso-a-informacao/dados-abertos
+    license: Sin licencia explícita para estos datos en el servicio web; el sitio de la ANA declara su contenido bajo CC BY-ND 3.0 (Creative Commons Atribuição-SemDerivações 3.0) y política de datos abiertos — pendiente de verificación
+    attribution: Agência Nacional de Águas e Saneamento Básico (ANA), Brasil – Rede Hidrometeorológica Nacional / Telemetria (SGB-CPRM)
+    variables: [nivel_del_rio_aguas_arriba]
+    status: active
+    ingestion_method: >-
+      Diario (python -m pronostica_pipelines ingest ana): servicio web SOAP-sobre-HTTP GET sin clave. HidroSerieHistorica (tipoDados=1, cotas mensuales Cota01..31, consistencia 1/2; histórico completo la primera vez, luego ~400 días) y DadosHidrometeorologicos (telemetría de 15 min, últimos 45 días) promediada por día completo (≥48 lecturas) para lo posterior al último dato histórico. 2 s de pausa entre estaciones
+    last_verified_at: "2026-12-20T00:00:00Z"
+    limitations:
+      - Cero de escala local; los niveles NO son comparables con los de la DMH (la DMH republica Ladário y Porto Murtinho en su propia página).
+      - Fuente en centímetros; se publica en metros. Lo más reciente (≈ últimos 5 meses) no está consistido (calidad b/t).
+      - Se publican los valores diarios de la ANA sin modificarlos (salvo la media diaria de telemetría); la cláusula «sin derivaciones» del sitio no se ha aclarado con la ANA.
+  - id: ina
+    organization: Instituto Nacional del Agua (INA), Argentina – Sistema de Alerta Hidrológico
+    name: INA Argentina – alturas del río Paraguay (Puerto Pilcomayo/Clorinda desde 1910; Puerto Formosa desde 2006)
+    url: https://alerta.ina.gob.ar/a5/secciones
+    terms_url: https://www.argentina.gob.ar/ina/recursos/aplicacionweb-datos-hidrologicos
+    license: desconocida — pendiente de verificación (la API REST es pública y está documentada, pero no declara licencia ni términos de uso)
+    attribution: Instituto Nacional del Agua (INA), Argentina – Sistema de Alerta Hidrológico (red de escalas de la Prefectura Naval Argentina)
+    variables: [nivel_del_rio_vecino]
+    status: active
+    ingestion_method: >-
+      Diario (python -m pronostica_pipelines ingest ina): GET a alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=… sin clave (histórico completo en tramos de 20 años la primera vez, luego 60 días); día local UTC−3, última lectura del día. 2 s de pausa entre estaciones
+    last_verified_at: "2026-12-20T00:00:00Z"
+    limitations:
+      - Cero de escala local (escala de la Prefectura); niveles NO comparables con los de la DMH.
+      - Sin términos de uso ni licencia verificados; si el INA lo pide, se retira.
+      - Lecturas esporádicas en las primeras décadas; los días sin lectura son huecos.
+  - id: press
+    organization: Medios de prensa paraguayos (ABC Color, Hoy, La Nación, RDN, Revista Plus y otros)
+    name: Registros periodísticos del nivel del río (2026), curados con cita textual y URL
+    url: https://www.abc.com.py/
+    terms_url: null
+    license: Citas breves con fuente y enlace; el texto de las notas pertenece a cada medio (no se redistribuyen notas completas)
+    attribution: Cada registro cita medio, URL y fecha de publicación
+    variables: [nivel_del_rio_prensa]
+    status: manual
+    ingestion_method: Curado a mano en pipelines/curated/press_levels.yml; `python -m pronostica_pipelines ingest press [--verify]` lo publica y verifica cada cita contra la página (1 solicitud por URL, 2 s de pausa)
+    last_verified_at: "2026-12-20T00:00:00Z"
+    limitations:
+      - Calidad `press`, menor que la DMH; son cifras de segunda mano, de muestreo irregular (no diario).
+      - Se publican como serie aparte; nunca reemplazan observaciones DMH.
+      - Las páginas se leyeron con una herramienta que las resume; `quote_verified` indica qué citas se encontraron textuales en el HTML.
