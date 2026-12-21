@@ -14,10 +14,11 @@ import {
 } from '@/lib/citizen/rain';
 import { OPEN_METEO_ATTRIBUTION, OPEN_METEO_LINK } from '@/lib/openMeteo';
 import { dayMonth } from '@/lib/citizen/simple';
+import { PLUVIAL_NOTE, assessPluvial, type PondingResult } from '@/lib/citizen/pluvial';
 import { IconCloudRain } from './Icons';
 
 /** Lluvia pronosticada para el lugar (Open-Meteo, hasta 16 días) en las fechas del rango elegido. */
-export function PlaceRain({ name, lat, lon, today, range, date }: { name: string; lat: number; lon: number; today: string; range: DateRange; date: string }) {
+export function PlaceRain({ name, lat, lon, today, range, date, ponding }: { name: string; lat: number; lon: number; today: string; range: DateRange; date: string; ponding: PondingResult | null }) {
   const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
   const [res, setRes] = useState<{ key: string; r: PlaceRainResult } | null>(null);
   useEffect(() => {
@@ -38,8 +39,17 @@ export function PlaceRain({ name, lat, lon, today, range, date }: { name: string
       {r?.status === 'ok' && (() => {
         const shown = r.days.find((d) => d.date === date);
         const inRange = rainForRange(r.days, range.from, range.to);
+        const considered = inRange.length ? inRange : shown ? [shown] : [];
+        const pa = assessPluvial(ponding?.status === 'ok' ? ponding.ponding : null, considered);
         return (
           <>
+            {ponding?.status === 'ok' && pa.level !== 'none' && (
+              <div className="pluvial-box" role="note" data-testid="aviso-pluvial">
+                <strong>{pa.text}</strong> <span>{PLUVIAL_NOTE}</span>
+              </div>
+            )}
+            {ponding?.status === 'ok' && pa.level === 'none' && considered.length > 0 && <p className="muted" data-testid="pluvial-ok">Anegamiento por lluvia: {pa.text}</p>}
+            {ponding && ponding.status !== 'ok' && ponding.status !== 'outside' && <p className="muted">No pudimos evaluar el anegamiento por lluvia en este lugar.</p>}
             {shown ? (
               <p className="river-main" data-testid="lluvia-fecha">Para el {dayMonth(date)}: {rainDaySentence(shown)}.</p>
             ) : (

@@ -43,6 +43,9 @@ import { IconCloudRain, IconPin } from './Icons';
 import { DateRangeControls, useRangePlayer } from './DateRangeControls';
 import { LocationPicker } from './LocationPicker';
 import { PlaceRain } from './PlaceRain';
+import { pondingAt, type PondingResult } from '@/lib/citizen/pluvial';
+import { clientData } from '@/lib/data/client';
+import type { PluvialManifest } from '@/lib/contracts';
 import { SarEvidence } from './SarEvidence';
 import type { MapHandle, PlaceMarker } from './ScenarioMap';
 
@@ -165,6 +168,28 @@ function Loaded({ data }: { data: ScenarioData }) {
         .catch((err: unknown) => set({ status: 'error', message: err instanceof Error ? err.message : 'No se pudo leer el relieve.' }));
     }
   }, [entries, manifest, dem]);
+
+  /* ---- hondonadas (anegamiento por lluvia) del lugar activo ---- */
+  const [pluvialM, setPluvialM] = useState<PluvialManifest | null>(null);
+  const [pondingRes, setPondingRes] = useState<{ key: string; r: PondingResult } | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void clientData.pluvialManifest().then((r) => alive && r.status === 'ok' && setPluvialM(r.data)).catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const activeKey = active ? keyOf(active) : null;
+  useEffect(() => {
+    if (!pluvialM || !active || !activeKey) return;
+    let alive = true;
+    void pondingAt(pluvialM, active.lat, active.lon).then((r) => alive && setPondingRes({ key: activeKey, r }));
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pluvialM, activeKey]);
+  const ponding = pondingRes && pondingRes.key === activeKey ? pondingRes.r : null;
 
   /* ---- raster para el mapa ---- */
   useEffect(() => {
@@ -383,7 +408,7 @@ function Loaded({ data }: { data: ScenarioData }) {
           })}
         </div>
         {active && <SarEvidence name={active.name} lat={active.lat} lon={active.lon} />}
-        {active && <PlaceRain name={active.name} lat={active.lat} lon={active.lon} today={today} range={range} date={date} />}
+        {active && <PlaceRain name={active.name} lat={active.lat} lon={active.lon} today={today} range={range} date={date} ponding={ponding} />}
         {!beyond && <div className="worst">
           <label className="worst-toggle">
             <input type="checkbox" checked={worst} onChange={(e) => setWorst(e.target.checked)} /> ¿Y si sigue subiendo al ritmo de la última semana?

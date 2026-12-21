@@ -19,6 +19,7 @@ export function MapExplorer() {
   const [stations, setStations] = useState<Station[]>([]);
   const [manifest, setManifest] = useState<DemManifest | null>(null);
   const [hydro, setHydro] = useState<{ pilot: HydroManifest | null; country: HydroManifest | null }>({ pilot: null, country: null });
+  const [drainage, setDrainage] = useState<HydroManifest | null>(null);
   const [problem, setProblem] = useState<Problem>(null);
   const [point, setPoint] = useState<LatLon | null>(null);
   const [flyTo, setFlyTo] = useState<{ lat: number; lon: number; n: number } | null>(null);
@@ -27,11 +28,12 @@ export function MapExplorer() {
   useEffect(() => {
     let alive = true;
     void (async () => {
-      const [st, dem, hp, hc] = await Promise.all([
+      const [st, dem, hp, hc, hd] = await Promise.all([
         clientData.stations(),
         clientData.demManifest(),
         clientData.hydroManifest('osm-pilot'),
         clientData.hydroManifest('osm-py-rivers'),
+        clientData.hydroManifest('osm-pilot-drainage'),
       ]);
       if (!alive) return;
       // Enlace compartido o desde «¿Me llega el agua?»: ?lat=…&lon=… deja el punto consultado.
@@ -42,6 +44,7 @@ export function MapExplorer() {
       }
       if (st.status === 'ok') setStations(st.data.stations);
       if (dem.status === 'ok') setManifest(dem.data);
+      setDrainage(hd.status === 'ok' ? hd.data : null);
       setHydro({ pilot: hp.status === 'ok' ? hp.data : null, country: hc.status === 'ok' ? hc.data : null });
       const issues = [st, dem, hp, hc].flatMap((r) => (r.status === 'invalid' ? [r.message] : []));
       if (issues.length) setProblem(issues.join(' '));
@@ -71,6 +74,7 @@ export function MapExplorer() {
           stations={stations}
           manifest={manifest}
           hydro={hydro}
+          drainage={drainage}
           point={point}
           flyTo={flyTo}
           onCenterChange={(c) => (center.current = c)}

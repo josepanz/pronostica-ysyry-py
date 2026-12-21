@@ -1,0 +1,31 @@
+{
+  "layer_id": "osm-pilot-drainage",
+  "source_id": "osm-hydro",
+  "extracted_at": "2026-12-21T02:13:22Z",
+  "query": "[out:json][timeout:300];\n(\n  way[\"waterway\"~\"^(drain|ditch)$\"](-25.4,-57.75,-25.05,-57.35);\n  way[\"tunnel\"=\"culvert\"](-25.4,-57.75,-25.05,-57.35);\n);\nout geom tags;",
+  "license": "ODbL 1.0 (Open Database License)",
+  "attribution": "© OpenStreetMap contributors (ODbL)",
+  "feature_count": 2246,
+  "bbox": [
+    -57.75,
+    -25.4,
+    -57.35,
+    -25.05
+  ],
+  "simplification_m": 5.0,
+  "files": [
+    {
+      "path": "hydro/osm-pilot-drainage.geojson",
+      "sha256": "e08faa613881b821b3aa24d10095eedb20869244151ab38fe35ee72746ea8a65",
+      "bytes": 406000
+    }
+  ],
+  "limitations": [
+    "Base de datos OSM al 2026-12-21T02:12:35Z (timestamp reportado por Overpass).",
+    "Solo contexto: waterway=drain|ditch y tunnel=culvert de OpenStreetMap en el área piloto. NO es la red pluvial oficial (municipalidades, ESSAP, MOPC), que no es pública: la capacidad de desagüe NO está modelada.",
+    "Los drenajes y alcantarillas urbanos están muy incompletos en OSM: que no aparezca un desagüe no significa que no exista, y que aparezca no significa que funcione.",
+    "OpenStreetMap es información colaborativa: puede omitir cauces, canales y arroyos menores, o tener errores de trazado y de nombre.",
+    "La cercanía a un curso de agua no implica que un punto se inunde ni descarta que se inunde.",
+    "Las geometrías están simplificadas (Douglas-Peucker) y con coordenadas a 5 decimales (~1 m); no sirven para delimitar cauces ni franjas de dominio público."
+  ]
+}

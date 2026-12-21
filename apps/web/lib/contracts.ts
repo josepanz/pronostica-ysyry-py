@@ -327,6 +327,26 @@ export interface Forecast {
   verification?: { checked_at: string; complete: boolean; items: ForecastVerificationItem[] };
 }
 
+// --- Anegamiento por lluvia (contracts/pluvial-manifest.schema.json) ---
+export interface PluvialManifest {
+  dataset: 'pluvial-ponding';
+  version: string;
+  method: string;
+  notice: string;
+  bbox: [number, number, number, number];
+  width: number;
+  height: number;
+  nodata: number;
+  file: { path: string; sha256: string; bytes: number };
+  dem_source: { path: string; sha256: string };
+  bands: { name: 'ponding_class' | 'accumulation_class'; classes: Record<string, string> }[];
+  thresholds: { min_depth_m: number; deep_depth_m: number; min_cells: number; origin: string };
+  stats: { shallow_cells: number; deep_cells: number; ponding_area_km2: number; cell_area_km2: number };
+  outlets: string;
+  limitations: string[];
+  generated_at: string;
+}
+
 // --- Escenarios (contracts/scenario-manifest.schema.json, contracts/trend-error.schema.json) ---
 export interface ScenarioPreset {
   id: string;

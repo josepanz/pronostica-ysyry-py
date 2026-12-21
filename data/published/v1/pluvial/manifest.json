@@ -1,0 +1,65 @@
+{
+  "dataset": "pluvial-ponding",
+  "version": "1",
+  "method": "Priority-Flood con punteros (Barnes et al. 2014) sobre el DSM Copernicus GLO-30: relleno de depresiones con desagüe en los bordes de la grilla y en el cauce del río Paraguay; profundidad de relleno = nivel de relleno − elevación; área aportante por acumulación sobre el árbol de drenaje de la inundación.",
+  "notice": "Indicador de hondonadas calculado solo con el relieve (DSM 30 m). No es un mapa de anegamiento ni un pronóstico: no modela lluvia, red pluvial, desagües ni edificios.",
+  "bbox": [
+    -57.750139,
+    -25.399861,
+    -57.350139,
+    -25.049861
+  ],
+  "width": 1440,
+  "height": 1260,
+  "nodata": 255,
+  "file": {
+    "path": "pluvial/ponding-gran-asuncion-limpio.tif",
+    "sha256": "c49236e553f97366693a7acf2c9996b5d3beccf9430bbe8f6657047f9d2124e0",
+    "bytes": 634421
+  },
+  "dem_source": {
+    "path": "dem/cop-glo30-gran-asuncion-limpio.tif",
+    "sha256": "9d2ed230e0824bb93090b81ae634a9e6d159bc20ad900af0b4f36156b4141849"
+  },
+  "bands": [
+    {
+      "name": "ponding_class",
+      "classes": {
+        "0": "sin hondonada",
+        "1": "hondonada somera",
+        "2": "hondonada profunda"
+      }
+    },
+    {
+      "name": "accumulation_class",
+      "classes": {
+        "0": "< 4 celdas aportantes",
+        "1": "4–15",
+        "2": "16–63",
+        "3": "64–255",
+        "4": "≥ 256"
+      }
+    }
+  ],
+  "thresholds": {
+    "min_depth_m": 0.5,
+    "deep_depth_m": 1.0,
+    "min_cells": 4,
+    "origin": "criterio propio de diseño (no proviene de una fuente); ver docs/methodology/pluvial.md"
+  },
+  "stats": {
+    "shallow_cells": 48498,
+    "deep_cells": 43710,
+    "ponding_area_km2": 79.2,
+    "cell_area_km2": 0.00086
+  },
+  "outlets": "Bordes de la grilla y celdas atravesadas por líneas OSM del río Paraguay (mismas semillas que los escenarios).",
+  "limitations": [
+    "El DSM incluye edificios, árboles y estructuras (puentes, terraplenes): una «hondonada» puede ser un error del modelo o un obstáculo que en la realidad tiene alcantarilla o paso de agua.",
+    "El error vertical del DSM (metros) es mayor que la profundidad de la mayoría de las hondonadas: la clase indica susceptibilidad, no una profundidad de agua.",
+    "No se modela la capacidad de la red pluvial: la red oficial de desagües (municipalidades, ESSAP, MOPC) no es pública. Los drenajes de OpenStreetMap son solo contexto y están muy incompletos.",
+    "Los arroyos y canales no son desagües en el cálculo (solo el borde de la grilla y el río Paraguay): las zonas bajas junto a ellos pueden figurar como hondonada.",
+    "No hay validación con eventos reales de anegamiento: no se afirma exactitud."
+  ],
+  "generated_at": "2026-12-21T02:11:26Z"
+}

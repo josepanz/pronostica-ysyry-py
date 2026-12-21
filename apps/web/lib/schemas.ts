@@ -18,6 +18,7 @@ import type {
   RunsFile,
   SarFloodedArea,
   SarManifest,
+  PluvialManifest,
   ScenarioManifest,
   Series,
   SourcesFile,
@@ -434,6 +435,27 @@ export const forecastSchema: z.ZodType<Forecast> = z
   .strict();
 
 const bbox4 = z.tuple([z.number(), z.number(), z.number(), z.number()]);
+
+export const pluvialManifestSchema: z.ZodType<PluvialManifest> = z
+  .object({
+    dataset: z.literal('pluvial-ponding'),
+    version: z.string(),
+    method: z.string(),
+    notice: z.string(),
+    bbox: bbox4,
+    width: z.number().int(),
+    height: z.number().int(),
+    nodata: z.number().int(),
+    file: z.object({ path: z.string(), sha256: z.string(), bytes: z.number().int() }).strict(),
+    dem_source: z.object({ path: z.string(), sha256: z.string() }).strict(),
+    bands: z.array(z.object({ name: z.enum(['ponding_class', 'accumulation_class']), classes: z.record(z.string(), z.string()) }).strict()).length(2),
+    thresholds: z.object({ min_depth_m: z.number(), deep_depth_m: z.number(), min_cells: z.number().int(), origin: z.string() }).strict(),
+    stats: z.object({ shallow_cells: z.number().int(), deep_cells: z.number().int(), ponding_area_km2: z.number(), cell_area_km2: z.number() }).strict(),
+    outlets: z.string(),
+    limitations: z.array(z.string()),
+    generated_at: z.string(),
+  })
+  .strict();
 
 export const scenarioManifestSchema: z.ZodType<ScenarioManifest> = z
   .object({

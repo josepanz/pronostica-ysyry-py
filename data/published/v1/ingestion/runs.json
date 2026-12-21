@@ -1,6 +1,20 @@
 {
   "runs": [
     {
+      "id": "osm-hydro-osm-pilot-drainage-20261221T021322Z",
+      "source_id": "osm-hydro",
+      "dataset": "osm-hydro-osm-pilot-drainage",
+      "started_at": "2026-12-21T02:13:22Z",
+      "finished_at": "2026-12-21T02:14:00Z",
+      "status": "success",
+      "records_read": 2248,
+      "records_written": 2246,
+      "records_rejected": 0,
+      "source_sha256": null,
+      "error_message": null,
+      "code_version": "0.1.0"
+    },
+    {
       "id": "sentinel-1-rtc-20261221T011809Z",
       "source_id": "sentinel1-rtc",
       "dataset": "sentinel-1-rtc",
@@ -2784,20 +2798,6 @@
       "records_rejected": 732,
       "source_sha256": "dcc403c9212c01dbe52264052ce963d0a2a1fa278b2ca3774893d3ce02c85e6e",
       "error_message": "Año 2024: estaciones NO publicadas: Fuerte Olimpo: celda no numérica: '*' ; Bahía Negra: celda no numérica: '*' ; Pilar: mes 1: promedio PDF=4.39 calculado=4.347 (tol 0.02) | mes 1: mínimo PDF=3.11 calculado=2.960 (tol 0.01) ; Salto del Guairá: mes 12: promedio PDF=5.2 calculado=5.164 (tol 0.02) ; Ciudad del Este: celda no numérica: '*' ; Ita Corá: celda no numérica: '*'",
-      "code_version": "0.1.0"
-    },
-    {
-      "id": "dmh-anuario-hidrologico-2023-20261220T172552Z",
-      "source_id": "dmh-anuarios",
-      "dataset": "dmh-anuario-hidrologico-2023",
-      "started_at": "2026-12-20T17:25:52Z",
-      "finished_at": "2026-12-20T17:25:53Z",
-      "status": "partial",
-      "records_read": 4730,
-      "records_written": 4370,
-      "records_rejected": 360,
-      "source_sha256": "e6ae8f806eaae3f4ad2c3bd5fb60dca0d8f975c3ef614559bf383fcf2077d083",
-      "error_message": "Año 2023: estaciones NO publicadas: Fuerte Olimpo: fila de día 31 repetida ; Concepción: faltan filas de días: [31] ; Ciudad del Este: mes 1: promedio PDF=11.77 calculado=11.896 (tol 0.02) | mes 2: promedio PDF=17.92 calculado=18.194 (tol 0.02) | mes 3: promedio PDF=19.02 calculado=18.689 (tol 0.02) | mes 3: máximo PDF=22.9 calculado=22.790 (tol 0.01)",
       "code_version": "0.1.0"
     }
   ]

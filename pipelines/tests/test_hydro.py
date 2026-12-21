@@ -49,7 +49,7 @@ def test_simplificacion_y_redondeo(data):
 def test_ingest_escribe_manifest_valido(paths, data):
     now = datetime(2026, 12, 20, 12, 0, tzinfo=UTC)
     ms = ingest_hydro_osm(paths, fetch=lambda q: data, now=now)
-    assert [m["layer_id"] for m in ms] == ["osm-pilot", "osm-py-rivers"]
+    assert [m["layer_id"] for m in ms] == ["osm-pilot", "osm-pilot-drainage", "osm-py-rivers"]
     for m in ms:
         validate("hydro-layer", m)
         f = m["files"][0]
