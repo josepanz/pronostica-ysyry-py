@@ -23,6 +23,7 @@ convencionales), CI en cada push. Pendiente de cierre formal: probar `docker com
 - ✅ S15 Detección de agua con radar Sentinel-1 (observada, con validación parcial: no se confirmó la relación área–nivel).
 - ✅ S16 Perspectiva estacional de Asunción (mínimo marzo 2027, publicada hasta ~200 días), con reentrenamiento diario.
 - ✅ S20 Lluvia por lugar (Open-Meteo 16 días), anegamiento pluvial (hondonadas del DSM, separado del río), mapa con el agua del nivel más probable, rango desde/hasta con ▶, selector de ubicación único y lluvia de la cuenca alta evaluada en el backtest (ver `docs/methodology/seasonal-outlook.md`).
+- ✅ S22 Retrospectiva: rango hacia atrás hasta 1910 (serie reconstruida), nivel pasado medido/reconstruido ±σ/sin dato, respuesta en pasado, ▶ pasado→futuro con fuente por cuadro y agua del satélite de ese día (±3 días) sobre el agua simulada (`/me-llega-el-agua` y `/escenarios`).
 - ✅ S17 Arreglos menores (contraste de botones, 404 de precarga, CHIRPS `rnl`/`sat`, pausa de Supabase).
 
 Todo pronóstico o perspectiva se publica como **experimental, no oficial, solo de referencia**, con su

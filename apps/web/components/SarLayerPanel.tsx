@@ -28,6 +28,7 @@ export function SarLayerPanel({ map, ready, idPrefix, date, today }: { map: mapl
   useEffect(() => {
     if (suggestedId && !autoOn.current) {
       autoOn.current = true;
+      centered.current = true; // encendida sola (p. ej. durante ▶): nunca reencuadra el mapa
       setOn(true);
     }
   }, [suggestedId]);

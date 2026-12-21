@@ -459,6 +459,29 @@ async function diffPixels(page, a, b) {
     return n;
   }, [a.toString('base64'), b.toString('base64')]);
 }
+// Durante ▶ el usuario puede alejar/acercar el mapa y ▶ no lo reencuadra (ni flyTo ni fitBounds por cuadro)
+async function assertZoomFreeDuringPlay(page, mapSel, fail, label) {
+  const zoomOf = async () => Number(((await page.locator(mapSel).first().getAttribute('data-camera')) ?? '0,0,0').split(',')[2]);
+  await page.getByRole('button', { name: /Ver día por día|Seguir/ }).click();
+  await page.locator(mapSel).first().scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
+  const box = await page.locator(mapSel).first().boundingBox();
+  if (!box) return fail(`${label}: sin mapa`);
+  const z0 = await zoomOf();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.wheel(0, 500);
+  await page.waitForTimeout(1500);
+  const z1 = await zoomOf();
+  if (!(z1 < z0 - 0.2)) fail(`${label}: no se pudo alejar el mapa durante ▶ (zoom ${z0} → ${z1})`);
+  const f1 = (await page.getByTestId('cabecera-fecha').textContent()) ?? '';
+  await page.waitForTimeout(2500);
+  const z2 = await zoomOf();
+  const f2 = (await page.getByTestId('cabecera-fecha').textContent()) ?? '';
+  if (f1 === f2) fail(`${label}: ▶ no siguió avanzando tras alejar (${f1})`);
+  if (Math.abs(z2 - z1) > 0.05) fail(`${label}: el zoom se reinició durante ▶ (${z1} → ${z2})`);
+  await page.getByRole('button', { name: /Pausa/ }).click().catch(() => undefined);
+  answersLog.push(`${label}: zoom ${z0} → ${z1} (alejado) → ${z2} (sigue igual); cabecera ${f1.trim()} → ${f2.trim()}`);
+}
 async function e2eRetro(width) {
   const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
@@ -500,8 +523,10 @@ async function e2eRetro(width) {
     await page.waitForTimeout(400);
   }
   if (![...tags].some((t) => /reconstruido/.test(t))) fail(`▶ 1983 no rotula la fuente de cada cuadro (${[...tags].join(' | ')})`);
+  await assertZoomFreeDuringPlay(page, '.citizen-map .map', fail, `/me-llega-el-agua @${width}`);
   // Un mes hacia atrás: lecturas medidas por la DMH
   await page.getByRole('button', { name: 'Hace 1 mes', exact: true }).click();
+  await page.locator('#rango-hasta').fill(await page.evaluate(() => new Date(Date.now() - 3 * 3600e3 - 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' })));
   await page.waitForTimeout(1200);
   const tMes = (await page.getByTestId('respuesta').textContent()) ?? '';
   if (!/medido por la DMH/.test(tMes)) fail(`«Hace 1 mes»: el último día no dice «medido por la DMH»: ${tMes.slice(0, 160)}`);
@@ -569,9 +594,12 @@ async function e2eEscenariosRetro(width) {
   if (!/2026-12-12|medido/.test((await page.getByTestId('fuente-cuadro').textContent().catch(() => '')) ?? '')) fail('sin fuente del cuadro');
   if ((await page.locator('#esc-desde').getAttribute('min')) > '1950-01-01') fail('«desde» de /escenarios no deja ir hacia atrás');
   await page.waitForTimeout(2500);
-  const chk = page.getByLabel(/Agua observada por satélite/);
+  const chk = page.getByRole('checkbox', { name: /Agua observada por satélite/ });
   if (!(await chk.isChecked())) fail('la capa del satélite no se encendió sola para una fecha con pasada');
   if (!/pasada del 19 de diciembre de 2026/.test((await page.getByTestId('sar-retro-resumen').first().textContent().catch(() => '')) ?? '')) fail('no aclara qué pasada muestra');
+  await page.locator('#esc-desde').fill('2026-12-01');
+  await page.locator('#esc-hasta').fill('2026-12-21');
+  await assertZoomFreeDuringPlay(page, '.scen-main .map', fail, `/escenarios @${width}`);
   await page.locator('#esc-fuente').selectOption('historico');
   await page.locator('#esc-hasta').fill('1983-05-29');
   await page.waitForTimeout(800);
@@ -584,6 +612,44 @@ async function e2eEscenariosRetro(width) {
 }
 await e2eEscenariosRetro(390);
 await e2eEscenariosRetro(1440);
+
+// S22 — la misma fecha y el mismo lugar dan lo mismo en /me-llega-el-agua y en /escenarios (fuente combinada)
+async function e2eEquivalencia(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `equivalencia @${width}`);
+  const fail = (m) => failures.push(`E2E equivalencia ciudadana/escenarios @${width}: ${m}`);
+  await mockRain(page);
+  const plus = (n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+  for (const date of ['2026-12-19', await plus(0), await plus(5), await plus(45)]) {
+    await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}&desde=${date}&hasta=${date}`, { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => { const t = document.querySelector('.answer .answer-title'); return t && !/Calculando/.test(t.textContent ?? ''); }, null, { timeout: 20000 }).catch(() => fail(`${date}: la tarjeta no calculó`));
+    await page.waitForTimeout(1500);
+    const sentenceC = ((await page.locator('.river-main').first().textContent()) ?? '').trim();
+    const verdictC = ((await page.locator('.answer .answer-title').first().textContent()) ?? '').trim();
+    const headC = ((await page.getByTestId('cabecera-simulacion').textContent()) ?? '').replace(/\s+/g, ' ').trim();
+    const wC = await waterPixels(page, '.citizen-map');
+    await page.goto(`${origin}${BASE}/escenarios/?fecha=${date}&desde=${date}&hasta=${date}&lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('.est-ok', { timeout: 20000 }).catch(() => fail(`${date}: /escenarios no calculó`));
+    const sentenceE = ((await page.locator('.est strong').first().textContent()) ?? '').trim();
+    await page.getByTestId('veredicto-lugar').waitFor({ timeout: 20000 }).catch(() => fail(`${date}: /escenarios sin veredicto del lugar`));
+    const verdictE = ((await page.getByTestId('veredicto-lugar').locator('strong').first().textContent().catch(() => '')) ?? '').trim().replace(/\.$/, '');
+    const headE = ((await page.getByTestId('cabecera-simulacion').textContent()) ?? '').replace(/\s+/g, ' ').trim();
+    await page.waitForTimeout(1500);
+    const wE = await waterPixels(page, '.scen-main .map');
+    const fracC = wC.blue / wC.total; const fracE = wE.blue / wE.total;
+    answersLog.push(`@${width} equivalencia ${date}: «${sentenceC.slice(0, 70)}» · agua azul ${(fracC * 100).toFixed(1)} % vs ${(fracE * 100).toFixed(1)} %`);
+    if (sentenceC !== sentenceE) fail(`${date}: el nivel difiere: «${sentenceC}» vs «${sentenceE}»`);
+    if (verdictC !== verdictE) fail(`${date}: el veredicto del lugar difiere: «${verdictC}» vs «${verdictE}»`);
+    if (headC !== headE) fail(`${date}: la cabecera difiere: «${headC}» vs «${headE}»`);
+    if ((wC.blue > 1500) !== (wE.blue > 1500)) fail(`${date}: una pantalla dibuja agua y la otra no (${wC.blue} vs ${wE.blue} px)`);
+    if (!/Simulación del/.test(headE) || !/mostrando:/.test(headE)) fail(`${date}: cabecera sin rango/fecha mostrada`);
+  }
+  for (const e of errors) consoleNotes.push(`equivalencia @${width}: ${e}`);
+  await ctx.close();
+}
+await e2eEquivalencia(1440);
 
 
 // S21 — lluvia en las pantallas técnicas (ficha del punto, estación, /pronostico) con el Open-Meteo SINTÉTICO de arriba

@@ -1,10 +1,11 @@
 import type { Outlook, ScenarioPreset, TrendError } from '../contracts';
+import type { RiverForDate } from '../citizen/simple';
 import { pastLevel, pastSentence, type LevelHistory, type PastSource } from '../history/level';
 import { OUTLOOK_NOTICE, outlookEnd, outlookLevelOn, outlookSentence, usableOutlook, type OutlookMode } from '../outlook/shared';
 import type { LevelEstimate } from './model';
 import { MAX_HORIZON_DAYS, diffDays, trendProjection, type Obs } from './trend';
 
-export type LevelSource = 'ultimo' | 'dmh' | 'tendencia' | 'manual' | 'preset' | 'perspectiva' | 'historico';
+export type LevelSource = 'ultimo' | 'dmh' | 'tendencia' | 'manual' | 'preset' | 'perspectiva' | 'historico' | 'combinada';
 
 export interface EstimateInput {
   source: LevelSource;
@@ -25,7 +26,7 @@ export interface EstimateInput {
 }
 
 export type Estimate =
-  | { ok: true; level: LevelEstimate; label: string; notes: string[]; kind: 'observed' | 'official' | 'trend' | 'manual' | 'preset' | 'outlook' | 'historic'; /** Fuente de un nivel histórico (`medido`/`reconstruido`…). */ pastSource?: PastSource }
+  | { ok: true; level: LevelEstimate; label: string; notes: string[]; kind: 'observed' | 'official' | 'trend' | 'manual' | 'preset' | 'outlook' | 'historic' | 'combined'; /** Etiqueta corta de la fuente (fuente combinada). */ tag?: string; /** Respuesta del helper de la vista ciudadana (fuente combinada): permite el mismo veredicto por lugar. */ river?: Extract<RiverForDate, { ok: true }>; /** Fuente de un nivel histórico (`medido`/`reconstruido`…). */ pastSource?: PastSource }
   | { ok: false; reason: string };
 
 const m2 = (n: number) => n.toFixed(2).replace('.', ',');
@@ -43,6 +44,7 @@ function historicEstimate(i: EstimateInput): Estimate {
 }
 
 export function estimateLevel(i: EstimateInput): Estimate {
+  if (i.source === 'combinada') return { ok: false, reason: 'La fuente combinada se calcula con estimateAny (misma regla que ¿Me llega el agua?).' };
   const past = diffDays(i.today, i.date) < 0;
   if (i.source === 'historico') {
     if (!past && i.date !== i.today) return { ok: false, reason: 'La fuente «Histórico» es para hoy o fechas pasadas.' };
@@ -130,5 +132,7 @@ export function estimateTag(e: Estimate): string {
       return 'nivel manual';
     case 'preset':
       return 'nivel de referencia';
+    case 'combined':
+      return e.tag ?? 'combinada';
   }
 }

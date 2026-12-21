@@ -82,3 +82,7 @@ Los números vigentes están en el manifiesto y se muestran en la web (`/escenar
 Cada corrida diaria agrega las pasadas nuevas y recalcula la validación con los niveles DMH acumulados: a medida que la
 serie de nivel crece (la fuente solo expone 15 días), mejora la base para contrastar área vs nivel. El umbral no se
 reentrena con la validación: cualquier cambio de cotas queda registrado en este documento.
+
+## S22 — uso en retrospectiva
+
+Para una fecha pasada, la web busca una pasada **con máscara publicada a ±3 días** (la más cercana; a igual distancia, la anterior) y la superpone («agua vista por el satélite ese día», 60 % de opacidad sobre el agua simulada, encendida por defecto) con su fecha y la diferencia de días; para el lugar elegido dice si el radar vio agua allí (misma frase que S15, nombrando la pasada). Sin máscara cercana **no se inventa ninguna**: se informa la pasada más cercana y su área anegada de `flooded-area.json` (o que el radar de este proyecto empieza el 2015-05-14). Máscaras publicadas hoy: 28 (1,0 MB): las 14 pasadas del evento 2026 (todas las `ok` y `partial`, desde 2026-10-01), 6 picos históricos por área SAR y 8 picos por nivel DMH. El pipeline no cambió: ampliar a todos los picos de la serie reconstruida exigiría releer pasadas desde Planetary Computer (≈ 35–60 KB cada una) y queda como mejora.

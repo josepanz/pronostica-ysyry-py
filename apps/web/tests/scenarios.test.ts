@@ -184,7 +184,7 @@ describe('estado en la URL', () => {
   });
   it('descarta valores inválidos', () => {
     const s = parseScenarioQuery('?fuente=hack&fecha=ayer&nivel=99&h=abc&ventana=5');
-    expect(s).toMatchObject({ mode: 'escala', source: 'ultimo', date: null, manualLevel: null, h: null, windowDays: 7 });
+    expect(s).toMatchObject({ mode: 'escala', source: 'combinada', date: null, manualLevel: null, h: null, windowDays: 7 });
   });
   it('nivel manual y preset', () => {
     expect(parseScenarioQuery('?fuente=manual&nivel=8.9')).toMatchObject({ source: 'manual', manualLevel: 8.9 });

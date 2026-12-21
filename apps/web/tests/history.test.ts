@@ -267,3 +267,26 @@ describe('satélite en retrospectiva', () => {
     expect(fullDate('1983-05-29')).toBe('29 de mayo de 1983');
   });
 });
+
+describe('fuente combinada de /escenarios = la misma regla que ¿Me llega el agua?', () => {
+  const inp = { today: TODAY, windowDays: 7 as const, manualLevel: null, presetId: null, observations: OBS, presets: [], trend: null, history: H, outlook: null };
+  it('mismo nivel, banda y frase que riverForDate, en pasado, hoy y fecha sin dato', async () => {
+    const { estimateAny } = await import('@/lib/scenarios/combined');
+    for (const date of ['1983-05-29', '2026-12-20', TODAY, '1950-01-01']) {
+      const r = riverForDate({ date, today: TODAY, observations: OBS, presets: [], trend: null, history: H });
+      const e = estimateAny({ ...inp, source: 'combinada', date });
+      expect(e.ok).toBe(r.ok);
+      if (e.ok && r.ok) {
+        expect(e.level).toEqual(r.level);
+        expect(e.label).toBe(r.sentence ?? e.label);
+        expect(e.kind).toBe('combined');
+        expect(estimateTag(e)).toBe(riverSourceTag(r));
+        expect(e.river).toEqual(r);
+      }
+    }
+  });
+  it('las demás fuentes siguen igual (pueden diferir)', async () => {
+    const { estimateAny } = await import('@/lib/scenarios/combined');
+    expect(estimateAny({ ...inp, source: 'ultimo', date: TODAY })).toMatchObject({ ok: true, kind: 'observed' });
+  });
+});

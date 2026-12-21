@@ -22,6 +22,7 @@ import {
   worstCaseRiver,
   riverSentence,
   riverSourceTag,
+  levelSummary,
   shortDate,
   toneTitleFor,
   worstVerdict,
@@ -48,6 +49,7 @@ import { pondingAt, type PondingResult } from '@/lib/citizen/pluvial';
 import { clientData } from '@/lib/data/client';
 import type { PluvialManifest } from '@/lib/contracts';
 import { SarEvidence } from './SarEvidence';
+import { SimulationHeader } from './SimulationHeader';
 import { SarRetroOverlay } from './SarRetroOverlay';
 import { sarForDate } from '@/lib/sar/retro';
 import { useSar } from '@/lib/sar/useSar';
@@ -473,6 +475,7 @@ function Loaded({ data }: { data: ScenarioData }) {
       <section className="step" aria-labelledby="mapa-h" id="mapa-ciudadano">
         <h2 id="mapa-h"><span className="step-n" aria-hidden="true">4</span> {past ? `El mapa del ${fullDate(date)}` : `El mapa para el ${dayMonth(date)}`}</h2>
         {problem && <div className="msg msg-error" role="alert">{problem}</div>}
+        <SimulationHeader range={range} date={date} levelText={river.ok ? levelSummary(river.level) : null} tag={riverSourceTag(river)} />
         <div className="map-wrap citizen-map">
           <ScenarioMap
             field={field}

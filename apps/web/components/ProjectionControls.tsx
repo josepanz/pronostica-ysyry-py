@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useMemo } from 'react';
-import { estimateLevel, estimateTag, type Estimate, type LevelSource } from '@/lib/scenarios/estimate';
+import { estimateTag, type Estimate, type LevelSource } from '@/lib/scenarios/estimate';
+import { estimateAny } from '@/lib/scenarios/combined';
 import { UNOFFICIAL_NOTICE } from '@/lib/scenarios/model';
 import { OUTLOOK_NOTICE, outlookEnd, usableOutlook } from '@/lib/outlook/shared';
 import { addDays } from '@/lib/scenarios/trend';
@@ -10,6 +11,7 @@ import type { ScenarioState } from '@/lib/scenarios/url';
 import type { ScenarioData } from '@/lib/scenarios/useScenarioData';
 
 export const SOURCE_LABEL: Record<LevelSource, string> = {
+  combinada: 'Combinada (recomendada): igual que ¿Me llega el agua?',
   ultimo: 'Último nivel observado',
   dmh: 'Pronóstico oficial de la DMH',
   tendencia: 'Tendencia observada (extrapolación)',
@@ -19,10 +21,22 @@ export const SOURCE_LABEL: Record<LevelSource, string> = {
   historico: 'Histórico (medido o reconstruido, fechas pasadas)',
 };
 
+/** Una línea, en lenguaje simple, de qué hace cada fuente (todas menos la combinada son «avanzadas»). */
+export const SOURCE_HELP: Record<LevelSource, string> = {
+  combinada: 'Usa la misma regla que ¿Me llega el agua?: medido o reconstruido si la fecha ya pasó; lo observado hoy; el pronóstico oficial de la DMH hasta 2 semanas; y la perspectiva estacional después.',
+  ultimo: 'Siempre el último nivel medido por la DMH, sin importar la fecha.',
+  dmh: 'Solo el pronóstico oficial de la DMH cargado, para su fecha objetivo.',
+  tendencia: 'Prolonga en línea recta lo que subió o bajó el río en los últimos 3 o 7 días (hasta 14 días).',
+  manual: 'Un nivel que escribís vos, para probar «¿y si el río llegara a…?».',
+  preset: 'Un nivel histórico de referencia (por ejemplo, el pico de 1983).',
+  perspectiva: 'Solo la perspectiva estacional (estadística, muy incierta), hasta meses adelante.',
+  historico: 'Solo el nivel de una fecha pasada: medido por la DMH o reconstruido.',
+};
+
 export function useEstimate(state: ScenarioState, data: ScenarioData, today: string): Estimate {
   return useMemo(
     () =>
-      estimateLevel({
+      estimateAny({
         source: state.source,
         date: state.date ?? today,
         today,
@@ -57,8 +71,8 @@ export function ProjectionControls({
   estimate: Estimate;
 }) {
   const outlook = usableOutlook(data.outlook, today);
-  const needsDate = state.source === 'dmh' || state.source === 'tendencia' || state.source === 'perspectiva' || state.source === 'historico';
-  const maxDate = state.source === 'historico' ? today : state.source === 'perspectiva' && outlook ? outlookEnd(outlook) : addDays(today, 14);
+  const needsDate = state.source === 'combinada' || state.source === 'dmh' || state.source === 'tendencia' || state.source === 'perspectiva' || state.source === 'historico';
+  const maxDate = state.source === 'historico' ? today : (state.source === 'perspectiva' || state.source === 'combinada') && outlook ? outlookEnd(outlook) : addDays(today, 14);
   const rangeMax = maxDate;
   /** Retrospectiva (S22): el histórico, la tendencia y la perspectiva dejan elegir fechas pasadas hasta la primera con nivel medido o reconstruido. */
   const hist = data.history;
@@ -74,7 +88,7 @@ export function ProjectionControls({
   const setSource = (source: LevelSource) => {
     const patch: Partial<ScenarioState> = { source };
     if (source === 'dmh' && dmh?.target_date) patch.date = dmh.target_date;
-    if ((source === 'tendencia' || source === 'perspectiva') && !state.date) patch.date = today;
+    if ((source === 'tendencia' || source === 'perspectiva' || source === 'combinada') && !state.date) patch.date = today;
     if (source === 'historico' && (!state.date || state.date > today)) patch.date = today;
     if (source === 'preset' && !state.presetId) patch.presetId = presets[0]?.id ?? null;
     onChange(patch);
@@ -87,13 +101,18 @@ export function ProjectionControls({
       </p>
       <label htmlFor={`${idPrefix}-fuente`}>Fuente del nivel</label>
       <select id={`${idPrefix}-fuente`} value={state.source} onChange={(e) => setSource(e.target.value as LevelSource)}>
-        {(Object.keys(SOURCE_LABEL) as LevelSource[]).map((k) => (
-          <option key={k} value={k}>
-            {SOURCE_LABEL[k]}
-            {k === 'ultimo' && last ? ` (${last.value.toFixed(2).replace('.', ',')} m, ${last.date})` : ''}
-          </option>
-        ))}
+        <option value="combinada">{SOURCE_LABEL.combinada}</option>
+        <optgroup label="Avanzado (puede diferir de ¿Me llega el agua?)">
+          {(Object.keys(SOURCE_LABEL) as LevelSource[]).filter((k) => k !== 'combinada').map((k) => (
+            <option key={k} value={k}>
+              {SOURCE_LABEL[k]}
+              {k === 'ultimo' && last ? ` (${last.value.toFixed(2).replace('.', ',')} m, ${last.date})` : ''}
+            </option>
+          ))}
+        </optgroup>
       </select>
+      <p className="help" data-testid="ayuda-fuente">{SOURCE_HELP[state.source]}</p>
+      {state.source !== 'combinada' && <p className="msg msg-info" role="note" data-testid="aviso-fuente">Esta fuente puede diferir de ¿Me llega el agua?: allá se usa la fuente combinada.</p>}
       {needsDate && state.source === 'dmh' && (
         <>
           <label htmlFor={`${idPrefix}-fecha`}>Fecha objetivo (la del pronóstico oficial cargado)</label>
@@ -115,7 +134,7 @@ export function ProjectionControls({
           onRange={(r) => onChange({ from: r.from, to: r.to, date: r.to })}
         />
       )}
-      {state.source === 'perspectiva' && (
+      {(state.source === 'perspectiva' || state.source === 'combinada') && (
         <>
           <label htmlFor={`${idPrefix}-caso`}>Caso</label>
           <select id={`${idPrefix}-caso`} value={state.outlookMode} onChange={(e) => onChange({ outlookMode: e.target.value === 'pesimista' ? 'pesimista' : 'probable' })}>

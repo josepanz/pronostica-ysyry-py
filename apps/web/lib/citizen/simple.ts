@@ -78,6 +78,11 @@ export interface RiverInput {
 
 export type RiverSource = 'observado' | 'dmh' | 'dmh-sostenido' | 'amortiguada' | 'lineal' | 'perspectiva' | PastSource;
 
+/** «río en Asunción 8,26 m» (o con rango «entre a y b m») para la cabecera de la simulación. */
+export function levelSummary(l: LevelEstimate): string {
+  return Math.abs(l.high - l.low) < 0.005 ? `río en Asunción ${meters(l.central)} m` : `río en Asunción ${meters(l.central)} m (entre ${meters(l.low)} y ${meters(l.high)})`;
+}
+
 /** Etiqueta corta de la fuente de un día, para el ▶ («medido», «reconstruido», «pronóstico»…). */
 export function riverSourceTag(r: RiverForDate): string {
   if (!r.ok) return 'sin dato';
