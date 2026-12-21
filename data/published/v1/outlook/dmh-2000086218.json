@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086218",
-  "generated_at": "2026-12-21T12:42:05Z",
+  "generated_at": "2026-12-21T13:05:40Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
@@ -23,7 +23,7 @@
     "days_dmh_observed": 1842,
     "period_start": "1910-01-02",
     "period_end": "2026-12-21",
-    "runs_to_date": 2
+    "runs_to_date": 3
   },
   "target_end": "2027-07-09",
   "status": "published",

@@ -12,11 +12,11 @@
         "note": "Coordenadas del listado ListaEstacoesTelemetricas de la ANA (estación 66825000, RIO PARAGUAI, Ladário-MS)."
       },
       "latest": {
-        "date": "2026-12-19",
-        "value": 1.526
+        "date": "2026-12-20",
+        "value": 1.53
       },
       "first_date": "1900-01-01",
-      "count": 46251,
+      "count": 46252,
       "glofas_point": "ladario"
     },
     {
@@ -32,7 +32,7 @@
       },
       "latest": {
         "date": "2026-12-20",
-        "value": 7.279
+        "value": 7.282
       },
       "first_date": "1939-01-01",
       "count": 31515,
