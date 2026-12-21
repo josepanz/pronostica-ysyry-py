@@ -445,6 +445,47 @@ async function e2eLocationPicker(path, width) {
 }
 for (const p of ['/mapa/', '/escenarios/']) for (const w of [390, 1440]) await e2eLocationPicker(p, w);
 await e2eCiudadano(390);
+// S18 — capas MADES – SIAGUAPY en /mapa/: casillas, leyenda con atribución y estado legal, y la cuenca/unidad/curso con nombre en la ficha del punto
+async function e2eSiaguapy(width, scheme = 'light') {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1, colorScheme: scheme });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `SIAGUAPY @${width} ${scheme}`);
+  const fail = (m) => failures.push(`SIAGUAPY @${width} ${scheme}: ${m}`);
+  // Limpio: dentro del área piloto y de la cuenca «Arroyo Itay» (MADES 2012)
+  await page.goto(`${origin}${BASE}/mapa/?lat=-25.17&lon=-57.48`, { waitUntil: 'networkidle' });
+  try { await page.waitForSelector('canvas.maplibregl-canvas', { timeout: 20000 }); await page.waitForTimeout(2500); } catch { fail('el mapa no creó canvas'); }
+  const settle = (id) => page.waitForFunction((tid) => { const e = document.querySelector(`[data-testid=${tid}]`); return e && !/Calculando/.test(e.textContent ?? ''); }, id, { timeout: 20000 });
+  await settle('siag-cuenca').catch(() => fail('la ficha no salió de «Calculando…» en la cuenca'));
+  const cuenca = (await page.getByTestId('siag-cuenca').textContent().catch(() => '')) ?? '';
+  const unidad = (await page.getByTestId('siag-unidad').textContent().catch(() => '')) ?? '';
+  const nombre = (await page.getByTestId('siag-nombre').textContent().catch(() => '')) ?? '';
+  if (!/Cuenca Arroyo Itay \(MADES – SIAGUAPY\)/.test(cuenca)) fail(`ficha: cuenca inesperada: ${cuenca.slice(0, 120)}`);
+  if (!/Ypacarai y Patino \(MADES – SIAGUAPY/.test(unidad)) fail(`ficha: unidad hidrográfica inesperada: ${unidad.slice(0, 120)}`);
+  if (!/nombre según (OpenStreetMap|MADES – SIAGUAPY)/.test(nombre)) fail(`ficha: el curso con nombre no declara la fuente del nombre: ${nombre.slice(0, 120)}`);
+  answersLog.push(`@${width} ${scheme} ficha SIAGUAPY: ${cuenca} | ${unidad} | ${nombre}`);
+  // Casillas y leyenda
+  for (const [label, re] of [['Unidades hidrográficas (MADES)', /unidad hidrogr/i], ['Cuencas (MADES, 2012)', /cuenca/i], ['Red hídrica del área piloto (MADES)', /curso de agua MADES/i]]) {
+    const box = page.getByLabel(label);
+    await box.waitFor({ timeout: 15000 }).catch(() => fail(`no aparece la casilla «${label}»`));
+    await box.check();
+    await page.waitForTimeout(600);
+    const lg = (await page.locator('.siaguapy-panel .legend').textContent().catch(() => '')) ?? '';
+    if (!re.test(lg)) fail(`la leyenda no incluye «${label}»: ${lg.slice(0, 100)}`);
+  }
+  const lg = (await page.locator('.siaguapy-panel .legend').textContent().catch(() => '')) ?? '';
+  if (!/Fuente: MADES – SIAGUAPY/.test(lg) || !/Sin licencia expl[ií]cita/.test(lg) || !/Ley 5282\/2014/.test(lg)) fail(`leyenda sin atribución/estado legal: ${lg.slice(0, 160)}`);
+  await page.waitForTimeout(1500);
+  if ((await page.locator('.siaguapy-panel [role=alert], .msg-error').count()) > 0) fail('hay un mensaje de error');
+  await assertButtonContrast(page, `/mapa/ SIAGUAPY @${width} ${scheme}`);
+  await page.screenshot({ path: join(shots, `siaguapy-${width}-${scheme}.png`), fullPage: true });
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  for (const e of errors) consoleNotes.push(`/mapa/ siaguapy @${width}: ${e}`);
+  await ctx.close();
+}
+await e2eSiaguapy(390);
+await e2eSiaguapy(1440);
+await e2eSiaguapy(390, 'dark');
 await e2eCiudadano(1440);
 await e2eCiudadano(390, 'dark');
 await e2eCiudadano(1440, 'dark');

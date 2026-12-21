@@ -284,6 +284,9 @@ dl.facts dd { margin: 0; }
 .swatch-dem { border: 2px dashed var(--cat-estimacion); }
 .swatch-hydro-line { height: 0; border-top: 3px solid #1d6fb8; align-self: center; }
 .swatch-hydro-fill { background: rgba(29, 111, 184, .25); border: 1px solid #1d6fb8; }
+.swatch-siag-unidad { height: 0; border-top: 3px dashed #8a4b08; align-self: center; }
+.swatch-siag-cuenca { background: rgba(184, 97, 13, .1); border: 1px solid #b8610d; }
+.swatch-siag-red { height: 0; border-top: 3px solid #0f766e; align-self: center; }
 .swatch-point { background: var(--color-accent); border: 2px solid var(--color-surface); box-shadow: 0 0 0 1px var(--color-accent); transform: rotate(45deg) scale(.8); }
 .marker { width: 22px; height: 22px; border-radius: 50%; background: #0b5394; border: 3px solid #fff; box-shadow: 0 0 0 1.5px #0b5394, 0 2px 6px rgba(0, 0, 0, .35); cursor: pointer; padding: 0; }
 .marker-approx { background: #fff; border: 3px dashed #0b5394; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
