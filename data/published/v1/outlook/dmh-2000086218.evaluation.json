@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086218",
-  "generated_at": "2026-12-21T20:22:12Z",
+  "generated_at": "2026-12-22T18:07:15Z",
   "model_version": "0.1.0",
   "protocol": {
     "origins": "octubre–marzo, cada 3 días",
@@ -472,7 +472,7 @@
       "horizon_days": 30,
       "model": "clim_change",
       "n": 82,
-      "mae_m": 0.852,
+      "mae_m": 0.853,
       "pinball_m": 0.265,
       "coverage": 0.768,
       "width_m": 2.865,
@@ -851,7 +851,7 @@
       "model": "clim",
       "n": 82,
       "mae_m": 1.766,
-      "pinball_m": 0.567,
+      "pinball_m": 0.566,
       "coverage": 0.402,
       "width_m": 3.5,
       "pinball_cal_m": 0.497,
@@ -1298,7 +1298,7 @@
       "horizon_days": 150,
       "model": "ridge_up",
       "n": 82,
-      "mae_m": 1.44,
+      "mae_m": 1.441,
       "pinball_m": 0.408,
       "coverage": 0.732,
       "width_m": 3.764,
@@ -4676,7 +4676,7 @@
       "pinball_m": 0.561,
       "coverage": 0.406,
       "width_m": 3.613,
-      "pinball_cal_m": 0.497,
+      "pinball_cal_m": 0.496,
       "coverage_cal": 0.816,
       "width_cal_m": 5.639
     },
@@ -4700,8 +4700,8 @@
       "horizon_days": 75,
       "model": "analog",
       "n": 256,
-      "mae_m": 1.404,
-      "pinball_m": 0.471,
+      "mae_m": 1.403,
+      "pinball_m": 0.47,
       "coverage": 0.5,
       "width_m": 2.66,
       "pinball_cal_m": 0.441,
@@ -4798,13 +4798,13 @@
       "horizon_days": 90,
       "model": "analog",
       "n": 256,
-      "mae_m": 1.451,
+      "mae_m": 1.449,
       "pinball_m": 0.489,
       "coverage": 0.496,
-      "width_m": 2.738,
+      "width_m": 2.739,
       "pinball_cal_m": 0.453,
       "coverage_cal": 0.711,
-      "width_cal_m": 3.832
+      "width_cal_m": 3.833
     },
     {
       "subset": "nov_ene",
@@ -4812,7 +4812,7 @@
       "horizon_days": 90,
       "model": "ridge_loc",
       "n": 256,
-      "mae_m": 1.361,
+      "mae_m": 1.36,
       "pinball_m": 0.425,
       "coverage": 0.621,
       "width_m": 3.352,
@@ -4899,10 +4899,10 @@
       "mae_m": 1.451,
       "pinball_m": 0.485,
       "coverage": 0.523,
-      "width_m": 2.807,
+      "width_m": 2.806,
       "pinball_cal_m": 0.456,
       "coverage_cal": 0.684,
-      "width_cal_m": 3.711
+      "width_cal_m": 3.71
     },
     {
       "subset": "nov_ene",
@@ -8004,7 +8004,7 @@
     {
       "model": "analog",
       "horizon_days": 30,
-      "margin_m": 0.189
+      "margin_m": 0.196
     },
     {
       "model": "analog",
@@ -8074,7 +8074,7 @@
     {
       "model": "clim",
       "horizon_days": 30,
-      "margin_m": 0.22
+      "margin_m": 0.227
     },
     {
       "model": "clim",
@@ -8144,7 +8144,7 @@
     {
       "model": "clim_change",
       "horizon_days": 30,
-      "margin_m": 0.082
+      "margin_m": 0.095
     },
     {
       "model": "clim_change",
@@ -8214,7 +8214,7 @@
     {
       "model": "persist",
       "horizon_days": 30,
-      "margin_m": 0.3
+      "margin_m": 0.31
     },
     {
       "model": "persist",
@@ -8284,12 +8284,12 @@
     {
       "model": "ridge_glofas",
       "horizon_days": 30,
-      "margin_m": 0.144
+      "margin_m": 0.15
     },
     {
       "model": "ridge_glofas",
       "horizon_days": 45,
-      "margin_m": 0.346
+      "margin_m": 0.36
     },
     {
       "model": "ridge_glofas",
@@ -8349,7 +8349,7 @@
     {
       "model": "ridge_loc",
       "horizon_days": 21,
-      "margin_m": 0.098
+      "margin_m": 0.1
     },
     {
       "model": "ridge_loc",
@@ -8359,7 +8359,7 @@
     {
       "model": "ridge_loc",
       "horizon_days": 45,
-      "margin_m": 0.069
+      "margin_m": 0.071
     },
     {
       "model": "ridge_loc",

@@ -31,11 +31,11 @@
         "note": "Coordenadas del listado ListaEstacoesTelemetricas de la ANA (estación 67100000, RIO PARAGUAI, Porto Murtinho-MS)."
       },
       "latest": {
-        "date": "2026-12-20",
-        "value": 7.282
+        "date": "2026-12-21",
+        "value": 7.307
       },
       "first_date": "1939-01-01",
-      "count": 31515,
+      "count": 31516,
       "glofas_point": null
     },
     {
@@ -50,11 +50,11 @@
         "note": "Coordenadas del listado de estaciones del INA (red PNA, estación 55, río PARAGUAY)."
       },
       "latest": {
-        "date": "2026-12-21",
-        "value": 8.83
+        "date": "2026-12-22",
+        "value": 8.99
       },
       "first_date": "1910-01-02",
-      "count": 39810,
+      "count": 39811,
       "glofas_point": null
     },
     {
@@ -69,11 +69,11 @@
         "note": "Coordenadas del listado de estaciones del INA (red PNA, estación 57, río PARAGUAY). Nivel de alerta publicado por el INA: 7,8 m; de evacuación: 8,3 m (escala PNA)."
       },
       "latest": {
-        "date": "2026-12-21",
-        "value": 9.06
+        "date": "2026-12-22",
+        "value": 9.3
       },
       "first_date": "2006-01-01",
-      "count": 7555,
+      "count": 7556,
       "glofas_point": null
     }
   ]
