@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { EvaluationView, type StationEvaluation } from '@/components/EvaluationView';
 import { Disclaimer } from '@/components/Notices';
+import { Disclosure } from '@/components/Disclosure';
 import { dataUrl } from '@/lib/config';
 import { RainContextSection } from '@/components/RainContextSection';
 import { OutlookSection } from '@/components/OutlookSection';
@@ -70,7 +71,7 @@ export default async function Pronostico() {
         Para saber si vale la pena pronosticar, probamos qué tan bien habrían acertado métodos sencillos <em>en el pasado</em>,
         a 1 a 7 días. Es un ejercicio de evaluación: no dice qué va a pasar mañana.
       </p>
-      <h3>Cómo se evaluó, en simple</h3>
+      <Disclosure title="Cómo se evaluó, en simple" memoryKey="pronostico-evaluo">
       <ul>
         <li>Cada modelo «simula» pronósticos día a día, usando solo lo que se sabía hasta ese momento. Nunca ve el futuro.</li>
         <li>Se reentrena cada mes con todo el pasado disponible. Sus ajustes se eligen únicamente con datos anteriores.</li>
@@ -81,6 +82,7 @@ export default async function Pronostico() {
           mejora con claridad.
         </li>
       </ul>
+      </Disclosure>
       {invalid.length > 0 && (
         <div className="empty empty-error" role="alert">
           <strong>Algunas evaluaciones publicadas no pasaron la validación</strong> y no se muestran:{' '}
@@ -95,12 +97,14 @@ export default async function Pronostico() {
       ) : (
         <EvaluationView items={items} />
       )}
+      <Disclosure title="Datos abiertos (JSON)" memoryKey="pronostico-json">
       <p>
         Los JSON completos están en <a href={dataUrl('evaluation/dmh-2000086218.json')}>evaluation/&#123;estación&#125;.json</a>; la
         evaluación de la variante operativa (rezagos limitados, modelos en diferencias, intervalos calibrados) en{' '}
         <a href={dataUrl('evaluation/dmh-2000086218.operational.json')}>evaluation/&#123;estación&#125;.operational.json</a> y los
         pronósticos en <a href={dataUrl('forecasts/dmh-2000086218/latest.json')}>forecasts/&#123;estación&#125;/latest.json</a>.
       </p>
+      </Disclosure>
     </>
   );
 }

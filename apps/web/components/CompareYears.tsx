@@ -1,4 +1,5 @@
 'use client';
+import { Disclosure } from './Disclosure';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReconstructedSeries } from '@/lib/contracts';
 import { clientData } from '@/lib/data/client';
@@ -86,7 +87,7 @@ export default function CompareYears({ stationId, stationName }: { stationId: st
     <section aria-labelledby="comparar-title" id="comparar-anios" data-testid="comparar-anios">
       <h2 id="comparar-title">Comparar años</h2>
       <p className="help">
-        Elegí hasta {MAX_COMPARE_YEARS} años y mirá el nivel del río día por día, uno sobre otro. Línea continua: lectura de la DMH. Línea punteada: serie <strong>reconstruida</strong> (antes de 2021 se calcula con el nivel de Puerto Pilcomayo; no son lecturas de {stationName}).
+        Elegí hasta {MAX_COMPARE_YEARS} años y mirá el nivel del río día por día, uno sobre otro. Continua: DMH. Punteada: <strong>reconstruida</strong> (no son lecturas de {stationName}).
       </p>
       {state.status === 'idle' && <p><button type="button" className="btn btn-secondary" onClick={() => void load()}>Cargar comparador (datos de 1910 a hoy)</button></p>}
       {state.status === 'loading' && <p role="status">Cargando la serie…</p>}
@@ -116,6 +117,7 @@ export default function CompareYears({ stationId, stationName }: { stationId: st
           {selected.length > 0 && (
             <>
               <YearChart rows={rows} years={selected} />
+              <Disclosure title="Ver la tabla de picos por año" memoryKey="comparar-tabla">
               <div className="table-wide" tabIndex={0} role="region" aria-label="Tabla desplazable: picos por año">
                 <table>
                   <caption>Pico de cada año elegido (mayor lectura diaria)</caption>
@@ -130,9 +132,13 @@ export default function CompareYears({ stationId, stationName }: { stationId: st
                   </tbody>
                 </table>
               </div>
+              </Disclosure>
             </>
           )}
-          <p className="muted">{state.data.limitations[0]} Máximo oficial de la DMH en Asunción: 9,01 m el 29-05-1983 (la reconstrucción de 1983 da menos).</p>
+          <Disclosure title="Fuentes y límites de la comparación" memoryKey="comparar-limites">
+            <p>Antes de 2021 la serie se calcula con el nivel de Puerto Pilcomayo más un ajuste (reconstruida).</p>
+            <p className="muted">{state.data.limitations[0]} Máximo oficial de la DMH en Asunción: 9,01 m el 29-05-1983 (la reconstrucción de 1983 da menos).</p>
+          </Disclosure>
         </>
       )}
     </section>

@@ -11,6 +11,7 @@ import type { Series } from '@/lib/contracts';
 import { AffectedPanel } from '@/components/AffectedPanel';
 import { CitiesPanel } from '@/components/CitiesPanel';
 import { EmergencyBlock } from '@/components/EmergencyBlock';
+import { Disclosure } from '@/components/Disclosure';
 import { ReturnPeriodSection, RiverStatus } from '@/components/ReturnPeriodSection';
 import { buildCityRows } from '@/lib/cities';
 
@@ -230,6 +231,7 @@ export default async function Home() {
       </div>
 
       <h2>Estado de las fuentes</h2>
+      <Disclosure title="Ver el estado de cada fuente" memoryKey="home-fuentes" testId="estado-fuentes">
       <DataProblem loaded={sources} what="fuentes" />
       {sources.status === 'ok' && (
         <ul className="status-list">
@@ -240,6 +242,7 @@ export default async function Home() {
           ))}
         </ul>
       )}
+      </Disclosure>
       <p><Link href="/datos/">Ver catálogo completo de datos</Link></p>
 
       <h2>Evento destacado: 1983</h2>

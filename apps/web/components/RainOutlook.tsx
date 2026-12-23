@@ -1,11 +1,12 @@
 'use client';
 import { PLUVIAL_NOTE, assessPluvial, type PondingResult } from '@/lib/citizen/pluvial';
-import { RAIN_THRESHOLD_NOTE, classifyRainDay, rainDaySentence } from '@/lib/citizen/rain';
+import { classifyRainDay, rainDaySentence } from '@/lib/citizen/rain';
 import { dayMonth } from '@/lib/citizen/simple';
-import { FORECAST_LABEL, OPEN_METEO_ATTRIBUTION, OPEN_METEO_LINK } from '@/lib/openMeteo';
+import { FORECAST_LABEL } from '@/lib/openMeteo';
 import { rainSummarySentence, summarizeRain } from '@/lib/rain/summary';
 import { useRainForecast } from '@/lib/rain/useRainForecast';
 import { IconCloudRain } from './Icons';
+import { RainSources } from './RainSources';
 
 const mm1 = (n: number) => n.toFixed(1).replace('.', ',');
 
@@ -43,10 +44,7 @@ export function RainOutlook({
         <p className="msg msg-warn" role="status">No pudimos consultar el pronóstico de lluvia: {r.message} No mostramos valores de reemplazo.</p>
       )}
       {r?.status === 'ok' && <Body days={r.days} n={days} ponding={ponding} />}
-      <p className="help">
-        Cantidad y probabilidad son pronósticos de un modelo, no una medición, y fallan más cuanto más lejos. Aviso oficial: DMH. {RAIN_THRESHOLD_NOTE}{' '}
-        {OPEN_METEO_ATTRIBUTION} — <a href={OPEN_METEO_LINK} rel="noreferrer">open-meteo.com</a>.
-      </p>
+      <RainSources memoryKey={`lluvia-${testId}`} extra="Barras: lluvia diaria acumulada (mm). Porcentaje: probabilidad máxima de precipitación del día. Borde ámbar: día de lluvia fuerte." />
     </section>
   );
 }
@@ -85,7 +83,6 @@ function Body({ days, n, ponding }: { days: Parameters<typeof summarizeRain>[0];
           );
         })}
       </ul>
-      <p className="muted">Barras: lluvia diaria acumulada (mm). Porcentaje: probabilidad máxima de precipitación del día. Borde ámbar: día de lluvia fuerte.</p>
       {pa && pa.level !== 'none' && (
         <div className="pluvial-box" role="note" data-testid="aviso-pluvial">
           <strong>{pa.text}</strong> <span>{PLUVIAL_NOTE}</span>

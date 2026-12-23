@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { DemManifest } from '@/lib/contracts';
 import {
-  BIG_DISCLAIMER_BODY,
   BIG_DISCLAIMER_HEAD,
   NOT_ONLY_RIVER,
   PREPARE_LIST,
@@ -57,6 +56,13 @@ import { fullDate } from '@/lib/history/level';
 import type { MapHandle, PlaceMarker } from './ScenarioMap';
 import type * as maplibregl from 'maplibre-gl';
 import { PondingLayerPanel } from './PondingLayerPanel';
+import { Disclosure, CreditsLine } from './Disclosure';
+import { GuidedTour, TourReplayButton } from './GuidedTour';
+import { ShareSimulation } from './ShareSimulation';
+import { buildShareMessage } from '@/lib/share/text';
+import { waitForFrame } from '@/lib/share/wait';
+import type { FrameInfo } from '@/lib/share/overlay';
+import { DISCLAIMER_MORE, DISCLAIMER_SHORT } from '@/lib/ux/copy';
 
 const ScenarioMap = dynamic(() => import('./ScenarioMap'), { ssr: false, loading: () => <div className="map" role="status">Cargando mapa…</div> });
 
@@ -117,7 +123,6 @@ function Loaded({ data }: { data: ScenarioData }) {
   const handle = useRef<MapHandle | null>(null);
   const [msg, setMsg] = useState<{ kind: 'info' | 'warn' | 'error'; text: string } | null>(null);
   const [saveName, setSaveName] = useState('');
-  const [toast, setToast] = useState<string | null>(null);
   const [worst, setWorst] = useState(false);
   const [pess, setPess] = useState(initial.pessimistic);
   const [showWorstMap, setShowWorstMap] = useState(true);
@@ -292,19 +297,36 @@ function Loaded({ data }: { data: ScenarioData }) {
   const shareUrl = () => `${window.location.origin}${window.location.pathname}?${serializeCitizenQuery({ lat: active?.lat, lon: active?.lon, range, shown: date, pessimistic: pess })}`;
   const shareText = () => {
     const tone: Tone = activeAnswer?.a.tone ?? 'unknown';
-    const who = active ? `${active.saved ? active.name : 'Mi lugar'}: ` : '';
     const a = activeAnswer?.a;
     const head = a && a.tone !== 'unknown' ? `${centralVerdict(a, river.ok && river.source === 'perspectiva', past)}. ${worstVerdict(a, past)}` : toneTitleFor(tone, false, past);
-    return `${EMOJI[tone]} ${who}${head} (${past ? `el ${fullDate(date)}` : `para el ${dayMonth(date)}`}).\nEstimación EXPERIMENTAL, no oficial, puede fallar. Seguí a la DMH, la SEN y tu municipalidad.\nMirá el tuyo: ${shareUrl()}`;
+    return buildShareMessage({ emoji: EMOJI[tone], who: active ? `${active.saved ? active.name : 'Mi lugar'}: ` : '', head, when: past ? `el ${fullDate(date)}` : `para el ${dayMonth(date)}`, url: shareUrl() });
   };
-  const copyLink = async () => {
-    const url = shareUrl();
-    try {
-      await navigator.clipboard.writeText(url);
-      setToast('Link copiado.');
-    } catch {
-      setToast(url);
-    }
+  /* ---- exportar imagen / video / GIF (S26): cada cuadro se arma con datos puros; la fecha la mueve el mismo estado que ▶ ---- */
+  const dateRef = useRef(date);
+  useEffect(() => {
+    dateRef.current = date;
+  });
+  const setFrame = useCallback(
+    (d: string) => {
+      setDate(d);
+      return waitForFrame(() => dateRef.current === d);
+    },
+    [],
+  );
+  const frameInfo = (d: string): FrameInfo => {
+    const r = riverBy.get(d) ?? riverForDate({ date: d, today, observations: obs, presets, trend, outlook, outlookMode, history });
+    return {
+      range,
+      date: d,
+      levelText: r.ok ? levelSummary(r.level) : null,
+      tag: riverSourceTag(r),
+      places: entries.map((e) => {
+        const loading = terrain[keyOf(e)] === undefined;
+        const a = answerFor(e, r);
+        const tone: Tone = loading ? 'unknown' : a.tone;
+        return { lat: e.lat, lon: e.lon, name: e.name, tone, symbol: SYMBOL[tone], verdict: loading ? 'calculando…' : centralVerdict(a, r.ok && r.source === 'perspectiva', d < today) };
+      }),
+    };
   };
 
   const refText = river.ok ? nearestReference(river.level.central, presets).sentence : '';
@@ -312,12 +334,17 @@ function Loaded({ data }: { data: ScenarioData }) {
 
   return (
     <div className="citizen">
+      <GuidedTour id="ciudadano" />
       <div className="big-disclaimer" role="note">
-        <strong>{BIG_DISCLAIMER_HEAD}</strong> {BIG_DISCLAIMER_BODY}
+        <strong>{BIG_DISCLAIMER_HEAD}</strong> {DISCLAIMER_SHORT}
       </div>
+      <Disclosure title="Qué quiere decir «experimental»" className="short-more" memoryKey="ciudadano-aviso">
+        <p>{DISCLAIMER_MORE}</p>
+      </Disclosure>
+      <div className="actions"><TourReplayButton id="ciudadano" /></div>
 
       {/* Paso 1 */}
-      <section className="step" aria-labelledby="paso1">
+      <section className="step" aria-labelledby="paso1" data-tour="lugar">
         <h2 id="paso1"><span className="step-n" aria-hidden="true">1</span> Tu lugar</h2>
         <LocationPicker
           heading={null}
@@ -356,7 +383,7 @@ function Loaded({ data }: { data: ScenarioData }) {
       </section>
 
       {/* Paso 2 */}
-      <section className="step" aria-labelledby="paso2">
+      <section className="step" aria-labelledby="paso2" data-tour="fechas">
         <h2 id="paso2"><span className="step-n" aria-hidden="true">2</span> ¿Para qué fecha?</h2>
         <DateRangeControls idPrefix="rango" today={today} min={minDate} max={lastMax} history={history} frameTag={frameTag} range={range} date={date} player={player} onRange={applyRange} />
         <div className="day-strip" role="group" aria-label={active ? `Cómo se ve cada día para ${active.name}` : 'Días'}>
@@ -376,7 +403,7 @@ function Loaded({ data }: { data: ScenarioData }) {
       </section>
 
       {/* Respuesta */}
-      <section className="step" aria-labelledby="respuesta">
+      <section className="step" aria-labelledby="respuesta" data-tour="respuesta">
         <h2 id="respuesta"><span className="step-n" aria-hidden="true">3</span> {past ? `Lo que pasó el ${fullDate(date)}` : `La respuesta para el ${dayMonth(date)}`}</h2>
         <div aria-live={playing ? 'off' : 'polite'} aria-atomic="false" className="answers" data-testid="respuesta">
           <div className="river-box">
@@ -385,14 +412,18 @@ function Loaded({ data }: { data: ScenarioData }) {
                 <p className="river-main">{river.sentence ?? riverSentence(date, river.level, last, today)}</p>
                 {past && river.source === 'reconstruido' && <p className="msg msg-info" role="note" data-testid="aviso-reconstruido"><strong>Reconstruido, no medido.</strong> {river.assumption}</p>}
                 {river.source === 'perspectiva' && <p className="msg msg-warn" role="note"><strong>Perspectiva, muy incierta.</strong> {OUTLOOK_NOTICE}</p>}
-                {refText && <p>{refText}</p>}
                 <p className="muted">{past ? 'Fuente' : 'Dato'}: {river.sourceText}.</p>
                 {river.cautions.map((c) => <p key={c} className="msg msg-warn">{c}</p>)}
-                {river.assumption && !(past && river.source === 'reconstruido') && <p className="msg msg-info">{river.assumption}</p>}
+                {(refText || (river.assumption && !(past && river.source === 'reconstruido')) || (river.daysAhead > 7 && river.source !== 'perspectiva')) && (
+                  <Disclosure title="Cómo se calcula este nivel" memoryKey="ciudadano-nivel" testId="como-se-calcula-nivel">
+                    {refText && <p>{refText}</p>}
+                    {river.assumption && !(past && river.source === 'reconstruido') && <p>{river.assumption}</p>}
+                    {river.daysAhead > 7 && river.source !== 'perspectiva' && <p>Cuanto más lejos la fecha, menos confiable es la estimación.</p>}
+                  </Disclosure>
+                )}
                 {river.source === 'perspectiva' && (
                   <label className="worst-toggle"><input type="checkbox" checked={pess} onChange={(e) => setPess(e.target.checked)} /> Ver el caso pesimista razonable (el nivel que se superaría solo 1 de cada 10 veces)</label>
                 )}
-                {river.daysAhead > 7 && river.source !== 'perspectiva' && <p className="muted">Cuanto más lejos la fecha, menos confiable es la estimación.</p>}
               </>
             ) : (
               <>
@@ -418,6 +449,7 @@ function Loaded({ data }: { data: ScenarioData }) {
                     <>
                       <p className="answer-worst">{worstVerdict(a, past)}</p>
                       <p>{gapSentence(a.marginCentral, past)}</p>
+                      <Disclosure title="Ver más sobre esta respuesta" className="answer-more" memoryKey="ciudadano-respuesta">
                       <p className="muted">
                         {past ? (
                           <>Es lo que dice el relieve del mapa (incluye edificios y árboles) con el nivel de ese día; no es una medición en tu lugar. {a.tone === 'safe' && 'Quedó con buen margen.'}{a.tone === 'near' && 'Quedó cerca: con la incertidumbre podría haber sido alcanzado.'}{a.tone === 'likely' && 'La altura es la del relieve, no la de tu piso.'}</>
@@ -429,6 +461,7 @@ function Loaded({ data }: { data: ScenarioData }) {
                           </>
                         )}
                       </p>
+                      </Disclosure>
                     </>
                   )}
                 </div>
@@ -476,7 +509,7 @@ function Loaded({ data }: { data: ScenarioData }) {
         <h2 id="mapa-h"><span className="step-n" aria-hidden="true">4</span> {past ? `El mapa del ${fullDate(date)}` : `El mapa para el ${dayMonth(date)}`}</h2>
         {problem && <div className="msg msg-error" role="alert">{problem}</div>}
         <SimulationHeader range={range} date={date} levelText={river.ok ? levelSummary(river.level) : null} tag={riverSourceTag(river)} />
-        <div className="map-wrap citizen-map">
+        <div className="map-wrap citizen-map" data-tour="mapa">
           <ScenarioMap
             field={field}
             forceTexture={null}
@@ -494,44 +527,55 @@ function Loaded({ data }: { data: ScenarioData }) {
             onError={setProblem}
           />
         </div>
-        <div className="map-toggles">
-          <label className="worst-toggle"><input type="checkbox" checked={showTodayLine} onChange={(e) => setShowTodayLine(e.target.checked)} /> Mostrar con una línea oscura hasta dónde llega el agua hoy</label>
-          <label className="worst-toggle"><input type="checkbox" checked={showWorstMap} onChange={(e) => setShowWorstMap(e.target.checked)} /> Mostrar también hasta dónde podría llegar en el peor caso razonable (rayado ámbar)</label>
-        </div>
-        <SarRetroOverlay map={mapObj} ready={mapReady} date={date} today={today} />
-        <PondingLayerPanel map={mapObj} ready={mapReady} idPrefix="ciud" />
+        <Disclosure title="Capas y opciones del mapa" memoryKey="ciudadano-capas" testId="opciones-mapa">
+          <div className="map-toggles">
+            <label className="worst-toggle"><input type="checkbox" checked={showTodayLine} onChange={(e) => setShowTodayLine(e.target.checked)} /> Mostrar con una línea oscura hasta dónde llega el agua hoy</label>
+            <label className="worst-toggle"><input type="checkbox" checked={showWorstMap} onChange={(e) => setShowWorstMap(e.target.checked)} /> Mostrar también hasta dónde podría llegar en el peor caso razonable (rayado ámbar)</label>
+          </div>
+          <SarRetroOverlay map={mapObj} ready={mapReady} date={date} today={today} />
+          <PondingLayerPanel map={mapObj} ready={mapReady} idPrefix="ciud" />
+        </Disclosure>
         <div className="legend citizen-legend" aria-label="Leyenda del mapa">
           <span><i className="sw sw-safe" /> Azul: {past ? 'el agua del río con el nivel de ese día (medido o reconstruido)' : 'el agua del río con el nivel más probable de esa fecha'}</span>
           {showTodayLine && <span><i className="sw sw-today" /> Línea oscura: hasta dónde llega el agua hoy</span>}
           {showWorstMap && <span><i className="sw sw-poss" /> Rayado ámbar: {past ? 'podría haber llegado (contando la incertidumbre)' : 'podría llegar (peor caso razonable)'}</span>}
           <span><i className="sw sw-none" /> Sin color: el agua no llegaría según el relieve</span>
         </div>
-        <p className="help">Tocá un punto del mapa para ver ese lugar. {river.ok ? '' : 'Para esta fecha no se dibuja agua porque no hay dato ni estimación.'} Mapa base © OpenStreetMap contributors (OpenFreeMap); relieve Copernicus GLO-30.</p>
+        <p className="help">Tocá un punto del mapa para ver ese lugar. {river.ok ? '' : 'Para esta fecha no se dibuja agua porque no hay dato ni estimación.'}</p>
+        <CreditsLine>Mapa base © OpenStreetMap contributors (OpenFreeMap) · relieve Copernicus GLO-30</CreditsLine>
       </section>
 
       {/* Qué hacer */}
       <section className="step" aria-labelledby="prepararte">
         <h2 id="prepararte">Cómo prepararte</h2>
-        <ul className="prepare">{PREPARE_LIST.map((t) => <li key={t}>{t}</li>)}</ul>
         <p><strong>Emergencias: 911.</strong></p>
+        <Disclosure title="Qué conviene hacer para prepararte" memoryKey="ciudadano-preparar">
+          <ul className="prepare">{PREPARE_LIST.map((t) => <li key={t}>{t}</li>)}</ul>
+        </Disclosure>
       </section>
 
       {/* Compartir */}
-      <section className="step" aria-labelledby="compartir">
-        <h2 id="compartir">Compartir</h2>
-        <div className="actions">
-          <a className="btn" href={`https://wa.me/?text=${encodeURIComponent(shareText())}`} target="_blank" rel="noopener noreferrer">Compartir por WhatsApp</a>
-          <button type="button" className="btn btn-secondary" onClick={() => void copyLink()}>Copiar link</button>
-        </div>
-        <p className="help"><strong>Ojo:</strong> el link incluye la ubicación del lugar elegido. Compartilo solo con personas de confianza.</p>
-        {toast && <p className="help" role="status">{toast}</p>}
+      <section className="step" aria-labelledby="compartir" data-tour="compartir">
+        <h2 id="compartir">Compartir o descargar</h2>
+        <ShareSimulation
+          idPrefix="ciud"
+          map={mapObj}
+          range={range}
+          date={date}
+          shareLink={shareUrl}
+          shareMessage={shareText}
+          setFrame={setFrame}
+          frameInfo={frameInfo}
+          legendSelectors={['.citizen-legend', '.sar-legend', '.ponding-legend']}
+          stopPlayback={player.stop}
+          animatable={diffDays(range.from, range.to) > 0}
+        />
       </section>
 
       {/* Detalles técnicos */}
-      <details className="tech">
-        <summary>Detalles técnicos</summary>
+      <Disclosure title="Cómo se calcula y detalles técnicos" memoryKey="ciudadano-tecnico" testId="detalles-tecnicos">
         <TechDetails river={river} active={active} activeAnswer={activeAnswer?.a ?? null} terrain={active ? terrain[keyOf(active)] : undefined} gauge={gauge} date={date} />
-      </details>
+      </Disclosure>
     </div>
   );
 }

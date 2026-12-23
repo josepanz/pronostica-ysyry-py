@@ -17,6 +17,7 @@ import { formatDate, formatMeters } from '@/lib/series';
 import { STATION_GLOFAS_POINT } from '@/lib/glofas';
 import { STATION_RAIN_AREA } from '@/lib/rain';
 import { anuarioYears, countByQuality, formatYearRanges } from '@/lib/stations';
+import { Disclosure } from '@/components/Disclosure';
 
 export const dynamicParams = false;
 
@@ -108,6 +109,7 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
             Unidad: metros · Fuente: {lastObs?.source_dataset} · Última fecha: {lastObs ? formatDate(lastObs.date) : '—'}. Los huecos se
             muestran cortados y sombreados; no se interpolan.
           </p>
+          <Disclosure title="Sobre esta serie y su cobertura" memoryKey="estacion-serie">
           <p className="muted">
             Serie diaria publicada:{' '}
             {years.length > 0
@@ -117,6 +119,7 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
             {years.length > 0 ? 'Los años anteriores o no validados no están disponibles públicamente. ' : 'El histórico anterior no está disponible públicamente. '}
             El gráfico abre en los últimos 90 días; usá el control inferior para ampliar el rango.
           </p>
+          </Disclosure>
           {quality.suspect > 0 && (
             <p className="msg msg-warn" role="note">
               <strong>{quality.suspect} {quality.suspect === 1 ? 'observación está marcada' : 'observaciones están marcadas'} como «suspect»:</strong>{' '}
@@ -127,8 +130,7 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
             <a className="btn" href={dataUrl(`series/${id}.csv`)} download>Descargar CSV</a>
             <a className="btn btn-secondary" href={dataUrl(`series/${id}.json`)} download>Descargar JSON</a>
           </div>
-          <details>
-            <summary>Ver tabla de los últimos {TABLE_ROWS} días con dato (alternativa accesible al gráfico)</summary>
+          <Disclosure title={`Ver tabla de los últimos ${TABLE_ROWS} días con dato (alternativa accesible al gráfico)`} memoryKey="estacion-tabla">
             <div className="table-scroll">
               <table>
                 <caption>Últimas {TABLE_ROWS} observaciones, más recientes primero. La serie completa está en el CSV.</caption>
@@ -140,7 +142,7 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
                 </tbody>
               </table>
             </div>
-          </details>
+          </Disclosure>
           <h2>Revisiones</h2>
           {series.data.revisions.length === 0 ? (
             <p>Sin revisiones: la fuente no cambió valores ya publicados.</p>

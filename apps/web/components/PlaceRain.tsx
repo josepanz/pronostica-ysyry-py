@@ -2,14 +2,13 @@
 import { longDate } from '@/lib/citizen/simple';
 import type { DateRange } from '@/lib/citizen/range';
 import {
-  RAIN_THRESHOLD_NOTE,
   classifyRainDay,
   inRainWindow,
   rainDaySentence,
   rainForRange,
   rainWindowLastDay,
 } from '@/lib/citizen/rain';
-import { OPEN_METEO_ATTRIBUTION, OPEN_METEO_LINK } from '@/lib/openMeteo';
+import { RainSources } from './RainSources';
 import { dayMonth } from '@/lib/citizen/simple';
 import { PLUVIAL_NOTE, assessPluvial, type PondingResult } from '@/lib/citizen/pluvial';
 import { useRainForecast } from '@/lib/rain/useRainForecast';
@@ -67,10 +66,7 @@ export function PlaceRain({ name, lat, lon, today, range, date, ponding }: { nam
           </>
         );
       })()}
-      <p className="help">
-        Cantidad y probabilidad son pronósticos de un modelo, no una medición, y fallan más cuanto más lejos. Aviso oficial: DMH. {RAIN_THRESHOLD_NOTE}{' '}
-        {OPEN_METEO_ATTRIBUTION} — <a href={OPEN_METEO_LINK} rel="noreferrer">open-meteo.com</a>.
-      </p>
+      <RainSources memoryKey="lluvia-lugar" />
     </section>
     <EmasNearby lat={lat} lon={lon} heading={`Lluvia medida cerca de ${name}`} testId="lluvia-medida-lugar" />
     </>

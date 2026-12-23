@@ -15,6 +15,7 @@ import { clientData } from '@/lib/data/client';
 import { pondingAt, type PondingResult } from '@/lib/citizen/pluvial';
 import { PointScenario } from './PointScenario';
 import { ProjectionControls, useEstimate } from './ProjectionControls';
+import { CreditsLine, Disclosure } from './Disclosure';
 import { todayInAsuncion } from '@/lib/scenarios/trend';
 import { DEFAULT_STATE, type ScenarioState } from '@/lib/scenarios/url';
 import { useScenarioData, type ScenarioData } from '@/lib/scenarios/useScenarioData';
@@ -163,9 +164,7 @@ export function PointPanel({
         <dd>{point.lat.toFixed(5)}, {point.lon.toFixed(5)} (WGS84 / EPSG:4326)</dd>
       </dl>
       <h3>Indicadores preliminares de exposición topográfica</h3>
-      <p className="muted">
-        Tres indicadores independientes, sin índice combinado ni semáforo: ninguno estima por sí solo si el punto se inunda.
-      </p>
+      <p className="muted">Ninguno de estos indicadores estima por sí solo si el punto se inunda.</p>
       <dl className="facts">
         <dt>Elevación DSM</dt>
         <dd>
@@ -197,6 +196,14 @@ export function PointPanel({
             </>
           )}
         </dd>
+      </dl>
+      <p className="msg msg-warn">
+        Es la elevación de la superficie del modelo (DSM, ~30 m por celda). <strong>No es la altura de la vivienda ni la cota
+        del piso.</strong>
+      </p>
+      <CreditsLine>Datos: © OpenStreetMap contributors (ODbL) · relieve Copernicus GLO-30 · MADES (SIAGUAPY)</CreditsLine>
+      <Disclosure title="Más datos, fuentes y límites" memoryKey="mapa-ficha-fuentes" testId="fuentes-ficha">
+      <dl className="facts">
         <dt>Curso de agua con nombre más cercano</dt>
         <dd data-testid="siag-nombre">
           {(siag.status === 'loading' || siag.status === 'idle') && 'Calculando…'}
@@ -230,10 +237,6 @@ export function PointPanel({
           implica que se inunde. {siag.attribution}; sin licencia explícita en la fuente, se usa como información pública con atribución.
         </p>
       )}
-      <p className="msg msg-warn">
-        Es la elevación de la superficie del modelo (DSM, ~30 m por celda). <strong>No es la altura de la vivienda ni la cota
-        del piso.</strong>
-      </p>
       {water.status === 'done' && water.scope === 'country' && (
         <p className="msg msg-warn">
           Fuera del área piloto solo hay ríos nacionales con menor detalle: arroyos, canales y drenajes no se consideran, así que
@@ -260,6 +263,7 @@ export function PointPanel({
           )}
         </>
       )}
+      </Disclosure>
       <PointRain point={point} />
       <ScenarioSection point={point} />
       <h3>Estación más cercana</h3>

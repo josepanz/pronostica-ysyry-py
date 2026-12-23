@@ -3,6 +3,7 @@ import type { Loaded } from '@/lib/data/load';
 import { formatRecord, latestOf, timelineOf } from '@/lib/affected';
 import { formatDate, safeHref } from '@/lib/series';
 import { DataProblem } from './Notices';
+import { Disclosure } from './Disclosure';
 
 const SHORT = (d: string) => {
   const [, m, day] = d.split('-');
@@ -28,11 +29,13 @@ function BigCard({ a, metric, tid }: { a: Affected; metric: string; tid: string 
         {last.as_of_inferred ? 'Alrededor del' : 'Al'} <strong>{formatDate(last.as_of)}</strong> · informó: {m.reported_by}. Fuente: <Source r={last} /> (publicado el {formatDate(last.published_date)}).
       </p>
       {line.length > 1 && (
-        <ol className="affected-line" aria-label={`Evolución: ${m.label}`}>
-          {line.map((r) => (
-            <li key={`${r.as_of}-${r.value}`}><span className="muted">{SHORT(r.as_of)}</span> <strong>{formatRecord(r)}</strong></li>
-          ))}
-        </ol>
+        <Disclosure title="Ver cómo fue cambiando" memoryKey={`afectados-${metric}`}>
+          <ol className="affected-line" aria-label={`Evolución: ${m.label}`}>
+            {line.map((r) => (
+              <li key={`${r.as_of}-${r.value}`}><span className="muted">{SHORT(r.as_of)}</span> <strong>{formatRecord(r)}</strong></li>
+            ))}
+          </ol>
+        </Disclosure>
       )}
     </article>
   );
@@ -57,6 +60,7 @@ export function AffectedPanel({ affected }: { affected: Loaded<Affected> }) {
         <BigCard a={a} metric="evacuated_asuncion_families" tid="familias-asuncion" />
         <BigCard a={a} metric="affected_country_families" tid="familias-pais" />
       </div>
+      <Disclosure title="Otras cifras y definiciones" memoryKey="afectados-otras" testId="afectados-otras">
       <ul className="affected-extra">
         {extra.map((id) => {
           const m = a.metrics.find((x) => x.id === id);
@@ -72,8 +76,8 @@ export function AffectedPanel({ affected }: { affected: Loaded<Affected> }) {
       <div className="msg msg-warn" role="note">
         <strong>Ojo con las definiciones.</strong> «Evacuadas/desplazadas» son familias que salieron de su casa; «afectadas» incluye también familias rodeadas de agua que siguen en su casa. La Municipalidad y el Gobierno miden distinto y en días distintos: no se suman ni se restan entre sí.
       </div>
-      <details>
-        <summary>Ver cada cifra con su cita y su enlace ({a.records.length})</summary>
+      </Disclosure>
+      <Disclosure title={`Ver cada cifra con su cita y su enlace (${a.records.length})`} memoryKey="afectados-citas">
         <ul className="quotes">
           {[...a.records].sort((x, y) => y.as_of.localeCompare(x.as_of) || x.metric.localeCompare(y.metric)).map((r) => {
             const m = a.metrics.find((x) => x.id === r.metric);
@@ -89,7 +93,7 @@ export function AffectedPanel({ affected }: { affected: Loaded<Affected> }) {
         </ul>
         <ul>{a.limitations.map((l) => <li key={l}>{l}</li>)}</ul>
         <p className="muted">Recopilado el {formatDate(a.compiled_on)}{a.verified_on ? `; citas revisadas el ${formatDate(a.verified_on)}` : ''}.</p>
-      </details>
+      </Disclosure>
     </section>
   );
 }

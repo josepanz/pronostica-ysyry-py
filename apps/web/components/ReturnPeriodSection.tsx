@@ -7,6 +7,7 @@ import {
   ownPoints, placeLevel, placementText, statusFrom, type Placement,
 } from '@/lib/returnPeriods';
 import { DataProblem } from './Notices';
+import { Disclosure } from './Disclosure';
 
 const m2 = (n: number) => n.toFixed(2).replace('.', ',');
 
@@ -108,20 +109,26 @@ export function ReturnPeriodSection({ rp, level, date, headingId = 'periodos-de-
         {level !== null && date ? (
           <>El río en Asunción marca <strong>{formatMeters(level)}</strong> ({formatDate(date)}). </>
         ) : null}
-        «1 en 100 años» quiere decir <strong>1 % de probabilidad cada año</strong> (no «una vez cada cien años»: puede pasar dos años seguidos).
+        Es estadística del pasado, no un pronóstico.
       </p>
       <Gauge rp={d} level={level} date={date} />
       {level !== null && (
         <ul className="rp-placement">
           <PlacementLine who="Según el BID (2023)" p={bidPlace} />
-          <PlacementLine who="Según nuestro cálculo" p={ownPlace} />
         </ul>
       )}
-      <div className="msg msg-warn" role="note">
-        <strong>Es estadística del pasado, no un pronóstico.</strong> No dice si el río va a subir o a bajar; dice qué tan raro es el nivel de hoy comparado con los máximos anuales históricos. Los números son de la escala del puerto de Asunción.
-      </div>
-      <details>
-        <summary>Ver los números y de dónde salen</summary>
+      <Disclosure title="Cómo se calcula: números, fuentes y límites" memoryKey="rp-metodo" testId="rp-metodo">
+        {level !== null && (
+          <ul className="rp-placement">
+            <PlacementLine who="Según nuestro cálculo" p={ownPlace} />
+          </ul>
+        )}
+        <p>
+          «1 en 100 años» quiere decir <strong>1 % de probabilidad cada año</strong> (no «una vez cada cien años»: puede pasar dos años seguidos).
+        </p>
+        <p>
+          <strong>No dice si el río va a subir o a bajar:</strong> dice qué tan raro es el nivel de hoy comparado con los máximos anuales históricos. Los números son de la escala del puerto de Asunción.
+        </p>
         <div className="table-wide" tabIndex={0} role="region" aria-label="Tabla desplazable: niveles por período de retorno">
           <table>
             <caption>Nivel de la escala (m) para cada frecuencia: BID vs. nuestro cálculo ({head?.sample_label}; {head?.distribution === 'gev' ? 'GEV' : 'Gumbel'}; entre paréntesis, intervalo de confianza del {Math.round((head?.bootstrap.level ?? 0.95) * 100)} %)</caption>
@@ -188,7 +195,7 @@ export function ReturnPeriodSection({ rp, level, date, headingId = 'periodos-de-
         <p className="muted">
           Un año equivale a una probabilidad de {formatPercent(annualPercent(100))} para «1 en 100». Método completo: <Link href="/metodologia/#periodos-de-retorno" prefetch={false}>Metodología</Link>.
         </p>
-      </details>
+      </Disclosure>
     </section>
   );
 }
