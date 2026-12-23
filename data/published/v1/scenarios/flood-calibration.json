@@ -1,0 +1,2521 @@
+{
+  "dataset": "flood-calibration",
+  "version": "1",
+  "generated_at": "2026-12-23T14:26:10Z",
+  "region_id": "gran-asuncion-limpio",
+  "notice": "Calibración con agua observada por satélite: compara lo simulado con lo que se ve desde el espacio. El radar y el óptico no ven agua bajo edificios, copas ni vegetación inundada: la «falsa alarma» está inflada de forma desconocida.",
+  "method": {
+    "observations": "Sentinel-1 RTC (agua fuera del cauce permanente, clases 1–2 de las máscaras publicadas) y Sentinel-2 L2A (MNDWI > 0, nubes y sombras descartadas con SCL), en las pasadas con el río fuera de su cauce (nivel en Asunción ≥ 5 m).",
+    "domain": "celdas válidas fuera del cauce permanente (JRC GSW ≥ 50 %); «abierto» = DSM − FABDEM < 1 m; «construido/arbolado» = ≥ 1 m; «cerca de arroyos» = a ≤ 3 celdas de un cauce OSM.",
+    "simulation": "connect_level ≤ cota del agua de la fila (perfil del río entre estaciones; modelo anterior = cero + nivel + 1,5 cm/km al norte del puerto) + desvío.",
+    "fit": "El desvío vertical se elige por pasada maximizando F2 (acierto ×2) y se resume con la mediana; se informa también dejando una pasada afuera.",
+    "caveat": "10 observaciones (8 de radar entre 2016 y 2026 y 2 ópticas de diciembre de 2026): el desvío es una estimación con pocos datos, no una constante universal."
+  },
+  "observations": [
+    {
+      "id": "S1 2016-04-14",
+      "sensor": "Sentinel-1 (radar)",
+      "date": "2016-04-14",
+      "level_asuncion_m": 6.15,
+      "path": "sar/masks/20160414T0912-o68.tif",
+      "obs_cells_outside_channel": 41357
+    },
+    {
+      "id": "S1 2018-02-09",
+      "sensor": "Sentinel-1 (radar)",
+      "date": "2018-02-09",
+      "level_asuncion_m": 5.7,
+      "path": "sar/masks/20180209T0911-o68.tif",
+      "obs_cells_outside_channel": 42025
+    },
+    {
+      "id": "S1 2018-04-22",
+      "sensor": "Sentinel-1 (radar)",
+      "date": "2018-04-22",
+      "level_asuncion_m": 5.29,
+      "path": "sar/masks/20180422T0912-o68.tif",
+      "obs_cells_outside_channel": 40130
+    },
+    {
+      "id": "S1 2019-04-05",
+      "sensor": "Sentinel-1 (radar)",
+      "date": "2019-04-05",
+      "level_asuncion_m": 6.35,
+      "path": "sar/masks/20190405T0912-o68.tif",
+      "obs_cells_outside_channel": 33275
+    },
+    {
+      "id": "S1 2023-03-21",
+      "sensor": "Sentinel-1 (radar)",
+      "date": "2023-03-21",
+      "level_asuncion_m": 5.26,
+      "path": "sar/masks/20230321T0913-o68.tif",
+      "obs_cells_outside_channel": 25603
+    },
+    {
+      "id": "S1 2026-12-07",
+      "sensor": "Sentinel-1 (radar)",
+      "date": "2026-12-07",
+      "level_asuncion_m": 5.32,
+      "path": "sar/masks/20261207T0911-o68.tif",
+      "obs_cells_outside_channel": 34980
+    },
+    {
+      "id": "S1 2026-12-12",
+      "sensor": "Sentinel-1 (radar)",
+      "date": "2026-12-12",
+      "level_asuncion_m": 6.38,
+      "path": "sar/masks/20261212T0920-o141.tif",
+      "obs_cells_outside_channel": 37030
+    },
+    {
+      "id": "S1 2026-12-19",
+      "sensor": "Sentinel-1 (radar)",
+      "date": "2026-12-19",
+      "level_asuncion_m": 8.07,
+      "path": "sar/masks/20261219T0911-o68.tif",
+      "obs_cells_outside_channel": 121809
+    },
+    {
+      "id": "S2 2026-12-13",
+      "sensor": "Sentinel-2 (óptico, MNDWI)",
+      "date": "2026-12-13",
+      "level_asuncion_m": 6.63,
+      "path": "optical/masks/20261213.tif",
+      "obs_cells_outside_channel": 83055
+    },
+    {
+      "id": "S2 2026-12-18",
+      "sensor": "Sentinel-2 (óptico, MNDWI)",
+      "date": "2026-12-18",
+      "level_asuncion_m": 7.7,
+      "path": "optical/masks/20261218.tif",
+      "obs_cells_outside_channel": 104339
+    }
+  ],
+  "optical_masks": [
+    {
+      "date": "2026-12-13",
+      "path": "optical/masks/20261213.tif",
+      "sha256": "3b6190b24d5f03167e73104912e9284a64a1cecbaa1b278695a65cc290708735",
+      "bytes": 39820,
+      "scenes": []
+    },
+    {
+      "date": "2026-12-18",
+      "path": "optical/masks/20261218.tif",
+      "sha256": "85b25b36ac2ad71585c179790f9a17e339b04135325036b5ed7a659c21119273",
+      "bytes": 66454,
+      "scenes": []
+    }
+  ],
+  "domains_cells": {
+    "all": 1742388,
+    "open": 1065090,
+    "obstructed": 677298,
+    "near_streams": 153489
+  },
+  "obstructed_fraction": 0.389,
+  "options": {
+    "dsm|burn0|old": {
+      "per_pass": [
+        {
+          "id": "S1 2016-04-14",
+          "date": "2016-04-14",
+          "level_m": 6.15,
+          "at_zero": {
+            "all": {
+              "iou": 0.216,
+              "hit_rate": 0.917,
+              "false_alarm": 0.78,
+              "f2": 0.561,
+              "obs_cells": 41357,
+              "sim_cells": 172529
+            },
+            "open": {
+              "iou": 0.228,
+              "hit_rate": 0.919,
+              "false_alarm": 0.767,
+              "f2": 0.578,
+              "obs_cells": 40795,
+              "sim_cells": 161284
+            },
+            "obstructed": {
+              "iou": 0.038,
+              "hit_rate": 0.769,
+              "false_alarm": 0.962,
+              "f2": 0.16,
+              "obs_cells": 562,
+              "sim_cells": 11245
+            },
+            "near_streams": {
+              "iou": 0.224,
+              "hit_rate": 0.947,
+              "false_alarm": 0.773,
+              "f2": 0.579,
+              "obs_cells": 5556,
+              "sim_cells": 23203
+            }
+          },
+          "best_offset_m": -1.5
+        },
+        {
+          "id": "S1 2018-02-09",
+          "date": "2018-02-09",
+          "level_m": 5.7,
+          "at_zero": {
+            "all": {
+              "iou": 0.079,
+              "hit_rate": 0.331,
+              "false_alarm": 0.907,
+              "f2": 0.219,
+              "obs_cells": 42025,
+              "sim_cells": 149097
+            },
+            "open": {
+              "iou": 0.081,
+              "hit_rate": 0.332,
+              "false_alarm": 0.903,
+              "f2": 0.224,
+              "obs_cells": 41493,
+              "sim_cells": 142107
+            },
+            "obstructed": {
+              "iou": 0.016,
+              "hit_rate": 0.22,
+              "false_alarm": 0.983,
+              "f2": 0.064,
+              "obs_cells": 532,
+              "sim_cells": 6990
+            },
+            "near_streams": {
+              "iou": 0.112,
+              "hit_rate": 0.826,
+              "false_alarm": 0.885,
+              "f2": 0.369,
+              "obs_cells": 2776,
+              "sim_cells": 19968
+            }
+          },
+          "best_offset_m": -1.5
+        },
+        {
+          "id": "S1 2018-04-22",
+          "date": "2018-04-22",
+          "level_m": 5.29,
+          "at_zero": {
+            "all": {
+              "iou": 0.081,
+              "hit_rate": 0.307,
+              "false_alarm": 0.901,
+              "f2": 0.216,
+              "obs_cells": 40130,
+              "sim_cells": 124975
+            },
+            "open": {
+              "iou": 0.083,
+              "hit_rate": 0.31,
+              "false_alarm": 0.899,
+              "f2": 0.22,
+              "obs_cells": 39527,
+              "sim_cells": 120744
+            },
+            "obstructed": {
+              "iou": 0.018,
+              "hit_rate": 0.144,
+              "false_alarm": 0.979,
+              "f2": 0.065,
+              "obs_cells": 603,
+              "sim_cells": 4231
+            },
+            "near_streams": {
+              "iou": 0.122,
+              "hit_rate": 0.819,
+              "false_alarm": 0.874,
+              "f2": 0.39,
+              "obs_cells": 2492,
+              "sim_cells": 16220
+            }
+          },
+          "best_offset_m": -1.25
+        },
+        {
+          "id": "S1 2019-04-05",
+          "date": "2019-04-05",
+          "level_m": 6.35,
+          "at_zero": {
+            "all": {
+              "iou": 0.168,
+              "hit_rate": 0.933,
+              "false_alarm": 0.83,
+              "f2": 0.492,
+              "obs_cells": 33275,
+              "sim_cells": 182408
+            },
+            "open": {
+              "iou": 0.179,
+              "hit_rate": 0.937,
+              "false_alarm": 0.819,
+              "f2": 0.511,
+              "obs_cells": 32720,
+              "sim_cells": 168976
+            },
+            "obstructed": {
+              "iou": 0.029,
+              "hit_rate": 0.705,
+              "false_alarm": 0.971,
+              "f2": 0.125,
+              "obs_cells": 555,
+              "sim_cells": 13432
+            },
+            "near_streams": {
+              "iou": 0.188,
+              "hit_rate": 0.959,
+              "false_alarm": 0.81,
+              "f2": 0.53,
+              "obs_cells": 4848,
+              "sim_cells": 24491
+            }
+          },
+          "best_offset_m": -1.75
+        },
+        {
+          "id": "S1 2023-03-21",
+          "date": "2023-03-21",
+          "level_m": 5.26,
+          "at_zero": {
+            "all": {
+              "iou": 0.122,
+              "hit_rate": 0.636,
+              "false_alarm": 0.869,
+              "f2": 0.36,
+              "obs_cells": 25603,
+              "sim_cells": 123941
+            },
+            "open": {
+              "iou": 0.126,
+              "hit_rate": 0.648,
+              "false_alarm": 0.865,
+              "f2": 0.368,
+              "obs_cells": 24918,
+              "sim_cells": 119884
+            },
+            "obstructed": {
+              "iou": 0.03,
+              "hit_rate": 0.199,
+              "false_alarm": 0.966,
+              "f2": 0.1,
+              "obs_cells": 685,
+              "sim_cells": 4057
+            },
+            "near_streams": {
+              "iou": 0.1,
+              "hit_rate": 0.852,
+              "false_alarm": 0.898,
+              "f2": 0.345,
+              "obs_cells": 1927,
+              "sim_cells": 16079
+            }
+          },
+          "best_offset_m": -1.0
+        },
+        {
+          "id": "S1 2026-12-07",
+          "date": "2026-12-07",
+          "level_m": 5.32,
+          "at_zero": {
+            "all": {
+              "iou": 0.204,
+              "hit_rate": 0.781,
+              "false_alarm": 0.783,
+              "f2": 0.514,
+              "obs_cells": 34980,
+              "sim_cells": 126007
+            },
+            "open": {
+              "iou": 0.21,
+              "hit_rate": 0.797,
+              "false_alarm": 0.778,
+              "f2": 0.525,
+              "obs_cells": 33902,
+              "sim_cells": 121631
+            },
+            "obstructed": {
+              "iou": 0.055,
+              "hit_rate": 0.263,
+              "false_alarm": 0.935,
+              "f2": 0.163,
+              "obs_cells": 1078,
+              "sim_cells": 4376
+            },
+            "near_streams": {
+              "iou": 0.182,
+              "hit_rate": 0.881,
+              "false_alarm": 0.813,
+              "f2": 0.505,
+              "obs_cells": 3458,
+              "sim_cells": 16327
+            }
+          },
+          "best_offset_m": -0.5
+        },
+        {
+          "id": "S1 2026-12-12",
+          "date": "2026-12-12",
+          "level_m": 6.38,
+          "at_zero": {
+            "all": {
+              "iou": 0.205,
+              "hit_rate": 0.844,
+              "false_alarm": 0.787,
+              "f2": 0.531,
+              "obs_cells": 37030,
+              "sim_cells": 146546
+            },
+            "open": {
+              "iou": 0.218,
+              "hit_rate": 0.849,
+              "false_alarm": 0.773,
+              "f2": 0.549,
+              "obs_cells": 35926,
+              "sim_cells": 134207
+            },
+            "obstructed": {
+              "iou": 0.061,
+              "hit_rate": 0.695,
+              "false_alarm": 0.938,
+              "f2": 0.229,
+              "obs_cells": 1104,
+              "sim_cells": 12339
+            },
+            "near_streams": {
+              "iou": 0.176,
+              "hit_rate": 0.983,
+              "false_alarm": 0.823,
+              "f2": 0.514,
+              "obs_cells": 3633,
+              "sim_cells": 20214
+            }
+          },
+          "best_offset_m": -2.0
+        },
+        {
+          "id": "S1 2026-12-19",
+          "date": "2026-12-19",
+          "level_m": 8.07,
+          "at_zero": {
+            "all": {
+              "iou": 0.348,
+              "hit_rate": 0.935,
+              "false_alarm": 0.644,
+              "f2": 0.706,
+              "obs_cells": 121809,
+              "sim_cells": 319448
+            },
+            "open": {
+              "iou": 0.378,
+              "hit_rate": 0.939,
+              "false_alarm": 0.612,
+              "f2": 0.731,
+              "obs_cells": 115881,
+              "sim_cells": 280582
+            },
+            "obstructed": {
+              "iou": 0.127,
+              "hit_rate": 0.852,
+              "false_alarm": 0.87,
+              "f2": 0.404,
+              "obs_cells": 5928,
+              "sim_cells": 38866
+            },
+            "near_streams": {
+              "iou": 0.273,
+              "hit_rate": 0.975,
+              "false_alarm": 0.725,
+              "f2": 0.646,
+              "obs_cells": 12436,
+              "sim_cells": 44073
+            }
+          },
+          "best_offset_m": -0.5
+        },
+        {
+          "id": "S2 2026-12-13",
+          "date": "2026-12-13",
+          "level_m": 6.63,
+          "at_zero": {
+            "all": {
+              "iou": 0.281,
+              "hit_rate": 0.75,
+              "false_alarm": 0.69,
+              "f2": 0.584,
+              "obs_cells": 83055,
+              "sim_cells": 201197
+            },
+            "open": {
+              "iou": 0.299,
+              "hit_rate": 0.758,
+              "false_alarm": 0.669,
+              "f2": 0.603,
+              "obs_cells": 80410,
+              "sim_cells": 184192
+            },
+            "obstructed": {
+              "iou": 0.072,
+              "hit_rate": 0.498,
+              "false_alarm": 0.923,
+              "f2": 0.239,
+              "obs_cells": 2645,
+              "sim_cells": 17005
+            },
+            "near_streams": {
+              "iou": 0.203,
+              "hit_rate": 0.792,
+              "false_alarm": 0.785,
+              "f2": 0.515,
+              "obs_cells": 7605,
+              "sim_cells": 28030
+            }
+          },
+          "best_offset_m": -1.0
+        },
+        {
+          "id": "S2 2026-12-18",
+          "date": "2026-12-18",
+          "level_m": 7.7,
+          "at_zero": {
+            "all": {
+              "iou": 0.371,
+              "hit_rate": 0.899,
+              "false_alarm": 0.613,
+              "f2": 0.711,
+              "obs_cells": 104339,
+              "sim_cells": 242127
+            },
+            "open": {
+              "iou": 0.399,
+              "hit_rate": 0.91,
+              "false_alarm": 0.584,
+              "f2": 0.735,
+              "obs_cells": 97859,
+              "sim_cells": 214041
+            },
+            "obstructed": {
+              "iou": 0.158,
+              "hit_rate": 0.729,
+              "false_alarm": 0.832,
+              "f2": 0.437,
+              "obs_cells": 6480,
+              "sim_cells": 28086
+            },
+            "near_streams": {
+              "iou": 0.281,
+              "hit_rate": 0.922,
+              "false_alarm": 0.712,
+              "f2": 0.64,
+              "obs_cells": 9732,
+              "sim_cells": 31115
+            }
+          },
+          "best_offset_m": -0.75
+        }
+      ],
+      "offset_summary": {
+        "median_m": -1.12,
+        "robust_sd_m": 0.56,
+        "min_m": -2.0,
+        "max_m": -0.5,
+        "n": 10
+      }
+    },
+    "dsm|burn0|profile": {
+      "per_pass": [
+        {
+          "id": "S1 2016-04-14",
+          "date": "2016-04-14",
+          "level_m": 6.15,
+          "at_zero": {
+            "all": {
+              "iou": 0.196,
+              "hit_rate": 0.922,
+              "false_alarm": 0.801,
+              "f2": 0.535,
+              "obs_cells": 41357,
+              "sim_cells": 191261
+            },
+            "open": {
+              "iou": 0.209,
+              "hit_rate": 0.924,
+              "false_alarm": 0.787,
+              "f2": 0.554,
+              "obs_cells": 40795,
+              "sim_cells": 176965
+            },
+            "obstructed": {
+              "iou": 0.031,
+              "hit_rate": 0.794,
+              "false_alarm": 0.969,
+              "f2": 0.135,
+              "obs_cells": 562,
+              "sim_cells": 14296
+            },
+            "near_streams": {
+              "iou": 0.199,
+              "hit_rate": 0.952,
+              "false_alarm": 0.799,
+              "f2": 0.545,
+              "obs_cells": 5556,
+              "sim_cells": 26292
+            }
+          },
+          "best_offset_m": -2.0
+        },
+        {
+          "id": "S1 2018-02-09",
+          "date": "2018-02-09",
+          "level_m": 5.7,
+          "at_zero": {
+            "all": {
+              "iou": 0.073,
+              "hit_rate": 0.339,
+              "false_alarm": 0.915,
+              "f2": 0.213,
+              "obs_cells": 42025,
+              "sim_cells": 167105
+            },
+            "open": {
+              "iou": 0.076,
+              "hit_rate": 0.34,
+              "false_alarm": 0.911,
+              "f2": 0.218,
+              "obs_cells": 41493,
+              "sim_cells": 158186
+            },
+            "obstructed": {
+              "iou": 0.015,
+              "hit_rate": 0.265,
+              "false_alarm": 0.984,
+              "f2": 0.064,
+              "obs_cells": 532,
+              "sim_cells": 8919
+            },
+            "near_streams": {
+              "iou": 0.1,
+              "hit_rate": 0.841,
+              "false_alarm": 0.898,
+              "f2": 0.344,
+              "obs_cells": 2776,
+              "sim_cells": 22794
+            }
+          },
+          "best_offset_m": -1.5
+        },
+        {
+          "id": "S1 2018-04-22",
+          "date": "2018-04-22",
+          "level_m": 5.29,
+          "at_zero": {
+            "all": {
+              "iou": 0.075,
+              "hit_rate": 0.319,
+              "false_alarm": 0.911,
+              "f2": 0.21,
+              "obs_cells": 40130,
+              "sim_cells": 143882
+            },
+            "open": {
+              "iou": 0.077,
+              "hit_rate": 0.321,
+              "false_alarm": 0.909,
+              "f2": 0.214,
+              "obs_cells": 39527,
+              "sim_cells": 138734
+            },
+            "obstructed": {
+              "iou": 0.019,
+              "hit_rate": 0.174,
+              "false_alarm": 0.98,
+              "f2": 0.069,
+              "obs_cells": 603,
+              "sim_cells": 5148
+            },
+            "near_streams": {
+              "iou": 0.106,
+              "hit_rate": 0.83,
+              "false_alarm": 0.892,
+              "f2": 0.355,
+              "obs_cells": 2492,
+              "sim_cells": 19149
+            }
+          },
+          "best_offset_m": -1.25
+        },
+        {
+          "id": "S1 2019-04-05",
+          "date": "2019-04-05",
+          "level_m": 6.35,
+          "at_zero": {
+            "all": {
+              "iou": 0.153,
+              "hit_rate": 0.939,
+              "false_alarm": 0.845,
+              "f2": 0.466,
+              "obs_cells": 33275,
+              "sim_cells": 201898
+            },
+            "open": {
+              "iou": 0.165,
+              "hit_rate": 0.942,
+              "false_alarm": 0.834,
+              "f2": 0.488,
+              "obs_cells": 32720,
+              "sim_cells": 185125
+            },
+            "obstructed": {
+              "iou": 0.026,
+              "hit_rate": 0.78,
+              "false_alarm": 0.974,
+              "f2": 0.114,
+              "obs_cells": 555,
+              "sim_cells": 16773
+            },
+            "near_streams": {
+              "iou": 0.168,
+              "hit_rate": 0.968,
+              "false_alarm": 0.831,
+              "f2": 0.498,
+              "obs_cells": 4848,
+              "sim_cells": 27728
+            }
+          },
+          "best_offset_m": -2.25
+        },
+        {
+          "id": "S1 2023-03-21",
+          "date": "2023-03-21",
+          "level_m": 5.26,
+          "at_zero": {
+            "all": {
+              "iou": 0.111,
+              "hit_rate": 0.656,
+              "false_alarm": 0.882,
+              "f2": 0.343,
+              "obs_cells": 25603,
+              "sim_cells": 142543
+            },
+            "open": {
+              "iou": 0.114,
+              "hit_rate": 0.668,
+              "false_alarm": 0.879,
+              "f2": 0.351,
+              "obs_cells": 24918,
+              "sim_cells": 137666
+            },
+            "obstructed": {
+              "iou": 0.028,
+              "hit_rate": 0.223,
+              "false_alarm": 0.969,
+              "f2": 0.1,
+              "obs_cells": 685,
+              "sim_cells": 4877
+            },
+            "near_streams": {
+              "iou": 0.088,
+              "hit_rate": 0.872,
+              "false_alarm": 0.911,
+              "f2": 0.315,
+              "obs_cells": 1927,
+              "sim_cells": 18923
+            }
+          },
+          "best_offset_m": -1.5
+        },
+        {
+          "id": "S1 2026-12-07",
+          "date": "2026-12-07",
+          "level_m": 5.32,
+          "at_zero": {
+            "all": {
+              "iou": 0.182,
+              "hit_rate": 0.812,
+              "false_alarm": 0.81,
+              "f2": 0.49,
+              "obs_cells": 34980,
+              "sim_cells": 149727
+            },
+            "open": {
+              "iou": 0.187,
+              "hit_rate": 0.828,
+              "false_alarm": 0.805,
+              "f2": 0.502,
+              "obs_cells": 33902,
+              "sim_cells": 143930
+            },
+            "obstructed": {
+              "iou": 0.054,
+              "hit_rate": 0.325,
+              "false_alarm": 0.94,
+              "f2": 0.173,
+              "obs_cells": 1078,
+              "sim_cells": 5797
+            },
+            "near_streams": {
+              "iou": 0.151,
+              "hit_rate": 0.9,
+              "false_alarm": 0.846,
+              "f2": 0.457,
+              "obs_cells": 3458,
+              "sim_cells": 20230
+            }
+          },
+          "best_offset_m": -1.25
+        },
+        {
+          "id": "S1 2026-12-12",
+          "date": "2026-12-12",
+          "level_m": 6.38,
+          "at_zero": {
+            "all": {
+              "iou": 0.196,
+              "hit_rate": 0.847,
+              "false_alarm": 0.797,
+              "f2": 0.519,
+              "obs_cells": 37030,
+              "sim_cells": 154225
+            },
+            "open": {
+              "iou": 0.209,
+              "hit_rate": 0.851,
+              "false_alarm": 0.783,
+              "f2": 0.538,
+              "obs_cells": 35926,
+              "sim_cells": 140531
+            },
+            "obstructed": {
+              "iou": 0.057,
+              "hit_rate": 0.721,
+              "false_alarm": 0.942,
+              "f2": 0.22,
+              "obs_cells": 1104,
+              "sim_cells": 13694
+            },
+            "near_streams": {
+              "iou": 0.166,
+              "hit_rate": 0.985,
+              "false_alarm": 0.834,
+              "f2": 0.496,
+              "obs_cells": 3633,
+              "sim_cells": 21526
+            }
+          },
+          "best_offset_m": -2.25
+        },
+        {
+          "id": "S1 2026-12-19",
+          "date": "2026-12-19",
+          "level_m": 8.07,
+          "at_zero": {
+            "all": {
+              "iou": 0.324,
+              "hit_rate": 0.945,
+              "false_alarm": 0.67,
+              "f2": 0.688,
+              "obs_cells": 121809,
+              "sim_cells": 349177
+            },
+            "open": {
+              "iou": 0.353,
+              "hit_rate": 0.949,
+              "false_alarm": 0.64,
+              "f2": 0.714,
+              "obs_cells": 115881,
+              "sim_cells": 305691
+            },
+            "obstructed": {
+              "iou": 0.118,
+              "hit_rate": 0.882,
+              "false_alarm": 0.88,
+              "f2": 0.389,
+              "obs_cells": 5928,
+              "sim_cells": 43486
+            },
+            "near_streams": {
+              "iou": 0.264,
+              "hit_rate": 0.981,
+              "false_alarm": 0.734,
+              "f2": 0.638,
+              "obs_cells": 12436,
+              "sim_cells": 45898
+            }
+          },
+          "best_offset_m": -1.25
+        },
+        {
+          "id": "S2 2026-12-13",
+          "date": "2026-12-13",
+          "level_m": 6.63,
+          "at_zero": {
+            "all": {
+              "iou": 0.274,
+              "hit_rate": 0.793,
+              "false_alarm": 0.705,
+              "f2": 0.593,
+              "obs_cells": 83055,
+              "sim_cells": 223160
+            },
+            "open": {
+              "iou": 0.294,
+              "hit_rate": 0.801,
+              "false_alarm": 0.682,
+              "f2": 0.614,
+              "obs_cells": 80410,
+              "sim_cells": 202840
+            },
+            "obstructed": {
+              "iou": 0.065,
+              "hit_rate": 0.526,
+              "false_alarm": 0.931,
+              "f2": 0.225,
+              "obs_cells": 2645,
+              "sim_cells": 20320
+            },
+            "near_streams": {
+              "iou": 0.205,
+              "hit_rate": 0.861,
+              "false_alarm": 0.788,
+              "f2": 0.534,
+              "obs_cells": 7605,
+              "sim_cells": 30960
+            }
+          },
+          "best_offset_m": -1.0
+        },
+        {
+          "id": "S2 2026-12-18",
+          "date": "2026-12-18",
+          "level_m": 7.7,
+          "at_zero": {
+            "all": {
+              "iou": 0.355,
+              "hit_rate": 0.923,
+              "false_alarm": 0.634,
+              "f2": 0.708,
+              "obs_cells": 104339,
+              "sim_cells": 263001
+            },
+            "open": {
+              "iou": 0.386,
+              "hit_rate": 0.932,
+              "false_alarm": 0.603,
+              "f2": 0.734,
+              "obs_cells": 97859,
+              "sim_cells": 230016
+            },
+            "obstructed": {
+              "iou": 0.147,
+              "hit_rate": 0.78,
+              "false_alarm": 0.847,
+              "f2": 0.429,
+              "obs_cells": 6480,
+              "sim_cells": 32985
+            },
+            "near_streams": {
+              "iou": 0.265,
+              "hit_rate": 0.957,
+              "false_alarm": 0.732,
+              "f2": 0.632,
+              "obs_cells": 9732,
+              "sim_cells": 34772
+            }
+          },
+          "best_offset_m": -1.0
+        }
+      ],
+      "offset_summary": {
+        "median_m": -1.38,
+        "robust_sd_m": 0.37,
+        "min_m": -2.25,
+        "max_m": -1.0,
+        "n": 10
+      }
+    },
+    "fabdem|burn0|old": {
+      "per_pass": [
+        {
+          "id": "S1 2016-04-14",
+          "date": "2016-04-14",
+          "level_m": 6.15,
+          "at_zero": {
+            "all": {
+              "iou": 0.169,
+              "hit_rate": 0.919,
+              "false_alarm": 0.828,
+              "f2": 0.491,
+              "obs_cells": 41357,
+              "sim_cells": 221246
+            },
+            "open": {
+              "iou": 0.21,
+              "hit_rate": 0.919,
+              "false_alarm": 0.786,
+              "f2": 0.554,
+              "obs_cells": 40795,
+              "sim_cells": 174969
+            },
+            "obstructed": {
+              "iou": 0.011,
+              "hit_rate": 0.884,
+              "false_alarm": 0.989,
+              "f2": 0.051,
+              "obs_cells": 562,
+              "sim_cells": 46277
+            },
+            "near_streams": {
+              "iou": 0.167,
+              "hit_rate": 0.939,
+              "false_alarm": 0.832,
+              "f2": 0.49,
+              "obs_cells": 5556,
+              "sim_cells": 31001
+            }
+          },
+          "best_offset_m": -1.5
+        },
+        {
+          "id": "S1 2018-02-09",
+          "date": "2018-02-09",
+          "level_m": 5.7,
+          "at_zero": {
+            "all": {
+              "iou": 0.064,
+              "hit_rate": 0.335,
+              "false_alarm": 0.927,
+              "f2": 0.195,
+              "obs_cells": 42025,
+              "sim_cells": 192305
+            },
+            "open": {
+              "iou": 0.076,
+              "hit_rate": 0.333,
+              "false_alarm": 0.91,
+              "f2": 0.216,
+              "obs_cells": 41493,
+              "sim_cells": 154414
+            },
+            "obstructed": {
+              "iou": 0.006,
+              "hit_rate": 0.43,
+              "false_alarm": 0.994,
+              "f2": 0.029,
+              "obs_cells": 532,
+              "sim_cells": 37891
+            },
+            "near_streams": {
+              "iou": 0.087,
+              "hit_rate": 0.823,
+              "false_alarm": 0.911,
+              "f2": 0.31,
+              "obs_cells": 2776,
+              "sim_cells": 25754
+            }
+          },
+          "best_offset_m": -1.25
+        },
+        {
+          "id": "S1 2018-04-22",
+          "date": "2018-04-22",
+          "level_m": 5.29,
+          "at_zero": {
+            "all": {
+              "iou": 0.066,
+              "hit_rate": 0.313,
+              "false_alarm": 0.923,
+              "f2": 0.194,
+              "obs_cells": 40130,
+              "sim_cells": 163443
+            },
+            "open": {
+              "iou": 0.077,
+              "hit_rate": 0.313,
+              "false_alarm": 0.907,
+              "f2": 0.212,
+              "obs_cells": 39527,
+              "sim_cells": 133626
+            },
+            "obstructed": {
+              "iou": 0.006,
+              "hit_rate": 0.313,
+              "false_alarm": 0.994,
+              "f2": 0.029,
+              "obs_cells": 603,
+              "sim_cells": 29817
+            },
+            "near_streams": {
+              "iou": 0.093,
+              "hit_rate": 0.799,
+              "false_alarm": 0.905,
+              "f2": 0.323,
+              "obs_cells": 2492,
+              "sim_cells": 20901
+            }
+          },
+          "best_offset_m": -0.75
+        },
+        {
+          "id": "S1 2019-04-05",
+          "date": "2019-04-05",
+          "level_m": 6.35,
+          "at_zero": {
+            "all": {
+              "iou": 0.132,
+              "hit_rate": 0.935,
+              "false_alarm": 0.867,
+              "f2": 0.424,
+              "obs_cells": 33275,
+              "sim_cells": 233836
+            },
+            "open": {
+              "iou": 0.165,
+              "hit_rate": 0.935,
+              "false_alarm": 0.833,
+              "f2": 0.486,
+              "obs_cells": 32720,
+              "sim_cells": 183640
+            },
+            "obstructed": {
+              "iou": 0.01,
+              "hit_rate": 0.906,
+              "false_alarm": 0.99,
+              "f2": 0.048,
+              "obs_cells": 555,
+              "sim_cells": 50196
+            },
+            "near_streams": {
+              "iou": 0.139,
+              "hit_rate": 0.96,
+              "false_alarm": 0.86,
+              "f2": 0.442,
+              "obs_cells": 4848,
+              "sim_cells": 33275
+            }
+          },
+          "best_offset_m": -1.75
+        },
+        {
+          "id": "S1 2023-03-21",
+          "date": "2023-03-21",
+          "level_m": 5.26,
+          "at_zero": {
+            "all": {
+              "iou": 0.098,
+              "hit_rate": 0.654,
+              "false_alarm": 0.896,
+              "f2": 0.317,
+              "obs_cells": 25603,
+              "sim_cells": 161654
+            },
+            "open": {
+              "iou": 0.116,
+              "hit_rate": 0.657,
+              "false_alarm": 0.876,
+              "f2": 0.353,
+              "obs_cells": 24918,
+              "sim_cells": 132381
+            },
+            "obstructed": {
+              "iou": 0.013,
+              "hit_rate": 0.555,
+              "false_alarm": 0.987,
+              "f2": 0.059,
+              "obs_cells": 685,
+              "sim_cells": 29273
+            },
+            "near_streams": {
+              "iou": 0.08,
+              "hit_rate": 0.866,
+              "false_alarm": 0.919,
+              "f2": 0.294,
+              "obs_cells": 1927,
+              "sim_cells": 20664
+            }
+          },
+          "best_offset_m": -1.0
+        },
+        {
+          "id": "S1 2026-12-07",
+          "date": "2026-12-07",
+          "level_m": 5.32,
+          "at_zero": {
+            "all": {
+              "iou": 0.163,
+              "hit_rate": 0.801,
+              "false_alarm": 0.83,
+              "f2": 0.46,
+              "obs_cells": 34980,
+              "sim_cells": 164675
+            },
+            "open": {
+              "iou": 0.194,
+              "hit_rate": 0.805,
+              "false_alarm": 0.797,
+              "f2": 0.505,
+              "obs_cells": 33902,
+              "sim_cells": 134455
+            },
+            "obstructed": {
+              "iou": 0.023,
+              "hit_rate": 0.656,
+              "false_alarm": 0.977,
+              "f2": 0.102,
+              "obs_cells": 1078,
+              "sim_cells": 30220
+            },
+            "near_streams": {
+              "iou": 0.142,
+              "hit_rate": 0.883,
+              "false_alarm": 0.855,
+              "f2": 0.438,
+              "obs_cells": 3458,
+              "sim_cells": 21043
+            }
+          },
+          "best_offset_m": -0.5
+        },
+        {
+          "id": "S1 2026-12-12",
+          "date": "2026-12-12",
+          "level_m": 6.38,
+          "at_zero": {
+            "all": {
+              "iou": 0.164,
+              "hit_rate": 0.853,
+              "false_alarm": 0.831,
+              "f2": 0.471,
+              "obs_cells": 37030,
+              "sim_cells": 187197
+            },
+            "open": {
+              "iou": 0.202,
+              "hit_rate": 0.852,
+              "false_alarm": 0.791,
+              "f2": 0.528,
+              "obs_cells": 35926,
+              "sim_cells": 146402
+            },
+            "obstructed": {
+              "iou": 0.024,
+              "hit_rate": 0.896,
+              "false_alarm": 0.976,
+              "f2": 0.109,
+              "obs_cells": 1104,
+              "sim_cells": 40795
+            },
+            "near_streams": {
+              "iou": 0.128,
+              "hit_rate": 0.98,
+              "false_alarm": 0.871,
+              "f2": 0.422,
+              "obs_cells": 3633,
+              "sim_cells": 27702
+            }
+          },
+          "best_offset_m": -2.25
+        },
+        {
+          "id": "S1 2026-12-19",
+          "date": "2026-12-19",
+          "level_m": 8.07,
+          "at_zero": {
+            "all": {
+              "iou": 0.3,
+              "hit_rate": 0.94,
+              "false_alarm": 0.694,
+              "f2": 0.664,
+              "obs_cells": 121809,
+              "sim_cells": 374852
+            },
+            "open": {
+              "iou": 0.366,
+              "hit_rate": 0.939,
+              "false_alarm": 0.625,
+              "f2": 0.722,
+              "obs_cells": 115881,
+              "sim_cells": 290073
+            },
+            "obstructed": {
+              "iou": 0.067,
+              "hit_rate": 0.966,
+              "false_alarm": 0.932,
+              "f2": 0.264,
+              "obs_cells": 5928,
+              "sim_cells": 84779
+            },
+            "near_streams": {
+              "iou": 0.229,
+              "hit_rate": 0.983,
+              "false_alarm": 0.77,
+              "f2": 0.593,
+              "obs_cells": 12436,
+              "sim_cells": 53212
+            }
+          },
+          "best_offset_m": -0.5
+        },
+        {
+          "id": "S2 2026-12-13",
+          "date": "2026-12-13",
+          "level_m": 6.63,
+          "at_zero": {
+            "all": {
+              "iou": 0.232,
+              "hit_rate": 0.756,
+              "false_alarm": 0.749,
+              "f2": 0.539,
+              "obs_cells": 83055,
+              "sim_cells": 250375
+            },
+            "open": {
+              "iou": 0.286,
+              "hit_rate": 0.76,
+              "false_alarm": 0.686,
+              "f2": 0.592,
+              "obs_cells": 80410,
+              "sim_cells": 194857
+            },
+            "obstructed": {
+              "iou": 0.03,
+              "hit_rate": 0.635,
+              "false_alarm": 0.97,
+              "f2": 0.127,
+              "obs_cells": 2645,
+              "sim_cells": 55518
+            },
+            "near_streams": {
+              "iou": 0.16,
+              "hit_rate": 0.796,
+              "false_alarm": 0.833,
+              "f2": 0.454,
+              "obs_cells": 7605,
+              "sim_cells": 36323
+            }
+          },
+          "best_offset_m": -1.5
+        },
+        {
+          "id": "S2 2026-12-18",
+          "date": "2026-12-18",
+          "level_m": 7.7,
+          "at_zero": {
+            "all": {
+              "iou": 0.315,
+              "hit_rate": 0.914,
+              "false_alarm": 0.675,
+              "f2": 0.671,
+              "obs_cells": 104339,
+              "sim_cells": 293205
+            },
+            "open": {
+              "iou": 0.386,
+              "hit_rate": 0.916,
+              "false_alarm": 0.6,
+              "f2": 0.728,
+              "obs_cells": 97859,
+              "sim_cells": 224194
+            },
+            "obstructed": {
+              "iou": 0.081,
+              "hit_rate": 0.873,
+              "false_alarm": 0.918,
+              "f2": 0.298,
+              "obs_cells": 6480,
+              "sim_cells": 69011
+            },
+            "near_streams": {
+              "iou": 0.221,
+              "hit_rate": 0.949,
+              "false_alarm": 0.777,
+              "f2": 0.575,
+              "obs_cells": 9732,
+              "sim_cells": 41410
+            }
+          },
+          "best_offset_m": -1.25
+        }
+      ],
+      "offset_summary": {
+        "median_m": -1.25,
+        "robust_sd_m": 0.56,
+        "min_m": -2.25,
+        "max_m": -0.5,
+        "n": 10
+      }
+    },
+    "fabdem|burn0|profile": {
+      "per_pass": [
+        {
+          "id": "S1 2016-04-14",
+          "date": "2016-04-14",
+          "level_m": 6.15,
+          "at_zero": {
+            "all": {
+              "iou": 0.154,
+              "hit_rate": 0.924,
+              "false_alarm": 0.844,
+              "f2": 0.466,
+              "obs_cells": 41357,
+              "sim_cells": 244252
+            },
+            "open": {
+              "iou": 0.193,
+              "hit_rate": 0.924,
+              "false_alarm": 0.804,
+              "f2": 0.531,
+              "obs_cells": 40795,
+              "sim_cells": 192014
+            },
+            "obstructed": {
+              "iou": 0.01,
+              "hit_rate": 0.89,
+              "false_alarm": 0.99,
+              "f2": 0.046,
+              "obs_cells": 562,
+              "sim_cells": 52238
+            },
+            "near_streams": {
+              "iou": 0.146,
+              "hit_rate": 0.948,
+              "false_alarm": 0.853,
+              "f2": 0.454,
+              "obs_cells": 5556,
+              "sim_cells": 35775
+            }
+          },
+          "best_offset_m": -2.25
+        },
+        {
+          "id": "S1 2018-02-09",
+          "date": "2018-02-09",
+          "level_m": 5.7,
+          "at_zero": {
+            "all": {
+              "iou": 0.059,
+              "hit_rate": 0.341,
+              "false_alarm": 0.933,
+              "f2": 0.188,
+              "obs_cells": 42025,
+              "sim_cells": 213411
+            },
+            "open": {
+              "iou": 0.071,
+              "hit_rate": 0.34,
+              "false_alarm": 0.917,
+              "f2": 0.209,
+              "obs_cells": 41493,
+              "sim_cells": 170585
+            },
+            "obstructed": {
+              "iou": 0.006,
+              "hit_rate": 0.449,
+              "false_alarm": 0.994,
+              "f2": 0.027,
+              "obs_cells": 532,
+              "sim_cells": 42826
+            },
+            "near_streams": {
+              "iou": 0.079,
+              "hit_rate": 0.84,
+              "false_alarm": 0.919,
+              "f2": 0.291,
+              "obs_cells": 2776,
+              "sim_cells": 28950
+            }
+          },
+          "best_offset_m": -1.75
+        },
+        {
+          "id": "S1 2018-04-22",
+          "date": "2018-04-22",
+          "level_m": 5.29,
+          "at_zero": {
+            "all": {
+              "iou": 0.061,
+              "hit_rate": 0.323,
+              "false_alarm": 0.931,
+              "f2": 0.187,
+              "obs_cells": 40130,
+              "sim_cells": 187267
+            },
+            "open": {
+              "iou": 0.072,
+              "hit_rate": 0.323,
+              "false_alarm": 0.916,
+              "f2": 0.206,
+              "obs_cells": 39527,
+              "sim_cells": 151730
+            },
+            "obstructed": {
+              "iou": 0.006,
+              "hit_rate": 0.35,
+              "false_alarm": 0.994,
+              "f2": 0.028,
+              "obs_cells": 603,
+              "sim_cells": 35537
+            },
+            "near_streams": {
+              "iou": 0.081,
+              "hit_rate": 0.813,
+              "false_alarm": 0.917,
+              "f2": 0.294,
+              "obs_cells": 2492,
+              "sim_cells": 24525
+            }
+          },
+          "best_offset_m": -1.25
+        },
+        {
+          "id": "S1 2019-04-05",
+          "date": "2019-04-05",
+          "level_m": 6.35,
+          "at_zero": {
+            "all": {
+              "iou": 0.121,
+              "hit_rate": 0.941,
+              "false_alarm": 0.879,
+              "f2": 0.401,
+              "obs_cells": 33275,
+              "sim_cells": 257728
+            },
+            "open": {
+              "iou": 0.151,
+              "hit_rate": 0.941,
+              "false_alarm": 0.847,
+              "f2": 0.463,
+              "obs_cells": 32720,
+              "sim_cells": 201924
+            },
+            "obstructed": {
+              "iou": 0.009,
+              "hit_rate": 0.924,
+              "false_alarm": 0.991,
+              "f2": 0.044,
+              "obs_cells": 555,
+              "sim_cells": 55804
+            },
+            "near_streams": {
+              "iou": 0.123,
+              "hit_rate": 0.968,
+              "false_alarm": 0.876,
+              "f2": 0.409,
+              "obs_cells": 4848,
+              "sim_cells": 37966
+            }
+          },
+          "best_offset_m": -2.25
+        },
+        {
+          "id": "S1 2023-03-21",
+          "date": "2023-03-21",
+          "level_m": 5.26,
+          "at_zero": {
+            "all": {
+              "iou": 0.089,
+              "hit_rate": 0.676,
+              "false_alarm": 0.907,
+              "f2": 0.301,
+              "obs_cells": 25603,
+              "sim_cells": 185230
+            },
+            "open": {
+              "iou": 0.106,
+              "hit_rate": 0.676,
+              "false_alarm": 0.888,
+              "f2": 0.337,
+              "obs_cells": 24918,
+              "sim_cells": 150323
+            },
+            "obstructed": {
+              "iou": 0.013,
+              "hit_rate": 0.647,
+              "false_alarm": 0.987,
+              "f2": 0.059,
+              "obs_cells": 685,
+              "sim_cells": 34907
+            },
+            "near_streams": {
+              "iou": 0.07,
+              "hit_rate": 0.888,
+              "false_alarm": 0.929,
+              "f2": 0.268,
+              "obs_cells": 1927,
+              "sim_cells": 24164
+            }
+          },
+          "best_offset_m": -1.5
+        },
+        {
+          "id": "S1 2026-12-07",
+          "date": "2026-12-07",
+          "level_m": 5.32,
+          "at_zero": {
+            "all": {
+              "iou": 0.146,
+              "hit_rate": 0.83,
+              "false_alarm": 0.85,
+              "f2": 0.436,
+              "obs_cells": 34980,
+              "sim_cells": 193348
+            },
+            "open": {
+              "iou": 0.174,
+              "hit_rate": 0.832,
+              "false_alarm": 0.819,
+              "f2": 0.484,
+              "obs_cells": 33902,
+              "sim_cells": 156195
+            },
+            "obstructed": {
+              "iou": 0.022,
+              "hit_rate": 0.749,
+              "false_alarm": 0.978,
+              "f2": 0.097,
+              "obs_cells": 1078,
+              "sim_cells": 37153
+            },
+            "near_streams": {
+              "iou": 0.12,
+              "hit_rate": 0.901,
+              "false_alarm": 0.878,
+              "f2": 0.395,
+              "obs_cells": 3458,
+              "sim_cells": 25547
+            }
+          },
+          "best_offset_m": -1.25
+        },
+        {
+          "id": "S1 2026-12-12",
+          "date": "2026-12-12",
+          "level_m": 6.38,
+          "at_zero": {
+            "all": {
+              "iou": 0.159,
+              "hit_rate": 0.86,
+              "false_alarm": 0.837,
+              "f2": 0.464,
+              "obs_cells": 37030,
+              "sim_cells": 195277
+            },
+            "open": {
+              "iou": 0.195,
+              "hit_rate": 0.859,
+              "false_alarm": 0.798,
+              "f2": 0.52,
+              "obs_cells": 35926,
+              "sim_cells": 152756
+            },
+            "obstructed": {
+              "iou": 0.023,
+              "hit_rate": 0.901,
+              "false_alarm": 0.977,
+              "f2": 0.106,
+              "obs_cells": 1104,
+              "sim_cells": 42521
+            },
+            "near_streams": {
+              "iou": 0.122,
+              "hit_rate": 0.983,
+              "false_alarm": 0.877,
+              "f2": 0.409,
+              "obs_cells": 3633,
+              "sim_cells": 29117
+            }
+          },
+          "best_offset_m": -2.25
+        },
+        {
+          "id": "S1 2026-12-19",
+          "date": "2026-12-19",
+          "level_m": 8.07,
+          "at_zero": {
+            "all": {
+              "iou": 0.28,
+              "hit_rate": 0.95,
+              "false_alarm": 0.716,
+              "f2": 0.646,
+              "obs_cells": 121809,
+              "sim_cells": 407320
+            },
+            "open": {
+              "iou": 0.342,
+              "hit_rate": 0.948,
+              "false_alarm": 0.652,
+              "f2": 0.705,
+              "obs_cells": 115881,
+              "sim_cells": 315796
+            },
+            "obstructed": {
+              "iou": 0.063,
+              "hit_rate": 0.97,
+              "false_alarm": 0.937,
+              "f2": 0.25,
+              "obs_cells": 5928,
+              "sim_cells": 91524
+            },
+            "near_streams": {
+              "iou": 0.224,
+              "hit_rate": 0.988,
+              "false_alarm": 0.776,
+              "f2": 0.588,
+              "obs_cells": 12436,
+              "sim_cells": 54748
+            }
+          },
+          "best_offset_m": -1.25
+        },
+        {
+          "id": "S2 2026-12-13",
+          "date": "2026-12-13",
+          "level_m": 6.63,
+          "at_zero": {
+            "all": {
+              "iou": 0.227,
+              "hit_rate": 0.8,
+              "false_alarm": 0.759,
+              "f2": 0.547,
+              "obs_cells": 83055,
+              "sim_cells": 275578
+            },
+            "open": {
+              "iou": 0.281,
+              "hit_rate": 0.805,
+              "false_alarm": 0.698,
+              "f2": 0.604,
+              "obs_cells": 80410,
+              "sim_cells": 214642
+            },
+            "obstructed": {
+              "iou": 0.028,
+              "hit_rate": 0.644,
+              "false_alarm": 0.972,
+              "f2": 0.119,
+              "obs_cells": 2645,
+              "sim_cells": 60936
+            },
+            "near_streams": {
+              "iou": 0.155,
+              "hit_rate": 0.862,
+              "false_alarm": 0.841,
+              "f2": 0.457,
+              "obs_cells": 7605,
+              "sim_cells": 41280
+            }
+          },
+          "best_offset_m": -2.25
+        },
+        {
+          "id": "S2 2026-12-18",
+          "date": "2026-12-18",
+          "level_m": 7.7,
+          "at_zero": {
+            "all": {
+              "iou": 0.299,
+              "hit_rate": 0.93,
+              "false_alarm": 0.694,
+              "f2": 0.66,
+              "obs_cells": 104339,
+              "sim_cells": 317418
+            },
+            "open": {
+              "iou": 0.367,
+              "hit_rate": 0.933,
+              "false_alarm": 0.623,
+              "f2": 0.72,
+              "obs_cells": 97859,
+              "sim_cells": 242156
+            },
+            "obstructed": {
+              "iou": 0.075,
+              "hit_rate": 0.88,
+              "false_alarm": 0.924,
+              "f2": 0.282,
+              "obs_cells": 6480,
+              "sim_cells": 75262
+            },
+            "near_streams": {
+              "iou": 0.216,
+              "hit_rate": 0.968,
+              "false_alarm": 0.783,
+              "f2": 0.573,
+              "obs_cells": 9732,
+              "sim_cells": 43331
+            }
+          },
+          "best_offset_m": -1.25
+        }
+      ],
+      "offset_summary": {
+        "median_m": -1.62,
+        "robust_sd_m": 0.56,
+        "min_m": -2.25,
+        "max_m": -1.25,
+        "n": 10
+      }
+    }
+  },
+  "burn": [
+    {
+      "depth_m": 0.0,
+      "mean_f2_fitted": 0.5037,
+      "mean_hit_near_streams": 0.7935,
+      "median_offset_m": -1.62
+    },
+    {
+      "depth_m": 1.0,
+      "mean_f2_fitted": 0.5032,
+      "mean_hit_near_streams": 0.8136,
+      "median_offset_m": -1.62
+    },
+    {
+      "depth_m": 2.0,
+      "mean_f2_fitted": 0.5008,
+      "mean_hit_near_streams": 0.8245,
+      "median_offset_m": -1.62
+    },
+    {
+      "depth_m": 3.0,
+      "mean_f2_fitted": 0.4986,
+      "mean_hit_near_streams": 0.8271,
+      "median_offset_m": -1.62
+    }
+  ],
+  "selected": {
+    "terrain": "fabdem",
+    "burn_depth_m": 2.0,
+    "surface": "profile",
+    "bias_m": -1.62,
+    "bias_robust_sd_m": 0.56,
+    "bias_range_m": [
+      -2.5,
+      -1.25
+    ],
+    "n_passes": 10
+  },
+  "final_per_pass": [
+    {
+      "id": "S1 2016-04-14",
+      "date": "2016-04-14",
+      "level_m": 6.15,
+      "offset_used_m": -1.5,
+      "in_sample_offset_m": -1.62,
+      "all": {
+        "iou": 0.23,
+        "hit_rate": 0.866,
+        "false_alarm": 0.762,
+        "f2": 0.567,
+        "obs_cells": 41357,
+        "sim_cells": 150259
+      },
+      "all_in_sample": {
+        "iou": 0.24,
+        "hit_rate": 0.855,
+        "false_alarm": 0.75,
+        "f2": 0.576,
+        "obs_cells": 41357,
+        "sim_cells": 141699
+      },
+      "open": {
+        "iou": 0.27,
+        "hit_rate": 0.866,
+        "false_alarm": 0.719,
+        "f2": 0.612,
+        "obs_cells": 40795,
+        "sim_cells": 125638
+      },
+      "open_in_sample": {
+        "iou": 0.278,
+        "hit_rate": 0.856,
+        "false_alarm": 0.708,
+        "f2": 0.617,
+        "obs_cells": 40795,
+        "sim_cells": 119807
+      },
+      "obstructed": {
+        "iou": 0.018,
+        "hit_rate": 0.808,
+        "false_alarm": 0.982,
+        "f2": 0.084,
+        "obs_cells": 562,
+        "sim_cells": 24621
+      },
+      "obstructed_in_sample": {
+        "iou": 0.02,
+        "hit_rate": 0.797,
+        "false_alarm": 0.98,
+        "f2": 0.093,
+        "obs_cells": 562,
+        "sim_cells": 21892
+      },
+      "near_streams": {
+        "iou": 0.227,
+        "hit_rate": 0.908,
+        "false_alarm": 0.767,
+        "f2": 0.575,
+        "obs_cells": 5556,
+        "sim_cells": 21663
+      },
+      "near_streams_in_sample": {
+        "iou": 0.239,
+        "hit_rate": 0.898,
+        "false_alarm": 0.754,
+        "f2": 0.587,
+        "obs_cells": 5556,
+        "sim_cells": 20262
+      }
+    },
+    {
+      "id": "S1 2018-02-09",
+      "date": "2018-02-09",
+      "level_m": 5.7,
+      "offset_used_m": -1.5,
+      "in_sample_offset_m": -1.62,
+      "all": {
+        "iou": 0.086,
+        "hit_rate": 0.292,
+        "false_alarm": 0.891,
+        "f2": 0.218,
+        "obs_cells": 42025,
+        "sim_cells": 112816
+      },
+      "all_in_sample": {
+        "iou": 0.089,
+        "hit_rate": 0.281,
+        "false_alarm": 0.884,
+        "f2": 0.219,
+        "obs_cells": 42025,
+        "sim_cells": 101717
+      },
+      "open": {
+        "iou": 0.095,
+        "hit_rate": 0.292,
+        "false_alarm": 0.877,
+        "f2": 0.229,
+        "obs_cells": 41493,
+        "sim_cells": 98578
+      },
+      "open_in_sample": {
+        "iou": 0.098,
+        "hit_rate": 0.281,
+        "false_alarm": 0.87,
+        "f2": 0.228,
+        "obs_cells": 41493,
+        "sim_cells": 89858
+      },
+      "obstructed": {
+        "iou": 0.01,
+        "hit_rate": 0.265,
+        "false_alarm": 0.99,
+        "f2": 0.043,
+        "obs_cells": 532,
+        "sim_cells": 14238
+      },
+      "obstructed_in_sample": {
+        "iou": 0.011,
+        "hit_rate": 0.242,
+        "false_alarm": 0.989,
+        "f2": 0.046,
+        "obs_cells": 532,
+        "sim_cells": 11859
+      },
+      "near_streams": {
+        "iou": 0.116,
+        "hit_rate": 0.755,
+        "false_alarm": 0.879,
+        "f2": 0.368,
+        "obs_cells": 2776,
+        "sim_cells": 17350
+      },
+      "near_streams_in_sample": {
+        "iou": 0.122,
+        "hit_rate": 0.742,
+        "false_alarm": 0.872,
+        "f2": 0.378,
+        "obs_cells": 2776,
+        "sim_cells": 16156
+      }
+    },
+    {
+      "id": "S1 2018-04-22",
+      "date": "2018-04-22",
+      "level_m": 5.29,
+      "offset_used_m": -1.75,
+      "in_sample_offset_m": -1.62,
+      "all": {
+        "iou": 0.105,
+        "hit_rate": 0.224,
+        "false_alarm": 0.835,
+        "f2": 0.209,
+        "obs_cells": 40130,
+        "sim_cells": 54597
+      },
+      "all_in_sample": {
+        "iou": 0.099,
+        "hit_rate": 0.234,
+        "false_alarm": 0.853,
+        "f2": 0.21,
+        "obs_cells": 40130,
+        "sim_cells": 63833
+      },
+      "open": {
+        "iou": 0.11,
+        "hit_rate": 0.225,
+        "false_alarm": 0.823,
+        "f2": 0.214,
+        "obs_cells": 39527,
+        "sim_cells": 50248
+      },
+      "open_in_sample": {
+        "iou": 0.105,
+        "hit_rate": 0.235,
+        "false_alarm": 0.84,
+        "f2": 0.215,
+        "obs_cells": 39527,
+        "sim_cells": 58303
+      },
+      "obstructed": {
+        "iou": 0.018,
+        "hit_rate": 0.144,
+        "false_alarm": 0.98,
+        "f2": 0.064,
+        "obs_cells": 603,
+        "sim_cells": 4349
+      },
+      "obstructed_in_sample": {
+        "iou": 0.015,
+        "hit_rate": 0.154,
+        "false_alarm": 0.983,
+        "f2": 0.059,
+        "obs_cells": 603,
+        "sim_cells": 5530
+      },
+      "near_streams": {
+        "iou": 0.141,
+        "hit_rate": 0.683,
+        "false_alarm": 0.849,
+        "f2": 0.4,
+        "obs_cells": 2492,
+        "sim_cells": 11293
+      },
+      "near_streams_in_sample": {
+        "iou": 0.13,
+        "hit_rate": 0.696,
+        "false_alarm": 0.862,
+        "f2": 0.384,
+        "obs_cells": 2492,
+        "sim_cells": 12605
+      }
+    },
+    {
+      "id": "S1 2019-04-05",
+      "date": "2019-04-05",
+      "level_m": 6.35,
+      "offset_used_m": -1.5,
+      "in_sample_offset_m": -1.62,
+      "all": {
+        "iou": 0.176,
+        "hit_rate": 0.883,
+        "false_alarm": 0.82,
+        "f2": 0.495,
+        "obs_cells": 33275,
+        "sim_cells": 163478
+      },
+      "all_in_sample": {
+        "iou": 0.182,
+        "hit_rate": 0.873,
+        "false_alarm": 0.813,
+        "f2": 0.504,
+        "obs_cells": 33275,
+        "sim_cells": 155340
+      },
+      "open": {
+        "iou": 0.208,
+        "hit_rate": 0.884,
+        "false_alarm": 0.786,
+        "f2": 0.544,
+        "obs_cells": 32720,
+        "sim_cells": 135198
+      },
+      "open_in_sample": {
+        "iou": 0.214,
+        "hit_rate": 0.874,
+        "false_alarm": 0.779,
+        "f2": 0.55,
+        "obs_cells": 32720,
+        "sim_cells": 129291
+      },
+      "obstructed": {
+        "iou": 0.016,
+        "hit_rate": 0.805,
+        "false_alarm": 0.984,
+        "f2": 0.073,
+        "obs_cells": 555,
+        "sim_cells": 28280
+      },
+      "obstructed_in_sample": {
+        "iou": 0.017,
+        "hit_rate": 0.782,
+        "false_alarm": 0.983,
+        "f2": 0.077,
+        "obs_cells": 555,
+        "sim_cells": 26049
+      },
+      "near_streams": {
+        "iou": 0.19,
+        "hit_rate": 0.924,
+        "false_alarm": 0.807,
+        "f2": 0.525,
+        "obs_cells": 4848,
+        "sim_cells": 23276
+      },
+      "near_streams_in_sample": {
+        "iou": 0.196,
+        "hit_rate": 0.919,
+        "false_alarm": 0.801,
+        "f2": 0.534,
+        "obs_cells": 4848,
+        "sim_cells": 22338
+      }
+    },
+    {
+      "id": "S1 2023-03-21",
+      "date": "2023-03-21",
+      "level_m": 5.26,
+      "offset_used_m": -1.75,
+      "in_sample_offset_m": -1.62,
+      "all": {
+        "iou": 0.156,
+        "hit_rate": 0.41,
+        "false_alarm": 0.8,
+        "f2": 0.339,
+        "obs_cells": 25603,
+        "sim_cells": 52356
+      },
+      "all_in_sample": {
+        "iou": 0.15,
+        "hit_rate": 0.441,
+        "false_alarm": 0.815,
+        "f2": 0.346,
+        "obs_cells": 25603,
+        "sim_cells": 60881
+      },
+      "open": {
+        "iou": 0.165,
+        "hit_rate": 0.416,
+        "false_alarm": 0.785,
+        "f2": 0.35,
+        "obs_cells": 24918,
+        "sim_cells": 48256
+      },
+      "open_in_sample": {
+        "iou": 0.16,
+        "hit_rate": 0.447,
+        "false_alarm": 0.8,
+        "f2": 0.359,
+        "obs_cells": 24918,
+        "sim_cells": 55753
+      },
+      "obstructed": {
+        "iou": 0.028,
+        "hit_rate": 0.188,
+        "false_alarm": 0.969,
+        "f2": 0.094,
+        "obs_cells": 685,
+        "sim_cells": 4100
+      },
+      "obstructed_in_sample": {
+        "iou": 0.024,
+        "hit_rate": 0.203,
+        "false_alarm": 0.973,
+        "f2": 0.088,
+        "obs_cells": 685,
+        "sim_cells": 5128
+      },
+      "near_streams": {
+        "iou": 0.122,
+        "hit_rate": 0.731,
+        "false_alarm": 0.872,
+        "f2": 0.376,
+        "obs_cells": 1927,
+        "sim_cells": 11017
+      },
+      "near_streams_in_sample": {
+        "iou": 0.112,
+        "hit_rate": 0.745,
+        "false_alarm": 0.884,
+        "f2": 0.358,
+        "obs_cells": 1927,
+        "sim_cells": 12350
+      }
+    },
+    {
+      "id": "S1 2026-12-07",
+      "date": "2026-12-07",
+      "level_m": 5.32,
+      "offset_used_m": -1.75,
+      "in_sample_offset_m": -1.62,
+      "all": {
+        "iou": 0.243,
+        "hit_rate": 0.529,
+        "false_alarm": 0.689,
+        "f2": 0.464,
+        "obs_cells": 34980,
+        "sim_cells": 59499
+      },
+      "all_in_sample": {
+        "iou": 0.236,
+        "hit_rate": 0.577,
+        "false_alarm": 0.715,
+        "f2": 0.479,
+        "obs_cells": 34980,
+        "sim_cells": 70660
+      },
+      "open": {
+        "iou": 0.259,
+        "hit_rate": 0.537,
+        "false_alarm": 0.667,
+        "f2": 0.479,
+        "obs_cells": 33902,
+        "sim_cells": 54694
+      },
+      "open_in_sample": {
+        "iou": 0.254,
+        "hit_rate": 0.586,
+        "false_alarm": 0.691,
+        "f2": 0.497,
+        "obs_cells": 33902,
+        "sim_cells": 64320
+      },
+      "obstructed": {
+        "iou": 0.049,
+        "hit_rate": 0.256,
+        "false_alarm": 0.943,
+        "f2": 0.151,
+        "obs_cells": 1078,
+        "sim_cells": 4805
+      },
+      "obstructed_in_sample": {
+        "iou": 0.043,
+        "hit_rate": 0.282,
+        "false_alarm": 0.952,
+        "f2": 0.143,
+        "obs_cells": 1078,
+        "sim_cells": 6340
+      },
+      "near_streams": {
+        "iou": 0.199,
+        "hit_rate": 0.749,
+        "false_alarm": 0.787,
+        "f2": 0.498,
+        "obs_cells": 3458,
+        "sim_cells": 12185
+      },
+      "near_streams_in_sample": {
+        "iou": 0.187,
+        "hit_rate": 0.768,
+        "false_alarm": 0.801,
+        "f2": 0.488,
+        "obs_cells": 3458,
+        "sim_cells": 13370
+      }
+    },
+    {
+      "id": "S1 2026-12-12",
+      "date": "2026-12-12",
+      "level_m": 6.38,
+      "offset_used_m": -1.5,
+      "in_sample_offset_m": -1.62,
+      "all": {
+        "iou": 0.224,
+        "hit_rate": 0.822,
+        "false_alarm": 0.764,
+        "f2": 0.549,
+        "obs_cells": 37030,
+        "sim_cells": 129000
+      },
+      "all_in_sample": {
+        "iou": 0.234,
+        "hit_rate": 0.816,
+        "false_alarm": 0.753,
+        "f2": 0.558,
+        "obs_cells": 37030,
+        "sim_cells": 122624
+      },
+      "open": {
+        "iou": 0.261,
+        "hit_rate": 0.822,
+        "false_alarm": 0.723,
+        "f2": 0.59,
+        "obs_cells": 35926,
+        "sim_cells": 106717
+      },
+      "open_in_sample": {
+        "iou": 0.27,
+        "hit_rate": 0.817,
+        "false_alarm": 0.712,
+        "f2": 0.597,
+        "obs_cells": 35926,
+        "sim_cells": 102052
+      },
+      "obstructed": {
+        "iou": 0.039,
+        "hit_rate": 0.803,
+        "false_alarm": 0.96,
+        "f2": 0.166,
+        "obs_cells": 1104,
+        "sim_cells": 22283
+      },
+      "obstructed_in_sample": {
+        "iou": 0.042,
+        "hit_rate": 0.789,
+        "false_alarm": 0.958,
+        "f2": 0.174,
+        "obs_cells": 1104,
+        "sim_cells": 20572
+      },
+      "near_streams": {
+        "iou": 0.182,
+        "hit_rate": 0.96,
+        "false_alarm": 0.816,
+        "f2": 0.52,
+        "obs_cells": 3633,
+        "sim_cells": 18993
+      },
+      "near_streams_in_sample": {
+        "iou": 0.189,
+        "hit_rate": 0.956,
+        "false_alarm": 0.809,
+        "f2": 0.531,
+        "obs_cells": 3633,
+        "sim_cells": 18200
+      }
+    },
+    {
+      "id": "S1 2026-12-19",
+      "date": "2026-12-19",
+      "level_m": 8.07,
+      "offset_used_m": -1.75,
+      "in_sample_offset_m": -1.62,
+      "all": {
+        "iou": 0.371,
+        "hit_rate": 0.851,
+        "false_alarm": 0.603,
+        "f2": 0.692,
+        "obs_cells": 121809,
+        "sim_cells": 261079
+      },
+      "all_in_sample": {
+        "iou": 0.367,
+        "hit_rate": 0.864,
+        "false_alarm": 0.61,
+        "f2": 0.695,
+        "obs_cells": 121809,
+        "sim_cells": 269802
+      },
+      "open": {
+        "iou": 0.441,
+        "hit_rate": 0.847,
+        "false_alarm": 0.521,
+        "f2": 0.734,
+        "obs_cells": 115881,
+        "sim_cells": 204852
+      },
+      "open_in_sample": {
+        "iou": 0.439,
+        "hit_rate": 0.86,
+        "false_alarm": 0.528,
+        "f2": 0.739,
+        "obs_cells": 115881,
+        "sim_cells": 211085
+      },
+      "obstructed": {
+        "iou": 0.097,
+        "hit_rate": 0.924,
+        "false_alarm": 0.903,
+        "f2": 0.343,
+        "obs_cells": 5928,
+        "sim_cells": 56227
+      },
+      "obstructed_in_sample": {
+        "iou": 0.093,
+        "hit_rate": 0.932,
+        "false_alarm": 0.906,
+        "f2": 0.335,
+        "obs_cells": 5928,
+        "sim_cells": 58717
+      },
+      "near_streams": {
+        "iou": 0.262,
+        "hit_rate": 0.895,
+        "false_alarm": 0.729,
+        "f2": 0.612,
+        "obs_cells": 12436,
+        "sim_cells": 41134
+      },
+      "near_streams_in_sample": {
+        "iou": 0.256,
+        "hit_rate": 0.904,
+        "false_alarm": 0.737,
+        "f2": 0.608,
+        "obs_cells": 12436,
+        "sim_cells": 42668
+      }
+    },
+    {
+      "id": "S2 2026-12-13",
+      "date": "2026-12-13",
+      "level_m": 6.63,
+      "offset_used_m": -1.5,
+      "in_sample_offset_m": -1.62,
+      "all": {
+        "iou": 0.292,
+        "hit_rate": 0.715,
+        "false_alarm": 0.67,
+        "f2": 0.58,
+        "obs_cells": 83055,
+        "sim_cells": 180074
+      },
+      "all_in_sample": {
+        "iou": 0.299,
+        "hit_rate": 0.709,
+        "false_alarm": 0.66,
+        "f2": 0.583,
+        "obs_cells": 83055,
+        "sim_cells": 172823
+      },
+      "open": {
+        "iou": 0.342,
+        "hit_rate": 0.72,
+        "false_alarm": 0.606,
+        "f2": 0.618,
+        "obs_cells": 80410,
+        "sim_cells": 146931
+      },
+      "open_in_sample": {
+        "iou": 0.348,
+        "hit_rate": 0.714,
+        "false_alarm": 0.595,
+        "f2": 0.619,
+        "obs_cells": 80410,
+        "sim_cells": 141898
+      },
+      "obstructed": {
+        "iou": 0.044,
+        "hit_rate": 0.564,
+        "false_alarm": 0.955,
+        "f2": 0.171,
+        "obs_cells": 2645,
+        "sim_cells": 33143
+      },
+      "obstructed_in_sample": {
+        "iou": 0.045,
+        "hit_rate": 0.546,
+        "false_alarm": 0.953,
+        "f2": 0.174,
+        "obs_cells": 2645,
+        "sim_cells": 30925
+      },
+      "near_streams": {
+        "iou": 0.208,
+        "hit_rate": 0.76,
+        "false_alarm": 0.777,
+        "f2": 0.513,
+        "obs_cells": 7605,
+        "sim_cells": 25875
+      },
+      "near_streams_in_sample": {
+        "iou": 0.216,
+        "hit_rate": 0.753,
+        "false_alarm": 0.768,
+        "f2": 0.52,
+        "obs_cells": 7605,
+        "sim_cells": 24675
+      }
+    },
+    {
+      "id": "S2 2026-12-18",
+      "date": "2026-12-18",
+      "level_m": 7.7,
+      "offset_used_m": -1.75,
+      "in_sample_offset_m": -1.62,
+      "all": {
+        "iou": 0.397,
+        "hit_rate": 0.832,
+        "false_alarm": 0.568,
+        "f2": 0.702,
+        "obs_cells": 104339,
+        "sim_cells": 200881
+      },
+      "all_in_sample": {
+        "iou": 0.392,
+        "hit_rate": 0.845,
+        "false_alarm": 0.578,
+        "f2": 0.704,
+        "obs_cells": 104339,
+        "sim_cells": 209024
+      },
+      "open": {
+        "iou": 0.469,
+        "hit_rate": 0.833,
+        "false_alarm": 0.482,
+        "f2": 0.743,
+        "obs_cells": 97859,
+        "sim_cells": 157206
+      },
+      "open_in_sample": {
+        "iou": 0.465,
+        "hit_rate": 0.846,
+        "false_alarm": 0.492,
+        "f2": 0.747,
+        "obs_cells": 97859,
+        "sim_cells": 163080
+      },
+      "obstructed": {
+        "iou": 0.118,
+        "hit_rate": 0.815,
+        "false_alarm": 0.879,
+        "f2": 0.379,
+        "obs_cells": 6480,
+        "sim_cells": 43675
+      },
+      "obstructed_in_sample": {
+        "iou": 0.114,
+        "hit_rate": 0.827,
+        "false_alarm": 0.883,
+        "f2": 0.373,
+        "obs_cells": 6480,
+        "sim_cells": 45944
+      },
+      "near_streams": {
+        "iou": 0.259,
+        "hit_rate": 0.855,
+        "false_alarm": 0.729,
+        "f2": 0.597,
+        "obs_cells": 9732,
+        "sim_cells": 30746
+      },
+      "near_streams_in_sample": {
+        "iou": 0.252,
+        "hit_rate": 0.864,
+        "false_alarm": 0.737,
+        "f2": 0.593,
+        "obs_cells": 9732,
+        "sim_cells": 32006
+      }
+    }
+  ],
+  "limitations": [
+    "10 observaciones (radar de 2016 y 2026 y óptico de diciembre de 2026): poco para validar. El desvío puede cambiar con la crecida o el año.",
+    "Las máscaras no ven agua bajo edificios y árboles ni vegetación inundada: el acierto en zonas construidas está subestimado y la falsa alarma sobreestimada.",
+    "El desvío absorbe a la vez el datum (EGM2008 vs escala local), el error vertical del DEM y el nivel real del agua en la orilla; no se puede separar.",
+    "Las observaciones son de una sola hora del día (~06 h local radar, ~11 h óptico); el nivel diario del río puede haber cambiado unos cm."
+  ]
+}
