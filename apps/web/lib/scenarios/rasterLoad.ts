@@ -1,5 +1,5 @@
 import { fromArrayBuffer, type GeoTIFFImage } from 'geotiff';
-import type { DemManifest, ScenarioManifest } from '../contracts';
+import type { ScenarioManifest } from '../contracts';
 import { dataUrl } from '../config';
 import type { RasterField } from './waterLayer';
 
@@ -20,15 +20,12 @@ async function readFloat(path: string, width: number, height: number): Promise<F
   return r instanceof Float32Array ? r : Float32Array.from(r);
 }
 
-/** Descarga connect_level + DEM (≈8 MB en total) y los deja listos para subir a la GPU. */
-export async function loadRasterField(m: ScenarioManifest, dem: DemManifest): Promise<RasterField> {
-  const demFile = dem.files.find((f) => f.path === m.dem_source.path);
-  if (!demFile) throw new Error('El DEM del manifest de escenarios no figura en el manifest del DEM.');
-  if (demFile.sha256 !== m.dem_source.sha256) throw new Error('El DEM publicado cambió desde que se calculó el escenario: hay que regenerar `scenarios build`.');
-  const [connect, elevation] = await Promise.all([
-    readFloat(m.file.path, m.width, m.height),
-    readFloat(demFile.path, demFile.width, demFile.height),
-  ]);
+/**
+ * Descarga connect_level + el terreno (FABDEM desde S24; antes el DSM GLO-30) y los deja listos para subir a la GPU.
+ * El terreno es `m.dem_source` y comparte la grilla del raster de conexión (ancho × alto del manifest).
+ */
+export async function loadRasterField(m: ScenarioManifest): Promise<RasterField> {
+  const [connect, elevation] = await Promise.all([readFloat(m.file.path, m.width, m.height), readFloat(m.dem_source.path, m.width, m.height)]);
   return { width: m.width, height: m.height, bbox: m.bbox, connect, elevation, nodata: m.nodata };
 }
 
@@ -56,9 +53,7 @@ export function connectLevelAt(m: ScenarioManifest, lat: number, lon: number): P
   return cellAt(m.file.path, m, lat, lon);
 }
 
-/** Altura del DSM en un punto (misma grilla que el raster de conexión). null si no hay dato o el DEM no coincide. */
-export async function elevationAt(m: ScenarioManifest, dem: DemManifest | null, lat: number, lon: number): Promise<number | null> {
-  const f = dem?.files.find((x) => x.path === m.dem_source.path);
-  if (!f || f.width !== m.width || f.height !== m.height) return null;
-  return cellAt(f.path, m, lat, lon);
+/** Altura del terreno en un punto (misma grilla que el raster de conexión). null si no hay dato. */
+export async function elevationAt(m: ScenarioManifest, lat: number, lon: number): Promise<number | null> {
+  return cellAt(m.dem_source.path, m, lat, lon);
 }

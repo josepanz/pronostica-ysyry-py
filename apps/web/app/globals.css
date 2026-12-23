@@ -397,6 +397,11 @@ fieldset.modes label { font-weight: 500; display: flex; gap: .5rem; align-items:
 .scen .map { height: min(62vh, 560px); }
 .scen-legend .sw { width: 18px; height: 18px; display: inline-block; border: 1px solid rgba(0,0,0,.35); }
 .sw-safe { background: #08409a; }
+.sw-depth-1 { background: repeating-linear-gradient(135deg, #8cc2ed 0 3px, #d6eaf8 3px 6px); }
+.sw-depth-2 { background: #428dcc; }
+.sw-depth-3 { background: #08409a; }
+.nearby-roads { margin: .4rem 0; padding: .4rem .6rem; border-left: 4px solid #b42318; background: #fff6f5; }
+.nearby-roads p { margin: .25rem 0; }
 .sw-poss { background: repeating-linear-gradient(135deg, #f59e0b 0 3px, #fff3d6 3px 6px); }
 .sw-none { background: #fff; }
 .sw-shallow { background: repeating-linear-gradient(135deg, #9ecaee 0 3px, #eaf3fb 3px 6px); }

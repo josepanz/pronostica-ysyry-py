@@ -6,6 +6,10 @@ import { CLASS_LABEL, SCENARIO_NOTICE, classifyConnect, connectMargin, waterBand
 import { answerForPlace, centralVerdict, worstVerdict, type PlaceTerrain } from '@/lib/citizen/simple';
 import type { DemManifest } from '@/lib/contracts';
 import { connectLevelAt, elevationAt } from '@/lib/scenarios/rasterLoad';
+import { useRoads } from '@/lib/roads/useRoads';
+import { mapWaterParams } from '@/lib/scenarios/waterParams';
+import { todayInAsuncion } from '@/lib/scenarios/trend';
+import { NearbyRoads } from './NearbyRoads';
 
 type ConnResult = { status: 'loading' } | { status: 'outside' } | { status: 'nodata' } | { status: 'error'; message: string } | { status: 'ok'; level: number; elevation: number | null };
 
@@ -33,7 +37,7 @@ export function PointScenario({
   useEffect(() => {
     let alive = true;
     const setConn = (c: ConnResult) => setRes({ key, conn: c });
-    Promise.all([connectLevelAt(manifest, point.lat, point.lon), elevationAt(manifest, dem ?? null, point.lat, point.lon).catch(() => null)])
+    Promise.all([connectLevelAt(manifest, point.lat, point.lon), elevationAt(manifest, point.lat, point.lon).catch(() => null)])
       .then(([v, elev]) => {
         if (!alive) return;
         const [w, s, e, n] = manifest.bbox;
@@ -60,7 +64,7 @@ export function PointScenario({
         </p>
       )}
       {(hypothetical === undefined || hypothetical === null) && estimate?.ok && (
-        <ScaleResult c={c} elevation={conn.elevation} manifest={manifest} estimate={estimate} lat={point.lat} />
+        <ScaleResult c={c} elevation={conn.elevation} manifest={manifest} estimate={estimate} lat={point.lat} lon={point.lon} />
       )}
       {(hypothetical === undefined || hypothetical === null) && estimate && !estimate.ok && <p>No se puede estimar el margen: {estimate.reason}</p>}
       <p className="help">{SCENARIO_NOTICE}</p>
@@ -69,8 +73,11 @@ export function PointScenario({
   );
 }
 
-function ScaleResult({ c, elevation, manifest, estimate, lat }: { c: number; elevation: number | null; manifest: ScenarioManifest; estimate: Extract<Estimate, { ok: true }>; lat: number }) {
+function ScaleResult({ c, elevation, manifest, estimate, lat, lon }: { c: number; elevation: number | null; manifest: ScenarioManifest; estimate: Extract<Estimate, { ok: true }>; lat: number; lon: number }) {
   const band = waterBand(manifest.gauge, estimate.level, lat);
+  const roadsSt = useRoads();
+  const today = todayInAsuncion(new Date());
+  const lut = mapWaterParams(manifest.gauge, estimate.level, { showWorst: true, showToday: false, todayLevel: null, bbox: manifest.bbox });
   const m = connectMargin(c, band);
   const cls = classifyConnect(c, band);
   const { low, central, high } = estimate.level;
@@ -94,6 +101,9 @@ function ScaleResult({ c, elevation, manifest, estimate, lat }: { c: number; ele
         Con el río a <strong>{levelTxt}</strong> en Asunción, el agua llegaría a ~<strong>{f1(band.central)} m s.n.m.</strong> (rango {f1(band.low)}–{f1(band.high)}).
         Este punto queda conectado al río por el relieve recién a <strong>{f1(c)} m s.n.m.</strong> → margen ≈ <strong>{fs1(m.central)} m</strong> (rango {fs1(m.min)} a {fs1(m.max)}).
       </p>
+      {roadsSt.status === 'ready' && lut.lut && (
+        <NearbyRoads roads={roadsSt.roads} params={{ lut: lut.lut, lutSouth: lut.lutSouth ?? 0, lutNorth: lut.lutNorth ?? 1 }} lat={lat} lon={lon} date={estimate.level.date ?? today} today={today} />
+      )}
       <p className={`class class-${cls}`}>
         Clasificación: <strong>{CLASS_LABEL[cls]}</strong>
         {cls === 'connected' && ' — el relieve lo conecta con el río aun en el caso bajo de la banda.'}

@@ -1039,6 +1039,91 @@ async function e2eEmasStale(width) {
   if (!/m[aá]s de 6 horas/.test((await page.getByTestId('emas-viejo').first().textContent().catch(() => '')) ?? '')) fail('no avisa que los datos tienen más de 6 horas');
   await ctx.close();
 }
+// S24 — simulación más realista: profundidad por colores, calles anegadas en el mapa y «calles cerca con agua» en cada lugar.
+// Punto genérico a ~4 km al oeste del centro de Limpio: el terreno queda sobre el peor caso, pero hay calles bajas cerca.
+const S24_POINT = { lat: -25.168, lon: -57.522 };
+async function redPixels(page, selector) {
+  const buf = await page.locator(selector).first().screenshot();
+  return page.evaluate(async (b64) => {
+    const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode();
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height).data;
+    let red = 0, light = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      if (r > 150 && g < 70 && b < 60) red++;              // #b42318 de las calles anegadas
+      else if (b > 200 && r > 120 && r < 190 && g > 170 && g < 215) light++; // celeste de poca profundidad
+    }
+    return { red, light };
+  }, buf.toString('base64'));
+}
+async function e2eS24(path, width) {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `s24 ${path} @${width}`);
+  const fail = (m) => failures.push(`S24 ${path} @${width}: ${m}`);
+  await mockRain(page);
+  const citizen = path === '/me-llega-el-agua/';
+  const q = citizen ? `?lat=${S24_POINT.lat}&lon=${S24_POINT.lon}` : `?fuente=combinada&lat=${S24_POINT.lat}&lon=${S24_POINT.lon}`;
+  await page.goto(`${origin}${BASE}${path}${q}`, { waitUntil: 'networkidle' });
+  try { await page.waitForSelector('canvas.maplibregl-canvas', { timeout: 20000 }); await page.waitForTimeout(3000); } catch { fail('el mapa no creó canvas'); }
+  const mapSel = citizen ? '.citizen-map' : '.map';
+  const depthBox = page.getByTestId('toggle-profundidad');
+  const roadsBox = page.getByTestId('toggle-calles');
+  if ((await depthBox.count()) !== 1 || (await roadsBox.count()) !== 1) { fail('faltan las casillas de profundidad y/o calles'); await ctx.close(); return; }
+  if (await depthBox.isChecked()) fail('la profundidad debe estar apagada por defecto');
+  if (!(await roadsBox.isChecked())) fail('las calles anegadas deben estar encendidas por defecto');
+  if ((await page.getByTestId('leyenda-profundidad').count()) !== 0) fail('la leyenda de profundidad no debería verse con la casilla apagada');
+  // Calles anegadas: línea roja sobre el mapa (se ve al encender, desaparece al apagar) y leyenda
+  await page.locator(mapSel).first().scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
+  const withRoads = await redPixels(page, mapSel);
+  await roadsBox.uncheck();
+  await page.waitForTimeout(1200);
+  const noRoads = await redPixels(page, mapSel);
+  answersLog.push(`@${width} ${path} calles anegadas: ${withRoads.red} px rojos con la capa, ${noRoads.red} sin ella`);
+  if (withRoads.red < 150) fail(`la capa de calles anegadas casi no se ve (${withRoads.red} px rojos)`);
+  if (noRoads.red > withRoads.red * 0.2) fail(`al apagar las calles siguen ${noRoads.red} px rojos`);
+  if ((await page.getByTestId('leyenda-calles').count()) !== 0) fail('la leyenda de calles sigue con la casilla apagada');
+  await roadsBox.check();
+  await page.waitForTimeout(1200);
+  if ((await page.getByTestId('leyenda-calles').count()) !== 1) fail('falta la leyenda de calles anegadas');
+  // Profundidad: aparece el celeste de poca profundidad y la leyenda con las tres clases
+  const flatBlue = await waterPixels(page, mapSel);
+  const before = await page.locator(mapSel).first().screenshot();
+  await depthBox.check();
+  await page.waitForTimeout(1500);
+  const after = await page.locator(mapSel).first().screenshot();
+  const deep = await waterPixels(page, mapSel);
+  const lightPx = (await redPixels(page, mapSel)).light;
+  const diff = await pixelDiff(page, before, after);
+  answersLog.push(`@${width} ${path} profundidad: ${diff} px cambian, ${lightPx} px celeste, azul ${flatBlue.blue} → ${deep.blue}`);
+  if (diff < 1500) fail(`colorear por profundidad casi no cambia el mapa (${diff} px)`);
+  if (deep.blue < 300) fail('con profundidad el mapa dejó de mostrar agua');
+  const lg = (await page.getByTestId('leyenda-profundidad').textContent().catch(() => '')) ?? '';
+  if (!/menos de 50 cm/.test(lg) || !/50 cm a 1,5 m/.test(lg) || !/más de 1,5 m/.test(lg)) fail(`leyenda de profundidad sin las tres clases: ${lg.slice(0, 160)}`);
+  await depthBox.uncheck();
+  if (citizen) {
+    // «Calles cerca con agua» en la respuesta del lugar
+    const nb = page.getByTestId('calles-cerca').first();
+    await nb.waitFor({ timeout: 20000 }).catch(() => fail('no aparece «calles cerca» en la respuesta del lugar'));
+    const t = ((await nb.textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+    answersLog.push(`@${width} calles cerca: ${t.slice(0, 220)}`);
+    if (!/Calles cerca con agua/.test(t) || !/\(a (unos|menos de|\d)/.test(t)) fail(`la respuesta no lista calles cercanas con agua y distancia: ${t.slice(0, 160)}`);
+    if (!/OpenStreetMap/.test(t)) fail('«calles cerca» no cita la fuente (OpenStreetMap)');
+  } else {
+    const pt = page.getByTestId('calles-cerca').first();
+    await pt.waitFor({ timeout: 20000 }).catch(() => fail('no aparece «calles cerca» en la ficha del punto'));
+  }
+  await page.screenshot({ path: join(shots, `s24-${citizen ? 'ciudadano' : 'escenarios'}-${width}.png`), fullPage: true });
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  await assertButtonContrast(page, `${path} S24 @${width}`, { hover: width >= 1024 });
+  for (const e of errors) consoleNotes.push(`${path} S24 @${width}: ${e}`);
+  await ctx.close();
+}
+for (const p of ['/me-llega-el-agua/', '/escenarios/']) for (const w of [390, 1440]) await e2eS24(p, w);
 for (const w of [390, 1440]) await e2eEmas(w);
 await e2eEmas(390, 'dark');
 await e2eEmasStale(390);

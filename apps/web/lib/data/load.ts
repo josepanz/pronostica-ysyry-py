@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { EmasDaily, EmasLatest, EmasRecent, EmasStations, Outlook, OutlookHistory, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, PluvialManifest, ScenarioManifest, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
+import type { EmasDaily, EmasLatest, EmasRecent, EmasStations, Outlook, OutlookHistory, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, PluvialManifest, ScenarioManifest, WaterProfile, PilotRoads, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
 import {
   annualExtremesSchema,
   correctionsSchema,
@@ -25,6 +25,8 @@ import {
   sarManifestSchema,
   pluvialManifestSchema,
   scenarioManifestSchema,
+  waterProfileSchema,
+  pilotRoadsSchema,
   seriesSchema,
   sourcesSchema,
   stationsSchema,
@@ -88,6 +90,8 @@ export interface DataLoader {
   glofasFit(stationId: string): Promise<Loaded<GlofasFit>>;
   press(stationId: string): Promise<Loaded<PressLevels>>;
   scenarioManifest(): Promise<Loaded<ScenarioManifest>>;
+  waterProfile(): Promise<Loaded<WaterProfile>>;
+  pilotRoads(): Promise<Loaded<PilotRoads>>;
   pluvialManifest(): Promise<Loaded<PluvialManifest>>;
   trendError(stationId: string): Promise<Loaded<TrendError>>;
   sarManifest(): Promise<Loaded<SarManifest>>;
@@ -120,6 +124,8 @@ export function createDataLoader(read: ReadText): DataLoader {
     press: (id) => load(read, `press/${id}.json`, pressLevelsSchema),
     rain: (id) => load(read, `rain/${id}.json`, rainSeriesSchema),
     scenarioManifest: () => load(read, 'scenarios/manifest.json', scenarioManifestSchema),
+    waterProfile: () => load(read, 'scenarios/water-profile.json', waterProfileSchema),
+    pilotRoads: () => load(read, 'roads/pilot-roads.json', pilotRoadsSchema),
     pluvialManifest: () => load(read, 'pluvial/manifest.json', pluvialManifestSchema),
     outlook: (id) => load(read, `outlook/${id}.json`, outlookSchema),
     outlookHistory: (id) => load(read, `outlook/${id}.history.json`, outlookHistorySchema),

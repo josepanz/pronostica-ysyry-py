@@ -1,8 +1,9 @@
 import type { ScenarioAggregates, ScenarioGauge } from '../contracts';
+import { getActiveProfile, surfaceAt } from './surface';
 
 /** Aviso fijo de todo escenario (el manifest lo trae igual; esta copia cubre el estado de carga/error). */
 export const SCENARIO_NOTICE =
-  'Escenario hipotético calculado solo con el relieve (DSM 30 m). No considera caudal, duración, diques, desagües ni edificios. No es una predicción ni una alerta.';
+  'Escenario hipotético calculado con el relieve sin edificios ni bosques (FABDEM, 30 m), el perfil del río entre estaciones y un desvío vertical calibrado con agua observada por satélite. No considera caudal, duración, diques ni desagües. No es una predicción ni una alerta.';
 
 export const UNOFFICIAL_NOTICE =
   'Estimación no oficial para orientarte y prepararte. No es una alerta ni un pronóstico oficial. Seguí a la DMH, la SEN y tu municipalidad.';
@@ -19,6 +20,8 @@ export interface LevelEstimate {
   central: number;
   low: number;
   high: number;
+  /** Fecha (YYYY-MM-DD) a la que corresponde: con ella se usan las lecturas de las otras estaciones ese día (perfil del río). */
+  date?: string;
 }
 
 export interface WaterBand {
@@ -31,20 +34,31 @@ export interface WaterBand {
 
 /**
  * Nivel en la escala → cota del agua en un punto.
- * central = cero + nivel + pendiente_media × distancia_norte.
- * low  = cero + nivel_bajo − U + min(s·d)   |   high = cero + nivel_alto + U + max(s·d), s ∈ [sMin, sMax].
- * U = incertidumbre vertical (datum ±1 m y DEM ±2 m en cuadratura, redondeada a 2,5 m).
+ * Con perfil del río (S24): central = superficie(lat, nivel central) + desvío calibrado; low/high = lo mismo con el nivel bajo/alto
+ * menos/más U (U = lo que el desvío varió entre pasadas + 0,5 m; el azul NO lleva U).
+ * Sin perfil (datos viejos): central = cero + nivel + pendiente_media × distancia_norte (+ desvío si lo hay);
+ * low = cero + nivel_bajo − U + min(s·d) | high = cero + nivel_alto + U + max(s·d), s ∈ [sMin, sMax].
  */
 export function waterBand(g: ScenarioGauge, level: LevelEstimate, lat: number): WaterBand {
+  const profile = getActiveProfile();
+  const bias = g.calibration_bias_m ?? 0;
+  if (profile) {
+    const u = g.vertical_uncertainty_m;
+    return {
+      central: surfaceAt(profile, lat, level.central, level.date) + bias,
+      low: surfaceAt(profile, lat, level.low, level.date) + bias - u,
+      high: surfaceAt(profile, lat, level.high, level.date) + bias + u,
+    };
+  }
   const d = distanceNorthKm(lat, g.port.lat);
   const sMin = g.slope_cm_per_km.min / 100;
   const sMax = g.slope_cm_per_km.max / 100;
   const effects = [sMin * d, sMax * d];
   const u = g.vertical_uncertainty_m;
   return {
-    central: g.zero_msnm + level.central + ((sMin + sMax) / 2) * d,
-    low: g.zero_msnm + level.low - u + Math.min(...effects),
-    high: g.zero_msnm + level.high + u + Math.max(...effects),
+    central: g.zero_msnm + level.central + ((sMin + sMax) / 2) * d + bias,
+    low: g.zero_msnm + level.low - u + Math.min(...effects) + bias,
+    high: g.zero_msnm + level.high + u + Math.max(...effects) + bias,
   };
 }
 
@@ -80,14 +94,26 @@ export const CLASS_LABEL: Record<ConnectClass, string> = {
   none: 'sin conexión probable',
 };
 
-/** Clases anchas de profundidad (hipotético): 0–0,5 / 0,5–1,5 / >1,5 m. Devuelve null si no hay agua. */
+/**
+ * Clases anchas de profundidad: <0,5 / 0,5–1,5 / >1,5 m. UNA sola definición: la usan el texto de cada lugar, la leyenda y
+ * el shader del mapa (los umbrales del shader son estos mismos).
+ */
 export type DepthClass = 'shallow' | 'medium' | 'deep';
+export const DEPTH_EDGES_M = [0.5, 1.5] as const;
+export function depthBucket(depthM: number): DepthClass {
+  if (depthM <= DEPTH_EDGES_M[0]) return 'shallow';
+  if (depthM <= DEPTH_EDGES_M[1]) return 'medium';
+  return 'deep';
+}
+export const DEPTH_LABEL: Record<DepthClass, string> = {
+  shallow: 'poca profundidad (menos de 50 cm)',
+  medium: 'profundidad media (50 cm a 1,5 m)',
+  deep: 'mucha profundidad (más de 1,5 m)',
+};
+/** Devuelve null si no hay agua (celda no conectada a la cota `h`). */
 export function depthClass(h: number, elevation: number, connectLevel: number): DepthClass | null {
   if (connectLevel > h) return null;
-  const d = h - elevation;
-  if (d <= 0.5) return 'shallow';
-  if (d <= 1.5) return 'medium';
-  return 'deep';
+  return depthBucket(h - elevation);
 }
 
 /** Área conectada (km²) a la cota `h`, por interpolación lineal de los agregados; null si h está fuera del rango. */

@@ -376,6 +376,9 @@ export interface ScenarioGauge {
   accessed_on: string;
   verification: Record<string, unknown>;
   distance_assumption: string;
+  /** S24: desvío vertical calibrado con agua observada por satélite (m). Se suma a la cota del agua. */
+  calibration_bias_m?: number;
+  calibration_bias_sd_m?: number;
 }
 export interface ScenarioAggregates {
   min_m: number;
@@ -407,9 +410,79 @@ export interface ScenarioManifest {
   aggregates: ScenarioAggregates;
   gauge: ScenarioGauge;
   presets: ScenarioPreset[];
+  /** S24: terreno usado (FABDEM, CC BY-NC-SA 4.0) y cauces quemados. */
+  terrain?: ScenarioTerrain;
+  calibration?: { bias_m: number; robust_sd_m: number; range_m: [number, number]; n_passes: number; file: string; note: string };
   warnings: string[];
   generated_at: string;
 }
+export interface ScenarioTerrain {
+  product: string;
+  kind: string;
+  license: string;
+  license_url: string;
+  attribution: string;
+  paper: string;
+  source: string;
+  difference_vs_dsm_m: { median: number; p5: number; p95: number };
+  burn: { depth_m: number; kinds: string[]; note: string };
+}
+
+// --- S24: perfil del agua entre estaciones (contracts/water-profile.schema.json) ---
+export interface WaterProfileGauge {
+  station_id: string;
+  name: string;
+  lat: number;
+  lon: number;
+  is_anchor: boolean;
+  dem_water_m: number;
+  /** Cero de la escala (m s.n.m.): medido para Asunción, ESTIMADO para las demás. */
+  zero_msnm: number;
+  zero_sigma_m: number;
+  regression: { a: number; b: number; sigma_m: number; n: number; from: string; to: string };
+}
+export interface WaterProfile {
+  dataset: 'river-water-profile';
+  version: string;
+  generated_at: string;
+  method: string;
+  notice: string;
+  anchor: { station_id: string; zero_msnm: number; source_url: string; la0_m: number; la0_sigma_m: number };
+  assumptions: { epoch_sigma_m: number; dem_quantization_sigma_m: number; min_dem_step_m: number };
+  river_profile: { lat: number[]; z_dem_m: number[] };
+  gauges: WaterProfileGauge[];
+  recent: { from: string; dates: string[]; levels: Record<string, (number | null)[]> };
+  sources: string[];
+  limitations: string[];
+}
+
+// --- S24: calles y rutas (contracts/pilot-roads.schema.json) ---
+export interface RoadWay {
+  id: number;
+  /** Nombre OSM (name o ref); '' si no tiene. */
+  n: string;
+  /** Índice en `classes`. */
+  c: number;
+  /** 1 = puente o túnel (no se marca). */
+  b: number;
+  /** Vértices [lon, lat]. */
+  p: [number, number][];
+  /** Nivel de conexión del terreno en cada vértice, decímetros; -1 = sin dato. */
+  l: number[];
+}
+export interface PilotRoads {
+  dataset: 'pilot-roads';
+  version: string;
+  generated_at: string;
+  bbox: [number, number, number, number];
+  license: string;
+  attribution: string;
+  source: string;
+  classes: string[];
+  limitations: string[];
+  ways: RoadWay[];
+}
+
 export interface TrendBandRow {
   h: number;
   n: number;
