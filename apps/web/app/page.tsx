@@ -8,6 +8,12 @@ import { formatDate, formatMeters } from '@/lib/series';
 import { HIGHLIGHT_STATION_ID } from '@/lib/stations';
 import { SOURCE_STATUS_LABEL, VERIFICATION_LABEL } from '@/lib/labels';
 import type { Series } from '@/lib/contracts';
+import { AffectedPanel } from '@/components/AffectedPanel';
+import { CitiesPanel } from '@/components/CitiesPanel';
+import { EmergencyBlock } from '@/components/EmergencyBlock';
+import { Disclosure } from '@/components/Disclosure';
+import { ReturnPeriodSection, RiverStatus } from '@/components/ReturnPeriodSection';
+import { buildCityRows } from '@/lib/cities';
 
 const DAY_MS = 86_400_000;
 const SPARK_DAYS = 30;
@@ -40,10 +46,12 @@ function Trend({ delta }: { delta: number }) {
 }
 
 export default async function Home() {
-  const [stations, sources, event] = await Promise.all([
+  const [stations, sources, event, returnPeriods, affected] = await Promise.all([
     serverData.stations(),
     serverData.sources(),
     serverData.event('1983'),
+    serverData.returnPeriods(HIGHLIGHT_STATION_ID),
+    serverData.affected(),
   ]);
   const featured = stations.status === 'ok' ? stations.data.stations.find((s) => s.id === HIGHLIGHT_STATION_ID) : undefined;
   const series = featured ? await serverData.series(featured.id) : null;
@@ -55,6 +63,18 @@ export default async function Home() {
   const spark = lastObs ? obs.filter((o) => o.date > shiftDate(lastObs.date, -SPARK_DAYS)).map((o) => ({ date: o.date, value: o.value })) : [];
   const trend = series?.status === 'ok' ? change24h(series.data) : null;
   const reading = featured?.latest ?? null;
+  const peak = event.status === 'ok' ? event.data.peak : null;
+  const toPeakCm = reading && peak ? Math.round((peak.value - reading.value) * 100) : null;
+  const cityStations = stations.status === 'ok' ? stations.data.stations.filter((s) => s.river === 'Paraguay') : [];
+  const citySeries = Object.fromEntries(
+    await Promise.all(
+      cityStations.map(async (s) => {
+        const l = s.id === featured?.id ? series : await serverData.series(s.id);
+        return [s.id, l?.status === 'ok' ? l.data : null] as const;
+      }),
+    ),
+  );
+  const cityRows = stations.status === 'ok' ? buildCityRows(stations.data.stations, citySeries) : [];
 
   return (
     <>
@@ -86,6 +106,14 @@ export default async function Home() {
                   Lectura del {formatDate(reading.date)} · {sourceName(featured.source_id)}
                   {trend ? '' : ' · variación 24 h: sin lectura del día anterior'}
                 </p>
+                <RiverStatus rp={returnPeriods} level={reading.value} />
+                {peak && toPeakCm !== null && (
+                  <p className="reading-meta" data-testid="vs-maximo">
+                    {toPeakCm > 0
+                      ? `A ${toPeakCm} cm del máximo histórico de la DMH (${formatMeters(peak.value)}, ${peak.date ? formatDate(peak.date) : 'fecha sin dato'}).`
+                      : `Supera en ${Math.abs(toPeakCm)} cm el máximo histórico de la DMH (${formatMeters(peak.value)}, ${peak.date ? formatDate(peak.date) : 'fecha sin dato'}).`}
+                  </p>
+                )}
                 {spark.length >= 2 && (
                   <>
                     <Sparkline points={spark} label={`Nivel del río en Asunción, últimos ${SPARK_DAYS} días`} />
@@ -108,6 +136,14 @@ export default async function Home() {
       </section>
 
       <Disclaimer />
+
+      <ReturnPeriodSection rp={returnPeriods} level={reading?.value ?? null} date={reading?.date ?? null} />
+
+      <AffectedPanel affected={affected} />
+
+      <CitiesPanel rows={cityRows} highlightId={HIGHLIGHT_STATION_ID} />
+
+      <EmergencyBlock />
 
       <h2>Qué podés hacer</h2>
       <div className="grid">
@@ -195,6 +231,7 @@ export default async function Home() {
       </div>
 
       <h2>Estado de las fuentes</h2>
+      <Disclosure title="Ver el estado de cada fuente" memoryKey="home-fuentes" testId="estado-fuentes">
       <DataProblem loaded={sources} what="fuentes" />
       {sources.status === 'ok' && (
         <ul className="status-list">
@@ -205,6 +242,7 @@ export default async function Home() {
           ))}
         </ul>
       )}
+      </Disclosure>
       <p><Link href="/datos/">Ver catálogo completo de datos</Link></p>
 
       <h2>Evento destacado: 1983</h2>

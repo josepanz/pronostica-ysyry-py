@@ -588,3 +588,53 @@ fieldset.modes label { font-weight: 500; display: flex; gap: .5rem; align-items:
 .share-progress progress { width: 100%; height: 1rem; accent-color: var(--color-brand); }
 .share-result { border: 1px solid var(--color-line-strong); border-radius: var(--radius); padding: .6rem; background: var(--color-surface-2); display: grid; gap: .5rem; justify-items: start; }
 .share-result video, .share-result img { max-width: min(100%, 360px); height: auto; border-radius: var(--radius-sm); border: 1px solid var(--color-line-strong); }
+/* S25 — contexto ciudadano: estado del río, períodos de retorno, familias, ciudades, emergencia, comparar años */
+.river-status { margin: .5rem 0 0; font-size: .95rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .4rem; }
+.river-status .status-shape { font-size: 1rem; }
+.river-status.status-extraordinaria strong, .river-status.status-rara strong { color: #ffd2b5; }
+.river-status.status-habitual strong, .river-status.status-frecuente strong { color: #bff0d0; }
+.river-status a { text-decoration: underline; }
+.rp-figure { margin: var(--space-4) 0; }
+.rp-gauge { position: relative; height: 8.4rem; margin: 0 .6rem; }
+.rp-track { position: absolute; left: 0; right: 0; top: 4.15rem; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--color-aqua-bright), var(--color-brand), var(--color-accent)); }
+.rp-ticks { position: absolute; left: 0; right: 0; height: 1.9rem; }
+.rp-ticks-bid { top: 2rem; }
+.rp-ticks-own { top: 4.6rem; }
+.rp-tick { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; line-height: 1; font-size: .74rem; font-weight: 700; color: var(--color-ink); }
+.rp-tick-t { padding: 0 1px; }
+.rp-mark { display: block; width: 11px; height: 11px; }
+.rp-mark-bid { background: var(--color-brand); transform: rotate(45deg) scale(.85); border: 2px solid var(--color-surface); }
+.rp-mark-own { background: var(--color-accent); border-radius: 50%; border: 2px solid var(--color-surface); }
+.rp-ticks-bid .rp-tick { top: 0; }
+.rp-ticks-bid .rp-mark { margin-top: 3px; }
+.rp-ticks-own .rp-mark { margin-bottom: 3px; }
+.rp-today { position: absolute; top: 0; bottom: 1.4rem; width: 0; z-index: 2; }
+.rp-today-label { position: absolute; top: 0; white-space: nowrap; transform: translateX(-50%); background: var(--color-ink); color: var(--color-bg); font-weight: 800; font-size: .85rem; padding: .1rem .5rem; border-radius: 999px; }
+.rp-today-right .rp-today-label { transform: translateX(calc(-100% + 1rem)); }
+.rp-today-left .rp-today-label { transform: translateX(-1rem); }
+.rp-today-line { position: absolute; top: 1.4rem; bottom: 0; left: -1px; border-left: 3px solid var(--color-ink); }
+.rp-axis { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: .78rem; color: var(--color-muted); }
+.rp-legend { display: grid; gap: .2rem; font-size: .88rem; color: var(--color-muted); margin-top: .4rem; }
+.rp-key { display: inline-block; width: 11px; height: 11px; vertical-align: -1px; }
+.rp-key.rp-mark-bid { transform: rotate(45deg) scale(.85); }
+.rp-placement { padding-left: 1.1rem; }
+.cities { list-style: none; margin: var(--space-3) 0; padding: 0; display: grid; gap: .5rem; }
+.city { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .75rem; align-items: baseline; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius); padding: .6rem 1rem; box-shadow: var(--shadow-sm); }
+.city-highlight { border: 2px solid var(--color-brand); }
+.city-name { font-weight: 800; }
+.city-tag { font-weight: 400; color: var(--color-muted); }
+.city-level { text-align: right; }
+.city-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: center; font-size: .9rem; }
+.city-change { display: inline-flex; align-items: center; gap: .3rem; font-weight: 700; }
+.city-change.trend-up { color: var(--color-bad); }
+.city-change.trend-down { color: var(--color-ok); }
+.city-change.trend-flat { color: var(--color-muted); }
+.affected-card .big { display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap; }
+.affected-unit { font-size: 1rem; font-weight: 700; color: var(--color-muted); }
+.affected-line { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .9rem; }
+.affected-extra { padding-left: 1.1rem; }
+.quotes { padding-left: 1.1rem; display: grid; gap: .6rem; }
+.compare-controls { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; margin: .5rem 0; }
+.chips { list-style: none; margin: .4rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip-btn { display: inline-flex; align-items: center; gap: .35rem; font: inherit; font-weight: 700; cursor: pointer; background: var(--color-surface); color: var(--color-ink); border: 2px solid var(--color-line-strong); border-radius: 999px; padding: .15rem .7rem; }
+.chip-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }

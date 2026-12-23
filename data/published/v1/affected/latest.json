@@ -1,0 +1,182 @@
+{
+  "generated_at": "2026-12-23T14:16:45Z",
+  "compiled_on": "2026-12-23",
+  "verified_on": "2026-12-23",
+  "method": "Cifras de balances oficiales (Municipalidad de Asunción, Secretaría de Emergencia Nacional, Gobierno) tal como las citan medios y organismos. Cada registro lleva la oración textual, la URL, el medio y la fecha de publicación. `as_of` es el día al que corresponde la cifra (`as_of_inferred`: se dedujo del texto o de la publicación). `quote_verified` indica si la cita se encontró textual en el HTML descargado por este proyecto.",
+  "metrics": [
+    {
+      "id": "evacuated_asuncion_families",
+      "label": "Familias evacuadas en Asunción",
+      "unit": "familias",
+      "scope": "Asunción (zonas ribereñas)",
+      "reported_by": "Municipalidad de Asunción"
+    },
+    {
+      "id": "affected_country_families",
+      "label": "Familias afectadas en todo el país",
+      "unit": "familias",
+      "scope": "Paraguay",
+      "reported_by": "Gobierno nacional / Secretaría de Emergencia Nacional (SEN)"
+    },
+    {
+      "id": "affected_country_people",
+      "label": "Personas afectadas en todo el país",
+      "unit": "personas",
+      "scope": "Paraguay",
+      "reported_by": "Secretaría de Emergencia Nacional (SEN)"
+    },
+    {
+      "id": "affected_capital_families",
+      "label": "Familias afectadas en Capital (Asunción)",
+      "unit": "familias",
+      "scope": "Departamento Capital",
+      "reported_by": "Gobierno nacional / SEN (informe de afectación)"
+    },
+    {
+      "id": "sheltered_country_families",
+      "label": "Familias albergadas en todo el país",
+      "unit": "familias",
+      "scope": "Paraguay (principalmente Asunción y Presidente Hayes)",
+      "reported_by": "Secretaría de Emergencia Nacional (SEN), vía OPS/OMS"
+    }
+  ],
+  "records": [
+    {
+      "metric": "affected_capital_families",
+      "value": 11845,
+      "qualifier": "exact",
+      "as_of": "2026-12-20",
+      "as_of_inferred": true,
+      "quote": "al pasar de 11.845 a 12.771 familias perjudicadas",
+      "url": "https://www.hoy.com.py/nacionales/2026/12/22/la-cifra-de-familias-afectadas-por-inundaciones-sube-a-41919",
+      "published_date": "2026-12-22",
+      "outlet": "Diario Hoy",
+      "notes": "Cifra del día anterior al balance del 21/12. «Afectadas» incluye familias que no abandonaron su casa.",
+      "quote_verified": true
+    },
+    {
+      "metric": "affected_capital_families",
+      "value": 12771,
+      "qualifier": "exact",
+      "as_of": "2026-12-21",
+      "as_of_inferred": false,
+      "quote": "al pasar de 11.845 a 12.771 familias perjudicadas",
+      "url": "https://www.hoy.com.py/nacionales/2026/12/22/la-cifra-de-familias-afectadas-por-inundaciones-sube-a-41919",
+      "published_date": "2026-12-22",
+      "outlet": "Diario Hoy",
+      "notes": "Recuento oficial al 21/12 (entre el 1 y el 21 de diciembre).",
+      "quote_verified": true
+    },
+    {
+      "metric": "affected_country_families",
+      "value": 40769,
+      "qualifier": "exact",
+      "as_of": "2026-12-20",
+      "as_of_inferred": true,
+      "quote": "El informe de afectación refleja un salto respecto a las 40.769 familias registradas el día anterior",
+      "url": "https://www.lanacion.com.py/politica/2026/12/22/inundaciones-afectan-a-41919-familias-mientras-el-rio-paraguay-sube-a-868-metros-en-asuncion/",
+      "published_date": "2026-12-22",
+      "outlet": "La Nación (Paraguay)",
+      "notes": "«El día anterior» al balance del 21/12; Hoy (hoy.com.py, 22/12) confirma 40.769 como cifra del día anterior.",
+      "quote_verified": true
+    },
+    {
+      "metric": "affected_country_families",
+      "value": 41000,
+      "qualifier": "approx",
+      "as_of": "2026-12-21",
+      "as_of_inferred": true,
+      "quote": "afectaron hasta el momento a unas 41.000 familias",
+      "url": "https://www.lanacion.com.py/politica/2026/12/21/inundaciones-afectan-a-160000-personas-y-ponen-en-alerta-a-varias-ciudades/",
+      "published_date": "2026-12-21",
+      "outlet": "La Nación (Paraguay)",
+      "notes": "La SEN lo informó «este lunes» (21/12); el ministro de la SEN aclaró que incluye familias desplazadas y familias afectadas que siguen en sus hogares.",
+      "quote_verified": true
+    },
+    {
+      "metric": "affected_country_families",
+      "value": 41919,
+      "qualifier": "exact",
+      "as_of": "2026-12-21",
+      "as_of_inferred": false,
+      "quote": "las inundaciones ya alcanzan a 41.919 familias en todo el país, en un balance actualizado al 21 de diciembre de 2026",
+      "url": "https://www.lanacion.com.py/politica/2026/12/22/inundaciones-afectan-a-41919-familias-mientras-el-rio-paraguay-sube-a-868-metros-en-asuncion/",
+      "published_date": "2026-12-22",
+      "outlet": "La Nación (Paraguay)",
+      "notes": "Difundido por el presidente Pedro Alliana como «recuento oficial». Incluye familias desplazadas y familias rodeadas de agua que siguen en sus casas.",
+      "quote_verified": true
+    },
+    {
+      "metric": "affected_country_people",
+      "value": 160000,
+      "qualifier": "approx",
+      "as_of": "2026-12-21",
+      "as_of_inferred": true,
+      "quote": "equivalentes a aproximadamente 160.000 personas",
+      "url": "https://www.lanacion.com.py/politica/2026/12/21/inundaciones-afectan-a-160000-personas-y-ponen-en-alerta-a-varias-ciudades/",
+      "published_date": "2026-12-21",
+      "outlet": "La Nación (Paraguay)",
+      "notes": "Equivalencia informada por la SEN de las ~41.000 familias; no es un conteo de personas.",
+      "quote_verified": true
+    },
+    {
+      "metric": "evacuated_asuncion_families",
+      "value": 1000,
+      "qualifier": "at_least",
+      "as_of": "2026-12-07",
+      "as_of_inferred": true,
+      "quote": "ya probablemente lleguemos hoy a más de 1.000 familias evacuadas",
+      "url": "https://www.infobae.com/america/america-latina/2026/12/08/mas-de-1000-familias-fueron-evacuadas-en-asuncion-por-la-crecida-del-rio-paraguay/",
+      "published_date": "2026-12-08",
+      "outlet": "Infobae (EFE)",
+      "notes": "Dicho por el director de Riesgos de la Municipalidad de Asunción; la nota dice «informó este lunes» (7/12) y se publicó el 8/12. Es una cota inferior, no un recuento.",
+      "quote_verified": true
+    },
+    {
+      "metric": "evacuated_asuncion_families",
+      "value": 4356,
+      "qualifier": "exact",
+      "as_of": "2026-12-11",
+      "as_of_inferred": true,
+      "quote": "sumaban 4.356 las familias evacuadas de zonas ribereñas de la capital",
+      "url": "https://www.abc.com.py/nacionales/2026/12/12/crecida-del-rio-paraguay-suman-4356-familias-evacuadas-en-asuncion/",
+      "published_date": "2026-12-12",
+      "outlet": "ABC Color",
+      "notes": "Datos publicados el sábado 12/12 por la Municipalidad de Asunción «al cierre de la jornada de ayer, viernes» (11/12).",
+      "quote_verified": true
+    },
+    {
+      "metric": "evacuated_asuncion_families",
+      "value": 11271,
+      "qualifier": "exact",
+      "as_of": "2026-12-21",
+      "as_of_inferred": true,
+      "quote": "Según datos de la Municipalidad de Asunción, unas 56.355 personas (11.271 familias) han sido desplazadas por la crecida del río Paraguay a 154 refugios",
+      "url": "https://www.swissinfo.ch/spa/m%c3%a1s-de-la-mitad-de-los-evacuados-en-asunci%c3%b3n-por-las-inundaciones-son-menores-de-edad/92579056",
+      "published_date": "2026-12-21",
+      "outlet": "swissinfo.ch (EFE)",
+      "notes": "La nota no dice a qué día corresponde la cifra; se usa la fecha de publicación. Son familias DESPLAZADAS a refugios según la Municipalidad.",
+      "quote_verified": true
+    },
+    {
+      "metric": "sheltered_country_families",
+      "value": 11788,
+      "qualifier": "exact",
+      "as_of": "2026-12-20",
+      "as_of_inferred": false,
+      "quote": "11.788 familias se encontraban albergadas al 20 de diciembre",
+      "url": "https://www.paho.org/es/noticias/22-12-2026-paraguay-emergencia-por-inundaciones-plantea-importantes-desafios-para-salud",
+      "published_date": "2026-12-22",
+      "outlet": "OPS/OMS",
+      "notes": "Según registros de la SEN, principalmente en Asunción y Presidente Hayes. La cita se leyó a mano en la página (descargada con curl); el cliente automatizado del proyecto recibe 403 del sitio de la OPS, por eso `quote_verified` queda en null.",
+      "quote_verified": null
+    }
+  ],
+  "limitations": [
+    "No es un conteo propio: son cifras de segunda mano de balances oficiales; pueden cambiar o corregirse.",
+    "Las definiciones difieren: «evacuadas/desplazadas» (salieron de su casa) no es lo mismo que «afectadas» (incluye familias rodeadas de agua que siguen en su casa).",
+    "Municipalidad y Gobierno miden distinto y en días distintos: no se suman ni se restan entre sí.",
+    "Muestreo irregular: solo hay cifras donde se encontró una nota; no se interpola ni se extrapola.",
+    "Una cifra «más de» o «unas» es una cota o una aproximación, y se muestra con esa palabra."
+  ]
+}

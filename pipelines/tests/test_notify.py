@@ -59,3 +59,17 @@ def test_lluvia_medida_cerca_con_regla_de_radio_y_vigencia():
     assert notify.observed_rain_line(*_emas(3.0, 0.0, lat=-24.0, lon=-57.0), d) is None  # fuera de 25 km
     assert notify.observed_rain_line(*_emas(3.0, 0.0), date(2026, 12, 25)) is None  # dato vencido
     assert notify.observed_rain_line(None, None, d) is None
+
+
+def test_should_send_once_per_date():
+    from datetime import date
+
+    from pronostica_pipelines.notify import should_send
+
+    today = date(2026, 12, 23)
+    assert should_send("2026-12-23", {}, today, False) == (True, "ok")
+    assert should_send("2026-12-23", {"sent_for_date": "2026-12-23"}, today, False)[0] is False
+    assert should_send("2026-12-22", {"sent_for_date": "2026-12-21"}, today, False)[0] is False  # espera la de hoy
+    assert should_send("2026-12-22", {"sent_for_date": "2026-12-21"}, today, True)[0] is True  # última corrida
+    assert should_send("2026-12-22", {"sent_for_date": "2026-12-21", "sent_on": "2026-12-23"}, today, True)[0] is False
+    assert should_send(None, {}, today, True)[0] is False

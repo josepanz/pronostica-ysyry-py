@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import type {
+  Affected,
+  ReturnPeriods,
   AnnualExtremes,
   Evaluation,
   Forecast,
@@ -974,6 +976,74 @@ export const emasRecentSchema: z.ZodType<EmasRecent> = z
     window_hours: z.literal(48),
     columns: z.tuple([z.literal('code'), z.literal('obs_at'), z.literal('rain_mm'), z.literal('temp_c'), z.literal('humidity_pct'), z.literal('wind_ms')]),
     rows: z.array(z.tuple([z.string(), dateTime, nullableNumber, nullableNumber, nullableNumber, nullableNumber])),
+    limitations: z.array(z.string()),
+  })
+  .strict();
+
+// ---- S25: períodos de retorno y familias afectadas ----
+const url = z.url();
+export const returnPeriodsSchema: z.ZodType<ReturnPeriods> = z
+  .object({
+    station_id: z.string(),
+    unit: z.literal('m'),
+    generated_at: dateTime,
+    return_periods_years: z.array(z.number().int()).min(1),
+    headline_id: z.string(),
+    headline_rule: z.string(),
+    bid: z
+      .object({
+        source: z
+          .object({
+            title: z.string(), organization: z.string(), code: z.string(), published: z.string(), authors: z.string(),
+            url, landing_url: url, table: z.string(), page_printed: z.number().int(), page_pdf: z.number().int(),
+            accessed_on: date, accessed_note: z.string(),
+          })
+          .strict(),
+        method: z.string(),
+        series: z.object({ first_date: date, last_date: date, years: z.number().int(), note: z.string() }).strict(),
+        zero_msnm: z.number(),
+        levels: z.array(z.object({ return_period_years: z.number().int(), level_msnm: z.number(), level_m: z.number() }).strict()),
+        notes: z.array(z.string()),
+      })
+      .strict(),
+    own: z.array(
+      z
+        .object({
+          id: z.string(), sample_id: z.string(), sample_label: z.string(), sample_kind: z.enum(['annp', 'reconstruida']),
+          n_years: z.number().int(), first_year: z.number().int(), last_year: z.number().int(),
+          distribution: z.enum(['gev', 'gumbel']),
+          params: z.object({ shape_xi: z.number().nullable(), location_m: z.number(), scale_m: z.number() }).strict(),
+          loglik: z.number(), aic: z.number(), aicc: z.number(),
+          bootstrap: z.object({ kind: z.string(), n_requested: z.number().int(), n_failed: z.number().int(), seed: z.number().int(), level: z.number() }).strict(),
+          levels: z.array(z.object({ return_period_years: z.number().int(), level_m: z.number(), ci_low_m: z.number().nullable(), ci_high_m: z.number().nullable() }).strict()),
+          annual_maxima: z.array(z.object({ year: z.number().int(), max_m: z.number(), return_period_years: z.number() }).strict()),
+        })
+        .strict(),
+    ),
+    comparison_headline_vs_bid: z.array(
+      z.object({ return_period_years: z.number().int(), bid_level_m: z.number().nullable(), own_level_m: z.number(), difference_m: z.number().nullable(), bid_inside_own_ci: z.boolean().nullable() }).strict(),
+    ),
+    limitations: z.array(z.string()),
+    attribution: z.string(),
+  })
+  .strict();
+
+export const affectedSchema: z.ZodType<Affected> = z
+  .object({
+    generated_at: dateTime,
+    compiled_on: date,
+    verified_on: date.nullable(),
+    method: z.string(),
+    metrics: z.array(z.object({ id: z.string(), label: z.string(), unit: z.enum(['familias', 'personas']), scope: z.string(), reported_by: z.string() }).strict()),
+    records: z.array(
+      z
+        .object({
+          metric: z.string(), value: z.number().int().nonnegative(), qualifier: z.enum(['exact', 'approx', 'at_least']),
+          as_of: date, as_of_inferred: z.boolean(), quote: z.string().min(1), url, published_date: date, outlet: z.string(),
+          notes: z.string().nullable(), quote_verified: z.boolean().nullable(),
+        })
+        .strict(),
+    ),
     limitations: z.array(z.string()),
   })
   .strict();

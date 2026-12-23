@@ -1,0 +1,1900 @@
+{
+  "station_id": "dmh-2000086218",
+  "unit": "m",
+  "generated_at": "2026-12-23T14:14:36Z",
+  "return_periods_years": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    100,
+    500
+  ],
+  "headline_id": "reconstruida-1910-2025-gev",
+  "headline_rule": "Muestra más larga publicada; dentro de ella, la distribución con menor AICc.",
+  "bid": {
+    "source": {
+      "title": "Riesgo de inundación en Bañados de Asunción: efectos del cambio climático",
+      "organization": "Banco Interamericano de Desarrollo (BID), División de Vivienda y Desarrollo Urbano",
+      "code": "IDB-TN-02494",
+      "published": "2023-04",
+      "authors": "Nogues, Álvarez Díaz, García Alonso, Casseb, Almeida, Zuloaga y otros",
+      "url": "https://publications.iadb.org/publications/spanish/document/Riesgo-de-inundacion-en-banados-de-Asuncion-efectos-del-cambio-climatico.pdf",
+      "landing_url": "https://publications.iadb.org/es/metadata/33690/riesgo-de-inundacion-en-banados-de-asuncion-efectos-del-cambio-climatico",
+      "table": "Tabla 4 (sección 4.6 Análisis extremal)",
+      "page_printed": 74,
+      "page_pdf": 77,
+      "accessed_on": "2026-12-23",
+      "accessed_note": "El sitio del BID bloquea descargas automatizadas (Cloudflare); el PDF se leyó desde una copia de archivo web.archive.org del mismo URL."
+    },
+    "method": "Distribución generalizada de valores extremos (GEV, `genextreme`) ajustada a los máximos anuales de la serie de niveles del puerto de Asunción; elegida por menor error cuadrático medio entre las CDF empírica y teórica (BID, sección 4.6; detalle en su Anejo IV, que no está en el PDF consultado).",
+    "series": {
+      "first_date": "1904-01-01",
+      "last_date": "2019-12-31",
+      "years": 117,
+      "note": "El BID trunca la serie al 01/01/2020 (117 años). Observa un cambio de tendencia hacia 1975 y avisa que puede subestimar los extremos (sección 4.5)."
+    },
+    "zero_msnm": 54.04,
+    "levels": [
+      {
+        "return_period_years": 2,
+        "level_msnm": 59.18,
+        "level_m": 5.14
+      },
+      {
+        "return_period_years": 5,
+        "level_msnm": 60.51,
+        "level_m": 6.47
+      },
+      {
+        "return_period_years": 10,
+        "level_msnm": 61.21,
+        "level_m": 7.17
+      },
+      {
+        "return_period_years": 25,
+        "level_msnm": 61.93,
+        "level_m": 7.89
+      },
+      {
+        "return_period_years": 50,
+        "level_msnm": 62.37,
+        "level_m": 8.33
+      },
+      {
+        "return_period_years": 100,
+        "level_msnm": 62.74,
+        "level_m": 8.7
+      },
+      {
+        "return_period_years": 500,
+        "level_msnm": 63.39,
+        "level_m": 9.35
+      }
+    ],
+    "notes": [
+      "Los períodos de retorno son 2, 5, 10, 25, 50, 100 y 500 años; el PDF tiene la tabla con el texto desordenado por el maquetado, se verificó que las 7 cotas están en ese orden y son crecientes.",
+      "El BID no publica intervalos de confianza para esta tabla en el PDF consultado.",
+      "La escala del BID es la de la regla del puerto de Asunción (cero a 54,04 m s.n.m.), la misma que muestra la DMH: m s.n.m. menos 54,04 = lectura de escala."
+    ]
+  },
+  "own": [
+    {
+      "id": "annp-1980-2025-gev",
+      "sample_id": "annp-1980-2025",
+      "sample_label": "ANNP, máximos anuales 1980-2025 (transcripción de gráfico)",
+      "sample_kind": "annp",
+      "n_years": 46,
+      "first_year": 1980,
+      "last_year": 2025,
+      "distribution": "gev",
+      "params": {
+        "shape_xi": -0.2230828377422237,
+        "location_m": 4.818015188196643,
+        "scale_m": 1.5062518141490595
+      },
+      "loglik": -85.757,
+      "aic": 177.513,
+      "aicc": 178.085,
+      "bootstrap": {
+        "kind": "paramétrico",
+        "n_requested": 1000,
+        "n_failed": 0,
+        "seed": 20261223,
+        "level": 0.95
+      },
+      "levels": [
+        {
+          "return_period_years": 2,
+          "level_m": 5.35,
+          "ci_low_m": 4.8,
+          "ci_high_m": 5.9
+        },
+        {
+          "return_period_years": 5,
+          "level_m": 6.74,
+          "ci_low_m": 6.13,
+          "ci_high_m": 7.27
+        },
+        {
+          "return_period_years": 10,
+          "level_m": 7.48,
+          "ci_low_m": 6.76,
+          "ci_high_m": 8.04
+        },
+        {
+          "return_period_years": 25,
+          "level_m": 8.26,
+          "ci_low_m": 7.34,
+          "ci_high_m": 8.97
+        },
+        {
+          "return_period_years": 50,
+          "level_m": 8.74,
+          "ci_low_m": 7.58,
+          "ci_high_m": 9.68
+        },
+        {
+          "return_period_years": 100,
+          "level_m": 9.15,
+          "ci_low_m": 7.77,
+          "ci_high_m": 10.41
+        },
+        {
+          "return_period_years": 500,
+          "level_m": 9.88,
+          "ci_low_m": 8.02,
+          "ci_high_m": 12.25
+        }
+      ],
+      "annual_maxima": [
+        {
+          "year": 1983,
+          "max_m": 9.01,
+          "return_period_years": 47.0
+        },
+        {
+          "year": 1992,
+          "max_m": 8.55,
+          "return_period_years": 23.5
+        },
+        {
+          "year": 2015,
+          "max_m": 7.88,
+          "return_period_years": 15.67
+        },
+        {
+          "year": 2016,
+          "max_m": 7.88,
+          "return_period_years": 11.75
+        },
+        {
+          "year": 1982,
+          "max_m": 7.76,
+          "return_period_years": 9.4
+        },
+        {
+          "year": 1988,
+          "max_m": 7.75,
+          "return_period_years": 7.83
+        },
+        {
+          "year": 2019,
+          "max_m": 7.58,
+          "return_period_years": 6.71
+        },
+        {
+          "year": 2014,
+          "max_m": 7.38,
+          "return_period_years": 5.88
+        },
+        {
+          "year": 1998,
+          "max_m": 7.19,
+          "return_period_years": 5.22
+        },
+        {
+          "year": 1985,
+          "max_m": 6.95,
+          "return_period_years": 4.7
+        },
+        {
+          "year": 1997,
+          "max_m": 6.9,
+          "return_period_years": 4.27
+        },
+        {
+          "year": 1980,
+          "max_m": 6.53,
+          "return_period_years": 3.92
+        },
+        {
+          "year": 1989,
+          "max_m": 6.42,
+          "return_period_years": 3.62
+        },
+        {
+          "year": 1995,
+          "max_m": 6.12,
+          "return_period_years": 3.36
+        },
+        {
+          "year": 2018,
+          "max_m": 6.02,
+          "return_period_years": 3.13
+        },
+        {
+          "year": 1987,
+          "max_m": 5.9,
+          "return_period_years": 2.94
+        },
+        {
+          "year": 1990,
+          "max_m": 5.75,
+          "return_period_years": 2.76
+        },
+        {
+          "year": 1984,
+          "max_m": 5.55,
+          "return_period_years": 2.61
+        },
+        {
+          "year": 2023,
+          "max_m": 5.35,
+          "return_period_years": 2.47
+        },
+        {
+          "year": 2013,
+          "max_m": 5.28,
+          "return_period_years": 2.35
+        },
+        {
+          "year": 1993,
+          "max_m": 5.16,
+          "return_period_years": 2.24
+        },
+        {
+          "year": 2012,
+          "max_m": 5.05,
+          "return_period_years": 2.14
+        },
+        {
+          "year": 2017,
+          "max_m": 5.05,
+          "return_period_years": 2.04
+        },
+        {
+          "year": 1994,
+          "max_m": 4.98,
+          "return_period_years": 1.96
+        },
+        {
+          "year": 2004,
+          "max_m": 4.84,
+          "return_period_years": 1.88
+        },
+        {
+          "year": 2007,
+          "max_m": 4.77,
+          "return_period_years": 1.81
+        },
+        {
+          "year": 1999,
+          "max_m": 4.76,
+          "return_period_years": 1.74
+        },
+        {
+          "year": 2003,
+          "max_m": 4.76,
+          "return_period_years": 1.68
+        },
+        {
+          "year": 1991,
+          "max_m": 4.73,
+          "return_period_years": 1.62
+        },
+        {
+          "year": 1996,
+          "max_m": 4.72,
+          "return_period_years": 1.57
+        },
+        {
+          "year": 2021,
+          "max_m": 4.72,
+          "return_period_years": 1.52
+        },
+        {
+          "year": 1986,
+          "max_m": 4.69,
+          "return_period_years": 1.47
+        },
+        {
+          "year": 2011,
+          "max_m": 4.6,
+          "return_period_years": 1.42
+        },
+        {
+          "year": 1981,
+          "max_m": 4.4,
+          "return_period_years": 1.38
+        },
+        {
+          "year": 2006,
+          "max_m": 4.3,
+          "return_period_years": 1.34
+        },
+        {
+          "year": 2000,
+          "max_m": 4.25,
+          "return_period_years": 1.31
+        },
+        {
+          "year": 2001,
+          "max_m": 4.06,
+          "return_period_years": 1.27
+        },
+        {
+          "year": 2002,
+          "max_m": 4.06,
+          "return_period_years": 1.24
+        },
+        {
+          "year": 2025,
+          "max_m": 4.06,
+          "return_period_years": 1.21
+        },
+        {
+          "year": 2008,
+          "max_m": 4.02,
+          "return_period_years": 1.18
+        },
+        {
+          "year": 2005,
+          "max_m": 3.91,
+          "return_period_years": 1.15
+        },
+        {
+          "year": 2010,
+          "max_m": 3.83,
+          "return_period_years": 1.12
+        },
+        {
+          "year": 2022,
+          "max_m": 3.59,
+          "return_period_years": 1.09
+        },
+        {
+          "year": 2020,
+          "max_m": 3.28,
+          "return_period_years": 1.07
+        },
+        {
+          "year": 2009,
+          "max_m": 3.22,
+          "return_period_years": 1.04
+        },
+        {
+          "year": 2024,
+          "max_m": 1.42,
+          "return_period_years": 1.02
+        }
+      ]
+    },
+    {
+      "id": "annp-1980-2025-gumbel",
+      "sample_id": "annp-1980-2025",
+      "sample_label": "ANNP, máximos anuales 1980-2025 (transcripción de gráfico)",
+      "sample_kind": "annp",
+      "n_years": 46,
+      "first_year": 1980,
+      "last_year": 2025,
+      "distribution": "gumbel",
+      "params": {
+        "shape_xi": null,
+        "location_m": 4.647108744943189,
+        "scale_m": 1.4968175178129668
+      },
+      "loglik": -88.079,
+      "aic": 180.158,
+      "aicc": 180.437,
+      "bootstrap": {
+        "kind": "paramétrico",
+        "n_requested": 1000,
+        "n_failed": 0,
+        "seed": 20261223,
+        "level": 0.95
+      },
+      "levels": [
+        {
+          "return_period_years": 2,
+          "level_m": 5.2,
+          "ci_low_m": 4.68,
+          "ci_high_m": 5.73
+        },
+        {
+          "return_period_years": 5,
+          "level_m": 6.89,
+          "ci_low_m": 6.11,
+          "ci_high_m": 7.67
+        },
+        {
+          "return_period_years": 10,
+          "level_m": 8.02,
+          "ci_low_m": 7.02,
+          "ci_high_m": 9.0
+        },
+        {
+          "return_period_years": 25,
+          "level_m": 9.43,
+          "ci_low_m": 8.14,
+          "ci_high_m": 10.69
+        },
+        {
+          "return_period_years": 50,
+          "level_m": 10.49,
+          "ci_low_m": 8.99,
+          "ci_high_m": 11.94
+        },
+        {
+          "return_period_years": 100,
+          "level_m": 11.53,
+          "ci_low_m": 9.81,
+          "ci_high_m": 13.2
+        },
+        {
+          "return_period_years": 500,
+          "level_m": 13.95,
+          "ci_low_m": 11.69,
+          "ci_high_m": 16.14
+        }
+      ],
+      "annual_maxima": [
+        {
+          "year": 1983,
+          "max_m": 9.01,
+          "return_period_years": 47.0
+        },
+        {
+          "year": 1992,
+          "max_m": 8.55,
+          "return_period_years": 23.5
+        },
+        {
+          "year": 2015,
+          "max_m": 7.88,
+          "return_period_years": 15.67
+        },
+        {
+          "year": 2016,
+          "max_m": 7.88,
+          "return_period_years": 11.75
+        },
+        {
+          "year": 1982,
+          "max_m": 7.76,
+          "return_period_years": 9.4
+        },
+        {
+          "year": 1988,
+          "max_m": 7.75,
+          "return_period_years": 7.83
+        },
+        {
+          "year": 2019,
+          "max_m": 7.58,
+          "return_period_years": 6.71
+        },
+        {
+          "year": 2014,
+          "max_m": 7.38,
+          "return_period_years": 5.88
+        },
+        {
+          "year": 1998,
+          "max_m": 7.19,
+          "return_period_years": 5.22
+        },
+        {
+          "year": 1985,
+          "max_m": 6.95,
+          "return_period_years": 4.7
+        },
+        {
+          "year": 1997,
+          "max_m": 6.9,
+          "return_period_years": 4.27
+        },
+        {
+          "year": 1980,
+          "max_m": 6.53,
+          "return_period_years": 3.92
+        },
+        {
+          "year": 1989,
+          "max_m": 6.42,
+          "return_period_years": 3.62
+        },
+        {
+          "year": 1995,
+          "max_m": 6.12,
+          "return_period_years": 3.36
+        },
+        {
+          "year": 2018,
+          "max_m": 6.02,
+          "return_period_years": 3.13
+        },
+        {
+          "year": 1987,
+          "max_m": 5.9,
+          "return_period_years": 2.94
+        },
+        {
+          "year": 1990,
+          "max_m": 5.75,
+          "return_period_years": 2.76
+        },
+        {
+          "year": 1984,
+          "max_m": 5.55,
+          "return_period_years": 2.61
+        },
+        {
+          "year": 2023,
+          "max_m": 5.35,
+          "return_period_years": 2.47
+        },
+        {
+          "year": 2013,
+          "max_m": 5.28,
+          "return_period_years": 2.35
+        },
+        {
+          "year": 1993,
+          "max_m": 5.16,
+          "return_period_years": 2.24
+        },
+        {
+          "year": 2012,
+          "max_m": 5.05,
+          "return_period_years": 2.14
+        },
+        {
+          "year": 2017,
+          "max_m": 5.05,
+          "return_period_years": 2.04
+        },
+        {
+          "year": 1994,
+          "max_m": 4.98,
+          "return_period_years": 1.96
+        },
+        {
+          "year": 2004,
+          "max_m": 4.84,
+          "return_period_years": 1.88
+        },
+        {
+          "year": 2007,
+          "max_m": 4.77,
+          "return_period_years": 1.81
+        },
+        {
+          "year": 1999,
+          "max_m": 4.76,
+          "return_period_years": 1.74
+        },
+        {
+          "year": 2003,
+          "max_m": 4.76,
+          "return_period_years": 1.68
+        },
+        {
+          "year": 1991,
+          "max_m": 4.73,
+          "return_period_years": 1.62
+        },
+        {
+          "year": 1996,
+          "max_m": 4.72,
+          "return_period_years": 1.57
+        },
+        {
+          "year": 2021,
+          "max_m": 4.72,
+          "return_period_years": 1.52
+        },
+        {
+          "year": 1986,
+          "max_m": 4.69,
+          "return_period_years": 1.47
+        },
+        {
+          "year": 2011,
+          "max_m": 4.6,
+          "return_period_years": 1.42
+        },
+        {
+          "year": 1981,
+          "max_m": 4.4,
+          "return_period_years": 1.38
+        },
+        {
+          "year": 2006,
+          "max_m": 4.3,
+          "return_period_years": 1.34
+        },
+        {
+          "year": 2000,
+          "max_m": 4.25,
+          "return_period_years": 1.31
+        },
+        {
+          "year": 2001,
+          "max_m": 4.06,
+          "return_period_years": 1.27
+        },
+        {
+          "year": 2002,
+          "max_m": 4.06,
+          "return_period_years": 1.24
+        },
+        {
+          "year": 2025,
+          "max_m": 4.06,
+          "return_period_years": 1.21
+        },
+        {
+          "year": 2008,
+          "max_m": 4.02,
+          "return_period_years": 1.18
+        },
+        {
+          "year": 2005,
+          "max_m": 3.91,
+          "return_period_years": 1.15
+        },
+        {
+          "year": 2010,
+          "max_m": 3.83,
+          "return_period_years": 1.12
+        },
+        {
+          "year": 2022,
+          "max_m": 3.59,
+          "return_period_years": 1.09
+        },
+        {
+          "year": 2020,
+          "max_m": 3.28,
+          "return_period_years": 1.07
+        },
+        {
+          "year": 2009,
+          "max_m": 3.22,
+          "return_period_years": 1.04
+        },
+        {
+          "year": 2024,
+          "max_m": 1.42,
+          "return_period_years": 1.02
+        }
+      ]
+    },
+    {
+      "id": "reconstruida-1910-2025-gev",
+      "sample_id": "reconstruida-1910-2025",
+      "sample_label": "Serie reconstruida 1910-2025 (DMH donde existe; antes, Puerto Pilcomayo + offset)",
+      "sample_kind": "reconstruida",
+      "n_years": 101,
+      "first_year": 1910,
+      "last_year": 2025,
+      "distribution": "gev",
+      "params": {
+        "shape_xi": -0.2697144124581565,
+        "location_m": 4.427810624072475,
+        "scale_m": 1.5431169238733475
+      },
+      "loglik": -187.572,
+      "aic": 381.144,
+      "aicc": 381.392,
+      "bootstrap": {
+        "kind": "paramétrico",
+        "n_requested": 1000,
+        "n_failed": 0,
+        "seed": 20261223,
+        "level": 0.95
+      },
+      "levels": [
+        {
+          "return_period_years": 2,
+          "level_m": 4.97,
+          "ci_low_m": 4.62,
+          "ci_high_m": 5.3
+        },
+        {
+          "return_period_years": 5,
+          "level_m": 6.33,
+          "ci_low_m": 5.95,
+          "ci_high_m": 6.66
+        },
+        {
+          "return_period_years": 10,
+          "level_m": 7.03,
+          "ci_low_m": 6.6,
+          "ci_high_m": 7.37
+        },
+        {
+          "return_period_years": 25,
+          "level_m": 7.73,
+          "ci_low_m": 7.18,
+          "ci_high_m": 8.13
+        },
+        {
+          "return_period_years": 50,
+          "level_m": 8.15,
+          "ci_low_m": 7.48,
+          "ci_high_m": 8.66
+        },
+        {
+          "return_period_years": 100,
+          "level_m": 8.49,
+          "ci_low_m": 7.69,
+          "ci_high_m": 9.11
+        },
+        {
+          "return_period_years": 500,
+          "level_m": 9.08,
+          "ci_low_m": 7.97,
+          "ci_high_m": 9.98
+        }
+      ],
+      "annual_maxima": [
+        {
+          "year": 1983,
+          "max_m": 8.83,
+          "return_period_years": 102.0
+        },
+        {
+          "year": 1992,
+          "max_m": 8.41,
+          "return_period_years": 51.0
+        },
+        {
+          "year": 2015,
+          "max_m": 7.91,
+          "return_period_years": 34.0
+        },
+        {
+          "year": 2016,
+          "max_m": 7.89,
+          "return_period_years": 25.5
+        },
+        {
+          "year": 1982,
+          "max_m": 7.65,
+          "return_period_years": 20.4
+        },
+        {
+          "year": 1988,
+          "max_m": 7.65,
+          "return_period_years": 17.0
+        },
+        {
+          "year": 2019,
+          "max_m": 7.64,
+          "return_period_years": 14.57
+        },
+        {
+          "year": 2014,
+          "max_m": 7.46,
+          "return_period_years": 12.75
+        },
+        {
+          "year": 1931,
+          "max_m": 7.43,
+          "return_period_years": 11.33
+        },
+        {
+          "year": 1998,
+          "max_m": 7.21,
+          "return_period_years": 10.2
+        },
+        {
+          "year": 1979,
+          "max_m": 7.03,
+          "return_period_years": 9.27
+        },
+        {
+          "year": 1985,
+          "max_m": 6.91,
+          "return_period_years": 8.5
+        },
+        {
+          "year": 1997,
+          "max_m": 6.9,
+          "return_period_years": 7.85
+        },
+        {
+          "year": 1912,
+          "max_m": 6.89,
+          "return_period_years": 7.29
+        },
+        {
+          "year": 1913,
+          "max_m": 6.71,
+          "return_period_years": 6.8
+        },
+        {
+          "year": 1911,
+          "max_m": 6.67,
+          "return_period_years": 6.38
+        },
+        {
+          "year": 1965,
+          "max_m": 6.56,
+          "return_period_years": 6.0
+        },
+        {
+          "year": 1980,
+          "max_m": 6.48,
+          "return_period_years": 5.67
+        },
+        {
+          "year": 1989,
+          "max_m": 6.42,
+          "return_period_years": 5.37
+        },
+        {
+          "year": 1946,
+          "max_m": 6.28,
+          "return_period_years": 5.1
+        },
+        {
+          "year": 1940,
+          "max_m": 6.23,
+          "return_period_years": 4.86
+        },
+        {
+          "year": 1990,
+          "max_m": 6.21,
+          "return_period_years": 4.64
+        },
+        {
+          "year": 1971,
+          "max_m": 6.2,
+          "return_period_years": 4.43
+        },
+        {
+          "year": 2018,
+          "max_m": 6.2,
+          "return_period_years": 4.25
+        },
+        {
+          "year": 1954,
+          "max_m": 6.19,
+          "return_period_years": 4.08
+        },
+        {
+          "year": 1995,
+          "max_m": 6.14,
+          "return_period_years": 3.92
+        },
+        {
+          "year": 1987,
+          "max_m": 5.99,
+          "return_period_years": 3.78
+        },
+        {
+          "year": 1942,
+          "max_m": 5.85,
+          "return_period_years": 3.64
+        },
+        {
+          "year": 1921,
+          "max_m": 5.81,
+          "return_period_years": 3.52
+        },
+        {
+          "year": 1961,
+          "max_m": 5.81,
+          "return_period_years": 3.4
+        },
+        {
+          "year": 1984,
+          "max_m": 5.74,
+          "return_period_years": 3.29
+        },
+        {
+          "year": 1922,
+          "max_m": 5.71,
+          "return_period_years": 3.19
+        },
+        {
+          "year": 1923,
+          "max_m": 5.63,
+          "return_period_years": 3.09
+        },
+        {
+          "year": 1959,
+          "max_m": 5.61,
+          "return_period_years": 3.0
+        },
+        {
+          "year": 1914,
+          "max_m": 5.52,
+          "return_period_years": 2.91
+        },
+        {
+          "year": 1957,
+          "max_m": 5.4,
+          "return_period_years": 2.83
+        },
+        {
+          "year": 1928,
+          "max_m": 5.37,
+          "return_period_years": 2.76
+        },
+        {
+          "year": 2013,
+          "max_m": 5.36,
+          "return_period_years": 2.68
+        },
+        {
+          "year": 2023,
+          "max_m": 5.35,
+          "return_period_years": 2.62
+        },
+        {
+          "year": 1947,
+          "max_m": 5.25,
+          "return_period_years": 2.55
+        },
+        {
+          "year": 1993,
+          "max_m": 5.22,
+          "return_period_years": 2.49
+        },
+        {
+          "year": 1951,
+          "max_m": 5.21,
+          "return_period_years": 2.43
+        },
+        {
+          "year": 2017,
+          "max_m": 5.12,
+          "return_period_years": 2.37
+        },
+        {
+          "year": 1918,
+          "max_m": 5.11,
+          "return_period_years": 2.32
+        },
+        {
+          "year": 2012,
+          "max_m": 5.11,
+          "return_period_years": 2.27
+        },
+        {
+          "year": 1960,
+          "max_m": 5.09,
+          "return_period_years": 2.22
+        },
+        {
+          "year": 1994,
+          "max_m": 4.99,
+          "return_period_years": 2.17
+        },
+        {
+          "year": 2004,
+          "max_m": 4.91,
+          "return_period_years": 2.12
+        },
+        {
+          "year": 1974,
+          "max_m": 4.88,
+          "return_period_years": 2.08
+        },
+        {
+          "year": 2007,
+          "max_m": 4.82,
+          "return_period_years": 2.04
+        },
+        {
+          "year": 1966,
+          "max_m": 4.79,
+          "return_period_years": 2.0
+        },
+        {
+          "year": 2003,
+          "max_m": 4.76,
+          "return_period_years": 1.96
+        },
+        {
+          "year": 1953,
+          "max_m": 4.75,
+          "return_period_years": 1.92
+        },
+        {
+          "year": 1999,
+          "max_m": 4.75,
+          "return_period_years": 1.89
+        },
+        {
+          "year": 1986,
+          "max_m": 4.74,
+          "return_period_years": 1.85
+        },
+        {
+          "year": 1991,
+          "max_m": 4.73,
+          "return_period_years": 1.82
+        },
+        {
+          "year": 1996,
+          "max_m": 4.72,
+          "return_period_years": 1.79
+        },
+        {
+          "year": 2021,
+          "max_m": 4.72,
+          "return_period_years": 1.76
+        },
+        {
+          "year": 1930,
+          "max_m": 4.71,
+          "return_period_years": 1.73
+        },
+        {
+          "year": 1977,
+          "max_m": 4.68,
+          "return_period_years": 1.7
+        },
+        {
+          "year": 1915,
+          "max_m": 4.51,
+          "return_period_years": 1.67
+        },
+        {
+          "year": 1916,
+          "max_m": 4.47,
+          "return_period_years": 1.65
+        },
+        {
+          "year": 1939,
+          "max_m": 4.44,
+          "return_period_years": 1.62
+        },
+        {
+          "year": 1969,
+          "max_m": 4.4,
+          "return_period_years": 1.59
+        },
+        {
+          "year": 1941,
+          "max_m": 4.39,
+          "return_period_years": 1.57
+        },
+        {
+          "year": 1952,
+          "max_m": 4.37,
+          "return_period_years": 1.55
+        },
+        {
+          "year": 1925,
+          "max_m": 4.36,
+          "return_period_years": 1.52
+        },
+        {
+          "year": 1981,
+          "max_m": 4.36,
+          "return_period_years": 1.5
+        },
+        {
+          "year": 2006,
+          "max_m": 4.36,
+          "return_period_years": 1.48
+        },
+        {
+          "year": 1929,
+          "max_m": 4.28,
+          "return_period_years": 1.46
+        },
+        {
+          "year": 2000,
+          "max_m": 4.22,
+          "return_period_years": 1.44
+        },
+        {
+          "year": 1975,
+          "max_m": 4.14,
+          "return_period_years": 1.42
+        },
+        {
+          "year": 2005,
+          "max_m": 4.1,
+          "return_period_years": 1.4
+        },
+        {
+          "year": 2002,
+          "max_m": 4.07,
+          "return_period_years": 1.38
+        },
+        {
+          "year": 2025,
+          "max_m": 4.06,
+          "return_period_years": 1.36
+        },
+        {
+          "year": 2001,
+          "max_m": 4.04,
+          "return_period_years": 1.34
+        },
+        {
+          "year": 2008,
+          "max_m": 4.02,
+          "return_period_years": 1.32
+        },
+        {
+          "year": 1950,
+          "max_m": 3.97,
+          "return_period_years": 1.31
+        },
+        {
+          "year": 1972,
+          "max_m": 3.9,
+          "return_period_years": 1.29
+        },
+        {
+          "year": 2010,
+          "max_m": 3.89,
+          "return_period_years": 1.27
+        },
+        {
+          "year": 1964,
+          "max_m": 3.83,
+          "return_period_years": 1.26
+        },
+        {
+          "year": 1978,
+          "max_m": 3.64,
+          "return_period_years": 1.24
+        },
+        {
+          "year": 2022,
+          "max_m": 3.59,
+          "return_period_years": 1.23
+        },
+        {
+          "year": 1976,
+          "max_m": 3.56,
+          "return_period_years": 1.21
+        },
+        {
+          "year": 1917,
+          "max_m": 3.48,
+          "return_period_years": 1.2
+        },
+        {
+          "year": 1949,
+          "max_m": 3.41,
+          "return_period_years": 1.19
+        },
+        {
+          "year": 1973,
+          "max_m": 3.28,
+          "return_period_years": 1.17
+        },
+        {
+          "year": 2009,
+          "max_m": 3.28,
+          "return_period_years": 1.16
+        },
+        {
+          "year": 1937,
+          "max_m": 3.27,
+          "return_period_years": 1.15
+        },
+        {
+          "year": 2020,
+          "max_m": 3.25,
+          "return_period_years": 1.13
+        },
+        {
+          "year": 1924,
+          "max_m": 3.21,
+          "return_period_years": 1.12
+        },
+        {
+          "year": 1938,
+          "max_m": 3.0,
+          "return_period_years": 1.11
+        },
+        {
+          "year": 1910,
+          "max_m": 2.92,
+          "return_period_years": 1.1
+        },
+        {
+          "year": 1955,
+          "max_m": 2.88,
+          "return_period_years": 1.09
+        },
+        {
+          "year": 1945,
+          "max_m": 2.77,
+          "return_period_years": 1.07
+        },
+        {
+          "year": 1967,
+          "max_m": 2.5,
+          "return_period_years": 1.06
+        },
+        {
+          "year": 1968,
+          "max_m": 2.22,
+          "return_period_years": 1.05
+        },
+        {
+          "year": 1962,
+          "max_m": 2.08,
+          "return_period_years": 1.04
+        },
+        {
+          "year": 1970,
+          "max_m": 1.46,
+          "return_period_years": 1.03
+        },
+        {
+          "year": 2024,
+          "max_m": 1.42,
+          "return_period_years": 1.02
+        },
+        {
+          "year": 1948,
+          "max_m": 1.36,
+          "return_period_years": 1.01
+        }
+      ]
+    },
+    {
+      "id": "reconstruida-1910-2025-gumbel",
+      "sample_id": "reconstruida-1910-2025",
+      "sample_label": "Serie reconstruida 1910-2025 (DMH donde existe; antes, Puerto Pilcomayo + offset)",
+      "sample_kind": "reconstruida",
+      "n_years": 101,
+      "first_year": 1910,
+      "last_year": 2025,
+      "distribution": "gumbel",
+      "params": {
+        "shape_xi": null,
+        "location_m": 4.211457657656747,
+        "scale_m": 1.5127193455761583
+      },
+      "loglik": -194.432,
+      "aic": 392.863,
+      "aicc": 392.986,
+      "bootstrap": {
+        "kind": "paramétrico",
+        "n_requested": 1000,
+        "n_failed": 0,
+        "seed": 20261223,
+        "level": 0.95
+      },
+      "levels": [
+        {
+          "return_period_years": 2,
+          "level_m": 4.77,
+          "ci_low_m": 4.42,
+          "ci_high_m": 5.12
+        },
+        {
+          "return_period_years": 5,
+          "level_m": 6.48,
+          "ci_low_m": 5.95,
+          "ci_high_m": 6.99
+        },
+        {
+          "return_period_years": 10,
+          "level_m": 7.62,
+          "ci_low_m": 6.93,
+          "ci_high_m": 8.26
+        },
+        {
+          "return_period_years": 25,
+          "level_m": 9.05,
+          "ci_low_m": 8.14,
+          "ci_high_m": 9.9
+        },
+        {
+          "return_period_years": 50,
+          "level_m": 10.11,
+          "ci_low_m": 9.03,
+          "ci_high_m": 11.08
+        },
+        {
+          "return_period_years": 100,
+          "level_m": 11.17,
+          "ci_low_m": 9.94,
+          "ci_high_m": 12.26
+        },
+        {
+          "return_period_years": 500,
+          "level_m": 13.61,
+          "ci_low_m": 12.04,
+          "ci_high_m": 15.03
+        }
+      ],
+      "annual_maxima": [
+        {
+          "year": 1983,
+          "max_m": 8.83,
+          "return_period_years": 102.0
+        },
+        {
+          "year": 1992,
+          "max_m": 8.41,
+          "return_period_years": 51.0
+        },
+        {
+          "year": 2015,
+          "max_m": 7.91,
+          "return_period_years": 34.0
+        },
+        {
+          "year": 2016,
+          "max_m": 7.89,
+          "return_period_years": 25.5
+        },
+        {
+          "year": 1982,
+          "max_m": 7.65,
+          "return_period_years": 20.4
+        },
+        {
+          "year": 1988,
+          "max_m": 7.65,
+          "return_period_years": 17.0
+        },
+        {
+          "year": 2019,
+          "max_m": 7.64,
+          "return_period_years": 14.57
+        },
+        {
+          "year": 2014,
+          "max_m": 7.46,
+          "return_period_years": 12.75
+        },
+        {
+          "year": 1931,
+          "max_m": 7.43,
+          "return_period_years": 11.33
+        },
+        {
+          "year": 1998,
+          "max_m": 7.21,
+          "return_period_years": 10.2
+        },
+        {
+          "year": 1979,
+          "max_m": 7.03,
+          "return_period_years": 9.27
+        },
+        {
+          "year": 1985,
+          "max_m": 6.91,
+          "return_period_years": 8.5
+        },
+        {
+          "year": 1997,
+          "max_m": 6.9,
+          "return_period_years": 7.85
+        },
+        {
+          "year": 1912,
+          "max_m": 6.89,
+          "return_period_years": 7.29
+        },
+        {
+          "year": 1913,
+          "max_m": 6.71,
+          "return_period_years": 6.8
+        },
+        {
+          "year": 1911,
+          "max_m": 6.67,
+          "return_period_years": 6.38
+        },
+        {
+          "year": 1965,
+          "max_m": 6.56,
+          "return_period_years": 6.0
+        },
+        {
+          "year": 1980,
+          "max_m": 6.48,
+          "return_period_years": 5.67
+        },
+        {
+          "year": 1989,
+          "max_m": 6.42,
+          "return_period_years": 5.37
+        },
+        {
+          "year": 1946,
+          "max_m": 6.28,
+          "return_period_years": 5.1
+        },
+        {
+          "year": 1940,
+          "max_m": 6.23,
+          "return_period_years": 4.86
+        },
+        {
+          "year": 1990,
+          "max_m": 6.21,
+          "return_period_years": 4.64
+        },
+        {
+          "year": 1971,
+          "max_m": 6.2,
+          "return_period_years": 4.43
+        },
+        {
+          "year": 2018,
+          "max_m": 6.2,
+          "return_period_years": 4.25
+        },
+        {
+          "year": 1954,
+          "max_m": 6.19,
+          "return_period_years": 4.08
+        },
+        {
+          "year": 1995,
+          "max_m": 6.14,
+          "return_period_years": 3.92
+        },
+        {
+          "year": 1987,
+          "max_m": 5.99,
+          "return_period_years": 3.78
+        },
+        {
+          "year": 1942,
+          "max_m": 5.85,
+          "return_period_years": 3.64
+        },
+        {
+          "year": 1921,
+          "max_m": 5.81,
+          "return_period_years": 3.52
+        },
+        {
+          "year": 1961,
+          "max_m": 5.81,
+          "return_period_years": 3.4
+        },
+        {
+          "year": 1984,
+          "max_m": 5.74,
+          "return_period_years": 3.29
+        },
+        {
+          "year": 1922,
+          "max_m": 5.71,
+          "return_period_years": 3.19
+        },
+        {
+          "year": 1923,
+          "max_m": 5.63,
+          "return_period_years": 3.09
+        },
+        {
+          "year": 1959,
+          "max_m": 5.61,
+          "return_period_years": 3.0
+        },
+        {
+          "year": 1914,
+          "max_m": 5.52,
+          "return_period_years": 2.91
+        },
+        {
+          "year": 1957,
+          "max_m": 5.4,
+          "return_period_years": 2.83
+        },
+        {
+          "year": 1928,
+          "max_m": 5.37,
+          "return_period_years": 2.76
+        },
+        {
+          "year": 2013,
+          "max_m": 5.36,
+          "return_period_years": 2.68
+        },
+        {
+          "year": 2023,
+          "max_m": 5.35,
+          "return_period_years": 2.62
+        },
+        {
+          "year": 1947,
+          "max_m": 5.25,
+          "return_period_years": 2.55
+        },
+        {
+          "year": 1993,
+          "max_m": 5.22,
+          "return_period_years": 2.49
+        },
+        {
+          "year": 1951,
+          "max_m": 5.21,
+          "return_period_years": 2.43
+        },
+        {
+          "year": 2017,
+          "max_m": 5.12,
+          "return_period_years": 2.37
+        },
+        {
+          "year": 1918,
+          "max_m": 5.11,
+          "return_period_years": 2.32
+        },
+        {
+          "year": 2012,
+          "max_m": 5.11,
+          "return_period_years": 2.27
+        },
+        {
+          "year": 1960,
+          "max_m": 5.09,
+          "return_period_years": 2.22
+        },
+        {
+          "year": 1994,
+          "max_m": 4.99,
+          "return_period_years": 2.17
+        },
+        {
+          "year": 2004,
+          "max_m": 4.91,
+          "return_period_years": 2.12
+        },
+        {
+          "year": 1974,
+          "max_m": 4.88,
+          "return_period_years": 2.08
+        },
+        {
+          "year": 2007,
+          "max_m": 4.82,
+          "return_period_years": 2.04
+        },
+        {
+          "year": 1966,
+          "max_m": 4.79,
+          "return_period_years": 2.0
+        },
+        {
+          "year": 2003,
+          "max_m": 4.76,
+          "return_period_years": 1.96
+        },
+        {
+          "year": 1953,
+          "max_m": 4.75,
+          "return_period_years": 1.92
+        },
+        {
+          "year": 1999,
+          "max_m": 4.75,
+          "return_period_years": 1.89
+        },
+        {
+          "year": 1986,
+          "max_m": 4.74,
+          "return_period_years": 1.85
+        },
+        {
+          "year": 1991,
+          "max_m": 4.73,
+          "return_period_years": 1.82
+        },
+        {
+          "year": 1996,
+          "max_m": 4.72,
+          "return_period_years": 1.79
+        },
+        {
+          "year": 2021,
+          "max_m": 4.72,
+          "return_period_years": 1.76
+        },
+        {
+          "year": 1930,
+          "max_m": 4.71,
+          "return_period_years": 1.73
+        },
+        {
+          "year": 1977,
+          "max_m": 4.68,
+          "return_period_years": 1.7
+        },
+        {
+          "year": 1915,
+          "max_m": 4.51,
+          "return_period_years": 1.67
+        },
+        {
+          "year": 1916,
+          "max_m": 4.47,
+          "return_period_years": 1.65
+        },
+        {
+          "year": 1939,
+          "max_m": 4.44,
+          "return_period_years": 1.62
+        },
+        {
+          "year": 1969,
+          "max_m": 4.4,
+          "return_period_years": 1.59
+        },
+        {
+          "year": 1941,
+          "max_m": 4.39,
+          "return_period_years": 1.57
+        },
+        {
+          "year": 1952,
+          "max_m": 4.37,
+          "return_period_years": 1.55
+        },
+        {
+          "year": 1925,
+          "max_m": 4.36,
+          "return_period_years": 1.52
+        },
+        {
+          "year": 1981,
+          "max_m": 4.36,
+          "return_period_years": 1.5
+        },
+        {
+          "year": 2006,
+          "max_m": 4.36,
+          "return_period_years": 1.48
+        },
+        {
+          "year": 1929,
+          "max_m": 4.28,
+          "return_period_years": 1.46
+        },
+        {
+          "year": 2000,
+          "max_m": 4.22,
+          "return_period_years": 1.44
+        },
+        {
+          "year": 1975,
+          "max_m": 4.14,
+          "return_period_years": 1.42
+        },
+        {
+          "year": 2005,
+          "max_m": 4.1,
+          "return_period_years": 1.4
+        },
+        {
+          "year": 2002,
+          "max_m": 4.07,
+          "return_period_years": 1.38
+        },
+        {
+          "year": 2025,
+          "max_m": 4.06,
+          "return_period_years": 1.36
+        },
+        {
+          "year": 2001,
+          "max_m": 4.04,
+          "return_period_years": 1.34
+        },
+        {
+          "year": 2008,
+          "max_m": 4.02,
+          "return_period_years": 1.32
+        },
+        {
+          "year": 1950,
+          "max_m": 3.97,
+          "return_period_years": 1.31
+        },
+        {
+          "year": 1972,
+          "max_m": 3.9,
+          "return_period_years": 1.29
+        },
+        {
+          "year": 2010,
+          "max_m": 3.89,
+          "return_period_years": 1.27
+        },
+        {
+          "year": 1964,
+          "max_m": 3.83,
+          "return_period_years": 1.26
+        },
+        {
+          "year": 1978,
+          "max_m": 3.64,
+          "return_period_years": 1.24
+        },
+        {
+          "year": 2022,
+          "max_m": 3.59,
+          "return_period_years": 1.23
+        },
+        {
+          "year": 1976,
+          "max_m": 3.56,
+          "return_period_years": 1.21
+        },
+        {
+          "year": 1917,
+          "max_m": 3.48,
+          "return_period_years": 1.2
+        },
+        {
+          "year": 1949,
+          "max_m": 3.41,
+          "return_period_years": 1.19
+        },
+        {
+          "year": 1973,
+          "max_m": 3.28,
+          "return_period_years": 1.17
+        },
+        {
+          "year": 2009,
+          "max_m": 3.28,
+          "return_period_years": 1.16
+        },
+        {
+          "year": 1937,
+          "max_m": 3.27,
+          "return_period_years": 1.15
+        },
+        {
+          "year": 2020,
+          "max_m": 3.25,
+          "return_period_years": 1.13
+        },
+        {
+          "year": 1924,
+          "max_m": 3.21,
+          "return_period_years": 1.12
+        },
+        {
+          "year": 1938,
+          "max_m": 3.0,
+          "return_period_years": 1.11
+        },
+        {
+          "year": 1910,
+          "max_m": 2.92,
+          "return_period_years": 1.1
+        },
+        {
+          "year": 1955,
+          "max_m": 2.88,
+          "return_period_years": 1.09
+        },
+        {
+          "year": 1945,
+          "max_m": 2.77,
+          "return_period_years": 1.07
+        },
+        {
+          "year": 1967,
+          "max_m": 2.5,
+          "return_period_years": 1.06
+        },
+        {
+          "year": 1968,
+          "max_m": 2.22,
+          "return_period_years": 1.05
+        },
+        {
+          "year": 1962,
+          "max_m": 2.08,
+          "return_period_years": 1.04
+        },
+        {
+          "year": 1970,
+          "max_m": 1.46,
+          "return_period_years": 1.03
+        },
+        {
+          "year": 2024,
+          "max_m": 1.42,
+          "return_period_years": 1.02
+        },
+        {
+          "year": 1948,
+          "max_m": 1.36,
+          "return_period_years": 1.01
+        }
+      ]
+    }
+  ],
+  "comparison_headline_vs_bid": [
+    {
+      "return_period_years": 2,
+      "bid_level_m": 5.14,
+      "own_level_m": 4.97,
+      "difference_m": -0.17,
+      "bid_inside_own_ci": true
+    },
+    {
+      "return_period_years": 5,
+      "bid_level_m": 6.47,
+      "own_level_m": 6.33,
+      "difference_m": -0.14,
+      "bid_inside_own_ci": true
+    },
+    {
+      "return_period_years": 10,
+      "bid_level_m": 7.17,
+      "own_level_m": 7.03,
+      "difference_m": -0.14,
+      "bid_inside_own_ci": true
+    },
+    {
+      "return_period_years": 25,
+      "bid_level_m": 7.89,
+      "own_level_m": 7.73,
+      "difference_m": -0.16,
+      "bid_inside_own_ci": true
+    },
+    {
+      "return_period_years": 50,
+      "bid_level_m": 8.33,
+      "own_level_m": 8.15,
+      "difference_m": -0.18,
+      "bid_inside_own_ci": true
+    },
+    {
+      "return_period_years": 100,
+      "bid_level_m": 8.7,
+      "own_level_m": 8.49,
+      "difference_m": -0.21,
+      "bid_inside_own_ci": true
+    },
+    {
+      "return_period_years": 500,
+      "bid_level_m": 9.35,
+      "own_level_m": 9.08,
+      "difference_m": -0.27,
+      "bid_inside_own_ci": true
+    }
+  ],
+  "limitations": [
+    "Es un análisis estadístico de máximos anuales del pasado: supone que el clima y el cauce no cambian (estacionariedad). Con El Niño, el cambio climático o cambios en el cauce, el pasado puede subestimar el futuro.",
+    "«1 en 100 años» NO significa «una vez cada 100 años»: es una probabilidad de 1 % de que ese nivel se alcance o supere en un año cualquiera; puede ocurrir dos años seguidos.",
+    "Las colas (100 y 500 años) extrapolan mucho más allá de los datos: con 46 a 116 años de registro los intervalos son anchos. Tomalos como orden de magnitud.",
+    "La muestra ANNP 1980-2025 es una transcripción manual de un gráfico (sin segundo lector); los máximos anteriores a 1980 son de la serie RECONSTRUIDA (Puerto Pilcomayo + offset), no lecturas de Asunción.",
+    "La serie reconstruida y la ANNP no son independientes: el offset de la reconstrucción se fijó con los extremos anuales ANNP 1980-2019.",
+    "Los años con menos del 90 % de días con dato quedan fuera; el año en curso (2026) no entra al ajuste porque la crecida actual no terminó.",
+    "Los máximos son de lectura DIARIA de la escala (no instantáneos) y por año calendario: una crecida que cruza el 31 de diciembre se parte en dos años.",
+    "No es un pronóstico: no dice si el río va a subir o bajar."
+  ],
+  "attribution": "BID (IDB-TN-02494, 2023); ANNP (extremos anuales, transcripción manual); DMH e INA (serie reconstruida, ver outlook/)."
+}

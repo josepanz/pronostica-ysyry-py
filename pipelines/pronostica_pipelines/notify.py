@@ -13,7 +13,7 @@ import json
 import math
 import os
 import sys
-from datetime import date, timedelta
+from datetime import UTC, date, timedelta
 from pathlib import Path
 
 import httpx
@@ -220,11 +220,46 @@ def send(text: str, token: str, chat_id: str) -> None:
         raise RuntimeError(f"Telegram respondió {r.status_code}: {r.text[:200]}")
 
 
+STATE_REL = "notify/state.json"
+PY_TZ_OFFSET_H = -3  # Paraguay (UTC−3), para decidir «hoy»
+
+
+def latest_dmh_date() -> str | None:
+    st = next(s for s in _load("stations.json")["stations"] if s["id"] == STATION_ID)
+    return (st.get("latest") or {}).get("date")
+
+
+def should_send(latest: str | None, state: dict, today_local: date, allow_stale: bool) -> tuple[bool, str]:
+    """Un aviso por fecha de dato: no repite la misma lectura; espera la lectura de hoy salvo `allow_stale`."""
+    if not latest:
+        return False, "sin lectura publicada"
+    if state.get("sent_for_date") == latest:
+        return False, f"ya se avisó la lectura del {latest}"
+    if latest < today_local.isoformat() and not allow_stale:
+        return False, f"la última lectura es del {latest}; se espera la de hoy ({today_local.isoformat()})"
+    if allow_stale and state.get("sent_on") == today_local.isoformat():
+        return False, "ya se envió un aviso hoy"
+    return True, "ok"
+
+
 def main(argv: list[str] | None = None) -> int:
+    from datetime import datetime
+
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--dry-run", action="store_true", help="solo imprime el mensaje")
     p.add_argument("--no-rain", action="store_true", help="no consulta Open-Meteo (sin aviso de lluvia fuerte)")
+    p.add_argument("--once-per-date", action="store_true", help="no repite una lectura ya avisada (estado en notify/state.json)")
+    p.add_argument("--allow-stale", action="store_true", help="con --once-per-date: avisa aunque no haya lectura de hoy (última corrida del día)")
     args = p.parse_args(argv)
+    today_local = (datetime.now(UTC) + timedelta(hours=PY_TZ_OFFSET_H)).date()
+    state_path = PUB / STATE_REL
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
+    latest = latest_dmh_date()
+    if args.once_per_date:
+        ok, why = should_send(latest, state, today_local, args.allow_stale)
+        if not ok:
+            print(f"aviso no enviado: {why}")
+            return 0
     text = build_message(os.environ.get("SITE_URL", DEFAULT_SITE), rain=None if args.no_rain else fetch_rain_forecast())
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if args.dry_run or not token or not chat:
@@ -233,6 +268,9 @@ def main(argv: list[str] | None = None) -> int:
             print("::notice::TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID no definidos: aviso no enviado.")
         return 0
     send(text, token, chat)
+    if args.once_per_date:
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        state_path.write_text(json.dumps({"sent_for_date": latest, "sent_on": today_local.isoformat()}, indent=2) + "\n", encoding="utf-8")
     print("aviso de Telegram enviado")
     return 0
 
