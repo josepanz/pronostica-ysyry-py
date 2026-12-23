@@ -757,3 +757,70 @@ export interface EmasRecent {
   rows: EmasRecentRow[];
   limitations: string[];
 }
+
+// ---- S25: períodos de retorno y familias afectadas ----
+export interface ReturnPeriodBid {
+  source: {
+    title: string; organization: string; code: string; published: string; authors: string; url: string; landing_url: string;
+    table: string; page_printed: number; page_pdf: number; accessed_on: string; accessed_note: string;
+  };
+  method: string;
+  series: { first_date: string; last_date: string; years: number; note: string };
+  zero_msnm: number;
+  levels: { return_period_years: number; level_msnm: number; level_m: number }[];
+  notes: string[];
+}
+export interface ReturnPeriodFit {
+  id: string;
+  sample_id: string;
+  sample_label: string;
+  sample_kind: 'annp' | 'reconstruida';
+  n_years: number;
+  first_year: number;
+  last_year: number;
+  distribution: 'gev' | 'gumbel';
+  params: { shape_xi: number | null; location_m: number; scale_m: number };
+  loglik: number;
+  aic: number;
+  aicc: number;
+  bootstrap: { kind: string; n_requested: number; n_failed: number; seed: number; level: number };
+  levels: { return_period_years: number; level_m: number; ci_low_m: number | null; ci_high_m: number | null }[];
+  annual_maxima: { year: number; max_m: number; return_period_years: number }[];
+}
+export interface ReturnPeriods {
+  station_id: string;
+  unit: 'm';
+  generated_at: string;
+  return_periods_years: number[];
+  headline_id: string;
+  headline_rule: string;
+  bid: ReturnPeriodBid;
+  own: ReturnPeriodFit[];
+  comparison_headline_vs_bid: { return_period_years: number; bid_level_m: number | null; own_level_m: number; difference_m: number | null; bid_inside_own_ci: boolean | null }[];
+  limitations: string[];
+  attribution: string;
+}
+export type AffectedMetricId = string;
+export interface AffectedMetric { id: AffectedMetricId; label: string; unit: 'familias' | 'personas'; scope: string; reported_by: string }
+export interface AffectedRecord {
+  metric: AffectedMetricId;
+  value: number;
+  qualifier: 'exact' | 'approx' | 'at_least';
+  as_of: string;
+  as_of_inferred: boolean;
+  quote: string;
+  url: string;
+  published_date: string;
+  outlet: string;
+  notes: string | null;
+  quote_verified: boolean | null;
+}
+export interface Affected {
+  generated_at: string;
+  compiled_on: string;
+  verified_on: string | null;
+  method: string;
+  metrics: AffectedMetric[];
+  records: AffectedRecord[];
+  limitations: string[];
+}

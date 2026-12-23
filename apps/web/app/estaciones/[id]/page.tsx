@@ -5,6 +5,8 @@ import { StationRain } from '@/components/StationRain';
 import { RainAreaSection } from '@/components/RainAreaSection';
 import { CorrectionsSection } from '@/components/CorrectionsSection';
 import { SeriesChartLoader } from '@/components/SeriesChartLoader';
+import { CompareYearsLoader } from '@/components/CompareYearsLoader';
+import { ReturnPeriodSection } from '@/components/ReturnPeriodSection';
 import { DataProblem, Disclaimer } from '@/components/Notices';
 import { Freshness } from '@/components/StatusIcon';
 import { dataUrl } from '@/lib/config';
@@ -60,6 +62,7 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
   const glofasForecast = glofasPointId ? await serverData.glofasForecast(glofasPointId) : null;
   const glofasFit = glofasPointId ? await serverData.glofasFit(id) : null;
   const press = await serverData.press(id);
+  const returnPeriods = await serverData.returnPeriods(id);
   const obs = series.status === 'ok' ? series.data.observations : [];
   const lastObs = obs[obs.length - 1];
   const years = series.status === 'ok' ? anuarioYears(series.data) : [];
@@ -86,6 +89,13 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
         <StationRain lat={station.location.lat} lon={station.location.lon} stationName={station.name} />
       ) : (
         <p className="muted" data-testid="lluvia-estacion-sin-ubicacion">Esta estación no tiene ubicación publicada por la fuente: no mostramos pronóstico de lluvia local.</p>
+      )}
+
+      {returnPeriods.status === 'ok' && (
+        <>
+          <ReturnPeriodSection rp={returnPeriods} level={station.latest?.value ?? null} date={station.latest?.date ?? null} headingId="periodos-de-retorno" />
+          <CompareYearsLoader stationId={station.id} stationName={station.name} />
+        </>
       )}
 
       <h2>Serie de nivel (m)</h2>

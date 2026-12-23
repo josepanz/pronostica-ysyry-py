@@ -1,6 +1,8 @@
 import type { z } from 'zod';
-import type { EmasDaily, EmasLatest, EmasRecent, EmasStations, Outlook, OutlookHistory, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, PluvialManifest, ScenarioManifest, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
+import type { Affected, ReturnPeriods, EmasDaily, EmasLatest, EmasRecent, EmasStations, Outlook, OutlookHistory, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, PluvialManifest, ScenarioManifest, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
 import {
+  affectedSchema,
+  returnPeriodsSchema,
   annualExtremesSchema,
   correctionsSchema,
   demManifestSchema,
@@ -99,6 +101,8 @@ export interface DataLoader {
   emasLatest(): Promise<Loaded<EmasLatest>>;
   emasDaily(year: number): Promise<Loaded<EmasDaily>>;
   emasRecent(): Promise<Loaded<EmasRecent>>;
+  returnPeriods(stationId: string): Promise<Loaded<ReturnPeriods>>;
+  affected(): Promise<Loaded<Affected>>;
 }
 
 export function createDataLoader(read: ReadText): DataLoader {
@@ -131,5 +135,7 @@ export function createDataLoader(read: ReadText): DataLoader {
     emasLatest: () => load(read, 'emas/latest.json', emasLatestSchema),
     emasDaily: (year) => load(read, `emas/daily/${year}.json`, emasDailySchema),
     emasRecent: () => load(read, 'emas/recent.json', emasRecentSchema),
+    returnPeriods: (id) => load(read, `return-periods/${id}.json`, returnPeriodsSchema),
+    affected: () => load(read, 'affected/latest.json', affectedSchema),
   };
 }
