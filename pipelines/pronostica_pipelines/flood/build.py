@@ -447,7 +447,13 @@ def build(paths: Paths, refresh_optical: bool = False, refresh_roads: bool = Fal
     if refresh_roads or not raw_path.exists():
         raw_path.write_text(json.dumps(roads.fetch(roads.query(list(bbox)))), "utf-8")
     raw = json.loads(raw_path.read_text("utf-8"))
-    rd = roads.build_roads(raw, published_level, bbox, NODATA_LEVEL)
+    from scipy.ndimage import binary_dilation
+
+    pond = rasterio.open(pub / "pluvial" / f"ponding-{REGION}.tif").read(1)
+    hollow = binary_dilation(
+        (pond == 1) | (pond == 2), iterations=2
+    )  # hondonadas del relieve (S20) y ≈ 60 m alrededor
+    rd = roads.build_roads(raw, published_level, bbox, NODATA_LEVEL, pluvial_keep=hollow)
     rd_doc = {
         "dataset": "pilot-roads",
         "version": "1",
@@ -464,7 +470,7 @@ def build(paths: Paths, refresh_optical: bool = False, refresh_roads: bool = Fal
         "limitations": [
             "OSM es colaborativo: puede omitir calles, tener nombres faltantes o trazados desplazados.",
             "Con celdas de 30 m no se resuelven terraplenes angostos, cordones ni desagües: una calle puede estar más alta o más baja que su celda.",
-            "Los puentes y túneles no se marcan. Solo se publican tramos que alguna vez pueden mojarse (nivel de conexión ≤ 66 m).",
+            "Los puentes y túneles no se marcan. Se publican los tramos que el río alguna vez puede mojar (nivel de conexión ≤ 66 m) y los que tocan hondonadas del relieve (anegamiento por lluvia, S20).",
             "«Anegada» significa que el terreno de la calle queda por debajo del agua simulada; no es un parte de transitabilidad.",
         ],
         "ways": rd["ways"],

@@ -1124,6 +1124,65 @@ async function e2eS24(path, width) {
   await ctx.close();
 }
 for (const p of ['/me-llega-el-agua/', '/escenarios/']) for (const w of [390, 1440]) await e2eS24(p, w);
+// S24 — calles con posible anegamiento por LLUVIA (hondonada del relieve + lluvia fuerte): violeta, aparte del río.
+async function violetPixels(page, selector) {
+  const buf = await page.locator(selector).first().screenshot();
+  return page.evaluate(async (b64) => {
+    const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode();
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height).data;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i] > 80 && d[i] < 150 && d[i + 1] < 70 && d[i + 2] > 150) n++; // #6d28d9
+    return n;
+  }, buf.toString('base64'));
+}
+async function e2eS24Rain(path, width) {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `s24-lluvia ${path} @${width}`);
+  const fail = (m) => failures.push(`S24 lluvia ${path} @${width}: ${m}`);
+  await mockRain(page); // pronóstico sintético: lluvia muy fuerte (62 mm, 85 %) en hoy + 2
+  const citizen = path === '/me-llega-el-agua/';
+  const iso = (n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+  const heavy = await iso(2); const dry = await iso(3);
+  const base = citizen ? `?lat=${S24_POINT.lat}&lon=${S24_POINT.lon}&fecha=` : `?fuente=combinada&lat=${S24_POINT.lat}&lon=${S24_POINT.lon}&fecha=`;
+  await page.goto(`${origin}${BASE}${path}${base}${heavy}`, { waitUntil: 'networkidle' });
+  try { await page.waitForSelector('canvas.maplibregl-canvas', { timeout: 20000 }); await page.waitForTimeout(3500); } catch { fail('el mapa no creó canvas'); }
+  const mapSel = citizen ? '.citizen-map' : '.map';
+  await page.locator(mapSel).first().scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
+  const withRain = await violetPixels(page, mapSel);
+  answersLog.push(`@${width} ${path} lluvia fuerte ${heavy}: ${withRain} px violeta`);
+  if (withRain < 40) fail(`con lluvia fuerte pronosticada casi no se ven calles violeta (${withRain} px)`);
+  if ((await page.getByTestId('leyenda-lluvia').count()) !== 1) fail('falta la leyenda «posible anegamiento por lluvia»');
+  const lg = (await page.getByTestId('leyenda-lluvia').textContent().catch(() => '')) ?? '';
+  if (!/LLUVIA/.test(lg) || !/no es el r[ií]o/.test(lg)) fail(`leyenda sin aclarar que no es el río: ${lg}`);
+  const nb = page.getByTestId(citizen ? 'calles-lluvia' : 'calles-cerca').first();
+  await nb.waitFor({ timeout: 20000 }).catch(() => fail('no aparece el texto de calles en la respuesta'));
+  if (citizen) {
+    const t = ((await nb.textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+    answersLog.push(`@${width} calles lluvia: ${t.slice(0, 200)}`);
+    if (!/posible anegamiento por lluvia \(no es el r[ií]o\)/.test(t) || !/\(a (unos|menos de|\d)/.test(t)) fail(`la respuesta no lista calles con posible anegamiento por lluvia: ${t.slice(0, 160)}`);
+    if (!/Open-Meteo/.test(t)) fail('no dice de dónde sale la lluvia fuerte');
+  } else if (!/posible anegamiento por lluvia/.test((await page.getByTestId('calles-cerca').first().textContent().catch(() => '')) ?? '')) fail('la ficha del punto no habla del anegamiento por lluvia');
+  // Un día sin lluvia fuerte: ni capa violeta ni texto de lluvia
+  await page.goto(`${origin}${BASE}${path}${base}${dry}`, { waitUntil: 'networkidle' });
+  try { await page.waitForSelector('canvas.maplibregl-canvas', { timeout: 20000 }); await page.waitForTimeout(3500); } catch { fail('el mapa no creó canvas (día seco)'); }
+  await page.locator(mapSel).first().scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
+  const dryPx = await violetPixels(page, mapSel);
+  if (dryPx > withRain * 0.2) fail(`un día sin lluvia fuerte igual muestra ${dryPx} px violeta`);
+  if ((await page.getByTestId('calles-lluvia').count()) !== 0) fail('un día sin lluvia fuerte muestra «posible anegamiento por lluvia»');
+  if ((await page.getByTestId('leyenda-lluvia').count()) !== 0) fail('un día sin lluvia fuerte muestra la leyenda de lluvia');
+  await page.screenshot({ path: join(shots, `s24-lluvia-${citizen ? 'ciudadano' : 'escenarios'}-${width}.png`), fullPage: true });
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  await assertButtonContrast(page, `${path} S24 lluvia @${width}`, { hover: width >= 1024 });
+  for (const e of errors) consoleNotes.push(`${path} S24 lluvia @${width}: ${e}`);
+  await ctx.close();
+}
+for (const p of ['/me-llega-el-agua/', '/escenarios/']) for (const w of [390, 1440]) await e2eS24Rain(p, w);
 for (const w of [390, 1440]) await e2eEmas(w);
 await e2eEmas(390, 'dark');
 await e2eEmasStale(390);

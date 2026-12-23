@@ -1,7 +1,9 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import type { PilotRoads } from '@/lib/contracts';
-import { nearbyFlooded, radarSeenFn, roadsSentences, type FloodLut } from '@/lib/roads/flooded';
+import { nearbyFlooded, nearbyRuns, radarSeenFn, roadsSentences, type FloodLut } from '@/lib/roads/flooded';
+import { pluvialRuns } from '@/lib/roads/pluvial';
+import { useRainTrigger } from '@/lib/roads/useRainContext';
 import { loadSarMask, sarAtPoint, type SarMask } from '@/lib/sar/mask';
 import { sarForDate } from '@/lib/sar/retro';
 import { sarDate } from '@/lib/sar/text';
@@ -16,6 +18,8 @@ interface Props {
   lon: number;
   date: string;
   today: string;
+  /** Hondonadas por vértice (S20): con lluvia fuerte para la fecha habilita «posible anegamiento por lluvia». */
+  pond?: readonly Uint8Array[] | null;
 }
 
 /**
@@ -23,7 +27,8 @@ interface Props {
  * lo probable (azul) y lo que solo pasaría en el peor caso (ámbar), y marca las que la última pasada del radar también vio con agua.
  * Aunque la casa no se inunde, la calle de acceso sí puede: por eso va en cada respuesta.
  */
-export function NearbyRoads({ roads, params, lat, lon, date, today }: Props) {
+export function NearbyRoads({ roads, params, lat, lon, date, today, pond }: Props) {
+  const trigger = useRainTrigger(lat, lon, date, today);
   const st = useSar();
   const past = date < today;
   const target = useMemo(() => {
@@ -61,7 +66,11 @@ export function NearbyRoads({ roads, params, lat, lon, date, today }: Props) {
       ),
     [roads, params, lat, lon, radar],
   );
-  const s = roadsSentences(list);
+  const rainList = useMemo(
+    () => (trigger && pond ? nearbyRuns(roads.ways, roads.classes, lat, lon, NEARBY_RADIUS_M, (w, i) => pluvialRuns(w, pond[i] as Uint8Array)) : []),
+    [roads, lat, lon, trigger, pond],
+  );
+  const s = roadsSentences([...list, ...rainList]);
   const when = past ? 'ese día' : 'con lo más probable';
   return (
     <div className="nearby-roads" data-testid="calles-cerca">
@@ -77,6 +86,11 @@ export function NearbyRoads({ roads, params, lat, lon, date, today }: Props) {
       {s.possible && (
         <p className="muted">
           {past ? 'Contando la incertidumbre, también habrían podido anegarse' : 'Podrían anegarse en el peor caso razonable'}: {s.possible}.
+        </p>
+      )}
+      {trigger && pond && (
+        <p data-testid="calles-lluvia" className="nearby-rain">
+          <strong>Calles cerca con posible anegamiento por lluvia (no es el río):</strong> {s.rain ?? `ninguna a menos de ${NEARBY_RADIUS_M} m`}. Es terreno bajo del relieve y {trigger.text}. No sabemos si hay desagüe.
         </p>
       )}
       <p className="help">

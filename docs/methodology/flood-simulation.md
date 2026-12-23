@@ -277,8 +277,11 @@ maximiza **F2** (acierto ×2): el radar y el óptico no ven agua bajo edificios,
 
   La mejora es **modesta** (IoU +0,02 global, +0,05 en terreno abierto): la simulación sigue lejos de coincidir con el satélite, que además ve poco. Con el desvío se pierde
   algo de acierto (se dibuja menos agua) a cambio de menos falsa alarma.
-- **Para el «peor caso razonable» (ámbar)** se suma `U = 1,0 m` (`gauge.vertical_uncertainty_m`) al desvío calibrado: queda ≈ 0,6 m por debajo del agua SIN calibrar. Es un cambio de postura: antes
-  el ámbar sumaba ±2,5 m supuestos. Si se prefiere la postura anterior (más cautelosa), basta subir ese valor en `flood/build.py`; la regla 🟢🟡🔴 no cambia.
+- **Seguridad primero: la calibración solo baja el AZUL («más probable»), nunca el ÁMBAR («podría llegar», peor caso razonable).** El radar y el óptico no ven agua bajo techos ni copas ni vegetación
+  inundada, así que el desvío negativo está sesgado hacia dibujar menos agua; además el dueño reporta calles anegadas que el mapa no mostraba. Regla (`waterBand` en `lib/scenarios/model.ts`, un solo ayudante que alimenta
+  el mapa, el texto de cada lugar y la regla 🟢🟡🔴):
+  `azul = superficie(nivel central) + desvío` · `ámbar = superficie(nivel alto) + máx(desvío, 0) + U` con `U = 1,0 m` (`gauge.vertical_uncertainty_m`), es decir, el nivel alto SIN calibrar + U
+  (= máx(azul calibrado + U, sin calibrar + U), porque el nivel alto ≥ central). 🟢 exige que el terreno quede más de 1 m sobre ESE ámbar. Con el río a 8,68 m el ámbar queda ≈ 2,7 m sobre el azul. Antes de S24 el ámbar sumaba ±2,5 m supuestos; ahora suma 1,0 m sobre el agua sin calibrar (≈ 0,9 m menos que antes en Asunción), pero ya no se achica con la calibración.
 - **Limitación central:** 10 observaciones de 5 años; 5 de diciembre de 2026. No es una validación independiente (el desvío se ajusta con las mismas pasadas; la columna «después» deja una afuera para estimar el error).
 
 ### 3. Superficie del agua a lo largo del río (varias estaciones)
@@ -315,15 +318,37 @@ No encontré una fuente que publique la cota de la cresta de la Costanera; no se
 
 ### 5. Calles y rutas
 
-`roads/pilot-roads.json` (1,3 MB): calles y rutas de OSM (ODbL; `highway=motorway…living_street`) del piloto con el nivel de conexión del terreno en cada vértice (cada ≤ 60 m); solo los tramos que alguna vez pueden mojarse (≤ 66 m). Un vértice está con agua si
+`roads/pilot-roads.json` (2,8 MB): calles y rutas de OSM (ODbL; `highway=motorway…living_street`) del piloto con el nivel de conexión del terreno en cada vértice (cada ≤ 60 m); los tramos que el río alguna vez puede mojar (≤ 66 m) y los que tocan hondonadas (ver 5b). Un vértice está con agua si
 su nivel ≤ la cota del agua a su latitud (la misma tabla que dibuja el mapa); un tramo, si sus dos extremos lo están. Puentes y túneles no se marcan.
 - Mapa: línea roja = probablemente anegada (nivel más probable); naranja discontinua = solo en el peor caso. Respuesta de cada lugar: «Calles cerca con agua (probable): … (a unos 300 m)» a ≤ 800 m, con las que el radar también vio con agua (última pasada o la de la fecha pasada).
 - Es orientación, no transitabilidad: 30 m no resuelven cordones ni desagües y OSM puede faltar.
+
+### 5b. Calles con posible anegamiento por LLUVIA (no es el río)
+
+Muchas calles se anegan por lluvia aunque el río no llegue (en Limpio, el terreno conecta al río recién a ~75 m y el agua está en ~62 m). Para eso `roads/pilot-roads.json` incluye además los tramos que tocan hondonadas del relieve (S20, ±2 celdas ≈ 60 m):
+8 090 tramos, 2,8 MB (5 248 con algún segmento en hondonada, 22 416 segmentos en total).
+- **Regla (`lib/roads/pluvial.ts`, helper compartido por mapa, texto y tests):** un segmento de calle está «con posible anegamiento por lluvia» si sus dos extremos caen en hondonada Y para la fecha elegida hay lluvia fuerte:
+  **observada** (S23): hoy o ayer, la estación automática de la DMH más cercana (≤ 25 km) que transmita al día midió ≥ 20 mm (R20mm, `RAIN_THRESHOLDS.heavyDayMm`); o **pronosticada** (Open-Meteo, `classifyRainDay` existente):
+  día «fuerte» (≥ 20 mm o ≥ 7,6 mm/h, con probabilidad ≥ 50 %) o «muy fuerte» (≥ 50 mm). Lo observado tiene prioridad. Sin dato no se marca nada.
+- **Mapa:** línea violeta punteada con leyenda «posible anegamiento por LLUVIA (no es el río)», distinta de la roja (río, probable) y la naranja (río, peor caso). Se ancla al lugar activo (o al centro del piloto).
+- **Respuesta de cada lugar:** «Calles cerca con posible anegamiento por lluvia (no es el río): … (a unos 300 m). Es terreno bajo del relieve y <fuente de la lluvia>. No sabemos si hay desagüe.» a ≤ 800 m.
+- **Alcance:** es susceptibilidad del relieve (FABDEM/DSM, 30 m, sin la red pluvial, que no es pública) + lluvia fuerte; no mide agua en la calle. Cerca del centro de Limpio hay 49 segmentos en hondonada a ≤ 800 m (p. ej. «14 de Mayo», «Circunvalación de Limpio»), 26 en Limpio sur y 3 al oeste; ninguno por el río.
 
 ### 6. Colores por profundidad
 
 Casilla «Colorear el agua por profundidad»: <0,5 m (celeste con trama), 0,5–1,5 m (azul medio), >1,5 m (azul oscuro) sobre el terreno. Es una sola definición (`depthBucket` en `lib/scenarios/model.ts`, los mismos umbrales en el shader).
 Mantiene azul = nivel más probable y ámbar = podría llegar. Apagada por defecto.
+
+### Efecto en puntos genéricos (río a 8,68 m, 22-12-2026; antes → ahora; terreno = nivel de conexión)
+
+| Punto | Antes (azul / ámbar) | Ahora (azul / ámbar) | Semáforo |
+|---|---|---|---|
+| Centro de Limpio (terreno 75 m) | 62,9 / 65,6 | 62,0 / 64,7 | 🟢 → 🟢 |
+| 4 km al oeste (terreno 65,9 m) | 62,9 / 65,6 | 62,0 / 64,7 | 🟡 → 🟢 (queda a 0,2 m de pasar a 🟡) |
+| Limpio sur (terreno 77 m) | 62,9 / 65,5 | 61,7 / 64,3 | 🟢 → 🟢 |
+| Mariano Roque Alonso (terreno 55 m) | 63,0 / 65,7 | 62,0 / 64,7 | 🔴 → 🔴 |
+
+Lo que aparece en Limpio no es el río: son las calles en hondonada (5b).
 
 ### Qué falta / límites
 - Cobertura del ráster: solo Gran Asunción–Limpio (los ceros y el perfil sí van de Concepción a Pilar).

@@ -10,6 +10,9 @@ import { useRoads } from '@/lib/roads/useRoads';
 import { mapWaterParams } from '@/lib/scenarios/waterParams';
 import { todayInAsuncion } from '@/lib/scenarios/trend';
 import { NearbyRoads } from './NearbyRoads';
+import { pondingPerVertex } from '@/lib/roads/pluvial';
+import { usePondingRaster } from '@/lib/roads/useRainContext';
+import { useMemo } from 'react';
 
 type ConnResult = { status: 'loading' } | { status: 'outside' } | { status: 'nodata' } | { status: 'error'; message: string } | { status: 'ok'; level: number; elevation: number | null };
 
@@ -76,6 +79,8 @@ export function PointScenario({
 function ScaleResult({ c, elevation, manifest, estimate, lat, lon }: { c: number; elevation: number | null; manifest: ScenarioManifest; estimate: Extract<Estimate, { ok: true }>; lat: number; lon: number }) {
   const band = waterBand(manifest.gauge, estimate.level, lat);
   const roadsSt = useRoads();
+  const pondRaster = usePondingRaster();
+  const pond = useMemo(() => (roadsSt.status === 'ready' && pondRaster ? pondingPerVertex(roadsSt.roads.ways, pondRaster) : null), [roadsSt, pondRaster]);
   const today = todayInAsuncion(new Date());
   const lut = mapWaterParams(manifest.gauge, estimate.level, { showWorst: true, showToday: false, todayLevel: null, bbox: manifest.bbox });
   const m = connectMargin(c, band);
@@ -102,7 +107,7 @@ function ScaleResult({ c, elevation, manifest, estimate, lat, lon }: { c: number
         Este punto queda conectado al río por el relieve recién a <strong>{f1(c)} m s.n.m.</strong> → margen ≈ <strong>{fs1(m.central)} m</strong> (rango {fs1(m.min)} a {fs1(m.max)}).
       </p>
       {roadsSt.status === 'ready' && lut.lut && (
-        <NearbyRoads roads={roadsSt.roads} params={{ lut: lut.lut, lutSouth: lut.lutSouth ?? 0, lutNorth: lut.lutNorth ?? 1 }} lat={lat} lon={lon} date={estimate.level.date ?? today} today={today} />
+        <NearbyRoads roads={roadsSt.roads} params={{ lut: lut.lut, lutSouth: lut.lutSouth ?? 0, lutNorth: lut.lutNorth ?? 1 }} lat={lat} lon={lon} date={estimate.level.date ?? today} today={today} pond={pond} />
       )}
       <p className={`class class-${cls}`}>
         Clasificación: <strong>{CLASS_LABEL[cls]}</strong>

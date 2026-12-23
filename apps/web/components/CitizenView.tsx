@@ -38,8 +38,10 @@ import type { LatLon } from '@/lib/location/parse';
 import { connectLevelAt, elevationAt, loadRasterField } from '@/lib/scenarios/rasterLoad';
 import { addDays, diffDays, todayInAsuncion } from '@/lib/scenarios/trend';
 import { mapWaterParams, noWaterParams } from '@/lib/scenarios/waterParams';
-import { FloodedRoadsLayer, ROADS_POSSIBLE_COLOR, ROADS_PROBABLE_COLOR } from './FloodedRoadsLayer';
+import { FloodedRoadsLayer, ROADS_POSSIBLE_COLOR, ROADS_PROBABLE_COLOR, ROADS_RAIN_COLOR } from './FloodedRoadsLayer';
 import { NearbyRoads } from './NearbyRoads';
+import { pluvialFeatures, pondingPerVertex } from '@/lib/roads/pluvial';
+import { usePondingRaster, useRainTrigger } from '@/lib/roads/useRainContext';
 import { useRoads } from '@/lib/roads/useRoads';
 import type { FloodLut } from '@/lib/roads/flooded';
 import { DEPTH_LABEL } from '@/lib/scenarios/model';
@@ -130,6 +132,8 @@ function Loaded({ data }: { data: ScenarioData }) {
   const [showRoads, setShowRoads] = useState(true);
   const roadsSt = useRoads();
   const roads = roadsSt.status === 'ready' ? roadsSt.roads : null;
+  const pondRaster = usePondingRaster();
+  const pond = useMemo(() => (roads && pondRaster ? pondingPerVertex(roads.ways, pondRaster) : null), [roads, pondRaster]);
   const outlookMode = pess ? 'pesimista' : 'probable';
 
   const offset = diffDays(today, date);
@@ -256,6 +260,10 @@ function Loaded({ data }: { data: ScenarioData }) {
     [river, gauge, manifest.bbox, showWorstMap, showTodayLine, last, showDepth],
   );
   const floodLut = useMemo<FloodLut | null>(() => (mapParams?.lut ? { lut: mapParams.lut, lutSouth: mapParams.lutSouth ?? 0, lutNorth: mapParams.lutNorth ?? 1 } : null), [mapParams]);
+  /** Lluvia fuerte para la fecha cerca del lugar activo (o del centro del piloto): habilita la capa de calles con posible anegamiento por lluvia. */
+  const rainAnchor = active ?? { lat: -25.28, lon: -57.6 };
+  const mapRainTrigger = useRainTrigger(rainAnchor.lat, rainAnchor.lon, date, today);
+  const rainRoads = useMemo(() => (roads && pond && mapRainTrigger && showRoads ? pluvialFeatures(roads.ways, pond) : null), [roads, pond, mapRainTrigger, showRoads]);
   useEffect(() => {
     const h = handle.current;
     if (!h) return;
@@ -432,7 +440,7 @@ function Loaded({ data }: { data: ScenarioData }) {
                     <>
                       <p className="answer-worst">{worstVerdict(a, past)}</p>
                       <p>{gapSentence(a.marginCentral, past)}</p>
-                      {roads && floodLut && river.ok && <NearbyRoads roads={roads} params={floodLut} lat={e.lat} lon={e.lon} date={date} today={today} />}
+                      {roads && floodLut && river.ok && <NearbyRoads roads={roads} params={floodLut} lat={e.lat} lon={e.lon} date={date} today={today} pond={pond} />}
                       <p className="muted">
                         {past ? (
                           <>Es lo que dice el relieve del mapa (incluye edificios y árboles) con el nivel de ese día; no es una medición en tu lugar. {a.tone === 'safe' && 'Quedó con buen margen.'}{a.tone === 'near' && 'Quedó cerca: con la incertidumbre podría haber sido alcanzado.'}{a.tone === 'likely' && 'La altura es la del relieve, no la de tu piso.'}</>
@@ -515,7 +523,7 @@ function Loaded({ data }: { data: ScenarioData }) {
           <label className="worst-toggle"><input type="checkbox" checked={showDepth} onChange={(e) => setShowDepth(e.target.checked)} data-testid="toggle-profundidad" /> Colorear el agua por profundidad (poca, media, mucha)</label>
           <label className="worst-toggle"><input type="checkbox" checked={showRoads} onChange={(e) => setShowRoads(e.target.checked)} disabled={!roads} data-testid="toggle-calles" /> Marcar calles y rutas probablemente anegadas{roads ? '' : ' (sin datos de calles)'}</label>
         </div>
-        <FloodedRoadsLayer map={mapObj} ready={mapReady} roads={roads} params={floodLut} show={showRoads && river.ok} includePossible={showWorstMap} />
+        <FloodedRoadsLayer map={mapObj} ready={mapReady} roads={roads} params={floodLut} show={showRoads && river.ok} includePossible={showWorstMap} rain={rainRoads} />
         <SarRetroOverlay map={mapObj} ready={mapReady} date={date} today={today} />
         <PondingLayerPanel map={mapObj} ready={mapReady} idPrefix="ciud" />
         <div className="legend citizen-legend" aria-label="Leyenda del mapa">
@@ -523,6 +531,7 @@ function Loaded({ data }: { data: ScenarioData }) {
           {showTodayLine && <span><i className="sw sw-today" /> Línea oscura: hasta dónde llega el agua hoy</span>}
           {showWorstMap && <span><i className="sw sw-poss" /> Rayado ámbar: {past ? 'podría haber llegado (contando la incertidumbre)' : 'podría llegar (peor caso razonable)'}</span>}
           {showDepth && <span data-testid="leyenda-profundidad"><i className="sw sw-depth-1" /> {DEPTH_LABEL.shallow} · <i className="sw sw-depth-2" /> {DEPTH_LABEL.medium} · <i className="sw sw-depth-3" /> {DEPTH_LABEL.deep}</span>}
+          {showRoads && roads && rainRoads && rainRoads.features.length > 0 && <span data-testid="leyenda-lluvia"><i className="sw" style={{ background: ROADS_RAIN_COLOR }} /> Violeta punteado: calles en terreno bajo con posible anegamiento por LLUVIA (no es el río)</span>}
           {showRoads && roads && <span data-testid="leyenda-calles"><i className="sw" style={{ background: ROADS_PROBABLE_COLOR }} /> Línea roja: calles y rutas probablemente anegadas{showWorstMap && <> · <i className="sw" style={{ background: ROADS_POSSIBLE_COLOR }} /> naranja discontinua: solo en el peor caso</>}</span>}
           <span><i className="sw sw-none" /> Sin color: el agua no llegaría según el relieve</span>
         </div>

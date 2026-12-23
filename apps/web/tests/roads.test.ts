@@ -73,7 +73,7 @@ describe('calles anegadas (S24)', () => {
     const dry = way({ p: line([0, 0, 0]), l: [700, 700, 700] });
     const res = nearbyFlooded([dry], ['residential'], -25.2, -57.5, 800, P, true);
     expect(res).toEqual([]);
-    expect(roadsSentences(res)).toEqual({ probable: null, possible: null });
+    expect(roadsSentences(res)).toEqual({ probable: null, possible: null, rain: null });
   });
 });
 

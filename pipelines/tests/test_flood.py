@@ -284,3 +284,29 @@ def test_manifiesto_de_escenarios_publicado_cumple_el_contrato_con_terreno_y_cal
     assert m["terrain"]["license"] == "CC BY-NC-SA 4.0"
     assert "fabdem" in m["dem_source"]["path"]
     assert m["calibration"]["n_passes"] >= 5
+
+
+def test_calles_en_hondonadas_se_publican_aunque_el_rio_nunca_las_moje():
+    connect = np.full((10, 10), 80.0, dtype="float32")  # terreno alto: el río no llega
+    bbox = (-57.5, -25.1, -57.4, -25.0)
+    raw = {
+        "elements": [
+            {
+                "type": "way",
+                "id": 9,
+                "tags": {"highway": "residential"},
+                "geometry": [{"lon": -57.49, "lat": -25.01}, {"lon": -57.48, "lat": -25.01}],
+            },
+            {
+                "type": "way",
+                "id": 10,
+                "tags": {"highway": "residential"},
+                "geometry": [{"lon": -57.41, "lat": -25.09}, {"lon": -57.42, "lat": -25.09}],
+            },
+        ]
+    }
+    hollow = np.zeros((10, 10), bool)
+    hollow[1, 1] = True  # cerca de la calle 9
+    out = roads.build_roads(raw, connect, bbox, NODATA_LEVEL, pluvial_keep=hollow)
+    assert [w["id"] for w in out["ways"]] == [9]
+    assert out["dropped_never_flooded"] == 1

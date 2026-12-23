@@ -96,12 +96,12 @@ describe('perfil del río entre estaciones (S24)', () => {
     expect(waterBand(g, lvl, -26.5).central).toBeCloseTo(54.04 + 8.07, 6);
     expect(waterBand(g, lvl, -23.0).central).toBeCloseTo(59.4 + 8.4, 6);
   });
-  it('low/high llevan el desvío y la incertidumbre U; central no lleva U', () => {
+  it('central lleva el desvío calibrado; el peor caso parte del nivel sin calibrar + U; low lleva el desvío − U', () => {
     setActiveProfile(profile);
     const g = { ...gauge, vertical_uncertainty_m: 1, calibration_bias_m: -1.5 };
     const b = waterBand(g, { central: 8, low: 7.5, high: 8.5 }, -25.28);
     expect(b.central).toBeCloseTo(54.04 + 8 - 1.5, 6);
-    expect(b.high).toBeCloseTo(54.04 + 8.5 - 1.5 + 1, 6);
+    expect(b.high).toBeCloseTo(54.04 + 8.5 + 1, 6); // el peor caso NO se achica con el desvío negativo
     expect(b.low).toBeCloseTo(54.04 + 7.5 - 1.5 - 1, 6);
   });
   it('el mapa (tabla) y el texto coinciden con el perfil activo', () => {
@@ -115,6 +115,24 @@ describe('perfil del río entre estaciones (S24)', () => {
       expect(paintClassAt(b.central + 0.05, lat, params)).toBe('worst');
       expect(paintClassAt(b.high + 0.05, lat, params)).toBe('dry');
     }
+  });
+});
+
+describe('seguridad primero: la calibración nunca achica el peor caso (ámbar)', () => {
+  it('sin perfil: high no depende de un desvío negativo, y un desvío positivo sí lo sube', () => {
+    const g0 = { ...gauge, vertical_uncertainty_m: 1, slope_cm_per_km: { min: 0, max: 0 } };
+    const base = waterBand(g0, level, gauge.port.lat).high;
+    expect(waterBand({ ...g0, calibration_bias_m: -1.6 }, level, gauge.port.lat).high).toBeCloseTo(base, 9);
+    expect(waterBand({ ...g0, calibration_bias_m: 0.7 }, level, gauge.port.lat).high).toBeCloseTo(base + 0.7, 9);
+  });
+  it('el ámbar siempre queda por encima del azul y la regla 🟢 exige librar el ámbar conservador', async () => {
+    const { classifyPlain } = await import('@/lib/citizen/simple');
+    const g = { ...gauge, vertical_uncertainty_m: 1, slope_cm_per_km: { min: 0, max: 0 }, calibration_bias_m: -1.6 };
+    const b = waterBand(g, { central: 8, low: 8, high: 8 }, gauge.port.lat);
+    expect(b.high).toBeGreaterThan(b.central + 1.5);
+    expect(classifyPlain(b.central + 0.5, b)).toBe('near'); // antes del azul calibrado no llega, pero cae bajo el ámbar
+    expect(classifyPlain(b.high + 0.9, b)).toBe('near');
+    expect(classifyPlain(b.high + 1.1, b)).toBe('safe');
   });
 });
 

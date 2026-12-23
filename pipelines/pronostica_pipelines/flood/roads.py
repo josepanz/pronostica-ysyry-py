@@ -88,8 +88,26 @@ def sample_levels(
     return out
 
 
+def _hollow_flags(
+    mask: np.ndarray, bbox: tuple[float, float, float, float], pts: list[tuple[float, float]]
+) -> list[bool]:
+    """¿Cada vértice cae en una celda de `mask` (hondonada del relieve dilatada)?"""
+    h, w = mask.shape
+    west, south, east, north = bbox
+    out: list[bool] = []
+    for lon, lat in pts:
+        c = int((lon - west) / (east - west) * w)
+        r = int((north - lat) / (north - south) * h)
+        out.append(bool(0 <= r < h and 0 <= c < w and mask[r, c]))
+    return out
+
+
 def build_roads(
-    raw: dict[str, Any], connect: np.ndarray, bbox: tuple[float, float, float, float], nodata: float
+    raw: dict[str, Any],
+    connect: np.ndarray,
+    bbox: tuple[float, float, float, float],
+    nodata: float,
+    pluvial_keep: np.ndarray | None = None,
 ) -> dict[str, Any]:
     """Arma las calles publicables: `[id, nombre, clase, puente, [lon,lat…], [nivel de conexión (dm)…]]` en listas paralelas."""
     ways = []
@@ -104,7 +122,8 @@ def build_roads(
         pts = _densify([(g["lon"], g["lat"]) for g in geom], DENSIFY_M)
         lv = sample_levels(connect, bbox, pts, nodata)
         known = [v for v in lv if v is not None]
-        if not known or min(known) > MAX_CONNECT_M:
+        in_hollow = pluvial_keep is not None and any(_hollow_flags(pluvial_keep, bbox, pts))
+        if not in_hollow and (not known or min(known) > MAX_CONNECT_M):
             dropped_dry += 1
             continue
         bridge = tags.get("bridge") not in (None, "no") or tags.get("tunnel") not in (None, "no")

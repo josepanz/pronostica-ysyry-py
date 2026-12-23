@@ -17,7 +17,7 @@ export type RoadStatus = 'probable' | 'possible';
 
 export interface LineFeature {
   type: 'Feature';
-  properties: { status: RoadStatus; name: string };
+  properties: { status: RoadStatus | 'rain'; name: string };
   geometry: { type: 'LineString'; coordinates: [number, number][] };
 }
 export interface FloodedRoads {
@@ -90,7 +90,8 @@ export interface NearbyRoad {
   name: string;
   /** Clase OSM en español («ruta», «avenida/calle principal», «calle»). */
   kind: string;
-  status: RoadStatus;
+  /** 'probable' / 'possible': río. 'rain': posible anegamiento por lluvia (hondonada del relieve + lluvia fuerte), NO es el río. */
+  status: RoadStatus | 'rain';
   distM: number;
   /** Aproximadamente cuántos metros de la calle quedan anegados dentro del radio. */
   lengthM: number;
@@ -123,10 +124,24 @@ export function nearbyFlooded(
   includePossible: boolean,
   seenByRadar?: (w: RoadWay, from: number, to: number) => boolean,
 ): NearbyRoad[] {
+  return nearbyRuns(ways, classes, lat, lon, radiusM, (w) => floodedRuns(w, p, includePossible), seenByRadar);
+}
+
+/** Igual que `nearbyFlooded` pero con cualquier criterio de tramos anegados (`runsOf`): lo comparten el río y la lluvia. */
+export function nearbyRuns(
+  ways: readonly RoadWay[],
+  classes: readonly string[],
+  lat: number,
+  lon: number,
+  radiusM: number,
+  runsOf: (w: RoadWay, index: number) => { status: RoadStatus | 'rain'; from: number; to: number }[],
+  seenByRadar?: (w: RoadWay, from: number, to: number) => boolean,
+): NearbyRoad[] {
   const degLat = radiusM / M_PER_DEG_LAT + 0.0006;
   const degLon = radiusM / (M_PER_DEG_LON_EQ * Math.cos((lat * Math.PI) / 180)) + 0.0006;
   const groups = new Map<string, NearbyRoad>();
-  for (const w of ways) {
+  for (let wi = 0; wi < ways.length; wi++) {
+    const w = ways[wi] as RoadWay;
     if (w.b) continue;
     // descarte rápido por caja
     let near = false;
@@ -137,7 +152,7 @@ export function nearbyFlooded(
       }
     }
     if (!near) continue;
-    for (const r of floodedRuns(w, p, includePossible)) {
+    for (const r of runsOf(w, wi)) {
       let best = Infinity;
       let length = 0;
       for (let i = r.from; i <= r.to; i++) {
@@ -160,18 +175,19 @@ export function nearbyFlooded(
       else {
         cur.distM = Math.min(cur.distM, best);
         cur.lengthM += length;
-        if (r.status === 'probable') cur.status = 'probable';
+        if (r.status === 'probable' || (r.status === 'possible' && cur.status === 'rain')) cur.status = r.status;
         cur.radarSeen = cur.radarSeen || radarSeen;
       }
     }
   }
-  return [...groups.values()].sort((a, b) => Number(a.status === 'possible') - Number(b.status === 'possible') || a.distM - b.distM);
+  const rank = { probable: 0, possible: 1, rain: 2 } as const;
+  return [...groups.values()].sort((a, b) => rank[a.status] - rank[b.status] || a.distM - b.distM);
 }
 
 const rd = (m: number) => (m < 100 ? 'a menos de 100 m' : m < 1000 ? `a unos ${Math.round(m / 50) * 50} m` : `a ${(m / 1000).toFixed(1).replace('.', ',')} km`);
 
 /** «Calles cerca con agua: Av. X (a unos 300 m), …» — por separado lo probable y lo posible. */
-export function roadsSentences(list: readonly NearbyRoad[], maxNames = 5): { probable: string | null; possible: string | null } {
+export function roadsSentences(list: readonly NearbyRoad[], maxNames = 5): { probable: string | null; possible: string | null; rain: string | null } {
   const fmt = (xs: NearbyRoad[]): string => {
     const named = xs.filter((x) => x.name);
     const unnamed = xs.filter((x) => !x.name);
@@ -183,7 +199,8 @@ export function roadsSentences(list: readonly NearbyRoad[], maxNames = 5): { pro
   };
   const pr = list.filter((x) => x.status === 'probable');
   const po = list.filter((x) => x.status === 'possible');
-  return { probable: pr.length ? fmt(pr) : null, possible: po.length ? fmt(po) : null };
+  const ra = list.filter((x) => x.status === 'rain');
+  return { probable: pr.length ? fmt(pr) : null, possible: po.length ? fmt(po) : null, rain: ra.length ? fmt(ra) : null };
 }
 
 /** Tramos con agua vistos por el radar: un vértice sobre una celda de agua observada (clase 1 o 2) en la pasada elegida. */

@@ -9,6 +9,9 @@ import { appendLocation, parseLocationQuery } from '@/lib/location/url';
 import { flatWaterParams, lutAt, mapWaterParams, noWaterParams } from '@/lib/scenarios/waterParams';
 import { FloodedRoadsLayer } from './FloodedRoadsLayer';
 import { useRoads } from '@/lib/roads/useRoads';
+import { pluvialFeatures, pondingPerVertex } from '@/lib/roads/pluvial';
+import { usePondingRaster, useRainTrigger } from '@/lib/roads/useRainContext';
+import { ROADS_RAIN_COLOR } from './FloodedRoadsLayer';
 import { DEPTH_LABEL } from '@/lib/scenarios/model';
 import { loadRasterField } from '@/lib/scenarios/rasterLoad';
 import { todayInAsuncion } from '@/lib/scenarios/trend';
@@ -93,6 +96,10 @@ function Loaded({ data }: { data: ScenarioData }) {
   const estimate = useEstimate(state, data, today);
   const roadsSt = useRoads();
   const roads = roadsSt.status === 'ready' ? roadsSt.roads : null;
+  const pondRaster = usePondingRaster();
+  const pond = useMemo(() => (roads && pondRaster ? pondingPerVertex(roads.ways, pondRaster) : null), [roads, pondRaster]);
+  const mapRainTrigger = useRainTrigger(point?.lat ?? -25.28, point?.lon ?? -57.6, state.date ?? today, today);
+  const rainRoads = useMemo(() => (roads && pond && mapRainTrigger && state.showRoads && state.mode === 'escala' ? pluvialFeatures(roads.ways, pond) : null), [roads, pond, mapRainTrigger, state.showRoads, state.mode]);
   const last = data.obs[data.obs.length - 1];
   const defaultH = Math.round((gauge.zero_msnm + (last?.value ?? 8)) * 4) / 4;
   const hTarget = Math.min(range.max_m, Math.max(range.min_m, state.h ?? defaultH));
@@ -390,8 +397,8 @@ function Loaded({ data }: { data: ScenarioData }) {
               <label className="worst-toggle"><input type="checkbox" checked={state.showRoads} onChange={(e) => patch({ showRoads: e.target.checked })} disabled={!roads} data-testid="toggle-calles" /> Marcar calles y rutas probablemente anegadas{roads ? '' : ' (sin datos de calles)'}</label>
             </div>
           )}
-          <FloodedRoadsLayer map={mapObj} ready={mapReady} roads={roads} params={state.mode === 'escala' && estimate.ok && live.lut ? { lut: live.lut, lutSouth: live.lutSouth ?? 0, lutNorth: live.lutNorth ?? 1 } : null} show={state.mode === 'escala' && state.showRoads} includePossible={state.showWorst} />
-          <Legend mode={state.mode} showToday={state.showToday} showWorst={state.showWorst} depth={state.depth} roads={state.showRoads && !!roads} />
+          <FloodedRoadsLayer map={mapObj} ready={mapReady} roads={roads} params={state.mode === 'escala' && estimate.ok && live.lut ? { lut: live.lut, lutSouth: live.lutSouth ?? 0, lutNorth: live.lutNorth ?? 1 } : null} show={state.mode === 'escala' && state.showRoads} includePossible={state.showWorst} rain={rainRoads} />
+          <Legend mode={state.mode} showToday={state.showToday} showWorst={state.showWorst} depth={state.depth} roads={state.showRoads && !!roads} rainRoads={!!rainRoads && rainRoads.features.length > 0} />
           {texMode === 'rgba8' && <p className="help">Texturas float no disponibles en este navegador: se usa la codificación RGBA8 (misma precisión práctica).</p>}
           <p className="help">Hacé clic en el mapa para ver la cota a la que ese punto queda conectado al río. Mapa base y calles © OpenStreetMap contributors (OpenFreeMap); relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0).</p>
           <p className="help">Vista 3D del terreno: no incluida. La capa de agua se dibuja plana sobre el mapa y no se adapta al relieve en 3D; no se usan teselas comerciales.</p>
@@ -439,7 +446,7 @@ function Loaded({ data }: { data: ScenarioData }) {
   );
 }
 
-function Legend({ mode, showToday, showWorst, depth, roads }: { mode: 'cota' | 'escala'; showToday: boolean; showWorst: boolean; depth: boolean; roads: boolean }) {
+function Legend({ mode, showToday, showWorst, depth, roads, rainRoads }: { mode: 'cota' | 'escala'; showToday: boolean; showWorst: boolean; depth: boolean; roads: boolean; rainRoads: boolean }) {
   return (
     <div className="legend scen-legend" aria-label="Leyenda del escenario">
       {mode === 'escala' ? (
@@ -448,6 +455,7 @@ function Legend({ mode, showToday, showWorst, depth, roads }: { mode: 'cota' | '
           {showToday && <span><i className="sw sw-today" /> Línea oscura: hasta dónde llega el agua hoy</span>}
           {showWorst && <span><i className="sw sw-poss" /> Rayado ámbar: podría llegar (peor caso razonable)</span>}
           {depth && <span data-testid="leyenda-profundidad"><i className="sw sw-depth-1" /> {DEPTH_LABEL.shallow} · <i className="sw sw-depth-2" /> {DEPTH_LABEL.medium} · <i className="sw sw-depth-3" /> {DEPTH_LABEL.deep}</span>}
+          {roads && rainRoads && <span data-testid="leyenda-lluvia"><i className="sw" style={{ background: ROADS_RAIN_COLOR }} /> Violeta punteado: calles en terreno bajo con posible anegamiento por LLUVIA (no es el río)</span>}
           {roads && <span data-testid="leyenda-calles"><i className="sw" style={{ background: '#b42318' }} /> Línea roja: calles y rutas probablemente anegadas{showWorst && <> · <i className="sw" style={{ background: '#b54708' }} /> naranja discontinua: solo en el peor caso</>}</span>}
           <span><i className="sw sw-none" /> Sin color: no conectado según el relieve</span>
         </>

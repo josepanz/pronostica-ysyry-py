@@ -34,8 +34,9 @@ export interface WaterBand {
 
 /**
  * Nivel en la escala → cota del agua en un punto.
- * Con perfil del río (S24): central = superficie(lat, nivel central) + desvío calibrado; low/high = lo mismo con el nivel bajo/alto
- * menos/más U (U = lo que el desvío varió entre pasadas + 0,5 m; el azul NO lleva U).
+ * Con perfil del río (S24): central = superficie(lat, nivel central) + desvío calibrado; low = lo mismo con el nivel bajo − U; high = superficie
+ * del nivel alto SIN el desvío negativo + U (el peor caso no se achica con la calibración: el radar y el óptico no ven agua bajo techos y copas,
+ * así que la calibración tiende a dibujar menos agua). U = incertidumbre vertical (1 m); el azul NO lleva U.
  * Sin perfil (datos viejos): central = cero + nivel + pendiente_media × distancia_norte (+ desvío si lo hay);
  * low = cero + nivel_bajo − U + min(s·d) | high = cero + nivel_alto + U + max(s·d), s ∈ [sMin, sMax].
  */
@@ -47,7 +48,8 @@ export function waterBand(g: ScenarioGauge, level: LevelEstimate, lat: number): 
     return {
       central: surfaceAt(profile, lat, level.central, level.date) + bias,
       low: surfaceAt(profile, lat, level.low, level.date) + bias - u,
-      high: surfaceAt(profile, lat, level.high, level.date) + bias + u,
+      // Seguridad primero: la calibración con satélite (desvío negativo) solo baja el azul. El peor caso parte del nivel SIN calibrar.
+      high: surfaceAt(profile, lat, level.high, level.date) + Math.max(bias, 0) + u,
     };
   }
   const d = distanceNorthKm(lat, g.port.lat);
@@ -58,7 +60,7 @@ export function waterBand(g: ScenarioGauge, level: LevelEstimate, lat: number): 
   return {
     central: g.zero_msnm + level.central + ((sMin + sMax) / 2) * d + bias,
     low: g.zero_msnm + level.low - u + Math.min(...effects) + bias,
-    high: g.zero_msnm + level.high + u + Math.max(...effects) + bias,
+    high: g.zero_msnm + level.high + u + Math.max(...effects) + Math.max(bias, 0),
   };
 }
 
