@@ -71,6 +71,8 @@ No se redistribuyen en el repositorio salvo lo que su licencia permite. El detal
 | ANNP (extremos anuales) | desconocida — pendiente de verificación |
 | Copernicus DEM GLO-30 | GLO-30 Public (licencia Copernicus/ESA; exige aviso de fuente) |
 | Sentinel-1 RTC (Copernicus/ESA; Catalyst; Planetary Computer) | CC-BY-4.0 (campo `license` del STAC); aviso «Contains modified Copernicus Sentinel data» |
+| FABDEM V1-2 (Univ. de Bristol; derivado de Copernicus GLO-30) | **CC BY-NC-SA 4.0** (no comercial, compartir igual, atribución): el recorte y el nivel de conexión derivado se redistribuyen bajo la misma licencia |
+| Sentinel-2 L2A (Copernicus/ESA; Planetary Computer) | datos Copernicus Sentinel de acceso libre (solo máscaras de agua derivadas para calibrar); aviso «Contains modified Copernicus Sentinel data» |
 | JRC Global Surface Water | acceso libre con cita (Pekel et al., 2016); el STAC lo declara `proprietary` (solo validación y máscara derivada) |
 | OpenStreetMap (datos) | ODbL 1.0 |
 | OpenFreeMap (teselas, mapa base) | ODbL 1.0 (datos © OpenStreetMap contributors) |
