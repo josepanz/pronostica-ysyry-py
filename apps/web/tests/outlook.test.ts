@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Outlook, OutlookRow, ScenarioGauge, ScenarioPreset } from '@/lib/contracts';
-import { answerForPlace, riverForDate, toneTitleFor } from '@/lib/citizen/simple';
+import { answerForPlace, riverForDate, riverForScenario, toneTitleFor } from '@/lib/citizen/simple';
 import { estimateLevel } from '@/lib/scenarios/estimate';
 import { outlookEnd, outlookLevelOn, outlookSentence, usableOutlook } from '@/lib/outlook/shared';
 import { parseScenarioQuery, serializeScenarioQuery } from '@/lib/scenarios/url';
@@ -52,6 +52,15 @@ describe('/me-llega-el-agua con perspectiva', () => {
     const a = riverForDate({ ...base, date: addDays(TODAY, 10) });
     const b = riverForDate({ ...base, date: addDays(TODAY, 10), outlook });
     expect(b).toEqual(a);
+  });
+  it('escenario pesimista a >14 días = p90 de la perspectiva; ritmo no tiene datos', () => {
+    const d = addDays(TODAY, 40);
+    const w = riverForScenario({ ...base, date: d, outlook }, 'pesimista');
+    const o = usableOutlook(outlook, TODAY)!;
+    expect(w.ok && w.level).toMatchObject({ central: outlookLevelOn(o, d, 'pesimista')!.level.central });
+    expect(w.ok && w.scenario).toBe('pesimista');
+    const r = riverForScenario({ ...base, date: d, outlook }, 'ritmo');
+    expect(!r.ok && r.kind).toBe('horizon');
   });
   it('sin perspectiva, más allá de 14 días sigue sin estimación', () => {
     const r = riverForDate({ ...base, date: addDays(TODAY, 40) });

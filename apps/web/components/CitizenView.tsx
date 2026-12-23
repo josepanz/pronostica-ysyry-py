@@ -16,8 +16,10 @@ import {
   meters,
   nearestReference,
   nextDays,
-  riverForDate,
-  worstCaseRiver,
+  riverForScenario,
+  SCENARIO_LABEL,
+  scenarioShortLabel,
+  type CitizenScenario,
   riverSentence,
   riverSourceTag,
   levelSummary,
@@ -129,8 +131,7 @@ function Loaded({ data }: { data: ScenarioData }) {
   const handle = useRef<MapHandle | null>(null);
   const [msg, setMsg] = useState<{ kind: 'info' | 'warn' | 'error'; text: string } | null>(null);
   const [saveName, setSaveName] = useState('');
-  const [worst, setWorst] = useState(false);
-  const [pess, setPess] = useState(initial.pessimistic);
+  const [scenario, setScenario] = useState<CitizenScenario>(initial.scenario);
   const [showWorstMap, setShowWorstMap] = useState(true);
   const [showTodayLine, setShowTodayLine] = useState(true);
   const [showDepth, setShowDepth] = useState(false);
@@ -139,7 +140,6 @@ function Loaded({ data }: { data: ScenarioData }) {
   const roads = roadsSt.status === 'ready' ? roadsSt.roads : null;
   const pondRaster = usePondingRaster();
   const pond = useMemo(() => (roads && pondRaster ? pondingPerVertex(roads.ways, pondRaster) : null), [roads, pondRaster]);
-  const outlookMode = pess ? 'pesimista' : 'probable';
 
   const offset = diffDays(today, date);
   const beyond = offset > HORIZON;
@@ -235,16 +235,15 @@ function Loaded({ data }: { data: ScenarioData }) {
   const days = useMemo(() => nextDays(today, HORIZON), [today]);
   const riverBy = useMemo(() => {
     const m = new Map<string, RiverForDate>();
-    for (const d of days) m.set(d, riverForDate({ date: d, today, observations: obs, presets, trend, outlook, outlookMode, history }));
+    for (const d of days) m.set(d, riverForScenario({ date: d, today, observations: obs, presets, trend, outlook, history }, scenario));
     return m;
-  }, [days, today, obs, presets, trend, outlook, outlookMode, history]);
+  }, [days, today, obs, presets, trend, outlook, scenario, history]);
   const river: RiverForDate = useMemo(
-    () => riverBy.get(date) ?? riverForDate({ date, today, observations: obs, presets, trend, outlook, outlookMode, history }),
-    [riverBy, date, today, obs, presets, trend, outlook, outlookMode, history],
+    () => riverBy.get(date) ?? riverForScenario({ date, today, observations: obs, presets, trend, outlook, history }, scenario),
+    [riverBy, date, today, obs, presets, trend, outlook, scenario, history],
   );
   const past = date < today;
   const last = obs[obs.length - 1] ?? null;
-  const worstRiver = useMemo(() => (worst ? worstCaseRiver({ date, today, observations: obs, presets, trend }) : null), [worst, date, today, obs, presets, trend]);
 
   const answerFor = useCallback(
     (e: Entry, r: RiverForDate): PlaceAnswer => {
@@ -310,18 +309,18 @@ function Loaded({ data }: { data: ScenarioData }) {
 
   /* ---- URL (para recargar / compartir) ---- */
   useEffect(() => {
-    const q = serializeCitizenQuery({ lat: active?.lat, lon: active?.lon, range, shown: date, pessimistic: pess });
+    const q = serializeCitizenQuery({ lat: active?.lat, lon: active?.lon, range, shown: date, scenario });
     window.history.replaceState(null, '', `${window.location.pathname}${q ? `?${q}` : ''}`);
-  }, [active?.lat, active?.lon, range, date, pess]);
+  }, [active?.lat, active?.lon, range, date, scenario]);
 
   /* ---- compartir ---- */
   const activeAnswer = active ? answers.find((x) => x.e.id === active.id) : undefined;
-  const shareUrl = () => `${window.location.origin}${window.location.pathname}?${serializeCitizenQuery({ lat: active?.lat, lon: active?.lon, range, shown: date, pessimistic: pess })}`;
+  const shareUrl = () => `${window.location.origin}${window.location.pathname}?${serializeCitizenQuery({ lat: active?.lat, lon: active?.lon, range, shown: date, scenario })}`;
   const shareText = () => {
     const tone: Tone = activeAnswer?.a.tone ?? 'unknown';
     const a = activeAnswer?.a;
     const head = a && a.tone !== 'unknown' ? `${centralVerdict(a, river.ok && river.source === 'perspectiva', past)}. ${worstVerdict(a, past)}` : toneTitleFor(tone, false, past);
-    return buildShareMessage({ emoji: EMOJI[tone], who: active ? `${active.saved ? active.name : 'Mi lugar'}: ` : '', head, when: past ? `el ${fullDate(date)}` : `para el ${dayMonth(date)}`, url: shareUrl() });
+    return buildShareMessage({ emoji: EMOJI[tone], who: active ? `${active.saved ? active.name : 'Mi lugar'}: ` : '', head, when: past ? `el ${fullDate(date)}` : `para el ${dayMonth(date)}`, scenario: past ? null : scenarioShortLabel(scenario), url: shareUrl() });
   };
   /* ---- exportar imagen / video / GIF (S26): cada cuadro se arma con datos puros; la fecha la mueve el mismo estado que ▶ ---- */
   const dateRef = useRef(date);
@@ -336,12 +335,13 @@ function Loaded({ data }: { data: ScenarioData }) {
     [],
   );
   const frameInfo = (d: string): FrameInfo => {
-    const r = riverBy.get(d) ?? riverForDate({ date: d, today, observations: obs, presets, trend, outlook, outlookMode, history });
+    const r = riverBy.get(d) ?? riverForScenario({ date: d, today, observations: obs, presets, trend, outlook, history }, scenario);
     return {
       range,
       date: d,
       levelText: r.ok ? levelSummary(r.level) : null,
       tag: riverSourceTag(r),
+      scenarioLabel: d < today ? null : scenarioShortLabel(scenario),
       places: entries.map((e) => {
         const loading = terrain[keyOf(e)] === undefined;
         const a = answerFor(e, r);
@@ -427,6 +427,17 @@ function Loaded({ data }: { data: ScenarioData }) {
       {/* Respuesta */}
       <section className="step" aria-labelledby="respuesta" data-tour="respuesta">
         <h2 id="respuesta"><span className="step-n" aria-hidden="true">3</span> {past ? `Lo que pasó el ${fullDate(date)}` : `La respuesta para el ${dayMonth(date)}`}</h2>
+        {!past && (
+          <fieldset className="scenario-picker" data-testid="selector-escenario">
+            <legend>Escenario</legend>
+            {(['probable', 'pesimista', 'ritmo'] as const).map((k) => (
+              <label key={k} className="worst-toggle">
+                <input type="radio" name="escenario-ciudadano" value={k} checked={scenario === k} onChange={() => { player.stop(); setScenario(k); }} /> {SCENARIO_LABEL[k]}
+                {k === 'ritmo' && beyond && <span className="muted"> (solo se puede calcular para las próximas 2 semanas)</span>}
+              </label>
+            ))}
+          </fieldset>
+        )}
         <div aria-live={playing ? 'off' : 'polite'} aria-atomic="false" className="answers" data-testid="respuesta">
           <div className="river-box">
             {river.ok ? (
@@ -443,15 +454,12 @@ function Loaded({ data }: { data: ScenarioData }) {
                     {river.daysAhead > 7 && river.source !== 'perspectiva' && <p>Cuanto más lejos la fecha, menos confiable es la estimación.</p>}
                   </Disclosure>
                 )}
-                {river.source === 'perspectiva' && (
-                  <label className="worst-toggle"><input type="checkbox" checked={pess} onChange={(e) => setPess(e.target.checked)} /> Ver el caso pesimista razonable (el nivel que se superaría solo 1 de cada 10 veces)</label>
-                )}
               </>
             ) : (
               <>
                 <p className="river-main">{river.kind === 'nodata' ? 'No tenemos el nivel del río de ese día.' : river.kind === 'horizon' ? 'Para esa fecha no hay estimación posible.' : 'No pudimos estimar el nivel del río para esa fecha.'}</p>
                 <p>{river.reason}</p>
-                {river.kind === 'horizon' && <p>{SEASON_TEXT}</p>}
+                {river.kind === 'horizon' && scenario !== 'ritmo' && <p>{SEASON_TEXT}</p>}
               </>
             )}
           </div>
@@ -498,29 +506,6 @@ function Loaded({ data }: { data: ScenarioData }) {
         </div>
         {active && <SarEvidence name={active.name} lat={active.lat} lon={active.lon} date={date} today={today} />}
         {active && <PlaceRain name={active.name} lat={active.lat} lon={active.lon} today={today} range={range} date={date} ponding={ponding} />}
-        {!beyond && !past && <div className="worst">
-          <label className="worst-toggle">
-            <input type="checkbox" checked={worst} onChange={(e) => setWorst(e.target.checked)} /> ¿Y si sigue subiendo al ritmo de la última semana?
-          </label>
-          {worst && worstRiver && (
-            <div className="worst-box" aria-live="polite">
-              <p><strong>Peor caso (poco probable, solo para prepararte):</strong></p>
-              {worstRiver.ok ? (
-                <>
-                  <p>{riverSentence(date, worstRiver.level, last, today)}</p>
-                  {worstRiver.cautions.map((c) => <p key={c} className="msg msg-warn">{c}</p>)}
-                  <ul>
-                    {answers.map(({ e }) => {
-                      const a = answerFor(e, worstRiver);
-                      return <li key={e.id}><strong>{e.name}:</strong> {a.tone === 'unknown' ? a.detail : TONE_TITLE[a.tone]}</li>;
-                    })}
-                  </ul>
-                </>
-              ) : <p>{worstRiver.reason}</p>}
-              <p className="muted">La respuesta de arriba no usa este escenario.</p>
-            </div>
-          )}
-        </div>}
         <p className="msg msg-info" role="note">
           <IconCloudRain className="note-icon" /> {NOT_ONLY_RIVER}{' '}
           <Link href={rain} prefetch={false}>Ver el pronóstico de lluvia de este punto</Link>.

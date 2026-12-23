@@ -14,12 +14,14 @@ export interface ShareMessageInput {
   head: string;
   /** «para el 5 de marzo» / «el 12 de marzo de 1983». */
   when: string;
+  /** Escenario si no es el más probable («caso pesimista razonable»). */
+  scenario?: string | null;
   url: string;
 }
 
 /** Texto en español simple para WhatsApp / Web Share: respuesta, aviso y el enlace que reproduce la simulación. */
 export function buildShareMessage(i: ShareMessageInput): string {
-  return `${i.emoji} ${i.who}${i.head} (${i.when}).\nEstimación EXPERIMENTAL, no oficial, puede fallar. ${SHARE_OFFICIAL_HINT}\nMirá la simulación: ${i.url}`;
+  return `${i.emoji} ${i.who}${i.head} (${i.when})${i.scenario ? `, ${i.scenario}` : ''}.\nEstimación EXPERIMENTAL, no oficial, puede fallar. ${SHARE_OFFICIAL_HINT}\nMirá la simulación: ${i.url}`;
 }
 
 export const whatsappUrl = (text: string): string => `https://wa.me/?text=${encodeURIComponent(text)}`;

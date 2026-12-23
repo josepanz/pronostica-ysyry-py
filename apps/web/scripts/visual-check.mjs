@@ -337,12 +337,32 @@ async function e2eCiudadano(width, scheme = 'light') {
     answersLog.push(`@${width} ${label}: ${title} | ${river}`);
     await page.screenshot({ path: join(shots, `ciudadano-${shot}-${width}.png`), fullPage: true });
   }
+  // Selector de escenario: visible con fecha cercana, y el pesimista cambia la simulación
+  const selEsc = page.getByTestId('selector-escenario');
+  if (!(await selEsc.isVisible())) fail('no se ve el selector de escenario con una fecha cercana');
+  if ((await selEsc.getByRole('radio').count()) !== 3) fail('el selector de escenario no tiene 3 opciones');
+  await page.getByRole('button', { name: 'En 1 semana', exact: true }).click();
+  await page.waitForTimeout(800);
+  const riverProb = (await page.locator('.river-main').first().textContent())?.trim();
+  await selEsc.getByRole('radio', { name: /Pesimista razonable/ }).check();
+  await page.waitForTimeout(800);
+  const riverPes = (await page.locator('.river-main').first().textContent())?.trim();
+  if (riverProb === riverPes) fail('el escenario pesimista no cambió el nivel de la respuesta');
+  if (!/pesimista/i.test((await resp.textContent()) ?? '')) fail('la respuesta no rotula el escenario pesimista');
+  if (!/pesimista/i.test((await page.getByTestId('fuente-cuadro').first().textContent()) ?? '')) fail('el encabezado de la simulación (y lo exportado) no rotula el escenario pesimista');
+  await selEsc.getByRole('radio', { name: /Lo más probable/ }).check();
   // Más allá de 14 días
   await page.locator('#rango-hasta').fill(await page.evaluate(() => { const d = new Date(Date.now() + 40 * 86400000); return d.toISOString().slice(0, 10); }));
   await page.waitForTimeout(600);
   const txt = (await resp.textContent()) ?? '';
   if (!txt.includes('Perspectiva, muy incierta') || !/no oficial/i.test(txt)) fail('a +40 días no muestra la perspectiva rotulada como muy incierta / no oficial');
   if (!/peor caso razonable/.test(txt)) fail('a +40 días falta la frase con el peor caso razonable');
+  if (!(await page.getByTestId('selector-escenario').isVisible())) fail('no se ve el selector de escenario con una fecha lejana');
+  await page.getByTestId('selector-escenario').getByRole('radio', { name: /ritmo de la última semana/ }).check();
+  await page.waitForTimeout(600);
+  if (!/próximas 2 semanas/.test((await resp.textContent()) ?? '')) fail('a +40 días el escenario «ritmo» no explica que solo llega a 2 semanas');
+  await page.getByTestId('selector-escenario').getByRole('radio', { name: /Lo más probable/ }).check();
+  await page.waitForTimeout(600);
   if ((await page.locator('.answer .answer-title').first().textContent())?.includes('perspectiva') !== true) fail('el título de la respuesta no aclara que es perspectiva');
   await page.screenshot({ path: join(shots, `ciudadano-mas-alla-${width}.png`) });
   // S20 — el mapa muestra AGUA (azul) y no una banda amarilla: con la fecha de hoy y con el fin de la perspectiva

@@ -14,7 +14,9 @@ import {
   gapSentence,
   nearestReference,
   riverForDate,
+  riverForScenario,
   riverSentence,
+  riverSourceTag,
   worstCaseRiver,
   worstVerdict,
 } from '@/lib/citizen/simple';
@@ -290,12 +292,72 @@ describe('lugares guardados (localStorage)', () => {
   });
 });
 
+describe('escenario ciudadano (riverForScenario)', () => {
+  const at = (d: string, sc: 'probable' | 'pesimista' | 'ritmo') => riverForScenario({ ...base, date: d }, sc);
+  it('probable = riverForDate', () => {
+    expect(at('2026-12-27', 'probable')).toEqual(riverForDate({ ...base, date: '2026-12-27' }));
+  });
+  it('pesimista a ≤ 14 días: el extremo alto de la banda, rotulado', () => {
+    const p = riverForDate({ ...base, date: '2026-12-27' });
+    const w = at('2026-12-27', 'pesimista');
+    expect(p.ok && w.ok).toBe(true);
+    if (p.ok && w.ok) {
+      expect(w.level.central).toBe(p.level.high);
+      expect(w.level.low).toBe(p.level.high);
+      expect(w.level.high).toBe(p.level.high);
+      expect(w.level.central).toBeGreaterThan(p.level.central);
+      expect(w.scenario).toBe('pesimista');
+      expect(w.assumption).toContain('pesimista razonable');
+      expect(riverSourceTag(w)).toContain('pesimista');
+    }
+  });
+  it('cada día del plan de cuadros usa el escenario recibido (nunca cae al probable)', () => {
+    for (let k = 1; k <= 14; k++) {
+      const d = addDays(TODAY, k);
+      const p = at(d, 'probable');
+      const w = at(d, 'pesimista');
+      if (!p.ok || !w.ok) throw new Error(`sin dato ${d}`);
+      expect(w.level.central).toBeGreaterThanOrEqual(p.level.central);
+      expect(w.level.central).toBeCloseTo(p.level.high, 9);
+      expect(w.scenario).toBe('pesimista');
+      expect(riverSourceTag(w)).toContain('pesimista');
+      expect(riverSourceTag(p)).not.toContain('pesimista');
+    }
+  });
+  it('hoy y el pasado no cambian con el escenario', () => {
+    for (const sc of ['pesimista', 'ritmo'] as const) {
+      expect(at(TODAY, sc)).toEqual(riverForDate({ ...base, date: TODAY }));
+      expect(at('2026-12-15', sc)).toEqual(riverForDate({ ...base, date: '2026-12-15' }));
+    }
+  });
+  it('ritmo: recta de 7 días hasta 14 días; más allá, error de horizonte claro', () => {
+    const r = at('2027-01-03', 'ritmo');
+    expect(r.ok && r.source).toBe('lineal');
+    if (r.ok) {
+      expect(r.level.central).toBeCloseTo(10.8, 6);
+      expect(r.scenario).toBe('ritmo');
+      expect(r.level.date).toBe('2027-01-03');
+    }
+    const far = at('2027-02-01', 'ritmo');
+    expect(!far.ok && far.kind).toBe('horizon');
+    if (!far.ok) expect(far.reason).toBe('Este escenario solo se puede calcular para las próximas 2 semanas.');
+  });
+});
+
 describe('URL de la vista (rango desde/hasta)', () => {
   it('ida y vuelta con rango y fecha mostrada: el enlace reproduce la simulación', () => {
     const range = { from: '2026-12-22', to: '2027-01-10' };
-    const q = serializeCitizenQuery({ lat: -25.28, lon: -57.63, range, shown: '2026-12-29', pessimistic: true });
+    const q = serializeCitizenQuery({ lat: -25.28, lon: -57.63, range, shown: '2026-12-29', scenario: 'pesimista' });
     expect(q).toBe('lat=-25.28000&lon=-57.63000&desde=2026-12-22&hasta=2027-01-10&fecha=2026-12-29&caso=pesimista');
-    expect(parseCitizenQuery(q, TODAY)).toEqual({ lat: -25.28, lon: -57.63, range, shown: '2026-12-29', name: null, pessimistic: true });
+    expect(parseCitizenQuery(q, TODAY)).toEqual({ lat: -25.28, lon: -57.63, range, shown: '2026-12-29', name: null, scenario: 'pesimista' });
+  });
+  it('caso=ritmo ida y vuelta; sin caso = probable; caso desconocido = probable', () => {
+    const q = serializeCitizenQuery({ shown: null, scenario: 'ritmo' });
+    expect(q).toBe('caso=ritmo');
+    expect(parseCitizenQuery(q, TODAY).scenario).toBe('ritmo');
+    expect(parseCitizenQuery('', TODAY).scenario).toBe('probable');
+    expect(parseCitizenQuery('caso=xx', TODAY).scenario).toBe('probable');
+    expect(serializeCitizenQuery({ scenario: 'probable' })).toBe('');
   });
   it('si se muestra «hasta», no repite `fecha`', () => {
     const q = serializeCitizenQuery({ range: { from: TODAY, to: '2026-12-27' }, shown: '2026-12-27' });

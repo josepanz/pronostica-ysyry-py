@@ -119,6 +119,15 @@ describe('texto de la cabecera y el pie de la imagen', () => {
     expect(headerSubtitle(info)).toMatch(/^Mostrando: .*6 de marzo de 2026 — río en Asunción 4,10 m \(medido \(DMH\)\)$/);
     expect(headerTitle({ from: '2026-03-01', to: '2026-03-01' })).toBe('Simulación del 1 de marzo de 2026');
   });
+  it('el escenario elegido aparece en la cabecera de cada cuadro y en el texto compartido', () => {
+    const pes = { ...info, scenarioLabel: 'caso pesimista razonable (se superaría solo 1 de cada 10 veces)' };
+    expect(headerSubtitle(pes)).toContain('Escenario: caso pesimista razonable');
+    expect(frameSubtitle(pes)).toContain('Escenario: caso pesimista razonable');
+    expect(headerSubtitle(info)).not.toContain('Escenario');
+    const m = buildShareMessage({ emoji: '🟡', who: '', head: 'Podría llegar el agua', when: 'para el 5 de marzo', scenario: 'caso pesimista razonable', url: 'https://x.test/' });
+    expect(m).toContain('(para el 5 de marzo), caso pesimista razonable.');
+    expect(buildShareMessage({ emoji: '🟡', who: '', head: 'h', when: 'w', url: 'u' })).not.toContain('pesimista');
+  });
   it('sin nivel lo dice y no inventa', () => {
     expect(headerSubtitle({ ...info, levelText: null, tag: null })).toMatch(/sin nivel para esa fecha$/);
   });
