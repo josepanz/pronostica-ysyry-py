@@ -1,5 +1,6 @@
 import { EmasObservedVsForecast } from './EmasObservedVsForecast';
 import { RainOutlook } from './RainOutlook';
+import { Disclosure } from './Disclosure';
 import { GRAN_ASUNCION } from '@/lib/rain/summary';
 
 const BACKTEST_URL = 'https://github.com/josepanz/pronostica-ysyry-py/blob/main/docs/methodology/outlook-rain-backtest.json';
@@ -17,6 +18,7 @@ export function RainContextSection() {
           <strong>Esta lluvia local no es un dato del pronóstico del nivel del río.</strong> Los pronósticos por estación y la perspectiva estacional se calculan solo con niveles y caudal modelado, sin lluvia. La lluvia de arriba sirve para
           saber si se esperan calles anegadas por tormentas, que es un riesgo distinto del de la crecida del río.
         </p>
+        <Disclosure title="Por qué no usamos la lluvia de la cuenca alta" memoryKey="lluvia-cuenca-alta">
         <p>
           <strong>La lluvia de la cuenca alta se evaluó y no se integró.</strong> Probamos sumar la lluvia mensual de la cuenca alta del río Paraguay (Pantanal, CHIRPS v3) a la perspectiva y comparamos contra el mismo modelo sin lluvia (error de
           cuantiles en metros, menor es mejor; modelo «regresión + aguas arriba»):
@@ -31,6 +33,7 @@ export function RainContextSection() {
           con más temporadas. Tampoco hay un pronóstico estacional de lluvia gratuito y evaluable. Cifras tomadas de <a href={BACKTEST_URL} target="_blank" rel="noopener noreferrer">outlook-rain-backtest.json</a> y explicadas en la{' '}
           <a href={METHOD_URL} target="_blank" rel="noopener noreferrer">metodología</a>.
         </p>
+        </Disclosure>
       </div>
     </>
   );

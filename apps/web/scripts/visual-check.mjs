@@ -1,7 +1,7 @@
 // Verificación visual real con Chromium: sin desborde horizontal, mapa cargado, sin errores de consola.
 // Uso: (build con NEXT_PUBLIC_BASE_PATH=/pronostica-ysyry-py) y luego `npm run visual`.
 import { createServer } from 'node:http';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -52,6 +52,21 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
 
 const browser = await chromium.launch();
+// S26: por defecto cada contexto trae «guía ya vista» (si no, taparía los flujos) y, desde los e2e, los bloques «Ver más» abiertos
+// (`pronostica:abrir-todo`). Las verificaciones de colapso y de la guía piden un contexto limpio (`fresh` / `collapsed`).
+let openAll = false;
+const rawNewContext = browser.newContext.bind(browser);
+browser.newContext = async (opts = {}) => {
+  const { fresh, collapsed, ...o } = opts;
+  const c = await rawNewContext(o);
+  await c.addInitScript(({ tour, open }) => {
+    try {
+      if (tour) localStorage.setItem('pronostica:tour', JSON.stringify({ v: 1, seen: { ciudadano: true, escenarios: true } }));
+      if (open) sessionStorage.setItem('pronostica:abrir-todo', '1');
+    } catch { /* sin almacenamiento */ }
+  }, { tour: !fresh, open: openAll && !collapsed });
+  return c;
+};
 const failures = [];
 const consoleNotes = [];
 const rows = [];
@@ -230,6 +245,7 @@ async function check(path, width, scheme) {
 
 for (const path of PAGES) for (const width of WIDTHS) await check(path, width, 'light');
 for (const [path, width] of DARK) await check(path, width, 'dark');
+openAll = true;
 
 // Pronóstico de Open-Meteo SINTÉTICO (solo para esta verificación; no son datos reales): 16 días con un día de lluvia muy fuerte.
 function syntheticRainBody() {
@@ -1042,6 +1058,274 @@ async function e2eEmasStale(width) {
 for (const w of [390, 1440]) await e2eEmas(w);
 await e2eEmas(390, 'dark');
 await e2eEmasStale(390);
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// S26 — experiencia de usuario: bloques plegados por defecto, guía de una sola vez, compartir y descargar la simulación
+const UX_URL = `/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`;
+const isoOffset = (page, n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+async function waitCitizenReady(page, fail) {
+  await page.getByTestId('respuesta').waitFor({ timeout: 20000 });
+  await page.waitForFunction(() => { const t = document.querySelector('.answer .answer-title'); return t && !/Calculando/.test(t.textContent ?? ''); }, null, { timeout: 20000 }).catch(() => fail('la tarjeta nunca salió de «Calculando…»'));
+  try { await page.waitForSelector('canvas.maplibregl-canvas', { timeout: 20000 }); await page.waitForTimeout(2500); } catch { fail('el mapa no creó canvas'); }
+}
+
+async function e2eUxCollapsed(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1, collapsed: true });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `ux colapsado @${width}`);
+  const fail = (m) => failures.push(`UX colapsado @${width}: ${m}`);
+  await mockRain(page);
+  await page.goto(`${origin}${BASE}${UX_URL}`, { waitUntil: 'networkidle' });
+  await waitCitizenReady(page, fail);
+  const closed = await page.evaluate(() => { const d = [...document.querySelectorAll('details.disclosure')]; return { n: d.length, open: d.filter((x) => x.open).length }; });
+  if (closed.n < 6) fail(`pocos bloques «Ver más» (${closed.n})`);
+  if (closed.open !== 0) fail(`${closed.open} bloques arrancan abiertos`);
+  // Lo importante se ve sin abrir nada
+  for (const [sel, what] of [['.big-disclaimer', 'aviso corto'], ['.river-main', 'frase del río'], ['.answer .answer-title', 'respuesta del lugar'], ['[data-testid=cabecera-fecha]', 'fecha mostrada'], ['[data-testid=fecha-mostrada]', 'fecha del selector']]) {
+    if (!(await page.locator(sel).first().isVisible())) fail(`no se ve ${what} (${sel})`);
+  }
+  if (!/NO OFICIAL/.test((await page.locator('.big-disclaimer').first().textContent()) ?? '')) fail('el aviso corto perdió «NO OFICIAL»');
+  // Atribuciones obligatorias visibles en una línea
+  const credits = (await page.locator('.credits-line:visible').allTextContents()).join(' | ');
+  if (!/Open-Meteo \(CC BY 4\.0\)/.test(credits)) fail(`la atribución de Open-Meteo (CC BY) no está visible: ${credits.slice(0, 200)}`);
+  if (!/OpenStreetMap contributors/.test(credits) || !/Copernicus/.test(credits)) fail(`falta OSM/Copernicus visible: ${credits.slice(0, 200)}`);
+  // El texto largo existe pero está plegado
+  if (await page.getByText(/Umbrales generales, no oficiales/).first().isVisible()) fail('los umbrales de lluvia se ven sin abrir «Fuentes y límites»');
+  if (await page.getByText(/Cuanto más lejos|Cero de la escala/).first().isVisible().catch(() => false)) fail('texto de metodología visible sin abrir');
+  // Abrir con el teclado (Enter sobre el resumen) y recordar durante la sesión
+  const sum = page.locator('details.disclosure > summary', { hasText: 'Fuentes y límites de la lluvia' }).first();
+  await sum.focus();
+  await page.keyboard.press('Enter');
+  if (!(await page.getByText(/Umbrales generales, no oficiales/).first().isVisible())) fail('Enter sobre «Fuentes y límites» no abrió el bloque');
+  await page.keyboard.press('Enter');
+  if (await page.getByText(/Umbrales generales, no oficiales/).first().isVisible()) fail('Enter de nuevo no lo cerró');
+  await assertButtonContrast(page, `/me-llega-el-agua/ colapsado @${width}`, { hover: false });
+  await page.screenshot({ path: join(shots, `ux-colapsado-ciudadano-${width}.png`), fullPage: true });
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  // /escenarios
+  await page.goto(`${origin}${BASE}/escenarios/?fuente=historico&fecha=2026-12-19&desde=2026-12-15&hasta=2026-12-19`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('.est-ok', { timeout: 20000 }).catch(() => fail('/escenarios no calculó'));
+  const esc = await page.evaluate(() => { const d = [...document.querySelectorAll('details.disclosure')]; return { n: d.length, open: d.filter((x) => x.open).length }; });
+  if (esc.n < 5 || esc.open !== 0) fail(`/escenarios: bloques ${esc.n}, abiertos ${esc.open}`);
+  const escCredits = (await page.locator('.credits-line:visible').allTextContents()).join(' | ');
+  if (!/OpenStreetMap contributors/.test(escCredits) || !/Copernicus/.test(escCredits)) fail(`/escenarios: atribución del mapa no visible: ${escCredits.slice(0, 160)}`);
+  if (!(await page.locator('.notice-strong').first().isVisible())) fail('/escenarios: falta el aviso corto');
+  await assertButtonContrast(page, `/escenarios/ colapsado @${width}`, { hover: false });
+  await page.screenshot({ path: join(shots, `ux-colapsado-escenarios-${width}.png`), fullPage: true });
+  // /mapa ficha del punto
+  await page.goto(`${origin}${BASE}/mapa/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
+  await page.getByTestId('fuentes-ficha').waitFor({ timeout: 20000 }).catch(() => fail('/mapa: sin bloque «Más datos, fuentes y límites»'));
+  if ((await page.getByTestId('fuentes-ficha').getAttribute('open')) !== null) fail('/mapa: la ficha arranca con las fuentes abiertas');
+  if (!/ODbL/.test((await page.locator('.credits-line:visible').allTextContents()).join(' '))) fail('/mapa: la atribución ODbL de OSM no está visible');
+  if (!(await page.getByText(/No es la altura de la vivienda/).first().isVisible())) fail('/mapa: no se ve que la elevación no es la de la vivienda');
+  await page.screenshot({ path: join(shots, `ux-colapsado-mapa-${width}.png`), fullPage: true });
+  for (const e of errors) consoleNotes.push(`ux colapsado @${width}: ${e}`);
+  await ctx.close();
+}
+
+async function e2eUxTour(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1, fresh: true });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `ux guía @${width}`);
+  const fail = (m) => failures.push(`UX guía @${width}: ${m}`);
+  await mockRain(page);
+  await page.goto(`${origin}${BASE}${UX_URL}`, { waitUntil: 'networkidle' });
+  const guia = page.getByTestId('guia');
+  await guia.waitFor({ timeout: 15000 }).catch(() => fail('la guía no apareció la primera vez'));
+  if (!/1\. Elegí tu lugar/.test((await guia.textContent().catch(() => '')) ?? '')) fail('el primer paso no es «Elegí tu lugar»');
+  if (!(await page.evaluate(() => document.activeElement?.getAttribute('data-testid') === 'guia'))) fail('el foco no pasó a la tarjeta de la guía');
+  await assertButtonContrast(page, `guía abierta @${width}`, { hover: false });
+  // Recorre los pasos: la tarjeta queda dentro de la pantalla y el resalte sobre el elemento
+  const titles = [];
+  for (let i = 0; i < 8; i++) {
+    const g = page.getByTestId('guia');
+    if (!(await g.count())) break;
+    titles.push((await g.locator('.tour-title').textContent()) ?? '');
+    const b = await g.boundingBox();
+    if (!b || b.x < -1 || b.y < -1 || b.x + b.width > width + 1 || b.y + b.height > (width < 700 ? 800 : 900) + 1) fail(`la tarjeta se sale de la pantalla en «${titles.at(-1)}»: ${JSON.stringify(b)}`);
+    if (i === 0) await page.screenshot({ path: join(shots, `ux-guia-paso1-${width}.png`) });
+    if (i === 3) await page.screenshot({ path: join(shots, `ux-guia-paso4-${width}.png`) });
+    const next = g.getByRole('button', { name: /^(Siguiente|Listo)$/ });
+    await next.click();
+    await page.waitForTimeout(500);
+  }
+  if (titles.length < 5 || titles.length > 6) fail(`pasos de la guía: ${titles.length} (${titles.join(' / ')})`);
+  if (!titles.some((t) => /Ver día por día/.test(t)) || !titles.some((t) => /Compartí/.test(t))) fail(`faltan pasos de ▶ o de compartir: ${titles.join(' / ')}`);
+  if (await page.getByTestId('guia').count()) fail('la guía no se cerró al terminar');
+  // No vuelve a aparecer después de recargar
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForTimeout(2500);
+  if (await page.getByTestId('guia').count()) fail('la guía volvió a aparecer tras recargar');
+  const stored = await page.evaluate(() => localStorage.getItem('pronostica:tour'));
+  if (!/"ciudadano":true/.test(stored ?? '')) fail(`localStorage sin la marca: ${stored}`);
+  // «Ver de nuevo»; Esc la cierra
+  await page.getByTestId('ver-guia').click();
+  await page.getByTestId('guia').waitFor({ timeout: 5000 }).catch(() => fail('«Ver la guía» no la abrió'));
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+  if (await page.getByTestId('guia').count()) fail('Esc no cerró la guía');
+  // ?guia=1 la fuerza aunque ya se haya visto; Saltar la cierra
+  await page.goto(`${origin}${BASE}${UX_URL}&guia=1`, { waitUntil: 'networkidle' });
+  await page.getByTestId('guia').waitFor({ timeout: 15000 }).catch(() => fail('?guia=1 no la abrió'));
+  await page.getByRole('button', { name: 'Saltar', exact: true }).click();
+  if (await page.getByTestId('guia').count()) fail('«Saltar» no cerró la guía');
+  // Con movimiento reducido también funciona
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.getByTestId('ver-guia').click();
+  await page.getByTestId('guia').waitFor({ timeout: 5000 }).catch(() => fail('con movimiento reducido no abrió'));
+  await page.keyboard.press('Escape');
+  // /escenarios: guía corta, una sola vez
+  await page.goto(`${origin}${BASE}/escenarios/?fuente=historico&fecha=2026-12-19&desde=2026-12-15&hasta=2026-12-19`, { waitUntil: 'networkidle' });
+  const g2 = page.getByTestId('guia');
+  await g2.waitFor({ timeout: 15000 }).catch(() => fail('/escenarios: la guía no apareció'));
+  let n2 = 0;
+  for (let i = 0; i < 6 && (await page.getByTestId('guia').count()); i++) {
+    n2++;
+    await page.getByTestId('guia').getByRole('button', { name: /^(Siguiente|Listo)$/ }).click();
+    await page.waitForTimeout(400);
+  }
+  if (n2 !== 4) fail(`/escenarios: pasos de la guía ${n2} (esperaba 4)`);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForTimeout(2000);
+  if (await page.getByTestId('guia').count()) fail('/escenarios: la guía volvió tras recargar');
+  for (const e of errors) consoleNotes.push(`ux guía @${width}: ${e}`);
+  await ctx.close();
+}
+
+async function readDownload(dl) {
+  const path = await dl.path();
+  return readFileSync(path);
+}
+async function e2eUxShare(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1, acceptDownloads: true });
+  await ctx.addInitScript(() => { navigator.share = async (d) => { window.__shared = d; }; });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `ux compartir @${width}`);
+  const fail = (m) => failures.push(`UX compartir @${width}: ${m}`);
+  await mockRain(page);
+  await page.goto(`${origin}${BASE}${UX_URL}`, { waitUntil: 'networkidle' });
+  await waitCitizenReady(page, fail);
+  const d1 = await isoOffset(page, 1);
+  const d5 = await isoOffset(page, 5);
+  await page.locator('#rango-desde').fill(d1);
+  await page.locator('#rango-hasta').fill(d5);
+  await page.waitForTimeout(1200);
+  const before = { url: await page.evaluate(() => window.location.search), shown: (await page.getByTestId('fecha-mostrada').textContent()) ?? '' };
+  // Compartir (Web Share): el enlace del mensaje reproduce lugar + rango + fecha
+  await page.getByTestId('compartir-nativo').click();
+  const shared = await page.evaluate(() => window.__shared);
+  if (!shared?.text) fail('«Compartir» no llamó a navigator.share con texto');
+  else {
+    const link = /https?:\/\/\S+/.exec(shared.text)?.[0] ?? '';
+    const q = new URL(link).search;
+    if (q !== before.url) fail(`el enlace compartido no coincide con el estado: ${q} vs ${before.url}`);
+    if (!/EXPERIMENTAL, no oficial/.test(shared.text) || !/DMH/.test(shared.text)) fail('el mensaje compartido no lleva el aviso');
+    const p2 = await ctx.newPage();
+    await mockRain(p2);
+    await p2.goto(link, { waitUntil: 'networkidle' });
+    await p2.getByTestId('respuesta').waitFor({ timeout: 20000 });
+    if ((await p2.locator('#rango-desde').inputValue()) !== d1 || (await p2.locator('#rango-hasta').inputValue()) !== d5) fail('abrir el enlace compartido no reproduce el rango');
+    if (!/lat=-25\.28/.test(link)) fail('el enlace compartido no lleva el lugar');
+    await p2.close();
+  }
+  const wa = await page.getByTestId('compartir-wa').getAttribute('href');
+  if (!wa?.startsWith('https://wa.me/?text=') || !decodeURIComponent(wa).includes(`desde=${d1}`)) fail('el enlace de WhatsApp no lleva el rango');
+  // Imagen PNG
+  const [dlPng] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.getByTestId('descargar-imagen').click()]);
+  const png = await readDownload(dlPng);
+  const sig = png.subarray(0, 8).toString('hex');
+  const pw = png.readUInt32BE(16), ph = png.readUInt32BE(20);
+  writeFileSync(join(shots, `ux-exportada-${width}.png`), png);
+  if (sig !== '89504e470d0a1a0a' || png.length < 10000) fail(`PNG inválido o vacío (${png.length} B, ${sig})`);
+  if (!/^simulacion-.*\.png$/.test(dlPng.suggestedFilename())) fail(`nombre de la imagen: ${dlPng.suggestedFilename()}`);
+  const stats = await page.evaluate(async (b64) => {
+    const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode();
+    const c = document.createElement('canvas'); c.width = 60; c.height = Math.round(60 * img.height / img.width);
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, c.width, c.height);
+    const d = x.getImageData(0, 0, c.width, c.height).data; const set = new Set();
+    for (let i = 0; i < d.length; i += 4) set.add(`${d[i] >> 4},${d[i + 1] >> 4},${d[i + 2] >> 4}`);
+    return { colors: set.size };
+  }, png.toString('base64'));
+  if (stats.colors < 12) fail(`la imagen parece en blanco (${stats.colors} colores)`);
+  answersLog.push(`@${width} PNG: ${pw}×${ph}, ${(png.length / 1024).toFixed(0)} KB, ${stats.colors} colores`);
+  await page.screenshot({ path: join(shots, `ux-compartir-${width}.png`), fullPage: true });
+  // Video corto
+  const hasVideo = (await page.getByTestId('descargar-video').count()) > 0;
+  if (!hasVideo) fail('Chromium no ofrece «Descargar video» (MediaRecorder)');
+  else {
+    const t0 = Date.now();
+    await page.getByTestId('descargar-video').click();
+    if (!(await page.getByTestId('exportando').isVisible())) fail('no muestra el progreso del video');
+    await page.getByTestId('exportacion-lista').waitFor({ timeout: 120000 }).catch(() => fail('el video nunca terminó'));
+    const r = page.getByTestId('exportacion-lista');
+    const bytes = Number(await r.getAttribute('data-bytes').catch(() => '0'));
+    const mime = (await r.getAttribute('data-mime').catch(() => '')) ?? '';
+    const frames = await r.getAttribute('data-frames').catch(() => '');
+    const size = await r.getAttribute('data-size').catch(() => '');
+    if (!(bytes > 3000) || !/^video\//.test(mime)) fail(`video vacío o de tipo raro (${bytes} B, ${mime})`);
+    if (Number(frames) !== 5) fail(`el video no tiene un cuadro por día del rango (${frames} cuadros, esperaba 5)`);
+    const vw = await page.evaluate(async () => { const v = document.querySelector('[data-testid=exportacion-lista] video'); if (!v) return -1; await new Promise((res) => { if (v.readyState >= 1) res(); else { v.onloadedmetadata = () => res(); v.onerror = () => res(); setTimeout(res, 8000); } }); return v.videoWidth; });
+    if (!(vw > 0)) fail(`el navegador no pudo leer el video generado (videoWidth=${vw})`);
+    const href = await r.locator('a[download]').getAttribute('href');
+    if (!(await r.locator('a[download]').getAttribute('download'))?.match(/^simulacion-.*\.(webm|mp4)$/)) fail('nombre del video');
+    answersLog.push(`@${width} video: ${mime}, ${size}, ${frames} cuadros, ${(bytes / 1024).toFixed(0)} KB, ${((Date.now() - t0) / 1000).toFixed(1)} s en generarse (${href ? 'enlace ok' : 'sin enlace'})`);
+    const after = { url: await page.evaluate(() => window.location.search), shown: (await page.getByTestId('fecha-mostrada').textContent()) ?? '' };
+    if (after.url !== before.url || after.shown !== before.shown) fail(`la exportación no restauró la fecha mostrada: ${before.shown} → ${after.shown}`);
+    await page.screenshot({ path: join(shots, `ux-video-listo-${width}.png`), fullPage: true });
+  }
+  // GIF
+  await page.getByTestId('descargar-gif').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid=exportacion-lista]')?.getAttribute('data-kind') === 'gif', null, { timeout: 120000 }).catch(() => fail('el GIF nunca terminó'));
+  const g = page.getByTestId('exportacion-lista');
+  const gb = Number(await g.getAttribute('data-bytes').catch(() => '0'));
+  if (!(gb > 3000) || (await g.getAttribute('data-mime').catch(() => '')) !== 'image/gif') fail(`GIF vacío o inválido (${gb} B)`);
+  answersLog.push(`@${width} GIF: ${await g.getAttribute('data-size')}, ${await g.getAttribute('data-frames')} cuadros, ${(gb / 1024).toFixed(0)} KB`);
+  // Cancelar
+  await page.getByTestId('descargar-gif').click();
+  await page.getByRole('button', { name: 'Cancelar', exact: true }).click({ timeout: 8000 }).catch(() => fail('no hay botón «Cancelar» durante la exportación'));
+  await page.waitForFunction(() => !document.querySelector('[data-testid=exportando]'), null, { timeout: 20000 }).catch(() => fail('tras cancelar sigue «exportando»'));
+  if (!/Cancelado/.test((await page.getByTestId('compartir-aviso').textContent().catch(() => '')) ?? '')) fail('no avisa que se canceló');
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  await assertButtonContrast(page, `compartir/descargar @${width}`, { hover: false });
+  for (const e of errors) consoleNotes.push(`ux compartir @${width}: ${e}`);
+  await ctx.close();
+}
+
+async function e2eUxShareEscenarios(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, deviceScaleFactor: 1, acceptDownloads: true });
+  await ctx.addInitScript(() => { navigator.share = async (d) => { window.__shared = d; }; });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `ux escenarios @${width}`);
+  const fail = (m) => failures.push(`UX /escenarios compartir @${width}: ${m}`);
+  await page.goto(`${origin}${BASE}/escenarios/?fuente=historico&fecha=2026-12-19&desde=2026-12-15&hasta=2026-12-19`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('.est-ok', { timeout: 20000 }).catch(() => fail('no calculó'));
+  try { await page.waitForSelector('canvas.maplibregl-canvas', { timeout: 20000 }); await page.waitForTimeout(2500); } catch { fail('sin mapa'); }
+  await page.getByTestId('compartir-nativo').click();
+  const shared = await page.evaluate(() => window.__shared);
+  if (!shared?.text || !/desde=2026-12-15/.test(shared.text) || !/hasta=2026-12-19/.test(shared.text)) fail(`el enlace compartido no lleva el rango: ${shared?.text?.slice(0, 200)}`);
+  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.getByTestId('descargar-imagen').click()]);
+  const png = await readDownload(dl);
+  if (png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' || png.length < 10000) fail(`PNG inválido (${png.length} B)`);
+  answersLog.push(`/escenarios @${width} PNG: ${png.readUInt32BE(16)}×${png.readUInt32BE(20)}, ${(png.length / 1024).toFixed(0)} KB`);
+  await page.getByTestId('descargar-gif').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid=exportacion-lista]')?.getAttribute('data-kind') === 'gif', null, { timeout: 120000 }).catch(() => fail('el GIF nunca terminó'));
+  const g = page.getByTestId('exportacion-lista');
+  const gb = Number(await g.getAttribute('data-bytes').catch(() => '0'));
+  if (!(gb > 3000)) fail(`GIF vacío (${gb} B)`);
+  answersLog.push(`/escenarios @${width} GIF: ${await g.getAttribute('data-size')}, ${await g.getAttribute('data-frames')} cuadros, ${(gb / 1024).toFixed(0)} KB`);
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  for (const e of errors) consoleNotes.push(`ux /escenarios @${width}: ${e}`);
+  await ctx.close();
+}
+for (const w of [390, 1440]) await e2eUxCollapsed(w);
+for (const w of [390, 1440]) await e2eUxTour(w);
+await e2eUxShare(390);
+await e2eUxShare(1440);
+await e2eUxShareEscenarios(390);
 await browser.close();
 server.close();
 if (answersLog.length) console.log('\nRespuestas del flujo e2e (centro de Asunción, coordenadas genéricas):\n  ' + answersLog.join('\n  '));

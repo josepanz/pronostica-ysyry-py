@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, type MutableRefObject } from 'react';
 import { estimateTag, type Estimate, type LevelSource } from '@/lib/scenarios/estimate';
 import { estimateAny } from '@/lib/scenarios/combined';
 import { UNOFFICIAL_NOTICE } from '@/lib/scenarios/model';
@@ -7,6 +7,7 @@ import { OUTLOOK_NOTICE, outlookEnd, usableOutlook } from '@/lib/outlook/shared'
 import { addDays } from '@/lib/scenarios/trend';
 import { clampRange, type DateRange } from '@/lib/citizen/range';
 import { DateRangeControls, useRangePlayer } from './DateRangeControls';
+import { Disclosure } from './Disclosure';
 import type { ScenarioState } from '@/lib/scenarios/url';
 import type { ScenarioData } from '@/lib/scenarios/useScenarioData';
 
@@ -62,6 +63,7 @@ export function ProjectionControls({
   data,
   today,
   estimate,
+  stopRef,
 }: {
   idPrefix: string;
   state: ScenarioState;
@@ -69,6 +71,8 @@ export function ProjectionControls({
   data: ScenarioData;
   today: string;
   estimate: Estimate;
+  /** Si se pasa, recibe la función que corta ▶ (la exportación de imagen/video la usa para tomar el control de la fecha). */
+  stopRef?: MutableRefObject<(() => void) | null>;
 }) {
   const outlook = usableOutlook(data.outlook, today);
   const needsDate = state.source === 'combinada' || state.source === 'dmh' || state.source === 'tendencia' || state.source === 'perspectiva' || state.source === 'historico';
@@ -82,6 +86,10 @@ export function ProjectionControls({
   const shown = state.date ?? range.to;
   const setShown = useCallback((d: string) => onChange({ date: d }), [onChange]);
   const basePlayer = useRangePlayer(range, shown, setShown);
+  const baseStop = basePlayer.stop;
+  useEffect(() => {
+    if (stopRef) stopRef.current = baseStop;
+  });
   // Con solo `fecha` en el enlace, «hasta» se deducía de la fecha mostrada y cambiaba en cada cuadro: se fija el rango antes de ▶.
   const player = {
     ...basePlayer,
@@ -104,9 +112,11 @@ export function ProjectionControls({
   return (
     <fieldset className="proj">
       <legend>Proyección estimativa del nivel en Asunción</legend>
-      <p className="help">
-        Nivel en la escala del puerto de Asunción (m). Se convierte en cota del agua con el cero de la escala ({data.manifest.gauge.zero_msnm} m s.n.m.) y una incertidumbre explícita.
-      </p>
+      <Disclosure title="Cómo se convierte el nivel en agua en el mapa" memoryKey={`${idPrefix}-convierte`}>
+        <p className="help">
+          Nivel en la escala del puerto de Asunción (m). Se convierte en cota del agua con el cero de la escala ({data.manifest.gauge.zero_msnm} m s.n.m.) y una incertidumbre explícita.
+        </p>
+      </Disclosure>
       <label htmlFor={`${idPrefix}-fuente`}>Fuente del nivel</label>
       <select id={`${idPrefix}-fuente`} value={state.source} onChange={(e) => setSource(e.target.value as LevelSource)}>
         <option value="combinada">{SOURCE_LABEL.combinada}</option>
@@ -192,11 +202,15 @@ export function ProjectionControls({
         {estimate.ok ? (
           <>
             <strong>{estimate.label}</strong>
-            {estimate.notes.map((n) => (
-              <p key={n} className="help">
-                {n}
-              </p>
-            ))}
+            {estimate.notes.length > 0 && (
+              <Disclosure title="Más sobre esta estimación" memoryKey={`${idPrefix}-notas`}>
+                {estimate.notes.map((n) => (
+                  <p key={n} className="help">
+                    {n}
+                  </p>
+                ))}
+              </Disclosure>
+            )}
           </>
         ) : (
           <strong>{estimate.reason}</strong>

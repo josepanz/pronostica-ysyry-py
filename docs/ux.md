@@ -1,0 +1,51 @@
+# Experiencia de usuario: reglas de divulgación progresiva (S26)
+
+Público: paraguayos y paraguayas sin formación técnica, casi siempre desde el celular. Demasiada información abruma y la gente no
+se anima a probar. **No se quita información: se agrupa mejor.**
+
+## Qué va a la vista (primario) y qué se pliega (secundario)
+
+| Siempre a la vista | Detrás de «Ver más» (`Disclosure`) |
+|---|---|
+| La respuesta (frase del río, semáforo del lugar) | Cómo se calcula el nivel y la referencia histórica |
+| El número clave y la fecha mostrada | Umbrales de lluvia, límites del modelo, supuestos |
+| El aviso permanente, corto: «EXPERIMENTAL · NO OFICIAL · SOLO DE REFERENCIA · PUEDE FALLAR» + «seguí a la DMH, la SEN…» | El aviso largo («no sabe de diques, desagües ni rellenos») |
+| Atribuciones obligatorias en **una línea** (`CreditsLine`): OSM/OpenFreeMap (ODbL), Copernicus, Open-Meteo (CC BY 4.0), DMH | El texto largo de atribución y de cada fuente |
+| Una sola acción principal por bloque (botón `btn` primario) | Opciones del mapa, capas, atajos del pasado, tablas, JSON, listas de preparación |
+
+Reglas:
+
+1. Un único componente: `components/Disclosure.tsx` (`<details>` nativo: teclado, lectores de pantalla, sin JS para abrirse).
+   Títulos de la familia: «Cómo se calcula…», «Fuentes y límites…», «Ver más…», «Capas y opciones del mapa».
+2. Las atribuciones que exige una licencia **nunca** se pliegan; se acortan (`CreditsLine`) y el detalle va en «Fuentes».
+3. Una advertencia que cambia la decisión de la persona (p. ej. «Reconstruido, no medido», «Perspectiva, muy incierta», «no es la
+   altura de tu piso») se ve siempre; la explicación larga se pliega.
+4. Todo bloque plegado arranca cerrado. Con `memoryKey` recuerda abierto/cerrado durante la sesión de la pestaña (sessionStorage).
+5. Pruebas: `sessionStorage['pronostica:abrir-todo']='1'` abre todos los bloques (solo lo usa `scripts/visual-check.mjs` para
+   recorrer los flujos); la verificación de colapso corre sin ese gancho.
+
+## Guía paso a paso
+
+- `components/GuidedTour.tsx` + `lib/ux/tour.ts`. Se muestra **una vez** por navegador: `localStorage['pronostica:tour']`
+  = `{"v":1,"seen":{"ciudadano":true,"escenarios":true}}`. Subir `TOUR_VERSION` la vuelve a mostrar una vez.
+- `/me-llega-el-agua` (6 pasos): lugar → fechas → respuesta → mapa (azul / rayado amarillo) → ▶ día por día → compartir.
+  `/escenarios` (4): qué simular → rango → mapa → compartir/descargar.
+- «Ver de nuevo»: botón «¿Cómo se usa? Ver la guía» en cada pantalla, o `?guia=1`. `?guia=0` la apaga (enlaces, pruebas).
+- Sin dependencias: resalte con `getBoundingClientRect`, tarjeta con foco, Esc cierra, ← → cambian de paso, en pantallas angostas la
+  tarjeta queda abajo; respeta `prefers-reduced-motion`. Los pasos cuyo elemento no existe se saltan (`data-tour="…"`).
+
+## Compartir y descargar
+
+`components/ShareSimulation.tsx` (compartido por ambas pantallas) y `lib/share/*`:
+
+- **Compartir** (Web Share; si el navegador no lo tiene, el botón principal es «Compartir por WhatsApp»), **Copiar link**.
+  El enlace reproduce lugar + rango + fecha mostrada + caso. Aviso: el enlace incluye la ubicación elegida.
+- **Descargar imagen** (PNG), **Descargar video** (MP4 o WebM según el navegador; MediaRecorder) y **Descargar GIF**.
+  Cuadros = las fechas que recorre ▶ (`planFrames` ejecuta `reducePlayback`; no duplica la lógica), ≤ 40 cuadros.
+  Cada cuadro: píxeles del mapa (se copian en el evento `render`) + cabecera (rango, fecha, nivel, fuente, barra de avance) +
+  marcadores con la respuesta de cada lugar + leyenda (se lee de la que está en pantalla) + aviso «Experimental, no oficial…» +
+  atribución del mapa base.
+- Con soporte de Web Share con archivos (celulares), tras generar el video aparece «Compartir el video» (va directo a WhatsApp);
+  si no, «Descargar». Se muestra progreso y se puede cancelar.
+- Límites: sin MediaRecorder (Safari antiguo) no se ofrece video, pero sí imagen y GIF. En `/escenarios` con cota hipotética solo hay imagen
+  (no hay fechas que recorrer).

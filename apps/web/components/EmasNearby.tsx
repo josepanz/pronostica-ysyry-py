@@ -17,6 +17,7 @@ import {
 } from '@/lib/emas/nearby';
 import { useEmas, type EmasState } from '@/lib/emas/useEmas';
 import { IconCloudRain } from './Icons';
+import { CreditsLine, Disclosure } from './Disclosure';
 
 /** Aviso si lo publicado tiene más de 6 h (la corrida horaria de las EMAS falló o está atrasada). */
 export function EmasFreshnessNote({ s }: { s: Extract<EmasState, { status: 'ok' }> }) {
@@ -94,9 +95,12 @@ export function EmasNearby({
           <EmasFreshnessNote s={s} />
         </>
       )}
-      <p className="help">
-        {EMAS_RULE_NOTE} {EMAS_CAVEAT} Fuente: {EMAS_ATTRIBUTION}.
-      </p>
+      <CreditsLine>Fuente: DMH, estaciones automáticas</CreditsLine>
+      <Disclosure title="Fuentes y límites de la lluvia medida" memoryKey={`emas-${testId}`}>
+        <p className="help">
+          {EMAS_RULE_NOTE} {EMAS_CAVEAT} Fuente: {EMAS_ATTRIBUTION}.
+        </p>
+      </Disclosure>
     </section>
   );
 }

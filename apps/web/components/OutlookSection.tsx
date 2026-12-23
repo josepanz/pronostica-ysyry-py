@@ -3,6 +3,7 @@ import { dataUrl } from '@/lib/config';
 import { dayMonth, meters } from '@/lib/citizen/simple';
 import { OUTLOOK_NOTICE } from '@/lib/outlook/shared';
 import { OutlookChartLoader } from './OutlookChartLoader';
+import { Disclosure } from './Disclosure';
 
 const MODEL_NAME: Record<string, string> = {
   persist: 'persistencia', clim: 'climatología', clim_change: 'cambio climatológico', analog: 'años análogos',
@@ -57,6 +58,7 @@ export function OutlookSection({ outlook, history, recon, stationName }: { outlo
             {(outlook.official_projections ?? []).map((p) => ` Rombo violeta: ${p.label} (${meters(p.level_m)} m, ${dayMonth(p.date)}; ${p.source}).`).join('')}
             {' '}Perspectiva publicada hasta el {outlook.target_end ? dayMonth(outlook.target_end) : '—'} (mínimo prometido: {outlook.minimum_end ? dayMonth(outlook.minimum_end) : '—'}); desde los {outlook.long_range_from_days ?? 110} días la evaluación es más débil y la incertidumbre, mayor.
           </p>
+          <Disclosure title="Cómo se calcula y qué tan bien acierta" memoryKey="perspectiva-metodo" testId="perspectiva-metodo">
           <p className="muted">
             Actualizado hoy con {outlook.training.days_with_data.toLocaleString('es')} días de datos ({outlook.training.days_dmh_observed.toLocaleString('es')} observados por la DMH). El modelo se reentrena cada día con lo nuevo y va mejorando.
             {outlook.history && (
@@ -109,6 +111,7 @@ export function OutlookSection({ outlook, history, recon, stationName }: { outlo
             </>
           )}
           {outlook.glofas_signal && <p className="help"><strong>Caudal modelado GloFAS (ensamble):</strong> {outlook.glofas_signal.points.map((p) => `${dayMonth(p.date)}: ${p.ratio_p50 !== null ? Math.round(p.ratio_p50 * 100) : '—'} % del caudal de hoy`).join(' · ')}. {outlook.glofas_signal.note}</p>}
+          </Disclosure>
         </>
       )}
       {recon && (
@@ -116,10 +119,9 @@ export function OutlookSection({ outlook, history, recon, stationName }: { outlo
           Serie reconstruida: {recon.coverage.days_with_value.toLocaleString('es')} días ({recon.period.start} a {recon.period.end}); proxy Puerto Pilcomayo, r = {recon.method.overlap_pearson_r.toFixed(3).replace('.', ',')} con la DMH en {recon.method.overlap_days} días; error del proxy ≈ {f2(recon.method.sigma_new_m)} m; contra la prensa verificada: error medio absoluto {f2(recon.press_check.mae_m)} m ({recon.press_check.n} datos).
         </p>
       )}
-      <details>
-        <summary>Límites de esta perspectiva</summary>
+      <Disclosure title="Fuentes y límites de esta perspectiva" memoryKey="perspectiva-limites">
         <ul>{outlook.limitations.map((l) => <li key={l}>{l}</li>)}</ul>
-      </details>
+      </Disclosure>
     </>
   );
 }

@@ -48,6 +48,7 @@ Las dependencias de `pipelines/` se declaran en [pipelines/pyproject.toml](pipel
 | geotiff | MIT |
 | open-location-code | Apache-2.0 |
 | zod | MIT |
+| gifenc (codificador GIF, solo en el navegador al exportar la simulación) | MIT |
 
 ### Dependencias de desarrollo
 
