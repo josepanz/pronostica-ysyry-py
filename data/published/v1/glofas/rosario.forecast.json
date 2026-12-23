@@ -5,7 +5,7 @@
   "unit": "m3/s",
   "model": "forecast_v4",
   "ensemble_members": 50,
-  "fetched_at": "2026-12-23T14:56:26Z",
+  "fetched_at": "2026-12-23T21:36:48Z",
   "columns": ["date","control","mean","p10","p25","p50","p75","p90","min","max"],
   "rows": [
     ["2026-12-23",6759.8,6759.8,6759.8,6759.8,6759.8,6759.8,6759.8,6759.8,6759.8],
