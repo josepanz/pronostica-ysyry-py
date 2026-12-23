@@ -1,34 +1,492 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-ysyry-py/v1/scenario-manifest","type":"object",
-"description":"Manifest de escenarios hipotéticos de screening topográfico (nivel de conexión al río). NO es un mapa de inundación ni un pronóstico.",
-"required":["dataset","version","method","notice","vertical_datum","bbox","width","height","nodata","file","dem_source","seeds","suggested_range","aggregates","gauge","presets","warnings","generated_at"],"additionalProperties":false,
-"properties":{
-"dataset":{"const":"scenario-connect-level"},
-"version":{"type":"string"},
-"method":{"type":"string","description":"Descripción corta del algoritmo (priority-flood/minimax, 8-vecinos)."},
-"notice":{"type":"string","description":"Aviso fijo que la web debe mostrar siempre."},
-"vertical_datum":{"const":"EGM2008"},
-"bbox":{"type":"array","items":{"type":"number"},"minItems":4,"maxItems":4,"description":"[minLon,minLat,maxLon,maxLat]"},
-"width":{"type":"integer"},"height":{"type":"integer"},
-"nodata":{"type":"number","description":"Valor de connect_level en celdas sin dato del DEM."},
-"file":{"type":"object","required":["path","sha256","bytes"],"additionalProperties":false,"properties":{"path":{"type":"string","description":"Relativo a data/published/v1/"},"sha256":{"type":"string"},"bytes":{"type":"integer"}}},
-"dem_source":{"type":"object","required":["path","sha256"],"additionalProperties":false,"properties":{"path":{"type":"string"},"sha256":{"type":"string"}}},
-"seeds":{"type":"object","required":["description","hydro_layer","hydro_sha256","cell_count","elevation_m"],"additionalProperties":false,
- "properties":{"description":{"type":"string"},"hydro_layer":{"type":"string"},"hydro_sha256":{"type":"string"},"cell_count":{"type":"integer"},
- "elevation_m":{"type":"object","required":["p5","p50","p95"],"additionalProperties":false,"properties":{"p5":{"type":"number"},"p50":{"type":"number"},"p95":{"type":"number"}}},
- "wbm":{"type":["string","null"],"description":"Copernicus WBM: null si no se usó."}}},
-"suggested_range":{"type":"object","required":["min_m","max_m","step_m"],"additionalProperties":false,"properties":{"min_m":{"type":"number"},"max_m":{"type":"number"},"step_m":{"type":"number"}}},
-"aggregates":{"type":"object","description":"Área conectada (celdas con connect_level <= cota), incluyendo el propio cauce. Índice i ↔ cota min_m + i*step_m.","required":["min_m","step_m","area_km2","cells"],"additionalProperties":false,
- "properties":{"min_m":{"type":"number"},"step_m":{"type":"number"},"area_km2":{"type":"array","items":{"type":"number"}},"cells":{"type":"array","items":{"type":"integer"}}}},
-"gauge":{"type":"object","required":["station_id","zero_msnm","zero_datum","dem_datum","datum_uncertainty_m","dem_uncertainty_m","vertical_uncertainty_m","slope_cm_per_km","port","source_url","accessed_on","verification","distance_assumption"],"additionalProperties":false,
- "properties":{"station_id":{"type":"string"},"zero_msnm":{"type":"number"},"zero_datum":{"type":"string"},"dem_datum":{"type":"string"},
- "datum_uncertainty_m":{"type":"number"},"dem_uncertainty_m":{"type":"number"},"vertical_uncertainty_m":{"type":"number"},
- "slope_cm_per_km":{"type":"object","required":["min","max"],"additionalProperties":false,"properties":{"min":{"type":"number"},"max":{"type":"number"}}},
- "port":{"type":"object","required":["lat","lon"],"additionalProperties":false,"properties":{"lat":{"type":"number"},"lon":{"type":"number"}}},
- "source_url":{"type":"string"},"accessed_on":{"type":"string"},
- "verification":{"type":"object","additionalProperties":true},
- "distance_assumption":{"type":"string"}}},
-"presets":{"type":"array","items":{"type":"object","required":["id","label","level_m","kind","source","source_url","accessed_on"],"additionalProperties":false,
- "properties":{"id":{"type":"string"},"label":{"type":"string"},"level_m":{"type":"number"},"range_m":{"type":"array","items":{"type":"number"},"minItems":2,"maxItems":2},
- "range_verified":{"type":"boolean"},"target_date":{"type":"string","format":"date"},"issued_on":{"type":"string","format":"date"},"kind":{"enum":["projection","observed_peak"]},"source":{"type":"string"},"source_url":{"type":"string"},"accessed_on":{"type":"string"},"note":{"type":"string"}}}},
-"warnings":{"type":"array","items":{"type":"string"}},
-"generated_at":{"type":"string","format":"date-time"}}}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pronostica-ysyry-py/v1/scenario-manifest",
+  "type": "object",
+  "description": "Manifest de escenarios hipotéticos de screening topográfico (nivel de conexión al río). NO es un mapa de inundación ni un pronóstico.",
+  "required": [
+    "dataset",
+    "version",
+    "method",
+    "notice",
+    "vertical_datum",
+    "bbox",
+    "width",
+    "height",
+    "nodata",
+    "file",
+    "dem_source",
+    "seeds",
+    "suggested_range",
+    "aggregates",
+    "gauge",
+    "presets",
+    "warnings",
+    "generated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": {
+      "const": "scenario-connect-level"
+    },
+    "version": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string",
+      "description": "Descripción corta del algoritmo (priority-flood/minimax, 8-vecinos)."
+    },
+    "notice": {
+      "type": "string",
+      "description": "Aviso fijo que la web debe mostrar siempre."
+    },
+    "vertical_datum": {
+      "const": "EGM2008"
+    },
+    "bbox": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "[minLon,minLat,maxLon,maxLat]"
+    },
+    "width": {
+      "type": "integer"
+    },
+    "height": {
+      "type": "integer"
+    },
+    "nodata": {
+      "type": "number",
+      "description": "Valor de connect_level en celdas sin dato del DEM."
+    },
+    "file": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256",
+        "bytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Relativo a data/published/v1/"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer"
+        }
+      }
+    },
+    "dem_source": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        }
+      }
+    },
+    "seeds": {
+      "type": "object",
+      "required": [
+        "description",
+        "hydro_layer",
+        "hydro_sha256",
+        "cell_count",
+        "elevation_m"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "hydro_layer": {
+          "type": "string"
+        },
+        "hydro_sha256": {
+          "type": "string"
+        },
+        "cell_count": {
+          "type": "integer"
+        },
+        "elevation_m": {
+          "type": "object",
+          "required": [
+            "p5",
+            "p50",
+            "p95"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "p5": {
+              "type": "number"
+            },
+            "p50": {
+              "type": "number"
+            },
+            "p95": {
+              "type": "number"
+            }
+          }
+        },
+        "wbm": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Copernicus WBM: null si no se usó."
+        }
+      }
+    },
+    "suggested_range": {
+      "type": "object",
+      "required": [
+        "min_m",
+        "max_m",
+        "step_m"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "min_m": {
+          "type": "number"
+        },
+        "max_m": {
+          "type": "number"
+        },
+        "step_m": {
+          "type": "number"
+        }
+      }
+    },
+    "aggregates": {
+      "type": "object",
+      "description": "Área conectada (celdas con connect_level <= cota), incluyendo el propio cauce. Índice i ↔ cota min_m + i*step_m.",
+      "required": [
+        "min_m",
+        "step_m",
+        "area_km2",
+        "cells"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "min_m": {
+          "type": "number"
+        },
+        "step_m": {
+          "type": "number"
+        },
+        "area_km2": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "gauge": {
+      "type": "object",
+      "required": [
+        "station_id",
+        "zero_msnm",
+        "zero_datum",
+        "dem_datum",
+        "datum_uncertainty_m",
+        "dem_uncertainty_m",
+        "vertical_uncertainty_m",
+        "slope_cm_per_km",
+        "port",
+        "source_url",
+        "accessed_on",
+        "verification",
+        "distance_assumption"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "station_id": {
+          "type": "string"
+        },
+        "zero_msnm": {
+          "type": "number"
+        },
+        "zero_datum": {
+          "type": "string"
+        },
+        "dem_datum": {
+          "type": "string"
+        },
+        "datum_uncertainty_m": {
+          "type": "number"
+        },
+        "dem_uncertainty_m": {
+          "type": "number"
+        },
+        "vertical_uncertainty_m": {
+          "type": "number"
+        },
+        "slope_cm_per_km": {
+          "type": "object",
+          "required": [
+            "min",
+            "max"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            }
+          }
+        },
+        "port": {
+          "type": "object",
+          "required": [
+            "lat",
+            "lon"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "lat": {
+              "type": "number"
+            },
+            "lon": {
+              "type": "number"
+            }
+          }
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "accessed_on": {
+          "type": "string"
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "distance_assumption": {
+          "type": "string"
+        },
+        "calibration_bias_m": {
+          "type": "number",
+          "description": "Desvío vertical calibrado con agua observada (m); se suma a la cota del agua."
+        },
+        "calibration_bias_sd_m": {
+          "type": "number",
+          "description": "Dispersión robusta del desvío entre pasadas (m)."
+        }
+      }
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "level_m",
+          "kind",
+          "source",
+          "source_url",
+          "accessed_on"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "level_m": {
+            "type": "number"
+          },
+          "range_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "range_verified": {
+            "type": "boolean"
+          },
+          "target_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "issued_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "kind": {
+            "enum": [
+              "projection",
+              "observed_peak"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "accessed_on": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "terrain": {
+      "type": "object",
+      "required": [
+        "product",
+        "kind",
+        "license",
+        "license_url",
+        "attribution",
+        "paper",
+        "source",
+        "difference_vs_dsm_m",
+        "burn"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "product": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "license_url": {
+          "type": "string"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "paper": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "difference_vs_dsm_m": {
+          "type": "object",
+          "required": [
+            "median",
+            "p5",
+            "p95"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "median": {
+              "type": "number"
+            },
+            "p5": {
+              "type": "number"
+            },
+            "p95": {
+              "type": "number"
+            }
+          }
+        },
+        "burn": {
+          "type": "object",
+          "required": [
+            "depth_m",
+            "kinds",
+            "note"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "depth_m": {
+              "type": "number"
+            },
+            "kinds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "required": [
+        "bias_m",
+        "robust_sd_m",
+        "range_m",
+        "n_passes",
+        "file",
+        "note"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bias_m": {
+          "type": "number"
+        },
+        "robust_sd_m": {
+          "type": "number"
+        },
+        "range_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "n_passes": {
+          "type": "integer"
+        },
+        "file": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

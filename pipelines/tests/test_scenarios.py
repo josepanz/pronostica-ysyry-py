@@ -113,7 +113,7 @@ def test_manifest_publicado_cumple_contrato():
         pytest.skip("manifest de escenarios no generado")
     m = json.loads(p.read_text("utf-8"))
     validate("scenario-manifest", m)
-    assert m["notice"].startswith("Escenario hipotético calculado solo con el relieve (DSM 30 m)")
+    assert m["notice"].startswith("Escenario hipotético calculado")
     ar = m["aggregates"]["area_km2"]
     assert ar == sorted(ar)
 

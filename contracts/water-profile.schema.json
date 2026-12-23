@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Perfil de la superficie del agua del río Paraguay (S24)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset",
+    "version",
+    "generated_at",
+    "method",
+    "notice",
+    "anchor",
+    "assumptions",
+    "river_profile",
+    "gauges",
+    "recent",
+    "sources",
+    "limitations"
+  ],
+  "properties": {
+    "dataset": {
+      "const": "river-water-profile"
+    },
+    "version": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "notice": {
+      "type": "string"
+    },
+    "anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "station_id",
+        "zero_msnm",
+        "source_url",
+        "la0_m",
+        "la0_sigma_m"
+      ],
+      "properties": {
+        "station_id": {
+          "type": "string"
+        },
+        "zero_msnm": {
+          "type": "number"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "la0_m": {
+          "type": "number"
+        },
+        "la0_sigma_m": {
+          "type": "number"
+        }
+      }
+    },
+    "assumptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "epoch_sigma_m",
+        "dem_quantization_sigma_m",
+        "min_dem_step_m"
+      ],
+      "properties": {
+        "epoch_sigma_m": {
+          "type": "number"
+        },
+        "dem_quantization_sigma_m": {
+          "type": "number"
+        },
+        "min_dem_step_m": {
+          "type": "number"
+        }
+      }
+    },
+    "river_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lat",
+        "z_dem_m"
+      ],
+      "properties": {
+        "lat": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "z_dem_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "gauges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "station_id",
+          "name",
+          "lat",
+          "lon",
+          "is_anchor",
+          "dem_water_m",
+          "zero_msnm",
+          "zero_sigma_m",
+          "regression"
+        ],
+        "properties": {
+          "station_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lon": {
+            "type": "number"
+          },
+          "is_anchor": {
+            "type": "boolean"
+          },
+          "dem_water_m": {
+            "type": "number"
+          },
+          "zero_msnm": {
+            "type": "number"
+          },
+          "zero_sigma_m": {
+            "type": "number"
+          },
+          "regression": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "a",
+              "b",
+              "sigma_m",
+              "n",
+              "from",
+              "to"
+            ],
+            "properties": {
+              "a": {
+                "type": "number"
+              },
+              "b": {
+                "type": "number"
+              },
+              "sigma_m": {
+                "type": "number"
+              },
+              "n": {
+                "type": "integer"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "recent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "dates",
+        "levels"
+      ],
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "dates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "levels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

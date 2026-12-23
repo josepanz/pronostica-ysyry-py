@@ -1,7 +1,7 @@
 """CLI de pronostica_pipelines.
 
 ingest {dmh,emas,dem,anuarios,hydro-osm,hydro-siaguapy,chirps,sentinel1,glofas,ana,ina,press,catalog,all} | db sync | evaluate {baselines,operational}
-| forecast {run,outlook} | scenarios build | analyze chirps-sensitivity
+| forecast {run,outlook} | scenarios build | flood build | analyze chirps-sensitivity
 """
 
 from __future__ import annotations
@@ -79,6 +79,10 @@ def main(argv: list[str] | None = None) -> int:
     fc.add_argument("--station", help="solo esta estación")
     sc = sub.add_parser("scenarios", help="escenarios hipotéticos de screening topográfico (manual)")
     sc.add_argument("action", choices=["build"])
+    fl = sub.add_parser("flood", help="simulación de inundación S24: FABDEM, perfil del río, calibración y calles (manual)")
+    fl.add_argument("action", choices=["build"])
+    fl.add_argument("--refresh-optical", action="store_true", help="volver a calcular las máscaras Sentinel-2")
+    fl.add_argument("--refresh-roads", action="store_true", help="volver a pedir las calles a Overpass")
     pl = sub.add_parser("pluvial", help="hondonadas y acumulación de flujo sobre el DSM (manual)")
     pl.add_argument("action", choices=["build"])
     an = sub.add_parser("analyze", help="análisis manuales reproducibles (no publican datos)")
@@ -117,6 +121,15 @@ def main(argv: list[str] | None = None) -> int:
 
         pm = pluvial_build(Paths())
         print(f"pluvial build: {pm['file']['path']} {pm['file']['bytes']} bytes, {pm['stats']}")
+        return 0
+    if args.cmd == "flood":
+        from .flood.build import build as flood_build
+
+        m = flood_build(Paths(), refresh_optical=args.refresh_optical, refresh_roads=args.refresh_roads)
+        print(
+            f"flood build: {m['file']['path']} {m['file']['bytes']} bytes, desvío {m['calibration']['bias_m']} m "
+            f"(±{m['calibration']['robust_sd_m']}), calles {m['_roads']}, {m['_timing']}"
+        )
         return 0
     if args.cmd == "scenarios":
         from .scenarios.build import build

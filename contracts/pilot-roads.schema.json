@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Calles y rutas OSM del área piloto con el nivel de conexión del terreno (S24)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset",
+    "version",
+    "generated_at",
+    "bbox",
+    "license",
+    "attribution",
+    "source",
+    "terrain_sha256",
+    "level_unit",
+    "densify_m",
+    "classes",
+    "dropped_never_flooded",
+    "limitations",
+    "ways"
+  ],
+  "properties": {
+    "dataset": {
+      "const": "pilot-roads"
+    },
+    "version": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "bbox": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "license": {
+      "type": "string"
+    },
+    "attribution": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "terrain_sha256": {
+      "type": "string"
+    },
+    "level_unit": {
+      "type": "string"
+    },
+    "densify_m": {
+      "type": "number"
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dropped_never_flooded": {
+      "type": "integer"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ways": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "n",
+          "c",
+          "b",
+          "p",
+          "l"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "n": {
+            "type": "string"
+          },
+          "c": {
+            "type": "integer"
+          },
+          "b": {
+            "type": "integer"
+          },
+          "p": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "l": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}

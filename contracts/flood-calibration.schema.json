@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Calibración de la simulación con agua observada (S24)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "dataset",
+    "version",
+    "generated_at",
+    "region_id",
+    "notice",
+    "method",
+    "observations",
+    "options",
+    "burn",
+    "selected",
+    "final_per_pass",
+    "limitations"
+  ],
+  "properties": {
+    "dataset": {
+      "const": "flood-calibration"
+    },
+    "version": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "region_id": {
+      "type": "string"
+    },
+    "notice": {
+      "type": "string"
+    },
+    "method": {
+      "type": "object"
+    },
+    "observations": {
+      "type": "array"
+    },
+    "options": {
+      "type": "object"
+    },
+    "burn": {
+      "type": "array"
+    },
+    "selected": {
+      "type": "object",
+      "required": [
+        "terrain",
+        "burn_depth_m",
+        "surface",
+        "bias_m",
+        "bias_robust_sd_m",
+        "bias_range_m",
+        "n_passes"
+      ],
+      "properties": {
+        "terrain": {
+          "type": "string"
+        },
+        "burn_depth_m": {
+          "type": "number"
+        },
+        "surface": {
+          "type": "string"
+        },
+        "bias_m": {
+          "type": "number"
+        },
+        "bias_robust_sd_m": {
+          "type": "number"
+        },
+        "bias_range_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "n_passes": {
+          "type": "integer"
+        }
+      }
+    },
+    "final_per_pass": {
+      "type": "array"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
