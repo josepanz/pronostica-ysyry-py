@@ -1,5 +1,7 @@
 # Escenarios hipotéticos de nivel del agua (screening topográfico)
 
+> **S24 (2026-12-23):** el terreno, el perfil del río, la calibración y las calles cambiaron; leé primero la sección «S24» al final. El resto del documento describe el método base (priority-flood) y los supuestos de S11–S22.
+>
 > Estado: **Fase 0/1** del spec §10.4. Es un ejercicio de *screening* con relieve, no un mapa de inundación, un
 > pronóstico ni un mapa de riesgo. Cualquier salida lleva el aviso fijo:
 >
@@ -162,7 +164,8 @@ La decisión de codificar en el navegador y no en el pipeline evita publicar un 
 ## 6. Reproducir
 
 ```bash
-python -m pronostica_pipelines scenarios build      # connect-level COG + manifest + trend-error
+python -m pronostica_pipelines flood build          # (S24, vigente) FABDEM + cauces + perfil + calibración + calles → scenarios/*, roads/*, optical/*
+python -m pronostica_pipelines scenarios build      # (heredado) solo DSM sin calibrar: pisa connect-level y el manifest; no usar sin volver a correr `flood build`
 cd pipelines && python -m pytest tests/test_scenarios.py
 cd apps/web && npm run lint && npm run typecheck && npm test && npm run build
 ```
@@ -219,3 +222,136 @@ La respuesta se redacta en pasado («ese día el río estaba en… / el agua lle
 **Límites.** Antes de 2021 todo nivel es una reconstrucción con un offset ajustado (no lecturas); sin validar la forma del agua en eventos pasados; el DSM actual no refleja cambios de relieve ni defensas de épocas pasadas.
 
 **Cabecera y fuente combinada (S22).** Ambas pantallas muestran sobre el mapa una cabecera siempre visible: «Simulación del 1 de diciembre de 2026 al 31 de enero de 2027 · mostrando: martes 24 de diciembre de 2026 — río en Asunción 8,75 m (fuente)», con barra de avance y los extremos del rango, que cambia en cada cuadro de ▶. `/escenarios` abre por defecto con la fuente **Combinada (recomendada)**, que llama al mismo `riverForDate` de la vista ciudadana (`lib/scenarios/combined.ts`): misma fecha ⇒ mismo nivel, misma banda y mismo azul/ámbar; en la ficha del punto repite el veredicto de «¿Me llega el agua?». Las demás fuentes quedan en el grupo «Avanzado», con una línea de explicación y el aviso «Esta fuente puede diferir de ¿Me llega el agua?». Durante ▶ el mapa se puede alejar/mover: solo se reencuadra cuando el usuario elige un lugar (`focus.n`), nunca por cuadro.
+
+## S24 — simulación más realista (terreno sin edificios, perfil del río, calibración, calles)
+
+> Caso que lo motivó: en un lugar real de Limpio el mapa decía «el agua no llegó» y, esos mismos días, las calles de al lado estaban
+> anegadas. Esta sección documenta qué se probó, con qué números, y qué NO se pudo mejorar. Todo lo de abajo sale de
+> `scenarios/flood-calibration.json` (reproducible con `python -m pronostica_pipelines flood build`).
+
+### 1. Terreno: FABDEM en vez del DSM
+
+Copernicus GLO-30 es un **modelo de superficie**: las copas y los techos quedan como «cerros» y cortan el camino del agua. FABDEM V1-2
+(Hawker et al. 2022, ERL 17 024016; Univ. de Bristol) es Copernicus con edificios y bosques removidos por aprendizaje automático.
+- **Licencia:** CC BY-NC-SA 4.0 (verificada en el `readme.txt` oficial y en `license.txt` del espejo, 2026-12-23): uso **no comercial**, **compartir igual**
+  y atribución. El proyecto es ciudadano y sin fines de lucro; el recorte publicado (`dem/fabdem-gran-asuncion-limpio.tif`) y lo derivado de él
+  (`scenarios/connect-level-*.tif`, `roads/pilot-roads.json`) se redistribuyen bajo CC BY-NC-SA 4.0 (ver `DATA_LICENSES.md`). El código sigue AGPL-3.0.
+  Uso comercial de esos datos: no permitido (contacto de Bristol/Fathom para licencias comerciales).
+- **Acceso:** teselas COG de 1° en el espejo público `links-ads/fabdem` (Hugging Face), sin credenciales; los valores son los de Bristol.
+  Se lee la ventana del piloto alineada celda a celda con el GLO-30 (1440×1260). 3,4 MB.
+- **Diferencia con el DSM** en el piloto: mediana −0,39 m, p5 −4,4 m, p95 +0,5 m; 39 % de las celdas fuera del cauce tienen DSM − FABDEM ≥ 1 m (construido/arbolado).
+- **Comparación con el agua observada** (10 observaciones: Sentinel-1 abr-2016, feb-2018, abr-2018, abr-2019, mar-2023, 7/12/19-dic-2026 y Sentinel-2
+  13/18-dic-2026; solo pasadas con el río fuera de su cauce, ≥ 5 m en Asunción). Mediana entre pasadas, desvío 0 (sin calibrar), celdas fuera del cauce permanente:
+
+| Dominio | Terreno | IoU | Acierto | Falsa alarma |
+|---|---|---|---|---|
+| Todo | DSM (modelo anterior) | 0,204 | 0,81 | 0,79 |
+| Todo | FABDEM | 0,164 | 0,83 | 0,83 |
+| Abierto (DSM−FABDEM < 1 m) | DSM / FABDEM | 0,214 / 0,198 | 0,82 / 0,83 | 0,78 / 0,79 |
+| **Construido o arbolado** (≥ 1 m) | DSM | 0,046 | **0,60** | 0,95 |
+| **Construido o arbolado** (≥ 1 m) | FABDEM | 0,018 | **0,76** | 0,98 |
+
+  Lectura honesta: en terreno abierto ambos coinciden (FABDEM, incluso un poco peor en IoU); donde se nota la diferencia es **donde hay edificios y árboles**: el DSM
+  deja sin conectar el 40 % del agua que el satélite sí vio ahí, FABDEM el 24 %. La «falsa alarma» de esa zona (≈ 98 %) no es un error medible: el radar y el óptico no
+  ven agua bajo techos y copas. Por eso se adopta FABDEM por razón física y por el acierto en lo construido, **no** porque mejore el IoU global (no lo mejora).
+
+### 2. Calibración con agua observada de este evento
+
+Para cada pasada se simula `connect_level ≤ cota del agua + desvío` con el nivel diario de Asunción (medido DMH o reconstruido) y se busca el desvío vertical que
+maximiza **F2** (acierto ×2): el radar y el óptico no ven agua bajo edificios, copas ni vegetación inundada, así que la precisión está inflada de forma desconocida.
+- **Desvío ajustado por pasada:** −1,25 a −2,5 m (mediana **−1,62 m**, dispersión robusta ±0,56 m, n = 10) con FABDEM + perfil + cauces quemados. Es muy estable: radar 2016–2026 y óptico 2026 coinciden.
+  Sin perfil ni FABDEM (DSM + modelo anterior) el desvío es −1,12 m: el agua simulada sin calibrar es sistemáticamente MÁS ALTA que la observada.
+- **Qué absorbe el desvío:** el datum (la escala usa «m s.n.m. local», el DEM EGM2008), el error vertical del relieve y la superficie real del agua en la orilla. No se pueden separar con estos datos.
+- **Antes / después** (mediana de 10 pasadas, desvío dejando una pasada afuera, es decir fuera de muestra):
+
+| Dominio | | IoU | Acierto | Falsa alarma | F2 |
+|---|---|---|---|---|---|
+| Todo | antes (DSM, modelo anterior, desvío 0) | 0,204 | 0,81 | 0,79 | 0,52 |
+| Todo | después (FABDEM + perfil + cauces + desvío) | 0,227 | 0,77 | 0,76 | 0,52 |
+| Abierto | antes | 0,214 | 0,82 | 0,78 | 0,54 |
+| Abierto | después | 0,260 | 0,77 | 0,72 | 0,57 |
+| Construido/arbolado | antes | 0,046 | 0,60 | 0,95 | 0,16 |
+| Construido/arbolado | después | 0,034 | 0,68 | 0,96 | 0,12 |
+| Cerca de arroyos (≤ 3 celdas) | antes | 0,185 | 0,90 | 0,81 | 0,51 |
+| Cerca de arroyos (≤ 3 celdas) | después | 0,195 | 0,81 | 0,80 | 0,52 |
+
+  La mejora es **modesta** (IoU +0,02 global, +0,05 en terreno abierto): la simulación sigue lejos de coincidir con el satélite, que además ve poco. Con el desvío se pierde
+  algo de acierto (se dibuja menos agua) a cambio de menos falsa alarma.
+- **Seguridad primero: la calibración solo baja el AZUL («más probable»), nunca el ÁMBAR («podría llegar», peor caso razonable).** El radar y el óptico no ven agua bajo techos ni copas ni vegetación
+  inundada, así que el desvío negativo está sesgado hacia dibujar menos agua; además el dueño reporta calles anegadas que el mapa no mostraba. Regla (`waterBand` en `lib/scenarios/model.ts`, un solo ayudante que alimenta
+  el mapa, el texto de cada lugar y la regla 🟢🟡🔴):
+  `azul = superficie(nivel central) + desvío` · `ámbar = superficie(nivel alto) + máx(desvío, 0) + U` con `U = 2,5 m` (`gauge.vertical_uncertainty_m`, la incertidumbre de siempre: datum ±1 m y DEM ±2 m en cuadratura; el dueño validó el alcance del ámbar anterior), es decir, el nivel alto SIN calibrar + U
+  (= máx(azul calibrado + U, sin calibrar + U), porque el nivel alto ≥ central). 🟢 exige que el terreno quede más de 1 m sobre ESE ámbar. Con el río a 8,68 m el ámbar queda ≈ 4,2 m sobre el azul. Es la misma U que antes de S24; como la calibración ya no lo baja, el ámbar queda igual o algo más alto que el de S11–S23 (el perfil del río sube un poco el agua al norte de Asunción). Solo el azul se calibra.
+- **Limitación central:** 10 observaciones de 5 años; 5 de diciembre de 2026. No es una validación independiente (el desvío se ajusta con las mismas pasadas; la columna «después» deja una afuera para estimar el error).
+
+### 3. Superficie del agua a lo largo del río (varias estaciones)
+
+Antes: una escala (Asunción) + pendiente supuesta de 0–3 cm/km. Ahora (`scenarios/water-profile.json`, `flood/gauges.py`, `lib/scenarios/surface.ts`):
+cota del agua en cada estación = cero + nivel, interpolada por latitud; entre estaciones la caída se reparte con el perfil del agua aplanada en el DEM (si el DEM distingue el tramo) o linealmente.
+- **Solo el cero de Asunción es público** (54,04 m, CEMIT-UNA 2024). Los demás se **estiman**: el DEM aplana el agua del río (mínimo en ±600 m de la estación) → «cero_i = z_DEM_i − (a_i + b_i · L_A0)», con `L_i = a_i + b_i · L_A` de las series diarias 2021–2026 y `L_A0 = z_DEM(Asunción) − 54,04 = −0,04 m`.
+  Supuesto no verificable: el DEM de cada tramo se tomó con un caudal distinto → `σ_época = 1 m`. Incertidumbre resultante ±1,1 a ±1,4 m por estación.
+- **Ceros estimados:** Bahía Negra 75,38 (±1,27) · Fuerte Olimpo 69,32 (±1,37) · Isla Margarita 70,25 (±1,28) · Vallemí 68,30 (±1,25) · **Concepción 65,35 (±1,21)** · **Rosario 59,39 (±1,16)** · **Asunción 54,04 (medido)** · **Villeta 53,26 (±1,15)** · **Alberdi 49,51 (±1,36)** · **Pilar 47,59 (±1,40)** m s.n.m.
+  Puerto Antequera e Itá Enramada solo tienen 18 días y sin coordenadas: no entran. Humaitá, idem.
+- **Cuando hay lectura del día** (últimos meses, `recent`) se usa la lectura medida de cada estación; si no, la regresión con Asunción.
+- **Validación con el satélite: NO la mejora en el piloto.** Con desvío 0 y FABDEM, el perfil baja un poco el IoU (0,164 → 0,150 mediana) porque sube el agua al norte de Asunción; en esa franja el DEM
+  indica ≈ 3 cm/km a aguas bajas. El perfil se mantiene por coherencia física y porque es lo único que cubre otros tramos, pero **no hay evidencia satelital de que mejore Limpio**. SWOT (PO.DAAC/Earthdata),
+  Hydroweb y DAHITI requieren una cuenta de la persona: sin credenciales del dueño no se usaron y no se pudo contrastar el perfil con alturas del agua independientes.
+- **Cobertura hoy:** el perfil y los ceros cubren de Concepción a Pilar (y 4 estaciones más al norte). **El ráster de inundación sigue siendo el piloto Gran Asunción–Limpio**: extender las celdas a todo el
+  tramo (teselas por tramo con su propio conectividad y semillas) no se hizo; ver «Qué falta».
+
+### 4. Cauces angostos y remanso
+
+Se «queman» los cauces de OSM (arroyos, ríos menores, canales, alcantarillas `tunnel=culvert`; **no** zanjas ni drenes, demasiado angostos y poco confiables) bajando su elevación `D` m para que el agua entre por cauces
+más angostos que 30 m y por debajo de puentes y terraplenes. `D` se eligió entre 0, 1, 2 y 3 m: la mayor profundidad cuyo F2 medio no baja más de 0,005 respecto de no quemar → **D = 2 m**.
+
+| D (m) | F2 medio (con desvío) | Acierto cerca de arroyos |
+|---|---|---|
+| 0 | 0,5037 | 0,794 |
+| 1 | 0,5032 | 0,814 |
+| **2** | 0,5008 | **0,825** |
+| 3 | 0,4986 | 0,827 |
+
+Efecto: +3,1 puntos de acierto cerca de arroyos con −0,003 de F2. Es chico y se dice así: a 30 m la mayor parte del agua que el satélite ve y el modelo no conecta no entra por un arroyo
+(es lluvia local o humedal). **Diques y costaneras:** no se modelan. Se citan como referencia, no como cota medida, la «cota 64» («referencia de seguridad»; 1983 = 9,01 m ≈ cota 63) del arq. N. Morales Saravia,
+*Asunción entre inundaciones, árboles caídos y una infraestructura que no resiste*, Arquitectos del Paraguay, 14-12-2026 (<https://arquitectos.com.py/2026/12/asuncion-entre-inundaciones-arboles-caidos-y-una-infraestructura-que-no-resiste/>).
+No encontré una fuente que publique la cota de la cresta de la Costanera; no se inventa: las costaneras aparecen anegadas cuando el terreno de FABDEM queda bajo el agua, lo que coincide con la prensa del 20-12-2026 («el río va tomando la Costanera»), pero es una coincidencia, no una validación.
+
+### 5. Calles y rutas
+
+`roads/pilot-roads.json` (2,8 MB): calles y rutas de OSM (ODbL; `highway=motorway…living_street`) del piloto con el nivel de conexión del terreno en cada vértice (cada ≤ 60 m); los tramos que el río alguna vez puede mojar (≤ 66 m) y los que tocan hondonadas (ver 5b). Un vértice está con agua si
+su nivel ≤ la cota del agua a su latitud (la misma tabla que dibuja el mapa); un tramo, si sus dos extremos lo están. Puentes y túneles no se marcan.
+- Mapa: línea roja = probablemente anegada (nivel más probable); naranja discontinua = solo en el peor caso. Respuesta de cada lugar: «Calles cerca con agua (probable): … (a unos 300 m)» a ≤ 800 m, con las que el radar también vio con agua (última pasada o la de la fecha pasada).
+- Es orientación, no transitabilidad: 30 m no resuelven cordones ni desagües y OSM puede faltar.
+
+### 5b. Calles con posible anegamiento por LLUVIA (no es el río)
+
+Muchas calles se anegan por lluvia aunque el río no llegue (en Limpio, el terreno conecta al río recién a ~75 m y el agua está en ~62 m). Para eso `roads/pilot-roads.json` incluye además los tramos que tocan hondonadas del relieve (S20, ±2 celdas ≈ 60 m):
+8 090 tramos, 2,8 MB (5 248 con algún segmento en hondonada, 22 416 segmentos en total).
+- **Regla (`lib/roads/pluvial.ts`, helper compartido por mapa, texto y tests):** un segmento de calle está «con posible anegamiento por lluvia» si sus dos extremos caen en hondonada Y para la fecha elegida hay lluvia fuerte:
+  **observada** (S23): hoy o ayer, la estación automática de la DMH más cercana (≤ 25 km) que transmita al día midió ≥ 20 mm (R20mm, `RAIN_THRESHOLDS.heavyDayMm`); o **pronosticada** (Open-Meteo, `classifyRainDay` existente):
+  día «fuerte» (≥ 20 mm o ≥ 7,6 mm/h, con probabilidad ≥ 50 %) o «muy fuerte» (≥ 50 mm). Lo observado tiene prioridad. Sin dato no se marca nada.
+- **Mapa:** línea violeta punteada con leyenda «posible anegamiento por LLUVIA (no es el río)», distinta de la roja (río, probable) y la naranja (río, peor caso). Se ancla al lugar activo (o al centro del piloto).
+- **Respuesta de cada lugar:** «Calles cerca con posible anegamiento por lluvia (no es el río): … (a unos 300 m). Es terreno bajo del relieve y <fuente de la lluvia>. No sabemos si hay desagüe.» a ≤ 800 m.
+- **Alcance:** es susceptibilidad del relieve (FABDEM/DSM, 30 m, sin la red pluvial, que no es pública) + lluvia fuerte; no mide agua en la calle. Cerca del centro de Limpio hay 49 segmentos en hondonada a ≤ 800 m (p. ej. «14 de Mayo», «Circunvalación de Limpio»), 26 en Limpio sur y 3 al oeste; ninguno por el río.
+
+### 6. Colores por profundidad
+
+Casilla «Colorear el agua por profundidad»: <0,5 m (celeste con trama), 0,5–1,5 m (azul medio), >1,5 m (azul oscuro) sobre el terreno. Es una sola definición (`depthBucket` en `lib/scenarios/model.ts`, los mismos umbrales en el shader).
+Mantiene azul = nivel más probable y ámbar = podría llegar. Apagada por defecto.
+
+### Efecto en puntos genéricos (río a 8,68 m, 22-12-2026; antes → ahora; terreno = nivel de conexión)
+
+| Punto | Antes (azul / ámbar) | Ahora (azul / ámbar, U = 2,5 m) | Semáforo |
+|---|---|---|---|
+| Centro de Limpio (terreno 75,2 m) | 62,9 / 65,6 | 62,0 / 66,2 | 🟢 → 🟢 |
+| 4 km al oeste (terreno 65,9 m) | 62,9 / 65,6 | 62,0 / 66,2 | 🟡 → 🟡 (queda bajo el ámbar: «podría llegar») |
+| Limpio sur (terreno 77,3 m) | 62,9 / 65,5 | 61,7 / 65,8 | 🟢 → 🟢 |
+| Mariano Roque Alonso (terreno 55 m) | 63,0 / 65,7 | 62,0 / 66,2 | 🔴 → 🔴 |
+
+Lo que aparece en Limpio no es el río: son las calles en hondonada (5b).
+
+### Qué falta / límites
+- Cobertura del ráster: solo Gran Asunción–Limpio (los ceros y el perfil sí van de Concepción a Pilar).
+- Calibración con 10 observaciones; el desvío (−1,62 m) puede variar con otras crecidas y no separa datum de error del relieve.
+- No hay hidráulica: ni caudal, ni duración, ni rezago entre estaciones (en una crecida el agua tarda días en bajar), ni remanso real; los diques y costaneras no están.
+- La lluvia local (anegamiento pluvial) es aparte (S20): muchas calles anegadas lo están por lluvia, no por el río.

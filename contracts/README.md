@@ -19,6 +19,9 @@ Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/
 | `sar/flooded-area.json` | `sar-flooded-area.schema.json` |
 | `scenarios/manifest.json` (+ `scenarios/connect-level-*.tif`) | `scenario-manifest.schema.json` |
 | `scenarios/trend-error-{station_id}.json` | `trend-error.schema.json` |
+| `scenarios/water-profile.json` | `water-profile.schema.json` |
+| `scenarios/flood-calibration.json` | `flood-calibration.schema.json` |
+| `roads/pilot-roads.json` | `pilot-roads.schema.json` |
 | `pluvial/manifest.json` (+ `pluvial/ponding-*.tif`) | `pluvial-manifest.schema.json` |
 | `rain/{area_id}.json` (+ `rain/{area_id}.csv`) | `rain-series.schema.json` |
 | `rain/{area_id}.prelim.json` (+ `.prelim.csv`) | `rain-series.schema.json` (mismo contrato; `dataset_version` dice «PRELIMINAR») |

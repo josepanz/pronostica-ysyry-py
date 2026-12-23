@@ -53,7 +53,7 @@ describe('proyección ciudadana por tramos', () => {
   it('tramo 1 — hoy: el nivel observado, sin banda', () => {
     const r = lvl(TODAY);
     expect(r.source).toBe('observado');
-    expect(r.level).toEqual({ central: 8, low: 8, high: 8 });
+    expect(r.level).toMatchObject({ central: 8, low: 8, high: 8 });
   });
   it('tramo 2 — hasta la fecha DMH: interpolación lineal observado → DMH, rotulada como DMH', () => {
     const r = lvl('2026-12-22'); // mitad del camino entre 8,00 y 8,75
@@ -74,7 +74,7 @@ describe('proyección ciudadana por tramos', () => {
   });
   it('el día del pronóstico oficial: valor y rango de la DMH', () => {
     const r = lvl('2026-12-24');
-    expect(r.level).toEqual({ central: 8.75, low: 8.39, high: 9.12 });
+    expect(r.level).toMatchObject({ central: 8.75, low: 8.39, high: 9.12 });
     expect(r.sourceText).toContain('17 de diciembre');
   });
   it('tramo 3 — después de la DMH: se mantiene el último valor y la banda se ensancha con h desde esa fecha', () => {

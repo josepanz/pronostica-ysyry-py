@@ -73,7 +73,7 @@ export function EventReplaySection({ loaded, year, peak }: { loaded: Loaded<Reco
           </p>
           <p className="help" role="note">
             Abre <strong>Escenarios</strong> con la fuente combinada del 1 de abril al 30 de julio de {model.year}, parado en el día del máximo; ▶ recorre el período. El agua se
-            dibuja sobre el <strong>relieve de hoy</strong> (modelo digital de superficie Copernicus GLO-30): la ciudad, los terraplenes y el relieve cambiaron desde {model.year}, así que es una
+            dibuja sobre el <strong>relieve de hoy</strong> (relieve sin edificios ni árboles FABDEM, derivado de Copernicus GLO-30): la ciudad, los terraplenes y el relieve cambiaron desde {model.year}, así que es una
             referencia de nivel, no la mancha real de esa inundación.
           </p>
           <details>

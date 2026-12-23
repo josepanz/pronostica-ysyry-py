@@ -26,6 +26,8 @@ import type {
   SarManifest,
   PluvialManifest,
   ScenarioManifest,
+  WaterProfile,
+  PilotRoads,
   Series,
   SourcesFile,
   StationsFile,
@@ -510,6 +512,8 @@ export const scenarioManifestSchema: z.ZodType<ScenarioManifest> = z
         accessed_on: z.string(),
         verification: z.record(z.string(), z.unknown()),
         distance_assumption: z.string(),
+        calibration_bias_m: z.number().optional(),
+        calibration_bias_sd_m: z.number().optional(),
       })
       .strict(),
     presets: z.array(
@@ -530,10 +534,80 @@ export const scenarioManifestSchema: z.ZodType<ScenarioManifest> = z
         })
         .strict(),
     ),
+    terrain: z
+      .object({
+        product: z.string(),
+        kind: z.string(),
+        license: z.string(),
+        license_url: z.string(),
+        attribution: z.string(),
+        paper: z.string(),
+        source: z.string(),
+        difference_vs_dsm_m: z.object({ median: z.number(), p5: z.number(), p95: z.number() }).strict(),
+        burn: z.object({ depth_m: z.number(), kinds: z.array(z.string()), note: z.string() }).strict(),
+      })
+      .strict()
+      .optional(),
+    calibration: z
+      .object({ bias_m: z.number(), robust_sd_m: z.number(), range_m: z.tuple([z.number(), z.number()]), n_passes: z.number().int(), file: z.string(), note: z.string() })
+      .strict()
+      .optional(),
     warnings: z.array(z.string()),
     generated_at: dateTime,
   })
   .strict();
+
+export const waterProfileSchema: z.ZodType<WaterProfile> = z
+  .object({
+    dataset: z.literal('river-water-profile'),
+    version: z.string(),
+    generated_at: dateTime,
+    method: z.string(),
+    notice: z.string(),
+    anchor: z.object({ station_id: z.string(), zero_msnm: z.number(), source_url: z.string(), la0_m: z.number(), la0_sigma_m: z.number() }).strict(),
+    assumptions: z.object({ epoch_sigma_m: z.number(), dem_quantization_sigma_m: z.number(), min_dem_step_m: z.number() }).strict(),
+    river_profile: z.object({ lat: z.array(z.number()), z_dem_m: z.array(z.number()) }).strict(),
+    gauges: z.array(
+      z
+        .object({
+          station_id: z.string(),
+          name: z.string(),
+          lat: z.number(),
+          lon: z.number(),
+          is_anchor: z.boolean(),
+          dem_water_m: z.number(),
+          zero_msnm: z.number(),
+          zero_sigma_m: z.number(),
+          regression: z.object({ a: z.number(), b: z.number(), sigma_m: z.number(), n: z.number().int(), from: z.string(), to: z.string() }).strict(),
+        })
+        .strict(),
+    ),
+    recent: z.object({ from: date, dates: z.array(date), levels: z.record(z.string(), z.array(z.number().nullable())) }).strict(),
+    sources: z.array(z.string()),
+    limitations: z.array(z.string()),
+  })
+  .strict();
+
+export const pilotRoadsSchema: z.ZodType<PilotRoads> = z
+  .object({
+    dataset: z.literal('pilot-roads'),
+    version: z.string(),
+    generated_at: dateTime,
+    bbox: bbox4,
+    license: z.string(),
+    attribution: z.string(),
+    source: z.string(),
+    terrain_sha256: z.string(),
+    level_unit: z.string(),
+    densify_m: z.number(),
+    classes: z.array(z.string()),
+    dropped_never_flooded: z.number().int(),
+    limitations: z.array(z.string()),
+    ways: z.array(
+      z.object({ id: z.number().int(), n: z.string(), c: z.number().int(), b: z.number().int(), p: z.array(z.tuple([z.number(), z.number()])), l: z.array(z.number().int()) }).strict(),
+    ),
+  })
+  .strict() as unknown as z.ZodType<PilotRoads>;
 
 const trendRow = z
   .object({ h: z.number().int().min(1), n: z.number().int().min(1), p10: z.number(), p50: z.number(), p90: z.number() })

@@ -1,32 +1,38 @@
 import { MercatorCoordinate, type CustomLayerInterface, type CustomRenderMethodInput, type Map as MapLibreMap } from 'maplibre-gl';
 import { encodeRgba8 } from './encode';
-import { KM_PER_DEG_LAT } from './model';
+
+/** Cantidad de latitudes de la tabla de cotas del agua que recibe el shader (vec4: central, peor caso, hoy, sin uso). */
+export const LUT_N = 48;
 
 /**
  * Parámetros de dibujo (uniforms). Todo el cálculo por píxel ocurre en el fragment shader.
- * Semántica (S20): AZUL = agua del nivel central (más probable) de la fecha; RAYADO ÁMBAR opcional = peor caso razonable
- * (nivel alto + incertidumbre vertical); LÍNEA oscura opcional = hasta dónde llega el agua hoy.
+ * Semántica (S20, S24): AZUL = agua del nivel central (más probable) de la fecha; RAYADO ÁMBAR opcional = peor caso razonable
+ * (nivel alto + incertidumbre vertical); LÍNEA oscura opcional = hasta dónde llega el agua hoy. La superficie del agua varía con
+ * la latitud (perfil del río entre estaciones): se pasa como tabla `lut` (LUT_N × [central, peor caso, hoy, 0]) entre `lutSouth` y `lutNorth`.
  */
 export interface WaterParams {
-  /** Cota (m s.n.m.) del agua central en la latitud del puerto y pendiente media (m/km) hacia el norte. */
-  central0: number;
-  sMid: number;
-  /** Cota del peor caso razonable en el puerto y pendientes mínima/máxima (m/km) de esa banda. */
-  worst0: number;
-  slopeMin: number;
-  slopeMax: number;
-  /** Cota del agua de hoy en el puerto (línea de comparación). */
-  today0: number;
+  lut: Float32Array;
+  lutSouth: number;
+  lutNorth: number;
   showWorst: boolean;
   showToday: boolean;
-  portLat: number;
-  /** true: colorea por clases anchas de profundidad (solo escenario hipotético). */
+  /** true: el agua central se colorea por clases de profundidad (<0,5 / 0,5–1,5 / >1,5 m sobre el terreno). */
   depth: boolean;
   opacity: number;
 }
 
+const flatLut = (v: number): Float32Array => {
+  const a = new Float32Array(LUT_N * 4);
+  for (let k = 0; k < LUT_N; k++) {
+    a[k * 4] = v;
+    a[k * 4 + 1] = v;
+    a[k * 4 + 2] = v;
+  }
+  return a;
+};
+
 /** Sin agua en ningún lado (cota muy baja). */
-export const NO_WATER: Partial<WaterParams> = { central0: -1e4, sMid: 0, worst0: -1e4, slopeMin: 0, slopeMax: 0, today0: -1e4, showWorst: false, showToday: false, depth: false };
+export const NO_WATER: Partial<WaterParams> = { lut: flatLut(-1e4), lutSouth: -26, lutNorth: -25, showWorst: false, showToday: false, depth: false };
 
 export interface RasterField {
   width: number;
@@ -64,13 +70,9 @@ uniform int u_enc;
 uniform vec2 u_connRange;
 uniform vec2 u_elevRange;
 uniform vec2 u_texel;
-uniform float u_cen0;
-uniform float u_sMid;
-uniform float u_worst0;
-uniform float u_sMin;
-uniform float u_sMax;
-uniform float u_today0;
-uniform float u_portLat;
+uniform vec4 u_lut[${LUT_N}];
+uniform float u_lutSouth;
+uniform float u_lutNorth;
 uniform float u_north;
 uniform float u_south;
 uniform float u_opacity;
@@ -91,40 +93,43 @@ bool fetchValue(sampler2D t, vec2 uv, vec2 range, out float v) {
 
 vec4 paint(vec3 rgb, float a) { return vec4(rgb * a, a); }
 
-float kmNorth(vec2 uv) {
+// Cotas del agua (x: central, y: peor caso, z: hoy) a la latitud del píxel, interpoladas de la tabla.
+vec3 surface(vec2 uv) {
   float lat = u_north - uv.y * (u_north - u_south);
-  return (lat - u_portLat) * ${KM_PER_DEG_LAT.toFixed(2)};
+  float t = clamp((lat - u_lutSouth) / (u_lutNorth - u_lutSouth), 0.0, 1.0) * float(${LUT_N - 1});
+  int i = min(${LUT_N - 2}, int(floor(t)));
+  float f = t - float(i);
+  return mix(u_lut[i].xyz, u_lut[i + 1].xyz, f);
 }
 
 // 0 = sin dato, 1 = seco, 2 = con agua (nivel de hoy) en esa celda.
 int todayState(vec2 uv) {
   float c;
   if (!fetchValue(u_conn, uv, u_connRange, c)) return 0;
-  return c <= u_today0 + u_sMid * kmNorth(uv) ? 2 : 1;
+  return c <= surface(uv).z ? 2 : 1;
 }
 
 void main() {
   float conn;
   if (!fetchValue(u_conn, v_uv, u_connRange, conn)) { outColor = vec4(0.0); return; }
-  float d = kmNorth(v_uv);
-  float central = u_cen0 + u_sMid * d;
-  float e1 = u_sMin * d;
-  float e2 = u_sMax * d;
-  float worst = u_worst0 + max(e1, e2);
+  vec3 sf = surface(v_uv);
+  float central = sf.x;
+  float worst = sf.y;
   float stripe = step(0.5, fract((gl_FragCoord.x + gl_FragCoord.y) / 7.0));
-  if (u_depth == 1) {
-    if (conn > central) { outColor = vec4(0.0); return; }
-    float elev;
-    if (!fetchValue(u_elev, v_uv, u_elevRange, elev)) { outColor = vec4(0.0); return; }
-    float depth = central - elev;
-    if (depth <= 0.5) { outColor = paint(vec3(0.62, 0.79, 0.93), u_opacity * mix(0.35, 0.9, stripe)); return; }
-    if (depth <= 1.5) { outColor = paint(vec3(0.26, 0.55, 0.80), u_opacity); return; }
-    outColor = paint(vec3(0.03, 0.25, 0.55), u_opacity);
-    return;
-  }
   vec4 col = vec4(0.0);
-  if (conn <= central) col = paint(vec3(0.03, 0.25, 0.60), u_opacity);
-  else if (u_showWorst == 1 && conn <= worst) col = paint(vec3(0.96, 0.62, 0.04), u_opacity * mix(0.15, 0.85, stripe));
+  if (conn <= central) {
+    col = paint(vec3(0.03, 0.25, 0.60), u_opacity);
+    if (u_depth == 1) {
+      float elev;
+      if (fetchValue(u_elev, v_uv, u_elevRange, elev)) {
+        float depth = central - elev;
+        // Clases de profundidad (las mismas de depthBucket en model.ts): <0,5 / 0,5–1,5 / >1,5 m. La poco profunda lleva trama.
+        if (depth <= 0.5) col = paint(vec3(0.55, 0.76, 0.93), u_opacity * mix(0.45, 0.95, stripe));
+        else if (depth <= 1.5) col = paint(vec3(0.26, 0.55, 0.80), u_opacity);
+        else col = paint(vec3(0.03, 0.25, 0.60), u_opacity);
+      }
+    }
+  } else if (u_showWorst == 1 && conn <= worst) col = paint(vec3(0.96, 0.62, 0.04), u_opacity * mix(0.15, 0.85, stripe));
   if (u_showToday == 1 && todayState(v_uv) == 2) {
     bool edge = todayState(v_uv + vec2(u_texel.x, 0.0)) == 1 || todayState(v_uv - vec2(u_texel.x, 0.0)) == 1
              || todayState(v_uv + vec2(0.0, u_texel.y)) == 1 || todayState(v_uv - vec2(0.0, u_texel.y)) == 1;
@@ -169,7 +174,7 @@ export class WaterLayer implements CustomLayerInterface {
   private forceMode: TextureMode | null;
   private connRange: [number, number] = [0, 1];
   private elevRange: [number, number] = [0, 1];
-  private params: WaterParams = { ...(NO_WATER as WaterParams), portLat: 0, opacity: 0.8 };
+  private params: WaterParams = { ...(NO_WATER as WaterParams), opacity: 0.8 };
 
   constructor(forceMode: TextureMode | null = null) {
     this.forceMode = forceMode;
@@ -319,14 +324,10 @@ export class WaterLayer implements CustomLayerInterface {
     gl.uniform2f(this.loc(gl, 'u_connRange'), this.connRange[0], this.connRange[1]);
     gl.uniform2f(this.loc(gl, 'u_elevRange'), this.elevRange[0], this.elevRange[1]);
     gl.uniformMatrix4fv(this.loc(gl, 'u_matrix'), false, new Float32Array(args.defaultProjectionData.mainMatrix));
-    gl.uniform1f(this.loc(gl, 'u_cen0'), p.central0);
-    gl.uniform1f(this.loc(gl, 'u_sMid'), p.sMid);
-    gl.uniform1f(this.loc(gl, 'u_worst0'), p.worst0);
-    gl.uniform1f(this.loc(gl, 'u_sMin'), p.slopeMin);
-    gl.uniform1f(this.loc(gl, 'u_sMax'), p.slopeMax);
-    gl.uniform1f(this.loc(gl, 'u_today0'), p.today0);
+    gl.uniform4fv(this.loc(gl, 'u_lut'), p.lut);
+    gl.uniform1f(this.loc(gl, 'u_lutSouth'), p.lutSouth);
+    gl.uniform1f(this.loc(gl, 'u_lutNorth'), p.lutNorth);
     gl.uniform2f(this.loc(gl, 'u_texel'), 1 / f.width, 1 / f.height);
-    gl.uniform1f(this.loc(gl, 'u_portLat'), p.portLat);
     gl.uniform1f(this.loc(gl, 'u_north'), f.bbox[3]);
     gl.uniform1f(this.loc(gl, 'u_south'), f.bbox[1]);
     gl.uniform1f(this.loc(gl, 'u_opacity'), p.opacity);

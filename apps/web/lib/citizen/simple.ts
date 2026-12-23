@@ -142,6 +142,12 @@ function activeDmh(presets: readonly ScenarioPreset[], today: string): ScenarioP
  * El «peor caso» (tendencia lineal) va aparte en `worstCaseRiver` y nunca alimenta la respuesta principal.
  */
 export function riverForDate(i: RiverInput): RiverForDate {
+  const r = riverForDateRaw(i);
+  // S24: la fecha acompaña al nivel para que la superficie del río use las lecturas de las otras estaciones de ese día.
+  return r.ok ? { ...r, level: { ...r.level, date: i.date } } : r;
+}
+
+function riverForDateRaw(i: RiverInput): RiverForDate {
   const daysAhead = diffDays(i.today, i.date);
   if (daysAhead < 0) {
     // Pasado (S22): medido por la DMH → reconstruido con su σ → interpolado → sin dato. El futuro sigue igual, más abajo.

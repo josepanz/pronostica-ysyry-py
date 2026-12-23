@@ -6,7 +6,13 @@ import type { LatLon } from '@/lib/location/parse';
 import { estimateTag } from '@/lib/scenarios/estimate';
 import { areaAt, SCENARIO_NOTICE, UNOFFICIAL_NOTICE, waterBand } from '@/lib/scenarios/model';
 import { appendLocation, parseLocationQuery } from '@/lib/location/url';
-import { mapWaterParams, noWaterParams } from '@/lib/scenarios/waterParams';
+import { flatWaterParams, lutAt, mapWaterParams, noWaterParams } from '@/lib/scenarios/waterParams';
+import { FloodedRoadsLayer } from './FloodedRoadsLayer';
+import { useRoads } from '@/lib/roads/useRoads';
+import { pluvialFeatures, pondingPerVertex } from '@/lib/roads/pluvial';
+import { usePondingRaster, useRainTrigger } from '@/lib/roads/useRainContext';
+import { ROADS_RAIN_COLOR } from './FloodedRoadsLayer';
+import { DEPTH_LABEL } from '@/lib/scenarios/model';
 import { loadRasterField } from '@/lib/scenarios/rasterLoad';
 import { diffDays, todayInAsuncion } from '@/lib/scenarios/trend';
 import { parseScenarioQuery, serializeScenarioQuery, type ScenarioState } from '@/lib/scenarios/url';
@@ -59,7 +65,7 @@ function Loaded({ data }: { data: ScenarioData }) {
   const [forceTex] = useState<TextureMode | null>(() => (new URLSearchParams(window.location.search).get('tex') === 'rgba8' ? 'rgba8' : null));
   const [field, setField] = useState<RasterField | null>(null);
   const [loadProblem, setProblem] = useState<string | null>(null);
-  const problem = dem ? loadProblem : 'Falta el manifest del DEM: no se puede dibujar el escenario.';
+  const problem = loadProblem;
   const [texMode, setTexMode] = useState<TextureMode | null>(null);
   const [point, setPoint] = useState<LatLon | null>(() => parseLocationQuery(window.location.search));
   const [flyKey, setFlyKey] = useState(0);
@@ -87,17 +93,22 @@ function Loaded({ data }: { data: ScenarioData }) {
   // Descarga de los rasters.
   useEffect(() => {
     let alive = true;
-    if (!dem) return;
-    loadRasterField(manifest, dem as DemManifest)
+    loadRasterField(manifest)
       .then((f) => alive && setField(f))
       .catch((e: unknown) => alive && setProblem(`No se pudieron leer los rasters: ${e instanceof Error ? e.message : String(e)}`));
     return () => {
       alive = false;
     };
-  }, [manifest, dem]);
+  }, [manifest]);
 
   const { suggested_range: range, gauge } = manifest;
   const estimate = useEstimate(state, data, today);
+  const roadsSt = useRoads();
+  const roads = roadsSt.status === 'ready' ? roadsSt.roads : null;
+  const pondRaster = usePondingRaster();
+  const pond = useMemo(() => (roads && pondRaster ? pondingPerVertex(roads.ways, pondRaster) : null), [roads, pondRaster]);
+  const mapRainTrigger = useRainTrigger(point?.lat ?? -25.28, point?.lon ?? -57.6, state.date ?? today, today);
+  const rainRoads = useMemo(() => (roads && pond && mapRainTrigger && state.showRoads && state.mode === 'escala' ? pluvialFeatures(roads.ways, pond) : null), [roads, pond, mapRainTrigger, state.showRoads, state.mode]);
   const last = data.obs[data.obs.length - 1];
   const defaultH = Math.round((gauge.zero_msnm + (last?.value ?? 8)) * 4) / 4;
   const hTarget = Math.min(range.max_m, Math.max(range.min_m, state.h ?? defaultH));
@@ -110,14 +121,15 @@ function Loaded({ data }: { data: ScenarioData }) {
     (tt: number): Partial<WaterParams> => {
       if (state.mode === 'cota') {
         const h = range.min_m + tt * (hTarget - range.min_m);
-        return { central0: h, sMid: 0, worst0: h, slopeMin: 0, slopeMax: 0, today0: -1e4, showWorst: false, showToday: false, portLat: gauge.port.lat, depth: true };
+        return flatWaterParams(h, true, manifest.bbox);
       }
       if (!estimate.ok) return noWaterParams();
       const at = (x: number) => riverLevel + tt * (x - riverLevel);
-      const g = { ...gauge, vertical_uncertainty_m: u * tt, slope_cm_per_km: { min: gauge.slope_cm_per_km.min * tt, max: gauge.slope_cm_per_km.max * tt } };
-      return mapWaterParams(g, { central: at(estimate.level.central), low: at(estimate.level.low), high: at(estimate.level.high) }, { showWorst: state.showWorst, showToday: state.showToday, todayLevel });
+      const g = { ...gauge, vertical_uncertainty_m: u * tt, calibration_bias_m: (gauge.calibration_bias_m ?? 0) * tt, slope_cm_per_km: { min: gauge.slope_cm_per_km.min * tt, max: gauge.slope_cm_per_km.max * tt } };
+      const dated = tt >= 1 && estimate.level.date ? { date: estimate.level.date } : {};
+      return mapWaterParams(g, { central: at(estimate.level.central), low: at(estimate.level.low), high: at(estimate.level.high), ...dated }, { showWorst: state.showWorst, showToday: state.showToday, todayLevel, ...(last ? { todayDate: last.date } : {}), bbox: manifest.bbox, depth: state.depth });
     },
-    [state.mode, state.showWorst, state.showToday, hTarget, estimate, range.min_m, riverLevel, gauge, u, todayLevel],
+    [state.mode, state.showWorst, state.showToday, state.depth, hTarget, estimate, range.min_m, riverLevel, gauge, u, todayLevel, last, manifest.bbox],
   );
   const paramsAtRef = useRef(paramsAt);
   useEffect(() => {
@@ -189,11 +201,12 @@ function Loaded({ data }: { data: ScenarioData }) {
 
   // Valores en vivo
   const live = paramsAt(t);
-  const liveCentral = live.central0 ?? 0;
-  const liveWorst = live.worst0 ?? 0;
+  const livePort = lutAt(live as WaterParams, gauge.port.lat);
+  const liveCentral = livePort.central;
+  const liveWorst = livePort.worst;
   const areaLow = areaAt(manifest.aggregates, liveCentral);
   const areaHigh = areaAt(manifest.aggregates, liveWorst);
-  const liveLevel = state.mode === 'cota' ? liveCentral : estimate.ok ? gauge.zero_msnm + riverLevel + t * (estimate.level.central - riverLevel) : null;
+  const liveLevel = state.mode === 'cota' ? liveCentral : estimate.ok ? liveCentral : null;
 
   const bandAtPort = estimate.ok && state.mode === 'escala' ? waterBand(gauge, estimate.level, gauge.port.lat) : null;
   const params = serializeScenarioQuery(state);
@@ -216,7 +229,7 @@ function Loaded({ data }: { data: ScenarioData }) {
       cota_hipotetica_msnm: state.mode === 'cota' ? hTarget : null,
       nivel_escala: estimate.ok && state.mode === 'escala' ? { ...estimate.level, source: state.source, date: state.date ?? today, label: estimate.label } : null,
       cota_agua_en_puerto_msnm: bandAtPort,
-      supuestos: { cero_escala_msnm: gauge.zero_msnm, incertidumbre_vertical_m: u, pendiente_cm_por_km: gauge.slope_cm_per_km, distancia: gauge.distance_assumption },
+      supuestos: { cero_escala_msnm: gauge.zero_msnm, incertidumbre_vertical_m: u, desvio_calibrado_m: gauge.calibration_bias_m ?? 0, perfil_del_rio: data.profile ? data.profile.method : null, distancia: gauge.distance_assumption },
       area_conectada_km2: { nivel_mas_probable: areaLow, peor_caso_razonable: areaHigh },
     };
     download(new Blob([JSON.stringify(doc, null, 2)], { type: 'application/json' }), 'escenario-hipotetico.json');
@@ -332,7 +345,7 @@ function Loaded({ data }: { data: ScenarioData }) {
             {state.mode === 'escala' && bandAtPort && (
               <>
                 <dt>Peor caso razonable (puerto)</dt>
-                <dd>{f2(bandAtPort.high)} m s.n.m. (nivel alto + {u} m de incertidumbre de datum y DEM, más pendiente 0–{gauge.slope_cm_per_km.max} cm/km al norte). El azul usa solo el nivel central, sin sumar esa incertidumbre.</dd>
+                <dd>{f2(bandAtPort.high)} m s.n.m. (nivel alto + {u} m de incertidumbre sobre el desvío calibrado). El azul usa solo el nivel central, sin sumar esa incertidumbre.</dd>
               </>
             )}
             <dt>{state.mode === 'cota' ? 'Área conectada al río' : 'Área con agua (nivel más probable, azul)'}</dt>
@@ -378,6 +391,8 @@ function Loaded({ data }: { data: ScenarioData }) {
               <div className="map-toggles">
                 <label className="worst-toggle"><input type="checkbox" checked={state.showToday} onChange={(e) => patch({ showToday: e.target.checked })} /> Línea oscura: hasta dónde llega el agua hoy</label>
                 <label className="worst-toggle"><input type="checkbox" checked={state.showWorst} onChange={(e) => patch({ showWorst: e.target.checked })} /> Mostrar también hasta dónde podría llegar en el peor caso razonable (rayado ámbar)</label>
+                <label className="worst-toggle"><input type="checkbox" checked={state.depth} onChange={(e) => patch({ depth: e.target.checked })} data-testid="toggle-profundidad" /> Colorear el agua por profundidad (poca, media, mucha)</label>
+                <label className="worst-toggle"><input type="checkbox" checked={state.showRoads} onChange={(e) => patch({ showRoads: e.target.checked })} disabled={!roads} data-testid="toggle-calles" /> Marcar calles y rutas probablemente anegadas{roads ? '' : ' (sin datos de calles)'}</label>
               </div>
             )}
             <SarLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" date={state.mode === 'escala' ? (state.date ?? null) : null} today={today} />
@@ -397,10 +412,12 @@ function Loaded({ data }: { data: ScenarioData }) {
             focus={point && flyKey > 0 ? { lat: point.lat, lon: point.lon, n: flyKey } : null}
             onError={setProblem}
           />
-          <Legend mode={state.mode} showToday={state.showToday} showWorst={state.showWorst} />
+          <FloodedRoadsLayer map={mapObj} ready={mapReady} roads={roads} params={state.mode === 'escala' && estimate.ok && live.lut ? { lut: live.lut, lutSouth: live.lutSouth ?? 0, lutNorth: live.lutNorth ?? 1 } : null} show={state.mode === 'escala' && state.showRoads} includePossible={state.showWorst} rain={rainRoads} />
+          <Legend mode={state.mode} showToday={state.showToday} showWorst={state.showWorst} depth={state.depth} roads={state.showRoads && !!roads} rainRoads={!!rainRoads && rainRoads.features.length > 0} />
           {texMode === 'rgba8' && <p className="help">Texturas float no disponibles en este navegador: se usa la codificación RGBA8 (misma precisión práctica).</p>}
           <p className="help">Hacé clic en el mapa para ver la cota a la que ese punto queda conectado al río.</p>
-          <CreditsLine>Mapa base © OpenStreetMap contributors (OpenFreeMap) · relieve Copernicus GLO-30</CreditsLine>
+          <CreditsLine>Mapa base y calles © OpenStreetMap contributors (OpenFreeMap); relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0).</CreditsLine>
+          <p className="help">Vista 3D del terreno: no incluida. La capa de agua se dibuja plana sobre el mapa y no se adapta al relieve en 3D; no se usan teselas comerciales.</p>
         </div>
 
         {point && (
@@ -435,9 +452,9 @@ function Loaded({ data }: { data: ScenarioData }) {
           <Disclosure title="Ver los supuestos y límites en detalle" memoryKey="esc-supuestos">
           <ul>
             <li>Cero de la escala de Asunción: {gauge.zero_msnm} m s.n.m. (verificado por CEMIT-UNA en 2024: {String(gauge.verification.measured_zero_msnm)} m). <a href={gauge.source_url}>Fuente</a>, consultada el {gauge.accessed_on}.</li>
-            <li>El datum de la escala es «m s.n.m. local»; el DEM usa EGM2008. La diferencia no está cuantificada: se asume ±{gauge.datum_uncertainty_m} m. Incertidumbre del DEM ±{gauge.dem_uncertainty_m} m. Ambas se combinan en cuadratura y se redondean a ±{u} m.</li>
-            <li>Pendiente del agua aguas arriba: banda de {gauge.slope_cm_per_km.min} a {gauge.slope_cm_per_km.max} cm/km. {gauge.distance_assumption}</li>
-            <li>El DEM es un modelo de superficie (incluye edificios y vegetación) de 30 m. No hay profundidad precisa: solo se muestran clases anchas en el modo de cota hipotética.</li>
+            <li>El datum de la escala es «m s.n.m. local»; el DEM usa EGM2008. La diferencia no está cuantificada: el desvío calibrado con agua observada por satélite ({gauge.calibration_bias_m ?? 0} m, ±{gauge.calibration_bias_sd_m ?? 0} entre pasadas) absorbe a la vez ese datum y el error vertical del relieve. Al peor caso se le suma además {u} m.</li>
+            <li>{gauge.distance_assumption} Los ceros de las escalas distintas de Asunción son estimaciones (ver «Perfil del río» en la metodología).</li>
+            <li>El relieve es FABDEM (terreno sin edificios ni árboles) de 30 m: todavía es un modelo, no la altura de tu piso. No hay profundidad precisa: solo clases anchas (poca / media / mucha).</li>
             <li>No se consideran caudal, duración, diques, desagües, bombeo ni edificios. Más en <a href="../metodologia/">Metodología</a>.</li>
             <li>Vista 3D del terreno: no incluida. La capa de agua se dibuja plana sobre el mapa y no se adapta al relieve en 3D; no se usan teselas comerciales.</li>
           </ul>
@@ -448,7 +465,7 @@ function Loaded({ data }: { data: ScenarioData }) {
   );
 }
 
-function Legend({ mode, showToday, showWorst }: { mode: 'cota' | 'escala'; showToday: boolean; showWorst: boolean }) {
+function Legend({ mode, showToday, showWorst, depth, roads, rainRoads }: { mode: 'cota' | 'escala'; showToday: boolean; showWorst: boolean; depth: boolean; roads: boolean; rainRoads: boolean }) {
   return (
     <div className="legend scen-legend" aria-label="Leyenda del escenario">
       {mode === 'escala' ? (
@@ -456,6 +473,9 @@ function Legend({ mode, showToday, showWorst }: { mode: 'cota' | 'escala'; showT
           <span><i className="sw sw-safe" /> Azul: agua con el nivel más probable de la fecha</span>
           {showToday && <span><i className="sw sw-today" /> Línea oscura: hasta dónde llega el agua hoy</span>}
           {showWorst && <span><i className="sw sw-poss" /> Rayado ámbar: podría llegar (peor caso razonable)</span>}
+          {depth && <span data-testid="leyenda-profundidad"><i className="sw sw-depth-1" /> {DEPTH_LABEL.shallow} · <i className="sw sw-depth-2" /> {DEPTH_LABEL.medium} · <i className="sw sw-depth-3" /> {DEPTH_LABEL.deep}</span>}
+          {roads && rainRoads && <span data-testid="leyenda-lluvia"><i className="sw" style={{ background: ROADS_RAIN_COLOR }} /> Violeta punteado: calles en terreno bajo con posible anegamiento por LLUVIA (no es el río)</span>}
+          {roads && <span data-testid="leyenda-calles"><i className="sw" style={{ background: '#b42318' }} /> Línea roja: calles y rutas probablemente anegadas{showWorst && <> · <i className="sw" style={{ background: '#b54708' }} /> naranja discontinua: solo en el peor caso</>}</span>}
           <span><i className="sw sw-none" /> Sin color: no conectado según el relieve</span>
         </>
       ) : (

@@ -85,7 +85,8 @@ describe('/me-llega-el-agua con perspectiva', () => {
   it('texto, color y mapa usan el mismo objeto de nivel (una sola fuente)', () => {
     const r = lvl(addDays(TODAY, 70), 'pesimista');
     const e = estimateLevel({ source: 'perspectiva', date: addDays(TODAY, 70), today: TODAY, windowDays: 7, manualLevel: null, presetId: null, observations: obs, presets, trend: null, outlook, outlookMode: 'pesimista' });
-    expect(r.ok && e.ok && r.level).toEqual(e.ok ? e.level : null);
+    const rl = r.ok ? { central: r.level.central, low: r.level.low, high: r.level.high } : null;
+    expect(r.ok && e.ok && rl).toEqual(e.ok ? e.level : null);
   });
 });
 

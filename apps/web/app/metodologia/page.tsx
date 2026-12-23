@@ -32,6 +32,16 @@ export default function Metodologia() {
         lisas con agua y no mide profundidad. Complementa los niveles del río, no los reemplaza, y no cambia la respuesta de{' '}
         <a href="../me-llega-el-agua/">¿Me llega el agua?</a>. Método, validación y límites en <code>docs/methodology/sar-water.md</code>.
       </p>
+      <h2>Cómo se dibuja el agua del río en el mapa (S24)</h2>
+      <p>
+        El agua del mapa sale de tres cosas, todas con sus límites: (1) un <strong>relieve sin edificios ni árboles</strong> (FABDEM, derivado de
+        Copernicus GLO-30; licencia CC BY-NC-SA 4.0) con los arroyos de OpenStreetMap «quemados» para que el agua entre por cauces más angostos que
+        30 m; (2) la <strong>superficie del río entre estaciones</strong> de la DMH (Concepción, Rosario, Asunción, Villeta, Alberdi, Pilar…):
+        solo el cero de la escala de Asunción es público, los demás son <strong>estimaciones de ±1 m o más</strong>; y (3) un <strong>desvío vertical
+        calibrado</strong> comparando lo simulado con agua observada por radar (Sentinel-1) y por imagen óptica (Sentinel-2), que absorbe el datum y
+        el error del relieve. Las calles y rutas «probablemente anegadas» son las de OSM cuyo terreno queda bajo ese mismo nivel de agua: es una
+        orientación, no un parte de transitabilidad. Números de la calibración, validación y límites en <code>docs/methodology/flood-simulation.md</code> (§S24).
+      </p>
       <h2>Categorías de información</h2>
       <ul className="cat-list">
         {CATEGORIES.map((c) => (

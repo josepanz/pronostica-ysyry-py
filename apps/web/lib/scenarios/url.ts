@@ -20,9 +20,12 @@ export interface ScenarioState {
   /** Rayado ámbar del peor caso razonable (encendido por defecto) y línea «hoy» (encendida por defecto). */
   showWorst: boolean;
   showToday: boolean;
+  /** S24: azul por clases de profundidad (apagado por defecto) y calles anegadas (encendido por defecto). */
+  depth: boolean;
+  showRoads: boolean;
 }
 
-export const DEFAULT_STATE: ScenarioState = { mode: 'escala', h: null, source: 'combinada', date: null, windowDays: 7, manualLevel: null, presetId: null, outlookMode: 'probable', from: null, to: null, showWorst: true, showToday: true };
+export const DEFAULT_STATE: ScenarioState = { mode: 'escala', h: null, source: 'combinada', date: null, windowDays: 7, manualLevel: null, presetId: null, outlookMode: 'probable', from: null, to: null, showWorst: true, showToday: true, depth: false, showRoads: true };
 
 const SOURCES: readonly LevelSource[] = ['ultimo', 'dmh', 'tendencia', 'manual', 'preset', 'perspectiva', 'historico', 'combinada'];
 
@@ -45,6 +48,8 @@ export function parseScenarioQuery(search: string): ScenarioState {
   if (base.from && base.to && base.to < base.from) base.to = base.from;
   base.showWorst = q.get('peor') !== '0';
   base.showToday = q.get('hoy') !== '0';
+  base.depth = q.get('profundidad') === '1';
+  base.showRoads = q.get('calles') !== '0';
   base.windowDays = q.get('ventana') === '3' ? 3 : 7;
   base.manualLevel = num(q.get('nivel'), -2, 15);
   base.presetId = q.get('preset');
@@ -73,6 +78,8 @@ export function serializeScenarioQuery(s: ScenarioState): string {
     }
     if (!s.showWorst) q.set('peor', '0');
     if (!s.showToday) q.set('hoy', '0');
+    if (s.depth) q.set('profundidad', '1');
+    if (!s.showRoads) q.set('calles', '0');
     if (s.source === 'tendencia') q.set('ventana', String(s.windowDays));
     if (s.source === 'manual' && s.manualLevel !== null) q.set('nivel', String(s.manualLevel));
     if (s.source === 'preset' && s.presetId) q.set('preset', s.presetId);

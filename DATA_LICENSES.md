@@ -219,3 +219,39 @@ Otros usos nuevos de S20 ya cubiertos arriba: Open-Meteo (§9, ahora también a 
 | Atribución | Dirección de Meteorología e Hidrología (DMH), Paraguay — estaciones meteorológicas automáticas |
 | Restricciones | Sin control de calidad (valores extremos se publican tal cual); la semántica de `precipitacion` no está documentada y se infirió (ver [docs/data-sources/dmh-emas.md](docs/data-sources/dmh-emas.md)). `data.php` no está anunciado como feed (es el pedido de la propia página): uso moderado, se retira si la DMH lo pide. |
 | Correcciones | Ninguna: valores fuera de rango físico se descartan (null), no se corrigen. |
+
+### 15. FABDEM V1-2 — relieve sin edificios ni árboles (S24)
+
+| Campo | Valor |
+|---|---|
+| Organismo | Univ. de Bristol (Hawker, Uhe, Paulo, Sosa, Savage, Sampson, Neal), derivado de Copernicus GLO-30 (ESA / Airbus) |
+| URL | https://doi.org/10.5523/bris.s5hqmjcdj8yo2ibzi9b4ew3sn ; espejo COG usado: https://huggingface.co/datasets/links-ads/fabdem-v12 |
+| Uso en el proyecto | Recorte del área piloto (`dem/fabdem-gran-asuncion-limpio.tif`, 3,4 MB) como terreno de la conectividad y de la profundidad; derivados: `scenarios/connect-level-*.tif`, `roads/pilot-roads.json`. |
+| Licencia | **CC BY-NC-SA 4.0** (https://creativecommons.org/licenses/by-nc-sa/4.0/): uso no comercial, compartir igual, atribución. Verificada en el `readme.txt` oficial y en `license.txt` del espejo (2026-12-23). La ficha del espejo en Hugging Face dice «other / non-commercial-government-licence-v2»: se toma la del productor. |
+| Atribución | FABDEM V1-2 (Hawker et al., 2022, Environ. Res. Lett. 17, 024016), produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. |
+| Restricciones | **No comercial.** Quien reutilice el recorte o el nivel de conexión debe publicarlos bajo CC BY-NC-SA 4.0 y mantener la atribución. Uso comercial: consultar a Bristol/Fathom. |
+
+### 16. Sentinel-2 L2A (Microsoft Planetary Computer) — agua óptica para calibrar (S24)
+
+| Campo | Valor |
+|---|---|
+| Organismo | ESA / Unión Europea (Copernicus, Sentinel-2); distribuido por Microsoft Planetary Computer |
+| URL | https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a (STAC https://planetarycomputer.microsoft.com/api/stac/v1, colección `sentinel-2-l2a`) |
+| Uso en el proyecto | Máscaras de agua (MNDWI > 0, nubes y sombras descartadas con SCL) del 13 y 18 de diciembre de 2026 (`optical/masks/*.tif`, ~40–66 KB) solo para calibrar la simulación. |
+| Licencia | Datos Copernicus Sentinel de acceso libre y gratuito (términos Copernicus); la colección STAC declara `proprietary` con acceso abierto. Se cita la fuente. |
+| Atribución | «Contains modified Copernicus Sentinel data 2026 processed by ESA»; distributed by Microsoft Planetary Computer. |
+| Restricciones | Producto derivado automático: no ve agua bajo nubes, copas ni edificios. |
+
+### 17. OpenStreetMap — calles y rutas (S24)
+
+| Campo | Valor |
+|---|---|
+| Organismo | OpenStreetMap contributors |
+| URL | https://www.openstreetmap.org/copyright ; Overpass https://overpass-api.de |
+| Uso en el proyecto | `roads/pilot-roads.json`: calles y rutas (`highway=motorway…living_street`) del piloto con su nombre y el nivel de conexión del terreno, para marcar calles probablemente anegadas. Comando manual `flood build`. |
+| Licencia | ODbL 1.0 |
+| Atribución | © OpenStreetMap contributors (ODbL) |
+| Restricciones | Compartir igual para bases de datos derivadas; el archivo publicado conserva la atribución y la licencia. Datos colaborativos: pueden faltar calles o nombres. |
+
+### No usadas (S24)
+SWOT (NASA/CNES, PO.DAAC), Hydroweb y DAHITI: no se usaron porque exigen una cuenta personal (Earthdata / registro); sin credenciales del dueño del proyecto no se obtuvieron alturas del agua independientes para los ceros de las escalas.
