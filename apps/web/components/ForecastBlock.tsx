@@ -1,4 +1,5 @@
 import type { Forecast, Series } from '@/lib/contracts';
+import { Disclosure } from './Disclosure';
 import { formatNum, formatPct, modelLabel } from '@/lib/evaluation';
 import {
   FORECAST_NOTICE,
@@ -108,8 +109,7 @@ export function ForecastBlock({
           </div>
         </>
       )}
-      <details open={!published}>
-        <summary>Habilidad medida en el pasado, por horizonte</summary>
+      <Disclosure title="Habilidad medida en el pasado, por horizonte" defaultOpen={!published} memoryKey={`forecast-habilidad-${stationName}`}>
         <div className="table-wide">
           <table>
             <caption>
@@ -140,7 +140,7 @@ export function ForecastBlock({
             </tbody>
           </table>
         </div>
-      </details>
+      </Disclosure>
       <S>Pronósticos pasados verificados</S>
       {verified.length === 0 ? (
         <p className="muted">

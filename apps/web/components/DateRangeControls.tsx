@@ -19,6 +19,7 @@ import type { LevelHistory } from '@/lib/history/level';
 import { useSar } from '@/lib/sar/useSar';
 import { longDate, shortDate } from '@/lib/citizen/simple';
 import { diffDays } from '@/lib/scenarios/trend';
+import { Disclosure } from './Disclosure';
 
 /**
  * ▶ recorre el rango elegido (máquina de estados en `lib/citizen/playback.ts`). Al terminar NO vuelve a «desde»: se queda en el
@@ -112,20 +113,20 @@ export function DateRangeControls({ idPrefix, today, min: minProp, max, history,
         {player.playing || date !== range.to ? ` · paso ${player.pos.index} de ${player.pos.total}` : ''}
         {frameTag ? <span data-testid="fuente-cuadro"> · {frameTag}</span> : null}
       </p>
-      {past.length > 0 && (
-        <div className="actions" role="group" aria-label="Atajos hacia el pasado (hasta hoy)" data-testid="atajos-pasado">
-          <span className="help">Pasado:</span>
-          {past.map(button)}
-        </div>
-      )}
       {future.length > 0 && (
         <div className="actions" role="group" aria-label="Atajos de fecha (desde hoy hasta…)">
-          {past.length > 0 && <span className="help">Futuro:</span>}
           {future.map(button)}
         </div>
       )}
+      {past.length > 0 && (
+        <Disclosure title="Fechas del pasado (crecidas históricas)" memoryKey={`${idPrefix}-pasado`}>
+          <div className="actions" role="group" aria-label="Atajos hacia el pasado (hasta hoy)" data-testid="atajos-pasado">
+            {past.map(button)}
+          </div>
+        </Disclosure>
+      )}
       <div className="timeline">
-        <button type="button" className="btn btn-accent play" onClick={player.toggle} aria-pressed={player.playing} disabled={!player.playable && !player.playing} aria-describedby={`${idPrefix}-play-help`}>
+        <button type="button" className="btn btn-accent play" data-tour="reproducir" onClick={player.toggle} aria-pressed={player.playing} disabled={!player.playable && !player.playing} aria-describedby={`${idPrefix}-play-help`}>
           {player.playing ? '⏸ Pausa' : midway ? '▶ Seguir' : '▶ Ver día por día'}
         </button>
         <p id={`${idPrefix}-play-help`} className="help" style={{ margin: 0 }}>

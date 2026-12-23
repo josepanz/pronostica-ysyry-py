@@ -1,0 +1,399 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/return-periods",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "station_id",
+  "unit",
+  "generated_at",
+  "return_periods_years",
+  "headline_id",
+  "headline_rule",
+  "bid",
+  "own",
+  "comparison_headline_vs_bid",
+  "limitations",
+  "attribution"
+ ],
+ "properties": {
+  "station_id": {
+   "type": "string"
+  },
+  "unit": {
+   "const": "m"
+  },
+  "generated_at": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "return_periods_years": {
+   "type": "array",
+   "items": {
+    "type": "integer"
+   },
+   "minItems": 1
+  },
+  "headline_id": {
+   "type": "string"
+  },
+  "headline_rule": {
+   "type": "string"
+  },
+  "bid": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "source",
+    "method",
+    "series",
+    "zero_msnm",
+    "levels",
+    "notes"
+   ],
+   "properties": {
+    "source": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "title",
+      "organization",
+      "code",
+      "published",
+      "authors",
+      "url",
+      "landing_url",
+      "table",
+      "page_printed",
+      "page_pdf",
+      "accessed_on",
+      "accessed_note"
+     ],
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "organization": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "published": {
+       "type": "string"
+      },
+      "authors": {
+       "type": "string"
+      },
+      "url": {
+       "type": "string",
+       "format": "uri"
+      },
+      "landing_url": {
+       "type": "string",
+       "format": "uri"
+      },
+      "table": {
+       "type": "string"
+      },
+      "page_printed": {
+       "type": "integer"
+      },
+      "page_pdf": {
+       "type": "integer"
+      },
+      "accessed_on": {
+       "type": "string",
+       "format": "date"
+      },
+      "accessed_note": {
+       "type": "string"
+      }
+     }
+    },
+    "method": {
+     "type": "string"
+    },
+    "series": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "first_date",
+      "last_date",
+      "years",
+      "note"
+     ],
+     "properties": {
+      "first_date": {
+       "type": "string",
+       "format": "date"
+      },
+      "last_date": {
+       "type": "string",
+       "format": "date"
+      },
+      "years": {
+       "type": "integer"
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "zero_msnm": {
+     "type": "number"
+    },
+    "levels": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "return_period_years",
+       "level_msnm",
+       "level_m"
+      ],
+      "properties": {
+       "return_period_years": {
+        "type": "integer"
+       },
+       "level_msnm": {
+        "type": "number"
+       },
+       "level_m": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "notes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "own": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "sample_id",
+     "sample_label",
+     "sample_kind",
+     "n_years",
+     "first_year",
+     "last_year",
+     "distribution",
+     "params",
+     "loglik",
+     "aic",
+     "aicc",
+     "bootstrap",
+     "levels",
+     "annual_maxima"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "sample_id": {
+      "type": "string"
+     },
+     "sample_label": {
+      "type": "string"
+     },
+     "sample_kind": {
+      "enum": [
+       "annp",
+       "reconstruida"
+      ]
+     },
+     "n_years": {
+      "type": "integer"
+     },
+     "first_year": {
+      "type": "integer"
+     },
+     "last_year": {
+      "type": "integer"
+     },
+     "distribution": {
+      "enum": [
+       "gev",
+       "gumbel"
+      ]
+     },
+     "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "shape_xi",
+       "location_m",
+       "scale_m"
+      ],
+      "properties": {
+       "shape_xi": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "location_m": {
+        "type": "number"
+       },
+       "scale_m": {
+        "type": "number"
+       }
+      }
+     },
+     "loglik": {
+      "type": "number"
+     },
+     "aic": {
+      "type": "number"
+     },
+     "aicc": {
+      "type": "number"
+     },
+     "bootstrap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "n_requested",
+       "n_failed",
+       "seed",
+       "level"
+      ],
+      "properties": {
+       "kind": {
+        "type": "string"
+       },
+       "n_requested": {
+        "type": "integer"
+       },
+       "n_failed": {
+        "type": "integer"
+       },
+       "seed": {
+        "type": "integer"
+       },
+       "level": {
+        "type": "number"
+       }
+      }
+     },
+     "levels": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "return_period_years",
+        "level_m",
+        "ci_low_m",
+        "ci_high_m"
+       ],
+       "properties": {
+        "return_period_years": {
+         "type": "integer"
+        },
+        "level_m": {
+         "type": "number"
+        },
+        "ci_low_m": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "ci_high_m": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       }
+      }
+     },
+     "annual_maxima": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "year",
+        "max_m",
+        "return_period_years"
+       ],
+       "properties": {
+        "year": {
+         "type": "integer"
+        },
+        "max_m": {
+         "type": "number"
+        },
+        "return_period_years": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "comparison_headline_vs_bid": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "return_period_years",
+     "bid_level_m",
+     "own_level_m",
+     "difference_m",
+     "bid_inside_own_ci"
+    ],
+    "properties": {
+     "return_period_years": {
+      "type": "integer"
+     },
+     "bid_level_m": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "own_level_m": {
+      "type": "number"
+     },
+     "difference_m": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "bid_inside_own_ci": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "attribution": {
+   "type": "string"
+  }
+ }
+}

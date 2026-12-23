@@ -1,0 +1,149 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/affected",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "generated_at",
+  "compiled_on",
+  "verified_on",
+  "method",
+  "metrics",
+  "records",
+  "limitations"
+ ],
+ "properties": {
+  "generated_at": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "compiled_on": {
+   "type": "string",
+   "format": "date"
+  },
+  "verified_on": {
+   "anyOf": [
+    {
+     "type": "string",
+     "format": "date"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "method": {
+   "type": "string"
+  },
+  "metrics": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "label",
+     "unit",
+     "scope",
+     "reported_by"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "unit": {
+      "enum": [
+       "familias",
+       "personas"
+      ]
+     },
+     "scope": {
+      "type": "string"
+     },
+     "reported_by": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "records": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "metric",
+     "value",
+     "qualifier",
+     "as_of",
+     "as_of_inferred",
+     "quote",
+     "url",
+     "published_date",
+     "outlet",
+     "notes",
+     "quote_verified"
+    ],
+    "properties": {
+     "metric": {
+      "type": "string"
+     },
+     "value": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "qualifier": {
+      "enum": [
+       "exact",
+       "approx",
+       "at_least"
+      ]
+     },
+     "as_of": {
+      "type": "string",
+      "format": "date"
+     },
+     "as_of_inferred": {
+      "type": "boolean"
+     },
+     "quote": {
+      "type": "string",
+      "minLength": 1
+     },
+     "url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "published_date": {
+      "type": "string",
+      "format": "date"
+     },
+     "outlet": {
+      "type": "string"
+     },
+     "notes": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "quote_verified": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

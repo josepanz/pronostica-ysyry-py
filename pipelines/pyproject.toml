@@ -24,6 +24,7 @@ dependencies = [
   "pyproj>=3.6",
   "shapely>=2.0",
   "scikit-learn>=1.5",
+  "scipy>=1.11",
   "pystac-client>=0.8",
   "planetary-computer>=1.0",
 ]
@@ -60,6 +61,9 @@ select = ["E", "F", "I", "B", "UP"]
 "tests/test_emas.py" = ["E501"]
 "tests/test_notify.py" = ["E501"]
 "pronostica_pipelines/outlook/rainfeat.py" = ["E501"]
+"pronostica_pipelines/returnperiods.py" = ["E501"]
+"pronostica_pipelines/affected.py" = ["E501"]
+"tests/test_s25.py" = ["E501"]
 "pronostica_pipelines/sar/*" = ["E501"]
 "tests/test_sar.py" = ["E501"]
 "pronostica_pipelines/cli.py" = ["E501"]

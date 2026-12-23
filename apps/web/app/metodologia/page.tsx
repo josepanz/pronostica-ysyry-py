@@ -51,6 +51,24 @@ export default function Metodologia() {
           </li>
         ))}
       </ul>
+      <h2 id="periodos-de-retorno">Períodos de retorno («1 en 100 años»)</h2>
+      <p>
+        Un nivel de «1 en 100 años» tiene <strong>1 % de probabilidad de alcanzarse o superarse en un año cualquiera</strong>; no es «una vez cada cien años».
+        Mostramos dos cálculos separados: la tabla del BID (Nota Técnica IDB-TN-02494, Tabla 4, p. 74; GEV sobre 1904–2019) y el nuestro, con GEV y Gumbel sobre los máximos anuales publicados
+        (ANNP 1980–2025 y serie reconstruida 1910–2025) con intervalos de confianza por bootstrap paramétrico. Es estadística del pasado: no es un pronóstico y supone un clima que no cambia.
+        La etiqueta de la portada («nivel habitual», «crecida frecuente», «poco frecuente», «extraordinaria») sale solo de dónde cae el nivel de hoy en la tabla del BID (menos de 1 en 2; 2 a 10; 10 a 50; 50 o más años); no es un semáforo de riesgo ni una alerta.
+        Detalle en <code>docs/methodology/return-periods.md</code>.
+      </p>
+      <h2 id="familias-afectadas">Familias evacuadas y afectadas</h2>
+      <p>
+        Son cifras de balances oficiales (Municipalidad de Asunción, SEN, Gobierno) tal como las citan la prensa o un organismo, cada una con su oración textual, su fecha y su enlace. No hacemos conteos propios, no sumamos
+        cifras de distintas instituciones y no extrapolamos: si no hay cifra para un día, no se muestra. Detalle en <code>docs/data-sources/affected.md</code>.
+      </p>
+      <h2 id="otras-ciudades">El río en otras ciudades</h2>
+      <p>
+        Para cada estación del río Paraguay se muestra la última lectura publicada por la DMH y el cambio respecto de la lectura de <strong>exactamente 7 días antes</strong> (si falta ese día, se dice «sin lectura»; no se interpola).
+        «Estable» significa un cambio de 3 cm o menos. Cada puerto tiene su propia escala: los números no se comparan entre ciudades.
+      </p>
       <h2>Ubicación</h2>
       <p>
         Coordenadas, DMS, enlaces largos de Google Maps y Plus Codes se interpretan en tu navegador, sin

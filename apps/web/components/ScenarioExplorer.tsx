@@ -14,7 +14,7 @@ import { usePondingRaster, useRainTrigger } from '@/lib/roads/useRainContext';
 import { ROADS_RAIN_COLOR } from './FloodedRoadsLayer';
 import { DEPTH_LABEL } from '@/lib/scenarios/model';
 import { loadRasterField } from '@/lib/scenarios/rasterLoad';
-import { todayInAsuncion } from '@/lib/scenarios/trend';
+import { diffDays, todayInAsuncion } from '@/lib/scenarios/trend';
 import { parseScenarioQuery, serializeScenarioQuery, type ScenarioState } from '@/lib/scenarios/url';
 import { useScenarioData, type ScenarioData } from '@/lib/scenarios/useScenarioData';
 import type { RasterField, TextureMode, WaterParams } from '@/lib/scenarios/waterLayer';
@@ -23,6 +23,14 @@ import { levelSummary } from '@/lib/citizen/simple';
 import { LocationPicker } from './LocationPicker';
 import { PointScenario } from './PointScenario';
 import { PondingLayerPanel } from './PondingLayerPanel';
+import { Disclosure, CreditsLine } from './Disclosure';
+import { GuidedTour, TourReplayButton } from './GuidedTour';
+import { ShareSimulation } from './ShareSimulation';
+import { estimateAny } from '@/lib/scenarios/combined';
+import { buildShareMessage } from '@/lib/share/text';
+import { waitForFrame } from '@/lib/share/wait';
+import type { FrameInfo } from '@/lib/share/overlay';
+import { fullDate } from '@/lib/history/level';
 import { SarLayerPanel } from './SarLayerPanel';
 import { SarSection } from './SarSection';
 import { ProjectionControls, useEstimate } from './ProjectionControls';
@@ -65,6 +73,7 @@ function Loaded({ data }: { data: ScenarioData }) {
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const handle = useRef<MapHandle | null>(null);
+  const rangeStop = useRef<(() => void) | null>(null);
   const [mapReady, setMapReady] = useState(false);
   const [mapObj, setMapObj] = useState<MapHandle['map'] | null>(null);
   const tRef = useRef(1);
@@ -203,18 +212,6 @@ function Loaded({ data }: { data: ScenarioData }) {
   const params = serializeScenarioQuery(state);
   const hypo = state.mode === 'cota' ? hTarget : null;
 
-  const share = async () => {
-    const url = `${window.location.origin}${window.location.pathname}?${params}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setProblem(null);
-      setToast('Enlace copiado.');
-    } catch {
-      setToast(url);
-    }
-  };
-  const [toast, setToast] = useState<string | null>(null);
-
   const exportJson = () => {
     const doc = {
       kind: 'escenario-hipotetico-screening',
@@ -237,47 +234,52 @@ function Loaded({ data }: { data: ScenarioData }) {
     };
     download(new Blob([JSON.stringify(doc, null, 2)], { type: 'application/json' }), 'escenario-hipotetico.json');
   };
-  const exportPng = () => {
-    const h = handle.current;
-    if (!h) return;
-    h.map.once('render', () => {
-      const src = h.map.getCanvas();
-      const pad = Math.round(src.width / 60);
-      const font = Math.max(12, Math.round(src.width / 70));
-      const lines = [
-        SCENARIO_NOTICE,
-        UNOFFICIAL_NOTICE,
-        `${state.mode === 'cota' ? `Cota hipotética: ${f2(hTarget)} m s.n.m. (EGM2008)` : estimate.ok ? estimate.label : 'Sin estimación'} · método v${manifest.version} · ${new Date().toISOString().slice(0, 10)}`,
-        'Mapa base © OpenStreetMap contributors (OpenFreeMap) · relieve FABDEM (Univ. de Bristol, CC BY-NC-SA 4.0) sobre Copernicus GLO-30 © DLR/Airbus, ESA · pronostica-ysyry-py (no oficial)',
-      ];
-      const c = document.createElement('canvas');
-      c.width = src.width;
-      c.height = src.height + pad * 2 + lines.length * font * 1.4;
-      const ctx = c.getContext('2d');
-      if (!ctx) return;
-      ctx.drawImage(src, 0, 0);
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(0, src.height, c.width, c.height - src.height);
-      ctx.fillStyle = '#17232e';
-      ctx.font = `${font}px system-ui, sans-serif`;
-      lines.forEach((l, i) => ctx.fillText(l, pad, src.height + pad + (i + 1) * font * 1.4 - font * 0.3, c.width - pad * 2));
-      c.toBlob((b) => b && download(b, 'escenario-hipotetico.png'), 'image/png');
-    });
-    h.map.triggerRepaint();
-  };
-
   const dated = state.source === 'combinada' || state.source === 'tendencia' || state.source === 'perspectiva' || state.source === 'historico' || state.source === 'dmh';
   const headerDate = state.date ?? today;
   const headerRange = dated ? { from: state.from ?? headerDate, to: state.to ?? headerDate } : { from: headerDate, to: headerDate };
   const showChart = state.source === 'tendencia' || state.source === 'dmh' || state.source === 'ultimo';
+  const animatable = state.mode === 'escala' && dated && diffDays(headerRange.from, headerRange.to) > 0;
+  const stateRef = useRef(state);
+  useEffect(() => {
+    stateRef.current = state;
+  });
+  const setFrame = useCallback(
+    (d: string) => {
+      patch({ date: d });
+      return waitForFrame(() => stateRef.current.date === d);
+    },
+    [patch],
+  );
+  const frameInfo = (d: string): FrameInfo => {
+    const places = point ? [{ lat: point.lat, lon: point.lon, name: 'Punto elegido', tone: 'unknown' as const, symbol: '•', verdict: '' }] : [];
+    if (state.mode === 'cota') {
+      return { range: headerRange, date: d, levelText: null, tag: null, places, title: `Cota hipotética de ${f2(hTarget)} m s.n.m.`, subtitle: 'Simulación hipotética: no es una fecha ni un nivel medido.' };
+    }
+    const e = estimateAny({ source: state.source, date: d, today, windowDays: state.windowDays, manualLevel: state.manualLevel, presetId: state.presetId, outlook: data.outlook, outlookMode: state.outlookMode, observations: data.obs, history: data.history, presets: manifest.presets, trend: data.trend });
+    return { range: headerRange, date: d, levelText: e.ok ? levelSummary(e.level) : null, tag: e.ok ? estimateTag(e) : null, places };
+  };
+  const shareLink = () => window.location.href;
+  const shareMessage = () =>
+    buildShareMessage({
+      emoji: '🌊',
+      who: '',
+      head: state.mode === 'cota' ? `Simulación hipotética del agua del río Paraguay a ${f2(hTarget)} m s.n.m.` : 'Simulación de hasta dónde podría llegar el agua del río Paraguay',
+      when: state.mode === 'cota' ? 'sin fecha' : headerRange.from === headerRange.to ? `el ${fullDate(headerRange.from)}` : `del ${fullDate(headerRange.from)} al ${fullDate(headerRange.to)}`,
+      url: shareLink(),
+    });
   const marker = state.mode === 'cota' ? { low: liveCentral, high: liveCentral } : { low: liveCentral, high: liveWorst };
 
   return (
     <div className="explorer scen">
       <div className="scen-side">
+        <GuidedTour id="escenarios" />
         <div className="notice-strong" role="note">
-          <strong>Escenario hipotético, no un pronóstico.</strong> {SCENARIO_NOTICE}
+          <strong>Escenario hipotético, no un pronóstico.</strong> Experimental y no oficial.
         </div>
+        <Disclosure title="Qué es y qué no es esta simulación" memoryKey="esc-aviso">
+          <p>{SCENARIO_NOTICE}</p>
+        </Disclosure>
+        <div className="actions"><TourReplayButton id="escenarios" /></div>
         <LocationPicker
           heading="Tu lugar (opcional)"
           idPrefix="esc-loc"
@@ -289,7 +291,7 @@ function Loaded({ data }: { data: ScenarioData }) {
           }}
           mapHint="También podés hacer clic en el mapa o arrastrar el punto."
         />
-        <fieldset className="modes">
+        <fieldset className="modes" data-tour="esc-modo">
           <legend>Qué querés simular</legend>
           <label>
             <input type="radio" name="modo" checked={state.mode === 'escala'} onChange={() => patch({ mode: 'escala' })} /> Nivel del río en la escala de Asunción
@@ -300,7 +302,7 @@ function Loaded({ data }: { data: ScenarioData }) {
         </fieldset>
 
         {state.mode === 'escala' ? (
-          <ProjectionControls idPrefix="esc" state={state} onChange={patch} data={data} today={today} estimate={estimate} />
+          <div data-tour="esc-fechas"><ProjectionControls idPrefix="esc" state={state} onChange={patch} data={data} today={today} estimate={estimate} stopRef={rangeStop} /></div>
         ) : (
           <fieldset className="proj">
             <legend>Cota hipotética de la superficie del agua</legend>
@@ -313,6 +315,7 @@ function Loaded({ data }: { data: ScenarioData }) {
           </fieldset>
         )}
 
+        <Disclosure title="Animación del nivel del agua (avanzado)" memoryKey="esc-anim" testId="animacion-nivel">
         <fieldset className="anim">
           <legend>Animación</legend>
           <div className="anim-row">
@@ -332,6 +335,7 @@ function Loaded({ data }: { data: ScenarioData }) {
             <option value={4}>4×</option>
           </select>
         </fieldset>
+        </Disclosure>
 
         <section className="card live" aria-live="off" aria-labelledby="live-h">
           <h2 id="live-h">En este instante</h2>
@@ -356,25 +360,44 @@ function Loaded({ data }: { data: ScenarioData }) {
           <p className="help">El área incluye el propio cauce. Es área del relieve conectada, no área inundada.</p>
         </section>
 
-        <div className="actions">
-          <button type="button" onClick={share}>Copiar enlace</button>
-          <button type="button" onClick={exportPng} disabled={!mapReady}>Exportar PNG</button>
-          <button type="button" onClick={exportJson}>Exportar JSON</button>
-        </div>
-        {toast && <p className="help" role="status">{toast}</p>}
+        <ShareSimulation
+          idPrefix="esc"
+          tour="esc-compartir"
+          map={mapObj}
+          range={headerRange}
+          date={headerDate}
+          shareLink={shareLink}
+          shareMessage={shareMessage}
+          setFrame={setFrame}
+          frameInfo={frameInfo}
+          legendSelectors={['.scen-legend', '.sar-legend', '.ponding-legend']}
+          stopPlayback={() => { stop(); rangeStop.current?.(); }}
+          animatable={animatable}
+          extra={<button type="button" className="btn btn-secondary" onClick={exportJson}>Exportar datos (JSON)</button>}
+        />
         {data.issues.length > 0 && <div className="msg msg-warn" role="status">{data.issues.join(' ')}</div>}
       </div>
 
       <div className="scen-main">
         {problem && <div className="msg msg-error" role="alert">{problem}</div>}
-        <div className="map-wrap">
+        <div className="map-wrap" data-tour="esc-mapa">
           {state.mode === 'escala' ? (
             <SimulationHeader range={headerRange} date={headerDate} levelText={estimate.ok ? levelSummary(estimate.level) : null} tag={estimate.ok ? estimateTag(estimate) : null} />
           ) : (
             <div className="sim-header" data-testid="cabecera-simulacion"><p><strong>Cota hipotética</strong> de {f2(hTarget)} m s.n.m.: no es una fecha ni un nivel medido.</p></div>
           )}
-          <SarLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" date={state.mode === 'escala' ? (state.date ?? null) : null} today={today} />
-          <PondingLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" />
+          <Disclosure title="Capas y opciones del mapa" memoryKey="esc-capas" testId="opciones-mapa">
+            {state.mode === 'escala' && (
+              <div className="map-toggles">
+                <label className="worst-toggle"><input type="checkbox" checked={state.showToday} onChange={(e) => patch({ showToday: e.target.checked })} /> Línea oscura: hasta dónde llega el agua hoy</label>
+                <label className="worst-toggle"><input type="checkbox" checked={state.showWorst} onChange={(e) => patch({ showWorst: e.target.checked })} /> Mostrar también hasta dónde podría llegar en el peor caso razonable (rayado ámbar)</label>
+                <label className="worst-toggle"><input type="checkbox" checked={state.depth} onChange={(e) => patch({ depth: e.target.checked })} data-testid="toggle-profundidad" /> Colorear el agua por profundidad (poca, media, mucha)</label>
+                <label className="worst-toggle"><input type="checkbox" checked={state.showRoads} onChange={(e) => patch({ showRoads: e.target.checked })} disabled={!roads} data-testid="toggle-calles" /> Marcar calles y rutas probablemente anegadas{roads ? '' : ' (sin datos de calles)'}</label>
+              </div>
+            )}
+            <SarLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" date={state.mode === 'escala' ? (state.date ?? null) : null} today={today} />
+            <PondingLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" />
+          </Disclosure>
           <ScenarioMap
             field={field}
             forceTexture={forceTex}
@@ -389,18 +412,11 @@ function Loaded({ data }: { data: ScenarioData }) {
             focus={point && flyKey > 0 ? { lat: point.lat, lon: point.lon, n: flyKey } : null}
             onError={setProblem}
           />
-          {state.mode === 'escala' && (
-            <div className="map-toggles">
-              <label className="worst-toggle"><input type="checkbox" checked={state.showToday} onChange={(e) => patch({ showToday: e.target.checked })} /> Línea oscura: hasta dónde llega el agua hoy</label>
-              <label className="worst-toggle"><input type="checkbox" checked={state.showWorst} onChange={(e) => patch({ showWorst: e.target.checked })} /> Mostrar también hasta dónde podría llegar en el peor caso razonable (rayado ámbar)</label>
-              <label className="worst-toggle"><input type="checkbox" checked={state.depth} onChange={(e) => patch({ depth: e.target.checked })} data-testid="toggle-profundidad" /> Colorear el agua por profundidad (poca, media, mucha)</label>
-              <label className="worst-toggle"><input type="checkbox" checked={state.showRoads} onChange={(e) => patch({ showRoads: e.target.checked })} disabled={!roads} data-testid="toggle-calles" /> Marcar calles y rutas probablemente anegadas{roads ? '' : ' (sin datos de calles)'}</label>
-            </div>
-          )}
           <FloodedRoadsLayer map={mapObj} ready={mapReady} roads={roads} params={state.mode === 'escala' && estimate.ok && live.lut ? { lut: live.lut, lutSouth: live.lutSouth ?? 0, lutNorth: live.lutNorth ?? 1 } : null} show={state.mode === 'escala' && state.showRoads} includePossible={state.showWorst} rain={rainRoads} />
           <Legend mode={state.mode} showToday={state.showToday} showWorst={state.showWorst} depth={state.depth} roads={state.showRoads && !!roads} rainRoads={!!rainRoads && rainRoads.features.length > 0} />
           {texMode === 'rgba8' && <p className="help">Texturas float no disponibles en este navegador: se usa la codificación RGBA8 (misma precisión práctica).</p>}
-          <p className="help">Hacé clic en el mapa para ver la cota a la que ese punto queda conectado al río. Mapa base y calles © OpenStreetMap contributors (OpenFreeMap); relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0).</p>
+          <p className="help">Hacé clic en el mapa para ver la cota a la que ese punto queda conectado al río.</p>
+          <CreditsLine>Mapa base y calles © OpenStreetMap contributors (OpenFreeMap); relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0).</CreditsLine>
           <p className="help">Vista 3D del terreno: no incluida. La capa de agua se dibuja plana sobre el mapa y no se adapta al relieve en 3D; no se usan teselas comerciales.</p>
         </div>
 
@@ -432,14 +448,17 @@ function Loaded({ data }: { data: ScenarioData }) {
 
         <section className="card" aria-labelledby="sup-h">
           <h2 id="sup-h">Supuestos y límites</h2>
+          <p className="unofficial" role="note">{UNOFFICIAL_NOTICE}</p>
+          <Disclosure title="Ver los supuestos y límites en detalle" memoryKey="esc-supuestos">
           <ul>
             <li>Cero de la escala de Asunción: {gauge.zero_msnm} m s.n.m. (verificado por CEMIT-UNA en 2024: {String(gauge.verification.measured_zero_msnm)} m). <a href={gauge.source_url}>Fuente</a>, consultada el {gauge.accessed_on}.</li>
             <li>El datum de la escala es «m s.n.m. local»; el DEM usa EGM2008. La diferencia no está cuantificada: el desvío calibrado con agua observada por satélite ({gauge.calibration_bias_m ?? 0} m, ±{gauge.calibration_bias_sd_m ?? 0} entre pasadas) absorbe a la vez ese datum y el error vertical del relieve. Al peor caso se le suma además {u} m.</li>
             <li>{gauge.distance_assumption} Los ceros de las escalas distintas de Asunción son estimaciones (ver «Perfil del río» en la metodología).</li>
             <li>El relieve es FABDEM (terreno sin edificios ni árboles) de 30 m: todavía es un modelo, no la altura de tu piso. No hay profundidad precisa: solo clases anchas (poca / media / mucha).</li>
             <li>No se consideran caudal, duración, diques, desagües, bombeo ni edificios. Más en <a href="../metodologia/">Metodología</a>.</li>
+            <li>Vista 3D del terreno: no incluida. La capa de agua se dibuja plana sobre el mapa y no se adapta al relieve en 3D; no se usan teselas comerciales.</li>
           </ul>
-          <p className="unofficial" role="note">{UNOFFICIAL_NOTICE}</p>
+          </Disclosure>
         </section>
       </div>
     </div>

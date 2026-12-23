@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086218",
-  "generated_at": "2026-12-22T18:07:15Z",
+  "generated_at": "2026-12-23T15:00:03Z",
   "model_version": "0.1.0",
   "protocol": {
     "origins": "octubre–marzo, cada 3 días",
@@ -7989,7 +7989,7 @@
     {
       "model": "analog",
       "horizon_days": 7,
-      "margin_m": 0.025
+      "margin_m": 0.027
     },
     {
       "model": "analog",
@@ -8059,7 +8059,7 @@
     {
       "model": "clim",
       "horizon_days": 7,
-      "margin_m": 0.117
+      "margin_m": 0.12
     },
     {
       "model": "clim",
@@ -8129,7 +8129,7 @@
     {
       "model": "clim_change",
       "horizon_days": 7,
-      "margin_m": 0.06
+      "margin_m": 0.067
     },
     {
       "model": "clim_change",
@@ -8339,7 +8339,7 @@
     {
       "model": "ridge_loc",
       "horizon_days": 7,
-      "margin_m": 0.056
+      "margin_m": 0.058
     },
     {
       "model": "ridge_loc",

@@ -1,6 +1,6 @@
 """CLI de pronostica_pipelines.
 
-ingest {dmh,emas,dem,anuarios,hydro-osm,hydro-siaguapy,chirps,sentinel1,glofas,ana,ina,press,catalog,all} | db sync | evaluate {baselines,operational}
+ingest {dmh,emas,dem,anuarios,hydro-osm,hydro-siaguapy,chirps,sentinel1,glofas,ana,ina,press,affected,return-periods,catalog,all} | db sync | evaluate {baselines,operational}
 | forecast {run,outlook} | scenarios build | flood build | analyze chirps-sensitivity
 """
 
@@ -46,6 +46,8 @@ def main(argv: list[str] | None = None) -> int:
             "ina",
             "press",
             "emas",
+            "affected",
+            "return-periods",
             "catalog",
             "all",
         ],
@@ -282,6 +284,17 @@ def main(argv: list[str] | None = None) -> int:
 
         for sid, n in build_press(paths, verify=args.verify).items():
             print(f"press {sid}: {n} registros")
+    if t == "affected":  # curado a mano (S25): no forma parte de `all`
+        from .affected import build_affected
+
+        doc = build_affected(paths, verify=args.verify)
+        ok = sum(1 for r in doc["records"] if r["quote_verified"])
+        print(f"affected: {len(doc['records'])} registros, {ok} con cita verificada")
+    if t == "return-periods":  # derivado y curado (S25): no forma parte de `all`
+        from .returnperiods import write_return_periods
+
+        doc = write_return_periods(paths)
+        print(f"return-periods: titular={doc['headline_id']}, {len(doc['own'])} ajustes propios + tabla BID")
     if t == "emas":  # horario (emas.yml): no forma parte de `all`; falla suave
         from datetime import date as _date
 

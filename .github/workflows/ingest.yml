@@ -2,7 +2,8 @@ name: ingest
 
 on:
   schedule:
-    - cron: "0 11 * * *"
+    # GitHub atrasa o saltea corridas programadas: varios intentos al día (la ingesta es idempotente).
+    - cron: "15 10,13,16,19,22 * * *"
   workflow_dispatch:
     inputs:
       dem:
