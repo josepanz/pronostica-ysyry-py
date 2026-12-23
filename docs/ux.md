@@ -29,6 +29,7 @@ Reglas:
 - `components/GuidedTour.tsx` + `lib/ux/tour.ts`. Se muestra **una vez** por navegador: `localStorage['pronostica:tour']`
   = `{"v":1,"seen":{"ciudadano":true,"escenarios":true}}`. Subir `TOUR_VERSION` la vuelve a mostrar una vez.
 - `/me-llega-el-agua` (6 pasos): lugar → fechas → respuesta → mapa (azul / rayado amarillo) → ▶ día por día → compartir.
+  - Paso 3: selector «Escenario» (radio accesible, visible desde hoy en adelante): lo más probable / pesimista razonable (1 de cada 10) / al ritmo de la última semana (solo ≤ 14 días, lo aclara). Cambia toda la simulación y se guarda en el enlace (`caso=`).
   `/escenarios` (4): qué simular → rango → mapa → compartir/descargar.
 - «Ver de nuevo»: botón «¿Cómo se usa? Ver la guía» en cada pantalla, o `?guia=1`. `?guia=0` la apaga (enlaces, pruebas).
 - Sin dependencias: resalte con `getBoundingClientRect`, tarjeta con foco, Esc cierra, ← → cambian de paso, en pantallas angostas la

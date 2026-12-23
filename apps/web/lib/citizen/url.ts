@@ -1,5 +1,6 @@
 import { addDays } from '../scenarios/trend';
 import { appendLocation, parseLocationQuery } from '../location/url';
+import type { CitizenScenario } from './simple';
 import { clampDate, isIsoDate, type DateRange } from './range';
 
 export interface CitizenQuery {
@@ -10,11 +11,11 @@ export interface CitizenQuery {
   /** Fecha que se estaba mostrando (dentro del rango). null = «hasta». */
   shown: string | null;
   name: string | null;
-  pessimistic: boolean;
+  scenario: CitizenScenario;
 }
 
 /**
- * `?lat=…&lon=…&desde=…&hasta=…&fecha=…&caso=pesimista&n=…`.
+ * `?lat=…&lon=…&desde=…&hasta=…&fecha=…&caso=pesimista|ritmo&n=…`.
  * Compatibilidad: un enlace viejo con solo `fecha` equivale a desde = hoy, hasta = fecha.
  * Valores inválidos se descartan; las fechas se llevan a [min, hoy + 1 año]. `min` (S22) es la fecha más antigua con un nivel
  * usable (serie reconstruida); sin ella, hoy (como antes).
@@ -39,10 +40,10 @@ export function parseCitizenQuery(search: string, today: string, min: string = t
   let shown: string | null = null;
   if (range && fecha && (desde || hasta)) shown = clampDate(fecha, range.from, range.to);
   const n = q.get('n')?.trim().slice(0, 30) || null;
-  return { lat: loc?.lat ?? null, lon: loc?.lon ?? null, range, shown, name: n, pessimistic: q.get('caso') === 'pesimista' };
+  return { lat: loc?.lat ?? null, lon: loc?.lon ?? null, range, shown, name: n, scenario: q.get('caso') === 'ritmo' ? 'ritmo' : q.get('caso') === 'pesimista' ? 'pesimista' : 'probable' };
 }
 
-export function serializeCitizenQuery(c: { lat?: number | null; lon?: number | null; range?: DateRange | null; shown?: string | null; name?: string | null; pessimistic?: boolean }): string {
+export function serializeCitizenQuery(c: { lat?: number | null; lon?: number | null; range?: DateRange | null; shown?: string | null; name?: string | null; scenario?: CitizenScenario }): string {
   const q = new URLSearchParams();
   appendLocation(q, c.lat != null && c.lon != null ? { lat: c.lat, lon: c.lon } : null);
   if (c.range) {
@@ -50,7 +51,7 @@ export function serializeCitizenQuery(c: { lat?: number | null; lon?: number | n
     q.set('hasta', c.range.to);
     if (c.shown && c.shown !== c.range.to) q.set('fecha', c.shown);
   }
-  if (c.pessimistic) q.set('caso', 'pesimista');
+  if (c.scenario && c.scenario !== 'probable') q.set('caso', c.scenario);
   if (c.name) q.set('n', c.name);
   return q.toString();
 }

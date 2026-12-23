@@ -97,12 +97,26 @@ export function riverSourceTag(r: RiverForDate): string {
     case 'prensa':
       return 'prensa';
     case 'dmh':
-      return 'pronóstico oficial DMH';
+      return r.scenario === 'pesimista' ? 'pronóstico DMH, caso pesimista' : 'pronóstico oficial DMH';
     case 'perspectiva':
-      return 'perspectiva';
+      return r.scenario === 'pesimista' ? 'perspectiva, caso pesimista' : 'perspectiva';
     default:
-      return 'estimación propia';
+      return r.scenario === 'pesimista' ? 'estimación propia, caso pesimista' : r.scenario === 'ritmo' ? 'estimación propia, al ritmo de la semana' : 'estimación propia';
   }
+}
+
+/** Escenario que elige la persona: alimenta TODA la simulación. */
+export type CitizenScenario = 'probable' | 'pesimista' | 'ritmo';
+
+export const SCENARIO_LABEL: Record<CitizenScenario, string> = {
+  probable: 'Lo más probable',
+  pesimista: 'Pesimista razonable (se superaría solo 1 de cada 10 veces)',
+  ritmo: 'Si sigue subiendo al ritmo de la última semana',
+};
+
+/** Rótulo corto para cabeceras y textos compartidos (null para lo más probable). */
+export function scenarioShortLabel(s: CitizenScenario): string | null {
+  return s === 'pesimista' ? 'caso pesimista razonable (se superaría solo 1 de cada 10 veces)' : s === 'ritmo' ? 'si sigue subiendo al ritmo de la última semana' : null;
 }
 
 export type RiverForDate =
@@ -119,6 +133,8 @@ export type RiverForDate =
       daysAhead: number;
       /** Frase lista para mostrar (solo `perspectiva`). */
       sentence?: string;
+      /** Escenario elegido, solo si no es el más probable (para rotular encabezados y exportaciones). */
+      scenario?: Exclude<CitizenScenario, 'probable'>;
     }
   | { ok: false; kind: 'horizon' | 'insufficient' | 'nodata'; reason: string };
 
@@ -168,6 +184,7 @@ function riverForDateRaw(i: RiverInput): RiverForDate {
       source: 'perspectiva',
       level: l.level,
       sourceText: `Perspectiva experimental, no oficial (${i.outlookMode === 'pesimista' ? 'caso pesimista razonable: percentil 90' : 'mediana con banda 10–90 %'})`,
+      ...(i.outlookMode === 'pesimista' ? { scenario: 'pesimista' as const } : {}),
       assumption: 'Más allá de 2 semanas no hay pronóstico oficial: esto es una perspectiva estadística (años parecidos y estado actual del río y la cuenca), muy incierta.',
       cautions,
       daysAhead,
@@ -245,7 +262,7 @@ function linearRiver(i: RiverInput): RiverForDate {
   const daysAhead = diffDays(i.today, i.date);
   const est = estimateLevel({ source: 'tendencia', date: i.date, today: i.today, windowDays: 7, manualLevel: null, presetId: null, observations: i.observations, presets: i.presets, trend: i.trend });
   if (!est.ok) return { ok: false, kind: 'insufficient', reason: est.reason };
-  return { ok: true, source: 'lineal', level: est.level, sourceText: 'Tendencia lineal de los últimos 7 días (peor caso)', assumption: null, cautions: [], daysAhead };
+  return { ok: true, source: 'lineal', level: est.level, sourceText: 'Tendencia lineal de los últimos 7 días, sin freno (poco probable)', assumption: null, cautions: [], daysAhead };
 }
 
 /**
@@ -265,7 +282,38 @@ export function worstCaseRiver(i: RiverInput): RiverForDate {
   } else if (i.trend && r.level.central > i.trend.training.max_level_m) {
     cautions.push('Es más alto que todo lo que vio el cálculo de errores (datos 2021–2025): la incertidumbre real puede ser mayor.');
   }
-  return { ...r, cautions };
+  return { ...r, level: { ...r.level, date: i.date }, cautions, scenario: 'ritmo' };
+}
+
+const RITMO_HORIZON = 'Este escenario solo se puede calcular para las próximas 2 semanas.';
+
+/**
+ * Nivel del río según el escenario elegido (alimenta toda la simulación).
+ * - `probable`: `riverForDate` tal cual.
+ * - `pesimista`: p90 («se superaría solo 1 de cada 10 veces»). >14 días: el p90 de la perspectiva; ≤14 días: el extremo alto de la banda.
+ *   Hoy (lectura observada) y el pasado (medido/reconstruido) no cambian.
+ * - `ritmo`: recta de 7 días sin freno (`worstCaseRiver`), solo hasta 14 días.
+ */
+export function riverForScenario(i: RiverInput, scenario: CitizenScenario): RiverForDate {
+  const daysAhead = diffDays(i.today, i.date);
+  if (scenario === 'probable' || daysAhead < 0) return riverForDate({ ...i, outlookMode: 'probable' });
+  if (scenario === 'ritmo') {
+    if (daysAhead > MAX_HORIZON_DAYS) return { ok: false, kind: 'horizon', reason: RITMO_HORIZON };
+    if (daysAhead === 0) return riverForDate({ ...i, outlookMode: 'probable' });
+    return worstCaseRiver(i);
+  }
+  if (daysAhead > MAX_HORIZON_DAYS) return riverForDate({ ...i, outlookMode: 'pesimista' });
+  const r = riverForDate({ ...i, outlookMode: 'probable' });
+  if (!r.ok || r.source === 'observado') return r;
+  const hi = r.level.high;
+  const note = 'Caso pesimista razonable: el nivel alto de la banda, que se superaría solo 1 de cada 10 veces.';
+  return {
+    ...r,
+    level: { ...r.level, central: hi, low: hi, high: hi },
+    sourceText: `${r.sourceText} · caso pesimista razonable (percentil 90)`,
+    assumption: r.assumption ? `${note} ${r.assumption}` : note,
+    scenario: 'pesimista',
+  };
 }
 
 /* ---------- Respuesta por lugar ---------- */

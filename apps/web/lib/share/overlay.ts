@@ -29,6 +29,8 @@ export interface FrameInfo {
   levelText: string | null;
   /** «medido (DMH)», «perspectiva», … */
   tag: string | null;
+  /** Escenario elegido si no es el más probable: «caso pesimista razonable (1 de cada 10)». Va en la cabecera de cada cuadro. */
+  scenarioLabel?: string | null;
   places: FramePlace[];
   /** Cabecera propia (p. ej. «cota hipotética»: no hay fechas ni barra de avance). */
   title?: string;
@@ -45,8 +47,8 @@ export function headerTitle(range: DateRange): string {
   return diffDays(range.from, range.to) <= 0 ? `Simulación del ${fullDate(range.from)}` : `Simulación del ${fullDate(range.from)} al ${fullDate(range.to)}`;
 }
 /** «Mostrando: miércoles 5 de marzo de 2026 — río en Asunción 4,10 m (medido (DMH))». */
-export function headerSubtitle(i: Pick<FrameInfo, 'date' | 'levelText' | 'tag'>): string {
-  return `Mostrando: ${withYear(i.date)}${i.levelText ? ` — ${i.levelText}` : ' — sin nivel para esa fecha'}${i.tag ? ` (${i.tag})` : ''}`;
+export function headerSubtitle(i: Pick<FrameInfo, 'date' | 'levelText' | 'tag'> & { scenarioLabel?: string | null }): string {
+  return `Mostrando: ${withYear(i.date)}${i.levelText ? ` — ${i.levelText}` : ' — sin nivel para esa fecha'}${i.tag ? ` (${i.tag})` : ''}${i.scenarioLabel ? ` · Escenario: ${i.scenarioLabel}` : ''}`;
 }
 export const frameTitle = (i: FrameInfo): string => i.title ?? headerTitle(i.range);
 export const frameSubtitle = (i: FrameInfo): string => i.subtitle ?? headerSubtitle(i);

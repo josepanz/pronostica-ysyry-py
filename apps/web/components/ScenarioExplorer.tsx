@@ -19,7 +19,7 @@ import { parseScenarioQuery, serializeScenarioQuery, type ScenarioState } from '
 import { useScenarioData, type ScenarioData } from '@/lib/scenarios/useScenarioData';
 import type { RasterField, TextureMode, WaterParams } from '@/lib/scenarios/waterLayer';
 import { SimulationHeader } from './SimulationHeader';
-import { levelSummary } from '@/lib/citizen/simple';
+import { levelSummary, scenarioShortLabel } from '@/lib/citizen/simple';
 import { LocationPicker } from './LocationPicker';
 import { PointScenario } from './PointScenario';
 import { PondingLayerPanel } from './PondingLayerPanel';
@@ -225,6 +225,7 @@ function Loaded({ data }: { data: ScenarioData }) {
       vertical_datum: manifest.vertical_datum,
       exported_at: new Date().toISOString(),
       mode: state.mode,
+      caso: state.mode === 'escala' && (state.source === 'perspectiva' || state.source === 'combinada') ? state.outlookMode : null,
       url_query: params,
       cota_hipotetica_msnm: state.mode === 'cota' ? hTarget : null,
       nivel_escala: estimate.ok && state.mode === 'escala' ? { ...estimate.level, source: state.source, date: state.date ?? today, label: estimate.label } : null,
@@ -250,13 +251,14 @@ function Loaded({ data }: { data: ScenarioData }) {
     },
     [patch],
   );
+  const pessLabel = state.outlookMode === 'pesimista' && (state.source === 'perspectiva' || state.source === 'combinada') ? scenarioShortLabel('pesimista') : null;
   const frameInfo = (d: string): FrameInfo => {
     const places = point ? [{ lat: point.lat, lon: point.lon, name: 'Punto elegido', tone: 'unknown' as const, symbol: '•', verdict: '' }] : [];
     if (state.mode === 'cota') {
       return { range: headerRange, date: d, levelText: null, tag: null, places, title: `Cota hipotética de ${f2(hTarget)} m s.n.m.`, subtitle: 'Simulación hipotética: no es una fecha ni un nivel medido.' };
     }
     const e = estimateAny({ source: state.source, date: d, today, windowDays: state.windowDays, manualLevel: state.manualLevel, presetId: state.presetId, outlook: data.outlook, outlookMode: state.outlookMode, observations: data.obs, history: data.history, presets: manifest.presets, trend: data.trend });
-    return { range: headerRange, date: d, levelText: e.ok ? levelSummary(e.level) : null, tag: e.ok ? estimateTag(e) : null, places };
+    return { range: headerRange, date: d, levelText: e.ok ? levelSummary(e.level) : null, tag: e.ok ? estimateTag(e) : null, scenarioLabel: pessLabel, places };
   };
   const shareLink = () => window.location.href;
   const shareMessage = () =>
@@ -265,6 +267,7 @@ function Loaded({ data }: { data: ScenarioData }) {
       who: '',
       head: state.mode === 'cota' ? `Simulación hipotética del agua del río Paraguay a ${f2(hTarget)} m s.n.m.` : 'Simulación de hasta dónde podría llegar el agua del río Paraguay',
       when: state.mode === 'cota' ? 'sin fecha' : headerRange.from === headerRange.to ? `el ${fullDate(headerRange.from)}` : `del ${fullDate(headerRange.from)} al ${fullDate(headerRange.to)}`,
+      scenario: state.mode === 'cota' ? null : pessLabel,
       url: shareLink(),
     });
   const marker = state.mode === 'cota' ? { low: liveCentral, high: liveCentral } : { low: liveCentral, high: liveWorst };
