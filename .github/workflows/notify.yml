@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: notify
@@ -16,8 +16,9 @@ concurrency:
 
 jobs:
   notify:
-    # Un aviso por día: solo tras la ingesta programada (las corridas manuales de ingest no avisan) o a mano.
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule')
+    # Un aviso por lectura DMH (estado en data/published/v1/notify/state.json): espera la lectura de hoy;
+    # la corrida de las 22 UTC avisa con la última disponible si hoy no llegó ninguna.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -34,4 +35,15 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         working-directory: pipelines
-        run: python -m pronostica_pipelines.notify
+        run: |
+          if [ "$(date -u +%H)" -ge 22 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then STALE=--allow-stale; else STALE=; fi
+          python -m pronostica_pipelines.notify --once-per-date $STALE
+      - name: Guardar estado del aviso
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/published/v1/notify/state.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "data: estado del aviso de Telegram"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*5)); done
+          exit 1
