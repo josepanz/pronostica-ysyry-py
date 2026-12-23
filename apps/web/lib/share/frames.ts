@@ -41,5 +41,5 @@ export function outputSize(srcW: number, srcH: number, maxWidth: number): { w: n
 
 /** Cuánto se queda cada cuadro del video (ms): más despacio cuando hay pocos cuadros; el último se queda más. */
 export function holdMs(frames: number): { each: number; last: number } {
-  return { each: frames <= 8 ? 900 : frames <= 20 ? 600 : 450, last: 1500 };
+  return { each: frames <= 8 ? 900 : frames <= 20 ? 600 : 450, last: 4000 };
 }

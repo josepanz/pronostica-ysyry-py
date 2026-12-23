@@ -171,8 +171,12 @@ export async function exportVideo(host: ExportHost, opt: ExportOptions = {}): Pr
         await c.render(await step(i));
         push();
         opt.onProgress?.(i + 1, dates.length);
-        await sleep(i === dates.length - 1 ? hold.last : hold.each, opt.signal);
-        push();
+        // Cuadros continuos durante la pausa: sin ellos algunos reproductores cortan el video al llegar al último cuadro.
+        const until = Date.now() + (i === dates.length - 1 ? hold.last : hold.each);
+        while (Date.now() < until) {
+          await sleep(Math.min(100, Math.max(0, until - Date.now())), opt.signal);
+          push();
+        }
       }
     } finally {
       if (rec.state !== 'inactive') rec.stop();

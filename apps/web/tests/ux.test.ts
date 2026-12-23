@@ -109,6 +109,8 @@ describe('plan de cuadros de la exportación', () => {
   it('cada cuadro dura más cuando hay pocos', () => {
     expect(holdMs(4).each).toBeGreaterThan(holdMs(30).each);
     expect(holdMs(4).last).toBeGreaterThan(holdMs(4).each);
+    // El último cuadro se queda unos segundos: el video/GIF no se corta de golpe al llegar al final.
+    expect(holdMs(4).last).toBeGreaterThanOrEqual(3000);
   });
 });
 
