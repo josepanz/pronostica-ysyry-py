@@ -28,6 +28,7 @@ OPTICAL_DATES = ["2026-12-13", "2026-12-18"]
 CAL_MIN_LEVEL_M = (
     5.0  # solo pasadas con el río fuera de su cauce (nivel en Asunción ≥ 5 m): ahí la inundación es fluvial
 )
+AMBER_U_M = 2.5  # incertidumbre vertical solo del ámbar (ver flood-simulation.md §S24)
 BURN_GRID = [0.0, 1.0, 2.0, 3.0]
 BURN_F2_TOLERANCE = 0.005  # pérdida máxima de F2 medio aceptada a cambio de mayor acierto cerca de arroyos
 OBSTRUCTION_M = (
@@ -374,8 +375,9 @@ def build(paths: Paths, refresh_optical: bool = False, refresh_roads: bool = Fal
     gauge["distance_assumption"] = (
         "Cota del agua por latitud según el perfil entre estaciones de la DMH (scenarios/water-profile.json)."
     )
-    # incertidumbre vertical que se suma SOLO al «peor caso»: de lo calibrado hasta el desvío menos negativo visto, más 0,5 m
-    gauge["vertical_uncertainty_m"] = round(max(1.0, (robust["max_m"] - bias) + 0.5), 2)
+    # Incertidumbre vertical del «peor caso» (ámbar): se conserva la de siempre (±2,5 m = datum ±1 m y DEM ±2 m en cuadratura, gauge_datum.yml).
+    # El ámbar = nivel alto SIN el desvío negativo + U; la calibración solo baja el azul. El dueño validó el alcance del ámbar anterior.
+    gauge["vertical_uncertainty_m"] = AMBER_U_M
     manifest = {
         "dataset": "scenario-connect-level",
         "version": "2",

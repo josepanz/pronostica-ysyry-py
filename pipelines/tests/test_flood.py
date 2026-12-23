@@ -310,3 +310,10 @@ def test_calles_en_hondonadas_se_publican_aunque_el_rio_nunca_las_moje():
     out = roads.build_roads(raw, connect, bbox, NODATA_LEVEL, pluvial_keep=hollow)
     assert [w["id"] for w in out["ways"]] == [9]
     assert out["dropped_never_flooded"] == 1
+
+
+def test_incertidumbre_del_peor_caso_se_conserva_en_2_5_m():
+    """El ámbar no se achica con la calibración: U = 2,5 m (la de siempre), validada por el dueño."""
+    m = json.loads((PUB / "scenarios" / "manifest.json").read_text("utf-8"))
+    assert m["gauge"]["vertical_uncertainty_m"] == 2.5
+    assert m["calibration"]["bias_m"] < 0  # el desvío solo baja el azul

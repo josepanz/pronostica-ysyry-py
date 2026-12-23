@@ -184,7 +184,7 @@
     "dem_datum": "EGM2008",
     "datum_uncertainty_m": 1.0,
     "dem_uncertainty_m": 2.0,
-    "vertical_uncertainty_m": 1.0,
+    "vertical_uncertainty_m": 2.5,
     "slope_cm_per_km": {
       "min": 0.0,
       "max": 0.0
@@ -298,5 +298,5 @@
     "OSM puede estar incompleto o desalineado: una semilla o un cauce desplazado cambia el resultado.",
     "Ver docs/methodology/flood-simulation.md (S24) para supuestos, calibración y límites."
   ],
-  "generated_at": "2026-12-23T15:24:23Z"
+  "generated_at": "2026-12-23T16:07:02Z"
 }

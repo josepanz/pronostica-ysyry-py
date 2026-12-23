@@ -280,8 +280,8 @@ maximiza **F2** (acierto ×2): el radar y el óptico no ven agua bajo edificios,
 - **Seguridad primero: la calibración solo baja el AZUL («más probable»), nunca el ÁMBAR («podría llegar», peor caso razonable).** El radar y el óptico no ven agua bajo techos ni copas ni vegetación
   inundada, así que el desvío negativo está sesgado hacia dibujar menos agua; además el dueño reporta calles anegadas que el mapa no mostraba. Regla (`waterBand` en `lib/scenarios/model.ts`, un solo ayudante que alimenta
   el mapa, el texto de cada lugar y la regla 🟢🟡🔴):
-  `azul = superficie(nivel central) + desvío` · `ámbar = superficie(nivel alto) + máx(desvío, 0) + U` con `U = 1,0 m` (`gauge.vertical_uncertainty_m`), es decir, el nivel alto SIN calibrar + U
-  (= máx(azul calibrado + U, sin calibrar + U), porque el nivel alto ≥ central). 🟢 exige que el terreno quede más de 1 m sobre ESE ámbar. Con el río a 8,68 m el ámbar queda ≈ 2,7 m sobre el azul. Antes de S24 el ámbar sumaba ±2,5 m supuestos; ahora suma 1,0 m sobre el agua sin calibrar (≈ 0,9 m menos que antes en Asunción), pero ya no se achica con la calibración.
+  `azul = superficie(nivel central) + desvío` · `ámbar = superficie(nivel alto) + máx(desvío, 0) + U` con `U = 2,5 m` (`gauge.vertical_uncertainty_m`, la incertidumbre de siempre: datum ±1 m y DEM ±2 m en cuadratura; el dueño validó el alcance del ámbar anterior), es decir, el nivel alto SIN calibrar + U
+  (= máx(azul calibrado + U, sin calibrar + U), porque el nivel alto ≥ central). 🟢 exige que el terreno quede más de 1 m sobre ESE ámbar. Con el río a 8,68 m el ámbar queda ≈ 4,2 m sobre el azul. Es la misma U que antes de S24; como la calibración ya no lo baja, el ámbar queda igual o algo más alto que el de S11–S23 (el perfil del río sube un poco el agua al norte de Asunción). Solo el azul se calibra.
 - **Limitación central:** 10 observaciones de 5 años; 5 de diciembre de 2026. No es una validación independiente (el desvío se ajusta con las mismas pasadas; la columna «después» deja una afuera para estimar el error).
 
 ### 3. Superficie del agua a lo largo del río (varias estaciones)
@@ -341,12 +341,12 @@ Mantiene azul = nivel más probable y ámbar = podría llegar. Apagada por defec
 
 ### Efecto en puntos genéricos (río a 8,68 m, 22-12-2026; antes → ahora; terreno = nivel de conexión)
 
-| Punto | Antes (azul / ámbar) | Ahora (azul / ámbar) | Semáforo |
+| Punto | Antes (azul / ámbar) | Ahora (azul / ámbar, U = 2,5 m) | Semáforo |
 |---|---|---|---|
-| Centro de Limpio (terreno 75 m) | 62,9 / 65,6 | 62,0 / 64,7 | 🟢 → 🟢 |
-| 4 km al oeste (terreno 65,9 m) | 62,9 / 65,6 | 62,0 / 64,7 | 🟡 → 🟢 (queda a 0,2 m de pasar a 🟡) |
-| Limpio sur (terreno 77 m) | 62,9 / 65,5 | 61,7 / 64,3 | 🟢 → 🟢 |
-| Mariano Roque Alonso (terreno 55 m) | 63,0 / 65,7 | 62,0 / 64,7 | 🔴 → 🔴 |
+| Centro de Limpio (terreno 75,2 m) | 62,9 / 65,6 | 62,0 / 66,2 | 🟢 → 🟢 |
+| 4 km al oeste (terreno 65,9 m) | 62,9 / 65,6 | 62,0 / 66,2 | 🟡 → 🟡 (queda bajo el ámbar: «podría llegar») |
+| Limpio sur (terreno 77,3 m) | 62,9 / 65,5 | 61,7 / 65,8 | 🟢 → 🟢 |
+| Mariano Roque Alonso (terreno 55 m) | 63,0 / 65,7 | 62,0 / 66,2 | 🔴 → 🔴 |
 
 Lo que aparece en Limpio no es el río: son las calles en hondonada (5b).
 
