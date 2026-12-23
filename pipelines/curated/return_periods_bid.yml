@@ -1,0 +1,38 @@
+# Niveles del río Paraguay en Asunción por período de retorno, tal como los publica el BID.
+# Leído por una persona del PDF el 2026-12-23 (texto del PDF con pdftotext + lectura de la página).
+# Nota Técnica IDB-TN-02494, «Riesgo de inundación en Bañados de Asunción: efectos del cambio climático», abril 2023.
+# Tabla 4 «Función de distribución de extremos de niveles», página impresa 74 (página 77 del PDF), sección 4.6 «Análisis extremal».
+# La tabla da el nivel en m s.n.m. con el cero de la regla limnimétrica en 54,04 m s.n.m. (sección 4.5, página 71 impresa);
+# la columna `level_m` publicada se obtiene restando 54,04 (misma cota de cero que usa gauge_datum.yml).
+source:
+  title: "Riesgo de inundación en Bañados de Asunción: efectos del cambio climático"
+  organization: "Banco Interamericano de Desarrollo (BID), División de Vivienda y Desarrollo Urbano"
+  code: "IDB-TN-02494"
+  published: "2023-04"
+  authors: "Nogues, Álvarez Díaz, García Alonso, Casseb, Almeida, Zuloaga y otros"
+  url: "https://publications.iadb.org/publications/spanish/document/Riesgo-de-inundacion-en-banados-de-Asuncion-efectos-del-cambio-climatico.pdf"
+  landing_url: "https://publications.iadb.org/es/metadata/33690/riesgo-de-inundacion-en-banados-de-asuncion-efectos-del-cambio-climatico"
+  table: "Tabla 4 (sección 4.6 Análisis extremal)"
+  page_printed: 74
+  page_pdf: 77
+  accessed_on: "2026-12-23"
+  accessed_note: "El sitio del BID bloquea descargas automatizadas (Cloudflare); el PDF se leyó desde una copia de archivo web.archive.org del mismo URL."
+method: "Distribución generalizada de valores extremos (GEV, `genextreme`) ajustada a los máximos anuales de la serie de niveles del puerto de Asunción; elegida por menor error cuadrático medio entre las CDF empírica y teórica (BID, sección 4.6; detalle en su Anejo IV, que no está en el PDF consultado)."
+series:
+  first_date: "1904-01-01"
+  last_date: "2019-12-31"
+  years: 117
+  note: "El BID trunca la serie al 01/01/2020 (117 años). Observa un cambio de tendencia hacia 1975 y avisa que puede subestimar los extremos (sección 4.5)."
+zero_msnm: 54.04
+levels:
+  - {return_period_years: 2, level_msnm: 59.18}
+  - {return_period_years: 5, level_msnm: 60.51}
+  - {return_period_years: 10, level_msnm: 61.21}
+  - {return_period_years: 25, level_msnm: 61.93}
+  - {return_period_years: 50, level_msnm: 62.37}
+  - {return_period_years: 100, level_msnm: 62.74}
+  - {return_period_years: 500, level_msnm: 63.39}
+notes:
+  - "Los períodos de retorno son 2, 5, 10, 25, 50, 100 y 500 años; el PDF tiene la tabla con el texto desordenado por el maquetado, se verificó que las 7 cotas están en ese orden y son crecientes."
+  - "El BID no publica intervalos de confianza para esta tabla en el PDF consultado."
+  - "La escala del BID es la de la regla del puerto de Asunción (cero a 54,04 m s.n.m.), la misma que muestra la DMH: m s.n.m. menos 54,04 = lectura de escala."

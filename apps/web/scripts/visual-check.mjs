@@ -1042,6 +1042,91 @@ async function e2eEmasStale(width) {
 for (const w of [390, 1440]) await e2eEmas(w);
 await e2eEmas(390, 'dark');
 await e2eEmasStale(390);
+
+// S25 — contexto ciudadano: estado del río en la portada, barra de períodos de retorno, familias, ciudades, emergencia y comparar años.
+async function e2eContexto(width, scheme = 'light') {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, colorScheme: scheme, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `contexto @${width}${scheme === 'dark' ? ' dark' : ''}`);
+  const fail = (m) => failures.push(`CONTEXTO @${width}${scheme === 'dark' ? ' dark' : ''}: ${m}`);
+  await mockRain(page);
+  await page.goto(`${origin}${BASE}/`, { waitUntil: 'networkidle' });
+  const tag = `${scheme === 'dark' ? 'dark-' : ''}${width}`;
+  // Hero: nivel grande con fecha, estado del río y atajos
+  const hero = ((await page.locator('.hero').first().textContent()) ?? '').replace(/\s+/g, ' ');
+  if (!/Río Paraguay · Asunción/.test(hero) || !/Lectura del \d{2}-\d{2}-\d{4}/.test(hero)) fail('el hero no muestra el nivel de Asunción con su fecha');
+  const estado = (await page.getByTestId('estado-rio').first().textContent().catch(() => '')) ?? '';
+  if (!/(Nivel habitual|Crecida)/.test(estado) || !/BID/.test(estado)) fail(`estado del río ausente o sin fuente: «${estado}»`);
+  if (!/máximo histórico/.test((await page.getByTestId('vs-maximo').textContent().catch(() => '')) ?? '')) fail('el hero no compara con el máximo histórico');
+  if ((await page.locator('.hero a.btn', { hasText: '¿Me llega el agua?' }).count()) < 1 || (await page.locator('.hero a.btn', { hasText: 'ubicación' }).count()) < 1) fail('faltan los atajos a «¿Me llega el agua?» y al mapa en el hero');
+  // Barra de períodos de retorno
+  const gauge = page.getByTestId('barra-periodos');
+  if (!(await gauge.isVisible())) fail('no se ve la barra de períodos de retorno');
+  const label = (await gauge.getAttribute('aria-label')) ?? '';
+  if (!/1 en 100 años a 8,70 m/.test(label) || !/Nivel de hoy/.test(label)) fail(`aria-label de la barra incompleto: ${label.slice(0, 120)}`);
+  const box = await page.evaluate(() => {
+    const g = document.querySelector('[data-testid=barra-periodos]').getBoundingClientRect();
+    const l = document.querySelector('.rp-today-label').getBoundingClientRect();
+    return { gl: g.left, gr: g.right, ll: l.left, lr: l.right, iw: window.innerWidth };
+  });
+  if (box.ll < 0 || box.lr > box.iw) fail(`la etiqueta «Hoy» se sale de la pantalla (${Math.round(box.ll)}–${Math.round(box.lr)} de ${box.iw})`);
+  const tickBoxes = await page.evaluate(() => [...document.querySelectorAll('.rp-ticks-bid .rp-tick-t, .rp-ticks-own .rp-tick-t')].map((e) => { const r = e.getBoundingClientRect(); return { t: e.textContent, l: r.left, r: r.right, row: e.closest('.rp-ticks').className }; }));
+  for (const row of ['rp-ticks-bid', 'rp-ticks-own']) {
+    const xs = tickBoxes.filter((b) => b.row.includes(row)).sort((a, b) => a.l - b.l);
+    for (let i = 1; i < xs.length; i++) if (xs[i].l < xs[i - 1].r - 1) fail(`etiquetas de la barra superpuestas (${row}): ${xs[i - 1].t} y ${xs[i].t}`);
+  }
+  await page.locator('#periodos-de-retorno details summary').click();
+  const trs = await page.locator('#periodos-de-retorno details table').first().locator('tbody tr').count();
+  if (trs !== 7) fail(`la tabla BID vs. propio tiene ${trs} filas (esperaba 7)`);
+  const rpText = ((await page.locator('#periodos-de-retorno').textContent()) ?? '').replace(/\s+/g, ' ');
+  if (!/IDB-TN-02494/.test(rpText) || !/página 74/.test(rpText) || !/Tabla 4/.test(rpText)) fail('falta la cita del BID (código, tabla y página)');
+  if (!/1 % de probabilidad cada año/.test(rpText)) fail('falta la explicación «1 % de probabilidad cada año»');
+  // Familias
+  for (const id of ['familias-asuncion', 'familias-pais']) {
+    const t = ((await page.getByTestId(id).textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+    if (!/\d\.\d{3}/.test(t) || !/Fuente:/.test(t) || !/\d{2}-12-2026/.test(t)) fail(`tarjeta ${id} sin cifra, fecha o fuente: «${t.slice(0, 100)}»`);
+  }
+  if ((await page.locator('#familias-afectadas a[href^="https://"]').count()) < 2) fail('las cifras de familias no enlazan a su fuente');
+  // Otras ciudades
+  const cities = await page.locator('[data-testid=ciudades] li.city').count();
+  if (cities < 10) fail(`el panel de ciudades tiene ${cities} filas`);
+  const cText = ((await page.getByTestId('ciudades').textContent()) ?? '').replace(/\s+/g, ' ');
+  if (!/No compares los números entre ciudades/.test(cText) || !/cm en 7 días|sin lectura de hace 7 días/.test(cText)) fail('el panel de ciudades no avisa que las escalas no son comparables o no muestra el cambio a 7 días');
+  if ((await page.locator('[data-testid=ciudades] .city-highlight').count()) !== 1) fail('Asunción no está resaltada en el panel de ciudades');
+  // Emergencia
+  const em = ((await page.getByTestId('emergencia').textContent()) ?? '').replace(/\s+/g, ' ');
+  if (!/911/.test(em) || !/no es una alerta oficial/i.test(em) || (await page.locator('[data-testid=emergencia] a[href^="https://"]').count()) < 2) fail('el bloque de emergencia no cita sus fuentes oficiales ni el aviso de no oficialidad');
+  await page.screenshot({ path: join(shots, `contexto-inicio-${tag}.png`), fullPage: true });
+  await assertButtonContrast(page, `contexto / @${width}${scheme === 'dark' ? ' dark' : ''}`, { hover: width === 1440 });
+  const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+  if (sw > width) fail(`desborde horizontal en la portada: ${sw} > ${width}`);
+  // Ficha de Asunción: períodos de retorno y comparar años
+  await page.goto(`${origin}${BASE}/estaciones/dmh-2000086218/`, { waitUntil: 'networkidle' });
+  if (!(await page.getByTestId('barra-periodos').isVisible())) fail('la ficha de Asunción no muestra la barra de períodos de retorno');
+  await page.getByRole('button', { name: /Cargar comparador/ }).click();
+  await page.getByTestId('grafico-comparar').waitFor({ timeout: 20000 }).catch(() => fail('el comparador no mostró el gráfico'));
+  await page.waitForTimeout(800);
+  if ((await page.locator('[data-testid=grafico-comparar] canvas').count()) < 1) fail('el gráfico del comparador no dibujó el canvas');
+  const rowsBefore = await page.locator('[data-testid=comparar-anios] tbody tr').count();
+  if (rowsBefore < 2) fail(`la tabla de picos tiene ${rowsBefore} filas (esperaba al menos 2 años por defecto)`);
+  await page.locator('#comparar-anio').selectOption('1998');
+  const rowsAfter = await page.locator('[data-testid=comparar-anios] tbody tr').count();
+  if (rowsAfter !== rowsBefore + 1) fail(`al agregar 1998 la tabla pasó de ${rowsBefore} a ${rowsAfter} filas`);
+  const peakText = ((await page.getByTestId('comparar-anios').textContent()) ?? '').replace(/\s+/g, ' ');
+  if (!/reconstruido/.test(peakText) || !/observado \(DMH\)/.test(peakText)) fail('la tabla de picos no distingue observado de reconstruido');
+  await page.getByRole('button', { name: /crecidas más altas/ }).click();
+  if ((await page.locator('[data-testid=comparar-anios] tbody tr').count()) !== 5) fail('«las 5 crecidas más altas» no dejó 5 años');
+  await page.getByTestId('comparar-anios').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: join(shots, `contexto-comparar-${tag}.png`), fullPage: false });
+  const sw2 = await page.evaluate(() => document.documentElement.scrollWidth);
+  if (sw2 > width) fail(`desborde horizontal en la ficha de Asunción: ${sw2} > ${width}`);
+  for (const e of errors) consoleNotes.push(`contexto @${width}: ${e}`);
+  await ctx.close();
+}
+for (const w of [360, 390, 768, 1440]) await e2eContexto(w);
+await e2eContexto(390, 'dark');
+await e2eContexto(1440, 'dark');
 await browser.close();
 server.close();
 if (answersLog.length) console.log('\nRespuestas del flujo e2e (centro de Asunción, coordenadas genéricas):\n  ' + answersLog.join('\n  '));
