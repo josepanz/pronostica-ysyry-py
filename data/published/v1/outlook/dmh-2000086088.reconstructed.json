@@ -2,7 +2,7 @@
   "station_id": "dmh-2000086088",
   "kind": "reconstruido",
   "unit": "m",
-  "generated_at": "2026-12-24T11:40:48Z",
+  "generated_at": "2026-12-24T15:44:26Z",
   "qualities": {
     "d": "DMH observado (serie publicada `series/dmh-2000086088.json`; tiene prioridad)",
     "p": "Proxy: regresión lineal sobre la serie larga elegida (ver `method.proxy_station`, `lag_days`); incertidumbre en `sigma_m`",
@@ -23,13 +23,13 @@
   },
   "period": {
     "start": "1939-01-01",
-    "end": "2026-12-23"
+    "end": "2026-12-24"
   },
   "coverage": {
-    "days_with_value": 31651,
-    "days_in_period": 32134,
+    "days_with_value": 31652,
+    "days_in_period": 32135,
     "by_quality": {
-      "d": 1838,
+      "d": 1839,
       "p": 29813,
       "i": 0
     }
@@ -80,33 +80,33 @@
         "proxy": "asuncion",
         "label": "Reconstrucción de Asunción (1910+)",
         "lag_days": 4,
-        "pearson_r": 0.8403,
-        "slope": 0.6485,
-        "intercept_m": 1.725,
-        "sigma_cv_m": 0.727,
-        "overlap_days": 1834,
+        "pearson_r": 0.8423,
+        "slope": 0.6491,
+        "intercept_m": 1.724,
+        "sigma_cv_m": 0.725,
+        "overlap_days": 1835,
         "history_from": "1910-01-02"
       },
       {
         "proxy": "ina-55",
         "label": "INA Puerto Pilcomayo (1910+)",
         "lag_days": 4,
-        "pearson_r": 0.8381,
-        "slope": 0.6469,
-        "intercept_m": 1.341,
-        "sigma_cv_m": 0.752,
-        "overlap_days": 1690,
+        "pearson_r": 0.8401,
+        "slope": 0.6477,
+        "intercept_m": 1.34,
+        "sigma_cv_m": 0.75,
+        "overlap_days": 1691,
         "history_from": "1910-01-02"
       },
       {
         "proxy": "ina-57",
         "label": "INA Formosa (2006+)",
         "lag_days": 7,
-        "pearson_r": 0.7249,
-        "slope": 0.4769,
-        "intercept_m": 1.29,
-        "sigma_cv_m": 0.862,
-        "overlap_days": 1817,
+        "pearson_r": 0.7276,
+        "slope": 0.4788,
+        "intercept_m": 1.286,
+        "sigma_cv_m": 0.861,
+        "overlap_days": 1818,
         "history_from": "2006-01-01"
       }
     ],
@@ -2564,7 +2564,8 @@
     ["2026-12-20",7.81,"d",null],
     ["2026-12-21",7.84,"d",null],
     ["2026-12-22",7.84,"d",null],
-    ["2026-12-23",7.84,"d",null]
+    ["2026-12-23",7.84,"d",null],
+    ["2026-12-24",7.82,"d",null]
   ],
   "limitations": ["RECONSTRUCCIÓN, no observación: antes de 2021 los valores `p` de Vallemí salen de una regresión lineal sobre ANA Porto Murtinho (1939+) (rezago +0 días, r = 0.977); no son lecturas de la DMH.","Los coeficientes se ajustan con solo ≈ 5 años de lecturas DMH (2021+). Antes de 2021 se suma una incertidumbre de cambio de época de ±0.20 m (la que se midió en Asunción); no hay extremos anuales independientes para verificarla.","La regresión es lineal: fuera del rango visto en 2021–2026 (crecidas como 1983, 1992, 1998, 2014 o estiajes extremos) extrapola y puede errar más que su σ.","Este archivo publica solo las filas desde 2020-01-01 (para no inflar el sitio); `period` y `coverage` describen la serie completa usada en el backtest, que se reproduce con los proxies publicados y los coeficientes de `method`."],
   "attribution": "DMH Paraguay (series publicadas por este proyecto); proxies: INA Argentina (Puerto Pilcomayo, Formosa), ANA Brasil (Ladário, Porto Murtinho) y la reconstrucción de Asunción de este proyecto."
