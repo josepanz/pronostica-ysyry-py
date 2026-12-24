@@ -3,7 +3,7 @@
 > **Experimental, no oficial, solo de referencia, puede fallar.** El modelo se reentrena cada día con los datos nuevos y va mejorando.
 > Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las autoridades.
 
-Responde: «¿hasta dónde puede llegar o bajar el río en Asunción en los próximos meses?». Horizonte **mínimo** prometido: 31-03-2027;
+Responde: «¿hasta dónde puede llegar o bajar el río en Asunción en los próximos meses?». Horizonte objetivo: 31-03-2027 (sujeto a la regla de publicación: ver «la banda tiene que haber sido confiable»);
 horizonte **publicado**: hasta 200 días (≈ julio 2027, el alcance del ensamble GloFAS), configurable con `OUTLOOK_MIN_END` y
 `OUTLOOK_MAX_DAYS`. A mayor plazo, mayor incertidumbre (ver «Resultados»). **No hay habilidad de pronóstico de lluvia a 3 meses.**
 
@@ -85,6 +85,38 @@ Mediana y banda 10–90 % publicadas (ver `outlook/dmh-2000086218.json`): **31-0
 - Diferencias de datum entre estaciones (Ladário y Porto Murtinho usan su cero ANA; solo entran como rasgos).
 - La banda no es una probabilidad garantizada; cobertura reportada arriba.
 - (S27) Las otras estaciones del río Paraguay tienen su perspectiva con reconstrucción por regresión (ver la sección S27 al final); sus historias son menos firmes que la de Asunción.
+
+## Regla de publicación: hasta dónde y con qué confianza (todas las estaciones, desde 2026-12-24)
+
+Un rango 10–90 % que en la práctica acierta 45 % o 60 % de las veces engaña si no se avisa. Reglas:
+
+1. El margen de calibración (CQR) sale **solo de orígenes 2010–2017** (si no alcanzan, 1990–2017). `confirmacion` (2018+) nunca calibra, y la banda publicada usa ese mismo margen: es la banda que se evaluó.
+2. Para cada plazo se mide la cobertura p10–p90 del modelo que **realmente se usa hoy** en `confirmacion` (nov–ene).
+3. **Retenida** (con el motivo en lenguaje simple) si el primer plazo (7 días) cubre menos del 70 %, o si ningún plazo es a la vez confiable (≥ 70 %) y mejor que la línea base.
+4. Si no, se publica **hasta el último plazo que cumple ambas cosas** (cobertura ≥ 70 % y le gana a la referencia), sin pasar el máximo (200 días; 45 en el Paraná).
+5. Los tramos intermedios con cobertura < 70 % se publican **marcados** (`low_confidence_ranges`: `from`, `to`, `coverage`, `low_confidence: true`). Un día entre dos plazos de la grilla se marca si cualquiera de los dos falla. La web muestra: «Menos confiable: en las pruebas con años pasados, el rango acertó X de cada 10 veces (debería ser 8)», con X redondeado hacia abajo, en /me-llega-el-agua (respuesta y cabecera del mapa; la tira de días llega a 14 días, antes de que empiece la perspectiva), /escenarios, /pronostico, la ficha de estación y la imagen/GIF/video exportados.
+
+Decisión del dueño (2026-12-24): Asunción se publica hasta 110 días con el aviso, en vez de cortarse en el primer plazo que falla. `minimum_end` en el artefacto es `min(31-03-2027, target_end)`. Las secciones de resultados anteriores (S16, S27) describen la evaluación de su fecha; el estado vigente es este (corrida con origen 2026-12-23):
+
+| Estación | Publicado | Tramos «menos confiables» (cobertura peor del tramo) |
+|---|---|---|
+| Asunción | hasta 110 d (2027-04-12) | 22-02 a 22-03 (64.5 %) |
+| Bahía Negra | retenida: Hoy faltan datos que necesita el método elegido, y el método de reemplazo no fue confiable en las pruebas con años recientes. | — |
+| Fuerte Olimpo | hasta 60 d (2027-02-21) | — |
+| Vallemí | hasta 14 d (2027-01-06) | — |
+| Concepción | hasta 100 d (2027-04-02) | — |
+| Rosario | hasta 100 d (2027-04-02) | — |
+| Villeta | hasta 110 d (2027-04-12) | 22-02 a 22-03 (65.2 %) |
+| Alberdi | hasta 130 d (2027-05-02) | 07-01 a 21-01 (69.7 %); 23-01 a 22-03 (64.6 %) |
+| Pilar | retenida: Hoy faltan datos que necesita el método elegido, y el método de reemplazo no fue confiable en las pruebas con años recientes. | — |
+| Ciudad del Este (Paraná) | retenida: El rango de incertidumbre no fue confiable en las pruebas con años recientes: a 7 días ya incluyó lo que pasó menos del 70 % de las veces. | — |
+| Ayolas (Paraná) | retenida: En las pruebas con años pasados ningún modelo le gana a la referencia simple (climatología o persistencia) en los plazos con un rango confiable. | — |
+| Itá Corá (Paraná) | retenida: En las pruebas con años pasados ningún modelo le gana a la referencia simple (climatología o persistencia) en los plazos con un rango confiable. | — |
+| Itá Pirú (Paraná) | retenida: En las pruebas con años pasados ningún modelo le gana a la referencia simple (climatología o persistencia) en los plazos con un rango confiable. | — |
+| Encarnación (Paraná) | retenida: Está en el embalse de Yacyretá: el nivel lo fija la represa y casi no varía (cerca de 10 m), así que no hay nada que pronosticar. | — |
+| Salto del Guairá (Paraná) | retenida: Está en el embalse de Itaipú: el nivel lo fija la operación de la represa, no el río. | — |
+
+Notas: el corte del 70 % es estricto (un 69,7 % va marcado). Si hoy faltan datos que necesita el modelo elegido, se evalúa la línea base que lo reemplaza; si a 7 días esa no llega al 70 %, la estación queda retenida hasta que lleguen los datos (hoy Bahía Negra y Pilar). Como una línea base no «le gana a la referencia», los plazos atendidos por el reemplazo no extienden el horizonte: hoy varios modelos piden el nivel de hace 90 días y cae en un hueco de Ladário (ANA), lo que acorta Vallemí (14 días) y Fuerte Olimpo (60 días). El horizonte puede cambiar de un día a otro por esto. El perfil del agua usa el nivel de cada estación vecina sin aviso propio: el aviso de la respuesta ciudadana es el de Asunción.
 
 ## S20 — lluvia de la cuenca alta como rasgo candidato (evaluado, NO integrado)
 
@@ -190,3 +222,14 @@ Lectura honesta:
 - Ninguna estación se retuvo por reconstrucción pobre (todas r ≥ 0,93). Si mañana alguna lo hiciera, se publica `status: withheld` con el motivo.
 - Tamaño publicado: ≈ 4 MB en `outlook/`. La reconstrucción de Asunción se publica entera (es proxy candidato de otras); las de las demás estaciones solo **desde 2020-01-01** (≈ 90 KB cada una; `method.published_from`): `period` y `coverage` describen la serie completa usada en el backtest, que se reproduce con los proxies publicados y `method`.
 - Todas las verificaciones en vivo (`history.verification`) empiezan desde cero para estas 8 estaciones: se archivan desde la primera corrida (2026-12-23).
+
+## S29: río Paraná (experimental, no oficial)
+
+El Paraná está **regulado por las represas de Itaipú y Yacyretá**: su nivel aguas abajo depende de cuánta agua se turbina y se vierte, y eso no se conoce de antemano.
+
+- Proxies propios: escalas argentinas del INA (Puerto Iguazú, Posadas, Ituzaingó, Itá Ibaté, Itatí, Paso de la Patria, Corrientes) **desde 1995** (con las represas en operación; antes es otro régimen).
+- Sin GloFAS (el modelo global no representa la operación de las represas) y sin los rasgos de Ladário/Porto Murtinho.
+- Horizonte máximo 45 días; requiere r ≥ 0,90 y la regla de publicación de arriba.
+- Corre una vez al día (`forecast outlook --river parana --once-a-day`, ≈ 1 min).
+
+**Resultado al 2026-12-24: las 6 estaciones quedan retenidas** (tabla de arriba). Ciudad del Este, Encarnación y Salto del Guairá fallan la cobertura ya a 7 días; en Ayolas, Itá Corá e Itá Pirú ningún plazo es a la vez confiable y mejor que la persistencia. La web muestra el nivel de hoy, la tendencia, la escala argentina vecina y el motivo. Encarnación está en el embalse de Yacyretá (nivel casi constante, ≈ 10 m; la serie DMH además tiene 46 días que difieren más de 0,5 m de Posadas) y Salto del Guairá en el de Itaipú.

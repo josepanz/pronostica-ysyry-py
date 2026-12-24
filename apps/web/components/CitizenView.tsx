@@ -339,7 +339,7 @@ function Loaded({ data }: { data: ScenarioData }) {
     const a = activeAnswer?.a;
     const head = a && a.tone !== 'unknown' ? `${centralVerdict(a, river.ok && river.source === 'perspectiva', past)}. ${worstVerdict(a, past)}` : toneTitleFor(tone, false, past);
     const uncertain = zoneWarning(zonesShown(areas, null, active ? [active] : []));
-    return buildShareMessage({ emoji: EMOJI[tone], who: active ? `${active.saved ? active.name : 'Mi lugar'}: ` : '', head: uncertain ? `${head}. ${uncertain.replace(/\.$/, '')}` : head, when: past ? `el ${fullDate(date)}` : `para el ${dayMonth(date)}`, scenario: past ? null : scenarioShortLabel(scenario), url: shareUrl() });
+    return buildShareMessage({ emoji: EMOJI[tone], who: active ? `${active.saved ? active.name : 'Mi lugar'}: ` : '', head: uncertain ? `${head}. ${uncertain.replace(/\.$/, '')}` : head, when: past ? `el ${fullDate(date)}` : `para el ${dayMonth(date)}`, scenario: past ? null : [scenarioShortLabel(scenario), river.ok && river.lowConfidence ? river.lowConfidence.replace(/\.$/, '').toLowerCase() : null].filter(Boolean).join(', ') || null, url: shareUrl() });
   };
   /* ---- exportar imagen / video / GIF (S26): cada cuadro se arma con datos puros; la fecha la mueve el mismo estado que ▶ ---- */
   const dateRef = useRef(date);
@@ -361,6 +361,7 @@ function Loaded({ data }: { data: ScenarioData }) {
       warning: zoneWarning(zonesShown(areas, boundsOf(mapObj), entries)),
       levelText: r.ok ? levelSummary(r.level) : null,
       tag: riverSourceTag(r),
+      lowConfidence: r.ok ? (r.lowConfidence ?? null) : null,
       scenarioLabel: d < today ? null : scenarioShortLabel(scenario),
       places: entries.map((e) => {
         const loading = terrain[keyOf(e)] === undefined;
@@ -464,6 +465,7 @@ function Loaded({ data }: { data: ScenarioData }) {
               <>
                 <p className="river-main">{river.sentence ?? riverSentence(date, river.level, last, today)}</p>
                 {past && river.source === 'reconstruido' && <p className="msg msg-info" role="note" data-testid="aviso-reconstruido"><strong>Reconstruido, no medido.</strong> {river.assumption}</p>}
+                {river.lowConfidence && <p className="msg msg-warn" role="note" data-testid="menos-confiable"><strong>{river.lowConfidence}</strong></p>}
                 {river.source === 'perspectiva' && <p className="msg msg-warn" role="note"><strong>Perspectiva, muy incierta.</strong> {OUTLOOK_NOTICE}</p>}
                 <p className="muted">{past ? 'Fuente' : 'Dato'}: {river.sourceText}.</p>
                 {river.cautions.map((c) => <p key={c} className="msg msg-warn">{c}</p>)}
@@ -538,7 +540,7 @@ function Loaded({ data }: { data: ScenarioData }) {
       <section className="step" aria-labelledby="mapa-h" id="mapa-ciudadano">
         <h2 id="mapa-h"><span className="step-n" aria-hidden="true">4</span> {past ? `El mapa del ${fullDate(date)}` : `El mapa para el ${dayMonth(date)}`}</h2>
         {problem && <div className="msg msg-error" role="alert">{problem}</div>}
-        <SimulationHeader range={range} date={date} levelText={river.ok ? levelSummary(river.level) : null} tag={riverSourceTag(river)} />
+        <SimulationHeader range={range} date={date} levelText={river.ok ? levelSummary(river.level) : null} tag={riverSourceTag(river)} lowConfidence={river.ok ? river.lowConfidence : null} />
         <div className="map-wrap citizen-map" data-tour="mapa">
           <ScenarioMap
             field={field}

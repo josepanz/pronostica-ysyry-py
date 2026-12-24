@@ -19,7 +19,7 @@ import { STATION_RAIN_AREA } from '@/lib/rain';
 import { anuarioYears, countByQuality, formatYearRanges } from '@/lib/stations';
 import { Disclosure } from '@/components/Disclosure';
 import { OutlookSection } from '@/components/OutlookSection';
-import { OUTLOOK_STATIONS } from '@/lib/outlook/shared';
+import { OUTLOOK_STATIONS, PARANA_OUTLOOK_STATIONS } from '@/lib/outlook/shared';
 
 export const dynamicParams = false;
 
@@ -66,7 +66,7 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
   const glofasFit = glofasPointId ? await serverData.glofasFit(id) : null;
   const press = await serverData.press(id);
   const returnPeriods = await serverData.returnPeriods(id);
-  const hasOutlook = OUTLOOK_STATIONS.some((s) => s.id === id);
+  const hasOutlook = [...OUTLOOK_STATIONS, ...PARANA_OUTLOOK_STATIONS].some((s) => s.id === id);
   const [olRes, olHistRes, olReconRes] = hasOutlook ? await Promise.all([serverData.outlook(id), serverData.outlookHistory(id), serverData.reconstructed(id)]) : [null, null, null];
   const obs = series.status === 'ok' ? series.data.observations : [];
   const lastObs = obs[obs.length - 1];

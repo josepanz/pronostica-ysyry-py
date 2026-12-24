@@ -136,6 +136,8 @@ export type RiverForDate =
       daysAhead: number;
       /** Frase lista para mostrar (solo `perspectiva`). */
       sentence?: string;
+      /** Aviso «menos confiable» de la perspectiva para esta fecha (pantalla, cabecera y exportación). */
+      lowConfidence?: string;
       /** Escenario elegido, solo si no es el más probable (para rotular encabezados y exportaciones). */
       scenario?: Exclude<CitizenScenario, 'probable'>;
     }
@@ -193,6 +195,7 @@ function riverForDateRaw(i: RiverInput): RiverForDate {
       cautions,
       daysAhead,
       sentence: outlookSentence(i.date, l),
+      ...(l.lowConfidence ? { lowConfidence: l.lowConfidence } : {}),
     };
   }
   const last = i.observations[i.observations.length - 1];

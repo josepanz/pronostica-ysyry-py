@@ -379,8 +379,8 @@ Un lugar fuera de la caja del ráster ya no queda con «fuera del área». Se mu
 
 - **Siempre:** «El mapa de inundación por el río todavía no cubre esta zona (hoy solo Gran Asunción y Limpio)»; la lluvia pronosticada (Open-Meteo) y la observada por las estaciones automáticas DMH cercanas (`PlaceRain` + `EmasNearby`).
 - **Sobre el río Paraguay (≤ 120 km de una estación del río):** la estación DMH más cercana con su último nivel y, si hay perspectiva vigente, sus fechas clave (con el aviso de que es el nivel del río allí, no la altura del agua en el lugar).
-- **Paraná:** la estación más cercana es del Paraná → «todavía no tenemos datos del río ni mapa de inundación del Paraná»; el Paraná está regulado por represas y no se modela; la estación se muestra solo como referencia.
-- **Chaco:** lugar al oeste del río Paraguay (más de 0,12° de longitud al oeste de la línea interpolada entre las estaciones del río; aproximación) → se dice que no hay estaciones del río cerca ni datos de río modelados.
+- **Paraná (S29):** estación DMH más cercana con nivel y tendencia de ≈ 7 días, la escala argentina vecina (≤ 40 km) con sus niveles de alerta y evacuación oficiales (válidos solo en esa escala) y, si está publicada, la perspectiva corta; aviso de que el río está regulado por represas y que no hay mapa de inundación.
+- **Chaco:** lugar al oeste del río Paraguay (más de 0,12° de longitud al oeste de la línea interpolada entre las estaciones del río; aproximación) → si la estación del Pilcomayo (Pozo Hondo) está a ≤ 150 km, se muestra esa; si no, se dice que no hay estaciones de río cerca y se muestran como referencias lejanas la más cercana y la del Pilcomayo. Para Cerrito, Paso de Patria, Panchito López, San Cosme y Damián y Pozo Hondo, sin coordenadas publicadas por la DMH, se usa la ubicación aproximada de la localidad (OSM), rotulada como tal (`lib/places/rivers.ts`).
 - **Lejos (> 120 km de toda estación) u otro río:** se dice y se muestra solo la lluvia.
 
 No se inventa ningún veredicto 🟢🟡🔴 ni profundidad para esos lugares.

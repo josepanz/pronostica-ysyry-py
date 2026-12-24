@@ -1,0 +1,44 @@
+{
+  "station_id": "dmh-2000086261",
+  "generated_at": "2026-12-24T11:47:59Z",
+  "model_version": "0.1.0",
+  "minimum_end": "2027-03-31",
+  "long_range_from_days": 110,
+  "disclaimer": "Experimental, no oficial, solo de referencia, puede fallar. El modelo se reentrena cada día con los datos nuevos y va mejorando. Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las autoridades.",
+  "limitations": [
+    "El río Paraná está regulado por las represas de Itaipú y Yacyretá: su nivel depende de cuánta agua se turbina y se vierte, cosa que este modelo no conoce ni anticipa.",
+    "No sabe cuánto va a llover ni cuánta agua van a largar las represas: usa el nivel y la tendencia actuales del río y cómo evolucionaron años parecidos.",
+    "El historial (1995–2020) es una reconstrucción por regresión lineal sobre INA Itá Ibaté (1995+) (rezago +0 días, r = 0.9759) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre.",
+    "La historia usada es corta (desde 1995): crecidas o estiajes nunca vistos en ese período pueden quedar fuera de la banda.",
+    "No es profundidad de agua en ningún barrio ni una alerta oficial."
+  ],
+  "sources": [
+    "Serie reconstruida de Ayolas (DMH 2021+ y INA Itá Ibaté (1995+) por regresión)"
+  ],
+  "station_name": "Ayolas",
+  "reconstruction": {
+    "proxy_station": "ina-16",
+    "proxy_label": "INA Itá Ibaté (1995+)",
+    "lag_days": 0,
+    "pearson_r": 0.9759,
+    "sigma_new_m": 0.259,
+    "sigma_old_m": 0.328,
+    "history_from": "1995-01-01"
+  },
+  "unit": "m",
+  "training": {
+    "days_with_data": 11185,
+    "days_dmh_observed": 1434,
+    "period_start": "1995-01-01",
+    "period_end": "2026-12-23",
+    "runs_to_date": 2
+  },
+  "status": "withheld",
+  "withheld_reasons": [
+    "En las pruebas con años pasados ningún modelo le gana a la referencia simple (climatología o persistencia) en los plazos con un rango confiable."
+  ],
+  "origin": {
+    "date": "2026-12-23",
+    "level_m": 6.32
+  }
+}

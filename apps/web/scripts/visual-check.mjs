@@ -996,7 +996,7 @@ async function e2ePerspectiva(width) {
   const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   const fail = (m) => failures.push(`E2E perspectiva @${width}: ${m}`);
-  const d60 = new Date(Date.now() + 60 * 86400000).toISOString().slice(0, 10);
+  const d60 = new Date(Date.now() + 45 * 86400000).toISOString().slice(0, 10);
   await page.goto(`${origin}${BASE}/escenarios/?fuente=perspectiva&fecha=${d60}&caso=pesimista`, { waitUntil: 'networkidle' });
   try { await page.waitForSelector('.est-ok', { timeout: 20000 }); } catch { fail('/escenarios no calculó el nivel con la perspectiva'); }
   const est = (await page.locator('.est').first().textContent()) ?? '';
@@ -1011,6 +1011,44 @@ async function e2ePerspectiva(width) {
   await ctx.close();
 }
 await e2ePerspectiva(390);
+// S29: una fecha de Asunción dentro de un tramo «menos confiable» (según el artefacto publicado, ~75 días) muestra el aviso
+// en la respuesta, el mapa (cabecera, la misma que va en la exportación), /escenarios, /pronostico y la ficha.
+// La tira de días llega a 14 días y la perspectiva empieza después: ahí no hay tramos que marcar.
+async function e2eMenosConfiable(width) {
+  const o = JSON.parse(readFileSync(join(here, '..', '..', '..', 'data', 'published', 'v1', 'outlook', 'dmh-2000086218.json'), 'utf8'));
+  const r = o.low_confidence_ranges?.[0];
+  if (!r) {
+    console.log('  (aviso «menos confiable»: la perspectiva publicada de Asunción no tiene tramos marcados hoy; se omite)');
+    return;
+  }
+  const mid = new Date((Date.parse(`${r.from}T12:00:00Z`) + Date.parse(`${r.to}T12:00:00Z`)) / 2).toISOString().slice(0, 10);
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const fail = (m) => failures.push(`E2E menos confiable @${width}: ${m}`);
+  const AVISO = /Menos confiable: en las pruebas con años pasados, el rango acertó \d de cada 10 veces \(debería ser 8\)/;
+  const check = async (testid, donde) => {
+    const el = page.getByTestId(testid).first();
+    await el.waitFor({ timeout: 25000 }).catch(() => fail(`${donde}: no aparece el aviso`));
+    if (!AVISO.test((await el.textContent().catch(() => '')) ?? '')) fail(`${donde}: el aviso no dice cuántas veces acertó`);
+  };
+  await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}&fecha=${mid}&guia=0`, { waitUntil: 'networkidle' });
+  await waitCitizenReady(page, fail);
+  await page.locator('#rango-hasta').fill(mid);
+  await check('menos-confiable', `respuesta (${mid})`);
+  await check('cabecera-menos-confiable', 'cabecera del mapa');
+  await page.screenshot({ path: join(shots, `s29-menos-confiable-${width}.png`), fullPage: true });
+  const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+  if (sw > width) fail(`desborde horizontal: ${sw} > ${width}`);
+  await page.goto(`${origin}${BASE}/escenarios/?fuente=combinada&fecha=${mid}&guia=0`, { waitUntil: 'networkidle' });
+  await check('cabecera-menos-confiable', '/escenarios');
+  await page.goto(`${origin}${BASE}/pronostico/`, { waitUntil: 'networkidle' });
+  await check('tramos-menos-confiables', '/pronostico');
+  await page.goto(`${origin}${BASE}/estaciones/dmh-2000086218/`, { waitUntil: 'networkidle' });
+  await check('tramos-menos-confiables', 'ficha de Asunción');
+  await ctx.close();
+}
+for (const w of [390, 1440]) await e2eMenosConfiable(w);
+
 await e2ePerspectiva(1440);
 // S23 — lluvia observada (estaciones automáticas DMH, feed SINTÉTICO): capa en /mapa, tarjeta del punto, línea ciudadana y /pronostico
 async function e2eEmas(width, scheme = 'light') {
@@ -1614,11 +1652,18 @@ async function e2eS27(width) {
   for (const name of ['Pilar', 'Concepción', 'Bahía Negra']) {
     await sel.selectOption({ label: name });
     await page.waitForFunction((n) => (document.querySelector('#perspectiva')?.textContent ?? '').includes(n), name, { timeout: 15000 }).catch(() => fail(`al elegir ${name} el título de la perspectiva no cambió`));
-    try { await page.waitForSelector('[data-testid=perspectiva-selector] .chart canvas, [data-testid=perspectiva-selector] canvas', { timeout: 20000 }); } catch { fail(`${name}: sin gráfico de perspectiva`); }
+    await page.waitForTimeout(400);
     const txt = ((await page.getByTestId('perspectiva-selector').textContent()) ?? '').replace(/\s+/g, ' ');
     if (!/no oficial/i.test(txt) || !/puede fallar/i.test(txt)) fail(`${name}: sin el aviso «no oficial / puede fallar»`);
-    if (!/Lo más probable/.test(txt)) fail(`${name}: sin fechas clave de la perspectiva`);
-    if (!/reconstru/i.test(txt)) fail(`${name}: no aclara que la historia es reconstruida`);
+    if (/Perspectiva retenida hoy/.test(txt)) {
+      // retenida: tiene que decir por qué en palabras simples y no mostrar cifras de fechas clave
+      if (!/no fue confiable|referencia simple|demasiado pobre/.test(txt)) fail(`${name}: retenida sin motivo claro`);
+      if (/Lo más probable:/.test(txt)) fail(`${name}: retenida pero muestra cifras`);
+    } else {
+      try { await page.waitForSelector('[data-testid=perspectiva-selector] canvas', { timeout: 20000 }); } catch { fail(`${name}: sin gráfico de perspectiva`); }
+      if (!/Lo más probable/.test(txt)) fail(`${name}: sin fechas clave de la perspectiva`);
+      if (!/reconstru/i.test(txt)) fail(`${name}: no aclara que la historia es reconstruida`);
+    }
   }
   await page.screenshot({ path: join(shots, `s27-pronostico-selector-${width}.png`) });
   const swP = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -1653,7 +1698,14 @@ async function e2eS27(width) {
     if (!c.name.test(((await out.locator('h3').first().textContent().catch(() => '')) ?? ''))) fail(`«${c.q}»: el título no lleva el nombre del lugar elegido`);
     if (!/Estación más cercana/.test(t) || !/Último nivel|Sin lectura/.test(t)) fail(`«${c.q}»: sin estación más cercana ni su nivel: ${t.slice(0, 200)}`);
     if (!c.river.test(t)) fail(`«${c.q}»: el texto no menciona el río esperado ${c.river}: ${t.slice(0, 200)}`);
-    if (c.q.startsWith('encarn') && !/todavía no tenemos datos del río/.test(t)) fail('Encarnación (Paraná): no dice que no hay datos de río');
+    if (c.q.startsWith('encarn')) {
+      // S29: el Paraná muestra su estación, la escala de Posadas con niveles oficiales y el aviso de represas
+      await out.getByTestId('escala-vecina').waitFor({ timeout: 15000 }).catch(() => fail('Encarnación: sin la escala argentina vecina'));
+      const tp = ((await out.textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+      if (!/Estación más cercana: Encarnación \(río Paraná/.test(tp)) fail(`Encarnación: no muestra la estación del Paraná: ${tp.slice(0, 220)}`);
+      if (!/Posadas/.test(tp) || !/alerta 11,00 m/.test(tp) || !/evacuación 12,00 m/.test(tp)) fail(`Encarnación: sin Posadas y sus niveles oficiales: ${tp.slice(0, 400)}`);
+      if (!/regulado por las represas/.test(tp)) fail('Encarnación: no dice que el río está regulado por represas');
+    }
     await page.getByTestId('lluvia-lugar').waitFor({ timeout: 15000 }).catch(() => fail(`«${c.q}»: sin la lluvia del lugar fuera del piloto`));
     const verdict = ((await page.locator('.answer').first().textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
     if (!/todavía no cubre esta zona/.test(verdict)) fail(`«${c.q}»: la tarjeta de respuesta no explica que no hay mapa del río`);
@@ -1663,6 +1715,30 @@ async function e2eS27(width) {
     const sw = await page.evaluate(() => document.documentElement.scrollWidth);
     if (sw > width) fail(`«${c.q}»: desborde horizontal ${sw} > ${width}`);
   }
+  // S29: un lugar del Chaco sobre el Pilcomayo muestra su estación; uno del Chaco central, ambas referencias
+  for (const c of [{ tag: 'pozo-hondo', lat: -22.37, lon: -62.5, main: /Estación más cercana: Pozo Hondo \(río Pilcomayo/ }, { tag: 'filadelfia', lat: -22.35, lon: -60.03, main: /Río Pilcomayo: estación Pozo Hondo/ }]) {
+    await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${c.lat}&lon=${c.lon}`, { waitUntil: 'networkidle' });
+    const out = page.getByTestId('fuera-del-mapa');
+    await out.waitFor({ timeout: 20000 }).catch(() => fail(`Chaco ${c.tag}: sin la respuesta de «fuera del mapa»`));
+    const t = ((await out.textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+    if (!c.main.test(t)) fail(`Chaco ${c.tag}: no muestra la estación del Pilcomayo: ${t.slice(0, 300)}`);
+    answersLog.push(`@${width} S29 ${c.tag} → ${t.slice(0, 200)}`);
+    await page.screenshot({ path: join(shots, `s29-${c.tag}-${width}.png`) });
+  }
+  // S29: estaciones agrupadas por río y perspectiva del Paraná
+  await page.goto(`${origin}${BASE}/estaciones/`, { waitUntil: 'networkidle' });
+  for (const h of ['Río Paraguay', 'Río Paraná', 'Río Pilcomayo']) {
+    if ((await page.getByRole('heading', { name: h, exact: true }).count()) !== 1) fail(`/estaciones: falta el grupo «${h}»`);
+  }
+  await page.goto(`${origin}${BASE}/pronostico/`, { waitUntil: 'networkidle' });
+  const selPr = page.locator('#perspectiva-estacion-parana');
+  await selPr.waitFor({ timeout: 20000 }).catch(() => fail('/pronostico sin selector del río Paraná'));
+  if ((await selPr.locator('option').count()) < 6) fail('el selector del Paraná ofrece menos de 6 estaciones');
+  await selPr.selectOption({ label: 'Ayolas' });
+  const prTxt = ((await page.getByTestId('perspectiva-selector-parana').textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+  if (!/regulan las represas|regulado por/.test((await page.locator('main').textContent().catch(() => '')) ?? '') || !/Lo más probable|Perspectiva retenida hoy/.test(prTxt) || !/puede fallar/i.test(prTxt)) fail(`perspectiva del Paraná (Ayolas) incompleta: ${prTxt.slice(0, 300)}`);
+  const swS29 = await page.evaluate(() => document.documentElement.scrollWidth);
+  if (swS29 > width) fail(`desborde horizontal en /pronostico (Paraná): ${swS29} > ${width}`);
   // 4) un lugar DENTRO del piloto sigue dando su veredicto (el índice no lo rompe)
   await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
   await waitCitizenReady(page, fail);

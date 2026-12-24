@@ -22,6 +22,16 @@ export function sortStations(stations: readonly Station[]): Station[] {
   });
 }
 
+/** Agrupa por río (respeta el orden recibido); las sin río van juntas al final. */
+export function groupByRiver(stations: readonly Station[]): [string, Station[]][] {
+  const groups = new Map<string, Station[]>();
+  for (const s of stations) {
+    const k = s.river ?? 'sin dato';
+    groups.set(k, [...(groups.get(k) ?? []), s]);
+  }
+  return [...groups];
+}
+
 /** Estación con ubicación publicada más cercana (las que no tienen ubicación nunca participan). */
 export function nearestLocated(
   stations: readonly Station[],

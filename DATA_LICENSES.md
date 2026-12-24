@@ -189,7 +189,7 @@ Si detectás que una atribución o licencia de esta lista es incorrecta, abrí u
 | Atribución | Agência Nacional de Águas e Saneamento Básico (ANA), Brasil — Rede Hidrometeorológica Nacional / Telemetria (SGB-CPRM) |
 | Restricciones | Cero de escala local: no comparable con la DMH. Se publican los valores diarios de la ANA sin modificarlos (salvo la media diaria de la telemetría de 15 min); la cláusula «sin derivaciones» no se ha aclarado con la ANA. |
 
-### 12. INA Argentina — Alturas del río Paraguay (Puerto Pilcomayo, Puerto Formosa)
+### 12. INA Argentina — Alturas del río Paraguay (Puerto Pilcomayo, Puerto Formosa) y del río Paraná (S29: Puerto Iguazú, Posadas, Ituzaingó, Itá Ibaté, Itatí, Paso de la Patria, Corrientes, con niveles de alerta y evacuación)
 
 | Campo | Valor |
 |---|---|

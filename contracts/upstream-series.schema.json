@@ -129,6 +129,30 @@
   },
   "attribution": {
    "type": "string"
+  },
+  "reference_levels": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "alert_m",
+    "evacuation_m",
+    "source",
+    "source_url"
+   ],
+   "properties": {
+    "alert_m": {
+     "type": "number"
+    },
+    "evacuation_m": {
+     "type": "number"
+    },
+    "source": {
+     "type": "string"
+    },
+    "source_url": {
+     "type": "string"
+    }
+   }
   }
  }
 }

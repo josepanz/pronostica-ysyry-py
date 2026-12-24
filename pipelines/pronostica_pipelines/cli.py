@@ -81,6 +81,8 @@ def main(argv: list[str] | None = None) -> int:
     fc = sub.add_parser("forecast", help="pronóstico operativo experimental de nivel (con salvaguardas)")
     fc.add_argument("action", choices=["run", "outlook"])
     fc.add_argument("--station", help="solo esta estación")
+    fc.add_argument("--river", choices=["paraguay", "parana"], default="paraguay", help="outlook: estaciones de qué río")
+    fc.add_argument("--once-a-day", action="store_true", help="outlook: omitir las estaciones ya calculadas hoy (UTC)")
     sc = sub.add_parser("scenarios", help="escenarios hipotéticos de screening topográfico (manual)")
     sc.add_argument("action", choices=["build"])
     fl = sub.add_parser("flood", help="simulación de inundación: build (piloto, S24) y zones (corredor y defensas, S28)")
@@ -194,8 +196,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "forecast" and args.action == "outlook":
         from .outlook.run import format_report as outlook_report
         from .outlook.run import run_all
+        from .outlook.stations import PARANA_STATIONS
 
-        results = run_all(Paths(), stations=(args.station,) if getattr(args, "station", None) else None)
+        chosen = (args.station,) if args.station else (PARANA_STATIONS if args.river == "parana" else None)
+        results = run_all(Paths(), stations=chosen, once_a_day=args.once_a_day)
         for r in results.values():
             print(outlook_report(r), f"[{r.get('_seconds')} s]")
         return 0

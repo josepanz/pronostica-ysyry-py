@@ -95,11 +95,11 @@ describe('lugares fuera del mapa de inundación (S27)', () => {
     expect(o?.notes.join(' ')).toContain(NO_RIVER_MAP);
     expect(o?.km).toBeLessThan(30);
   });
-  it('Paraná: lo dice (sin datos de río modelados)', () => {
+  it('Paraná: muestra su río y avisa que está regulado por represas', () => {
     const o = classifyOutside(-27.2, -55.9, stations);
     expect(o?.kind).toBe('parana');
     expect(o?.headline).toMatch(/Paraná/);
-    expect(o?.notes.join(' ')).toMatch(/no lo modelamos/);
+    expect(o?.notes.join(' ')).toMatch(/regulado por las represas/);
   });
   it('Chaco (al oeste del río) y lugares lejanos de cualquier estación', () => {
     const lon = riverLonAt(-23.4, stations) ?? 0;

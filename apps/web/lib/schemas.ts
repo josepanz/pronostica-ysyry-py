@@ -9,6 +9,7 @@ import type {
   Outlook,
   OutlookHistory,
   PlacesIndex,
+  UpstreamIndex,
   ReconstructedSeries,
   GlofasForecast,
   GlofasSeries,
@@ -926,6 +927,7 @@ export const outlookSchema: z.ZodType<Outlook> = z
     skill: z.array(z.object({ horizon_days: z.number().int(), model: z.string(), best_baseline: z.string(), reason: z.string() }).catchall(z.union([z.number(), z.string(), z.null()]))).optional(),
     extrapolation: z.object({ flag: z.boolean(), reasons: z.array(z.string()), note: z.string() }).strict().optional(),
     band: z.string().optional(),
+    low_confidence_ranges: z.array(z.object({ from: date, to: date, coverage: z.number(), low_confidence: z.literal(true) }).strict()).optional(),
     history: z
       .object({ runs: z.number().int(), first_origin_date: date, verified_points: z.number().int(), mae_7d_m: nn, mae_7d_n: z.number().int(), backtest_mae_7d_m: nn })
       .strict()
@@ -1240,5 +1242,29 @@ export const newsSchema: z.ZodType<News> = z
           .strict(),
       )
       .max(200),
+  })
+  .strict();
+
+/* ---------- S29: índice de escalas vecinas ---------- */
+export const upstreamIndexSchema: z.ZodType<UpstreamIndex> = z
+  .object({
+    stations: z.array(
+      z
+        .object({
+          id: z.string(),
+          source_id: z.string(),
+          name: z.string(),
+          river: z.string(),
+          country: z.string(),
+          location: z.object({ lat: z.number(), lon: z.number(), note: z.string() }).strict().nullable(),
+          latest: z.object({ date, value: z.number() }).strict().nullable(),
+          first_date: date,
+          count: z.number().int(),
+          glofas_point: z.string().nullable(),
+          recent: z.array(z.tuple([date, z.number()])).optional(),
+          reference_levels: z.object({ alert_m: z.number(), evacuation_m: z.number(), source: z.string(), source_url: z.string() }).strict().optional(),
+        })
+        .strict(),
+    ),
   })
   .strict();

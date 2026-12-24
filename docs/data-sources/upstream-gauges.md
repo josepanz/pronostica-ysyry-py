@@ -38,3 +38,18 @@ Sobre el solapamiento con Asunción DMH (2021–2025, ~1660–1830 días), corre
 | Ladário (ANA) | 0,679 | 0 d | −0,37 m |
 
 Puerto Pilcomayo (frente a Asunción) es prácticamente la misma escala y tiene registro diario desde 1910: sirve de **proxy de Asunción para años anteriores** (p. ej. 1983: su máximo diario es 9,22 m el 1983-05-30, no verificado contra la DMH ni la ANNP, cuyo máximo es 9,01 m; los ceros de escala difieren). Esto es un hallazgo exploratorio, no se publica como serie de Asunción.
+
+## S29: río Paraná y Pilcomayo (verificado 2026-12-23)
+
+| Fuente | Estado | Detalle |
+|---|---|---|
+| DMH convencional (`indexconvencional.php`) | **funciona** | Ya se ingería: 11 estaciones del Paraná (Salto del Guairá, Ciudad del Este, Encarnación, Ayolas, Itá Corá, Itá Pirú con anuarios 2021–2025; Cerrito, Paso de Patria, Panchito López, Coratei, San Cosme y Damián, Puerto Tigre solo desde dic-2026) y Pozo Hondo (Pilcomayo). No publica niveles de alerta. |
+| INA `alerta.ina.gob.ar/a5`, río Paraná | **funciona** | Escalas PNA diarias: Puerto Iguazú (9), Posadas (14), Ituzaingó (15), Itá Ibaté (16), Itatí (17), Paso de la Patria (18), Corrientes (19), ingeridas desde 1995 con sus `nivel_alerta`/`nivel_evacuacion`. |
+| INA, caudal de Yacyretá (series 936 afluente, 937 efluente) | funciona, no ingerido | m³/s diarios; el contrato de estaciones es de nivel. |
+| INA, Pilcomayo (La Paz, Puesto Jerez, Puerto Pilcomayo; fuente SSRH) | **sin dato actual** | El 2026-12-23 la última lectura era del 2026-10-01: no sirve como nivel «de hoy». |
+| INA, Puerto Maní | sin dato | Última lectura 2024. |
+| ANA Brasil, Paraná alto (64617000, 64620000, 64625000) | no | La telemetría respondió sin lecturas. |
+| EBY (eby.gov.py) | no | Sin datos numéricos accesibles por máquina en la sección «nivel del embalse». |
+| GloFAS (Open-Meteo Flood) | no usado aquí | Caudal modelado que no representa las represas; con mediciones disponibles no hace falta. |
+
+Licencia del INA: no declarada (igual que en S14); se publica con atribución y se retira si lo piden.

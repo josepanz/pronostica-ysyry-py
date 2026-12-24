@@ -64,6 +64,48 @@
        "string",
        "null"
       ]
+     },
+     "reference_levels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "alert_m",
+       "evacuation_m",
+       "source",
+       "source_url"
+      ],
+      "properties": {
+       "alert_m": {
+        "type": "number"
+       },
+       "evacuation_m": {
+        "type": "number"
+       },
+       "source": {
+        "type": "string"
+       },
+       "source_url": {
+        "type": "string"
+       }
+      }
+     },
+     "recent": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "prefixItems": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
+      }
      }
     }
    }

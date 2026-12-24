@@ -712,7 +712,15 @@ export interface OutlookSkill {
   recent_climatology_mae_m?: number | null;
   recent_coverage_cal?: number | null;
 }
+/** Tramo publicado donde la banda 10–90 % acertó menos del 70 % en las pruebas. */
+export interface LowConfidenceRange {
+  from: string;
+  to: string;
+  coverage: number;
+  low_confidence: true;
+}
 export interface Outlook {
+  low_confidence_ranges?: LowConfidenceRange[];
   station_id: string;
   generated_at: string;
   model_version: string;
@@ -994,4 +1002,32 @@ export interface News {
   max_items: number;
   sources: { id: string; outlet: string; feed_url: string; ok: boolean }[];
   items: NewsItem[];
+}
+
+/** Niveles de referencia oficiales de una escala (INA/PNA): valen SOLO en la escala de esa estación. */
+export interface ReferenceLevels {
+  alert_m: number;
+  evacuation_m: number;
+  source: string;
+  source_url: string;
+}
+
+/** `upstream/index.json` (S14, S29): estaciones vecinas con lectura reciente. */
+export interface UpstreamStationSummary {
+  id: string;
+  source_id: string;
+  name: string;
+  river: string;
+  country: string;
+  location: { lat: number; lon: number; note: string } | null;
+  latest: { date: string; value: number } | null;
+  first_date: string;
+  count: number;
+  glofas_point: string | null;
+  recent?: [string, number][];
+  reference_levels?: ReferenceLevels;
+}
+
+export interface UpstreamIndex {
+  stations: UpstreamStationSummary[];
 }

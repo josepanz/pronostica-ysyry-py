@@ -9,10 +9,12 @@ export interface OutlookChartProps {
   rows: OutlookRow[];
   projections: { date: string; level_m: number; label: string }[];
   stationName: string;
+  /** Tramos «menos confiables»: se sombrean en el gráfico. */
+  lowRanges?: { from: string; to: string }[];
 }
 
 /** Abanico: observado DMH (azul), reconstruido (gris punteado), mediana (naranja) y banda p10–p90 hasta el final de la perspectiva. */
-export default function OutlookChart({ history, rows, projections, stationName }: OutlookChartProps) {
+export default function OutlookChart({ history, rows, projections, stationName, lowRanges }: OutlookChartProps) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -22,7 +24,7 @@ export default function OutlookChart({ history, rows, projections, stationName }
     void (async () => {
       const [core, charts, components, renderers] = await Promise.all([import('echarts/core'), import('echarts/charts'), import('echarts/components'), import('echarts/renderers')]);
       if (disposed) return;
-      core.use([charts.LineChart, charts.ScatterChart, components.GridComponent, components.TooltipComponent, components.LegendComponent, renderers.CanvasRenderer]);
+      core.use([charts.LineChart, charts.ScatterChart, components.GridComponent, components.TooltipComponent, components.LegendComponent, components.MarkAreaComponent, renderers.CanvasRenderer]);
       const dates = [...history.map((h) => h[0]), ...rows.slice(1).map((r) => r[0])];
       const pos = new Map(dates.map((d, i) => [d, i]));
       const n = dates.length;
@@ -66,7 +68,7 @@ export default function OutlookChart({ history, rows, projections, stationName }
           { name: 'Observado (DMH)', type: 'line', data: observed, symbol: 'none', connectNulls: false, lineStyle: { width: 2, color: '#0a5a85' }, itemStyle: { color: '#0a5a85' } },
           { name: 'p10', type: 'line', data: lo, stack: 'band', symbol: 'none', lineStyle: { opacity: 0 }, tooltip: { show: false }, silent: true },
           { name: 'Banda 10–90 % (experimental)', type: 'line', data: wd, stack: 'band', symbol: 'none', lineStyle: { opacity: 0 }, areaStyle: { color: 'rgba(184,92,0,0.22)' }, tooltip: { show: false }, silent: true },
-          { name: 'Perspectiva (mediana)', type: 'line', data: mid, connectNulls: true, symbol: 'none', lineStyle: { width: 2, type: 'dashed', color: '#b85c00' }, itemStyle: { color: '#b85c00' } },
+          { name: 'Perspectiva (mediana)', type: 'line', data: mid, connectNulls: true, symbol: 'none', lineStyle: { width: 2, type: 'dashed', color: '#b85c00' }, itemStyle: { color: '#b85c00' }, markArea: { silent: true, itemStyle: { color: 'rgba(107,114,128,0.18)' }, label: { show: true, position: 'insideTop', formatter: 'menos confiable', fontSize: 10 }, data: (lowRanges ?? []).map((r) => [{ xAxis: r.from }, { xAxis: r.to }]) } },
           { name: 'Proyección oficial DMH', type: 'scatter', data: proj, symbolSize: 11, symbol: 'diamond', itemStyle: { color: '#7c3aed' } },
         ],
       });
@@ -81,6 +83,6 @@ export default function OutlookChart({ history, rows, projections, stationName }
       disposed = true;
       dispose?.();
     };
-  }, [history, rows, projections]);
+  }, [history, rows, projections, lowRanges]);
   return <div ref={ref} className="chart" role="img" aria-label={`Gráfico de la perspectiva experimental del nivel del río en ${stationName}: observado, reconstruido, mediana y banda 10–90 %`} />;
 }
