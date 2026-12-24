@@ -58,16 +58,6 @@ def test_estaciones_del_paraná_usan_proxies_propios_y_no_entran_en_el_grupo_del
     assert not set(st.PARANA_FILES) & set(st.UPSTREAM_FILES)
 
 
-def test_solo_publica_si_un_candidato_le_gana_a_la_referencia():
-    base = {"model": "persist", "best_baseline": "persist"}
-    assert not outlook_run.beats_reference(
-        {7: base, 45: base, 90: {"model": "ridge_loc", "best_baseline": "clim"}}, [7, 45]
-    )
-    assert outlook_run.beats_reference(
-        {7: base, 30: {"model": "ridge_loc", "best_baseline": "persist"}}, [7, 30]
-    )
-
-
 def test_una_vez_al_día_saltea_lo_ya_calculado(tmp_path, monkeypatch):
     paths = Paths(root=tmp_path)
     now = datetime(2026, 12, 23, 13, tzinfo=UTC)
@@ -83,17 +73,42 @@ def test_una_vez_al_día_saltea_lo_ya_calculado(tmp_path, monkeypatch):
     assert outlook_run.fresh_today(paths, "dmh-2000086261", now)
 
 
-def _summary(covs: dict[int, float], model: str = "ridge_loc") -> dict:
-    return {("nov_ene", "confirmacion", h): {model: {"coverage_cal": c}} for h, c in covs.items()}
+def _checks(*rows: tuple[int, float | None, bool]) -> list:
+    return [bt.HorizonCheck(h, cov, beats) for h, cov, beats in rows]
 
 
-def test_publica_solo_los_plazos_con_banda_confiable_y_corta_en_el_primero_que_falla():
-    grid = (7, 14, 30, 60, 90)
-    sel = {h: {"model": "ridge_loc", "best_baseline": "clim"} for h in grid}
-    summary = _summary({7: 0.82, 14: 0.70, 30: 0.64, 60: 0.9, 90: 0.9})
-    assert bt.publishable_horizons(summary, sel, grid) == [7, 14]  # 60 y 90 cumplen, pero no quedan huecos
-    assert bt.publishable_horizons(_summary({7: 0.699}), sel, grid) == []
-    assert bt.publishable_horizons({}, sel, grid) == []  # sin confirmación no se publica
+def test_se_retiene_si_el_primer_plazo_no_es_confiable_o_nada_gana_a_la_referencia():
+    assert bt.horizon_plan([]) == (None, "coverage")
+    assert bt.horizon_plan(_checks((7, 0.699, True), (30, 0.9, True))) == (None, "coverage")
+    assert bt.horizon_plan(_checks((7, None, True))) == (None, "coverage")  # sin confirmación no se publica
+    assert bt.horizon_plan(_checks((7, 0.8, False), (30, 0.9, False))) == (None, "reference")
+    assert bt.horizon_plan(_checks((7, 0.8, False), (30, 0.6, True))) == (None, "reference")
+
+
+def test_el_horizonte_llega_al_ultimo_plazo_que_cumple_y_marca_los_intermedios():
+    checks = _checks(
+        (7, 0.8, True),
+        (60, 0.72, True),
+        (75, 0.645, True),
+        (90, 0.73, False),
+        (110, 0.723, True),
+        (130, 0.535, True),
+    )
+    assert bt.horizon_plan(checks) == (110, None)
+    low = bt.low_confidence_days(checks, 110)
+    # entre 60 y 90 se interpola con el plazo de 75 días, que falla: esos días van marcados; 7–60 y 90–110 no
+    assert min(low) == 61 and max(low) == 89 and set(low.values()) == {0.645}
+    ranges = outlook_run.confidence_ranges(date(2026, 12, 23), low)
+    assert ranges == [{"from": "2027-02-22", "to": "2027-03-22", "coverage": 0.645, "low_confidence": True}]
+
+
+def test_los_tramos_se_separan_cuando_cambia_cuantas_de_cada_10_acierta():
+    ranges = outlook_run.confidence_ranges(date(2026, 1, 1), {1: 0.69, 2: 0.65, 3: 0.45, 5: 0.45})
+    assert [(r["from"], r["to"], r["coverage"]) for r in ranges] == [
+        ("2026-01-02", "2026-01-03", 0.65),
+        ("2026-01-04", "2026-01-04", 0.45),
+        ("2026-01-06", "2026-01-06", 0.45),
+    ]
 
 
 def test_el_margen_publicado_no_se_calibra_con_la_confirmacion():
@@ -105,7 +120,7 @@ def test_el_margen_publicado_no_se_calibra_con_la_confirmacion():
 
 
 def test_estacion_sin_plazos_confiables_queda_retenida_con_motivo_simple(tmp_path, monkeypatch):
-    monkeypatch.setattr(bt, "publishable_horizons", lambda *_a: [])
+    monkeypatch.setattr(bt, "horizon_plan", lambda *_a: (None, "coverage"))
     paths = Paths(root=tmp_path)
     pub = paths.published
     days = [

@@ -274,7 +274,7 @@ function Loaded({ data }: { data: ScenarioData }) {
       return { range: headerRange, date: d, levelText: null, tag: null, places, warning, title: `Cota hipotética de ${f2(hTarget)} m s.n.m.`, subtitle: 'Simulación hipotética: no es una fecha ni un nivel medido.' };
     }
     const e = estimateAny({ source: state.source, date: d, today, windowDays: state.windowDays, manualLevel: state.manualLevel, presetId: state.presetId, outlook: data.outlook, outlookMode: state.outlookMode, stationOutlooks: data.stationOutlooks, observations: data.obs, history: data.history, presets: manifest.presets, trend: data.trend });
-    return { range: headerRange, date: d, levelText: e.ok ? levelSummary(e.level) : null, tag: e.ok ? estimateTag(e) : null, scenarioLabel: pessLabel, places, warning };
+    return { range: headerRange, date: d, levelText: e.ok ? levelSummary(e.level) : null, tag: e.ok ? estimateTag(e) : null, scenarioLabel: pessLabel, lowConfidence: e.ok ? (e.lowConfidence ?? null) : null, places, warning };
   };
   const shareLink = () => window.location.href;
   const shareMessage = () =>
@@ -401,7 +401,7 @@ function Loaded({ data }: { data: ScenarioData }) {
         {problem && <div className="msg msg-error" role="alert">{problem}</div>}
         <div className="map-wrap" data-tour="esc-mapa">
           {state.mode === 'escala' ? (
-            <SimulationHeader range={headerRange} date={headerDate} levelText={estimate.ok ? levelSummary(estimate.level) : null} tag={estimate.ok ? estimateTag(estimate) : null} />
+            <SimulationHeader range={headerRange} date={headerDate} levelText={estimate.ok ? levelSummary(estimate.level) : null} tag={estimate.ok ? estimateTag(estimate) : null} lowConfidence={estimate.ok ? estimate.lowConfidence : null} />
           ) : (
             <div className="sim-header" data-testid="cabecera-simulacion"><p><strong>Cota hipotética</strong> de {f2(hTarget)} m s.n.m.: no es una fecha ni un nivel medido.</p></div>
           )}

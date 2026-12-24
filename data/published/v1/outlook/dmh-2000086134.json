@@ -1,15 +1,15 @@
 {
   "station_id": "dmh-2000086134",
-  "generated_at": "2026-12-24T03:55:59Z",
+  "generated_at": "2026-12-24T11:41:44Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
   "disclaimer": "Experimental, no oficial, solo de referencia, puede fallar. El modelo se reentrena cada día con los datos nuevos y va mejorando. Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las autoridades.",
   "limitations": [
-    "Publicamos solo hasta 100 días: más allá, el rango 10–90 % incluyó lo que pasó menos del 70 % de las veces en las pruebas con años recientes.",
+    "Publicamos hasta 100 días: es el último plazo en que el rango fue confiable en las pruebas con años recientes.",
     "No hay habilidad de pronóstico de lluvia a 3 meses: lo que aporta el modelo es el estado actual del río y de la cuenca (nivel, tendencia, caudal modelado) y cómo evolucionaron años parecidos; no sabe cuánto va a llover.",
     "El historial (1909–2020) es una reconstrucción por regresión lineal sobre ANA Porto Murtinho (1939+) (rezago -1 días, r = 0.9445) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre de cambio de época. Los niveles de años distintos no son exactamente comparables.",
-    "Las bandas p10–p90 se calibran con pruebas hasta 2017 y se verifican con 2018 en adelante; solo publicamos los plazos donde acertaron al menos el 70 % de las veces (se busca 80 %). Si el régimen cambia (cauce, cero de escala, clima), pueden quedar cortas.",
+    "Las bandas p10–p90 se calibran con pruebas hasta 2017 y se verifican con 2018 en adelante; publicamos hasta el último plazo donde acertaron al menos el 70 % de las veces (se busca 80 %) y marcamos «menos confiable» los tramos intermedios que no llegan. Si el régimen cambia (cauce, cero de escala, clima), pueden quedar cortas.",
     "La regresión extrapola fuera del rango visto en 2021–2026: las crecidas o estiajes extremos históricos pueden estar peor reconstruidos que su σ.",
     "No es profundidad de agua en ningún barrio ni una alerta oficial."
   ],
@@ -1185,6 +1185,7 @@
     "note": "Si es verdadero, el estado actual está fuera de lo visto en esta época del año: la banda p10–p90 se ensancha con la de los años análogos y la incertidumbre real es mayor que la del backtest."
   },
   "band": "p10–p90 calibrada con margen CQR del backtest (ver evaluación); la línea es la mediana p50.",
+  "low_confidence_ranges": [],
   "history": {
     "runs": 1,
     "first_origin_date": "2026-12-23",

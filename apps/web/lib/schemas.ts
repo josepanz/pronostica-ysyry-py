@@ -927,6 +927,7 @@ export const outlookSchema: z.ZodType<Outlook> = z
     skill: z.array(z.object({ horizon_days: z.number().int(), model: z.string(), best_baseline: z.string(), reason: z.string() }).catchall(z.union([z.number(), z.string(), z.null()]))).optional(),
     extrapolation: z.object({ flag: z.boolean(), reasons: z.array(z.string()), note: z.string() }).strict().optional(),
     band: z.string().optional(),
+    low_confidence_ranges: z.array(z.object({ from: date, to: date, coverage: z.number(), low_confidence: z.literal(true) }).strict()).optional(),
     history: z
       .object({ runs: z.number().int(), first_origin_date: date, verified_points: z.number().int(), mae_7d_m: nn, mae_7d_n: z.number().int(), backtest_mae_7d_m: nn })
       .strict()

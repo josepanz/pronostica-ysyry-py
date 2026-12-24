@@ -34,6 +34,19 @@ export interface OutlookLevel {
   horizonDays: number;
   /** Horizonte largo: la evaluación es más débil. */
   longRange: boolean;
+  /** Aviso «menos confiable» si la fecha cae en un tramo donde el rango falló en las pruebas; null si no. */
+  lowConfidence: string | null;
+}
+
+/** «Menos confiable…». Se redondea hacia abajo: nunca se promete más de lo que acertó. */
+export function lowConfidenceText(coverage: number): string {
+  return `Menos confiable: en las pruebas con años pasados, el rango acertó ${Math.floor(coverage * 10)} de cada 10 veces (debería ser 8).`;
+}
+
+/** Aviso para una fecha de una perspectiva (null si la fecha no está en un tramo poco confiable). */
+export function lowConfidenceOn(o: Outlook | null | undefined, date: string): string | null {
+  const r = o?.low_confidence_ranges?.find((x) => x.from <= date && date <= x.to);
+  return r ? lowConfidenceText(r.coverage) : null;
 }
 
 /** Nivel de la perspectiva para una fecha. `probable`: mediana con banda p10–p90; `pesimista`: el p90 («peor caso razonable»). */
@@ -42,7 +55,7 @@ export function outlookLevelOn(o: PublishedOutlook, date: string, mode: OutlookM
   if (!row) return null;
   const [, h, p10, p50, p90] = row;
   const level: LevelEstimate = mode === 'pesimista' ? { central: p90, low: p90, high: p90 } : { central: p50, low: p10, high: p90 };
-  return { level, p10, p50, p90, horizonDays: h, longRange: h > (o.long_range_from_days ?? 110) };
+  return { level, p10, p50, p90, horizonDays: h, longRange: h > (o.long_range_from_days ?? 110), lowConfidence: lowConfidenceOn(o, date) };
 }
 
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];

@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086218",
-  "generated_at": "2026-12-24T03:50:24Z",
+  "generated_at": "2026-12-24T11:37:01Z",
   "note": "Una corrida por día (por fecha de origen). Cada pronóstico archivado se compara con lo observado por la DMH cuando llega la fecha objetivo.",
   "runs": [
     {
@@ -626,7 +626,7 @@
     },
     {
       "origin_date": "2026-12-23",
-      "run_at": "2026-12-24T03:50:24Z",
+      "run_at": "2026-12-24T11:37:01Z",
       "origin_level_m": 8.82,
       "days_with_data": 40192,
       "days_dmh_observed": 1844,
@@ -683,7 +683,55 @@
           56,
           5.47,
           7.03,
-          9.45
+          9.44
+        ],
+        [
+          63,
+          5.66,
+          7.3,
+          9.41
+        ],
+        [
+          67,
+          5.65,
+          7.35,
+          9.28
+        ],
+        [
+          70,
+          5.58,
+          7.32,
+          9.16
+        ],
+        [
+          77,
+          5.13,
+          6.94,
+          9.04
+        ],
+        [
+          84,
+          4.3,
+          6.13,
+          9.16
+        ],
+        [
+          91,
+          3.65,
+          5.51,
+          9.36
+        ],
+        [
+          98,
+          3.47,
+          5.34,
+          9.5
+        ],
+        [
+          105,
+          3.59,
+          5.39,
+          9.47
         ]
       ]
     }

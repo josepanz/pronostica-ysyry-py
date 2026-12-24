@@ -6,6 +6,7 @@ Selección por horizonte con orígenes de nov–ene 2010–2017 (comunes a todos
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import date
 
 import numpy as np
@@ -67,7 +68,7 @@ PERIODS = {  # (desde, hasta) año de origen
 SUBSETS = {"nov_ene": (11, 12, 1), "dic": (12,), "oct_mar": (10, 11, 12, 1, 2, 3)}
 CAL_FROM_YEAR = 1990  # el margen de calibración se estima con el régimen reciente
 COVER_TARGET = 0.80
-MIN_COVERAGE = 0.70  # cobertura mínima de la banda p10–p90 en `confirmacion` para publicar un plazo
+MIN_COVERAGE = 0.70  # por debajo, en `confirmacion`, el plazo es «menos confiable» (y si es el primero, no se publica nada)
 
 
 def _common_origins(res: dict, h: int, names: tuple[str, ...]) -> set[int]:
@@ -103,21 +104,44 @@ def holdout_coverage(summary: dict, h: int, model: str) -> float | None:
     return None if m is None else m["coverage_cal"]
 
 
-def reliable(summary: dict, h: int, model: str) -> bool:
-    cov = holdout_coverage(summary, h, model)
-    return cov is not None and cov >= MIN_COVERAGE
+def reliable(coverage: float | None) -> bool:
+    return coverage is not None and coverage >= MIN_COVERAGE
 
 
-def publishable_horizons(summary: dict, sel: dict[int, dict], horizons: tuple[int, ...]) -> list[int]:
-    """Plazos publicables: del más corto en adelante, mientras la banda del modelo elegido sea confiable.
+@dataclass(frozen=True)
+class HorizonCheck:
+    """Un plazo evaluado con el modelo que REALMENTE se usa hoy."""
 
-    Se corta en el primer plazo que falla (nunca se publica un plazo poco confiable ni quedan huecos).
+    horizon: int
+    coverage: float | None  # cobertura p10–p90 en `confirmacion`
+    beats_reference: bool  # el modelo es un candidato que le gana a la mejor línea base
+
+
+def horizon_plan(checks: list[HorizonCheck]) -> tuple[int | None, str | None]:
+    """(horizonte máximo publicable en días, motivo de retención).
+
+    Se retiene si el primer plazo no es confiable, o si ningún plazo es a la vez confiable y mejor que la referencia.
+    Si no, se publica hasta el ÚLTIMO plazo que cumple ambas; los intermedios que no cumplen la cobertura se marcan.
     """
-    out: list[int] = []
-    for h in sorted(horizons):
-        if h not in sel or not reliable(summary, h, sel[h]["model"]):
-            break
-        out.append(h)
+    if not checks or not reliable(checks[0].coverage):
+        return None, "coverage"
+    good = [c.horizon for c in checks if reliable(c.coverage) and c.beats_reference]
+    return (max(good), None) if good else (None, "reference")
+
+
+def low_confidence_days(checks: list[HorizonCheck], hmax: int) -> dict[int, float]:
+    """{día h: cobertura} de los días publicados que dependen de un plazo poco confiable.
+
+    Un día entre dos plazos de la grilla se interpola entre ambos: basta que uno falle para marcarlo (se informa la peor).
+    """
+    pts = sorted((c.horizon, c.coverage) for c in checks if c.horizon <= hmax and c.coverage is not None)
+    out: dict[int, float] = {}
+    for h in range(1, hmax + 1):
+        below = max((p for p in pts if p[0] <= h), default=None)
+        above = min((p for p in pts if p[0] >= h), default=None)
+        bad = [p[1] for p in (below, above) if p is not None and not reliable(p[1])]
+        if bad:
+            out[h] = min(bad)
     return out
 
 

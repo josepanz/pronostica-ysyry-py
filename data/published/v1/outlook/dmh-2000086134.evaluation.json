@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086134",
-  "generated_at": "2026-12-24T03:55:59Z",
+  "generated_at": "2026-12-24T11:41:44Z",
   "model_version": "0.1.0",
   "protocol": {
     "origins": "octubre–marzo, cada 3 días",
@@ -47,7 +47,7 @@
     "metrics": "mae_m = error absoluto medio de la mediana; pinball_m = pérdida pinball media sobre p10/p50/p90 (≈ CRPS aproximado); coverage = fracción de observaciones dentro de p10–p90 (objetivo 0,80); *_cal = con el margen de calibración CQR.",
     "selection_rule": "Por horizonte: la mejor línea base, salvo que un candidato la supere ≥ 2 % en `seleccion` (2010–2017) y no la empeore en `confirmacion` (2018–2026), con orígenes de nov–ene comunes a todos los modelos.",
     "calibration": "Margen CQR por (modelo, horizonte): cuantil 80 % de max(p10 − y, y − p90) en orígenes nov–ene 2010–2017 (si no alcanzan, 1990–2017). La banda publicada usa ese mismo margen: `confirmacion` (2018+) nunca calibra.",
-    "publication_rule": "Se publican los plazos, del más corto en adelante, mientras la cobertura p10–p90 en `confirmacion` sea ≥ 70 %; se corta en el primero que falla. Si no queda ninguno, o ningún candidato le gana a la línea base en los que quedan, la perspectiva se retiene."
+    "publication_rule": "Retenida si el primer plazo tiene cobertura p10–p90 < 70 % en `confirmacion` o si ningún plazo es a la vez confiable y mejor que la línea base. Si no, se publica hasta el último plazo que cumple ambas cosas; los tramos intermedios con cobertura menor van en `low_confidence_ranges`."
   },
   "models": {
     "persist": "Persistencia (el nivel de hoy + variación histórica de cualquier época)",
@@ -8501,7 +8501,7 @@
   "limitations": [
     "No hay habilidad de pronóstico de lluvia a 3 meses: lo que aporta el modelo es el estado actual del río y de la cuenca (nivel, tendencia, caudal modelado) y cómo evolucionaron años parecidos; no sabe cuánto va a llover.",
     "El historial (1909–2020) es una reconstrucción por regresión lineal sobre ANA Porto Murtinho (1939+) (rezago -1 días, r = 0.9445) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre de cambio de época. Los niveles de años distintos no son exactamente comparables.",
-    "Las bandas p10–p90 se calibran con pruebas hasta 2017 y se verifican con 2018 en adelante; solo publicamos los plazos donde acertaron al menos el 70 % de las veces (se busca 80 %). Si el régimen cambia (cauce, cero de escala, clima), pueden quedar cortas.",
+    "Las bandas p10–p90 se calibran con pruebas hasta 2017 y se verifican con 2018 en adelante; publicamos hasta el último plazo donde acertaron al menos el 70 % de las veces (se busca 80 %) y marcamos «menos confiable» los tramos intermedios que no llegan. Si el régimen cambia (cauce, cero de escala, clima), pueden quedar cortas.",
     "La regresión extrapola fuera del rango visto en 2021–2026: las crecidas o estiajes extremos históricos pueden estar peor reconstruidos que su σ.",
     "No es profundidad de agua en ningún barrio ni una alerta oficial."
   ]

@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import type { Outlook, OutlookRow, ScenarioGauge, ScenarioPreset } from '@/lib/contracts';
 import { answerForPlace, riverForDate, riverForScenario, toneTitleFor } from '@/lib/citizen/simple';
 import { estimateLevel } from '@/lib/scenarios/estimate';
-import { outlookEnd, outlookLevelOn, outlookSentence, usableOutlook } from '@/lib/outlook/shared';
+import { lowConfidenceOn, lowConfidenceText, outlookEnd, outlookLevelOn, outlookSentence, usableOutlook } from '@/lib/outlook/shared';
+import { estimateAny } from '@/lib/scenarios/combined';
+import { headerSubtitle } from '@/lib/share/overlay';
 import { parseScenarioQuery, serializeScenarioQuery } from '@/lib/scenarios/url';
 import { outlookSchema } from '@/lib/schemas';
 import { addDays } from '@/lib/scenarios/trend';
@@ -126,5 +128,32 @@ describe('contrato (espejo Zod)', () => {
   it('acepta la perspectiva y rechaza campos de más', () => {
     expect(outlookSchema.safeParse(outlook).success).toBe(true);
     expect(outlookSchema.safeParse({ ...outlook, extra: 1 }).success).toBe(false);
+  });
+});
+
+describe('tramos «menos confiables»', () => {
+  const low: Outlook = { ...outlook, low_confidence_ranges: [{ from: addDays(TODAY, 61), to: addDays(TODAY, 89), coverage: 0.645, low_confidence: true }] };
+  const inside = addDays(TODAY, 75);
+
+  it('el contrato lo acepta y el texto redondea hacia abajo', () => {
+    expect(outlookSchema.safeParse(low).success).toBe(true);
+    expect(lowConfidenceText(0.645)).toBe('Menos confiable: en las pruebas con años pasados, el rango acertó 6 de cada 10 veces (debería ser 8).');
+    expect(lowConfidenceText(0.697)).toContain('6 de cada 10');
+  });
+  it('solo las fechas del tramo llevan el aviso', () => {
+    expect(lowConfidenceOn(low, inside)).toContain('6 de cada 10');
+    expect(lowConfidenceOn(low, addDays(TODAY, 60))).toBeNull();
+    expect(lowConfidenceOn(low, addDays(TODAY, 90))).toBeNull();
+    expect(lowConfidenceOn(outlook, inside)).toBeNull();
+  });
+  it('llega a la respuesta ciudadana, a /escenarios y a la cabecera exportada', () => {
+    const r = riverForDate({ ...base, date: inside, outlook: low });
+    expect(r.ok && r.lowConfidence).toContain('6 de cada 10');
+    const e = estimateAny({ source: 'combinada', date: inside, today: TODAY, windowDays: 7, manualLevel: null, presetId: null, observations: obs, presets, trend: null, outlook: low });
+    expect(e.ok && e.lowConfidence).toContain('6 de cada 10');
+    const header = headerSubtitle({ date: inside, levelText: 'río 6 m', tag: 'perspectiva', lowConfidence: e.ok ? e.lowConfidence : null });
+    expect(header).toContain('Menos confiable');
+    const outside = riverForDate({ ...base, date: addDays(TODAY, 40), outlook: low });
+    expect(outside.ok && outside.lowConfidence).toBeFalsy();
   });
 });

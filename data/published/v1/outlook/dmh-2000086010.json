@@ -1,15 +1,15 @@
 {
   "station_id": "dmh-2000086010",
-  "generated_at": "2026-12-24T03:53:02Z",
+  "generated_at": "2026-12-24T11:39:31Z",
   "model_version": "0.1.0",
-  "minimum_end": "2027-03-08",
+  "minimum_end": "2027-02-21",
   "long_range_from_days": 110,
   "disclaimer": "Experimental, no oficial, solo de referencia, puede fallar. El modelo se reentrena cada día con los datos nuevos y va mejorando. Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las autoridades.",
   "limitations": [
-    "Publicamos solo hasta 75 días: más allá, el rango 10–90 % incluyó lo que pasó menos del 70 % de las veces en las pruebas con años recientes.",
+    "Publicamos hasta 60 días: es el último plazo en que el rango fue confiable en las pruebas con años recientes.",
     "No hay habilidad de pronóstico de lluvia a 3 meses: lo que aporta el modelo es el estado actual del río y de la cuenca (nivel, tendencia, caudal modelado) y cómo evolucionaron años parecidos; no sabe cuánto va a llover.",
     "El historial (1900–2020) es una reconstrucción por regresión lineal sobre ANA Porto Murtinho (1939+) (rezago -5 días, r = 0.9752) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre de cambio de época. Los niveles de años distintos no son exactamente comparables.",
-    "Las bandas p10–p90 se calibran con pruebas hasta 2017 y se verifican con 2018 en adelante; solo publicamos los plazos donde acertaron al menos el 70 % de las veces (se busca 80 %). Si el régimen cambia (cauce, cero de escala, clima), pueden quedar cortas.",
+    "Las bandas p10–p90 se calibran con pruebas hasta 2017 y se verifican con 2018 en adelante; publicamos hasta el último plazo donde acertaron al menos el 70 % de las veces (se busca 80 %) y marcamos «menos confiable» los tramos intermedios que no llegan. Si el régimen cambia (cauce, cero de escala, clima), pueden quedar cortas.",
     "La regresión extrapola fuera del rango visto en 2021–2026: las crecidas o estiajes extremos históricos pueden estar peor reconstruidos que su σ.",
     "No es profundidad de agua en ningún barrio ni una alerta oficial."
   ],
@@ -36,14 +36,14 @@
     "period_end": "2026-12-23",
     "runs_to_date": 2
   },
-  "target_end": "2027-03-08",
+  "target_end": "2027-02-21",
   "status": "published",
   "origin": {
     "date": "2026-12-23",
     "level_m": 6.75,
     "quality": "d"
   },
-  "horizon_days": 75,
+  "horizon_days": 60,
   "columns": [
     "date",
     "horizon_days",
@@ -434,155 +434,50 @@
       "2027-02-15",
       54,
       5.35,
-      6.78,
+      6.77,
       8.21
     ],
     [
       "2027-02-16",
       55,
       5.35,
-      6.75,
-      8.22
+      6.74,
+      8.2
     ],
     [
       "2027-02-17",
       56,
       5.35,
-      6.74,
-      8.22
+      6.71,
+      8.19
     ],
     [
       "2027-02-18",
       57,
-      5.36,
-      6.73,
-      8.24
+      5.35,
+      6.68,
+      8.19
     ],
     [
       "2027-02-19",
       58,
-      5.36,
-      6.72,
-      8.25
+      5.35,
+      6.66,
+      8.18
     ],
     [
       "2027-02-20",
       59,
-      5.36,
-      6.72,
-      8.28
+      5.35,
+      6.64,
+      8.18
     ],
     [
       "2027-02-21",
       60,
       5.36,
-      6.73,
-      8.31
-    ],
-    [
-      "2027-02-22",
-      61,
-      5.37,
-      6.75,
-      8.34
-    ],
-    [
-      "2027-02-23",
-      62,
-      5.37,
-      6.77,
-      8.38
-    ],
-    [
-      "2027-02-24",
-      63,
-      5.37,
-      6.8,
-      8.43
-    ],
-    [
-      "2027-02-25",
-      64,
-      5.38,
-      6.84,
-      8.48
-    ],
-    [
-      "2027-02-26",
-      65,
-      5.38,
-      6.88,
-      8.53
-    ],
-    [
-      "2027-02-27",
-      66,
-      5.39,
-      6.93,
-      8.59
-    ],
-    [
-      "2027-02-28",
-      67,
-      5.39,
-      6.99,
-      8.66
-    ],
-    [
-      "2027-03-01",
-      68,
-      5.4,
-      7.05,
-      8.73
-    ],
-    [
-      "2027-03-02",
-      69,
-      5.4,
-      7.11,
-      8.8
-    ],
-    [
-      "2027-03-03",
-      70,
-      5.4,
-      7.17,
-      8.86
-    ],
-    [
-      "2027-03-04",
-      71,
-      5.41,
-      7.22,
-      8.91
-    ],
-    [
-      "2027-03-05",
-      72,
-      5.41,
-      7.26,
-      8.97
-    ],
-    [
-      "2027-03-06",
-      73,
-      5.41,
-      7.31,
-      9.01
-    ],
-    [
-      "2027-03-07",
-      74,
-      5.42,
-      7.35,
-      9.06
-    ],
-    [
-      "2027-03-08",
-      75,
-      5.42,
-      7.38,
-      9.09
+      6.62,
+      8.17
     ]
   ],
   "model_by_horizon": [
@@ -609,10 +504,6 @@
     {
       "horizon_days": 60,
       "model": "analog"
-    },
-    {
-      "horizon_days": 75,
-      "model": "ridge_loc"
     }
   ],
   "key_dates": [
@@ -649,40 +540,6 @@
           "p90": 7.72
         }
       ]
-    },
-    {
-      "date": "2027-02-28",
-      "horizon_days": 67,
-      "model": "analog",
-      "p10": 5.39,
-      "p50": 6.99,
-      "p90": 8.66,
-      "models_raw": [
-        {
-          "model": "analog",
-          "p10": 5.76,
-          "p50": 6.66,
-          "p90": 8.08
-        },
-        {
-          "model": "clim",
-          "p10": 3.16,
-          "p50": 4.32,
-          "p90": 6.51
-        },
-        {
-          "model": "clim_change",
-          "p10": 6.17,
-          "p50": 7.37,
-          "p90": 8.56
-        },
-        {
-          "model": "persist",
-          "p10": 5.09,
-          "p50": 6.75,
-          "p90": 8.24
-        }
-      ]
     }
   ],
   "analogs": [
@@ -693,8 +550,7 @@
       "level_m": 7.27,
       "change_30d_m": 3.37,
       "levels_at_horizon_m": {
-        "39": 7.05,
-        "67": 6.66
+        "39": 7.05
       }
     },
     {
@@ -704,8 +560,7 @@
       "level_m": 5.42,
       "change_30d_m": 2.95,
       "levels_at_horizon_m": {
-        "39": 4.76,
-        "67": 4.69
+        "39": 4.76
       }
     },
     {
@@ -715,8 +570,7 @@
       "level_m": 5.41,
       "change_30d_m": 2.89,
       "levels_at_horizon_m": {
-        "39": 4.83,
-        "67": 4.92
+        "39": 4.83
       }
     },
     {
@@ -726,8 +580,7 @@
       "level_m": 6.26,
       "change_30d_m": 2.46,
       "levels_at_horizon_m": {
-        "39": 6.42,
-        "67": 7.24
+        "39": 6.42
       }
     },
     {
@@ -737,8 +590,7 @@
       "level_m": 5.82,
       "change_30d_m": 2.18,
       "levels_at_horizon_m": {
-        "39": 6.34,
-        "67": 6.44
+        "39": 6.34
       }
     },
     {
@@ -748,8 +600,7 @@
       "level_m": 6.8,
       "change_30d_m": 2.04,
       "levels_at_horizon_m": {
-        "39": 5.28,
-        "67": 5.05
+        "39": 5.28
       }
     },
     {
@@ -759,8 +610,7 @@
       "level_m": 6.82,
       "change_30d_m": 2.21,
       "levels_at_horizon_m": {
-        "39": 6.8,
-        "67": 6.78
+        "39": 6.8
       }
     },
     {
@@ -770,8 +620,7 @@
       "level_m": 5.15,
       "change_30d_m": 2.23,
       "levels_at_horizon_m": {
-        "39": 4.15,
-        "67": 4.32
+        "39": 4.15
       }
     }
   ],
@@ -895,6 +744,7 @@
     "note": "Si es verdadero, el estado actual está fuera de lo visto en esta época del año: la banda p10–p90 se ensancha con la de los años análogos y la incertidumbre real es mayor que la del backtest."
   },
   "band": "p10–p90 calibrada con margen CQR del backtest (ver evaluación); la línea es la mediana p50.",
+  "low_confidence_ranges": [],
   "history": {
     "runs": 1,
     "first_origin_date": "2026-12-23",

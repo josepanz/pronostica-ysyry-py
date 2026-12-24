@@ -12,5 +12,5 @@ export function estimateAny(i: EstimateInput): Estimate {
   if (!r.ok) return { ok: false, reason: r.reason };
   const last = i.observations[i.observations.length - 1] ?? null;
   const notes = [`Fuente del nivel: ${r.sourceText}.`, ...(r.assumption ? [r.assumption] : []), ...r.cautions];
-  return { ok: true, kind: 'combined', level: r.level, label: r.sentence ?? riverSentence(i.date, r.level, last, i.today), notes, tag: riverSourceTag(r), river: r };
+  return { ok: true, kind: 'combined', level: r.level, label: r.sentence ?? riverSentence(i.date, r.level, last, i.today), notes, tag: riverSourceTag(r), river: r, ...(r.lowConfidence ? { lowConfidence: r.lowConfidence } : {}) };
 }

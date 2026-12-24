@@ -5,7 +5,7 @@ import type { Outlook, Station, UpstreamStationSummary } from '@/lib/contracts';
 import { pairedGauge, shortTrend, trendText, withApproxLocations, type ShortTrend } from '@/lib/places/rivers';
 import { clientData } from '@/lib/data/client';
 import { dayMonth, meters, type CitizenScenario } from '@/lib/citizen/simple';
-import { OUTLOOK_NOTICE, isParanaOutlook, usableOutlook } from '@/lib/outlook/shared';
+import { OUTLOOK_NOTICE, isParanaOutlook, lowConfidenceOn, usableOutlook } from '@/lib/outlook/shared';
 import { classifyOutside } from '@/lib/places/outside';
 import { formatDistance } from '@/lib/geo/haversine';
 import { todayInAsuncion } from '@/lib/scenarios/trend';
@@ -98,6 +98,10 @@ export function OutsideRiver({ name, lat, lon, scenario = 'probable' }: { name: 
             Perspectiva experimental de {s.name} (muy incierta){scenario === 'pesimista' ? ', caso pesimista razonable (se superaría solo 1 de cada 10 veces)' : ''}:{' '}
             {keys.map((k) => (scenario === 'pesimista' ? `${dayMonth(k.date)}: ${meters(k.p90)} m` : `${dayMonth(k.date)}: ${meters(k.p50)} m (entre ${meters(k.p10)} y ${meters(k.p90)})`)).join(' · ')}.
           </p>
+          {keys.map((k) => {
+            const low = lowConfidenceOn(usable, k.date);
+            return low ? <p key={k.date} className="msg msg-warn" role="note" data-testid="menos-confiable">{dayMonth(k.date)}: {low}</p> : null;
+          })}
           {scenario === 'ritmo' && <p className="muted">El escenario «al ritmo de la última semana» solo se calcula para Asunción: no cambia estas cifras.</p>}
           <p className="muted">{OUTLOOK_NOTICE} Es el nivel del río en esa estación, no la altura del agua en tu lugar.</p>
         </div>

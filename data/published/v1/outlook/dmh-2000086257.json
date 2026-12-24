@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086257",
-  "generated_at": "2026-12-24T04:03:02Z",
+  "generated_at": "2026-12-24T11:48:15Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
@@ -35,7 +35,7 @@
   },
   "status": "withheld",
   "withheld_reasons": [
-    "En las pruebas con años pasados ningún modelo le gana a la referencia simple (climatología o persistencia) en los plazos con un rango confiable (hasta 21 días)."
+    "En las pruebas con años pasados ningún modelo le gana a la referencia simple (climatología o persistencia) en los plazos con un rango confiable."
   ],
   "origin": {
     "date": "2026-12-23",

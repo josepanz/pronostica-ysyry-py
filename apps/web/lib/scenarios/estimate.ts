@@ -28,7 +28,7 @@ export interface EstimateInput {
 }
 
 export type Estimate =
-  | { ok: true; level: LevelEstimate; label: string; notes: string[]; kind: 'observed' | 'official' | 'trend' | 'manual' | 'preset' | 'outlook' | 'historic' | 'combined'; /** Etiqueta corta de la fuente (fuente combinada). */ tag?: string; /** Respuesta del helper de la vista ciudadana (fuente combinada): permite el mismo veredicto por lugar. */ river?: Extract<RiverForDate, { ok: true }>; /** Fuente de un nivel histórico (`medido`/`reconstruido`…). */ pastSource?: PastSource }
+  | { ok: true; level: LevelEstimate; label: string; notes: string[]; kind: 'observed' | 'official' | 'trend' | 'manual' | 'preset' | 'outlook' | 'historic' | 'combined'; /** Etiqueta corta de la fuente (fuente combinada). */ tag?: string; /** Respuesta del helper de la vista ciudadana (fuente combinada): permite el mismo veredicto por lugar. */ river?: Extract<RiverForDate, { ok: true }>; /** Fuente de un nivel histórico (`medido`/`reconstruido`…). */ pastSource?: PastSource; /** Aviso «menos confiable» de la perspectiva para la fecha. */ lowConfidence?: string }
   | { ok: false; reason: string };
 
 const m2 = (n: number) => n.toFixed(2).replace('.', ',');
@@ -96,7 +96,7 @@ export function estimateLevel(i: EstimateInput): Estimate {
       if (o.extrapolation?.flag) notes.push(o.extrapolation.note);
       const tag = i.outlookMode === 'pesimista' ? 'pesimista razonable (p90)' : 'probable (mediana, banda p10–p90)';
       const stations = stationLevelsOn(i.stationOutlooks, i.date, i.today, i.outlookMode ?? 'probable');
-      return { ok: true, kind: 'outlook', level: stations ? { ...l.level, stations } : l.level, label: `Perspectiva experimental, ${tag}, para el ${i.date}: ${m2(l.level.central)} m. ${outlookSentence(i.date, l)}`, notes };
+      return { ok: true, kind: 'outlook', level: stations ? { ...l.level, stations } : l.level, label: `Perspectiva experimental, ${tag}, para el ${i.date}: ${m2(l.level.central)} m. ${outlookSentence(i.date, l)}`, notes, ...(l.lowConfidence ? { lowConfidence: l.lowConfidence } : {}) };
     }
     case 'manual': {
       const v = i.manualLevel;

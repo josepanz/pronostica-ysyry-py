@@ -31,6 +31,8 @@ export interface FrameInfo {
   tag: string | null;
   /** Escenario elegido si no es el más probable: «caso pesimista razonable (1 de cada 10)». Va en la cabecera de cada cuadro. */
   scenarioLabel?: string | null;
+  /** Aviso «menos confiable» de la fecha del cuadro: va en la cabecera. */
+  lowConfidence?: string | null;
   places: FramePlace[];
   /** Aviso extra del cuadro (p. ej. zona con estimación más incierta): va junto al aviso general. */
   warning?: string | null;
@@ -49,8 +51,8 @@ export function headerTitle(range: DateRange): string {
   return diffDays(range.from, range.to) <= 0 ? `Simulación del ${fullDate(range.from)}` : `Simulación del ${fullDate(range.from)} al ${fullDate(range.to)}`;
 }
 /** «Mostrando: miércoles 5 de marzo de 2026 — río en Asunción 4,10 m (medido (DMH))». */
-export function headerSubtitle(i: Pick<FrameInfo, 'date' | 'levelText' | 'tag'> & { scenarioLabel?: string | null }): string {
-  return `Mostrando: ${withYear(i.date)}${i.levelText ? ` — ${i.levelText}` : ' — sin nivel para esa fecha'}${i.tag ? ` (${i.tag})` : ''}${i.scenarioLabel ? ` · Escenario: ${i.scenarioLabel}` : ''}`;
+export function headerSubtitle(i: Pick<FrameInfo, 'date' | 'levelText' | 'tag'> & { scenarioLabel?: string | null; lowConfidence?: string | null }): string {
+  return `Mostrando: ${withYear(i.date)}${i.levelText ? ` — ${i.levelText}` : ' — sin nivel para esa fecha'}${i.tag ? ` (${i.tag})` : ''}${i.scenarioLabel ? ` · Escenario: ${i.scenarioLabel}` : ''}${i.lowConfidence ? ` · ⚠ ${i.lowConfidence}` : ''}`;
 }
 export const frameTitle = (i: FrameInfo): string => i.title ?? headerTitle(i.range);
 export const frameSubtitle = (i: FrameInfo): string => i.subtitle ?? headerSubtitle(i);

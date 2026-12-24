@@ -526,6 +526,35 @@
      "format": "date"
     }
    }
+  },
+  "low_confidence_ranges": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "from",
+     "to",
+     "coverage",
+     "low_confidence"
+    ],
+    "properties": {
+     "from": {
+      "type": "string",
+      "format": "date"
+     },
+     "to": {
+      "type": "string",
+      "format": "date"
+     },
+     "coverage": {
+      "type": "number"
+     },
+     "low_confidence": {
+      "const": true
+     }
+    }
+   }
   }
  }
 }

@@ -712,7 +712,15 @@ export interface OutlookSkill {
   recent_climatology_mae_m?: number | null;
   recent_coverage_cal?: number | null;
 }
+/** Tramo publicado donde la banda 10–90 % acertó menos del 70 % en las pruebas. */
+export interface LowConfidenceRange {
+  from: string;
+  to: string;
+  coverage: number;
+  low_confidence: true;
+}
 export interface Outlook {
+  low_confidence_ranges?: LowConfidenceRange[];
   station_id: string;
   generated_at: string;
   model_version: string;

@@ -1011,6 +1011,44 @@ async function e2ePerspectiva(width) {
   await ctx.close();
 }
 await e2ePerspectiva(390);
+// S29: una fecha de Asunción dentro de un tramo «menos confiable» (según el artefacto publicado, ~75 días) muestra el aviso
+// en la respuesta, el mapa (cabecera, la misma que va en la exportación), /escenarios, /pronostico y la ficha.
+// La tira de días llega a 14 días y la perspectiva empieza después: ahí no hay tramos que marcar.
+async function e2eMenosConfiable(width) {
+  const o = JSON.parse(readFileSync(join(here, '..', '..', '..', 'data', 'published', 'v1', 'outlook', 'dmh-2000086218.json'), 'utf8'));
+  const r = o.low_confidence_ranges?.[0];
+  if (!r) {
+    console.log('  (aviso «menos confiable»: la perspectiva publicada de Asunción no tiene tramos marcados hoy; se omite)');
+    return;
+  }
+  const mid = new Date((Date.parse(`${r.from}T12:00:00Z`) + Date.parse(`${r.to}T12:00:00Z`)) / 2).toISOString().slice(0, 10);
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const fail = (m) => failures.push(`E2E menos confiable @${width}: ${m}`);
+  const AVISO = /Menos confiable: en las pruebas con años pasados, el rango acertó \d de cada 10 veces \(debería ser 8\)/;
+  const check = async (testid, donde) => {
+    const el = page.getByTestId(testid).first();
+    await el.waitFor({ timeout: 25000 }).catch(() => fail(`${donde}: no aparece el aviso`));
+    if (!AVISO.test((await el.textContent().catch(() => '')) ?? '')) fail(`${donde}: el aviso no dice cuántas veces acertó`);
+  };
+  await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}&fecha=${mid}&guia=0`, { waitUntil: 'networkidle' });
+  await waitCitizenReady(page, fail);
+  await page.locator('#rango-hasta').fill(mid);
+  await check('menos-confiable', `respuesta (${mid})`);
+  await check('cabecera-menos-confiable', 'cabecera del mapa');
+  await page.screenshot({ path: join(shots, `s29-menos-confiable-${width}.png`), fullPage: true });
+  const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+  if (sw > width) fail(`desborde horizontal: ${sw} > ${width}`);
+  await page.goto(`${origin}${BASE}/escenarios/?fuente=combinada&fecha=${mid}&guia=0`, { waitUntil: 'networkidle' });
+  await check('cabecera-menos-confiable', '/escenarios');
+  await page.goto(`${origin}${BASE}/pronostico/`, { waitUntil: 'networkidle' });
+  await check('tramos-menos-confiables', '/pronostico');
+  await page.goto(`${origin}${BASE}/estaciones/dmh-2000086218/`, { waitUntil: 'networkidle' });
+  await check('tramos-menos-confiables', 'ficha de Asunción');
+  await ctx.close();
+}
+for (const w of [390, 1440]) await e2eMenosConfiable(w);
+
 await e2ePerspectiva(1440);
 // S23 — lluvia observada (estaciones automáticas DMH, feed SINTÉTICO): capa en /mapa, tarjeta del punto, línea ciudadana y /pronostico
 async function e2eEmas(width, scheme = 'light') {
