@@ -12,6 +12,7 @@ import type {
   GlofasForecast,
   GlofasSeries,
   PressLevels,
+  News,
   CorrectionsFile,
   DemManifest,
   EmasDaily,
@@ -1119,5 +1120,27 @@ export const affectedSchema: z.ZodType<Affected> = z
         .strict(),
     ),
     limitations: z.array(z.string()),
+  })
+  .strict();
+
+export const newsSchema: z.ZodType<News> = z
+  .object({
+    updated_at: z.iso.datetime(),
+    retention_days: z.number().int().min(1),
+    max_items: z.number().int().min(1),
+    sources: z.array(z.object({ id: z.string().min(1), outlet: z.string().min(1), feed_url: z.url(), ok: z.boolean() }).strict()),
+    items: z
+      .array(
+        z
+          .object({
+            title: z.string().min(1).max(300),
+            outlet: z.string().min(1),
+            published_at: z.iso.datetime(),
+            url: z.url().startsWith('https://'),
+            summary: z.string().max(200).nullable(),
+          })
+          .strict(),
+      )
+      .max(200),
   })
   .strict();

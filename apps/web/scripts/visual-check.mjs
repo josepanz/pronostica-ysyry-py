@@ -216,6 +216,21 @@ async function check(path, width, scheme) {
   if (overflow) failures.push(`DESBORDE ${path} @${width}: scrollWidth ${m.sw} > ${m.iw}; ${m.off.join(' | ')}`);
   if (isMap && mapState !== 'ok') failures.push(`MAPA ${path} @${width}: ${mapState}`);
   for (const e of errors) consoleNotes.push(`${path} @${width}${scheme === 'dark' ? ' dark' : ''}: ${e}`);
+  // S30: la sección de prensa se renderiza en la portada, con su aviso y enlaces en pestaña nueva.
+  if (path === '/') {
+    const prensa = page.getByTestId('prensa');
+    if ((await prensa.count()) !== 1) failures.push(`PRENSA @${width}: la sección no está en la portada`);
+    else {
+      const t = (await prensa.textContent()) ?? '';
+      if (!/Qué dice la prensa/.test(t) || !/no los verificamos/.test(t) || !/no oficial/.test(t)) failures.push(`PRENSA @${width}: falta el título o el aviso`);
+      await prensa.locator('summary').click();
+      const links = prensa.locator('li a');
+      if ((await links.count()) < 1 || !(await links.first().isVisible())) failures.push(`PRENSA @${width}: sin titulares visibles`);
+      else if ((await links.first().getAttribute('target')) !== '_blank' || !/noopener/.test((await links.first().getAttribute('rel')) ?? '')) failures.push(`PRENSA @${width}: el enlace no abre en pestaña nueva con noopener`);
+      await prensa.screenshot({ path: join(shots, `prensa-${scheme}-${width}.png`) });
+      if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) failures.push(`PRENSA @${width}: desborde horizontal`);
+    }
+  }
   // Menú hamburguesa por debajo de 860 px
   if (path === '/' && scheme === 'light' && (width === 360 || width === 768)) {
     const toggle = page.locator('.nav-toggle');

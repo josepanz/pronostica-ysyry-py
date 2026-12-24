@@ -1,0 +1,52 @@
+name: noticias
+
+# S30: titulares de prensa sobre la crecida/bajante del río Paraguay (solo RSS y sitemaps de noticias públicos, sin
+# claves). Guarda título, medio, fecha, enlace y el resumen del feed. Falla suave: si ninguna fuente responde, no se
+# pisa lo publicado. Ver docs/data-sources/noticias.md.
+on:
+  schedule:
+    - cron: "37 9,13,18,23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: noticias
+  cancel-in-progress: false
+
+jobs:
+  noticias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipelines/pyproject.toml
+      - name: Instalar
+        run: pip install -e pipelines
+      - name: Recolectar titulares (falla suave)
+        continue-on-error: true
+        run: python -m pronostica_pipelines ingest news
+      # Solo toca data/published/v1/news; si otra ingesta empujó entretanto, se rebasa y se reintenta.
+      - name: Publicar cambios
+        run: |
+          if [ -z "$(git status --porcelain data/published/v1/news)" ]; then
+            echo "Sin cambios en data/published/v1/news"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/published/v1/news
+          git commit -m "data: titulares de prensa $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            echo "push rechazado (intento $i); se rebasa sobre origin/${GITHUB_REF_NAME}"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || { git rebase --abort; exit 1; }
+            sleep $((i * 5))
+          done
+          echo "::error::No se pudo publicar tras 5 intentos"
+          exit 1

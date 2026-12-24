@@ -897,3 +897,20 @@ export interface Affected {
   records: AffectedRecord[];
   limitations: string[];
 }
+
+// --- S30: titulares de prensa (contracts/news.schema.json) ---
+export interface NewsItem {
+  title: string;
+  outlet: string;
+  published_at: string;
+  url: string;
+  summary: string | null;
+}
+
+export interface News {
+  updated_at: string;
+  retention_days: number;
+  max_items: number;
+  sources: { id: string; outlet: string; feed_url: string; ok: boolean }[];
+  items: NewsItem[];
+}

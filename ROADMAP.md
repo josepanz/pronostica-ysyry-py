@@ -30,6 +30,8 @@ convencionales), CI en cada push. Pendiente de cierre formal: probar `docker com
 Todo pronóstico o perspectiva se publica como **experimental, no oficial, solo de referencia**, con su
 validación a la vista; el modelo se reentrena cada día con los datos nuevos.
 
+- ✅ S30 «Qué dice la prensa»: recolector automático de titulares (solo RSS/sitemaps de noticias, sin claves) sobre la crecida y los anegamientos, con filtro, sin duplicados, retención de 90 días y enlace a la nota original (`docs/data-sources/noticias.md`).
+
 ## Baja prioridad
 
 - ~~S18 Cauces SIAGUAPY/MADES~~ ✅ hecho: cuencas, unidades hidrográficas y red hídrica del piloto como contexto (ver `docs/data-sources/siaguapy.md`).
