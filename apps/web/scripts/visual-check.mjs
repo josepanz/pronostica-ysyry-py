@@ -264,7 +264,7 @@ openAll = true;
 
 // Pronóstico de Open-Meteo SINTÉTICO (solo para esta verificación; no son datos reales): 16 días con un día de lluvia muy fuerte.
 function syntheticRainBody() {
-  const days = Array.from({ length: 16 }, (_, k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }));
+  const days = Array.from({ length: 16 }, (_, k) => new Date(Date.now() + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }));
   return {
     daily_units: { time: 'iso8601', precipitation_sum: 'mm', precipitation_probability_max: '%' },
     daily: { time: days, precipitation_sum: days.map((_, k) => (k === 2 ? 62 : k === 5 ? 25 : 0.4)), precipitation_probability_max: days.map((_, k) => (k === 2 ? 85 : k === 5 ? 60 : 10)) },
@@ -406,7 +406,7 @@ async function e2eCiudadano(width, scheme = 'light') {
   // S20 — rango «desde / hasta»: el calendario marca (o no) el atajo y ▶ recorre SOLO ese rango, con fecha en el enlace
   await page.getByRole('button', { name: 'En 1 semana', exact: true }).click();
   if ((await page.getByRole('button', { name: 'En 1 semana', exact: true }).getAttribute('aria-pressed')) !== 'true') fail('«En 1 semana» no queda marcado');
-  const isoPlus = (n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+  const isoPlus = (n) => page.evaluate((k) => new Date(Date.now() + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
   await page.locator('#rango-hasta').fill(await isoPlus(8));
   if ((await page.locator('[data-testid=rango-fechas] button[aria-pressed=true]').count()) !== 0) fail('con «hasta» = hoy + 8 no debería haber atajo marcado');
   await page.locator('#rango-hasta').fill(await isoPlus(3));
@@ -682,7 +682,7 @@ async function e2eRetro(width) {
   await assertPlaybackPersists(page, { prefix: 'rango', mapSel: '.citizen-map .map', label: `/me-llega-el-agua @${width}`, fail });
   // Un mes hacia atrás: lecturas medidas por la DMH
   await page.getByRole('button', { name: 'Hace 1 mes', exact: true }).click();
-  await page.locator('#rango-hasta').fill(await page.evaluate(() => new Date(Date.now() - 3 * 3600e3 - 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' })));
+  await page.locator('#rango-hasta').fill(await page.evaluate(() => new Date(Date.now() - 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' })));
   await page.waitForTimeout(1200);
   const tMes = (await page.getByTestId('respuesta').textContent()) ?? '';
   if (!/medido por la DMH/.test(tMes)) fail(`«Hace 1 mes»: el último día no dice «medido por la DMH»: ${tMes.slice(0, 160)}`);
@@ -810,7 +810,7 @@ async function e2eEquivalencia(width) {
   watch(page, errors, `equivalencia @${width}`);
   const fail = (m) => failures.push(`E2E equivalencia ciudadana/escenarios @${width}: ${m}`);
   await mockRain(page);
-  const plus = (n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+  const plus = (n) => page.evaluate((k) => new Date(Date.now() + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
   for (const date of ['2026-12-19', await plus(0), await plus(5), await plus(45)]) {
     await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}&desde=${date}&hasta=${date}`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => { const t = document.querySelector('.answer .answer-title'); return t && !/Calculando/.test(t.textContent ?? ''); }, null, { timeout: 20000 }).catch(() => fail(`${date}: la tarjeta no calculó`));
@@ -988,7 +988,7 @@ async function e2ePerspectiva(width) {
   const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   const fail = (m) => failures.push(`E2E perspectiva @${width}: ${m}`);
-  const d60 = new Date(Date.now() + 60 * 86400000).toISOString().slice(0, 10);
+  const d60 = new Date(Date.now() + 45 * 86400000).toISOString().slice(0, 10);
   await page.goto(`${origin}${BASE}/escenarios/?fuente=perspectiva&fecha=${d60}&caso=pesimista`, { waitUntil: 'networkidle' });
   try { await page.waitForSelector('.est-ok', { timeout: 20000 }); } catch { fail('/escenarios no calculó el nivel con la perspectiva'); }
   const est = (await page.locator('.est').first().textContent()) ?? '';
@@ -1196,7 +1196,7 @@ async function e2eS24Rain(path, width) {
   const fail = (m) => failures.push(`S24 lluvia ${path} @${width}: ${m}`);
   await mockRain(page); // pronóstico sintético: lluvia muy fuerte (62 mm, 85 %) en hoy + 2
   const citizen = path === '/me-llega-el-agua/';
-  const iso = (n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+  const iso = (n) => page.evaluate((k) => new Date(Date.now() + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
   const heavy = await iso(2); const dry = await iso(3);
   const base = citizen ? `?lat=${S24_POINT.lat}&lon=${S24_POINT.lon}&fecha=` : `?fuente=combinada&lat=${S24_POINT.lat}&lon=${S24_POINT.lon}&fecha=`;
   await page.goto(`${origin}${BASE}${path}${base}${heavy}`, { waitUntil: 'networkidle' });
@@ -1241,7 +1241,7 @@ await e2eEmasStale(390);
 // ---------------------------------------------------------------------------------------------------------------------------
 // S26 — experiencia de usuario: bloques plegados por defecto, guía de una sola vez, compartir y descargar la simulación
 const UX_URL = `/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`;
-const isoOffset = (page, n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+const isoOffset = (page, n) => page.evaluate((k) => new Date(Date.now() + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
 async function waitCitizenReady(page, fail) {
   await page.getByTestId('respuesta').waitFor({ timeout: 20000 });
   await page.waitForFunction(() => { const t = document.querySelector('.answer .answer-title'); return t && !/Calculando/.test(t.textContent ?? ''); }, null, { timeout: 20000 }).catch(() => fail('la tarjeta nunca salió de «Calculando…»'));
@@ -1606,11 +1606,18 @@ async function e2eS27(width) {
   for (const name of ['Pilar', 'Concepción', 'Bahía Negra']) {
     await sel.selectOption({ label: name });
     await page.waitForFunction((n) => (document.querySelector('#perspectiva')?.textContent ?? '').includes(n), name, { timeout: 15000 }).catch(() => fail(`al elegir ${name} el título de la perspectiva no cambió`));
-    try { await page.waitForSelector('[data-testid=perspectiva-selector] .chart canvas, [data-testid=perspectiva-selector] canvas', { timeout: 20000 }); } catch { fail(`${name}: sin gráfico de perspectiva`); }
+    await page.waitForTimeout(400);
     const txt = ((await page.getByTestId('perspectiva-selector').textContent()) ?? '').replace(/\s+/g, ' ');
     if (!/no oficial/i.test(txt) || !/puede fallar/i.test(txt)) fail(`${name}: sin el aviso «no oficial / puede fallar»`);
-    if (!/Lo más probable/.test(txt)) fail(`${name}: sin fechas clave de la perspectiva`);
-    if (!/reconstru/i.test(txt)) fail(`${name}: no aclara que la historia es reconstruida`);
+    if (/Perspectiva retenida hoy/.test(txt)) {
+      // retenida: tiene que decir por qué en palabras simples y no mostrar cifras de fechas clave
+      if (!/no fue confiable|referencia simple|demasiado pobre/.test(txt)) fail(`${name}: retenida sin motivo claro`);
+      if (/Lo más probable:/.test(txt)) fail(`${name}: retenida pero muestra cifras`);
+    } else {
+      try { await page.waitForSelector('[data-testid=perspectiva-selector] canvas', { timeout: 20000 }); } catch { fail(`${name}: sin gráfico de perspectiva`); }
+      if (!/Lo más probable/.test(txt)) fail(`${name}: sin fechas clave de la perspectiva`);
+      if (!/reconstru/i.test(txt)) fail(`${name}: no aclara que la historia es reconstruida`);
+    }
   }
   await page.screenshot({ path: join(shots, `s27-pronostico-selector-${width}.png`) });
   const swP = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -1683,7 +1690,7 @@ async function e2eS27(width) {
   if ((await selPr.locator('option').count()) < 6) fail('el selector del Paraná ofrece menos de 6 estaciones');
   await selPr.selectOption({ label: 'Ayolas' });
   const prTxt = ((await page.getByTestId('perspectiva-selector-parana').textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
-  if (!/regulado por las represas/.test(prTxt) || !/Lo más probable/.test(prTxt) || !/puede fallar/i.test(prTxt)) fail(`perspectiva del Paraná (Ayolas) incompleta: ${prTxt.slice(0, 300)}`);
+  if (!/regulan las represas|regulado por/.test((await page.locator('main').textContent().catch(() => '')) ?? '') || !/Lo más probable|Perspectiva retenida hoy/.test(prTxt) || !/puede fallar/i.test(prTxt)) fail(`perspectiva del Paraná (Ayolas) incompleta: ${prTxt.slice(0, 300)}`);
   const swS29 = await page.evaluate(() => document.documentElement.scrollWidth);
   if (swS29 > width) fail(`desborde horizontal en /pronostico (Paraná): ${swS29} > ${width}`);
   // 4) un lugar DENTRO del piloto sigue dando su veredicto (el índice no lo rompe)

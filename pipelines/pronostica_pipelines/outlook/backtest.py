@@ -67,6 +67,7 @@ PERIODS = {  # (desde, hasta) año de origen
 SUBSETS = {"nov_ene": (11, 12, 1), "dic": (12,), "oct_mar": (10, 11, 12, 1, 2, 3)}
 CAL_FROM_YEAR = 1990  # el margen de calibración se estima con el régimen reciente
 COVER_TARGET = 0.80
+MIN_COVERAGE = 0.70  # cobertura mínima de la banda p10–p90 en `confirmacion` para publicar un plazo
 
 
 def _common_origins(res: dict, h: int, names: tuple[str, ...]) -> set[int]:
@@ -85,6 +86,39 @@ def conformal_margin(arr: np.ndarray, d: Data, from_year: int = CAL_FROM_YEAR, u
     n = len(sc)
     k = min(int(np.ceil((n + 1) * COVER_TARGET)), n)
     return float(np.sort(sc)[k - 1])
+
+
+def holdout_margin(arr: np.ndarray, d: Data) -> float | None:
+    """Margen CQR que NO mira el periodo de confirmación (orígenes 2010–2017; si no alcanzan, 1990–2017).
+
+    Es el que se prueba en `confirmacion` y el mismo que se publica: la banda publicada es la banda evaluada.
+    """
+    delta = conformal_margin(arr, d, 2010, 2017)
+    return delta if delta is not None else conformal_margin(arr, d, 1990, 2017)
+
+
+def holdout_coverage(summary: dict, h: int, model: str) -> float | None:
+    """Fracción de observaciones de `confirmacion` (nov–ene, 2018+) dentro de la banda calibrada sin ese periodo."""
+    m = summary.get(("nov_ene", "confirmacion", h), {}).get(model)
+    return None if m is None else m["coverage_cal"]
+
+
+def reliable(summary: dict, h: int, model: str) -> bool:
+    cov = holdout_coverage(summary, h, model)
+    return cov is not None and cov >= MIN_COVERAGE
+
+
+def publishable_horizons(summary: dict, sel: dict[int, dict], horizons: tuple[int, ...]) -> list[int]:
+    """Plazos publicables: del más corto en adelante, mientras la banda del modelo elegido sea confiable.
+
+    Se corta en el primer plazo que falla (nunca se publica un plazo poco confiable ni quedan huecos).
+    """
+    out: list[int] = []
+    for h in sorted(horizons):
+        if h not in sel or not reliable(summary, h, sel[h]["model"]):
+            break
+        out.append(h)
+    return out
 
 
 def apply_margin(q: np.ndarray, delta: float | None) -> np.ndarray:
@@ -122,9 +156,7 @@ def summarize(res: dict, d: Data, horizons: tuple[int, ...]) -> dict:
                         continue
                     y, q = arr[m, 1], arr[m, 2:5]
                     cal_until = 2009 if pname == "larga" else 2017
-                    delta = conformal_margin(arr, d, 1945 if pname == "larga" else 2010, cal_until)
-                    if pname == "confirmacion" and delta is None:
-                        delta = conformal_margin(arr, d, 1990, 2017)
+                    delta = conformal_margin(arr, d, 1945, cal_until) if pname == "larga" else holdout_margin(arr, d)
                     qc = apply_margin(q, delta)
                     out.setdefault((sname, pname, h), {})[name] = {
                         "n": int(m.sum()), "mae": float(np.mean(np.abs(y - q[:, 1]))),

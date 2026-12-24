@@ -74,6 +74,9 @@
     "metrics": {
      "type": "string"
     },
+    "publication_rule": {
+     "type": "string"
+    },
     "selection_rule": {
      "type": "string"
     },

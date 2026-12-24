@@ -63,7 +63,10 @@ export default async function Pronostico() {
       {parana.length > 0 && (
         <>
           <h2 id="rio-parana">Río Paraná</h2>
-          <p className="lead">Perspectiva corta (hasta 45 días) y solo donde las pruebas la respaldan: el río lo regulan las represas de Itaipú y Yacyretá. Donde no publicamos cifras, decimos por qué.</p>
+          <p className="lead">
+            El río lo regulan las represas de Itaipú y Yacyretá. Publicamos una perspectiva corta (hasta 45 días) solo si en las pruebas acertó lo suficiente
+            {parana.some((o) => o.ol?.status === 'published') ? '; donde no, decimos por qué.' : ': hoy ninguna estación cumple, y en cada una decimos por qué. El nivel de hoy y la tendencia sí están.'}
+          </p>
           <OutlookStationPicker river="Paraná" stations={parana.map((o) => ({ id: o.id, name: o.name }))} initial={parana[0]?.id ?? ''} panels={paranaPanels} />
           <p className="muted">Del río Pilcomayo solo hay una estación con lectura al día (Pozo Hondo), sin historial suficiente para una perspectiva: se muestra su nivel en <Link href="/estaciones/dmh-2000086067/">su ficha</Link>.</p>
         </>

@@ -9,6 +9,7 @@ const MODEL_NAME: Record<string, string> = {
   persist: 'persistencia', clim: 'climatología', clim_change: 'cambio climatológico', analog: 'años análogos',
   ridge_loc: 'regresión con el propio río', ridge_up: 'regresión + aguas arriba', ridge_glofas: 'regresión + caudal GloFAS de hoy',
 };
+const isMonthEnd = (iso: string) => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).getUTCDate() === 1;
 const f2 = (n: number | null | undefined) => (typeof n === 'number' ? meters(n) : '—');
 
 /** Nombre corto del proxy de la reconstrucción («Puerto Pilcomayo», «Ladário»…) para frases corridas. */
@@ -21,11 +22,14 @@ export function OutlookSection({ outlook, history, recon, stationName, headingLe
   const isRef = sid === 'dmh-2000086218';
   const parana = isParanaOutlook(sid);
   const anchor = parana ? `perspectiva-${sid}` : 'perspectiva';
-  const title = parana ? `Perspectiva de las próximas semanas (río Paraná) · ${stationName}` : `Perspectiva hasta marzo (y más allá)${isRef ? '' : ` · ${stationName}`}`;
+  // Cada plazo se publica solo si su banda fue confiable en las pruebas: el horizonte real sale de `target_end`.
+  const reachesMarch = !parana && (outlook?.target_end ?? '') >= '2027-03-31';
+  const base = parana ? 'Perspectiva de las próximas semanas (río Paraná)' : reachesMarch ? 'Perspectiva hasta marzo (y más allá)' : 'Perspectiva del río';
+  const title = isRef ? base : `${base} · ${stationName}`;
   if (!outlook) {
     return (
       <>
-        <H id="perspectiva">Perspectiva hasta marzo (y más allá)</H>
+        <H id="perspectiva">Perspectiva del río</H>
         <div className="empty" role="status"><strong>Sin perspectiva publicada todavía.</strong> Se genera con <code>python -m pronostica_pipelines forecast outlook</code>.</div>
       </>
     );
@@ -42,7 +46,7 @@ export function OutlookSection({ outlook, history, recon, stationName, headingLe
         </p>
       ) : (
       <p className="lead">
-        Hasta dónde puede llegar el río en {stationName} en los próximos meses, usando todo lo disponible: la serie de la DMH, el nivel del río en {proxy} para completar el pasado{isRef ? ' y el hueco de 2026' : ''},
+        Hasta dónde puede llegar el río en {stationName} en los próximos {reachesMarch ? 'meses' : 'días o semanas'}, usando todo lo disponible: la serie de la DMH, el nivel del río en {proxy} para completar el pasado{isRef ? ' y el hueco de 2026' : ''},
         los niveles aguas arriba (Ladário, Porto Murtinho), el caudal modelado GloFAS y los años que se parecieron al actual. <strong>No sabe cuánto va a llover</strong>: a meses de distancia nadie lo sabe.
       </p>
       )}
@@ -56,7 +60,7 @@ export function OutlookSection({ outlook, history, recon, stationName, headingLe
           <div className="cards" aria-label="Fechas clave de la perspectiva">
             {outlook.key_dates?.map((k) => (
               <article key={k.date} className="card">
-                <h3>{parana ? dayMonth(k.date) : `Fin de ${dayMonth(k.date).split(' de ')[1]}`}</h3>
+                <h3>{isMonthEnd(k.date) ? `Fin de ${dayMonth(k.date).split(' de ')[1]}` : dayMonth(k.date)}</h3>
                 <p>Lo más probable: <strong>{f2(k.p50)} m</strong></p>
                 <p className="muted">Rango razonable 10–90 %: {f2(k.p10)} a {f2(k.p90)} m · a {k.horizon_days} días · {MODEL_NAME[k.model] ?? k.model}</p>
               </article>
@@ -74,7 +78,9 @@ export function OutlookSection({ outlook, history, recon, stationName, headingLe
             Línea azul: observado por la DMH. Gris punteado: reconstruido a partir de {proxy} (no es lectura de la DMH). Naranja: mediana de la perspectiva con su banda 10–90 %.
             {(outlook.official_projections ?? []).map((p) => ` Rombo violeta: ${p.label} (${meters(p.level_m)} m, ${dayMonth(p.date)}; ${p.source}).`).join('')}
             {' '}Perspectiva publicada hasta el {outlook.target_end ? dayMonth(outlook.target_end) : '—'}
-            {parana ? '; más allá no la publicamos porque en un río regulado deja de acertar.' : ` (mínimo prometido: ${outlook.minimum_end ? dayMonth(outlook.minimum_end) : '—'}); desde los ${outlook.long_range_from_days ?? 110} días la evaluación es más débil y la incertidumbre, mayor.`}
+            {(outlook.horizon_days ?? 0) < 200
+              ? '; más allá no publicamos cifras porque en las pruebas el rango de incertidumbre no fue confiable.'
+              : `; desde los ${outlook.long_range_from_days ?? 110} días la evaluación es más débil y la incertidumbre, mayor.`}
           </p>
           <Disclosure title="Cómo se calcula y qué tan bien acierta" memoryKey="perspectiva-metodo" testId="perspectiva-metodo">
           <p className="muted">

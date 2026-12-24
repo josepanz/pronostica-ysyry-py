@@ -25,13 +25,13 @@ convencionales), CI en cada push. Pendiente de cierre formal: probar `docker com
 - ✅ S20 Lluvia por lugar (Open-Meteo 16 días), anegamiento pluvial (hondonadas del DSM, separado del río), mapa con el agua del nivel más probable, rango desde/hasta con ▶, selector de ubicación único y lluvia de la cuenca alta evaluada en el backtest (ver `docs/methodology/seasonal-outlook.md`).
 - ✅ S22 Retrospectiva: rango hacia atrás hasta 1910 (serie reconstruida), nivel pasado medido/reconstruido ±σ/sin dato, respuesta en pasado, ▶ pasado→futuro con fuente por cuadro y agua del satélite de ese día (±3 días) sobre el agua simulada (`/me-llega-el-agua` y `/escenarios`).
 - ✅ S23 Lluvia observada: estaciones meteorológicas automáticas de la DMH (97, `emas/data.json`) y lluvia acumulada por día local (listado «Precipitación Acumulada»), ingesta horaria con historial, capa en `/mapa`, «Lluvia medida cerca» (≤ 25 km, estación al día), medido frente a pronosticado en `/pronostico` y línea en el aviso de Telegram (`docs/data-sources/dmh-emas.md`).
-- ✅ S27 Perspectiva estacional en 9 estaciones del río Paraguay (proxy y rezago elegidos por los datos, backtest y calibración por estación), perfil del agua conducido por ellas, búsqueda nacional de lugares sin conexión (OSM, ODbL) y respuesta para lugares fuera del piloto (estación más cercana y lluvia).
+- ✅ S27 Perspectiva estacional evaluada en 9 estaciones del río Paraguay (publicada solo donde y hasta donde es confiable; proxy y rezago elegidos por los datos, backtest y calibración por estación), perfil del agua conducido por ellas, búsqueda nacional de lugares sin conexión (OSM, ODbL) y respuesta para lugares fuera del piloto (estación más cercana y lluvia).
 - ✅ S17 Arreglos menores (contraste de botones, 404 de precarga, CHIRPS `rnl`/`sat`, pausa de Supabase).
 
 Todo pronóstico o perspectiva se publica como **experimental, no oficial, solo de referencia**, con su
 validación a la vista; el modelo se reentrena cada día con los datos nuevos.
 
-- 🟡 S29 Río Paraná y Pilcomayo/Chaco: escalas INA con niveles oficiales, perspectiva corta del Paraná donde acierta, respuesta por río fuera del piloto y estaciones agrupadas por río (implementado, pendiente de validar).
+- ✅ S29 Río Paraná y Pilcomayo/Chaco: escalas INA con niveles oficiales, respuesta por río fuera del piloto y estaciones agrupadas por río; perspectiva del Paraná evaluada y retenida (no fue confiable). Regla general: solo se publican plazos con banda 10–90 % que acertó ≥ 70 %.
 - ✅ S30 «Qué dice la prensa»: recolector automático de titulares (solo RSS/sitemaps de noticias, sin claves) sobre la crecida y los anegamientos, con filtro, sin duplicados, retención de 90 días y enlace a la nota original (`docs/data-sources/noticias.md`).
 
 ## Baja prioridad

@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086210",
-  "generated_at": "2026-12-24T02:49:41Z",
+  "generated_at": "2026-12-24T03:10:47Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
@@ -37,7 +37,7 @@
   "withheld_reasons": [
     "Está en el embalse de Itaipú: el nivel lo fija la operación de la represa, no el río.",
     "La reconstrucción histórica es demasiado pobre (r = 0.6734 < 0.9).",
-    "En las pruebas con años pasados ningún modelo le gana a la referencia simple (climatología o persistencia) a 7–45 días: el río está regulado por represas."
+    "El rango de incertidumbre no fue confiable en las pruebas con años recientes: a 7 días ya incluyó lo que pasó menos del 70 % de las veces."
   ],
   "origin": {
     "date": "2026-12-23",

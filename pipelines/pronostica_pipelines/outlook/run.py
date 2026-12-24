@@ -42,7 +42,11 @@ MIN_END = date.fromisoformat(os.environ.get("OUTLOOK_MIN_END", "2027-03-31"))  #
 MAX_HORIZON = int(os.environ.get("OUTLOOK_MAX_DAYS", "200"))  # alcance del ensamble GloFAS (≈ julio 2027)
 LONG_RANGE_FROM_DAYS = 110  # más allá de esto la evaluación tiene menos orígenes independientes: más incierto
 PARANA_MAX_HORIZON = 45  # días: río regulado; más allá la banda pierde demasiada cobertura en las pruebas recientes
-PARANA_KEY_OFFSETS = (7, 14, 30, 45)
+SHORT_KEY_OFFSETS = (7, 14, 30, 45)  # fechas clave cuando no entra ningún fin de mes (o en el Paraná)
+UNRELIABLE_REASON = (
+    "El rango de incertidumbre no fue confiable en las pruebas con años recientes: a 7 días ya incluyó lo que pasó "
+    "menos del 70 % de las veces."
+)
 KEY_DATES = (date(2027, 1, 31), date(2027, 2, 28), date(2027, 3, 31), date(2027, 4, 30), date(2027, 5, 31), date(2027, 6, 30))
 ANALOG_KEYS = 3
 PUBLISH_FROM = date(2020, 1, 1)  # filas publicadas de las reconstrucciones que no son la de Asunción
@@ -57,7 +61,7 @@ DISCLAIMER = (
 LIMITATIONS_ASU = [
     "No hay habilidad de pronóstico de lluvia a 3 meses: lo que aporta el modelo es el estado actual del río y de la cuenca (nivel, tendencia, caudal modelado) y cómo evolucionaron años parecidos; no sabe cuánto va a llover.",
     "El historial (1910–2020) es una reconstrucción a partir de Puerto Pilcomayo (INA) con un offset que cambió ≈ 0,18 m entre épocas; los niveles de años distintos no son exactamente comparables.",
-    "Las bandas p10–p90 se calibran con el backtest de 1945–2026; si el régimen cambia (cauce, cero de escala, clima), pueden quedar cortas: la cobertura real figura en la evaluación.",
+    "Las bandas p10–p90 se calibran con pruebas hasta 2017 y se verifican con 2018 en adelante; solo publicamos los plazos donde acertaron al menos el 70 % de las veces (se busca 80 %). Si el régimen cambia (cauce, cero de escala, clima), pueden quedar cortas.",
     "El nivel actual está en el borde superior de lo visto en el entrenamiento reciente: los modelos lineales pueden subestimar o sobrestimar en extremos nunca vistos.",
     "No es profundidad de agua en ningún barrio ni una alerta oficial.",
 ]
@@ -220,8 +224,8 @@ def verify(runs: list[dict], rec: Reconstruction) -> dict:
     return {"by_horizon": rows, "verified_points": int(sum(len(v) for v in by_h.values()))}
 
 
-def beats_reference(sel: dict[int, dict], horizons: tuple[int, ...] = (7, 14, 21, 30, 45)) -> bool:
-    """¿Algún candidato superó a la mejor línea base (regla de selección del backtest) en un horizonte de 7–45 días?"""
+def beats_reference(sel: dict[int, dict], horizons: tuple[int, ...] | list[int]) -> bool:
+    """¿Algún candidato superó a la mejor línea base (regla de selección del backtest) en alguno de los plazos dados?"""
     return any(sel[h]["model"] in CANDIDATES for h in horizons if h in sel)
 
 
@@ -258,7 +262,7 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
     res = bt.run_backtest(d, grid_h)
     summary = bt.summarize(res, d, grid_h)
     sel = bt.select(summary, grid_h)
-    margins = {k: bt.conformal_margin(v, d) for k, v in res.items()}
+    margins = {k: bt.holdout_margin(v, d) for k, v in res.items()}  # sin mirar `confirmacion`
     evaluation = {
         "station_id": sid, "generated_at": iso(now), "model_version": __version__,
         "protocol": {
@@ -266,7 +270,8 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
             "first_test_year": bt.FIRST_TEST_YEAR, "season_months": list(SEASON_MONTHS), "periods": {k: list(v) for k, v in bt.PERIODS.items()},
             "metrics": "mae_m = error absoluto medio de la mediana; pinball_m = pérdida pinball media sobre p10/p50/p90 (≈ CRPS aproximado); coverage = fracción de observaciones dentro de p10–p90 (objetivo 0,80); *_cal = con el margen de calibración CQR.",  # noqa: E501
             "selection_rule": "Por horizonte: la mejor línea base, salvo que un candidato la supere ≥ 2 % en `seleccion` (2010–2017) y no la empeore en `confirmacion` (2018–2026), con orígenes de nov–ene comunes a todos los modelos.",  # noqa: E501
-            "calibration": f"Margen CQR por (modelo, horizonte): cuantil 80 % de max(p10 − y, y − p90) en orígenes nov–ene desde {bt.CAL_FROM_YEAR}. En `confirmacion` el margen sale solo de orígenes ≤ 2017 (holdout honesto).",  # noqa: E501
+            "calibration": "Margen CQR por (modelo, horizonte): cuantil 80 % de max(p10 − y, y − p90) en orígenes nov–ene 2010–2017 (si no alcanzan, 1990–2017). La banda publicada usa ese mismo margen: `confirmacion` (2018+) nunca calibra.",  # noqa: E501
+            "publication_rule": f"Se publican los plazos, del más corto en adelante, mientras la cobertura p10–p90 en `confirmacion` sea ≥ {round(bt.MIN_COVERAGE * 100)} %; se corta en el primero que falla. Si no queda ninguno, o ningún candidato le gana a la línea base en los que quedan, la perspectiva se retiene.",  # noqa: E501
         },
         "models": {m: MODEL_LABELS[m] for m in MODELS},
         "selected": [{"horizon_days": h, **v} for h, v in sorted(sel.items())],
@@ -296,8 +301,12 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
         reasons.append(f"La última observación tiene {age} días de antigüedad (máximo {MAX_AGE_DAYS}).")
     if not sel:
         reasons.append("El backtest no produjo horizontes evaluables (historia reconstruida demasiado corta o sin datos suficientes).")
-    elif spec.river == "parana" and not beats_reference(sel):
-        reasons.append("En las pruebas con años pasados ningún modelo le gana a la referencia simple (climatología o persistencia) a 7–45 días: el río está regulado por represas.")  # noqa: E501
+    cap = PARANA_MAX_HORIZON if parana else MAX_HORIZON
+    good = bt.publishable_horizons(summary, sel, tuple(h for h in grid_h if h <= cap))
+    if sel and not good:
+        reasons.append(UNRELIABLE_REASON)
+    elif sel and not beats_reference(sel, good):
+        reasons.append(f"En las pruebas con años pasados ningún modelo le gana a la referencia simple (climatología o persistencia) en los plazos con un rango confiable (hasta {good[-1]} días).")  # noqa: E501
     if reasons:
         if spec.note:
             reasons.insert(0, spec.note)
@@ -305,10 +314,7 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
         write_validated(out_dir / f"{sid}.json", "outlook", doc)
         return doc
 
-    hmax = min(max(grid_h), PARANA_MAX_HORIZON if parana else MAX_HORIZON)
-    grid = [h for h in grid_h if h <= hmax]
-    if hmax not in grid:
-        grid.append(hmax)
+    grid = list(good)
     train_all = np.arange(100, d.n)
     train_all = train_all[(train_all % 2 == 0) & np.isfinite(d.x[train_all])]
     # ¿el estado de hoy está fuera de lo visto en esta época? (nivel o tendencia de 30 días > p99 de la ventana estacional)
@@ -332,6 +338,9 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
         pr = predict_models(d, tr, np.array([origin]), h, month, (name,))[name][0]
         if not np.isfinite(pr).all():  # p. ej. sin GloFAS hoy: caer a la mejor línea base del horizonte cercano
             name = sel[near]["best_baseline"]
+            if not bt.reliable(summary, h, name):
+                grid = grid[: grid.index(h)]
+                break
             pr = predict_models(d, tr, np.array([origin]), h, month, (name,))[name][0]
         delta = margins.get((name, near))
         if delta is not None:
@@ -344,6 +353,11 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
                 pr = np.array([min(pr[0], pa[0]), pr[1], max(pr[2], pa[2])])
         q_grid.append(pr)
         model_at.append(name)
+    if not grid:
+        doc = {**base, "status": "withheld", "withheld_reasons": [UNRELIABLE_REASON], "origin": {"date": origin_date.isoformat(), "level_m": _r(d.x[origin], 2)}}
+        write_validated(out_dir / f"{sid}.json", "outlook", doc)
+        return doc
+    hmax = grid[-1]
     hs = [0, *grid]
     path = _interp_path(hs, np.array(q_grid), hmax)
     model_of = [model_at[int(np.argmin([abs(g - h) for g in hs[1:]])) + 1] if h > 0 else "-" for h in range(hmax + 1)]
@@ -353,7 +367,9 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
 
     key = []
     detail_h = []
-    key_dates = tuple(origin_date + timedelta(days=k) for k in PARANA_KEY_OFFSETS) if parana else KEY_DATES
+    offsets = tuple(origin_date + timedelta(days=k) for k in sorted({*(k for k in SHORT_KEY_OFFSETS if k <= hmax), hmax}))
+    month_ends = tuple(kd for kd in KEY_DATES if 1 <= (kd - origin_date).days <= hmax)
+    key_dates = offsets if parana or not month_ends else month_ends
     for kd in key_dates:
         h = (kd - origin_date).days
         if h < 1 or h > hmax:
@@ -386,11 +402,10 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
                 sk[f"{tag}_coverage_cal"] = _r(tbl[mname]["coverage_cal"], 2)
         skill.append(sk)
 
-    if parana:
-        cov = next((x.get("recent_coverage_cal") for x in skill if x["horizon_days"] == 30), None)
-        if cov is not None:
-            base["limitations"] = [*limitations, f"En las pruebas recientes (2018 en adelante) la banda a 30 días incluyó lo que pasó el {round(cov * 100)} % de las veces, no el 80 % buscado: la incertidumbre real es mayor que la que se ve."]  # noqa: E501
-        base["minimum_end"] = (origin_date + timedelta(days=hmax)).isoformat()
+    if hmax < MAX_HORIZON:
+        why = "el río está regulado y no se publica más allá" if parana and hmax >= PARANA_MAX_HORIZON else f"más allá, el rango 10–90 % incluyó lo que pasó menos del {round(bt.MIN_COVERAGE * 100)} % de las veces en las pruebas con años recientes"
+        base["limitations"] = [f"Publicamos solo hasta {hmax} días: {why}.", *limitations]
+    base["minimum_end"] = min(MIN_END, origin_date + timedelta(days=hmax)).isoformat()
 
     doc = {
         **base, "target_end": (origin_date + timedelta(days=hmax)).isoformat(), "status": "published",
