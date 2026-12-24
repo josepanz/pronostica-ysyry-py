@@ -383,10 +383,13 @@ async function e2eCiudadano(width, scheme = 'light') {
     if (await fin.getAttribute('aria-pressed') !== 'true') fail('el botón «Fin de …» no queda marcado');
     // El interruptor oculta el rayado ámbar
     await page.getByLabel(/peor caso razonable \(rayado ámbar\)/).uncheck();
+    // S28: las calles naranjas tienen casilla propia; se apagan aparte para medir solo el rayado.
+    await page.getByTestId('toggle-calles-peor').uncheck();
     await page.waitForTimeout(1200);
     const wAmb = await waterPixels(page, mapSel);
     if (wAmb.amber > 50) fail(`con el peor caso oculto sigue el rayado ámbar (${wAmb.amber} px)`);
     await page.getByLabel(/peor caso razonable \(rayado ámbar\)/).check();
+    await page.getByTestId('toggle-calles-peor').check();
   } else fail('no hay botón «Fin de …» (¿perspectiva publicada?)');
   // S20 — rango «desde / hasta»: el calendario marca (o no) el atajo y ▶ recorre SOLO ese rango, con fecha en el enlace
   await page.getByRole('button', { name: 'En 1 semana', exact: true }).click();
@@ -698,13 +701,18 @@ async function e2eRetro(width) {
   if (!(await chk.isChecked()) || (await chk.isDisabled())) fail('con máscara de ese día, la capa del satélite no está encendida por defecto');
   const sarTxt = (await page.locator('.sar-evidence').first().textContent().catch(() => '')) ?? '';
   if (!/pasada del sat[eé]lite de ese d[ií]a \(19 de diciembre de 2026\)/.test(sarTxt)) fail(`evidencia del lugar no nombra la pasada de ese día: ${sarTxt.slice(0, 160)}`);
+  // El mapa se centra antes de cada captura: si no, la cabecera fija puede taparlo en una sola y falsear la diferencia.
+  const centerMap = () => page.locator('.citizen-map').first().evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await centerMap();
+  await page.waitForTimeout(500);
   const withSar = await page.locator('.citizen-map').first().screenshot();
   await chk.uncheck();
+  await centerMap();
   await page.waitForTimeout(1200);
   const noSar = await page.locator('.citizen-map').first().screenshot();
   const diff = await diffPixels(page, withSar, noSar);
   answersLog.push(`@${width} satélite 19-12-2026: ${diff} px cambian al apagar la capa`);
-  if (diff < 800) fail(`apagar la capa del satélite casi no cambia el mapa (${diff} px): ¿no se superpuso?`);
+  if (diff < 300) fail(`apagar la capa del satélite casi no cambia el mapa (${diff} px): ¿no se superpuso?`);
   await chk.check();
   await page.waitForTimeout(1200);
   await page.screenshot({ path: join(shots, `retro-satelite-${width}.png`), fullPage: true });
@@ -1574,6 +1582,85 @@ async function e2eContexto(width, scheme = 'light') {
 for (const w of [360, 390, 768, 1440]) await e2eContexto(w);
 await e2eContexto(390, 'dark');
 await e2eContexto(1440, 'dark');
+// S28 — lugares de referencia (capa y búsqueda), zonas del corredor (Concepción, Pilar) y casilla propia de calles naranjas.
+async function e2eS28(width, scheme = 'light') {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, colorScheme: scheme, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `s28 @${width} ${scheme}`);
+  const fail = (m) => failures.push(`S28 @${width} ${scheme}: ${m}`);
+  const tag = `${scheme === 'dark' ? 'dark-' : ''}${width}`;
+  await mockRain(page);
+  const mapSel = '.citizen-map';
+  const open = async (lat, lon) => {
+    await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${lat}&lon=${lon}`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('canvas.maplibregl-canvas', { timeout: 20000 });
+    await page.waitForFunction(() => { const x = document.querySelector('.answer .answer-title'); return x && !/Calculando/.test(x.textContent ?? ''); }, null, { timeout: 20000 }).catch(() => fail('la respuesta quedó en «Calculando…»'));
+    await page.getByRole('button', { name: 'Ver en el mapa' }).first().click();
+    await page.locator(mapSel).scrollIntoViewIfNeeded();
+    await page.waitForTimeout(2500);
+  };
+  // Lugares de referencia: visibles al acercar, con casilla
+  await open(CIUDADANO.lat, CIUDADANO.lon);
+  await page.waitForFunction(() => Number(document.querySelector('[data-testid=poi-panel]')?.getAttribute('data-poi-applied') ?? 0) > 100, null, { timeout: 20000 }).catch(() => fail('la capa de lugares de referencia no se cargó'));
+  await page.waitForTimeout(1500);
+  const withPoi = await page.locator(mapSel).screenshot();
+  await page.screenshot({ path: join(shots, `s28-lugares-${tag}.png`), fullPage: false });
+  await page.locator('#ciud-poi').uncheck();
+  await page.waitForTimeout(1500);
+  const poiDiff = await pixelDiff(page, withPoi, await page.locator(mapSel).screenshot());
+  answersLog.push(`@${width} S28 lugares de referencia: ${poiDiff} px cambian con la casilla`);
+  if (poiDiff < 300) fail(`la capa de lugares casi no se ve a zoom alto (${poiDiff} px)`);
+  await page.locator('#ciud-poi').check();
+  // Casilla naranja independiente del rayado ámbar
+  const orange = page.getByTestId('toggle-calles-peor');
+  const amber = page.getByLabel(/rayado ámbar/);
+  if (!(await orange.isChecked()) || !(await amber.isChecked())) fail('ámbar y naranja deben arrancar encendidos');
+  const leg = async () => ((await page.getByTestId('leyenda-calles').textContent()) ?? '');
+  if (!/naranja/.test(await leg())) fail('la leyenda no menciona las calles naranjas');
+  await orange.uncheck();
+  if (/naranja/.test(await leg()) || !(await amber.isChecked())) fail('apagar las naranjas debe quitar solo las naranjas');
+  await orange.check();
+  await amber.uncheck();
+  if (!(await orange.isChecked()) || !/naranja/.test(await leg())) fail('apagar el ámbar no debe apagar las calles naranjas');
+  await amber.check();
+  // Búsqueda por nombre
+  await page.getByLabel(/Dirección, coordenadas/).fill('Biggie');
+  const found = page.getByTestId('lugares-referencia').locator('li button');
+  await found.first().waitFor({ timeout: 10000 }).catch(() => fail('buscar «Biggie» no devuelve lugares de referencia'));
+  const n = await found.count();
+  answersLog.push(`@${width} S28 búsqueda «Biggie»: ${n} resultados`);
+  if (n > 0) {
+    await page.screenshot({ path: join(shots, `s28-busqueda-${tag}.png`), fullPage: false });
+    await found.first().click();
+    if ((await page.getByTestId('lugares-referencia').count()) !== 0) fail('la lista sigue abierta tras elegir un lugar');
+  }
+  // Zonas del corredor: agua dibujada y aviso de estimación más incierta
+  for (const [name, lat, lon, zone] of [['Concepción', -23.406, -57.437, 'concepcion'], ['Pilar', -26.858, -58.303, 'pilar']]) {
+    await open(lat, lon);
+    await page.waitForFunction((z) => (document.querySelector('[data-testid=zonas-mapa]')?.getAttribute('data-zones') ?? '').includes(z), zone, { timeout: 20000 }).catch(() => fail(`${name}: no se cargó el mapa de agua de la zona`));
+    await page.waitForTimeout(2500);
+    const title = ((await page.locator('.answer .answer-title').first().textContent()) ?? '').trim();
+    const px = await waterPixels(page, mapSel);
+    answersLog.push(`@${width} S28 ${name}: ${title} | azul ${px.blue} px, ámbar ${px.amber} px`);
+    if (/Fuera del área/.test(title)) fail(`${name}: dice fuera del área`);
+    if (px.blue + px.amber < 300) fail(`${name}: el mapa no muestra agua (${px.blue} azul, ${px.amber} ámbar)`);
+    if ((await page.getByTestId('nota-zona').count()) === 0) fail(`${name}: falta el aviso de zona`);
+    await page.screenshot({ path: join(shots, `s28-${zone}-${tag}.png`), fullPage: false });
+  }
+  // Fuera de toda zona: «sin mapa»
+  await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=-22.5&lon=-55.7`, { waitUntil: 'networkidle' });
+  await page.getByText(/Sin mapa de agua para este lugar/).first().waitFor({ timeout: 20000 }).catch(() => fail('fuera de las zonas no dice «sin mapa»'));
+  // /mapa: casilla de lugares y ficha del punto con el raster de la zona
+  await page.goto(`${origin}${BASE}/mapa/?lat=-23.406&lon=-57.437`, { waitUntil: 'networkidle' });
+  await page.getByTestId('nota-zona').first().waitFor({ timeout: 20000 }).catch(() => fail('/mapa: la ficha de un punto de Concepción no usa la zona'));
+  await page.waitForFunction(() => Number(document.querySelector('[data-testid=poi-panel]')?.getAttribute('data-poi-applied') ?? 0) > 100, null, { timeout: 20000 }).catch(() => fail('/mapa: sin capa de lugares'));
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  for (const e of errors) consoleNotes.push(`s28 @${width}: ${e}`);
+  await ctx.close();
+}
+for (const w of [390, 1440]) await e2eS28(w);
+await e2eS28(390, 'dark');
 await browser.close();
 server.close();
 if (answersLog.length) console.log('\nRespuestas del flujo e2e (centro de Asunción, coordenadas genéricas):\n  ' + answersLog.join('\n  '));
