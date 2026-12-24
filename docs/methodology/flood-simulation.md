@@ -355,3 +355,25 @@ Lo que aparece en Limpio no es el río: son las calles en hondonada (5b).
 - Calibración con 10 observaciones; el desvío (−1,62 m) puede variar con otras crecidas y no separa datum de error del relieve.
 - No hay hidráulica: ni caudal, ni duración, ni rezago entre estaciones (en una crecida el agua tarda días en bajar), ni remanso real; los diques y costaneras no están.
 - La lluvia local (anegamiento pluvial) es aparte (S20): muchas calles anegadas lo están por lluvia, no por el río.
+
+## S28 — corredor Concepción–Pilar y defensas contra el río
+
+**Zonas.** Además del piloto: Concepción, Villeta, Alberdi y Pilar (cascos urbanos con margen, `curated/flood_zones.yml`), con
+FABDEM, semillas del río Paraguay de OSM, cauces quemados 2 m y la superficie del agua del perfil entre estaciones. Fuera de
+ellas no hay mapa. Comando `flood zones` (una consulta Overpass por corrida; `--offline` reusa la respuesta guardada).
+
+**Desvío en las zonas.** Se usa el calibrado en el piloto (−1,62 m). Contraste con Sentinel-2 (13 y 18-12-2026, agua fuera del
+cauce permanente JRC, única evidencia local): el IoU mejora frente a desvío 0 en las cuatro (13-12 / 18-12): Concepción
+0,18→0,20 / 0,32→0,37; Villeta 0,17→0,27 / 0,51→0,54; Alberdi 0,07→0,12 / 0,18→0,20; Pilar 0,16→0,19 / 0,13→0,17. La falsa
+alarma sigue alta (0,46–0,89) y en Pilar el 18-12 el acierto es de solo 0,42: son mapas **más inciertos que el piloto**. Las
+máscaras no ven agua bajo techos ni árboles.
+
+**Defensas.** De OSM: `man_made=dyke|embankment`, `embankment=dyke`, `barrier=retaining_wall` (≥ 300 m y a ≤ 900 m del río) y
+avenidas «Costanera» (sin puentes, proyectos ni ciclovías), a ≤ 1,5 km del río. Cota = percentil 75 de FABDEM a lo largo de la
+línea (no el máximo: cae en barrancas, hasta 81 m s.n.m. en Asunción). En el modelo, la línea queda a `cota − 1 m`; el río entra
+detrás cuando supera eso o rodea los extremos. El ámbar (nivel alto + 2,5 m) la sigue mostrando como «podría llegar».
+
+**Límite principal.** Las cotas **no son oficiales ni medidas**. FABDEM deriva de datos de 2011–2015: no ve obras posteriores
+(partes de las costaneras de Asunción) y con celdas de 30 m suaviza terraplenes angostos. Varias cotas estimadas quedan por
+debajo del nivel actual del río, así que el mapa puede dibujar agua donde en realidad hay defensa. No se consideran bombeo,
+filtración ni roturas. No se encontró fuente abierta y sin cuenta con cotas de coronamiento.

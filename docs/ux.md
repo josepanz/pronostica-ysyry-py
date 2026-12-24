@@ -50,3 +50,16 @@ Reglas:
   si no, «Descargar». Se muestra progreso y se puede cancelar.
 - Límites: sin MediaRecorder (Safari antiguo) no se ofrece video, pero sí imagen y GIF. En `/escenarios` con cota hipotética solo hay imagen
   (no hay fechas que recorrer).
+
+## Lugares de referencia, zonas y defensas (S28)
+
+- «Lugares de referencia» vive en «Capas y opciones del mapa» (encendida; se ven desde el zoom 13, nombres desde 14,5). Íconos
+  dibujados en el navegador: letra blanca sobre color con borde blanco y aro oscuro (legibles en claro y oscuro). El popup da
+  nombre, tipo y «¿Me llega el agua aquí?».
+- La búsqueda muestra un grupo «Lugares de referencia» mientras se escribe (desde 3 letras), con «cerca de Barrio, Ciudad».
+  Otro grupo (barrios y ciudades) puede convivir: cada grupo tiene su título.
+- Fuera de toda área con mapa se dice «sin mapa de agua» y en qué ciudades sí hay. En las zonas del corredor el aviso «estimación
+  más incierta» está siempre a la vista; el porqué se pliega.
+- Defensas: «Detrás de la costanera o defensa: protegido mientras el río en X no supere ~N m (estimado…)». Si la última lectura
+  ya supera N, se agrega «no cuentes con esa protección».
+- Las calles naranjas tienen casilla propia (encendida por defecto); rojo y violeta no cambian.
