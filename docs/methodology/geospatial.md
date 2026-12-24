@@ -1,5 +1,7 @@
 # Metodología geoespacial
 
+**Idioma / Language:** [Español](geospatial.md) · [English](geospatial.en.md)
+
 Qué calcula la ficha del punto, con qué datos y qué **no** significa. Estimación informativa, no constituye una
 alerta oficial ni sustituye indicaciones de las autoridades.
 

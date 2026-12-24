@@ -1,5 +1,7 @@
 # Validación temporal de los baselines
 
+**Idioma / Language:** [Español](validation.md) · [English](validation.en.md)
+
 Resumen del esquema de validación de `evaluate baselines` (detalle de modelos y resultados en
 [`forecasting.md`](forecasting.md)).
 

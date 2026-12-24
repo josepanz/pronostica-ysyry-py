@@ -1,5 +1,7 @@
 # Cómo contribuir a Pronostica Ysyry PY
 
+**Idioma / Language:** [Español](CONTRIBUTING.md) · [English](CONTRIBUTING.en.md)
+
 Gracias por tu interés. Pronostica Ysyry PY es un observatorio abierto de agua e inundaciones del Paraguay, hecho por una iniciativa ciudadana independiente. Antes de empezar, leé el [README.es.md](README.es.md) y el [plan](docs/PLAN.md). La fuente de verdad del alcance es el plan.
 
 Las contribuciones se publican bajo la licencia del código, AGPL-3.0-or-later (ver [LICENSE](LICENSE)).
@@ -57,6 +59,7 @@ Los tests de `pipelines` no usan red. Los datos sintéticos van solo en `**/fixt
 - Explicá qué cambia, por qué y cómo lo probaste.
 - Si tocás datos publicados (`data/published/v1/`), explicá la fuente y la evidencia.
 - Si el cambio altera el contrato, va primero en `contracts/` (ver abajo).
+- Toda documentación nueva o modificada debe actualizarse en los dos idiomas (español e inglés).
 - No commitees artefactos generados ni datos crudos (`data/raw/` está ignorado).
 
 ## Cambios de contrato

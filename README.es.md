@@ -1,5 +1,7 @@
 # Pronostica Ysyry PY
 
+**Idioma / Language:** [Español](README.es.md) · [English](README.md)
+
 Observatorio abierto de agua e inundaciones del Paraguay. Reúne lecturas oficiales de nivel de río, las acumula día a día con su fuente y las muestra junto con la elevación del terreno de cualquier punto consultado.
 
 > Pronostica Ysyry PY es una iniciativa ciudadana independiente. No es un servicio oficial ni emite alertas. Ante una emergencia seguí las indicaciones de la DMH y de la SEN.
@@ -101,6 +103,8 @@ Pendiente: ver [docs/operations/database.md](docs/operations/database.md).
 ## Cómo contribuir
 
 Leé [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir un PR. Para reportar un problema de seguridad, seguí [SECURITY.md](SECURITY.md). Las normas de convivencia están en [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+Toda la documentación se mantiene en español e inglés. La excepción es la [solicitud de acceso a la información a la DMH](docs/governance/solicitud-dmh-2026-12-20.md), una carta formal escrita solo en español.
 
 ## Licencias
 

@@ -1,5 +1,7 @@
 # Decisiones de arquitectura (ADR resumidos)
 
+**Idioma / Language:** [Español](decisions.md) · [English](decisions.en.md)
+
 Las ADR-001..008 de la especificación original siguen vigentes salvo lo que se reemplaza acá.
 
 - **ADR-001 (reemplazada)** — GitHub es el repositorio primario y público; GitLab puede ser espejo.

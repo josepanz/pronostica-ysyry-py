@@ -1,5 +1,7 @@
 # Metodología — agua observada por radar (S15)
 
+**Idioma / Language:** [Español](sar-water.md) · [English](sar-water.en.md)
+
 > **Observado por satélite (radar), estimación automática, puede fallar.** Estimación informativa, no constituye una
 > alerta oficial ni sustituye indicaciones de las autoridades.
 

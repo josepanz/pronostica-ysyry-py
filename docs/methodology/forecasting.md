@@ -1,5 +1,7 @@
 # Pronóstico de nivel: baselines (slice 0.5)
 
+**Idioma / Language:** [Español](forecasting.md) · [English](forecasting.en.md)
+
 > Este documento cubre la **evaluación retrospectiva de baselines** (0.5-a, S7) y, al final, el **pronóstico operativo
 > experimental** con salvaguardas (S10, ver [«Pronóstico operativo experimental (S10)»](#pronóstico-operativo-experimental-s10)).
 > La evaluación de baselines por sí sola no emite pronósticos: la serie reciente tiene un hueco (2026-01 a 2026-12-05).

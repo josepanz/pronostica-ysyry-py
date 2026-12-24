@@ -1,5 +1,7 @@
 # Contrato de datos publicados (v1)
 
+**Idioma / Language:** [Español](README.md) · [English](README.en.md)
+
 Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/data/v1/`; la API
 (slice 2) expondrá el mismo contenido en `/api/v1`. Validar con JSON Schema 2020-12.
 

@@ -1,5 +1,7 @@
 # Metodología — lluvia (0.5)
 
+**Idioma / Language:** [Español](rain.md) · [English](rain.en.md)
+
 ## Lluvia histórica: CHIRPS v3.0 (publicada)
 - **Producto**: CHIRPS v3.0 *final*, variante **`rnl`** (reparto diario con ERA5), diario, 0,05° (~5 km), en
   `data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/{año}/chirps-v3.0.rnl.{año}.{mm}.{dd}.tif`.

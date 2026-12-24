@@ -1,5 +1,7 @@
 # pronostica-pipelines
 
+**Idioma / Language:** [Español](README.md) · [English](README.en.md)
+
 Pipelines que producen `data/published/v1/` (contrato en `../contracts/`). Python ≥ 3.12.
 
 ## Instalar y probar

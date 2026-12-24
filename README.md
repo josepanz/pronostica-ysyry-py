@@ -1,5 +1,7 @@
 # Pronostica Ysyry PY
 
+**Idioma / Language:** [Español](README.es.md) · [English](README.md)
+
 Open observatory for water and floods in Paraguay. It gathers official river-level readings, accumulates them day by day with their source, and shows them together with the terrain elevation of any point you check.
 
 > Pronostica Ysyry PY es una iniciativa ciudadana independiente. No es un servicio oficial ni emite alertas. Ante una emergencia seguí las indicaciones de la DMH y de la SEN.
@@ -8,7 +10,7 @@ Open observatory for water and floods in Paraguay. It gathers official river-lev
 
 - Site: https://josepanz.github.io/pronostica-ysyry-py/
 - Repository: https://github.com/josepanz/pronostica-ysyry-py
-- Version: 0.1 in progress (see [ROADMAP.md](ROADMAP.md))
+- Version: 0.1 in progress (see [ROADMAP.en.md](ROADMAP.en.md))
 - Language: English (this file). Spanish version (primary): [README.es.md](README.es.md)
 
 ## What it is
@@ -25,7 +27,7 @@ Pronostica Ysyry PY is a generic brand for adding water and climate modules for 
 - **Daily series for Asunción 2021–2025** from the DMH Hydrological Yearbooks, plus daily accumulation of the current reading. Each value shows date, source and quality. A documented correction exists for 03-01-2023 (−0.25 m, quality `estimated`).
 - **Annual extremes for Asunción 1980–2026**, transcribed by hand from a chart published by ANNP.
 - **1983 event** (`/eventos/1983`): peak of 9.01 m on 29-05-1983 according to the DMH table, with what is documented and its limits. There is no daily series for 1983.
-- **Source catalogue** with status, license and limitations for each source (see [DATA_LICENSES.md](DATA_LICENSES.md)).
+- **Source catalogue** with status, license and limitations for each source (see [DATA_LICENSES.en.md](DATA_LICENSES.en.md)).
 - **Methodology** and **data** (downloads) pages.
 
 ### What is NOT there yet
@@ -34,7 +36,7 @@ Pronostica Ysyry PY is a generic brand for adding water and climate modules for 
 - **Flood simulation and flood perimeters**: do not exist.
 - **Alerts or risk traffic lights**: we do not issue alerts.
 - **Satellite (SAR) and scenarios**: roadmap.
-- **FastAPI + PostGIS API** (S2): pending. Database and API will be documented in [docs/operations/database.md](docs/operations/database.md) once ready.
+- **FastAPI + PostGIS API** (S2): pending. Database and API will be documented in [docs/operations/database.en.md](docs/operations/database.en.md) once ready.
 - **DMH automatic stations** (`indexautomatica.php`): outside 0.1 (no code, no coordinates, no series).
 - **1983 as a daily series**: no downloadable source with a clear license.
 
@@ -45,7 +47,7 @@ Informational estimate, not an official alert, and it does not replace instructi
 - A GitHub Actions workflow runs the Python pipelines (daily cron) and publishes versioned JSON, CSV and GeoTIFF files to `data/published/v1/`.
 - The web app is Next.js exported as a static site to GitHub Pages and reads those files; there is no server.
 - `contracts/` defines the data contract (JSON Schema 2020-12) that pipelines, web and, in S2, the API validate against.
-- Full decisions and rationale: [docs/architecture/decisions.md](docs/architecture/decisions.md). Plan and slices: [docs/PLAN.md](docs/PLAN.md).
+- Full decisions and rationale: [docs/architecture/decisions.en.md](docs/architecture/decisions.en.md). Plan and slices: [docs/PLAN.en.md](docs/PLAN.en.md).
 
 ## Requirements
 
@@ -98,17 +100,19 @@ npm run lint && npm run typecheck && npm test
 
 ## Database and API (S2)
 
-Pending: see [docs/operations/database.md](docs/operations/database.md).
+Pending: see [docs/operations/database.en.md](docs/operations/database.en.md).
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR (in Spanish). To report a security issue, follow [SECURITY.md](SECURITY.md). Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Read [CONTRIBUTING.en.md](CONTRIBUTING.en.md) before opening a PR. To report a security issue, follow [SECURITY.en.md](SECURITY.en.md). Code of conduct: [CODE_OF_CONDUCT.en.md](CODE_OF_CONDUCT.en.md).
+
+All documentation is kept in Spanish and English. The exception is the [access-to-information request to the DMH](docs/governance/solicitud-dmh-2026-12-20.md), a formal letter written in Spanish only.
 
 ## Licenses
 
 - **Code**: GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later). See [LICENSE](LICENSE).
-- **Data**: each source has its own license or terms; the AGPL for the code does **not** cover the data. See [DATA_LICENSES.md](DATA_LICENSES.md). The DMH license is **desconocida — pendiente de verificación** (unknown, pending verification).
-- **Dependencies**: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Data**: each source has its own license or terms; the AGPL for the code does **not** cover the data. See [DATA_LICENSES.en.md](DATA_LICENSES.en.md). The DMH license is **desconocida — pendiente de verificación** (unknown, pending verification).
+- **Dependencies**: see [THIRD_PARTY_NOTICES.en.md](THIRD_PARTY_NOTICES.en.md).
 - **Citation**: see [CITATION.cff](CITATION.cff).
 
 ## Limitations
@@ -117,7 +121,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR (in Spanish). To rep
 - 15 of the 31 stations have no location published by the source; the other 16 use the coordinates from the DMH Hydrological Yearbooks. No gauge zero datum is published.
 - Elevation is a ~30 m DSM (includes buildings and vegetation). It is not the floor level of a dwelling nor flood data.
 - Proximity to a station does not imply a hydraulic relationship with the checked point.
-- Some source values are anomalous and are published unchanged, flagged according to [docs/data-sources/quality.md](docs/data-sources/quality.md).
+- Some source values are anomalous and are published unchanged, flagged according to [docs/data-sources/quality.en.md](docs/data-sources/quality.en.md).
 - DMH and ANNP licenses are not verified. The ANNP extremes are transcribed manually without a second reading.
 
 Informational estimate, not an official alert, and it does not replace instructions from the authorities.

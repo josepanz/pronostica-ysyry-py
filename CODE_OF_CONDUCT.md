@@ -1,5 +1,7 @@
 # Código de convivencia
 
+**Idioma / Language:** [Español](CODE_OF_CONDUCT.md) · [English](CODE_OF_CONDUCT.en.md)
+
 Pronostica Ysyry PY adopta el [Contributor Covenant, versión 2.1](https://www.contributor-covenant.org/es/version/2/1/code_of_conduct/) como código de convivencia para todos los espacios del proyecto: repositorio, issues, pull requests, discusiones y el sitio.
 
 ## Resumen
