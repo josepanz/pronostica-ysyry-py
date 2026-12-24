@@ -355,3 +355,32 @@ Lo que aparece en Limpio no es el río: son las calles en hondonada (5b).
 - Calibración con 10 observaciones; el desvío (−1,62 m) puede variar con otras crecidas y no separa datum de error del relieve.
 - No hay hidráulica: ni caudal, ni duración, ni rezago entre estaciones (en una crecida el agua tarda días en bajar), ni remanso real; los diques y costaneras no están.
 - La lluvia local (anegamiento pluvial) es aparte (S20): muchas calles anegadas lo están por lluvia, no por el río.
+
+## S27 — nivel por lugar con las perspectivas de cada estación, y lugares fuera del mapa
+
+### Regla del nivel del río en cada estación del perfil (fechas de perspectiva, más de 14 días)
+
+El mapa, el texto y la regla 🟢🟡🔴 siguen pasando por `waterBand` → `surfaceAt` (`lib/scenarios/model.ts`, `surface.ts`): un solo lugar. Lo nuevo es de dónde sale el nivel de cada nudo del perfil.
+Prioridad por estación del perfil (distinta de Asunción, que es el ancla y lleva el nivel de la fecha):
+
+1. **Lectura medida ese día** de esa estación (`recent`, solo hoy y el pasado reciente);
+2. **la perspectiva propia de esa estación** (`outlook/{estación}.json`: mediana para el nivel «probable», p10/p90 para la banda y p90 para el caso pesimista) si está publicada, vigente (≤ 7 días) y cubre la fecha (`stationLevelsOn` en `lib/outlook/shared.ts`);
+3. **la regresión con Asunción** de 2021–2026 (`a + b·nivel_Asunción`), como antes.
+
+El nivel por lugar sigue siendo `superficie(lat, niveles de los nudos) + desvío calibrado`; la banda ámbar usa los p90 de cada estación y el azul sus medianas. La regla aplica solo a la fuente
+«perspectiva» (o «combinada» más allá de 14 días) y respeta el escenario elegido (S26): «pesimista» usa el p90 de cada estación; «al ritmo de la última semana» no usa perspectivas (solo llega a 14 días, anclado en Asunción): hasta 14 días el nivel es el de siempre (observado → pronóstico oficial DMH → tendencia amortiguada, anclado en Asunción) y las demás estaciones salen de la regresión;
+**no** se usan los pronósticos a 7 días por estación (`forecasts/`) porque solo 5 estaciones los publican y su horizonte no llega a la perspectiva. Ayuda sobre todo al tramo de Limpio hacia el norte y a Villeta–Pilar
+al sur, que antes seguían a Asunción con una regresión fija aunque el río de Concepción o de Pilar evolucionara distinto (p. ej. en la corrida del 23-12-2026, Pilar a 31-01: 8,84 m según su perspectiva; la regresión desde el nivel de Asunción de esa fecha, 6,75 m, daba 7,85 m).
+El **ráster de inundación sigue siendo el piloto Gran Asunción–Limpio**: la regla cambia el nivel del agua allí, no extiende el mapa.
+
+### Lugares fuera del piloto (`/me-llega-el-agua`)
+
+Un lugar fuera de la caja del ráster ya no queda con «fuera del área». Se muestra (`components/OutsideRiver.tsx`, `lib/places/outside.ts`):
+
+- **Siempre:** «El mapa de inundación por el río todavía no cubre esta zona (hoy solo Gran Asunción y Limpio)»; la lluvia pronosticada (Open-Meteo) y la observada por las estaciones automáticas DMH cercanas (`PlaceRain` + `EmasNearby`).
+- **Sobre el río Paraguay (≤ 120 km de una estación del río):** la estación DMH más cercana con su último nivel y, si hay perspectiva vigente, sus fechas clave (con el aviso de que es el nivel del río allí, no la altura del agua en el lugar).
+- **Paraná:** la estación más cercana es del Paraná → «todavía no tenemos datos del río ni mapa de inundación del Paraná»; el Paraná está regulado por represas y no se modela; la estación se muestra solo como referencia.
+- **Chaco:** lugar al oeste del río Paraguay (más de 0,12° de longitud al oeste de la línea interpolada entre las estaciones del río; aproximación) → se dice que no hay estaciones del río cerca ni datos de río modelados.
+- **Lejos (> 120 km de toda estación) u otro río:** se dice y se muestra solo la lluvia.
+
+No se inventa ningún veredicto 🟢🟡🔴 ni profundidad para esos lugares.

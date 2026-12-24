@@ -255,3 +255,20 @@ Otros usos nuevos de S20 ya cubiertos arriba: Open-Meteo (§9, ahora también a 
 
 ### No usadas (S24)
 SWOT (NASA/CNES, PO.DAAC), Hydroweb y DAHITI: no se usaron porque exigen una cuenta personal (Earthdata / registro); sin credenciales del dueño del proyecto no se obtuvieron alturas del agua independientes para los ceros de las escalas.
+
+### 18. OpenStreetMap — índice de lugares de Paraguay (S27)
+
+| Campo | Valor |
+|---|---|
+| Organismo | OpenStreetMap contributors |
+| URL | https://overpass-api.de/ |
+| Términos | https://www.openstreetmap.org/copyright |
+| Uso en el proyecto | Índice de búsqueda `places/index.json` (nombre, tipo, departamento, centro y caja de departamentos y distritos). Detalle y motivo de no usar el INE en `docs/data-sources/admin-boundaries.md`. |
+| Licencia | ODbL 1.0 (datos © OpenStreetMap contributors) |
+| Atribución | © OpenStreetMap contributors (ODbL) |
+| Restricciones | ODbL: atribución visible y la base derivada se redistribuye bajo ODbL. Cobertura desigual; no es un límite oficial. |
+
+### Series largas de otras estaciones (S27)
+
+Las perspectivas de Bahía Negra, Fuerte Olimpo, Vallemí, Concepción, Rosario, Villeta, Alberdi y Pilar reutilizan las series ya listadas (§ DMH, § 12 INA Argentina y la serie ANA Brasil de S14) como proxies por regresión; no
+incorporan fuentes nuevas. Cada `outlook/{estación}.reconstructed.json` declara el proxy usado y los valores no observados llevan calidad `p`/`i` (nunca `d`).
