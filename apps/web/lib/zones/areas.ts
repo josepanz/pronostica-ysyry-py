@@ -58,7 +58,7 @@ export function cityWarning(cities: readonly MapArea[]): string {
 }
 
 /** Aclaración del corredor de 90 m, con lo propio del Paraná y del embalse. */
-export function corridorWarning(tramos: readonly MapArea[]): string {
+export function corridorWarning(tramos: readonly MapArea[], withHowTo = true): string {
   const py = tramos.some((a) => a.river === 'paraguay');
   const parana = tramos.some((a) => a.river === 'parana' && !a.reservoir);
   const dam = tramos.some((a) => a.reservoir);
@@ -67,8 +67,7 @@ export function corridorWarning(tramos: readonly MapArea[]): string {
     `Estimación gruesa e incierta en la franja del río ${rivers}: relieve de 90 m y altura del agua calculada entre estaciones; puede pintar agua de más o de menos y no ve muros ni terraplenes.`,
     parana ? 'En el Paraná las represas (Itaipú y Yacyretá) cambian el nivel rápido y no hay pronóstico: se supone que la última lectura se mantiene.' : '',
     dam ? 'En el embalse de Yacyretá (Encarnación) el nivel lo fija la represa: el mapa muestra el embalse, no anticipa crecidas.' : '',
-    HOW_TO_READ,
-    OFFICIAL,
+    withHowTo ? `${HOW_TO_READ} ${OFFICIAL}` : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -94,7 +93,8 @@ export function zoneWarning(shown: readonly MapArea[]): string | null {
   const parts = [
     ...(cities.length ? [cityWarning(cities)] : []),
     ...(zones.length ? [`Estimación más incierta en ${list(zones.map((z) => z.name))}: ${ZONE_UNCERTAIN}`] : []),
-    ...(tramos.length ? [corridorWarning(tramos)] : []),
+    // La explicación de la cota va una sola vez: si ya está en el aviso de las ciudades, no se repite.
+    ...(tramos.length ? [corridorWarning(tramos, cities.length === 0)] : []),
   ];
   return parts.length ? parts.join(' ') : null;
 }

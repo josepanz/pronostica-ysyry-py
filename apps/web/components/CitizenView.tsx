@@ -553,7 +553,7 @@ function Loaded({ data }: { data: ScenarioData }) {
                     <>
                       <p className="answer-worst">{worstVerdict(a, past)}</p>
                       <p>{gapSentence(a.marginCentral, past)}</p>
-                      {areaFor(e)?.river === 'parana' && rv.ok && <p className="muted" data-testid="rio-parana">{rv.sentence}</p>}
+                      {areaFor(e)?.river === 'parana' && rv.ok && <p className="muted" data-testid="rio-parana">{rv.sentence} {rv.sourceText}.</p>}
                       {roads && floodLut && river.ok && areaFor(e)?.kind === 'pilot' && <NearbyRoads roads={roads} params={floodLut} lat={e.lat} lon={e.lon} date={date} today={today} pond={pond} />}
                       <PlaceZoneNote area={areaFor(e)} profile={data.profile} lat={e.lat} lon={e.lon} />
                       <Disclosure title="Ver más sobre esta respuesta" className="answer-more" memoryKey="ciudadano-respuesta">

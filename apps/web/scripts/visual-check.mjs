@@ -1674,9 +1674,9 @@ async function e2eS27(width) {
   if (!/Concepción/.test((await page.locator('#perspectiva').textContent().catch(() => '')) ?? '')) fail('la perspectiva de la ficha no nombra la estación');
   // 3) búsqueda nacional y respuesta fuera del piloto
   const CASES = [
-    { q: 'pilar', name: /Pilar/, lat: [-27.0, -26.7], river: /Paraguay|Pilar/ },
-    { q: 'Concepcion', name: /Concepci/, lat: [-23.6, -23.2], river: /Concepci/ },
-    { q: 'encarnación', name: /Encarnaci/, lat: [-27.5, -27.2], river: /Paraná/ },
+    // S31: Pilar, Concepción y Encarnación ya tienen mapa; acá van lugares que siguen sin él
+    { q: 'Bahía Negra', name: /Bah[ií]a Negra/, lat: [-20.4, -20.0], river: /Paraguay|Bah[ií]a Negra/ },
+    { q: 'Ciudad del Este', name: /Ciudad del Este/, lat: [-25.7, -25.3], river: /Paraná/ },
   ];
   for (const c of CASES) {
     await page.goto(`${origin}${BASE}/me-llega-el-agua/`, { waitUntil: 'networkidle' });
@@ -1698,13 +1698,13 @@ async function e2eS27(width) {
     if (!c.name.test(((await out.locator('h3').first().textContent().catch(() => '')) ?? ''))) fail(`«${c.q}»: el título no lleva el nombre del lugar elegido`);
     if (!/Estación más cercana/.test(t) || !/Último nivel|Sin lectura/.test(t)) fail(`«${c.q}»: sin estación más cercana ni su nivel: ${t.slice(0, 200)}`);
     if (!c.river.test(t)) fail(`«${c.q}»: el texto no menciona el río esperado ${c.river}: ${t.slice(0, 200)}`);
-    if (c.q.startsWith('encarn')) {
-      // S29: el Paraná muestra su estación, la escala de Posadas con niveles oficiales y el aviso de represas
-      await out.getByTestId('escala-vecina').waitFor({ timeout: 15000 }).catch(() => fail('Encarnación: sin la escala argentina vecina'));
+    if (c.q === 'Ciudad del Este') {
+      // S29: el Paraná muestra su estación, la escala argentina vecina y el aviso de represas
+      await out.getByTestId('escala-vecina').waitFor({ timeout: 15000 }).catch(() => fail('Ciudad del Este: sin la escala argentina vecina'));
       const tp = ((await out.textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
-      if (!/Estación más cercana: Encarnación \(río Paraná/.test(tp)) fail(`Encarnación: no muestra la estación del Paraná: ${tp.slice(0, 220)}`);
-      if (!/Posadas/.test(tp) || !/alerta 11,00 m/.test(tp) || !/evacuación 12,00 m/.test(tp)) fail(`Encarnación: sin Posadas y sus niveles oficiales: ${tp.slice(0, 400)}`);
-      if (!/regulado por las represas/.test(tp)) fail('Encarnación: no dice que el río está regulado por represas');
+      if (!/Estación más cercana: Ciudad del Este \(río Paraná/.test(tp)) fail(`Ciudad del Este: no muestra la estación del Paraná: ${tp.slice(0, 220)}`);
+      if (!/Iguazú/.test(tp) || !/alerta/.test(tp)) fail(`Ciudad del Este: sin Puerto Iguazú y sus niveles oficiales: ${tp.slice(0, 400)}`);
+      if (!/regulado por las represas/.test(tp)) fail('Ciudad del Este: no dice que el río está regulado por represas');
     }
     await page.getByTestId('lluvia-lugar').waitFor({ timeout: 15000 }).catch(() => fail(`«${c.q}»: sin la lluvia del lugar fuera del piloto`));
     const verdict = ((await page.locator('.answer').first().textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');

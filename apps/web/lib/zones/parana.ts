@@ -128,6 +128,6 @@ export function paranaAsRiver(c: FloodCorridor, river: ParanaRiver, lon: number,
     cautions: [],
     daysAhead: river.daysAhead,
     ...(river.kind === 'pesimista' ? { scenario: 'pesimista' as const } : river.kind === 'ritmo' ? { scenario: 'ritmo' as const } : {}),
-    sentence: `Río Paraná en ${st.name}: ${meters(level.central)} m en su escala. ${text}.`,
+    sentence: `Río Paraná en ${st.name}: ${meters(level.central)} m en su escala.`,
   };
 }

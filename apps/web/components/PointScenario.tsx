@@ -112,7 +112,7 @@ function ParanaResult({ area, parana, c, elevation, lat, lon, past }: { area: Ma
       <p data-testid="veredicto-lugar">
         <strong>{centralVerdict(a, false, past)}.</strong> {worstVerdict(a, past)}
       </p>
-      <p data-testid="rio-parana">{river.sentence}</p>
+      <p data-testid="rio-parana">{river.sentence} {river.sourceText}.</p>
       <p>
         El agua llegaría a ~<strong>{f1(band.central)} m s.n.m.</strong> (rango {f1(band.low)}–{f1(band.high)}); este punto queda conectado al río recién a <strong>{f1(c)} m s.n.m.</strong>
       </p>
