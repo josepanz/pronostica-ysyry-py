@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pronostica-ysyry-py/v1/flood-zones",
+  "type": "object",
+  "description": "Mapas de agua del corredor del río Paraguay (S28) y defensas contra el río tomadas de OSM. Experimental, no oficial.",
+  "required": ["dataset", "version", "generated_at", "notice", "license", "attribution", "margin_m", "crest_method", "pilot", "zones"],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": { "const": "flood-zones" },
+    "version": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "notice": { "type": "string" },
+    "license": { "type": "string" },
+    "attribution": { "type": "string" },
+    "margin_m": { "type": "number", "minimum": 0 },
+    "crest_method": { "type": "string" },
+    "pilot": {
+      "type": "object",
+      "required": ["station_id", "station_name", "station_zero_msnm", "protection", "defenses"],
+      "additionalProperties": false,
+      "properties": {
+        "station_id": { "type": "string" },
+        "station_name": { "type": "string" },
+        "station_zero_msnm": { "type": "number" },
+        "protection": { "oneOf": [{ "$ref": "#/$defs/file" }, { "type": "null" }] },
+        "defenses": { "type": "array", "items": { "$ref": "#/$defs/defense" } }
+      }
+    },
+    "zones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "station_id", "station_name", "station_zero_msnm", "station_zero_sigma_m", "bbox", "width", "height", "nodata", "file", "dem_source", "calibration_bias_m", "note", "protection", "defenses"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string" },
+          "station_id": { "type": "string" },
+          "station_name": { "type": "string" },
+          "station_zero_msnm": { "type": "number" },
+          "station_zero_sigma_m": { "type": "number" },
+          "bbox": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+          "width": { "type": "integer", "minimum": 1 },
+          "height": { "type": "integer", "minimum": 1 },
+          "nodata": { "type": "number" },
+          "file": { "$ref": "#/$defs/file" },
+          "dem_source": {
+            "type": "object",
+            "required": ["path", "sha256"],
+            "additionalProperties": false,
+            "properties": { "path": { "type": "string" }, "sha256": { "type": "string" } }
+          },
+          "calibration_bias_m": { "type": "number" },
+          "note": { "type": "string" },
+          "protection": { "oneOf": [{ "$ref": "#/$defs/file" }, { "type": "null" }] },
+          "defenses": { "type": "array", "items": { "$ref": "#/$defs/defense" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "required": ["path", "sha256", "bytes"],
+      "additionalProperties": false,
+      "properties": { "path": { "type": "string" }, "sha256": { "type": "string" }, "bytes": { "type": "integer", "minimum": 1 } }
+    },
+    "defense": {
+      "type": "object",
+      "required": ["name", "kind", "osm_ids", "length_m", "crest_m", "crest_max_m", "wall_m", "protects_below_level_m"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "kind": { "enum": ["dique", "muro", "costanera", "terraplén"] },
+        "osm_ids": { "type": "array", "items": { "type": "integer" } },
+        "length_m": { "type": "integer", "minimum": 0 },
+        "crest_m": { "type": "number" },
+        "crest_max_m": { "type": "number" },
+        "wall_m": { "type": "number" },
+        "protects_below_level_m": { "type": "number" }
+      }
+    }
+  }
+}

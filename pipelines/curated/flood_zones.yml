@@ -1,0 +1,30 @@
+# S28: zonas del corredor con mapa de agua, además del área piloto (Gran Asunción y Limpio). bbox = [minLon, minLat, maxLon,
+# maxLat]; cada bbox debe caer dentro de una tesela FABDEM de 1°x1°. `station_id` = escala DMH de referencia del perfil del río.
+#
+# HOY NO HAY NINGUNA ZONA ACTIVA. Criterio de publicación: falsa alarma ≤ 0,6 frente a Sentinel-2 (13 y 18-12-2026, agua fuera
+# del cauce permanente). Ninguna de las cuatro probadas lo cumple en las dos fechas. Para reactivar una: verificarla con
+# observación local, moverla de `withdrawn` a `zones`, correr `flood zones` y actualizar el texto «hoy solo Gran Asunción y
+# Limpio» de la web (lib/citizen/simple.ts).
+zones: []
+
+# Recortes retirados: no se calcula agua. Se siguen usando para los lugares de referencia (`ingest poi`).
+withdrawn:
+  # retiradas hasta verificar con observación local: azul 81 %/29 % del recorte, probable falsa alarma por cero estimado ±1,4 m
+  # (falsa alarma Sentinel-2: Alberdi 0,89 y 0,80; Pilar 0,80 y 0,78)
+  - id: alberdi
+    name: Alberdi
+    station_id: dmh-2000086254
+    bbox: [-58.19, -26.23, -58.11, -26.15]
+  - id: pilar
+    name: Pilar
+    station_id: dmh-2000086255
+    bbox: [-58.36, -26.91, -58.25, -26.82]
+  # mismo criterio (> 0,6): Concepción 0,79 y 0,63; Villeta 0,73 y 0,46 (0,61 sumando las celdas de las dos fechas)
+  - id: concepcion
+    name: Concepción
+    station_id: dmh-2000086134
+    bbox: [-57.50, -23.46, -57.38, -23.35]
+  - id: villeta
+    name: Villeta
+    station_id: dmh-2000086211
+    bbox: [-57.62, -25.55, -57.52, -25.46]

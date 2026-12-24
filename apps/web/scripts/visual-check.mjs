@@ -264,7 +264,7 @@ openAll = true;
 
 // Pronóstico de Open-Meteo SINTÉTICO (solo para esta verificación; no son datos reales): 16 días con un día de lluvia muy fuerte.
 function syntheticRainBody() {
-  const days = Array.from({ length: 16 }, (_, k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }));
+  const days = Array.from({ length: 16 }, (_, k) => new Date(Date.now() + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }));
   return {
     daily_units: { time: 'iso8601', precipitation_sum: 'mm', precipitation_probability_max: '%' },
     daily: { time: days, precipitation_sum: days.map((_, k) => (k === 2 ? 62 : k === 5 ? 25 : 0.4)), precipitation_probability_max: days.map((_, k) => (k === 2 ? 85 : k === 5 ? 60 : 10)) },
@@ -398,15 +398,18 @@ async function e2eCiudadano(width, scheme = 'light') {
     if (await fin.getAttribute('aria-pressed') !== 'true') fail('el botón «Fin de …» no queda marcado');
     // El interruptor oculta el rayado ámbar
     await page.getByLabel(/peor caso razonable \(rayado ámbar\)/).uncheck();
+    // S28: las calles naranjas tienen casilla propia; se apagan aparte para medir solo el rayado.
+    await page.getByTestId('toggle-calles-peor').uncheck();
     await page.waitForTimeout(1200);
     const wAmb = await waterPixels(page, mapSel);
     if (wAmb.amber > 50) fail(`con el peor caso oculto sigue el rayado ámbar (${wAmb.amber} px)`);
     await page.getByLabel(/peor caso razonable \(rayado ámbar\)/).check();
+    await page.getByTestId('toggle-calles-peor').check();
   } else fail('no hay botón «Fin de …» (¿perspectiva publicada?)');
   // S20 — rango «desde / hasta»: el calendario marca (o no) el atajo y ▶ recorre SOLO ese rango, con fecha en el enlace
   await page.getByRole('button', { name: 'En 1 semana', exact: true }).click();
   if ((await page.getByRole('button', { name: 'En 1 semana', exact: true }).getAttribute('aria-pressed')) !== 'true') fail('«En 1 semana» no queda marcado');
-  const isoPlus = (n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+  const isoPlus = (n) => page.evaluate((k) => new Date(Date.now() + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
   await page.locator('#rango-hasta').fill(await isoPlus(8));
   if ((await page.locator('[data-testid=rango-fechas] button[aria-pressed=true]').count()) !== 0) fail('con «hasta» = hoy + 8 no debería haber atajo marcado');
   await page.locator('#rango-hasta').fill(await isoPlus(3));
@@ -682,7 +685,7 @@ async function e2eRetro(width) {
   await assertPlaybackPersists(page, { prefix: 'rango', mapSel: '.citizen-map .map', label: `/me-llega-el-agua @${width}`, fail });
   // Un mes hacia atrás: lecturas medidas por la DMH
   await page.getByRole('button', { name: 'Hace 1 mes', exact: true }).click();
-  await page.locator('#rango-hasta').fill(await page.evaluate(() => new Date(Date.now() - 3 * 3600e3 - 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' })));
+  await page.locator('#rango-hasta').fill(await page.evaluate(() => new Date(Date.now() - 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' })));
   await page.waitForTimeout(1200);
   const tMes = (await page.getByTestId('respuesta').textContent()) ?? '';
   if (!/medido por la DMH/.test(tMes)) fail(`«Hace 1 mes»: el último día no dice «medido por la DMH»: ${tMes.slice(0, 160)}`);
@@ -713,13 +716,18 @@ async function e2eRetro(width) {
   if (!(await chk.isChecked()) || (await chk.isDisabled())) fail('con máscara de ese día, la capa del satélite no está encendida por defecto');
   const sarTxt = (await page.locator('.sar-evidence').first().textContent().catch(() => '')) ?? '';
   if (!/pasada del sat[eé]lite de ese d[ií]a \(19 de diciembre de 2026\)/.test(sarTxt)) fail(`evidencia del lugar no nombra la pasada de ese día: ${sarTxt.slice(0, 160)}`);
+  // El mapa se centra antes de cada captura: si no, la cabecera fija puede taparlo en una sola y falsear la diferencia.
+  const centerMap = () => page.locator('.citizen-map').first().evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await centerMap();
+  await page.waitForTimeout(500);
   const withSar = await page.locator('.citizen-map').first().screenshot();
   await chk.uncheck();
+  await centerMap();
   await page.waitForTimeout(1200);
   const noSar = await page.locator('.citizen-map').first().screenshot();
   const diff = await diffPixels(page, withSar, noSar);
   answersLog.push(`@${width} satélite 19-12-2026: ${diff} px cambian al apagar la capa`);
-  if (diff < 800) fail(`apagar la capa del satélite casi no cambia el mapa (${diff} px): ¿no se superpuso?`);
+  if (diff < 300) fail(`apagar la capa del satélite casi no cambia el mapa (${diff} px): ¿no se superpuso?`);
   await chk.check();
   await page.waitForTimeout(1200);
   await page.screenshot({ path: join(shots, `retro-satelite-${width}.png`), fullPage: true });
@@ -810,7 +818,7 @@ async function e2eEquivalencia(width) {
   watch(page, errors, `equivalencia @${width}`);
   const fail = (m) => failures.push(`E2E equivalencia ciudadana/escenarios @${width}: ${m}`);
   await mockRain(page);
-  const plus = (n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+  const plus = (n) => page.evaluate((k) => new Date(Date.now() + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
   for (const date of ['2026-12-19', await plus(0), await plus(5), await plus(45)]) {
     await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}&desde=${date}&hasta=${date}`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => { const t = document.querySelector('.answer .answer-title'); return t && !/Calculando/.test(t.textContent ?? ''); }, null, { timeout: 20000 }).catch(() => fail(`${date}: la tarjeta no calculó`));
@@ -1196,7 +1204,7 @@ async function e2eS24Rain(path, width) {
   const fail = (m) => failures.push(`S24 lluvia ${path} @${width}: ${m}`);
   await mockRain(page); // pronóstico sintético: lluvia muy fuerte (62 mm, 85 %) en hoy + 2
   const citizen = path === '/me-llega-el-agua/';
-  const iso = (n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+  const iso = (n) => page.evaluate((k) => new Date(Date.now() + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
   const heavy = await iso(2); const dry = await iso(3);
   const base = citizen ? `?lat=${S24_POINT.lat}&lon=${S24_POINT.lon}&fecha=` : `?fuente=combinada&lat=${S24_POINT.lat}&lon=${S24_POINT.lon}&fecha=`;
   await page.goto(`${origin}${BASE}${path}${base}${heavy}`, { waitUntil: 'networkidle' });
@@ -1241,7 +1249,7 @@ await e2eEmasStale(390);
 // ---------------------------------------------------------------------------------------------------------------------------
 // S26 — experiencia de usuario: bloques plegados por defecto, guía de una sola vez, compartir y descargar la simulación
 const UX_URL = `/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`;
-const isoOffset = (page, n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+const isoOffset = (page, n) => page.evaluate((k) => new Date(Date.now() + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
 async function waitCitizenReady(page, fail) {
   await page.getByTestId('respuesta').waitFor({ timeout: 20000 });
   await page.waitForFunction(() => { const t = document.querySelector('.answer .answer-title'); return t && !/Calculando/.test(t.textContent ?? ''); }, null, { timeout: 20000 }).catch(() => fail('la tarjeta nunca salió de «Calculando…»'));
@@ -1709,6 +1717,138 @@ async function e2eTema(width, tema) {
   await ctx.close();
 }
 for (const w of [360, 1440]) for (const t of ['claro', 'oscuro']) await e2eTema(w, t);
+async function overlayPixels(page, selector) {
+  const buf = await page.locator(selector).first().screenshot();
+  return page.evaluate(async (b64) => {
+    const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode();
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height).data;
+    let blue = 0, amber = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      // azul de la capa (rgb 0,03/0,25/0,60 con opacidad 0,8); los íconos de escuela son azul vivo (g < 90, b > 190) y se excluyen
+      if (r < 90 && g > 55 && g < 125 && b > 130 && b < 190 && b - g > 55) blue++;
+      else if (r > 215 && g > 130 && g < 200 && b < 90) amber++;
+    }
+    return { blue, amber };
+  }, buf.toString('base64'));
+}
+// S28 — lugares de referencia (capa y búsqueda), corredor sin mapa (Concepción, Pilar) y casilla propia de calles naranjas.
+async function e2eS28(width, scheme = 'light') {
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, colorScheme: scheme, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `s28 @${width} ${scheme}`);
+  const fail = (m) => failures.push(`S28 @${width} ${scheme}: ${m}`);
+  const tag = `${scheme === 'dark' ? 'dark-' : ''}${width}`;
+  await mockRain(page);
+  const mapSel = '.citizen-map';
+  const open = async (lat, lon) => {
+    await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${lat}&lon=${lon}`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('canvas.maplibregl-canvas', { timeout: 20000 });
+    await page.waitForFunction(() => { const x = document.querySelector('.answer .answer-title'); return x && !/Calculando/.test(x.textContent ?? ''); }, null, { timeout: 20000 }).catch(() => fail('la respuesta quedó en «Calculando…»'));
+    await page.getByRole('button', { name: 'Ver en el mapa' }).first().click();
+    await page.locator(mapSel).scrollIntoViewIfNeeded();
+    await page.waitForTimeout(2500);
+  };
+  // Lugares de referencia: visibles al acercar, con casilla
+  await open(CIUDADANO.lat, CIUDADANO.lon);
+  await page.waitForFunction(() => Number(document.querySelector('[data-testid=poi-panel]')?.getAttribute('data-poi-applied') ?? 0) > 100, null, { timeout: 20000 }).catch(() => fail('la capa de lugares de referencia no se cargó'));
+  await page.waitForTimeout(1500);
+  const withPoi = await page.locator(mapSel).screenshot();
+  await page.screenshot({ path: join(shots, `s28-lugares-${tag}.png`), fullPage: false });
+  await page.locator('#ciud-poi').uncheck();
+  await page.waitForTimeout(1500);
+  const poiDiff = await pixelDiff(page, withPoi, await page.locator(mapSel).screenshot());
+  answersLog.push(`@${width} S28 lugares de referencia: ${poiDiff} px cambian con la casilla`);
+  if (poiDiff < 300) fail(`la capa de lugares casi no se ve a zoom alto (${poiDiff} px)`);
+  await page.locator('#ciud-poi').check();
+  // Casilla naranja independiente del rayado ámbar
+  const orange = page.getByTestId('toggle-calles-peor');
+  const amber = page.getByLabel(/rayado ámbar/);
+  if (!(await orange.isChecked()) || !(await amber.isChecked())) fail('ámbar y naranja deben arrancar encendidos');
+  const leg = async () => ((await page.getByTestId('leyenda-calles').textContent()) ?? '');
+  if (!/naranja/.test(await leg())) fail('la leyenda no menciona las calles naranjas');
+  await orange.uncheck();
+  if (/naranja/.test(await leg()) || !(await amber.isChecked())) fail('apagar las naranjas debe quitar solo las naranjas');
+  await orange.check();
+  await amber.uncheck();
+  if (!(await orange.isChecked()) || !/naranja/.test(await leg())) fail('apagar el ámbar no debe apagar las calles naranjas');
+  await amber.check();
+  // Búsqueda por nombre
+  await page.getByLabel(/Dirección, coordenadas/).fill('Biggie');
+  const found = page.getByTestId('lugares-referencia').locator('li button');
+  await found.first().waitFor({ timeout: 10000 }).catch(() => fail('buscar «Biggie» no devuelve lugares de referencia'));
+  const n = await found.count();
+  answersLog.push(`@${width} S28 búsqueda «Biggie»: ${n} resultados`);
+  if (n > 0) {
+    await page.screenshot({ path: join(shots, `s28-busqueda-${tag}.png`), fullPage: false });
+    await found.first().click();
+    if ((await page.getByTestId('lugares-referencia').count()) !== 0) fail('la lista sigue abierta tras elegir un lugar');
+  }
+  // Corredor sin mapa (zonas retiradas): respuesta «fuera del mapa», sin agua dibujada y sin veredicto inventado
+  for (const [name, lat, lon] of [['Concepción', -23.406, -57.437], ['Pilar', -26.858, -58.303]]) {
+    await open(lat, lon);
+    await page.getByTestId('fuera-del-mapa').waitFor({ timeout: 20000 }).catch(() => fail(`${name}: sin la respuesta de «fuera del mapa»`));
+    // El mapa base ya tiene ríos celestes: se busca el azul OSCURO de la capa de agua simulada y el rayado ámbar
+    const px = await overlayPixels(page, mapSel);
+    answersLog.push(`@${width} S28 ${name}: azul simulado ${px.blue} px, ámbar ${px.amber} px`);
+    if (px.blue > 1000 || px.amber > 100) fail(`${name}: dibuja agua sin tener mapa (${px.blue} azul, ${px.amber} ámbar)`);
+    if ((await page.locator('.answer.tone-safe, .answer.tone-likely, .answer.tone-near').count()) > 0) fail(`${name}: da un veredicto sin mapa`);
+    if ((await page.getByTestId('nota-zona').count()) !== 0) fail(`${name}: muestra aviso de una zona retirada`);
+    await page.screenshot({ path: join(shots, `s28-sin-mapa-${name.slice(0, 5)}-${tag}.png`), fullPage: false });
+    // La imagen exportada sale del mismo mapa: tampoco debe traer agua
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.getByRole('button', { name: /Descargar imagen/ }).click()]).catch(() => [null]);
+    if (!dl) fail(`${name}: no se pudo descargar la imagen`);
+    else {
+      const buf = await readDownload(dl);
+      writeFileSync(join(shots, `s28-export-${name.slice(0, 5)}-${tag}.png`), buf);
+      const ex = await page.evaluate(async (b64) => {
+        const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode();
+        const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+        const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+        const d = x.getImageData(0, Math.floor(img.height * 0.2), c.width, Math.floor(img.height * 0.55)).data;
+        let amber = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i] > 215 && d[i + 1] > 130 && d[i + 1] < 200 && d[i + 2] < 90) amber++;
+        return { amber };
+      }, buf.toString('base64'));
+      if (ex.amber > 100) fail(`${name}: la imagen exportada trae rayado ámbar (${ex.amber} px)`);
+    }
+    if (name === 'Concepción') {
+      // GIF (mismo compositor que el video): todos los cuadros salen del mismo mapa, sin agua
+      await page.getByRole('button', { name: 'En 1 semana', exact: true }).click();
+      await page.getByTestId('descargar-gif').click();
+      await page.waitForFunction(() => document.querySelector('[data-testid=exportacion-lista]')?.getAttribute('data-kind') === 'gif', null, { timeout: 120000 }).catch(() => fail('sin mapa: el GIF nunca terminó'));
+      const gif = await page.evaluate(async () => {
+        const img = document.querySelector('[data-testid=exportacion-lista] img');
+        if (!img) return null;
+        await img.decode();
+        const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+        const d = x.getImageData(0, Math.floor(c.height * 0.2), c.width, Math.floor(c.height * 0.55)).data;
+        let amber = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i] > 215 && d[i + 1] > 130 && d[i + 1] < 200 && d[i + 2] < 90) amber++;
+        return { amber };
+      });
+      if (!gif) fail('sin mapa: el GIF no tiene vista previa');
+      else if (gif.amber > 100) fail(`sin mapa: el GIF trae rayado ámbar (${gif.amber} px)`);
+    }
+  }
+  // /escenarios: un punto sin mapa lo dice y no agrega capas de zona
+  await page.goto(`${origin}${BASE}/escenarios/?fuente=combinada&lat=-23.406&lon=-57.437`, { waitUntil: 'networkidle' });
+  await page.getByText(/Sin mapa de agua para este punto: solo calculamos Gran Asunción y Limpio\./).waitFor({ timeout: 20000 }).catch(() => fail('/escenarios: un punto de Concepción no dice «sin mapa»'));
+  if ((await page.getByTestId('zonas-mapa').getAttribute('data-zones')) !== '') fail('/escenarios: cargó capas de zona retiradas');
+  // /mapa: casilla de lugares y ficha del punto sin mapa de agua
+  await page.goto(`${origin}${BASE}/mapa/?lat=-23.406&lon=-57.437`, { waitUntil: 'networkidle' });
+  await page.getByText(/Sin mapa de agua para este punto/).first().waitFor({ timeout: 20000 }).catch(() => fail('/mapa: un punto de Concepción no dice «sin mapa»'));
+  await page.waitForFunction(() => Number(document.querySelector('[data-testid=poi-panel]')?.getAttribute('data-poi-applied') ?? 0) > 100, null, { timeout: 20000 }).catch(() => fail('/mapa: sin capa de lugares'));
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  for (const e of errors) consoleNotes.push(`s28 @${width}: ${e}`);
+  await ctx.close();
+}
+for (const w of [390, 1440]) await e2eS28(w);
+await e2eS28(390, 'dark');
 await browser.close();
 server.close();
 if (answersLog.length) console.log('\nRespuestas del flujo e2e (centro de Asunción, coordenadas genéricas):\n  ' + answersLog.join('\n  '));

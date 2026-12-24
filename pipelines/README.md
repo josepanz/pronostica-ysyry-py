@@ -18,6 +18,8 @@ python -m pronostica_pipelines ingest hydro-osm # manual: hidrografía OSM (Over
 python -m pronostica_pipelines ingest chirps    # manual, incremental: lluvia areal CHIRPS v3.0 final + preliminar (config/rain_areas.yml)
 python -m pronostica_pipelines ingest catalog   # sources.json, stations.json, events/*.json
 python -m pronostica_pipelines ingest all
+python -m pronostica_pipelines ingest poi      # semanal: lugares de referencia OSM (1 consulta Overpass; falla suave)
+python -m pronostica_pipelines flood zones     # manual: mapas del corredor y defensas (1 consulta Overpass, FABDEM); --offline
 ```
 `python -m pronostica_pipelines evaluate baselines [--station ID]` escribe `evaluation/{estación}.json` (solo evaluación retrospectiva; ver `docs/methodology/forecasting.md`).
 

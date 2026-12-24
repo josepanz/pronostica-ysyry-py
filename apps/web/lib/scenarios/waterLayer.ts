@@ -155,7 +155,7 @@ const MESH_ROWS = 32;
 
 /** Capa personalizada de MapLibre: dibuja el raster de conexión como un quad en Mercator con textura float (R32F) o RGBA8. */
 export class WaterLayer implements CustomLayerInterface {
-  readonly id = 'scenario-water';
+  readonly id: string;
   readonly type = 'custom' as const;
   readonly renderingMode = '2d' as const;
   /** Modo de textura efectivo (se decide al subir los datos). */
@@ -176,7 +176,8 @@ export class WaterLayer implements CustomLayerInterface {
   private elevRange: [number, number] = [0, 1];
   private params: WaterParams = { ...(NO_WATER as WaterParams), opacity: 0.8 };
 
-  constructor(forceMode: TextureMode | null = null) {
+  constructor(forceMode: TextureMode | null = null, id = 'scenario-water') {
+    this.id = id;
     this.forceMode = forceMode;
   }
 

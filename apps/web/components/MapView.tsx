@@ -7,9 +7,11 @@ import { loadHydroCollection } from '@/lib/geo/hydroData';
 import { MAP_STYLE_URL } from '@/lib/config';
 import { configureMapLibreWorker } from '@/lib/maplibreWorker';
 import type { LatLon } from '@/lib/location/parse';
+import { clickedPoi } from '@/lib/poi/layer';
 import { PRECISION_LABEL } from '@/lib/labels';
 import { countWithoutLocation } from '@/lib/stations';
 import { EmasLayerPanel } from './EmasLayerPanel';
+import { PoiLayerPanel } from './PoiLayerPanel';
 import { PondingLayerPanel } from './PondingLayerPanel';
 import { SarLayerPanel } from './SarLayerPanel';
 import { SiaguapyLayerPanel } from './SiaguapyLayerPanel';
@@ -71,7 +73,7 @@ export default function MapView({ stations, manifest, hydro, point, flyTo, onCen
       const c = map.getCenter();
       cbs.current.onCenterChange({ lat: c.lat, lon: c.lng });
     });
-    map.on('click', (e) => cbs.current.onPick({ lat: e.lngLat.lat, lon: e.lngLat.lng }));
+    map.on('click', (e) => !clickedPoi(map, e.point) && cbs.current.onPick({ lat: e.lngLat.lat, lon: e.lngLat.lng }));
     return () => {
       map.remove();
       mapRef.current = null;
@@ -224,6 +226,7 @@ export default function MapView({ stations, manifest, hydro, point, flyTo, onCen
         {hydroState === 'loading' && <span className="help" role="status">Cargando cursos de agua…</span>}
         {hydroState === 'error' && <span className="help" role="alert">No se pudo cargar la capa de cursos de agua.</span>}
       </div>
+      <PoiLayerPanel map={mapObj} ready={ready} idPrefix="mapa" onAsk={onPick} />
       <EmasLayerPanel map={mapObj} ready={ready} idPrefix="mapa" />
       <SarLayerPanel map={mapObj} ready={ready} idPrefix="mapa" />
       <PondingLayerPanel map={mapObj} ready={ready} idPrefix="mapa" />

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { MAP_STYLE_URL } from '@/lib/config';
 import { configureMapLibreWorker } from '@/lib/maplibreWorker';
 import type { LatLon } from '@/lib/location/parse';
+import { clickedPoi } from '@/lib/poi/layer';
 import { WaterLayer, type RasterField, type TextureMode } from '@/lib/scenarios/waterLayer';
 
 export interface MapHandle {
@@ -94,7 +95,7 @@ export default function ScenarioMap({ field, forceTexture, point, onReady, onTex
     };
     map.on('load', publishCamera);
     map.on('moveend', publishCamera);
-    map.on('click', (e) => cbs.current.onPick({ lat: e.lngLat.lat, lon: e.lngLat.lng }));
+    map.on('click', (e) => !clickedPoi(map, e.point) && cbs.current.onPick({ lat: e.lngLat.lat, lon: e.lngLat.lng }));
     return () => {
       map.remove();
       handle.current = null;

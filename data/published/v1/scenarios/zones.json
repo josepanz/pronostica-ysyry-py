@@ -1,0 +1,103 @@
+{
+  "dataset": "flood-zones",
+  "version": "1",
+  "generated_at": "2026-12-24T02:35:11Z",
+  "notice": "Mapa experimental, no oficial y solo de referencia: puede fallar. Fuera de Gran Asunción el cero de las escalas es una estimación (±1,2 m o más), no hay calibración local con satélite y no se consideran desagües ni lluvia.",
+  "license": "CC BY-NC-SA 4.0 (terreno y derivados) · ODbL 1.0 (defensas y cauces OSM)",
+  "attribution": "Defensas y cauces © OpenStreetMap contributors (ODbL 1.0). FABDEM V1-2 (Hawker et al., 2022, Univ. de Bristol), CC BY-NC-SA 4.0, producido con Copernicus WorldDEM-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018 provistos bajo COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados. Este recorte y lo derivado de él (nivel de conexión) se redistribuyen bajo CC BY-NC-SA 4.0.",
+  "margin_m": 1.0,
+  "crest_method": "percentil 75 del relieve FABDEM a lo largo de la línea",
+  "pilot": {
+    "station_id": "dmh-2000086218",
+    "station_name": "Asunción",
+    "station_zero_msnm": 54.04,
+    "protection": {
+      "path": "scenarios/protection-gran-asuncion-limpio.tif",
+      "sha256": "8bdc8de3c148e6d9445f488b3636fe5e5fab13b7342ff509cf16575129a66855",
+      "bytes": 42425
+    },
+    "defenses": [
+      {
+        "name": "Avenida Costanera",
+        "kind": "costanera",
+        "osm_ids": [164918717],
+        "length_m": 3389,
+        "crest_m": 61.18,
+        "crest_max_m": 61.95,
+        "wall_m": 60.18,
+        "protects_below_level_m": 6.14
+      },
+      {
+        "name": "Avenida Costanera Sur",
+        "kind": "costanera",
+        "osm_ids": [1124156011,1124156013,1124156016,1124156018,1198033572,1303195716,1303197691,1303197692,1303197693,1303197694,1330713005,1530261636,1530261637,1530261644,1530261653,1530261654,1530261655,1530261656,1530261657,1530261658],
+        "length_m": 930,
+        "crest_m": 58.67,
+        "crest_max_m": 64.77,
+        "wall_m": 57.67,
+        "protects_below_level_m": 3.63
+      },
+      {
+        "name": "Costanera Doctora Serafina Dávalos",
+        "kind": "costanera",
+        "osm_ids": [515890277,598369790,598369795,598369803,598369806,598369817,598388383,598388386,598388388,598388389,598391353,599496251,599925670,599925671,609592428,609592430,609592433,662217361,662217362,662221083,662221086,699798261,978871124,1343048920,1343048921,1343048922],
+        "length_m": 7153,
+        "crest_m": 59.05,
+        "crest_max_m": 61.53,
+        "wall_m": 58.05,
+        "protects_below_level_m": 4.01
+      },
+      {
+        "name": "Costanera General Patricio Escobar",
+        "kind": "costanera",
+        "osm_ids": [1040832603,1124156008,1124156012,1124156020,1198033562,1239188606,1239188607,1239188608,1239188610,1239188612,1304563843,1304563845,1304563846,1330713003,1330713004,1530261640,1530261651],
+        "length_m": 9358,
+        "crest_m": 62.24,
+        "crest_max_m": 80.82,
+        "wall_m": 61.24,
+        "protects_below_level_m": 7.2
+      },
+      {
+        "name": "Costanera Hermann Guggiari",
+        "kind": "costanera",
+        "osm_ids": [1124156009,1124156010,1124156014,1124156015,1124156017,1124156019,1198033570,1198033571],
+        "length_m": 4740,
+        "crest_m": 58.6,
+        "crest_max_m": 61.6,
+        "wall_m": 57.6,
+        "protects_below_level_m": 3.56
+      },
+      {
+        "name": "Costanera José Asunción Flores",
+        "kind": "costanera",
+        "osm_ids": [446005123,446005125,981691528],
+        "length_m": 1016,
+        "crest_m": 61.68,
+        "crest_max_m": 66.7,
+        "wall_m": 60.68,
+        "protects_below_level_m": 6.64
+      },
+      {
+        "name": "muro",
+        "kind": "muro",
+        "osm_ids": [790938094],
+        "length_m": 339,
+        "crest_m": 58.54,
+        "crest_max_m": 58.71,
+        "wall_m": 57.54,
+        "protects_below_level_m": 3.5
+      },
+      {
+        "name": "terraplén",
+        "kind": "terraplén",
+        "osm_ids": [790938095,790938096,790938097],
+        "length_m": 1048,
+        "crest_m": 58.01,
+        "crest_max_m": 59.63,
+        "wall_m": 57.01,
+        "protects_below_level_m": 2.97
+      }
+    ]
+  },
+  "zones": []
+}

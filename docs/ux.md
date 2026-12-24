@@ -60,3 +60,16 @@ Reglas:
   sistema) tienen que ser iguales (hay una prueba). No poner fondos claros fijos con letra heredada.
 - Quedan claros a propósito en los dos temas: los gráficos, el mapa base, las muestras de la leyenda que copian colores del
   mapa y la imagen/video que se descarga. La portada y el encabezado son siempre oscuros.
+
+## Lugares de referencia, zonas y defensas (S28)
+
+- «Lugares de referencia» vive en «Capas y opciones del mapa» (encendida; se ven desde el zoom 13, nombres desde 14,5). Íconos
+  dibujados en el navegador: letra blanca sobre color con borde blanco y aro oscuro (legibles en claro y oscuro). El popup da
+  nombre, tipo y «¿Me llega el agua aquí?».
+- La búsqueda muestra un grupo «Lugares de referencia» mientras se escribe (desde 3 letras), con «cerca de Barrio, Ciudad».
+  Otro grupo (barrios y ciudades) puede convivir: cada grupo tiene su título.
+- Fuera de toda área con mapa se dice «sin mapa de agua» y en qué ciudades sí hay. Hoy solo tiene mapa el área
+  piloto. Si se reactiva una zona, su aviso «estimación más incierta» va siempre a la vista y el porqué se pliega.
+- Defensas: «Detrás de la costanera o defensa: protegido mientras el río en X no supere ~N m (estimado…)». Si la última lectura
+  ya supera N, se agrega «no cuentes con esa protección».
+- Las calles naranjas tienen casilla propia (encendida por defecto); rojo y violeta no cambian.
