@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { OfficialNotice } from '@/components/Notices';
 import { SiteFooter, SiteHeader } from '@/components/SiteHeader';
+import { THEME_SCRIPT } from '@/lib/ux/theme';
 import './globals.css';
 
 const jakarta = localFont({
@@ -30,7 +31,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={jakarta.variable}>
+    <html lang="es" className={jakarta.variable} suppressHydrationWarning>
+      <head>
+        {/* Antes del primer dibujo: aplica el tema elegido (sin parpadeo). */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <a className="skip" href="#contenido">
           Saltar al contenido

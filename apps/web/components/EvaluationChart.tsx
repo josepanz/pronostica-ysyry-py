@@ -58,6 +58,7 @@ export default function EvaluationChart({ evaluation }: { evaluation: Evaluation
   return (
     <div
       ref={ref}
+      className="chart-eval"
       role="img"
       aria-label="Gráfico de líneas: error absoluto medio por horizonte y modelo en 2025. Los mismos valores están en la tabla siguiente."
       style={{ width: '100%', height: 360 }}

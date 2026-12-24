@@ -1,0 +1,42 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/news",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["updated_at", "retention_days", "max_items", "sources", "items"],
+ "properties": {
+  "updated_at": {"type": "string", "format": "date-time"},
+  "retention_days": {"type": "integer", "minimum": 1},
+  "max_items": {"type": "integer", "minimum": 1},
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "outlet", "feed_url", "ok"],
+    "properties": {
+     "id": {"type": "string", "minLength": 1},
+     "outlet": {"type": "string", "minLength": 1},
+     "feed_url": {"type": "string", "format": "uri"},
+     "ok": {"type": "boolean", "description": "false: la última corrida no pudo leer esta fuente (se conserva lo ya publicado)"}
+    }
+   }
+  },
+  "items": {
+   "type": "array",
+   "maxItems": 200,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["title", "outlet", "published_at", "url", "summary"],
+    "properties": {
+     "title": {"type": "string", "minLength": 1, "maxLength": 300},
+     "outlet": {"type": "string", "minLength": 1},
+     "published_at": {"type": "string", "format": "date-time"},
+     "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+     "summary": {"type": ["string", "null"], "maxLength": 200, "description": "Solo el resumen que trae el propio feed, truncado; nunca el texto del artículo"}
+    }
+   }
+  }
+ }
+}

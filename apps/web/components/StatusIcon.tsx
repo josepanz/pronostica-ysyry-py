@@ -9,19 +9,19 @@ export function Freshness({ status }: { status: FreshnessStatus }) {
         {status === 'fresh' && (
           <>
             <circle cx="7" cy="7" r="6" fill="currentColor" />
-            <path d="M4 7.2l2 2L10 5" stroke="#fff" strokeWidth="1.8" fill="none" />
+            <path d="M4 7.2l2 2L10 5" stroke="var(--color-surface)" strokeWidth="1.8" fill="none" />
           </>
         )}
         {status === 'stale' && (
           <>
             <path d="M7 1.2L13 12.5H1z" fill="currentColor" />
-            <path d="M7 5.5v3.2M7 10.2v.1" stroke="#fff" strokeWidth="1.6" />
+            <path d="M7 5.5v3.2M7 10.2v.1" stroke="var(--color-surface)" strokeWidth="1.6" />
           </>
         )}
         {status === 'failing' && (
           <>
             <rect x="1" y="1" width="12" height="12" rx="2" fill="currentColor" />
-            <path d="M4.5 4.5l5 5M9.5 4.5l-5 5" stroke="#fff" strokeWidth="1.6" />
+            <path d="M4.5 4.5l5 5M9.5 4.5l-5 5" stroke="var(--color-surface)" strokeWidth="1.6" />
           </>
         )}
         {status === 'never' && (
