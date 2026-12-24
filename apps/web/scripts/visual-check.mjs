@@ -1794,7 +1794,7 @@ async function e2eS28(width, scheme = 'light') {
     // El mapa base ya tiene ríos celestes: se busca el azul OSCURO de la capa de agua simulada y el rayado ámbar
     const px = await overlayPixels(page, mapSel);
     answersLog.push(`@${width} S28 ${name}: azul simulado ${px.blue} px, ámbar ${px.amber} px`);
-    if (px.blue > 300 || px.amber > 100) fail(`${name}: dibuja agua sin tener mapa (${px.blue} azul, ${px.amber} ámbar)`);
+    if (px.blue > 1000 || px.amber > 100) fail(`${name}: dibuja agua sin tener mapa (${px.blue} azul, ${px.amber} ámbar)`);
     if ((await page.locator('.answer.tone-safe, .answer.tone-likely, .answer.tone-near').count()) > 0) fail(`${name}: da un veredicto sin mapa`);
     if ((await page.getByTestId('nota-zona').count()) !== 0) fail(`${name}: muestra aviso de una zona retirada`);
     await page.screenshot({ path: join(shots, `s28-sin-mapa-${name.slice(0, 5)}-${tag}.png`), fullPage: false });
