@@ -1,0 +1,49 @@
+name: poi
+
+# S28: lugares de referencia de OpenStreetMap para el mapa y la búsqueda. Semanal, una sola consulta a Overpass por corrida.
+# Falla suave: si Overpass no responde o trae menos de lo publicado, se conserva el último archivo publicado.
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: poi
+  cancel-in-progress: false
+
+jobs:
+  poi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipelines/pyproject.toml
+      - name: Instalar
+        run: pip install -e pipelines
+      - name: Lugares de referencia (falla suave)
+        continue-on-error: true
+        run: python -m pronostica_pipelines ingest poi
+      - name: Publicar cambios
+        run: |
+          if [ -z "$(git status --porcelain data/published/v1/poi)" ]; then
+            echo "Sin cambios en data/published/v1/poi"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/published/v1/poi
+          git commit -m "data: lugares de referencia OSM $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            git pull --rebase origin "${GITHUB_REF_NAME}" || { git rebase --abort; exit 1; }
+            sleep $((i * 5))
+          done
+          echo "::error::No se pudo publicar tras 5 intentos"
+          exit 1

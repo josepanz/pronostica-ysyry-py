@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pronostica-ysyry-py/v1/poi",
+  "type": "object",
+  "description": "Lugares de referencia de OpenStreetMap (ODbL) para el mapa y la búsqueda (S28). Puede omitir o errar lugares.",
+  "required": ["dataset", "version", "generated_at", "license", "attribution", "osm_base", "areas", "categories", "localities", "points"],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": { "const": "poi" },
+    "version": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "license": { "type": "string" },
+    "attribution": { "type": "string" },
+    "osm_base": { "type": "string" },
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "bbox"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "bbox": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "additionalProperties": false,
+        "properties": { "id": { "type": "string" }, "label": { "type": "string" } }
+      }
+    },
+    "localities": { "type": "array", "items": { "type": "string" } },
+    "points": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "description": "[nombre, índice de categoría, lon, lat, índice de localidad o -1, marca]",
+        "prefixItems": [
+          { "type": "string", "minLength": 1 },
+          { "type": "integer", "minimum": 0 },
+          { "type": "number" },
+          { "type": "number" },
+          { "type": "integer", "minimum": -1 },
+          { "type": "string" }
+        ],
+        "items": false,
+        "minItems": 6
+      }
+    }
+  }
+}
