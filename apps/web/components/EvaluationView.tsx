@@ -217,7 +217,7 @@ export function EvaluationView({ items }: { items: StationEvaluation[] }) {
       )}
       <h3>{current.name}: resultado en 2025</h3>
       <p><strong>{ev.conclusion_text}</strong></p>
-      <p style={{ color: "var(--muted)" }}>Texto generado automáticamente por reglas fijas desde los números de abajo; no está redactado a mano.</p>
+      <p className="muted">Texto generado automáticamente por reglas fijas desde los números de abajo; no está redactado a mano.</p>
 
       <h3>Error por horizonte</h3>
       <EvaluationChartLoader evaluation={ev} />

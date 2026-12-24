@@ -50,3 +50,13 @@ Reglas:
   si no, «Descargar». Se muestra progreso y se puede cancelar.
 - Límites: sin MediaRecorder (Safari antiguo) no se ofrece video, pero sí imagen y GIF. En `/escenarios` con cota hipotética solo hay imagen
   (no hay fechas que recorrer).
+
+## Colores: claro, oscuro o del sistema
+
+- Selector en el encabezado (`components/ThemePicker.tsx` + `lib/ux/theme.ts`): **Sistema** (por defecto), **Claro**, **Oscuro**.
+  En pantallas angostas (y entre 860 y 1100 px, donde el menú no sobra) se ve solo el ícono. Se guarda en `localStorage['pronostica:tema']` y se aplica con `data-theme` en
+  `<html>`; un script mínimo en `<head>` lo pone antes del primer dibujo.
+- En `app/globals.css`, los colores salen siempre de variables. Los dos bloques oscuros (`[data-theme='oscuro']` y el del
+  sistema) tienen que ser iguales (hay una prueba). No poner fondos claros fijos con letra heredada.
+- Quedan claros a propósito en los dos temas: los gráficos, el mapa base, las muestras de la leyenda que copian colores del
+  mapa y la imagen/video que se descarga. La portada y el encabezado son siempre oscuros.

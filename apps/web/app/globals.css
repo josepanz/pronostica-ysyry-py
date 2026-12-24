@@ -4,7 +4,7 @@
    Contrastes (AA) calculados y listados en el reporte de la slice S12.
    ========================================================================== */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* Color — modo claro */
   --color-bg: #f2f8fa;
@@ -73,8 +73,51 @@
   --wrap: 1180px;
 }
 
+/* Modo oscuro: elegido a mano (data-theme) o, sin elección, el del sistema. CSS no permite juntar los dos selectores:
+   los bloques deben ser iguales (lo controla tests/theme.test.ts). */
+:root[data-theme='oscuro'] {
+  color-scheme: dark;
+  --color-bg: #08151f;
+  --color-bg-accent: #0c1f2d;
+  --color-surface: #0f2434;
+  --color-surface-2: #14304a;
+  --color-ink: #e6f1f5;
+  --color-muted: #9fb5c4;
+  --color-line: #24435a;
+  --color-line-strong: #7d97a9;
+  --color-brand: #6fd3e0;
+  --color-brand-strong: #9ce4ee;
+  --color-brand-ink: #06202b;
+  --color-aqua: #5cc8d6;
+  --color-aqua-bright: #2cc6d2;
+  --color-ponding-shallow: #f2a7cb;
+  --color-ponding-deep: #ff5fa8;
+  --color-accent: #ff9a62;
+  --color-accent-strong: #ffb084;
+  --color-accent-ink: #2b1204;
+  --color-accent-soft: #3a2314;
+  --color-ok: #5fd08a;
+  --color-warn: #f0b45a;
+  --color-bad: #ff8a8a;
+  --color-focus: #8fb0ff;
+  --color-notice-bg: #33230f;
+  --color-notice-ink: #fbe3c0;
+  --color-notice-line: #7a5420;
+  --color-hero-from: #06182b;
+  --color-hero-to: #0a4252;
+  --cat-observacion: #7cc4ff;
+  --cat-historico: #5cc8d6;
+  --cat-estimacion: #d9a3ec;
+  --cat-simulacion: #ff9a62;
+  --cat-desconocido: #9fb5c4;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow: 0 8px 24px -10px rgba(0, 0, 0, .6);
+  --shadow-lg: 0 24px 48px -20px rgba(0, 0, 0, .7);
+  --map-icon-filter: invert(1) hue-rotate(180deg);
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='claro']) {
+    color-scheme: dark;
     --color-bg: #08151f;
     --color-bg-accent: #0c1f2d;
     --color-surface: #0f2434;
@@ -111,6 +154,7 @@
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
     --shadow: 0 8px 24px -10px rgba(0, 0, 0, .6);
     --shadow-lg: 0 24px 48px -20px rgba(0, 0, 0, .7);
+    --map-icon-filter: invert(1) hue-rotate(180deg);
   }
 }
 
@@ -148,7 +192,7 @@ main.wrap > * { min-width: 0; }
   box-shadow: 0 2px 14px rgba(5, 25, 45, .35);
 }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: .6rem; position: relative; }
-.brand { color: var(--color-hero-ink); text-decoration: none; display: flex; align-items: center; gap: .65rem; line-height: 1.15; min-width: 0; }
+.brand { margin-right: auto; color: var(--color-hero-ink); text-decoration: none; display: flex; align-items: center; gap: .65rem; line-height: 1.15; min-width: 0; }
 .brand-mark { flex: none; width: 38px; height: 38px; }
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
 .brand-name { font-weight: 800; font-size: 1.25rem; letter-spacing: -.01em; }
@@ -175,7 +219,21 @@ main.wrap > * { min-width: 0; }
   .nav { flex-direction: column; gap: .2rem; }
   .nav a { display: block; padding: .8rem 1rem; border-radius: var(--radius-sm); font-size: 1.05rem; }
 }
-@media (max-width: 400px) { .brand-sub { display: none; } }
+@media (max-width: 400px) { .brand-sub { display: none; } .header-row { gap: var(--space-2); } .brand { gap: .45rem; } .brand-mark { width: 32px; height: 32px; } .brand-name { font-size: 1.05rem; } }
+
+/* Selector de tema: en pantallas angostas queda el ícono y la lista va encima, invisible pero tocable. */
+.theme-picker { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-width: 44px; min-height: 44px; color: #fff; background: rgba(255, 255, 255, .14); border: 2px solid rgba(255, 255, 255, .8); border-radius: 999px; cursor: pointer; }
+.theme-picker:hover { background: rgba(255, 255, 255, .24); }
+.theme-picker:focus-within { outline: 3px solid #fff; outline-offset: 2px; }
+.theme-picker svg { flex: none; }
+.theme-picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font: inherit; font-size: 1rem; cursor: pointer; }
+.theme-picker option { color: var(--color-ink); background: var(--color-surface); }
+@media (min-width: 600px) and (max-width: 859.98px), (min-width: 1100px) {
+  .theme-picker { padding: 0 .5rem 0 .7rem; }
+  .theme-picker select { position: static; width: auto; height: auto; opacity: 1; background: transparent; color: #fff; border: 0; padding: .3rem 0; font-size: .95rem; font-weight: 700; }
+}
+
+@media (min-width: 860px) { .brand { flex: none; } .nav-panel { min-width: 0; } }
 
 /* Aviso de no oficialidad: visible, cuidado, no es una alarma ------------- */
 .official-notice { background: var(--color-notice-bg); color: var(--color-notice-ink); border-bottom: 1px solid var(--color-notice-line); font-size: .85rem; line-height: 1.4; }
@@ -264,7 +322,8 @@ dl.facts dt { font-weight: 700; }
 dl.facts dd { margin: 0; }
 @media (max-width: 520px) { dl.facts { grid-template-columns: minmax(0, 1fr); } dl.facts dd { margin-bottom: .4rem; } }
 
-/* Gráficos: superficie clara también en modo oscuro (ECharts pinta tinta oscura) */
+/* Gráficos: superficie clara también en modo oscuro (ECharts pinta tinta oscura). Vale para todos los contenedores. */
+.chart-area, .chart-proj, .sar-chart, .chart-eval { background: var(--color-chart-surface); border: 1px solid var(--color-line); border-radius: var(--radius-sm); overflow: hidden; }
 .chart { width: 100%; max-width: 100%; height: clamp(280px, 52vw, 400px); background: var(--color-chart-surface); border: 1px solid var(--color-line); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
 .chart canvas { max-width: 100%; }
 
@@ -400,7 +459,7 @@ fieldset.modes label { font-weight: 500; display: flex; gap: .5rem; align-items:
 .sw-depth-1 { background: repeating-linear-gradient(135deg, #8cc2ed 0 3px, #d6eaf8 3px 6px); }
 .sw-depth-2 { background: #428dcc; }
 .sw-depth-3 { background: #08409a; }
-.nearby-roads { margin: .4rem 0; padding: .4rem .6rem; border-left: 4px solid #b42318; background: #fff6f5; }
+.nearby-roads { margin: .4rem 0; padding: .4rem .6rem; border-left: 4px solid var(--color-bad); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--color-bad) 8%, var(--color-surface)); color: var(--color-ink); }
 .nearby-roads p { margin: .25rem 0; }
 .sw-poss { background: repeating-linear-gradient(135deg, #f59e0b 0 3px, #fff3d6 3px 6px); }
 .sw-none { background: #fff; }
@@ -516,12 +575,10 @@ fieldset.modes label { font-weight: 500; display: flex; gap: .5rem; align-items:
 .maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--color-surface); }
 .maplibregl-popup-close-button { color: var(--color-ink); }
 .maplibregl-popup-close-button:hover { background: var(--color-surface-2); }
-@media (prefers-color-scheme: dark) {
-  .maplibregl-map .maplibregl-ctrl-icon { filter: invert(1) hue-rotate(180deg); }
-  .maplibregl-ctrl-attrib, .maplibregl-ctrl-scale { background: color-mix(in srgb, var(--color-surface) 80%, transparent); color: var(--color-ink); }
-  .maplibregl-ctrl-attrib a { color: var(--color-brand); }
-  .maplibregl-ctrl-scale { border-color: var(--color-ink); }
-}
+.maplibregl-map .maplibregl-ctrl-icon { filter: var(--map-icon-filter, none); }
+.maplibregl-map .maplibregl-ctrl-attrib, .maplibregl-map .maplibregl-ctrl-scale { background: color-mix(in srgb, var(--color-surface) 80%, transparent); color: var(--color-ink); }
+.maplibregl-map .maplibregl-ctrl-attrib a { color: var(--color-brand); }
+.maplibregl-map .maplibregl-ctrl-scale { border-color: var(--color-ink); }
 
 /* S20: línea «hoy», interruptores del mapa, selector de ubicación, rango de fechas, lluvia */
 .sw-today { background: #fff; border: 2px solid #121a1f !important; box-shadow: inset 0 0 0 3px #08409a; }
@@ -543,7 +600,7 @@ fieldset.modes label { font-weight: 500; display: flex; gap: .5rem; align-items:
 .sw-pond-deep { background: color-mix(in srgb, var(--color-ponding-deep) 80%, transparent); }
 
 /* S22 — cabecera de la simulación: de qué fecha a qué fecha, qué se muestra y de dónde sale el nivel */
-.sim-header { border: 1px solid var(--color-border, #c9d3dc); border-left: 4px solid var(--color-brand); border-radius: var(--radius, 8px); padding: .6rem .8rem; margin: 0 0 var(--space-3, .75rem); background: var(--color-surface, transparent); }
+.sim-header { border: 1px solid var(--color-line); border-left: 4px solid var(--color-brand); border-radius: var(--radius, 8px); padding: .6rem .8rem; margin: 0 0 var(--space-3, .75rem); background: var(--color-surface); }
 .sim-header p { margin: 0 0 .4rem; }
 .sim-progress { position: relative; height: .5rem; border-radius: 999px; background: color-mix(in srgb, var(--color-brand) 18%, transparent); overflow: hidden; }
 .sim-progress i { position: absolute; inset: 0 auto 0 0; background: var(--color-brand); border-radius: 999px; }
@@ -561,6 +618,7 @@ fieldset.modes label { font-weight: 500; display: flex; gap: .5rem; align-items:
 .swatch-emas-moderate { background: #0b3f8a; border-radius: 50%; }
 .swatch-emas-heavy { background: #5b1a8a; border-radius: 50%; }
 .swatch-emas-stale { background: #5f6368; border-radius: 50%; }
+.legend [class*='swatch-emas'], .legend .swatch-siag-unidad, .legend .swatch-siag-red { outline: 1px solid var(--color-line-strong); }
 .emas-popup p { margin: .25rem 0; }
 .emas-compare { display: grid; gap: .25rem; }
 

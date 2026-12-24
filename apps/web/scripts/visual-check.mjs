@@ -1574,6 +1574,52 @@ async function e2eContexto(width, scheme = 'light') {
 for (const w of [360, 390, 768, 1440]) await e2eContexto(w);
 await e2eContexto(390, 'dark');
 await e2eContexto(1440, 'dark');
+// Tema elegido a mano (encabezado): se impone al del sistema, persiste al recargar y las calles cercanas se leen.
+async function e2eTema(width, tema) {
+  const contrario = tema === 'oscuro' ? 'light' : 'dark';
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, colorScheme: contrario, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `tema ${tema} @${width}`);
+  const fail = (m) => failures.push(`TEMA ${tema} @${width}: ${m}`);
+  await mockRain(page);
+  await page.goto(`${origin}${BASE}${UX_URL}`, { waitUntil: 'networkidle' });
+  await waitCitizenReady(page, fail);
+  const sel = page.getByTestId('tema');
+  if (!(await sel.isVisible())) fail('no se ve el selector de tema');
+  const opciones = (await sel.locator('option').allTextContents()).join(',');
+  if (opciones !== 'Sistema,Claro,Oscuro' || (await sel.inputValue()) !== 'sistema') fail(`opciones ${opciones}, elegido ${await sel.inputValue()}`);
+  await sel.selectOption(tema);
+  await page.reload({ waitUntil: 'networkidle' });
+  await waitCitizenReady(page, fail);
+  if ((await page.getByTestId('tema').inputValue()) !== tema) fail('la elección no persiste tras recargar');
+  if ((await page.evaluate(() => document.documentElement.dataset.theme)) !== tema) fail('<html> sin data-theme tras recargar');
+  await page.getByTestId('calles-cerca').first().waitFor({ timeout: 30000 }).catch(() => fail('no apareció el bloque de calles cercanas'));
+  const r = await page.evaluate(() => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+    const cx = cv.getContext('2d', { willReadFrequently: true });
+    const rgb = (c) => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); return [...cx.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+    const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const box = document.querySelector('[data-testid=calles-cerca]');
+    if (!box) return null;
+    const bg = rgb(getComputedStyle(box).backgroundColor);
+    const texts = [box, ...box.querySelectorAll('p, strong')];
+    return { min: Math.min(...texts.map((e) => ratio(rgb(getComputedStyle(e).color), bg))), pageLum: lum(rgb(getComputedStyle(document.body).backgroundColor)) };
+  });
+  if (r) {
+    if (r.min < 4.5) fail(`calles cercanas: contraste ${r.min.toFixed(2)}:1 < 4.5`);
+    if ((r.pageLum < 0.2) !== (tema === 'oscuro')) fail(`el fondo no sigue el tema elegido (luminancia ${r.pageLum.toFixed(2)})`);
+    answersLog.push(`tema ${tema} @${width}: calles cercanas ${r.min.toFixed(1)}:1`);
+    await page.getByTestId('calles-cerca').first().screenshot({ path: join(shots, `tema-calles-${tema}-${width}.png`) });
+  }
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  await assertButtonContrast(page, `tema ${tema} @${width}`, { hover: false });
+  await page.screenshot({ path: join(shots, `tema-${tema}-${width}.png`) });
+  for (const e of errors) consoleNotes.push(`tema ${tema} @${width}: ${e}`);
+  await ctx.close();
+}
+for (const w of [360, 1440]) for (const t of ['claro', 'oscuro']) await e2eTema(w, t);
 await browser.close();
 server.close();
 if (answersLog.length) console.log('\nRespuestas del flujo e2e (centro de Asunción, coordenadas genéricas):\n  ' + answersLog.join('\n  '));
