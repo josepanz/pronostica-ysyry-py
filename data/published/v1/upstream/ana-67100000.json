@@ -31531,7 +31531,7 @@
     ["2026-12-20",7.282,"t"],
     ["2026-12-21",7.307,"t"],
     ["2026-12-22",7.298,"t"],
-    ["2026-12-23",7.296,"t"]
+    ["2026-12-23",7.295,"t"]
   ],
   "qualities": {
     "c": "ANA nivel de consistencia 2 (dato consistido por la fuente)",
@@ -31540,7 +31540,7 @@
   },
   "latest": {
     "date": "2026-12-23",
-    "value": 7.296
+    "value": 7.295
   },
   "limitations": ["Cero de escala LOCAL de la ANA: el nivel no es comparable con el de las estaciones DMH (la DMH republica Ladário y Porto Murtinho con otro formato).","Los niveles se publican en metros; la fuente los entrega en centímetros.","Los datos más recientes (≈ últimos 5 meses) vienen sin consistir (bruto o telemetría) y pueden revisarse.","Licencia de los datos no declarada de forma explícita: el sitio de la ANA indica CC BY-ND 3.0 para su contenido y política de datos abiertos; se republican los valores diarios sin modificarlos y con atribución (pendiente de verificación)."],
   "attribution": "Agência Nacional de Águas e Saneamento Básico (ANA), Brasil – Rede Hidrometeorológica Nacional / Telemetria (SGB-CPRM)"

@@ -14,27 +14,27 @@
   "lag_search": [
     {
       "lag": -5,
-      "spearman_rho": 0.2975
+      "spearman_rho": 0.2987
     },
     {
       "lag": -4,
-      "spearman_rho": 0.31
+      "spearman_rho": 0.3111
     },
     {
       "lag": -3,
-      "spearman_rho": 0.3225
+      "spearman_rho": 0.3236
     },
     {
       "lag": -2,
-      "spearman_rho": 0.3351
+      "spearman_rho": 0.3362
     },
     {
       "lag": -1,
-      "spearman_rho": 0.3476
+      "spearman_rho": 0.3487
     },
     {
       "lag": 0,
-      "spearman_rho": 0.3597
+      "spearman_rho": 0.3608
     },
     {
       "lag": 1,
@@ -407,7 +407,7 @@
   "residual": {
     "mae_m": 1.05,
     "rmse_m": 1.31,
-    "bias_m": 0.0,
+    "bias_m": -0.0,
     "mae_m_train_half": 1.072,
     "mae_m_test_half": 1.179,
     "n_test": 922
