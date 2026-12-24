@@ -531,7 +531,8 @@ fieldset.modes label { font-weight: 500; display: flex; gap: .5rem; align-items:
 .citizen-map .map { height: min(70vh, 620px); }
 .citizen-legend { flex-direction: column; gap: .35rem; }
 .citizen-legend .sw { width: 22px; height: 22px; display: inline-block; border: 1px solid var(--color-ink); flex: none; }
-.place-marker { --tone: var(--color-muted); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--tone); color: var(--color-surface); border: 3px solid var(--color-surface); box-shadow: 0 0 0 1.5px var(--tone), 0 2px 6px rgba(0, 0, 0, .4); font-weight: 800; font-size: 1.05rem; line-height: 1; }
+/* Sin `--tone` propio: si no, pisa el color de `.tone-*` (declarado antes) y los marcadores salen grises. */
+.place-marker { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--tone, var(--color-muted)); color: var(--color-surface); border: 3px solid var(--color-surface); box-shadow: 0 0 0 1.5px var(--tone, var(--color-muted)), 0 2px 6px rgba(0, 0, 0, .4); font-weight: 800; font-size: 1.05rem; line-height: 1; }
 .place-marker.is-active { width: 40px; height: 40px; box-shadow: 0 0 0 3px var(--color-focus), 0 2px 8px rgba(0, 0, 0, .45); }
 .prepare { padding-left: 1.3rem; display: grid; gap: .35rem; }
 .tech { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius); padding: .6rem 1rem; }
