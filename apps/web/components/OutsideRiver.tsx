@@ -1,10 +1,11 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import type { Outlook, Station } from '@/lib/contracts';
+import type { Outlook, Station, UpstreamStationSummary } from '@/lib/contracts';
+import { pairedGauge, shortTrend, trendText, withApproxLocations, type ShortTrend } from '@/lib/places/rivers';
 import { clientData } from '@/lib/data/client';
 import { dayMonth, meters, type CitizenScenario } from '@/lib/citizen/simple';
-import { OUTLOOK_NOTICE, usableOutlook } from '@/lib/outlook/shared';
+import { OUTLOOK_NOTICE, isParanaOutlook, usableOutlook } from '@/lib/outlook/shared';
 import { classifyOutside } from '@/lib/places/outside';
 import { formatDistance } from '@/lib/geo/haversine';
 import { todayInAsuncion } from '@/lib/scenarios/trend';
@@ -13,15 +14,33 @@ import { todayInAsuncion } from '@/lib/scenarios/trend';
 export function OutsideRiver({ name, lat, lon, scenario = 'probable' }: { name: string; lat: number; lon: number; scenario?: CitizenScenario }) {
   const [stations, setStations] = useState<Station[] | null>(null);
   const [outlook, setOutlook] = useState<{ id: string; data: Outlook | null } | null>(null);
+  const [gauges, setGauges] = useState<UpstreamStationSummary[]>([]);
+  const [trends, setTrends] = useState<Record<string, ShortTrend | null>>({});
   useEffect(() => {
     let alive = true;
-    void clientData.stations().then((r) => alive && setStations(r.status === 'ok' ? r.data.stations : []));
+    void clientData.stations().then((r) => alive && setStations(r.status === 'ok' ? withApproxLocations(r.data.stations) : []));
+    void clientData.upstreamIndex().then((r) => alive && setGauges(r.status === 'ok' ? r.data.stations : [])).catch(() => undefined);
     return () => {
       alive = false;
     };
   }, []);
   const info = useMemo(() => (stations ? classifyOutside(lat, lon, stations) : null), [stations, lat, lon]);
-  const stationId = info?.kind === 'paraguay' || info?.kind === 'chaco' || info?.kind === 'lejos' ? (info.station.river === 'Paraguay' ? info.station.id : null) : null;
+  const river = info?.station.river;
+  const stationId = info && (river === 'Paraguay' || isParanaOutlook(info.station.id)) ? info.station.id : null;
+  const mainId = info?.station.id;
+  const secondId = info?.secondary?.station.id;
+  useEffect(() => {
+    let alive = true;
+    for (const id of [mainId, secondId]) {
+      if (!id) continue;
+      void clientData.series(id).then((r) => {
+        if (alive && r.status === 'ok') setTrends((t) => ({ ...t, [id]: shortTrend(r.data.observations.slice(-20).map((o) => [o.date, o.value] as const)) }));
+      }).catch(() => undefined);
+    }
+    return () => {
+      alive = false;
+    };
+  }, [mainId, secondId]);
   useEffect(() => {
     if (!stationId) return;
     let alive = true;
@@ -37,6 +56,8 @@ export function OutsideRiver({ name, lat, lon, scenario = 'probable' }: { name: 
   if (!info) return <div className="msg msg-warn" role="status">{`${name}: sin estaciones del río con ubicación publicada.`}</div>;
   const s = info.station;
   const keys = usable?.key_dates?.slice(0, 3) ?? [];
+  const pair = river === 'Paraná' ? pairedGauge(s, gauges) : null;
+  const withheld = outlook && outlook.id === stationId && outlook.data?.status === 'withheld' ? outlook.data.withheld_reasons?.[0] : null;
   return (
     <section className="outside-river" aria-labelledby="fuera-mapa" data-testid="fuera-del-mapa">
       <h3 id="fuera-mapa">Río cerca de {name}</h3>
@@ -47,6 +68,30 @@ export function OutsideRiver({ name, lat, lon, scenario = 'probable' }: { name: 
         {s.latest ? <>Último nivel: <strong>{meters(s.latest.value)} m</strong> el {dayMonth(s.latest.date)}.</> : 'Sin lectura reciente.'}{' '}
         <Link href={`/estaciones/${s.id}/`} prefetch={false}>Ver la estación</Link>
       </p>
+      {trends[s.id] !== undefined && <p data-testid="tendencia-estacion">{trendText(trends[s.id] ?? null)}</p>}
+      {s.location?.precision === 'approximate' && <p className="muted">{s.location.note}</p>}
+      {pair?.gauge.latest && (
+        <div data-testid="escala-vecina">
+          <p>
+            Enfrente o cerca, del lado argentino (escala de <strong>{pair.gauge.name}</strong>, a {formatDistance(pair.km * 1000)} de la estación): <strong>{meters(pair.gauge.latest.value)} m</strong> el {dayMonth(pair.gauge.latest.date)}.{' '}
+            {trendText(shortTrend(pair.gauge.recent ?? []))}
+          </p>
+          {pair.gauge.reference_levels && (
+            <p>
+              Niveles oficiales de esa escala: <strong>alerta {meters(pair.gauge.reference_levels.alert_m)} m</strong>, <strong>evacuación {meters(pair.gauge.reference_levels.evacuation_m)} m</strong>{' '}
+              (fuente: <a href={pair.gauge.reference_levels.source_url}>INA Argentina</a>). Valen para esa regla, no para la altura del agua en tu lugar ni para la estación DMH.
+            </p>
+          )}
+        </div>
+      )}
+      {info.secondary && info.secondary.station.latest && (
+        <p data-testid="estacion-secundaria">
+          Río {info.secondary.station.river}: estación <strong>{info.secondary.station.name}</strong> (a {formatDistance(info.secondary.km * 1000)}), <strong>{meters(info.secondary.station.latest.value)} m</strong> el {dayMonth(info.secondary.station.latest.date)}.{' '}
+          {trends[info.secondary.station.id] !== undefined ? trendText(trends[info.secondary.station.id] ?? null) : ''}{' '}
+          <Link href={`/estaciones/${info.secondary.station.id}/`} prefetch={false}>Ver la estación</Link>
+        </p>
+      )}
+      {withheld && <p className="muted" data-testid="perspectiva-retenida">No publicamos perspectiva para {s.name}: {withheld}</p>}
       {keys.length > 0 && (
         <div data-testid="perspectiva-estacion">
           <p>

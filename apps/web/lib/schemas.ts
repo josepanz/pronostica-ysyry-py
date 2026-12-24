@@ -9,6 +9,7 @@ import type {
   Outlook,
   OutlookHistory,
   PlacesIndex,
+  UpstreamIndex,
   ReconstructedSeries,
   GlofasForecast,
   GlofasSeries,
@@ -1170,5 +1171,29 @@ export const newsSchema: z.ZodType<News> = z
           .strict(),
       )
       .max(200),
+  })
+  .strict();
+
+/* ---------- S29: índice de escalas vecinas ---------- */
+export const upstreamIndexSchema: z.ZodType<UpstreamIndex> = z
+  .object({
+    stations: z.array(
+      z
+        .object({
+          id: z.string(),
+          source_id: z.string(),
+          name: z.string(),
+          river: z.string(),
+          country: z.string(),
+          location: z.object({ lat: z.number(), lon: z.number(), note: z.string() }).strict().nullable(),
+          latest: z.object({ date, value: z.number() }).strict().nullable(),
+          first_date: date,
+          count: z.number().int(),
+          glofas_point: z.string().nullable(),
+          recent: z.array(z.tuple([date, z.number()])).optional(),
+          reference_levels: z.object({ alert_m: z.number(), evacuation_m: z.number(), source: z.string(), source_url: z.string() }).strict().optional(),
+        })
+        .strict(),
+    ),
   })
   .strict();

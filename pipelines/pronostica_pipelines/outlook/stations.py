@@ -38,8 +38,10 @@ MIN_YEAR_DAYS = 60
 class StationSpec:
     id: str
     name: str
-    glofas: str  # id del punto GloFAS (data/published/v1/glofas/{glofas}.json)
+    glofas: str | None  # id del punto GloFAS (data/published/v1/glofas/{glofas}.json); None = sin GloFAS
     bounding: tuple[str, str] | None = None  # (aguas arriba, aguas abajo) para el perfil
+    river: str = "paraguay"  # "paraguay" | "parana" (S29)
+    note: str | None = None  # explicación propia de la estación si se retiene la perspectiva
 
 
 STATIONS: dict[str, StationSpec] = {s.id: s for s in (
@@ -52,8 +54,16 @@ STATIONS: dict[str, StationSpec] = {s.id: s for s in (
     StationSpec("dmh-2000086211", "Villeta", "villeta"),
     StationSpec("dmh-2000086254", "Alberdi", "alberdi"),
     StationSpec("dmh-2000086255", "Pilar", "pilar"),
+    # S29: río Paraná (regulado por Itaipú y Yacyretá). Sin punto GloFAS: el modelo global no representa la operación de las represas.
+    StationSpec("dmh-2000086210", "Salto del Guairá", None, river="parana", note="Está en el embalse de Itaipú: el nivel lo fija la operación de la represa, no el río."),
+    StationSpec("dmh-2000086248", "Ciudad del Este", None, river="parana"),
+    StationSpec("dmh-2000086297", "Encarnación", None, river="parana", note="Está en el embalse de Yacyretá: el nivel lo fija la represa y casi no varía (cerca de 10 m), así que no hay nada que pronosticar."),
+    StationSpec("dmh-2000086261", "Ayolas", None, river="parana"),
+    StationSpec("dmh-2000086288", "Itá Corá", None, river="parana"),
+    StationSpec("dmh-2000086257", "Itá Pirú", None, river="parana"),
 )}  # fmt: skip
-OTHER_STATIONS = tuple(s for s in STATIONS if s != ASUNCION_ID)
+OTHER_STATIONS = tuple(s for s, v in STATIONS.items() if s != ASUNCION_ID and v.river == "paraguay")
+PARANA_STATIONS = tuple(s for s, v in STATIONS.items() if v.river == "parana")
 
 PROXY_LABELS = {
     "ina-55": "INA Puerto Pilcomayo (1910+)",
@@ -61,8 +71,21 @@ PROXY_LABELS = {
     "ana-66825000": "ANA Ladário (1900+)",
     "ana-67100000": "ANA Porto Murtinho (1939+)",
     "asuncion": "Reconstrucción de Asunción (1910+)",
+    "ina-9": "INA Puerto Iguazú (1995+)",
+    "ina-14": "INA Posadas (1995+)",
+    "ina-15": "INA Ituzaingó (1995+)",
+    "ina-16": "INA Itá Ibaté (1995+)",
+    "ina-17": "INA Itatí (1995+)",
+    "ina-18": "INA Paso de la Patria (1995+)",
+    "ina-19": "INA Corrientes (1995+)",
 }
 UPSTREAM_FILES = ("ina-55", "ina-57", "ana-66825000", "ana-67100000")
+PARANA_FILES = ("ina-9", "ina-14", "ina-15", "ina-16", "ina-17", "ina-18", "ina-19")
+PARANA_ATTRIBUTION = "DMH Paraguay (series publicadas por este proyecto); proxies: INA Argentina (escalas de la Prefectura Naval en el río Paraná)."
+REGULATED_NOTE = (
+    "El río Paraná está regulado por las represas de Itaipú y Yacyretá: su nivel depende de cuánta agua se turbina y se vierte, "
+    "cosa que este modelo no conoce ni anticipa."
+)
 
 QUALITIES = {
     "d": "DMH observado (serie publicada `series/{id}.json`; tiene prioridad)",
@@ -102,10 +125,10 @@ def _interp_short(a: np.ndarray, max_gap: int = MAX_INTERP_GAP) -> np.ndarray:
     return a
 
 
-def load_proxies(paths: Paths) -> dict[str, tuple[date, np.ndarray, np.ndarray]]:
+def load_proxies(paths: Paths, river: str = "paraguay") -> dict[str, tuple[date, np.ndarray, np.ndarray]]:
     """{id: (primer día, valores, sigma)} de cada serie candidata, con huecos ≤ 5 días interpolados."""
     out: dict[str, tuple[date, np.ndarray, np.ndarray]] = {}
-    for pid in UPSTREAM_FILES:
+    for pid in PARANA_FILES if river == "parana" else UPSTREAM_FILES:
         doc = read_json(paths.published / "upstream" / f"{pid}.json")
         if not doc or not doc.get("observations"):
             continue
@@ -113,6 +136,8 @@ def load_proxies(paths: Paths) -> dict[str, tuple[date, np.ndarray, np.ndarray]]
         first, last = min(p[0] for p in pairs), max(p[0] for p in pairs)
         a = _interp_short(_arr(first, (last - first).days + 1, pairs))
         out[pid] = (first, a, np.zeros(len(a)))
+    if river == "parana":
+        return out
     rec = read_json(paths.published / "outlook" / f"{ASUNCION_ID}.reconstructed.json")
     if rec and rec.get("observations"):
         pairs = [(date.fromisoformat(o[0]), o[1]) for o in rec["observations"]]
@@ -204,7 +229,7 @@ def reconstruct_station(paths: Paths, spec: StationSpec, now: datetime | None = 
     dfirst, dlast = min(d for d, _ in d_obs), max(d for d, _ in d_obs)
     dn = (dlast - dfirst).days + 1
     dmh_a = _arr(dfirst, dn, d_obs)
-    proxies = load_proxies(paths)
+    proxies = load_proxies(paths, spec.river)
     fits, pick = search_proxy(dfirst, dmh_a, proxies)
     if pick is None:
         return None
@@ -285,11 +310,12 @@ def reconstruct_station(paths: Paths, spec: StationSpec, now: datetime | None = 
         },
     }  # fmt: skip
     qualities = {k: v.replace("{id}", spec.id) for k, v in QUALITIES.items()}
-    return Reconstruction(first=first, last=last, value=value, qual=qual, sigma=sigma, meta=meta, station_id=spec.id, qualities=qualities, limitations=limitations_for(spec, pick), attribution=ATTRIBUTION)
+    return Reconstruction(first=first, last=last, value=value, qual=qual, sigma=sigma, meta=meta, station_id=spec.id, qualities=qualities, limitations=limitations_for(spec, pick), attribution=PARANA_ATTRIBUTION if spec.river == "parana" else ATTRIBUTION)
 
 
 def limitations_for(spec: StationSpec, pick: ProxyFit) -> list[str]:
-    return [
+    regulated = [REGULATED_NOTE] if spec.river == "parana" else []
+    return regulated + [
         f"RECONSTRUCCIÓN, no observación: antes de 2021 los valores `p` de {spec.name} salen de una regresión lineal sobre {PROXY_LABELS.get(pick.proxy, pick.proxy)} (rezago {pick.lag:+d} días, r = {pick.r:.3f}); no son lecturas de la DMH.",
         f"Los coeficientes se ajustan con solo ≈ 5 años de lecturas DMH (2021+). Antes de 2021 se suma una incertidumbre de cambio de época de ±{EPOCH_EXTRA_SIGMA:.2f} m (la que se midió en Asunción); no hay extremos anuales independientes para verificarla.",
         "La regresión es lineal: fuera del rango visto en 2021–2026 (crecidas como 1983, 1992, 1998, 2014 o estiajes extremos) extrapola y puede errar más que su σ.",

@@ -86,3 +86,14 @@ export function stationLevelsOn(outlooks: Readonly<Record<string, Outlook | null
   }
   return Object.keys(out).length > 0 ? out : undefined;
 }
+
+/** Río Paraná (S29): perspectiva corta (45 días), aparte de las del perfil del río Paraguay. Algunas la retienen y dicen por qué. */
+export const PARANA_OUTLOOK_STATIONS: readonly { id: string; name: string }[] = [
+  { id: 'dmh-2000086248', name: 'Ciudad del Este' },
+  { id: 'dmh-2000086261', name: 'Ayolas' },
+  { id: 'dmh-2000086288', name: 'Itá Corá' },
+  { id: 'dmh-2000086257', name: 'Itá Pirú' },
+  { id: 'dmh-2000086297', name: 'Encarnación' },
+  { id: 'dmh-2000086210', name: 'Salto del Guairá' },
+];
+export const isParanaOutlook = (id: string): boolean => PARANA_OUTLOOK_STATIONS.some((s) => s.id === id);

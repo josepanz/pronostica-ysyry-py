@@ -36,3 +36,82 @@ stations:
     country: Argentina
     location: {lat: -26.18333, lon: -58.18333, note: "Coordenadas del listado de estaciones del INA (red PNA, estación 57, río PARAGUAY). Nivel de alerta publicado por el INA: 7,8 m; de evacuación: 8,3 m (escala PNA)."}
     glofas_point: null
+  # S29: escalas argentinas del río Paraná (red PNA publicada por el INA). Historia desde 1995: con Itaipú y Yacyretá el régimen cambió.
+  # reference_levels = `nivel_alerta` / `nivel_evacuacion` del listado de estaciones del INA (leídos 2026-12-23); valen SOLO en la escala de esa estación.
+  - id: ina-9
+    source_id: ina
+    code: "9"
+    series_id: 9
+    name: Puerto Iguazú
+    river: Paraná
+    country: Argentina
+    history_start: "1995-01-01"
+    location: {lat: -25.58333, lon: -54.56667, note: "Coordenadas del listado de estaciones del INA (red PNA, estación 9, río PARANÁ)."}
+    reference_levels: {alert_m: 25, evacuation_m: 28, source: "INA Argentina (escala de la Prefectura Naval Argentina)", source_url: "https://alerta.ina.gob.ar/a5/obs/puntual/estaciones/9"}
+    glofas_point: null
+  - id: ina-14
+    source_id: ina
+    code: "14"
+    series_id: 14
+    name: Posadas
+    river: Paraná
+    country: Argentina
+    history_start: "1995-01-01"
+    location: {lat: -27.36667, lon: -55.88333, note: "Coordenadas del listado de estaciones del INA (red PNA, estación 14, río PARANÁ)."}
+    reference_levels: {alert_m: 11, evacuation_m: 12, source: "INA Argentina (escala de la Prefectura Naval Argentina)", source_url: "https://alerta.ina.gob.ar/a5/obs/puntual/estaciones/14"}
+    glofas_point: null
+  - id: ina-15
+    source_id: ina
+    code: "15"
+    series_id: 15
+    name: Ituzaingó
+    river: Paraná
+    country: Argentina
+    history_start: "1995-01-01"
+    location: {lat: -27.58333, lon: -56.7, note: "Coordenadas del listado de estaciones del INA (red PNA, estación 15, río PARANÁ)."}
+    reference_levels: {alert_m: 3.5, evacuation_m: 4, source: "INA Argentina (escala de la Prefectura Naval Argentina)", source_url: "https://alerta.ina.gob.ar/a5/obs/puntual/estaciones/15"}
+    glofas_point: null
+  - id: ina-16
+    source_id: ina
+    code: "16"
+    series_id: 16
+    name: Itá Ibaté
+    river: Paraná
+    country: Argentina
+    history_start: "1995-01-01"
+    location: {lat: -27.42336, lon: -57.33327, note: "Coordenadas del listado de estaciones del INA (red PNA, estación 16, río PARANÁ)."}
+    reference_levels: {alert_m: 7, evacuation_m: 7.5, source: "INA Argentina (escala de la Prefectura Naval Argentina)", source_url: "https://alerta.ina.gob.ar/a5/obs/puntual/estaciones/16"}
+    glofas_point: null
+  - id: ina-17
+    source_id: ina
+    code: "17"
+    series_id: 17
+    name: Itatí
+    river: Paraná
+    country: Argentina
+    history_start: "1995-01-01"
+    location: {lat: -27.26678, lon: -58.24407, note: "Coordenadas del listado de estaciones del INA (red PNA, estación 17, río PARANÁ)."}
+    reference_levels: {alert_m: 6.8, evacuation_m: 7.5, source: "INA Argentina (escala de la Prefectura Naval Argentina)", source_url: "https://alerta.ina.gob.ar/a5/obs/puntual/estaciones/17"}
+    glofas_point: null
+  - id: ina-18
+    source_id: ina
+    code: "18"
+    series_id: 18
+    name: Paso de la Patria
+    river: Paraná
+    country: Argentina
+    history_start: "1995-01-01"
+    location: {lat: -27.33333, lon: -58.58333, note: "Coordenadas del listado de estaciones del INA (red PNA, estación 18, río PARANÁ)."}
+    reference_levels: {alert_m: 6.5, evacuation_m: 7, source: "INA Argentina (escala de la Prefectura Naval Argentina)", source_url: "https://alerta.ina.gob.ar/a5/obs/puntual/estaciones/18"}
+    glofas_point: null
+  - id: ina-19
+    source_id: ina
+    code: "19"
+    series_id: 19
+    name: Corrientes
+    river: Paraná
+    country: Argentina
+    history_start: "1995-01-01"
+    location: {lat: -27.46364, lon: -58.83887, note: "Coordenadas del listado de estaciones del INA (red PNA, estación 19, río PARANÁ)."}
+    reference_levels: {alert_m: 6.5, evacuation_m: 7, source: "INA Argentina (escala de la Prefectura Naval Argentina)", source_url: "https://alerta.ina.gob.ar/a5/obs/puntual/estaciones/19"}
+    glofas_point: null

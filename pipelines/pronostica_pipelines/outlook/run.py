@@ -16,6 +16,7 @@ from ..paths import CURATED_DIR, Paths
 from . import backtest as bt
 from .data import build_data
 from .models import (
+    CANDIDATES,
     GRID_H,
     MODEL_LABELS,
     MODELS,
@@ -31,6 +32,7 @@ from .stations import (  # noqa: F401
     MIN_R,
     OTHER_STATIONS,
     PROXY_LABELS,
+    REGULATED_NOTE,
     STATIONS,
     StationSpec,
     reconstruct_station,
@@ -39,6 +41,8 @@ from .stations import (  # noqa: F401
 MIN_END = date.fromisoformat(os.environ.get("OUTLOOK_MIN_END", "2027-03-31"))  # horizonte MÍNIMO (piso, no tope)
 MAX_HORIZON = int(os.environ.get("OUTLOOK_MAX_DAYS", "200"))  # alcance del ensamble GloFAS (≈ julio 2027)
 LONG_RANGE_FROM_DAYS = 110  # más allá de esto la evaluación tiene menos orígenes independientes: más incierto
+PARANA_MAX_HORIZON = 45  # días: río regulado; más allá la banda pierde demasiada cobertura en las pruebas recientes
+PARANA_KEY_OFFSETS = (7, 14, 30, 45)
 KEY_DATES = (date(2027, 1, 31), date(2027, 2, 28), date(2027, 3, 31), date(2027, 4, 30), date(2027, 5, 31), date(2027, 6, 30))
 ANALOG_KEYS = 3
 PUBLISH_FROM = date(2020, 1, 1)  # filas publicadas de las reconstrucciones que no son la de Asunción
@@ -69,6 +73,14 @@ def _limitations(spec: StationSpec, rec: Reconstruction) -> list[str]:
         return LIMITATIONS_ASU
     m = rec.meta["method"]
     first_year = rec.meta["period"]["start"][:4]
+    if spec.river == "parana":
+        return [
+            REGULATED_NOTE,
+            "No sabe cuánto va a llover ni cuánta agua van a largar las represas: usa el nivel y la tendencia actuales del río y cómo evolucionaron años parecidos.",
+            f"El historial ({first_year}–2020) es una reconstrucción por regresión lineal sobre {PROXY_LABELS.get(m['proxy_station'], m['proxy_station'])} (rezago {m['lag_days']:+d} días, r = {m['overlap_pearson_r']}) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±{m['epoch_extra_sigma_m']} m de incertidumbre.",  # noqa: E501
+            "La historia usada es corta (desde 1995): crecidas o estiajes nunca vistos en ese período pueden quedar fuera de la banda.",
+            LIMITATIONS_ASU[4],
+        ]
     return [
         LIMITATIONS_ASU[0],
         f"El historial ({first_year}–2020) es una reconstrucción por regresión lineal sobre {PROXY_LABELS.get(m['proxy_station'], m['proxy_station'])} (rezago {m['lag_days']:+d} días, r = {m['overlap_pearson_r']}) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±{m['epoch_extra_sigma_m']} m de incertidumbre de cambio de época. Los niveles de años distintos no son exactamente comparables.",  # noqa: E501
@@ -82,6 +94,8 @@ def _sources(spec: StationSpec, rec: Reconstruction) -> list[str]:
     if spec.id == STATION_ID:
         return SOURCES
     m = rec.meta["method"]
+    if spec.river == "parana":
+        return [f"Serie reconstruida de {spec.name} (DMH 2021+ y {PROXY_LABELS.get(m['proxy_station'], m['proxy_station'])} por regresión)"]
     return [
         f"Serie reconstruida de {spec.name} (DMH 2021+ y {PROXY_LABELS.get(m['proxy_station'], m['proxy_station'])} por regresión)",
         "Niveles aguas arriba: ANA Brasil (Ladário, Porto Murtinho)", f"Caudal modelado GloFAS v4 (Open-Meteo), punto {spec.glofas}",
@@ -140,7 +154,9 @@ def _glofas_oracle(d: Data, horizons=(30, 60, 90)) -> list[dict]:
     return out
 
 
-def _glofas_signal(paths: Paths, origin: date, point: str = "asuncion") -> dict | None:
+def _glofas_signal(paths: Paths, origin: date, point: str | None = "asuncion") -> dict | None:
+    if point is None:
+        return None
     doc = read_json(paths.published / "glofas" / f"{point}.forecast.json")
     if not doc:
         return None
@@ -204,6 +220,11 @@ def verify(runs: list[dict], rec: Reconstruction) -> dict:
     return {"by_horizon": rows, "verified_points": int(sum(len(v) for v in by_h.values()))}
 
 
+def beats_reference(sel: dict[int, dict], horizons: tuple[int, ...] = (7, 14, 21, 30, 45)) -> bool:
+    """¿Algún candidato superó a la mejor línea base (regla de selección del backtest) en un horizonte de 7–45 días?"""
+    return any(sel[h]["model"] in CANDIDATES for h in horizons if h in sel)
+
+
 def run_outlook(paths: Paths, now: datetime | None = None, grid_h: tuple[int, ...] = GRID_H) -> dict:
     """Perspectiva de Asunción (estación de referencia; reconstrucción con extremos ANNP y prensa)."""
     return run_station(paths, now, grid_h, STATIONS[STATION_ID])
@@ -226,7 +247,7 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
         "lag_days": m_rec["lag_days"], "pearson_r": m_rec["overlap_pearson_r"], "sigma_new_m": m_rec["sigma_new_m"],
         "sigma_old_m": m_rec["sigma_old_m"], "history_from": rec.meta["period"]["start"],
     }  # fmt: skip
-    d = build_data(paths, rec, spec.glofas)
+    d = build_data(paths, rec, spec.glofas, upstream=spec.river == "paraguay")
     fin = np.nonzero(np.isfinite(d.x))[0]
     origin = int(fin[-1])
     origin_date = d.first + timedelta(days=origin)
@@ -266,6 +287,7 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
         "training": {"days_with_data": n_days, "days_dmh_observed": dmh_days, "period_start": rec.meta["period"]["start"], "period_end": rec.meta["period"]["end"], "runs_to_date": len(hist["runs"]) + 1},  # noqa: E501
     }  # fmt: skip
     reasons = []
+    parana = spec.river == "parana"
     if m_rec["overlap_pearson_r"] < MIN_R:
         reasons.append(f"La reconstrucción histórica es demasiado pobre (r = {m_rec['overlap_pearson_r']} < {MIN_R}).")
     if month not in SEASON_MONTHS:
@@ -274,12 +296,16 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
         reasons.append(f"La última observación tiene {age} días de antigüedad (máximo {MAX_AGE_DAYS}).")
     if not sel:
         reasons.append("El backtest no produjo horizontes evaluables (historia reconstruida demasiado corta o sin datos suficientes).")
+    elif spec.river == "parana" and not beats_reference(sel):
+        reasons.append("En las pruebas con años pasados ningún modelo le gana a la referencia simple (climatología o persistencia) a 7–45 días: el río está regulado por represas.")  # noqa: E501
     if reasons:
+        if spec.note:
+            reasons.insert(0, spec.note)
         doc = {**base, "status": "withheld", "withheld_reasons": reasons, "origin": {"date": origin_date.isoformat(), "level_m": _r(d.x[origin], 2)}}
         write_validated(out_dir / f"{sid}.json", "outlook", doc)
         return doc
 
-    hmax = min(max(grid_h), MAX_HORIZON)
+    hmax = min(max(grid_h), PARANA_MAX_HORIZON if parana else MAX_HORIZON)
     grid = [h for h in grid_h if h <= hmax]
     if hmax not in grid:
         grid.append(hmax)
@@ -327,7 +353,8 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
 
     key = []
     detail_h = []
-    for kd in KEY_DATES:
+    key_dates = tuple(origin_date + timedelta(days=k) for k in PARANA_KEY_OFFSETS) if parana else KEY_DATES
+    for kd in key_dates:
         h = (kd - origin_date).days
         if h < 1 or h > hmax:
             continue
@@ -347,19 +374,23 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
     for h in REPORT_H:
         s = summary.get(("nov_ene", "larga", h))
         c = summary.get(("nov_ene", "confirmacion", h))
-        if not s or h not in sel:
+        if (not s and not (parana and c)) or h not in sel or h > hmax:
             continue
         mname = sel[h]["model"]
-        ref = c if (c and mname in c) else s
         sk = {"horizon_days": h, "model": mname, "best_baseline": sel[h]["best_baseline"], "reason": sel[h]["reason"]}
         for tag, tbl in (("historic", s), ("recent", c)):
-            if tbl and mname in tbl:
+            if tbl and mname in tbl and "persist" in tbl and "clim" in tbl:
                 sk[f"{tag}_mae_m"] = _r(tbl[mname]["mae"], 2)
                 sk[f"{tag}_persistence_mae_m"] = _r(tbl["persist"]["mae"], 2)
                 sk[f"{tag}_climatology_mae_m"] = _r(tbl["clim"]["mae"], 2)
                 sk[f"{tag}_coverage_cal"] = _r(tbl[mname]["coverage_cal"], 2)
-        del ref
         skill.append(sk)
+
+    if parana:
+        cov = next((x.get("recent_coverage_cal") for x in skill if x["horizon_days"] == 30), None)
+        if cov is not None:
+            base["limitations"] = [*limitations, f"En las pruebas recientes (2018 en adelante) la banda a 30 días incluyó lo que pasó el {round(cov * 100)} % de las veces, no el 80 % buscado: la incertidumbre real es mayor que la que se ve."]  # noqa: E501
+        base["minimum_end"] = (origin_date + timedelta(days=hmax)).isoformat()
 
     doc = {
         **base, "target_end": (origin_date + timedelta(days=hmax)).isoformat(), "status": "published",
@@ -400,13 +431,21 @@ def format_report(doc: dict) -> str:
     return f"forecast outlook {doc['station_id']}: origen {doc['origin']['date']} {doc['origin']['level_m']} m → {ks}"
 
 
-def run_all(paths: Paths, now: datetime | None = None, grid_h: tuple[int, ...] = GRID_H, stations: tuple[str, ...] | None = None) -> dict[str, dict]:
+def fresh_today(paths: Paths, station_id: str, now: datetime) -> bool:
+    """¿Ya se generó hoy (UTC) la perspectiva de la estación? Permite correr las lentas una sola vez al día."""
+    doc = read_json(paths.published / "outlook" / f"{station_id}.json")
+    return bool(doc) and doc.get("generated_at", "")[:10] == now.date().isoformat()
+
+
+def run_all(paths: Paths, now: datetime | None = None, grid_h: tuple[int, ...] = GRID_H, stations: tuple[str, ...] | None = None, once_a_day: bool = False) -> dict[str, dict]:
     """Asunción primero (otras estaciones la usan como proxy candidato) y luego las demás; una falla no frena al resto."""
     import time
     import traceback
 
     out: dict[str, dict] = {}
     for sid in stations or (STATION_ID, *OTHER_STATIONS):
+        if once_a_day and fresh_today(paths, sid, now or datetime.now(UTC)):
+            continue
         t0 = time.time()
         try:
             out[sid] = run_station(paths, now, grid_h, STATIONS[sid])

@@ -21,6 +21,7 @@ ANA_HISTORY_START = date(1900, 1, 1)  # la serie de Ladário arranca en 1900-01
 INA_HISTORY_START = date(1900, 1, 1)
 RECHECK_DAYS = 400  # ANA: relee el último año+ para tomar consistencias nuevas
 INA_RECHECK_DAYS = 60
+RECENT_IN_INDEX = 30  # últimas lecturas que se copian al índice (tendencia corta en la web sin bajar la serie)
 TELEMETRY_DAYS = 45
 
 ATTRIBUTIONS = {
@@ -81,7 +82,8 @@ def _fetch_ana(cfg: dict, prev: dict, today: date, f_hist, f_tel) -> tuple[dict,
 
 
 def _fetch_ina(cfg: dict, prev: dict, today: date, f_obs) -> tuple[dict, int]:
-    start = INA_HISTORY_START if not prev else today - timedelta(days=INA_RECHECK_DAYS)
+    first = date.fromisoformat(str(cfg["history_start"])) if cfg.get("history_start") else INA_HISTORY_START
+    start = first if not prev else today - timedelta(days=INA_RECHECK_DAYS)
     new: dict[str, tuple[float, str]] = {}
     read = 0
     y = start.year
@@ -134,6 +136,8 @@ def ingest_upstream(
                 "latest": {"date": obs[-1][0], "value": obs[-1][1]} if obs else None,
                 "limitations": LIMITATIONS[cfg["source_id"]], "attribution": ATTRIBUTIONS[cfg["source_id"]],
             }  # fmt: skip
+            if cfg.get("reference_levels"):
+                doc["reference_levels"] = cfg["reference_levels"]
             write_validated(path, "upstream-series", doc, compact=True)
             run = new_run(cfg["source_id"], f"{cfg['source_id']}-{cfg['code']}", started, clock(), "success", read=read, written=len(obs))
         except ContractError:
@@ -157,5 +161,7 @@ def write_index(paths: Paths, cfgs: list[dict] | None = None) -> None:
                 "country": d["country"], "location": d["location"], "latest": d["latest"],
                 "first_date": d["observations"][0][0], "count": len(d["observations"]),
                 "glofas_point": cfg.get("glofas_point"),
+                "recent": [[o[0], o[1]] for o in d["observations"][-RECENT_IN_INDEX:]],
+                **({"reference_levels": d["reference_levels"]} if d.get("reference_levels") else {}),
             })  # fmt: skip
     write_validated(paths.published / "upstream" / "index.json", "upstream-index", {"stations": items})

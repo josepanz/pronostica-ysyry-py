@@ -1,7 +1,7 @@
 /**
  * Respuesta para lugares FUERA del mapa de inundación por el río (S27): hoy solo Gran Asunción y Limpio tienen relieve, perfil
  * del agua y calibración. Para el resto del país decimos lo que sí sabemos (la estación DMH más cercana, su nivel de hoy, su
- * perspectiva si está publicada, la lluvia) y lo que NO (no hay mapa del río aquí; Paraná y Chaco no tienen datos de río modelados).
+ * perspectiva si está publicada, la lluvia) y lo que NO (no hay mapa del río aquí). Paraná y Pilcomayo (S29) muestran su propio río.
  */
 import type { Station } from '../contracts';
 import { haversineMeters } from '../geo/haversine';
@@ -14,11 +14,15 @@ export interface OutsideInfo {
   km: number;
   headline: string;
   notes: string[];
+  /** Segunda referencia de otro río (Chaco: la del Pilcomayo cuando la principal es la del Paraguay). */
+  secondary?: { station: Station; km: number };
 }
 
 export const NO_RIVER_MAP = 'El mapa de inundación por el río todavía no cubre esta zona (hoy solo Gran Asunción y Limpio).';
 /** Hasta esta distancia (km) una estación se considera «cercana» del mismo río. */
 export const NEAR_STATION_KM = 120;
+/** Hasta esta distancia (km) un lugar del Chaco se atiende con la estación del Pilcomayo. */
+export const NEAR_PILCOMAYO_KM = 150;
 /** Margen (° de longitud) al oeste del río Paraguay a partir del cual el lugar se considera Chaco. */
 const CHACO_MARGIN_DEG = 0.12;
 
@@ -54,9 +58,27 @@ export function classifyOutside(lat: number, lon: number, stations: readonly Sta
   const rLon = riverLonAt(lat, stations);
   const chaco = rLon !== null && lon < rLon - CHACO_MARGIN_DEG;
   if (chaco) {
+    const near = (river: string) => {
+      let b: { station: Located; km: number } | null = null;
+      for (const s of stations) {
+        if (!located(s) || s.river !== river) continue;
+        const d = haversineMeters(lat, lon, s.location.lat, s.location.lon) / 1000;
+        if (!b || d < b.km) b = { station: s, km: d };
+      }
+      return b;
+    };
+    const pilco = near('Pilcomayo');
+    if (pilco && pilco.km <= NEAR_PILCOMAYO_KM) {
+      return {
+        kind: 'chaco', station: pilco.station, km: pilco.km,
+        headline: 'Esta zona está en el Chaco, cerca del río Pilcomayo: te mostramos su nivel; no hay mapa de inundación.',
+        notes: [NO_RIVER_MAP, 'El Pilcomayo desborda y cambia de cauce, y en el Chaco el agua también depende mucho de la lluvia local: la estación es una referencia del río, no de tu terreno.'],
+      };
+    }
     return {
+      ...(pilco && station.river !== 'Pilcomayo' ? { secondary: pilco } : {}),
       kind: 'chaco', station, km,
-      headline: 'Esta zona está en el Chaco: no hay estaciones del río cerca ni datos de río modelados.',
+      headline: 'Esta zona está en el Chaco: no hay estaciones de río cerca.',
       notes: [NO_RIVER_MAP, 'En el Chaco el agua depende mucho de la lluvia local y de desbordes de ríos y cañadas que todavía no modelamos. Te mostramos la lluvia y, como referencia lejana, la estación del río más cercana.'],
     };
   }
@@ -66,8 +88,8 @@ export function classifyOutside(lat: number, lon: number, stations: readonly Sta
   if (station.river === 'Paraná') {
     return {
       kind: 'parana', station, km,
-      headline: 'Esta zona está cerca del río Paraná: todavía no tenemos datos del río ni mapa de inundación del Paraná.',
-      notes: [NO_RIVER_MAP, 'El Paraná está regulado por represas y no lo modelamos. La estación DMH más cercana se muestra solo como referencia, no como pronóstico para tu lugar.'],
+      headline: 'Esta zona está cerca del río Paraná: te mostramos el río, pero no hay mapa de inundación del Paraná.',
+      notes: [NO_RIVER_MAP, 'El Paraná está regulado por las represas de Itaipú y Yacyretá: cuánta agua largan puede cambiar el nivel de un día para otro. La estación es una referencia del río, no de la altura del agua en tu lugar.'],
     };
   }
   if (station.river === 'Paraguay') {

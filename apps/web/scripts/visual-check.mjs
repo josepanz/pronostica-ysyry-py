@@ -1645,7 +1645,14 @@ async function e2eS27(width) {
     if (!c.name.test(((await out.locator('h3').first().textContent().catch(() => '')) ?? ''))) fail(`«${c.q}»: el título no lleva el nombre del lugar elegido`);
     if (!/Estación más cercana/.test(t) || !/Último nivel|Sin lectura/.test(t)) fail(`«${c.q}»: sin estación más cercana ni su nivel: ${t.slice(0, 200)}`);
     if (!c.river.test(t)) fail(`«${c.q}»: el texto no menciona el río esperado ${c.river}: ${t.slice(0, 200)}`);
-    if (c.q.startsWith('encarn') && !/todavía no tenemos datos del río/.test(t)) fail('Encarnación (Paraná): no dice que no hay datos de río');
+    if (c.q.startsWith('encarn')) {
+      // S29: el Paraná muestra su estación, la escala de Posadas con niveles oficiales y el aviso de represas
+      await out.getByTestId('escala-vecina').waitFor({ timeout: 15000 }).catch(() => fail('Encarnación: sin la escala argentina vecina'));
+      const tp = ((await out.textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+      if (!/Estación más cercana: Encarnación \(río Paraná/.test(tp)) fail(`Encarnación: no muestra la estación del Paraná: ${tp.slice(0, 220)}`);
+      if (!/Posadas/.test(tp) || !/alerta 11,00 m/.test(tp) || !/evacuación 12,00 m/.test(tp)) fail(`Encarnación: sin Posadas y sus niveles oficiales: ${tp.slice(0, 400)}`);
+      if (!/regulado por las represas/.test(tp)) fail('Encarnación: no dice que el río está regulado por represas');
+    }
     await page.getByTestId('lluvia-lugar').waitFor({ timeout: 15000 }).catch(() => fail(`«${c.q}»: sin la lluvia del lugar fuera del piloto`));
     const verdict = ((await page.locator('.answer').first().textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
     if (!/todavía no cubre esta zona/.test(verdict)) fail(`«${c.q}»: la tarjeta de respuesta no explica que no hay mapa del río`);
@@ -1655,6 +1662,30 @@ async function e2eS27(width) {
     const sw = await page.evaluate(() => document.documentElement.scrollWidth);
     if (sw > width) fail(`«${c.q}»: desborde horizontal ${sw} > ${width}`);
   }
+  // S29: un lugar del Chaco sobre el Pilcomayo muestra su estación; uno del Chaco central, ambas referencias
+  for (const c of [{ tag: 'pozo-hondo', lat: -22.37, lon: -62.5, main: /Estación más cercana: Pozo Hondo \(río Pilcomayo/ }, { tag: 'filadelfia', lat: -22.35, lon: -60.03, main: /Río Pilcomayo: estación Pozo Hondo/ }]) {
+    await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${c.lat}&lon=${c.lon}`, { waitUntil: 'networkidle' });
+    const out = page.getByTestId('fuera-del-mapa');
+    await out.waitFor({ timeout: 20000 }).catch(() => fail(`Chaco ${c.tag}: sin la respuesta de «fuera del mapa»`));
+    const t = ((await out.textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+    if (!c.main.test(t)) fail(`Chaco ${c.tag}: no muestra la estación del Pilcomayo: ${t.slice(0, 300)}`);
+    answersLog.push(`@${width} S29 ${c.tag} → ${t.slice(0, 200)}`);
+    await page.screenshot({ path: join(shots, `s29-${c.tag}-${width}.png`) });
+  }
+  // S29: estaciones agrupadas por río y perspectiva del Paraná
+  await page.goto(`${origin}${BASE}/estaciones/`, { waitUntil: 'networkidle' });
+  for (const h of ['Río Paraguay', 'Río Paraná', 'Río Pilcomayo']) {
+    if ((await page.getByRole('heading', { name: h, exact: true }).count()) !== 1) fail(`/estaciones: falta el grupo «${h}»`);
+  }
+  await page.goto(`${origin}${BASE}/pronostico/`, { waitUntil: 'networkidle' });
+  const selPr = page.locator('#perspectiva-estacion-parana');
+  await selPr.waitFor({ timeout: 20000 }).catch(() => fail('/pronostico sin selector del río Paraná'));
+  if ((await selPr.locator('option').count()) < 6) fail('el selector del Paraná ofrece menos de 6 estaciones');
+  await selPr.selectOption({ label: 'Ayolas' });
+  const prTxt = ((await page.getByTestId('perspectiva-selector-parana').textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+  if (!/regulado por las represas/.test(prTxt) || !/Lo más probable/.test(prTxt) || !/puede fallar/i.test(prTxt)) fail(`perspectiva del Paraná (Ayolas) incompleta: ${prTxt.slice(0, 300)}`);
+  const swS29 = await page.evaluate(() => document.documentElement.scrollWidth);
+  if (swS29 > width) fail(`desborde horizontal en /pronostico (Paraná): ${swS29} > ${width}`);
   // 4) un lugar DENTRO del piloto sigue dando su veredicto (el índice no lo rompe)
   await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
   await waitCitizenReady(page, fail);

@@ -1,0 +1,718 @@
+{
+  "station_id": "dmh-2000086288",
+  "generated_at": "2026-12-24T02:50:30Z",
+  "model_version": "0.1.0",
+  "minimum_end": "2027-02-06",
+  "long_range_from_days": 110,
+  "disclaimer": "Experimental, no oficial, solo de referencia, puede fallar. El modelo se reentrena cada día con los datos nuevos y va mejorando. Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las autoridades.",
+  "limitations": [
+    "El río Paraná está regulado por las represas de Itaipú y Yacyretá: su nivel depende de cuánta agua se turbina y se vierte, cosa que este modelo no conoce ni anticipa.",
+    "No sabe cuánto va a llover ni cuánta agua van a largar las represas: usa el nivel y la tendencia actuales del río y cómo evolucionaron años parecidos.",
+    "El historial (1995–2020) es una reconstrucción por regresión lineal sobre INA Itatí (1995+) (rezago +0 días, r = 0.9873) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre.",
+    "La historia usada es corta (desde 1995): crecidas o estiajes nunca vistos en ese período pueden quedar fuera de la banda.",
+    "No es profundidad de agua en ningún barrio ni una alerta oficial.",
+    "En las pruebas recientes (2018 en adelante) la banda a 30 días incluyó lo que pasó el 62 % de las veces, no el 80 % buscado: la incertidumbre real es mayor que la que se ve."
+  ],
+  "sources": [
+    "Serie reconstruida de Itá Corá (DMH 2021+ y INA Itatí (1995+) por regresión)"
+  ],
+  "station_name": "Itá Corá",
+  "reconstruction": {
+    "proxy_station": "ina-17",
+    "proxy_label": "INA Itatí (1995+)",
+    "lag_days": 0,
+    "pearson_r": 0.9873,
+    "sigma_new_m": 0.26,
+    "sigma_old_m": 0.328,
+    "history_from": "1995-01-01"
+  },
+  "unit": "m",
+  "training": {
+    "days_with_data": 11441,
+    "days_dmh_observed": 1477,
+    "period_start": "1995-01-01",
+    "period_end": "2026-12-23",
+    "runs_to_date": 2
+  },
+  "target_end": "2027-02-06",
+  "status": "published",
+  "origin": {
+    "date": "2026-12-23",
+    "level_m": 9.05,
+    "quality": "d"
+  },
+  "horizon_days": 45,
+  "columns": [
+    "date",
+    "horizon_days",
+    "p10",
+    "p50",
+    "p90"
+  ],
+  "rows": [
+    [
+      "2026-12-23",
+      0,
+      9.05,
+      9.05,
+      9.05
+    ],
+    [
+      "2026-12-24",
+      1,
+      8.6,
+      9.05,
+      9.28
+    ],
+    [
+      "2026-12-25",
+      2,
+      8.49,
+      9.05,
+      9.32
+    ],
+    [
+      "2026-12-26",
+      3,
+      8.37,
+      9.05,
+      9.38
+    ],
+    [
+      "2026-12-27",
+      4,
+      8.24,
+      9.05,
+      9.43
+    ],
+    [
+      "2026-12-28",
+      5,
+      8.1,
+      9.05,
+      9.49
+    ],
+    [
+      "2026-12-29",
+      6,
+      7.96,
+      9.05,
+      9.54
+    ],
+    [
+      "2026-12-30",
+      7,
+      7.8,
+      9.05,
+      9.6
+    ],
+    [
+      "2026-12-31",
+      8,
+      7.64,
+      9.04,
+      9.66
+    ],
+    [
+      "2027-01-01",
+      9,
+      7.49,
+      9.02,
+      9.71
+    ],
+    [
+      "2027-01-02",
+      10,
+      7.34,
+      8.98,
+      9.75
+    ],
+    [
+      "2027-01-03",
+      11,
+      7.21,
+      8.93,
+      9.79
+    ],
+    [
+      "2027-01-04",
+      12,
+      7.08,
+      8.88,
+      9.81
+    ],
+    [
+      "2027-01-05",
+      13,
+      6.96,
+      8.81,
+      9.83
+    ],
+    [
+      "2027-01-06",
+      14,
+      6.86,
+      8.73,
+      9.83
+    ],
+    [
+      "2027-01-07",
+      15,
+      6.76,
+      8.64,
+      9.84
+    ],
+    [
+      "2027-01-08",
+      16,
+      6.67,
+      8.56,
+      9.84
+    ],
+    [
+      "2027-01-09",
+      17,
+      6.58,
+      8.47,
+      9.83
+    ],
+    [
+      "2027-01-10",
+      18,
+      6.5,
+      8.37,
+      9.83
+    ],
+    [
+      "2027-01-11",
+      19,
+      6.43,
+      8.28,
+      9.83
+    ],
+    [
+      "2027-01-12",
+      20,
+      6.37,
+      8.18,
+      9.82
+    ],
+    [
+      "2027-01-13",
+      21,
+      6.31,
+      8.08,
+      9.82
+    ],
+    [
+      "2027-01-14",
+      22,
+      6.26,
+      7.98,
+      9.81
+    ],
+    [
+      "2027-01-15",
+      23,
+      6.21,
+      7.89,
+      9.8
+    ],
+    [
+      "2027-01-16",
+      24,
+      6.16,
+      7.8,
+      9.8
+    ],
+    [
+      "2027-01-17",
+      25,
+      6.12,
+      7.73,
+      9.81
+    ],
+    [
+      "2027-01-18",
+      26,
+      6.08,
+      7.67,
+      9.83
+    ],
+    [
+      "2027-01-19",
+      27,
+      6.05,
+      7.62,
+      9.86
+    ],
+    [
+      "2027-01-20",
+      28,
+      6.02,
+      7.58,
+      9.89
+    ],
+    [
+      "2027-01-21",
+      29,
+      5.99,
+      7.55,
+      9.94
+    ],
+    [
+      "2027-01-22",
+      30,
+      5.97,
+      7.52,
+      9.98
+    ],
+    [
+      "2027-01-23",
+      31,
+      5.95,
+      7.5,
+      10.04
+    ],
+    [
+      "2027-01-24",
+      32,
+      5.93,
+      7.47,
+      10.09
+    ],
+    [
+      "2027-01-25",
+      33,
+      5.92,
+      7.45,
+      10.16
+    ],
+    [
+      "2027-01-26",
+      34,
+      5.9,
+      7.43,
+      10.23
+    ],
+    [
+      "2027-01-27",
+      35,
+      5.89,
+      7.41,
+      10.3
+    ],
+    [
+      "2027-01-28",
+      36,
+      5.89,
+      7.39,
+      10.38
+    ],
+    [
+      "2027-01-29",
+      37,
+      5.88,
+      7.38,
+      10.46
+    ],
+    [
+      "2027-01-30",
+      38,
+      5.88,
+      7.37,
+      10.55
+    ],
+    [
+      "2027-01-31",
+      39,
+      5.88,
+      7.35,
+      10.63
+    ],
+    [
+      "2027-02-01",
+      40,
+      5.88,
+      7.34,
+      10.71
+    ],
+    [
+      "2027-02-02",
+      41,
+      5.88,
+      7.33,
+      10.78
+    ],
+    [
+      "2027-02-03",
+      42,
+      5.87,
+      7.32,
+      10.85
+    ],
+    [
+      "2027-02-04",
+      43,
+      5.87,
+      7.31,
+      10.91
+    ],
+    [
+      "2027-02-05",
+      44,
+      5.87,
+      7.3,
+      10.96
+    ],
+    [
+      "2027-02-06",
+      45,
+      5.87,
+      7.3,
+      11.01
+    ]
+  ],
+  "model_by_horizon": [
+    {
+      "horizon_days": 7,
+      "model": "persist"
+    },
+    {
+      "horizon_days": 14,
+      "model": "persist"
+    },
+    {
+      "horizon_days": 21,
+      "model": "ridge_loc"
+    },
+    {
+      "horizon_days": 30,
+      "model": "ridge_loc"
+    },
+    {
+      "horizon_days": 45,
+      "model": "ridge_loc"
+    }
+  ],
+  "key_dates": [
+    {
+      "date": "2026-12-30",
+      "horizon_days": 7,
+      "model": "persist",
+      "p10": 7.8,
+      "p50": 9.05,
+      "p90": 9.6,
+      "models_raw": [
+        {
+          "model": "analog",
+          "p10": 7.79,
+          "p50": 8.42,
+          "p90": 9.04
+        },
+        {
+          "model": "clim",
+          "p10": 2.39,
+          "p50": 3.76,
+          "p90": 5.71
+        },
+        {
+          "model": "clim_change",
+          "p10": 8.42,
+          "p50": 9.01,
+          "p90": 9.73
+        },
+        {
+          "model": "persist",
+          "p10": 8.42,
+          "p50": 9.05,
+          "p90": 9.75
+        },
+        {
+          "model": "ridge_loc",
+          "p10": 8.08,
+          "p50": 8.66,
+          "p90": 9.37
+        }
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "horizon_days": 14,
+      "model": "persist",
+      "p10": 6.86,
+      "p50": 8.73,
+      "p90": 9.83,
+      "models_raw": [
+        {
+          "model": "analog",
+          "p10": 6.82,
+          "p50": 7.99,
+          "p90": 9.27
+        },
+        {
+          "model": "clim",
+          "p10": 2.35,
+          "p50": 3.66,
+          "p90": 5.55
+        },
+        {
+          "model": "clim_change",
+          "p10": 8.16,
+          "p50": 8.99,
+          "p90": 10.05
+        },
+        {
+          "model": "persist",
+          "p10": 8.16,
+          "p50": 9.05,
+          "p90": 10.02
+        },
+        {
+          "model": "ridge_loc",
+          "p10": 7.43,
+          "p50": 8.18,
+          "p90": 9.24
+        }
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "horizon_days": 30,
+      "model": "ridge_loc",
+      "p10": 5.97,
+      "p50": 7.52,
+      "p90": 9.98,
+      "models_raw": [
+        {
+          "model": "analog",
+          "p10": 6.18,
+          "p50": 7.77,
+          "p90": 9.56
+        },
+        {
+          "model": "clim",
+          "p10": 2.79,
+          "p50": 3.89,
+          "p90": 5.83
+        },
+        {
+          "model": "clim_change",
+          "p10": 7.85,
+          "p50": 9.02,
+          "p90": 10.55
+        },
+        {
+          "model": "persist",
+          "p10": 7.82,
+          "p50": 9.05,
+          "p90": 10.4
+        },
+        {
+          "model": "ridge_loc",
+          "p10": 6.49,
+          "p50": 7.47,
+          "p90": 9.04
+        }
+      ]
+    },
+    {
+      "date": "2027-02-06",
+      "horizon_days": 45,
+      "model": "ridge_loc",
+      "p10": 5.87,
+      "p50": 7.3,
+      "p90": 11.01,
+      "models_raw": [
+        {
+          "model": "analog",
+          "p10": 6.22,
+          "p50": 7.49,
+          "p90": 10.83
+        },
+        {
+          "model": "clim",
+          "p10": 2.86,
+          "p50": 4.05,
+          "p90": 6.56
+        },
+        {
+          "model": "clim_change",
+          "p10": 7.64,
+          "p50": 9.1,
+          "p90": 10.87
+        },
+        {
+          "model": "persist",
+          "p10": 7.56,
+          "p50": 9.05,
+          "p90": 10.65
+        },
+        {
+          "model": "ridge_loc",
+          "p10": 6.11,
+          "p50": 7.27,
+          "p90": 9.17
+        }
+      ]
+    }
+  ],
+  "analogs": [
+    {
+      "year": 2015,
+      "origin_date": "2015-12-20",
+      "distance": 0.789,
+      "level_m": 8.07,
+      "change_30d_m": 3.17,
+      "levels_at_horizon_m": {
+        "7": 7.71,
+        "14": 7.08,
+        "30": 7.63
+      }
+    },
+    {
+      "year": 2023,
+      "origin_date": "2023-11-20",
+      "distance": 1.788,
+      "level_m": 7.4,
+      "change_30d_m": 2.35,
+      "levels_at_horizon_m": {
+        "7": 5.73,
+        "14": 4.85,
+        "30": 4.5
+      }
+    },
+    {
+      "year": 2026,
+      "origin_date": "2026-10-31",
+      "distance": 1.966,
+      "level_m": 7.95,
+      "change_30d_m": 3.09,
+      "levels_at_horizon_m": {
+        "7": 7.57,
+        "14": 7.14,
+        "30": 6.76
+      }
+    },
+    {
+      "year": 1996,
+      "origin_date": "1996-12-30",
+      "distance": 2.218,
+      "level_m": 6.33,
+      "change_30d_m": 2.32,
+      "levels_at_horizon_m": {
+        "7": 5.56,
+        "14": 4.99,
+        "30": 6.61
+      }
+    },
+    {
+      "year": 2009,
+      "origin_date": "2009-12-28",
+      "distance": 2.337,
+      "level_m": 6.81,
+      "change_30d_m": 1.28,
+      "levels_at_horizon_m": {
+        "7": 6.86,
+        "14": 6.88,
+        "30": 7.3
+      }
+    },
+    {
+      "year": 1997,
+      "origin_date": "1997-01-01",
+      "distance": 2.353,
+      "level_m": 6.27,
+      "change_30d_m": 2.02,
+      "levels_at_horizon_m": {
+        "7": 5.33,
+        "14": 4.85,
+        "30": 6.94
+      }
+    },
+    {
+      "year": 2016,
+      "origin_date": "2016-01-12",
+      "distance": 2.435,
+      "level_m": 7.69,
+      "change_30d_m": 0.67,
+      "levels_at_horizon_m": {
+        "7": 7.63,
+        "14": 7.43,
+        "30": 5.7
+      }
+    },
+    {
+      "year": 2010,
+      "origin_date": "2010-01-01",
+      "distance": 2.502,
+      "level_m": 6.85,
+      "change_30d_m": 0.99,
+      "levels_at_horizon_m": {
+        "7": 6.86,
+        "14": 7.06,
+        "30": 7.24
+      }
+    }
+  ],
+  "official_projections": [
+    {
+      "date": "2026-12-24",
+      "level_m": 8.75,
+      "label": "Proyección DMH para Nochebuena",
+      "issued_on": "2026-12-17",
+      "source": "DMH, proyección del 2026-12-17 14:25 según La Nación (publicada 2026-12-17)",
+      "source_url": "https://www.lanacion.com.py/pais/2026/12/17/meteorologia-anuncio-que-el-rio-paraguay-llegaria-a-875-metros-en-asuncion-para-navidad/"
+    }
+  ],
+  "glofas_signal": null,
+  "skill": [
+    {
+      "horizon_days": 7,
+      "model": "persist",
+      "best_baseline": "persist",
+      "reason": "ningún candidato supera a la línea base en la selección",
+      "recent_mae_m": 0.42,
+      "recent_persistence_mae_m": 0.42,
+      "recent_climatology_mae_m": 1.31,
+      "recent_coverage_cal": 0.71
+    },
+    {
+      "horizon_days": 14,
+      "model": "persist",
+      "best_baseline": "persist",
+      "reason": "ningún candidato supera a la línea base en la selección",
+      "recent_mae_m": 0.61,
+      "recent_persistence_mae_m": 0.61,
+      "recent_climatology_mae_m": 1.28,
+      "recent_coverage_cal": 0.72
+    },
+    {
+      "horizon_days": 30,
+      "model": "ridge_loc",
+      "best_baseline": "persist",
+      "reason": "supera a persist en selección (≥ 2 %) y no empeora en confirmación",
+      "recent_mae_m": 0.77,
+      "recent_persistence_mae_m": 0.9,
+      "recent_climatology_mae_m": 1.29,
+      "recent_coverage_cal": 0.62
+    }
+  ],
+  "extrapolation": {
+    "flag": true,
+    "reasons": [
+      "el nivel de hoy (9.05 m) supera el percentil 99 de esta época del año en 1995–2025 (7.63 m)",
+      "la subida de los últimos 30 días de hoy (3.0 m) supera el percentil 99 de esta época del año en 1995–2025 (2.87 m)"
+    ],
+    "note": "Si es verdadero, el estado actual está fuera de lo visto en esta época del año: la banda p10–p90 se ensancha con la de los años análogos y la incertidumbre real es mayor que la del backtest."
+  },
+  "band": "p10–p90 calibrada con margen CQR del backtest (ver evaluación); la línea es la mediana p50.",
+  "history": {
+    "runs": 1,
+    "first_origin_date": "2026-12-23",
+    "verified_points": 0,
+    "mae_7d_m": null,
+    "mae_7d_n": 0,
+    "backtest_mae_7d_m": 0.42
+  }
+}

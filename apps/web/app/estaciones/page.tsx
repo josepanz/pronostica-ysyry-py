@@ -5,7 +5,8 @@ import { Freshness } from '@/components/StatusIcon';
 import { serverData } from '@/lib/data/server';
 import { PRECISION_LABEL } from '@/lib/labels';
 import { formatDate, formatMeters } from '@/lib/series';
-import { countWithoutLocation, sortStations } from '@/lib/stations';
+import { countWithoutLocation, groupByRiver, sortStations } from '@/lib/stations';
+import { shortTrend, trendText } from '@/lib/places/rivers';
 
 export const metadata: Metadata = { title: 'Estaciones' };
 
@@ -13,6 +14,8 @@ export default async function Estaciones() {
   const stations = await serverData.stations();
   const rows = stations.status === 'ok' ? sortStations(stations.data.stations) : [];
   const without = countWithoutLocation(rows);
+  const upstream = await serverData.upstreamIndex();
+  const parana = upstream.status === 'ok' ? upstream.data.stations.filter((g) => g.river === 'Paraná') : [];
 
   return (
     <>
@@ -30,40 +33,70 @@ export default async function Estaciones() {
             {rows.length} estaciones, {rows.length - without} con ubicación publicada por la fuente y {without} sin ubicación. Las
             estaciones sin ubicación no aparecen en el <Link href="/mapa/">mapa</Link> ni se usan para «estación más cercana».
           </p>
+          {groupByRiver(rows).map(([river, list]) => (
+            <section key={river} aria-label={`Río ${river}`}>
+              <h2>Río {river}</h2>
+              <div className="table-wide">
+                <table>
+                  <caption>Estaciones de la DMH en el río {river}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Estación</th>
+                      <th scope="col">Último valor</th>
+                      <th scope="col">Fecha</th>
+                      <th scope="col">Frescura</th>
+                      <th scope="col">Ubicación</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {list.map((s) => (
+                      <tr key={s.id}>
+                        <th scope="row">
+                          <Link href={`/estaciones/${s.id}/`}>{s.name}</Link>
+                        </th>
+                        <td>{s.latest ? formatMeters(s.latest.value) : 'Sin lectura'}</td>
+                        <td>{s.latest ? formatDate(s.latest.date) : '—'}</td>
+                        <td>
+                          <Freshness status={s.freshness.status} />
+                        </td>
+                        <td>{s.location ? `Sí (${PRECISION_LABEL[s.location.precision]})` : 'No: la fuente no publica ubicación'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ))}
+        </>
+      )}
+      {parana.length > 0 && (
+        <section aria-labelledby="escalas-argentinas">
+          <h2 id="escalas-argentinas">Río Paraná: escalas de la orilla argentina (INA)</h2>
+          <p>
+            Lecturas de la Prefectura Naval Argentina publicadas por el INA, con sus niveles de alerta y evacuación oficiales. Cada escala
+            tiene su propio cero: esos niveles valen solo para esa regla, no para las estaciones de la DMH.
+          </p>
           <div className="table-wide">
             <table>
-              <caption>Estaciones convencionales, ordenadas por río y nombre</caption>
+              <caption>Escalas argentinas del río Paraná</caption>
               <thead>
-                <tr>
-                  <th scope="col">Estación</th>
-                  <th scope="col">Río</th>
-                  <th scope="col">Último valor</th>
-                  <th scope="col">Fecha</th>
-                  <th scope="col">Frescura</th>
-                  <th scope="col">Ubicación</th>
-                </tr>
+                <tr><th scope="col">Escala</th><th scope="col">Último valor</th><th scope="col">Fecha</th><th scope="col">Alerta</th><th scope="col">Evacuación</th><th scope="col">Últimos días</th></tr>
               </thead>
               <tbody>
-                {rows.map((s) => (
-                  <tr key={s.id}>
-                    <th scope="row">
-                      <Link href={`/estaciones/${s.id}/`}>{s.name}</Link>
-                    </th>
-                    <td>{s.river ?? 'Sin dato'}</td>
-                    <td>{s.latest ? formatMeters(s.latest.value) : 'Sin lectura'}</td>
-                    <td>{s.latest ? formatDate(s.latest.date) : '—'}</td>
-                    <td>
-                      <Freshness status={s.freshness.status} />
-                    </td>
-                    <td>
-                      {s.location ? `Sí (${PRECISION_LABEL[s.location.precision]})` : 'No: la fuente no publica ubicación'}
-                    </td>
+                {parana.map((g) => (
+                  <tr key={g.id}>
+                    <th scope="row">{g.name}</th>
+                    <td>{g.latest ? formatMeters(g.latest.value) : 'Sin lectura'}</td>
+                    <td>{g.latest ? formatDate(g.latest.date) : '—'}</td>
+                    <td>{g.reference_levels ? formatMeters(g.reference_levels.alert_m) : '—'}</td>
+                    <td>{g.reference_levels ? formatMeters(g.reference_levels.evacuation_m) : '—'}</td>
+                    <td>{trendText(shortTrend(g.recent ?? []))}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </>
+        </section>
       )}
     </>
   );

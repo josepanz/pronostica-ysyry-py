@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { EvaluationView, type StationEvaluation } from '@/components/EvaluationView';
 import { Disclaimer } from '@/components/Notices';
 import { Disclosure } from '@/components/Disclosure';
@@ -6,7 +7,7 @@ import { dataUrl } from '@/lib/config';
 import { RainContextSection } from '@/components/RainContextSection';
 import { OutlookSection } from '@/components/OutlookSection';
 import { OutlookStationPicker } from '@/components/OutlookStationPicker';
-import { OUTLOOK_STATIONS } from '@/lib/outlook/shared';
+import { OUTLOOK_STATIONS, PARANA_OUTLOOK_STATIONS } from '@/lib/outlook/shared';
 import { ForecastBlock } from '@/components/ForecastBlock';
 import { forecastArchive, serverData } from '@/lib/data/server';
 import type { Forecast, Series } from '@/lib/contracts';
@@ -40,12 +41,14 @@ export default async function Pronostico() {
     );
   const badForecasts = fcs.filter(({ fc }) => fc.status === 'invalid');
   const outlooks = await Promise.all(
-    OUTLOOK_STATIONS.map(async (s) => {
+    [...OUTLOOK_STATIONS, ...PARANA_OUTLOOK_STATIONS].map(async (s) => {
       const [ol, hist, recon] = await Promise.all([serverData.outlook(s.id), serverData.outlookHistory(s.id), serverData.reconstructed(s.id)]);
       return { ...s, ol: ol.status === 'ok' ? ol.data : null, hist: hist.status === 'ok' ? hist.data : null, recon: recon.status === 'ok' ? recon.data : null };
     }),
   );
-  const withOutlook = outlooks.filter((o) => o.ol !== null);
+  const withOutlook = outlooks.filter((o) => o.ol !== null && OUTLOOK_STATIONS.some((s) => s.id === o.id));
+  const parana = outlooks.filter((o) => o.ol !== null && PARANA_OUTLOOK_STATIONS.some((s) => s.id === o.id));
+  const paranaPanels = Object.fromEntries(parana.map((o) => [o.id, <OutlookSection key={o.id} outlook={o.ol} history={o.hist} recon={o.recon} stationName={o.name} headingLevel="h3" />]));
   const panels = Object.fromEntries(withOutlook.map((o) => [o.id, <OutlookSection key={o.id} outlook={o.ol} history={o.hist} recon={o.recon} stationName={o.name} />]));
 
   return (
@@ -56,6 +59,14 @@ export default async function Pronostico() {
         <OutlookStationPicker stations={withOutlook.map((o) => ({ id: o.id, name: o.name }))} initial="dmh-2000086218" panels={panels} />
       ) : (
         <OutlookSection outlook={outlooks[0]?.ol ?? null} history={outlooks[0]?.hist ?? null} recon={outlooks[0]?.recon ?? null} stationName="Asunción" />
+      )}
+      {parana.length > 0 && (
+        <>
+          <h2 id="rio-parana">Río Paraná</h2>
+          <p className="lead">Perspectiva corta (hasta 45 días) y solo donde las pruebas la respaldan: el río lo regulan las represas de Itaipú y Yacyretá. Donde no publicamos cifras, decimos por qué.</p>
+          <OutlookStationPicker river="Paraná" stations={parana.map((o) => ({ id: o.id, name: o.name }))} initial={parana[0]?.id ?? ''} panels={paranaPanels} />
+          <p className="muted">Del río Pilcomayo solo hay una estación con lectura al día (Pozo Hondo), sin historial suficiente para una perspectiva: se muestra su nivel en <Link href="/estaciones/dmh-2000086067/">su ficha</Link>.</p>
+        </>
       )}
       <RainContextSection />
       <h2>Pronóstico experimental por estación</h2>

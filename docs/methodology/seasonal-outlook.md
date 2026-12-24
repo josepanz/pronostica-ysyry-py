@@ -190,3 +190,27 @@ Lectura honesta:
 - Ninguna estación se retuvo por reconstrucción pobre (todas r ≥ 0,93). Si mañana alguna lo hiciera, se publica `status: withheld` con el motivo.
 - Tamaño publicado: ≈ 4 MB en `outlook/`. La reconstrucción de Asunción se publica entera (es proxy candidato de otras); las de las demás estaciones solo **desde 2020-01-01** (≈ 90 KB cada una; `method.published_from`): `period` y `coverage` describen la serie completa usada en el backtest, que se reproduce con los proxies publicados y `method`.
 - Todas las verificaciones en vivo (`history.verification`) empiezan desde cero para estas 8 estaciones: se archivan desde la primera corrida (2026-12-23).
+
+## S29: río Paraná (experimental, no oficial)
+
+El Paraná está **regulado por las represas de Itaipú y Yacyretá**: su nivel aguas abajo depende de cuánta agua se turbina y se vierte, y eso no se conoce de antemano. Por eso el tratamiento es distinto al del río Paraguay:
+
+- Proxies propios: escalas argentinas del INA (Puerto Iguazú, Posadas, Ituzaingó, Itá Ibaté, Itatí, Paso de la Patria, Corrientes) **desde 1995** (con las represas en operación; antes es otro régimen).
+- Sin GloFAS (el modelo global no representa la operación de las represas) y sin los rasgos de Ladário/Porto Murtinho: los modelos candidatos son años análogos y regresión con el propio río.
+- Horizonte máximo **45 días** (fechas clave a 7, 14, 30 y 45 días).
+- Se publica solo si r ≥ 0,90 **y** en el backtest algún candidato supera a la mejor línea base (regla de selección habitual) en un horizonte de 7–45 días.
+- La banda p10–p90 cubre en las pruebas recientes **menos del 80 % buscado**; el porcentaje de cada estación figura en sus límites.
+- Corre una vez al día (`forecast outlook --river parana --once-a-day`, ≈ 1–2 min).
+
+Corrida del 2026-12-23:
+
+| Estación DMH | Proxy | Rezago (d) | r | σ (m) | Resultado (2018–2026) |
+|---|---|---|---|---|---|
+| Ciudad del Este | ina-9 | +0 | 0,97 | 1,00 | publica; a 30 d: error 2,48 m (persistencia 2,93 m), banda acertó 59 % |
+| Ayolas | ina-16 | +0 | 0,98 | 0,26 | publica; a 30 d: error 0,77 m (persistencia 0,77 m), banda acertó 67 % |
+| Itá Corá | ina-17 | +0 | 0,99 | 0,26 | publica; a 30 d: error 0,77 m (persistencia 0,90 m), banda acertó 62 % |
+| Itá Pirú | ina-19 | +0 | 0,94 | 0,65 | retenida |
+| Encarnación | ina-9 | -5 | 0,19 | 0,37 | retenida |
+| Salto del Guairá | ina-19 | -2 | 0,67 | 0,70 | retenida |
+
+Encarnación está en el embalse de Yacyretá (nivel casi constante, ≈ 10 m; la serie DMH además tiene 46 días que difieren más de 0,5 m de Posadas) y Salto del Guairá en el de Itaipú: no hay nada que pronosticar y se dice. En Itá Pirú ningún modelo supera a la persistencia a 7–45 días: se retiene.

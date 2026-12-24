@@ -1,7 +1,7 @@
 import type { Outlook, OutlookHistory, ReconstructedSeries } from '@/lib/contracts';
 import { dataUrl } from '@/lib/config';
 import { dayMonth, meters } from '@/lib/citizen/simple';
-import { OUTLOOK_NOTICE } from '@/lib/outlook/shared';
+import { OUTLOOK_NOTICE, isParanaOutlook } from '@/lib/outlook/shared';
 import { OutlookChartLoader } from './OutlookChartLoader';
 import { Disclosure } from './Disclosure';
 
@@ -19,6 +19,9 @@ export function OutlookSection({ outlook, history, recon, stationName, headingLe
   const sid = outlook?.station_id ?? 'dmh-2000086218';
   const proxy = shortProxy(outlook?.reconstruction?.proxy_label);
   const isRef = sid === 'dmh-2000086218';
+  const parana = isParanaOutlook(sid);
+  const anchor = parana ? `perspectiva-${sid}` : 'perspectiva';
+  const title = parana ? `Perspectiva de las próximas semanas (río Paraná) · ${stationName}` : `Perspectiva hasta marzo (y más allá)${isRef ? '' : ` · ${stationName}`}`;
   if (!outlook) {
     return (
       <>
@@ -30,12 +33,19 @@ export function OutlookSection({ outlook, history, recon, stationName, headingLe
   const hist = recon ? recon.observations.slice(-400).map((o) => [o[0], o[1], o[2]] as [string, number, string]) : [];
   return (
     <>
-      <H id="perspectiva">Perspectiva hasta marzo (y más allá){isRef ? '' : ` · ${stationName}`}</H>
+      <H id={anchor}>{title}</H>
       <div className="big-disclaimer" role="note"><strong>EXPERIMENTAL · NO OFICIAL · SOLO DE REFERENCIA · PUEDE FALLAR.</strong> {OUTLOOK_NOTICE}</div>
+      {parana ? (
+        <p className="lead">
+          Cómo puede estar el río Paraná en {stationName} en las próximas semanas (como mucho 45 días), usando la serie de la DMH y la escala argentina de {proxy} para completar el pasado.{' '}
+          <strong>El Paraná está regulado por las represas de Itaipú y Yacyretá:</strong> cuánta agua largan cambia el nivel de un día para otro y eso no lo sabemos de antemano. Tampoco sabe cuánto va a llover.
+        </p>
+      ) : (
       <p className="lead">
         Hasta dónde puede llegar el río en {stationName} en los próximos meses, usando todo lo disponible: la serie de la DMH, el nivel del río en {proxy} para completar el pasado{isRef ? ' y el hueco de 2026' : ''},
         los niveles aguas arriba (Ladário, Porto Murtinho), el caudal modelado GloFAS y los años que se parecieron al actual. <strong>No sabe cuánto va a llover</strong>: a meses de distancia nadie lo sabe.
       </p>
+      )}
       {outlook.status === 'withheld' ? (
         <div className="msg msg-warn" role="status"><strong>Perspectiva retenida hoy:</strong> {outlook.withheld_reasons?.join(' ')}</div>
       ) : (
@@ -46,7 +56,7 @@ export function OutlookSection({ outlook, history, recon, stationName, headingLe
           <div className="cards" aria-label="Fechas clave de la perspectiva">
             {outlook.key_dates?.map((k) => (
               <article key={k.date} className="card">
-                <h3>Fin de {dayMonth(k.date).split(' de ')[1]}</h3>
+                <h3>{parana ? dayMonth(k.date) : `Fin de ${dayMonth(k.date).split(' de ')[1]}`}</h3>
                 <p>Lo más probable: <strong>{f2(k.p50)} m</strong></p>
                 <p className="muted">Rango razonable 10–90 %: {f2(k.p10)} a {f2(k.p90)} m · a {k.horizon_days} días · {MODEL_NAME[k.model] ?? k.model}</p>
               </article>
@@ -63,7 +73,8 @@ export function OutlookSection({ outlook, history, recon, stationName, headingLe
           <p className="help">
             Línea azul: observado por la DMH. Gris punteado: reconstruido a partir de {proxy} (no es lectura de la DMH). Naranja: mediana de la perspectiva con su banda 10–90 %.
             {(outlook.official_projections ?? []).map((p) => ` Rombo violeta: ${p.label} (${meters(p.level_m)} m, ${dayMonth(p.date)}; ${p.source}).`).join('')}
-            {' '}Perspectiva publicada hasta el {outlook.target_end ? dayMonth(outlook.target_end) : '—'} (mínimo prometido: {outlook.minimum_end ? dayMonth(outlook.minimum_end) : '—'}); desde los {outlook.long_range_from_days ?? 110} días la evaluación es más débil y la incertidumbre, mayor.
+            {' '}Perspectiva publicada hasta el {outlook.target_end ? dayMonth(outlook.target_end) : '—'}
+            {parana ? '; más allá no la publicamos porque en un río regulado deja de acertar.' : ` (mínimo prometido: ${outlook.minimum_end ? dayMonth(outlook.minimum_end) : '—'}); desde los ${outlook.long_range_from_days ?? 110} días la evaluación es más débil y la incertidumbre, mayor.`}
           </p>
           <Disclosure title="Cómo se calcula y qué tan bien acierta" memoryKey="perspectiva-metodo" testId="perspectiva-metodo">
           <p className="muted">
@@ -82,7 +93,7 @@ export function OutlookSection({ outlook, history, recon, stationName, headingLe
             </table></div>
           )}
           <h3>¿Qué tan bien acierta? (en simple)</h3>
-          <p>Probamos cada método en el pasado (1945–2026), siempre con lo que se sabía hasta ese día. «Error típico» es cuánto se equivocó la mediana, en metros. Para cada plazo publicamos lo que mejor funciona; si nada le gana a la climatología o a los años análogos, publicamos eso y lo decimos.</p>
+          <p>Probamos cada método en el pasado ({parana ? `${outlook.training.period_start.slice(0, 4)}–2026` : '1945–2026'}), siempre con lo que se sabía hasta ese día. «Error típico» es cuánto se equivocó la mediana, en metros. Para cada plazo publicamos lo que mejor funciona; si nada le gana a la climatología o a los años análogos, publicamos eso y lo decimos.</p>
           <div className="table-wide" tabIndex={0} role="region" aria-label="Tabla desplazable"><table>
             <caption>Habilidad por plazo (orígenes de noviembre a enero)</caption>
             <thead><tr><th>Plazo</th><th>Método elegido</th><th>Error típico (2018–2026)</th><th>Si el río se quedara igual</th><th>Si se usara el clima típico</th><th>Banda 10–90 % acertó</th></tr></thead>
