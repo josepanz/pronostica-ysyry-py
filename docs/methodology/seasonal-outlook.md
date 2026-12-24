@@ -102,8 +102,8 @@ Consecuencia: el «mínimo prometido» del 31-03-2027 ya no se garantiza. `minim
 | Asunción | 76,6 | 84,8 | 85,9 | 71,9 | 73,4 | 75 d | hasta 60 d (2027-02-21) |
 | Bahía Negra | 45,3 | 48,0 | 56,7 | 69,7 | 78,7 | 7 d | retenida |
 | Fuerte Olimpo | 73,0 | 85,2 | 91,4 | 82,0 | 83,6 | 130 d | hasta 75 d (2027-03-08) |
-| Vallemí | 88,6 | 70,9 | 89,0 | 76,4 | 75,6 | 110 d | hasta 75 d (2027-03-08) |
-| Concepción | 75,9 | 70,8 | 73,9 | 76,7 | 80,5 | 110 d | hasta 100 d (2027-04-02) |
+| Vallemí | 88,6 | 71,3 | 89,0 | 76,4 | 75,6 | 110 d | hasta 75 d (2027-03-08) |
+| Concepción | 77,0 | 75,1 | 78,2 | 77,4 | 80,5 | 110 d | hasta 100 d (2027-04-02) |
 | Rosario | 74,8 | 83,9 | 87,8 | 85,0 | 76,4 | 110 d | hasta 100 d (2027-04-02) |
 | Villeta | 77,0 | 83,6 | 85,2 | 74,2 | 73,4 | 75 d | hasta 60 d (2027-02-21) |
 | Alberdi | 78,7 | 73,6 | 78,3 | 65,0 | 70,5 | 21 d | hasta 14 d (2027-01-06) |
@@ -115,7 +115,7 @@ Consecuencia: el «mínimo prometido» del 31-03-2027 ya no se garantiza. `minim
 | Encarnación (Paraná) | 50,6 | 50,9 | 44,7 | 39,1 | 30,9 | 7 d | retenida |
 | Salto del Guairá (Paraná) | 61,4 | 58,7 | 48,5 | 42,6 | 32,8 | 7 d | retenida |
 
-Notas: el corte es estricto (un 69,7 % no alcanza). En Asunción el plazo de 75 días (64,5 %) corta el horizonte aunque 90–110 días vuelvan a dar 72–75 %.
+Notas: el corte es estricto (un 69,7 % no alcanza). Si hoy faltan datos que necesita el modelo elegido y la línea base de reemplazo no llega al 70 %, el horizonte se corta ahí; es el caso de Pilar (retenida hoy: a 7 días el modelo elegido pasa, pero su reemplazo acertó 68,8 %), así que puede volver a publicarse cuando lleguen esos datos. En Asunción el plazo de 75 días (64,5 %) corta el horizonte aunque 90–110 días vuelvan a dar 72–75 %.
 
 ## S20 — lluvia de la cuenca alta como rasgo candidato (evaluado, NO integrado)
 

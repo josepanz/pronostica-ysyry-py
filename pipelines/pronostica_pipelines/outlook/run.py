@@ -72,6 +72,11 @@ SOURCES = [
 ]
 
 
+FALLBACK_REASON = (
+    "Hoy faltan datos que necesita el método elegido, y el método de reemplazo no fue confiable en las pruebas con años recientes."
+)
+
+
 def _limitations(spec: StationSpec, rec: Reconstruction) -> list[str]:
     if spec.id == STATION_ID:
         return LIMITATIONS_ASU
@@ -354,7 +359,7 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
         q_grid.append(pr)
         model_at.append(name)
     if not grid:
-        doc = {**base, "status": "withheld", "withheld_reasons": [UNRELIABLE_REASON], "origin": {"date": origin_date.isoformat(), "level_m": _r(d.x[origin], 2)}}
+        doc = {**base, "status": "withheld", "withheld_reasons": [FALLBACK_REASON], "origin": {"date": origin_date.isoformat(), "level_m": _r(d.x[origin], 2)}}
         write_validated(out_dir / f"{sid}.json", "outlook", doc)
         return doc
     hmax = grid[-1]

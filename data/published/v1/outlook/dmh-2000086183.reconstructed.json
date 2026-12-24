@@ -2,7 +2,7 @@
   "station_id": "dmh-2000086183",
   "kind": "reconstruido",
   "unit": "m",
-  "generated_at": "2026-12-24T03:10:19Z",
+  "generated_at": "2026-12-24T03:57:20Z",
   "qualities": {
     "d": "DMH observado (serie publicada `series/dmh-2000086183.json`; tiene prioridad)",
     "p": "Proxy: regresión lineal sobre la serie larga elegida (ver `method.proxy_station`, `lag_days`); incertidumbre en `sigma_m`",
