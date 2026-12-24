@@ -575,7 +575,7 @@ function Loaded({ data }: { data: ScenarioData }) {
           {showDepth && <span data-testid="leyenda-profundidad"><i className="sw sw-depth-1" /> {DEPTH_LABEL.shallow} · <i className="sw sw-depth-2" /> {DEPTH_LABEL.medium} · <i className="sw sw-depth-3" /> {DEPTH_LABEL.deep}</span>}
           {showRoads && roads && rainRoads && rainRoads.features.length > 0 && <span data-testid="leyenda-lluvia"><i className="sw" style={{ background: ROADS_RAIN_COLOR }} /> Violeta punteado: calles en terreno bajo con posible anegamiento por LLUVIA (no es el río)</span>}
           {showRoads && roads && <span data-testid="leyenda-calles"><i className="sw" style={{ background: ROADS_PROBABLE_COLOR }} /> Línea roja: calles y rutas probablemente anegadas{showOrange && <> · <i className="sw" style={{ background: ROADS_POSSIBLE_COLOR }} /> naranja discontinua: solo en el peor caso</>}</span>}
-          <span><i className="sw sw-none" /> Sin color: el agua no llegaría según el relieve</span>
+          <span><i className="sw sw-none" /> Sin color: el agua no llegaría según el relieve (solo en {areas.map((a) => a.name).join(', ')}; fuera no hay mapa)</span>
         </div>
         <p className="help">Tocá un punto del mapa para ver ese lugar. {river.ok ? '' : 'Para esta fecha no se dibuja agua porque no hay dato ni estimación.'}</p>
         <CreditsLine>Mapa base y calles © OpenStreetMap contributors (OpenFreeMap) · relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0) · mapa de agua: {areas.map((a) => a.name).join(', ')}</CreditsLine>

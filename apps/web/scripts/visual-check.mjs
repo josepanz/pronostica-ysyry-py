@@ -264,7 +264,7 @@ openAll = true;
 
 // Pronóstico de Open-Meteo SINTÉTICO (solo para esta verificación; no son datos reales): 16 días con un día de lluvia muy fuerte.
 function syntheticRainBody() {
-  const days = Array.from({ length: 16 }, (_, k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }));
+  const days = Array.from({ length: 16 }, (_, k) => new Date(Date.now() + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }));
   return {
     daily_units: { time: 'iso8601', precipitation_sum: 'mm', precipitation_probability_max: '%' },
     daily: { time: days, precipitation_sum: days.map((_, k) => (k === 2 ? 62 : k === 5 ? 25 : 0.4)), precipitation_probability_max: days.map((_, k) => (k === 2 ? 85 : k === 5 ? 60 : 10)) },
@@ -409,7 +409,7 @@ async function e2eCiudadano(width, scheme = 'light') {
   // S20 — rango «desde / hasta»: el calendario marca (o no) el atajo y ▶ recorre SOLO ese rango, con fecha en el enlace
   await page.getByRole('button', { name: 'En 1 semana', exact: true }).click();
   if ((await page.getByRole('button', { name: 'En 1 semana', exact: true }).getAttribute('aria-pressed')) !== 'true') fail('«En 1 semana» no queda marcado');
-  const isoPlus = (n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+  const isoPlus = (n) => page.evaluate((k) => new Date(Date.now() + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
   await page.locator('#rango-hasta').fill(await isoPlus(8));
   if ((await page.locator('[data-testid=rango-fechas] button[aria-pressed=true]').count()) !== 0) fail('con «hasta» = hoy + 8 no debería haber atajo marcado');
   await page.locator('#rango-hasta').fill(await isoPlus(3));
@@ -685,7 +685,7 @@ async function e2eRetro(width) {
   await assertPlaybackPersists(page, { prefix: 'rango', mapSel: '.citizen-map .map', label: `/me-llega-el-agua @${width}`, fail });
   // Un mes hacia atrás: lecturas medidas por la DMH
   await page.getByRole('button', { name: 'Hace 1 mes', exact: true }).click();
-  await page.locator('#rango-hasta').fill(await page.evaluate(() => new Date(Date.now() - 3 * 3600e3 - 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' })));
+  await page.locator('#rango-hasta').fill(await page.evaluate(() => new Date(Date.now() - 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' })));
   await page.waitForTimeout(1200);
   const tMes = (await page.getByTestId('respuesta').textContent()) ?? '';
   if (!/medido por la DMH/.test(tMes)) fail(`«Hace 1 mes»: el último día no dice «medido por la DMH»: ${tMes.slice(0, 160)}`);
@@ -818,7 +818,7 @@ async function e2eEquivalencia(width) {
   watch(page, errors, `equivalencia @${width}`);
   const fail = (m) => failures.push(`E2E equivalencia ciudadana/escenarios @${width}: ${m}`);
   await mockRain(page);
-  const plus = (n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+  const plus = (n) => page.evaluate((k) => new Date(Date.now() + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
   for (const date of ['2026-12-19', await plus(0), await plus(5), await plus(45)]) {
     await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}&desde=${date}&hasta=${date}`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => { const t = document.querySelector('.answer .answer-title'); return t && !/Calculando/.test(t.textContent ?? ''); }, null, { timeout: 20000 }).catch(() => fail(`${date}: la tarjeta no calculó`));
@@ -1204,7 +1204,7 @@ async function e2eS24Rain(path, width) {
   const fail = (m) => failures.push(`S24 lluvia ${path} @${width}: ${m}`);
   await mockRain(page); // pronóstico sintético: lluvia muy fuerte (62 mm, 85 %) en hoy + 2
   const citizen = path === '/me-llega-el-agua/';
-  const iso = (n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+  const iso = (n) => page.evaluate((k) => new Date(Date.now() + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
   const heavy = await iso(2); const dry = await iso(3);
   const base = citizen ? `?lat=${S24_POINT.lat}&lon=${S24_POINT.lon}&fecha=` : `?fuente=combinada&lat=${S24_POINT.lat}&lon=${S24_POINT.lon}&fecha=`;
   await page.goto(`${origin}${BASE}${path}${base}${heavy}`, { waitUntil: 'networkidle' });
@@ -1249,7 +1249,7 @@ await e2eEmasStale(390);
 // ---------------------------------------------------------------------------------------------------------------------------
 // S26 — experiencia de usuario: bloques plegados por defecto, guía de una sola vez, compartir y descargar la simulación
 const UX_URL = `/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`;
-const isoOffset = (page, n) => page.evaluate((k) => new Date(Date.now() - 3 * 3600e3 + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
+const isoOffset = (page, n) => page.evaluate((k) => new Date(Date.now() + k * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }), n);
 async function waitCitizenReady(page, fail) {
   await page.getByTestId('respuesta').waitFor({ timeout: 20000 });
   await page.waitForFunction(() => { const t = document.querySelector('.answer .answer-title'); return t && !/Calculando/.test(t.textContent ?? ''); }, null, { timeout: 20000 }).catch(() => fail('la tarjeta nunca salió de «Calculando…»'));
@@ -1717,6 +1717,23 @@ async function e2eTema(width, tema) {
   await ctx.close();
 }
 for (const w of [360, 1440]) for (const t of ['claro', 'oscuro']) await e2eTema(w, t);
+async function overlayPixels(page, selector) {
+  const buf = await page.locator(selector).first().screenshot();
+  return page.evaluate(async (b64) => {
+    const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode();
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height).data;
+    let blue = 0, amber = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      // azul de la capa (rgb 0,03/0,25/0,60 con opacidad 0,8); los íconos de escuela son azul vivo (g < 90, b > 190) y se excluyen
+      if (r < 90 && g > 55 && g < 125 && b > 130 && b < 190 && b - g > 55) blue++;
+      else if (r > 215 && g > 130 && g < 200 && b < 90) amber++;
+    }
+    return { blue, amber };
+  }, buf.toString('base64'));
+}
 // S28 — lugares de referencia (capa y búsqueda), corredor sin mapa (Concepción, Pilar) y casilla propia de calles naranjas.
 async function e2eS28(width, scheme = 'light') {
   const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, colorScheme: scheme, deviceScaleFactor: 1 });
@@ -1774,9 +1791,10 @@ async function e2eS28(width, scheme = 'light') {
   for (const [name, lat, lon] of [['Concepción', -23.406, -57.437], ['Pilar', -26.858, -58.303]]) {
     await open(lat, lon);
     await page.getByTestId('fuera-del-mapa').waitFor({ timeout: 20000 }).catch(() => fail(`${name}: sin la respuesta de «fuera del mapa»`));
-    const px = await waterPixels(page, mapSel);
-    answersLog.push(`@${width} S28 ${name}: azul ${px.blue} px, ámbar ${px.amber} px`);
-    if (px.blue + px.amber > 100) fail(`${name}: dibuja agua sin tener mapa (${px.blue} azul, ${px.amber} ámbar)`);
+    // El mapa base ya tiene ríos celestes: se busca el azul OSCURO de la capa de agua simulada y el rayado ámbar
+    const px = await overlayPixels(page, mapSel);
+    answersLog.push(`@${width} S28 ${name}: azul simulado ${px.blue} px, ámbar ${px.amber} px`);
+    if (px.blue > 300 || px.amber > 100) fail(`${name}: dibuja agua sin tener mapa (${px.blue} azul, ${px.amber} ámbar)`);
     if ((await page.locator('.answer.tone-safe, .answer.tone-likely, .answer.tone-near').count()) > 0) fail(`${name}: da un veredicto sin mapa`);
     if ((await page.getByTestId('nota-zona').count()) !== 0) fail(`${name}: muestra aviso de una zona retirada`);
     await page.screenshot({ path: join(shots, `s28-sin-mapa-${name.slice(0, 5)}-${tag}.png`), fullPage: false });
