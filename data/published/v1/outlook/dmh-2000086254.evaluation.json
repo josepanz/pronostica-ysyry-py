@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086254",
-  "generated_at": "2026-12-24T01:12:21Z",
+  "generated_at": "2026-12-24T03:13:47Z",
   "model_version": "0.1.0",
   "protocol": {
     "origins": "octubre–marzo, cada 3 días",
@@ -1524,7 +1524,7 @@
       "n": 478,
       "mae_m": 0.337,
       "pinball_m": 0.113,
-      "coverage": 0.665,
+      "coverage": 0.667,
       "width_m": 0.783,
       "pinball_cal_m": 0.11,
       "coverage_cal": 0.787,
@@ -1552,7 +1552,7 @@
       "n": 478,
       "mae_m": 0.335,
       "pinball_m": 0.11,
-      "coverage": 0.785,
+      "coverage": 0.782,
       "width_m": 0.994,
       "pinball_cal_m": 0.11,
       "coverage_cal": 0.814,
@@ -1608,7 +1608,7 @@
       "n": 473,
       "mae_m": 0.581,
       "pinball_m": 0.196,
-      "coverage": 0.679,
+      "coverage": 0.677,
       "width_m": 1.408,
       "pinball_cal_m": 0.192,
       "coverage_cal": 0.782,
@@ -1636,10 +1636,10 @@
       "n": 473,
       "mae_m": 0.578,
       "pinball_m": 0.192,
-      "coverage": 0.782,
+      "coverage": 0.78,
       "width_m": 1.792,
       "pinball_cal_m": 0.192,
-      "coverage_cal": 0.808,
+      "coverage_cal": 0.805,
       "width_cal_m": 1.919
     },
     {
@@ -1793,7 +1793,7 @@
       "coverage": 0.762,
       "width_m": 4.019,
       "pinball_cal_m": 0.46,
-      "coverage_cal": 0.766,
+      "coverage_cal": 0.764,
       "width_cal_m": 4.061
     },
     {
@@ -1944,7 +1944,7 @@
       "n": 485,
       "mae_m": 1.341,
       "pinball_m": 0.425,
-      "coverage": 0.732,
+      "coverage": 0.734,
       "width_m": 3.832,
       "pinball_cal_m": 0.426,
       "coverage_cal": 0.728,
@@ -1986,7 +1986,7 @@
       "n": 485,
       "mae_m": 1.118,
       "pinball_m": 0.361,
-      "coverage": 0.73,
+      "coverage": 0.728,
       "width_m": 3.138,
       "pinball_cal_m": 0.358,
       "coverage_cal": 0.777,
@@ -2115,7 +2115,7 @@
       "coverage": 0.835,
       "width_m": 4.79,
       "pinball_cal_m": 0.428,
-      "coverage_cal": 0.777,
+      "coverage_cal": 0.779,
       "width_cal_m": 4.159
     },
     {
@@ -2196,7 +2196,7 @@
       "n": 485,
       "mae_m": 1.389,
       "pinball_m": 0.432,
-      "coverage": 0.874,
+      "coverage": 0.872,
       "width_m": 5.006,
       "pinball_cal_m": 0.427,
       "coverage_cal": 0.81,
@@ -2364,7 +2364,7 @@
       "n": 482,
       "mae_m": 1.495,
       "pinball_m": 0.468,
-      "coverage": 0.888,
+      "coverage": 0.89,
       "width_m": 5.596,
       "pinball_cal_m": 0.463,
       "coverage_cal": 0.867,
@@ -2535,7 +2535,7 @@
       "coverage": 0.806,
       "width_m": 5.879,
       "pinball_cal_m": 0.587,
-      "coverage_cal": 0.827,
+      "coverage_cal": 0.829,
       "width_cal_m": 6.132
     },
     {
@@ -4201,7 +4201,7 @@
       "coverage": 0.646,
       "width_m": 1.727,
       "pinball_cal_m": 0.245,
-      "coverage_cal": 0.709,
+      "coverage_cal": 0.713,
       "width_cal_m": 2.012
     },
     {
@@ -5461,7 +5461,7 @@
       "coverage": 0.785,
       "width_m": 4.445,
       "pinball_cal_m": 0.452,
-      "coverage_cal": 0.791,
+      "coverage_cal": 0.792,
       "width_cal_m": 4.508
     },
     {
@@ -5472,7 +5472,7 @@
       "n": 1485,
       "mae_m": 0.325,
       "pinball_m": 0.109,
-      "coverage": 0.762,
+      "coverage": 0.761,
       "width_m": 0.941,
       "pinball_cal_m": 0.109,
       "coverage_cal": 0.795,
@@ -5528,7 +5528,7 @@
       "n": 1468,
       "mae_m": 0.579,
       "pinball_m": 0.196,
-      "coverage": 0.683,
+      "coverage": 0.682,
       "width_m": 1.408,
       "pinball_cal_m": 0.192,
       "coverage_cal": 0.792,
@@ -5556,7 +5556,7 @@
       "n": 1468,
       "mae_m": 0.576,
       "pinball_m": 0.193,
-      "coverage": 0.76,
+      "coverage": 0.759,
       "width_m": 1.691,
       "pinball_cal_m": 0.192,
       "coverage_cal": 0.794,
@@ -5615,7 +5615,7 @@
       "coverage": 0.703,
       "width_m": 1.905,
       "pinball_cal_m": 0.257,
-      "coverage_cal": 0.786,
+      "coverage_cal": 0.789,
       "width_cal_m": 2.41
     },
     {
@@ -5640,7 +5640,7 @@
       "n": 1467,
       "mae_m": 0.77,
       "pinball_m": 0.258,
-      "coverage": 0.765,
+      "coverage": 0.764,
       "width_m": 2.251,
       "pinball_cal_m": 0.257,
       "coverage_cal": 0.787,
@@ -5657,7 +5657,7 @@
       "coverage": 0.762,
       "width_m": 2.274,
       "pinball_cal_m": 0.25,
-      "coverage_cal": 0.79,
+      "coverage_cal": 0.791,
       "width_cal_m": 2.4
     },
     {
@@ -5699,7 +5699,7 @@
       "coverage": 0.729,
       "width_m": 2.486,
       "pinball_cal_m": 0.318,
-      "coverage_cal": 0.786,
+      "coverage_cal": 0.785,
       "width_cal_m": 2.885
     },
     {
@@ -5822,7 +5822,7 @@
       "n": 1432,
       "mae_m": 1.037,
       "pinball_m": 0.335,
-      "coverage": 0.755,
+      "coverage": 0.756,
       "width_m": 2.987,
       "pinball_cal_m": 0.334,
       "coverage_cal": 0.786,
@@ -5906,7 +5906,7 @@
       "n": 1443,
       "mae_m": 1.054,
       "pinball_m": 0.339,
-      "coverage": 0.75,
+      "coverage": 0.749,
       "width_m": 3.06,
       "pinball_cal_m": 0.338,
       "coverage_cal": 0.793,
@@ -5976,7 +5976,7 @@
       "n": 1447,
       "mae_m": 1.265,
       "pinball_m": 0.402,
-      "coverage": 0.814,
+      "coverage": 0.815,
       "width_m": 4.269,
       "pinball_cal_m": 0.402,
       "coverage_cal": 0.79,
@@ -6035,7 +6035,7 @@
       "coverage": 0.864,
       "width_m": 4.791,
       "pinball_cal_m": 0.408,
-      "coverage_cal": 0.814,
+      "coverage_cal": 0.813,
       "width_cal_m": 4.16
     },
     {
@@ -6116,10 +6116,10 @@
       "n": 1452,
       "mae_m": 1.312,
       "pinball_m": 0.418,
-      "coverage": 0.877,
+      "coverage": 0.876,
       "width_m": 5.007,
       "pinball_cal_m": 0.412,
-      "coverage_cal": 0.821,
+      "coverage_cal": 0.822,
       "width_cal_m": 4.355
     },
     {
@@ -6133,7 +6133,7 @@
       "coverage": 0.76,
       "width_m": 3.58,
       "pinball_cal_m": 0.382,
-      "coverage_cal": 0.791,
+      "coverage_cal": 0.792,
       "width_cal_m": 3.79
     },
     {
@@ -6284,7 +6284,7 @@
       "n": 1442,
       "mae_m": 1.493,
       "pinball_m": 0.472,
-      "coverage": 0.861,
+      "coverage": 0.862,
       "width_m": 5.597,
       "pinball_cal_m": 0.468,
       "coverage_cal": 0.837,
@@ -6455,7 +6455,7 @@
       "coverage": 0.813,
       "width_m": 5.882,
       "pinball_cal_m": 0.549,
-      "coverage_cal": 0.836,
+      "coverage_cal": 0.837,
       "width_cal_m": 6.134
     },
     {
@@ -6480,7 +6480,7 @@
       "n": 1437,
       "mae_m": 1.526,
       "pinball_m": 0.473,
-      "coverage": 0.825,
+      "coverage": 0.826,
       "width_m": 4.968,
       "pinball_cal_m": 0.472,
       "coverage_cal": 0.79,

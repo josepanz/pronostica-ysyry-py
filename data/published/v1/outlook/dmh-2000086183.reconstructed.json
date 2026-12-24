@@ -2,7 +2,7 @@
   "station_id": "dmh-2000086183",
   "kind": "reconstruido",
   "unit": "m",
-  "generated_at": "2026-12-24T01:08:05Z",
+  "generated_at": "2026-12-24T03:10:19Z",
   "qualities": {
     "d": "DMH observado (serie publicada `series/dmh-2000086183.json`; tiene prioridad)",
     "p": "Proxy: regresión lineal sobre la serie larga elegida (ver `method.proxy_station`, `lag_days`); incertidumbre en `sigma_m`",
@@ -102,11 +102,11 @@
         "proxy": "ana-66825000",
         "label": "ANA Ladário (1900+)",
         "lag_days": 14,
-        "pearson_r": 0.7132,
+        "pearson_r": 0.7104,
         "slope": 0.8201,
-        "intercept_m": 0.447,
+        "intercept_m": 0.45,
         "sigma_cv_m": 0.943,
-        "overlap_days": 1832,
+        "overlap_days": 1833,
         "history_from": "1900-01-01"
       }
     ],

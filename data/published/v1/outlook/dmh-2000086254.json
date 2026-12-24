@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086254",
-  "generated_at": "2026-12-24T01:12:21Z",
+  "generated_at": "2026-12-24T03:13:47Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
@@ -1904,45 +1904,45 @@
     }
   ],
   "glofas_signal": {
-    "reference_date": "2026-12-23",
-    "reference_discharge_m3s": 9593.0,
-    "fetched_at": "2026-12-23T21:37:00Z",
+    "reference_date": "2026-12-24",
+    "reference_discharge_m3s": 9659.5,
+    "fetched_at": "2026-12-24T03:00:52Z",
     "points": [
       {
         "date": "2027-01-31",
-        "ratio_p10": 0.488,
-        "ratio_p50": 0.859,
-        "ratio_p90": 1.382
+        "ratio_p10": 0.484,
+        "ratio_p50": 0.853,
+        "ratio_p90": 1.373
       },
       {
         "date": "2027-02-28",
-        "ratio_p10": 0.544,
-        "ratio_p50": 1.003,
-        "ratio_p90": 1.445
+        "ratio_p10": 0.54,
+        "ratio_p50": 0.997,
+        "ratio_p90": 1.435
       },
       {
         "date": "2027-03-31",
-        "ratio_p10": 0.518,
-        "ratio_p50": 0.889,
-        "ratio_p90": 1.476
+        "ratio_p10": 0.514,
+        "ratio_p50": 0.883,
+        "ratio_p90": 1.465
       },
       {
         "date": "2027-04-30",
-        "ratio_p10": 0.446,
-        "ratio_p50": 0.713,
-        "ratio_p90": 1.046
+        "ratio_p10": 0.443,
+        "ratio_p50": 0.708,
+        "ratio_p90": 1.039
       },
       {
         "date": "2027-05-31",
-        "ratio_p10": 0.384,
-        "ratio_p50": 0.515,
-        "ratio_p90": 0.761
+        "ratio_p10": 0.382,
+        "ratio_p50": 0.512,
+        "ratio_p90": 0.756
       },
       {
         "date": "2027-06-30",
-        "ratio_p10": 0.308,
-        "ratio_p50": 0.439,
-        "ratio_p90": 0.564
+        "ratio_p10": 0.306,
+        "ratio_p50": 0.436,
+        "ratio_p90": 0.56
       }
     ],
     "note": "Cambio relativo del caudal GloFAS (ensamble de 50 miembros) respecto de hoy. NO entra en las bandas: con el cambio futuro del reanálisis como 'bola de cristal' no mejora el nivel de Asunción (ver `glofas_oracle` en la evaluación) y no hay archivo de pronósticos pasados para validarlo. El caudal de HOY sí es un rasgo del modelo `ridge_glofas`."
