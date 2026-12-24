@@ -55,3 +55,10 @@ Puerto Pilcomayo (across from Asunción) is practically the same scale and has a
 | GloFAS (Open-Meteo Flood) | not used here | Modeled discharge that does not represent the dams; with measurements available it is not needed. |
 
 INA license: not declared (same as in S14); it is published with attribution and removed if requested.
+
+## S31: gauge zeros for the Paraná map
+
+INA publishes `cero_ign` in the station record of Itá Ibaté (52.42), Itatí (45.66) and Corrientes (42.39)
+(`/a5/obs/puntual/estaciones/{id}`); not for Posadas, Ituzaingó or Paso de la Patria. The Ituzaingó value (57.41) comes from res. 095/2018
+of ICAA Corrientes. No official zero was found without an account for Formosa, Puerto Pilcomayo or the DMH gauges. Not published = not
+used (or estimated, and stated as such).

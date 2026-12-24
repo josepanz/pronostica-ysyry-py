@@ -297,3 +297,16 @@ SWOT (NASA/CNES, PO.DAAC), Hydroweb and DAHITI: they were not used because they 
 
 The outlooks for Bahía Negra, Fuerte Olimpo, Vallemí, Concepción, Rosario, Villeta, Alberdi and Pilar reuse the series already listed (§ DMH, § 12 INA Argentina and the ANA Brazil series of S14) as proxies by regression; they do not
 incorporate new sources. Each `outlook/{estación}.reconstructed.json` declares the proxy used, and non-observed values carry quality `p`/`i` (never `d`).
+
+### 24. Gauge zeros of the Paraná and level of the Yacyretá reservoir (S31)
+
+| Field | Value |
+|---|---|
+| Agencies | INA Argentina (station records, `cero_ign`); ICAA Corrientes (res. 095/2018, based on a report by Entidad Binacional Yacyretá); 83 m operating level as reported by the press (ABC Color) |
+| URL | https://alerta.ina.gob.ar/a5/obs/puntual/estaciones/19 (and 16, 17); https://icaa.gov.ar/wp-content/uploads/2025/10/Res095_18_Lin_Rib_Ituz.pdf |
+| Use in the project | Single values (metres) in `scenarios/corridor.json` to compute the water height of the Paraná; each with its link. No documents are redistributed. |
+| License | unknown — pending verification (public data with no declared license) |
+| Attribution | Instituto Nacional del Agua (INA), Argentina; Instituto Correntino del Agua y del Ambiente (ICAA) |
+
+The corridor (`scenarios/corridor*`, `dem/corridor-*`) derives from FABDEM (**CC BY-NC-SA 4.0**, § 19), OpenStreetMap watercourses
+(ODbL, Overpass query of `flood corridor`), INA series (§ 15) and Sentinel-2 / JRC GSW for calibration (§ 12 and § 20).

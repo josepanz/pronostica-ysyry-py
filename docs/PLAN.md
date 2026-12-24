@@ -1,5 +1,7 @@
 # Pronostica Ysyry PY — Plan de implementación
 
+**Idioma / Language:** [Español](PLAN.md) · [English](PLAN.en.md)
+
 > **Pronostica Ysyry PY**: marca genérica para sumar módulos (agua, lluvia, sequía, calor). Hoy: observatorio
 > abierto de agua e inundaciones del Paraguay (iniciativa ciudadana independiente, no oficial).
 > Nace de la especificación *Limpio Flood Intelligence v1.0.0* (2026-12-20), generalizada
@@ -92,6 +94,7 @@ GitHub Actions (cron diario)            GitHub Pages
 | S29 | **Río Paraná y Pilcomayo/Chaco**: escalas INA del Paraná con niveles oficiales de alerta/evacuación, evaluación de perspectiva corta (≤ 45 días) en el Paraná (hoy retenida), regla general de horizonte (último plazo con cobertura ≥ 70 %) y aviso «menos confiable» en los tramos intermedios, respuesta fuera del piloto con el río que corresponde (nivel, tendencia, escala vecina, perspectiva) y estaciones agrupadas por río | Sonnet | Opus | ✅ 2026-12-24 |
 | S30 | **Titulares de prensa**: `ingest news` (RSS y sitemaps de noticias de 6 medios, robots.txt respetado; solo título, medio, fecha, enlace y resumen del feed), workflow `noticias` 4×/día, contrato `news` y bloque «Qué dice la prensa» en la portada | Sonnet | Opus | ✅ |
 | S28 | **Lugares, corredor y costaneras**: lugares de referencia de OSM en el mapa y en la búsqueda (`ingest poi`, semanal); costaneras y terraplenes como barrera con cota estimada (FABDEM); casilla propia para las calles naranjas; mapa de agua del corredor: solo Villeta activa (con aviso «estimación más incierta»); Concepción, Alberdi y Pilar retiradas (`curated/flood_zones.yml`) | Sonnet | Opus | ⏳ implementada, pendiente de revisión (ver `docs/methodology/flood-simulation.md` §S28) |
+| S31 | **Nivel del agua en todo el corredor**: activar Concepción, Alberdi y Pilar con aviso; `flood corridor` (FABDEM 90 m, ríos Paraguay y Paraná, ceros oficiales en el Paraná, calibración Sentinel-2 por tramo), contrato `flood-corridor`, web perezosa por tramo y aclaraciones; leyenda de calles | Sonnet | Opus | ⏳ implementada, pendiente de revisión (`docs/methodology/flood-simulation.md` §S31) |
 
 **Salida de 0.1** (spec §16.2 adaptada): la web pública carga un mapa; se puede consultar un punto
 por coordenadas/URL/Plus Code/clic; la ficha muestra elevación DSM con dataset, resolución y

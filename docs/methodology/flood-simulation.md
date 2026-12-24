@@ -1,5 +1,9 @@
 # Escenarios hipotéticos de nivel del agua (screening topográfico)
 
+**Idioma / Language:** [Español](flood-simulation.md) · [English](flood-simulation.en.md)
+
+> **S31 (2026-12-24):** Concepción, Alberdi y Pilar se activaron y hay un corredor de 90 m: ver la sección «S31» al final (reemplaza las retiradas de S28).
+>
 > **S24 (2026-12-23):** el terreno, el perfil del río, la calibración y las calles cambiaron; leé primero la sección «S24» al final. El resto del documento describe el método base (priority-flood) y los supuestos de S11–S22.
 >
 > Estado: **Fase 0/1** del spec §10.4. Es un ejercicio de *screening* con relieve, no un mapa de inundación, un
@@ -412,3 +416,58 @@ detrás cuando supera eso o rodea los extremos. El ámbar (nivel alto + 2,5 m) l
 (partes de las costaneras de Asunción) y con celdas de 30 m suaviza terraplenes angostos. Varias cotas estimadas quedan por
 debajo del nivel actual del río, así que el mapa puede dibujar agua donde en realidad hay defensa. No se consideran bombeo,
 filtración ni roturas. No se encontró fuente abierta y sin cuenta con cotas de coronamiento.
+
+## S31 — ciudades activadas y corredor de los ríos Paraguay y Paraná
+
+Todo lo de esta sección es **experimental, no oficial, solo de referencia, puede fallar**.
+
+### Concepción, Alberdi y Pilar (30 m)
+
+Activadas por decisión del dueño (2026-12-24) aunque la falsa alarma frente a Sentinel-2 (13 y 18-12-2026) es alta: Concepción
+0,79 / 0,63; Alberdi 0,89 / 0,80; Pilar 0,80 / 0,78. Llevan el aviso «estimación muy incierta: es probable que el mapa pinte agua de
+más» (con la explicación de la cota) en la respuesta, el mapa, `/mapa`, `/escenarios`, la imagen/video y, resumido, al compartir.
+Con las lecturas del 23-12-2026 (Asunción 8,82 m), como porcentaje del recorte (azul / solo ámbar): Villeta 58,4 / 9,9;
+Concepción 36,8 / 24,2; Alberdi 81,0 / 18,9; Pilar 29,3 / 67,9.
+
+### Corredor (90 m), `flood corridor`
+
+- **Franja:** FABDEM promediado a 3″, 10 km a cada lado del río Paraguay (Vallemí → confluencia) y 8 km del Paraná (confluencia →
+  Encarnación), en 10 tramos (`curated/flood_corridor.yml`). Cada celda pertenece al tramo del cauce OSM más cercano; las celdas del
+  piloto y de las zonas de 30 m quedan vacías. Semillas: el cauce del propio río. No hay quemado de arroyos ni defensas.
+- **Paraguay:** el perfil entre estaciones DMH de S24 (por latitud). Al sur de Pilar la superficie baja hasta la del Paraná en la
+  desembocadura.
+- **Paraná aguas abajo de Yacyretá (regulado):** ceros de escala **oficiales** (IGN) de escalas argentinas de la orilla de enfrente:
+  Corrientes 42,39, Itatí 45,66, Itá Ibaté 52,42 (ficha del INA) e Ituzaingó 57,41 (ICAA Corrientes, res. 095/2018: línea de ribera
+  61,13 m IGN a 3,72 m de la escala; el considerando dice 9,72 m, que es incompatible con el resto). Interpolación lineal por longitud.
+- **Embalse de Yacyretá:** nivel = agua del embalse en el relieve (80,0 m EGM2008; la cota oficial de operación es 83 m IGN) + 0,5 m de
+  redondeo + variación de la escala de Posadas respecto de su mediana desde 2011. σ ≈ 1 m. Lo fija la represa: el mapa no anticipa
+  crecidas.
+- **Sin pronóstico en el Paraná** (S29): fechas futuras = última lectura, con los percentiles 10/90 del cambio a ese plazo (series
+  desde 2011); «pesimista» = percentil 90; «al ritmo de la semana» = recta; más de 14 días: sin respuesta.
+- **Colores:** la misma regla que el resto. El ámbar suma 2,5 m al nivel sin calibrar; 🟢 solo si el terreno supera el ámbar en más
+  de 1 m.
+- **Calibración por tramo:** el desvío (−3 a 0 m, nunca agrega agua) maximiza F2 frente a Sentinel-2 (Planetary Computer) y se usa la
+  mediana de las pasadas con ≥ 500 celdas de agua observada. Paraguay: 13, 16 y 18-12-2026. Paraná: 26-10, 06-11 y 16-12-2026 (las de
+  diciembre salieron nubladas). Sin observación: el desvío del piloto (Paraguay) o 0 (Paraná). El embalse no se ajusta.
+
+| Tramo | Desvío (m) | Falsa alarma por pasada | Acierto | Azul / ámbar de la franja hoy (%) | MB |
+|---|---|---|---|---|---|
+| Vallemí – Concepción | 0,00 | 0,50 (18-12) | 0,82 | 30,9 / 18,5 | 1,38 |
+| Concepción – Rosario | −1,38 | 0,71 · 0,52 | 0,70 – 0,88 | 51,2 / 33,6 | 0,93 |
+| Rosario – Asunción | −1,00 | 0,73 · 0,58 · 0,56 | 0,62 – 0,87 | 64,7 / 29,1 | 0,67 |
+| Asunción – Alberdi | −2,50 | 0,80 · 0,57 · 0,65 | 0,88 – 0,91 | 35,1 / 55,8 | 0,87 |
+| Alberdi – Pilar | −2,25 | 0,88 · 0,79 · 0,75 | 0,50 – 0,69 | 34,0 / 65,2 | 0,67 |
+| Pilar – confluencia | −1,00 | 0,89 · 0,92 | 0,43 – 0,65 | 58,9 / 39,6 | 0,43 |
+| Confluencia – Itá Pirú | −1,00 | 0,29 · 0,28 · 0,26 | 0,88 – 0,98 | 46,8 / 13,4 | 0,36 |
+| Itá Corá – Itá Ibaté | −1,25 | 0,24 (26-10) | 0,97 | 56,5 / 7,1 | 0,36 |
+| Itá Ibaté – Ayolas | 0,00 | 0,26 (26-10) | 0,96 | 50,0 / 8,1 | 0,36 |
+| Embalse – Encarnación | 0,00 | 0,54 (26-10) | 0,74 | 9,1 / 39,2 | 0,95 |
+
+Total publicado del corredor: 7,0 MB. La falsa alarma está inflada de forma desconocida (el satélite no ve agua bajo techos,
+árboles ni vegetación), pero entre Asunción y la confluencia es muy alta: ahí el azul probablemente exagera.
+
+**Sin mapa:** Alto Paraná (Ciudad del Este, Salto del Guairá, Itaipú): sin cero publicado y con variaciones de decenas de metros;
+Paraguay al norte de Vallemí: humedales planos y ceros estimados; Pilcomayo, Chaco y afluentes. Fuera de la franja se dice «sin mapa».
+
+**Reproducir:** `flood zones` y después `flood corridor` (`--only <tramo>` recalcula uno; `--offline` reusa OSM y `data/raw/corridor`).
+Las lecturas del Paraná que usa la web son las de `upstream/ina-*.json` (se actualizan a diario).

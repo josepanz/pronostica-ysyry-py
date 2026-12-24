@@ -8,13 +8,22 @@ Format based on [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Ver
 
 Version 0.1 in progress.
 
+### Added
+
+- S31 corridor water map (experimental, unofficial): Concepción, Alberdi and Pilar activated with the notice «estimación muy incierta» *("very uncertain estimate")*; 90 m strip along the Paraguay River (Vallemí → confluence) and the Paraná (confluence → Encarnación) on `/me-llega-el-agua`, `/mapa` and `/escenarios`, with notices per stretch, official zeros on the Paraná and a dam warning. `flood corridor` command, `flood-corridor` contract.
+- The texts about where there is a map now come from the published files.
+
+### Fixed
+
+- The legend (and the image/GIF/video) no longer shows street lines where no streets are modelled (e.g. Villeta); when the map covers both, it states «(solo en Gran Asunción y Limpio)» *("only in Greater Asunción and Limpio")*.
+
 ### Fixed
 
 - Dark mode: the «Calles cerca» *("Nearby streets")* block of `/me-llega-el-agua` is now readable (it had a fixed pinkish background with light text). Also the charts without their own background (connected area, projection, radar, evaluation) and the data status icons.
 
 ### Added
 
-- Water map of Villeta (corridor zone, FABDEM), activated by the owner's decision with the visible notice «Estimación más incierta» *("Less certain estimate")* in the answer, the map, `/escenarios`, the `/mapa` card, the share message and the exported images/videos. No local calibration, streets, sinks or radar. Concepción, Alberdi and Pilar still have no map.
+- Water map of Villeta (corridor zone, FABDEM), activated by the owner's decision with the visible notice «Estimación más incierta» *("Less certain estimate")* in the answer, the map, `/escenarios`, the `/mapa` card, the share message and the exported images/videos. No local calibration, streets, sinks or radar. (Concepción, Alberdi and Pilar were activated later, in S31.)
 - Theme selector in the header: «Sistema» *("System")* (default), «Claro» *("Light")* or «Oscuro» *("Dark")*. It is remembered in the browser (`pronostica:tema`) and applied without flicker; the map controls and browser fields (calendar, lists) follow it.
 
 ### Changed

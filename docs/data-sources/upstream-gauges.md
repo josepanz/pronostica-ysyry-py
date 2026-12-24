@@ -1,5 +1,7 @@
 # Niveles aguas arriba y vecinos: ANA Brasil e INA Argentina (S14)
 
+**Idioma / Language:** [Español](upstream-gauges.md) · [English](upstream-gauges.en.md)
+
 Estaciones de nivel con **acceso público, programático y verificado** (2026-12-20). Los niveles son **observados**, pero cada estación tiene su cero de escala **local**: no se comparan en valor absoluto con la DMH. Se publican en `upstream/{id}.json` (contrato `upstream-series`) con índice en `upstream/index.json`.
 
 | Estación | Fuente | Desde | Último dato | Observaciones |
@@ -53,3 +55,9 @@ Puerto Pilcomayo (frente a Asunción) es prácticamente la misma escala y tiene 
 | GloFAS (Open-Meteo Flood) | no usado aquí | Caudal modelado que no representa las represas; con mediciones disponibles no hace falta. |
 
 Licencia del INA: no declarada (igual que en S14); se publica con atribución y se retira si lo piden.
+
+## S31: ceros de escala para el mapa del Paraná
+
+El INA publica `cero_ign` en la ficha de Itá Ibaté (52,42), Itatí (45,66) y Corrientes (42,39) (`/a5/obs/puntual/estaciones/{id}`);
+no en Posadas, Ituzaingó ni Paso de la Patria. El de Ituzaingó (57,41) sale de la res. 095/2018 del ICAA Corrientes. Para Formosa,
+Puerto Pilcomayo y las escalas DMH no se encontró cero oficial sin cuenta. No publicado = no se usa (o se estima y se dice).

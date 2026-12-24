@@ -1,10 +1,21 @@
 # Changelog
 
+**Idioma / Language:** [Español](CHANGELOG.md) · [English](CHANGELOG.en.md)
+
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado según [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
 Versión 0.1 en curso.
+
+### Added
+
+- S31 mapa de agua del corredor (experimental, no oficial): Concepción, Alberdi y Pilar activadas con el aviso «estimación muy incierta»; franja de 90 m a lo largo del río Paraguay (Vallemí → confluencia) y del Paraná (confluencia → Encarnación) en `/me-llega-el-agua`, `/mapa` y `/escenarios`, con aclaraciones por tramo, ceros oficiales en el Paraná y aviso de represas. Comando `flood corridor`, contrato `flood-corridor`.
+- Los textos de «dónde hay mapa» salen de los archivos publicados.
+
+### Fixed
+
+- La leyenda (y la imagen/GIF/video) ya no muestra líneas de calles donde no hay calles modeladas (p. ej. Villeta); si el mapa abarca ambas, aclara «(solo en Gran Asunción y Limpio)».
 
 ### Fixed
 
@@ -12,7 +23,7 @@ Versión 0.1 en curso.
 
 ### Added
 
-- Mapa de agua de Villeta (zona del corredor, FABDEM), activado por decisión del dueño con el aviso visible «Estimación más incierta» en la respuesta, el mapa, `/escenarios`, la ficha de `/mapa`, el mensaje de compartir y las imágenes/videos exportados. Sin calibración local, calles, hondonadas ni radar. Concepción, Alberdi y Pilar siguen sin mapa.
+- Mapa de agua de Villeta (zona del corredor, FABDEM), activado por decisión del dueño con el aviso visible «Estimación más incierta» en la respuesta, el mapa, `/escenarios`, la ficha de `/mapa`, el mensaje de compartir y las imágenes/videos exportados. Sin calibración local, calles, hondonadas ni radar. (Concepción, Alberdi y Pilar se activaron después, en S31.)
 - Selector de tema en el encabezado: «Sistema» (por defecto), «Claro» u «Oscuro». Se recuerda en el navegador (`pronostica:tema`) y se aplica sin parpadeo; los controles del mapa y los campos del navegador (calendario, listas) lo siguen.
 
 ### Changed

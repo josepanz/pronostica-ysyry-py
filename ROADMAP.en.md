@@ -36,6 +36,7 @@ validation in view; the model is retrained every day with the new data.
 
 - ✅ S29 Paraná River and Pilcomayo/Chaco: INA gauges with official levels, answer by river outside the pilot and stations grouped by river; Paraná outlook evaluated and withheld (it was not reliable). General rule: it is published up to the last lead time whose 10–90 % band was right ≥ 70 %; intermediate spans that fall short are flagged as "less reliable".
 - ✅ S30 «Qué dice la prensa» *("What the press says")*: automatic headline collector (news RSS/sitemaps only, no keys) about the river flood and waterlogging, with filtering, no duplicates, 90-day retention and a link to the original article (`docs/data-sources/noticias.md`).
+- ✅ S31 Concepción, Alberdi and Pilar activated (notice "very uncertain") and a coarse (90 m) water map of the corridor of the Paraguay (Vallemí → confluence) and Paraná (confluence → Encarnación) rivers, with false alarm per stretch; street legend only where there are streets. Pending: validation with local observation and official zeros for the Paraguay gauges.
 
 ## Low priority
 

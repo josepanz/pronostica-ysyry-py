@@ -2,6 +2,8 @@
 
 **Idioma / Language:** [Español](flood-simulation.md) · [English](flood-simulation.en.md)
 
+> **S31 (2026-12-24):** Concepción, Alberdi and Pilar are now active and there is a 90 m corridor: see the «S31» section at the end (it supersedes the S28 withdrawals).
+>
 > **S24 (2026-12-23):** the terrain, the river profile, the calibration and the streets changed; read the «S24» section at the end first. The rest of the document describes the base method (priority-flood) and the S11–S22 assumptions.
 >
 > Status: **Phase 0/1** of spec §10.4. This is a relief-based *screening* exercise, not a flood map, a
@@ -422,3 +424,57 @@ behind it when it exceeds that or goes around the ends. The amber (high level + 
 (parts of the Asunción costaneras) and with 30 m cells it smooths narrow embankments. Several estimated elevations are
 below the current river level, so the map may draw water where there is actually a defence. Pumping,
 seepage and breaches are not considered. No open, account-free source with crest elevations was found.
+
+## S31 — cities activated and corridor of the Paraguay and Paraná rivers
+
+Everything in this section is **experimental, unofficial, for reference only, and may fail**.
+
+### Concepción, Alberdi and Pilar (30 m)
+
+Activated by the owner's decision (2026-12-24) even though the false alarm against Sentinel-2 (13 and 18-12-2026) is high: Concepción
+0.79 / 0.63; Alberdi 0.89 / 0.80; Pilar 0.80 / 0.78. They carry the notice «estimación muy incierta: es probable que el mapa pinte agua de
+más» ("very uncertain estimate: the map probably paints too much water"), with an explanation of the elevation, in the answer, the map,
+`/mapa`, `/escenarios`, the image/video and, shortened, in the share message. With the readings of 23-12-2026 (Asunción 8.82 m), as a
+percentage of the crop (blue / amber only): Villeta 58.4 / 9.9; Concepción 36.8 / 24.2; Alberdi 81.0 / 18.9; Pilar 29.3 / 67.9.
+
+### Corridor (90 m), `flood corridor`
+
+- **Strip:** FABDEM averaged to 3″, 10 km on each side of the Paraguay River (Vallemí → confluence) and 8 km of the Paraná (confluence →
+  Encarnación), in 10 stretches (`curated/flood_corridor.yml`). Each cell belongs to the stretch of the nearest OSM river line; the cells
+  of the pilot and of the 30 m zones are left empty. Seeds: the river line itself. No stream burning and no defences.
+- **Paraguay:** the S24 profile between DMH stations (by latitude). South of Pilar the surface drops to that of the Paraná at the mouth.
+- **Paraná downstream of Yacyretá (regulated):** **official** gauge zeros (IGN) of Argentine gauges on the opposite bank: Corrientes
+  42.39, Itatí 45.66, Itá Ibaté 52.42 (INA station record) and Ituzaingó 57.41 (ICAA Corrientes, res. 095/2018: shoreline at 61.13 m IGN
+  = 3.72 m on the gauge; a recital says 9.72 m, which is incompatible with the rest). Linear interpolation by longitude.
+- **Yacyretá reservoir:** level = reservoir water in the terrain model (80.0 m EGM2008; the official operating level is 83 m IGN) + 0.5 m
+  rounding margin + departure of the Posadas gauge from its median since 2011. σ ≈ 1 m. The dam sets it: the map does not anticipate
+  floods.
+- **No forecast on the Paraná** (S29): future dates = last reading, with the 10th/90th percentiles of the change over that lead time
+  (series since 2011); «pesimista» (pessimistic) = 90th percentile; «al ritmo de la semana» (at last week's pace) = straight line; more
+  than 14 days: no answer.
+- **Colours:** same rule as everywhere. Amber adds 2.5 m to the uncalibrated level; 🟢 only if the ground is more than 1 m above amber.
+- **Calibration per stretch:** the offset (−3 to 0 m, never adds water) maximises F2 against Sentinel-2 (Planetary Computer); the median
+  of the passes with ≥ 500 observed water cells is used. Paraguay: 13, 16 and 18-12-2026. Paraná: 26-10, 06-11 and 16-12-2026 (the
+  December ones were cloudy). Without observation: the pilot offset (Paraguay) or 0 (Paraná). The reservoir is not fitted.
+
+| Stretch | Offset (m) | False alarm per pass | Hit rate | Blue / amber of the strip today (%) | MB |
+|---|---|---|---|---|---|
+| Vallemí – Concepción | 0.00 | 0.50 (18-12) | 0.82 | 30.9 / 18.5 | 1.38 |
+| Concepción – Rosario | −1.38 | 0.71 · 0.52 | 0.70 – 0.88 | 51.2 / 33.6 | 0.93 |
+| Rosario – Asunción | −1.00 | 0.73 · 0.58 · 0.56 | 0.62 – 0.87 | 64.7 / 29.1 | 0.67 |
+| Asunción – Alberdi | −2.50 | 0.80 · 0.57 · 0.65 | 0.88 – 0.91 | 35.1 / 55.8 | 0.87 |
+| Alberdi – Pilar | −2.25 | 0.88 · 0.79 · 0.75 | 0.50 – 0.69 | 34.0 / 65.2 | 0.67 |
+| Pilar – confluence | −1.00 | 0.89 · 0.92 | 0.43 – 0.65 | 58.9 / 39.6 | 0.43 |
+| Confluence – Itá Pirú | −1.00 | 0.29 · 0.28 · 0.26 | 0.88 – 0.98 | 46.8 / 13.4 | 0.36 |
+| Itá Corá – Itá Ibaté | −1.25 | 0.24 (26-10) | 0.97 | 56.5 / 7.1 | 0.36 |
+| Itá Ibaté – Ayolas | 0.00 | 0.26 (26-10) | 0.96 | 50.0 / 8.1 | 0.36 |
+| Reservoir – Encarnación | 0.00 | 0.54 (26-10) | 0.74 | 9.1 / 39.2 | 0.95 |
+
+Total published for the corridor: 7.0 MB. The false alarm is inflated by an unknown amount (the satellite does not see water under
+roofs, trees or vegetation), but between Asunción and the confluence it is very high: the blue there probably exaggerates.
+
+**No map:** Upper Paraná (Ciudad del Este, Salto del Guairá, Itaipú): no published zero and swings of tens of metres; Paraguay north of
+Vallemí: flat wetlands and estimated zeros; Pilcomayo, Chaco and tributaries. Outside the strip the site says «sin mapa» (no map).
+
+**Reproducing:** `flood zones` and then `flood corridor` (`--only <stretch>` recomputes one; `--offline` reuses OSM and `data/raw/corridor`).
+The Paraná readings used by the web are those of `upstream/ina-*.json` (updated daily).
