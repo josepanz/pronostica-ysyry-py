@@ -4,6 +4,7 @@ import type { DemManifest, Outlook, ScenarioManifest, TrendError, WaterProfile }
 import { clientData } from '../data/client';
 import { buildHistory, type LevelHistory } from '../history/level';
 import { HIGHLIGHT_STATION_ID } from '../stations';
+import { ANCHOR_STATION_ID, OUTLOOK_STATIONS } from '../outlook/shared';
 import { setActiveProfile } from './surface';
 import type { Obs } from './trend';
 
@@ -16,6 +17,8 @@ export interface ScenarioData {
   trend: TrendError | null;
   /** Perspectiva estacional (null si no está publicada o no valida). */
   outlook: Outlook | null;
+  /** S27: perspectivas de las demás estaciones del río Paraguay (por id), para el perfil del agua. */
+  stationOutlooks: Record<string, Outlook>;
   /** Serie histórica de Asunción (DMH + reconstruida a partir de Puerto Pilcomayo, desde 1910) para las fechas pasadas; null si no está publicada. */
   history: LevelHistory | null;
   issues: string[];
@@ -30,6 +33,11 @@ export type ScenarioDataState =
 let cached: Promise<ScenarioDataState> | null = null;
 
 async function load(): Promise<ScenarioDataState> {
+  const others = await Promise.all(
+    OUTLOOK_STATIONS.filter((s) => s.id !== ANCHOR_STATION_ID).map(async (s) => [s.id, await clientData.outlook(s.id).catch(() => ({ status: 'missing' }) as const)] as const),
+  );
+  const stationOutlooks: Record<string, Outlook> = {};
+  for (const [id, r] of others) if (r.status === 'ok') stationOutlooks[id] = r.data;
   const [m, dem, series, trend, outlook, recon, prof] = await Promise.all([
     clientData.scenarioManifest(),
     clientData.demManifest(),
@@ -61,6 +69,7 @@ async function load(): Promise<ScenarioDataState> {
       history: buildHistory(recon.status === 'ok' ? recon.data : null, obs),
       trend: trend.status === 'ok' ? trend.data : null,
       outlook: outlook.status === 'ok' ? outlook.data : null,
+      stationOutlooks,
       issues,
     },
   };

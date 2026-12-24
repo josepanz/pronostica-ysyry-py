@@ -8,6 +8,7 @@ import type {
   GlofasFit,
   Outlook,
   OutlookHistory,
+  PlacesIndex,
   ReconstructedSeries,
   GlofasForecast,
   GlofasSeries,
@@ -927,8 +928,35 @@ export const outlookSchema: z.ZodType<Outlook> = z
       .object({ runs: z.number().int(), first_origin_date: date, verified_points: z.number().int(), mae_7d_m: nn, mae_7d_n: z.number().int(), backtest_mae_7d_m: nn })
       .strict()
       .optional(),
+    station_name: z.string().optional(),
+    reconstruction: z
+      .object({ proxy_station: z.string(), proxy_label: z.string().optional(), lag_days: z.number().int(), pearson_r: z.number(), sigma_new_m: z.number(), sigma_old_m: z.number(), history_from: date })
+      .passthrough()
+      .optional(),
   })
   .strict() as unknown as z.ZodType<Outlook>;
+
+export const placesIndexSchema: z.ZodType<PlacesIndex> = z
+  .object({
+    dataset: z.literal('places-py'),
+    version: z.literal(1),
+    generated_at: dateTime,
+    osm_data_timestamp: z.string().nullable().optional(),
+    license: z.string(),
+    attribution: z.string(),
+    source: z.string(),
+    types: z.array(z.string()),
+    departments: z.array(z.string()),
+    columns: z.array(z.string()),
+    items: z.array(
+      z.union([
+        z.tuple([z.string().min(1), z.number().int().min(0), z.number().int().min(0), z.number(), z.number()]),
+        z.tuple([z.string().min(1), z.number().int().min(0), z.number().int().min(0), z.number(), z.number(), z.tuple([z.number(), z.number(), z.number(), z.number()])]),
+      ]),
+    ),
+    note: z.string(),
+  })
+  .strict() as unknown as z.ZodType<PlacesIndex>;
 
 export const outlookHistorySchema: z.ZodType<OutlookHistory> = z
   .object({

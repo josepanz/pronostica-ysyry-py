@@ -31,6 +31,7 @@ Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/
 | `outlook/{station_id}.evaluation.json` | `outlook-evaluation.schema.json` |
 | `outlook/{station_id}.history.json` | `outlook-history.schema.json` |
 | `outlook/{station_id}.reconstructed.json` | `reconstructed-series.schema.json` |
+| `places/index.json` | `places-index.schema.json` |
 | `return-periods/{station_id}.json` | `return-periods.schema.json` |
 | `affected/latest.json` | `affected.schema.json` |
 | `glofas-fit/{station_id}.json` | `glofas-fit.schema.json` |

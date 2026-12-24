@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086218",
-  "generated_at": "2026-12-23T21:37:30Z",
+  "generated_at": "2026-12-24T01:00:06Z",
   "model_version": "0.1.0",
   "protocol": {
     "origins": "octubre–marzo, cada 3 días",
@@ -55,7 +55,7 @@
     "analog": "Años análogos (años con nivel y tendencia parecidos en la misma fecha)",
     "ridge_loc": "Regresión con el propio río (nivel y tendencias de 7, 30 y 90 días)",
     "ridge_up": "Regresión con el propio río + niveles aguas arriba (Ladário, Porto Murtinho)",
-    "ridge_glofas": "Regresión con el propio río + caudal modelado GloFAS de hoy en Asunción (desde 1997)"
+    "ridge_glofas": "Regresión con el propio río + caudal modelado GloFAS de hoy en la estación (desde 1997)"
   },
   "selected": [
     {

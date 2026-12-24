@@ -6,7 +6,7 @@
  */
 import type { Outlook, ScenarioGauge, ScenarioPreset, TrendBandRow, TrendError } from '../contracts';
 import { pastLevel, pastSentence, type LevelHistory, type PastSource } from '../history/level';
-import { OUTLOOK_NOTICE, outlookEnd, outlookLevelOn, outlookSentence, usableOutlook, type OutlookMode } from '../outlook/shared';
+import { OUTLOOK_NOTICE, outlookEnd, outlookLevelOn, outlookSentence, stationLevelsOn, usableOutlook, type OutlookMode } from '../outlook/shared';
 import { estimateLevel } from '../scenarios/estimate';
 import { connectMargin, waterBand, type LevelEstimate, type WaterBand } from '../scenarios/model';
 import { MAX_HORIZON_DAYS, addDays, diffDays, trendProjection, type Obs } from '../scenarios/trend';
@@ -72,6 +72,8 @@ export interface RiverInput {
   /** Perspectiva estacional publicada: se usa SOLO para fechas a más de 14 días. */
   outlook?: Outlook | null;
   outlookMode?: OutlookMode;
+  /** Perspectivas de las otras estaciones (S27): el perfil del río las usa en vez de deducirlas de Asunción. */
+  stationOutlooks?: Readonly<Record<string, Outlook | null | undefined>> | null;
   /** Serie histórica (DMH + reconstruida): para fechas anteriores a hoy (S22). Sin ella solo se usan las lecturas de la DMH. */
   history?: LevelHistory | null;
 }
@@ -179,10 +181,11 @@ function riverForDateRaw(i: RiverInput): RiverForDate {
     const cautions = [OUTLOOK_NOTICE, 'Perspectiva a meses: muy incierta. No sabe cuánto va a llover.'];
     if (l.longRange) cautions.push('Horizonte largo: la evaluación del modelo es más débil.');
     if (o.extrapolation?.flag) cautions.push(o.extrapolation.note);
+    const stations = stationLevelsOn(i.stationOutlooks, i.date, i.today, i.outlookMode ?? 'probable');
     return {
       ok: true,
       source: 'perspectiva',
-      level: l.level,
+      level: stations ? { ...l.level, stations } : l.level,
       sourceText: `Perspectiva experimental, no oficial (${i.outlookMode === 'pesimista' ? 'caso pesimista razonable: percentil 90' : 'mediana con banda 10–90 %'})`,
       ...(i.outlookMode === 'pesimista' ? { scenario: 'pesimista' as const } : {}),
       assumption: 'Más allá de 2 semanas no hay pronóstico oficial: esto es una perspectiva estadística (años parecidos y estado actual del río y la cuenca), muy incierta.',
@@ -354,7 +357,7 @@ export function classifyPlain(connectLevel: number, band: WaterBand): 'safe' | '
 }
 
 export function answerForPlace(gauge: ScenarioGauge, river: RiverForDate, terrain: PlaceTerrain, lat: number): PlaceAnswer {
-  if (terrain.status === 'outside') return { tone: 'unknown', why: 'outside', detail: 'Fuera del área que podemos calcular (Gran Asunción y Limpio).' };
+  if (terrain.status === 'outside') return { tone: 'unknown', why: 'outside', detail: 'El mapa de inundación por el río todavía no cubre esta zona (hoy solo Gran Asunción y Limpio). Más abajo ves la estación del río más cercana y la lluvia.' };
   if (terrain.status === 'nodata') return { tone: 'unknown', why: 'nodata', detail: 'No hay dato de relieve en ese punto.' };
   if (terrain.status === 'error') return { tone: 'unknown', why: 'error', detail: terrain.message };
   if (!river.ok) return { tone: 'unknown', why: 'river', detail: river.reason };
@@ -388,7 +391,7 @@ export function depthText(m: number): string {
 
 /** Primera línea de la tarjeta: respuesta sí/no para el caso MÁS PROBABLE (en pasado si la fecha ya pasó). */
 export function centralVerdict(a: PlaceAnswer, perspective: boolean, past = false): string {
-  if (a.tone === 'unknown') return a.why === 'outside' ? 'Fuera del área que podemos calcular' : a.why === 'river' && past ? 'Sin dato del río ese día' : 'Sin datos suficientes';
+  if (a.tone === 'unknown') return a.why === 'outside' ? 'El mapa del río todavía no cubre esta zona' : a.why === 'river' && past ? 'Sin dato del río ese día' : 'Sin datos suficientes';
   if (past) {
     if (a.reachesCentral) return `Ese día el agua del río SÍ llegó a este lugar, ${depthText(a.depthCentralM ?? 0)}, según el relieve`;
     return 'Ese día el agua del río NO llegó a este lugar, según el relieve';

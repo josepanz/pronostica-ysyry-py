@@ -86,6 +86,8 @@ def main(argv: list[str] | None = None) -> int:
     fl.add_argument("action", choices=["build"])
     fl.add_argument("--refresh-optical", action="store_true", help="volver a calcular las máscaras Sentinel-2")
     fl.add_argument("--refresh-roads", action="store_true", help="volver a pedir las calles a Overpass")
+    pc = sub.add_parser("places", help="índice de lugares de Paraguay para la búsqueda (OSM, manual)")
+    pc.add_argument("action", choices=["build"])
     pl = sub.add_parser("pluvial", help="hondonadas y acumulación de flujo sobre el DSM (manual)")
     pl.add_argument("action", choices=["build"])
     an = sub.add_parser("analyze", help="análisis manuales reproducibles (no publican datos)")
@@ -168,11 +170,19 @@ def main(argv: list[str] | None = None) -> int:
             print(f"evaluate {args.target}: ninguna estación elegible", file=sys.stderr)
             return 2
         return 0
+    if args.cmd == "places":
+        from .places import format_report as places_report
+        from .places import run_build
+
+        print(places_report(run_build(Paths())))
+        return 0
     if args.cmd == "forecast" and args.action == "outlook":
         from .outlook.run import format_report as outlook_report
-        from .outlook.run import run_outlook
+        from .outlook.run import run_all
 
-        print(outlook_report(run_outlook(Paths())))
+        results = run_all(Paths(), stations=(args.station,) if getattr(args, "station", None) else None)
+        for r in results.values():
+            print(outlook_report(r), f"[{r.get('_seconds')} s]")
         return 0
     if args.cmd == "forecast":
         from .forecast.operational import format_report, run_forecasts

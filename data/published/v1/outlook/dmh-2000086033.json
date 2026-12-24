@@ -1,0 +1,2024 @@
+{
+  "station_id": "dmh-2000086033",
+  "generated_at": "2026-12-24T01:01:26Z",
+  "model_version": "0.1.0",
+  "minimum_end": "2027-03-31",
+  "long_range_from_days": 110,
+  "disclaimer": "Experimental, no oficial, solo de referencia, puede fallar. El modelo se reentrena cada día con los datos nuevos y va mejorando. Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las autoridades.",
+  "limitations": [
+    "No hay habilidad de pronóstico de lluvia a 3 meses: lo que aporta el modelo es el estado actual del río y de la cuenca (nivel, tendencia, caudal modelado) y cómo evolucionaron años parecidos; no sabe cuánto va a llover.",
+    "El historial (1900–2020) es una reconstrucción por regresión lineal sobre ANA Ladário (1900+) (rezago -6 días, r = 0.9373) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre de cambio de época. Los niveles de años distintos no son exactamente comparables.",
+    "Las bandas p10–p90 se calibran con el backtest de 1945–2026; si el régimen cambia (cauce, cero de escala, clima), pueden quedar cortas: la cobertura real figura en la evaluación.",
+    "La regresión extrapola fuera del rango visto en 2021–2026: las crecidas o estiajes extremos históricos pueden estar peor reconstruidos que su σ.",
+    "No es profundidad de agua en ningún barrio ni una alerta oficial."
+  ],
+  "sources": [
+    "Serie reconstruida de Bahía Negra (DMH 2021+ y ANA Ladário (1900+) por regresión)",
+    "Niveles aguas arriba: ANA Brasil (Ladário, Porto Murtinho)",
+    "Caudal modelado GloFAS v4 (Open-Meteo), punto bahia-negra"
+  ],
+  "station_name": "Bahía Negra",
+  "reconstruction": {
+    "proxy_station": "ana-66825000",
+    "proxy_label": "ANA Ladário (1900+)",
+    "lag_days": -6,
+    "pearson_r": 0.9373,
+    "sigma_new_m": 0.291,
+    "sigma_old_m": 0.353,
+    "history_from": "1900-01-07"
+  },
+  "unit": "m",
+  "training": {
+    "days_with_data": 46276,
+    "days_dmh_observed": 896,
+    "period_start": "1900-01-07",
+    "period_end": "2026-12-23",
+    "runs_to_date": 2
+  },
+  "target_end": "2027-07-11",
+  "status": "published",
+  "origin": {
+    "date": "2026-12-23",
+    "level_m": 4.58,
+    "quality": "d"
+  },
+  "horizon_days": 200,
+  "columns": [
+    "date",
+    "horizon_days",
+    "p10",
+    "p50",
+    "p90"
+  ],
+  "rows": [
+    [
+      "2026-12-23",
+      0,
+      4.58,
+      4.58,
+      4.58
+    ],
+    [
+      "2026-12-24",
+      1,
+      4.54,
+      4.59,
+      4.7
+    ],
+    [
+      "2026-12-25",
+      2,
+      4.53,
+      4.59,
+      4.72
+    ],
+    [
+      "2026-12-26",
+      3,
+      4.52,
+      4.59,
+      4.75
+    ],
+    [
+      "2026-12-27",
+      4,
+      4.51,
+      4.6,
+      4.78
+    ],
+    [
+      "2026-12-28",
+      5,
+      4.5,
+      4.6,
+      4.81
+    ],
+    [
+      "2026-12-29",
+      6,
+      4.49,
+      4.6,
+      4.85
+    ],
+    [
+      "2026-12-30",
+      7,
+      4.48,
+      4.61,
+      4.88
+    ],
+    [
+      "2026-12-31",
+      8,
+      4.46,
+      4.61,
+      4.92
+    ],
+    [
+      "2027-01-01",
+      9,
+      4.45,
+      4.62,
+      4.96
+    ],
+    [
+      "2027-01-02",
+      10,
+      4.44,
+      4.62,
+      5.0
+    ],
+    [
+      "2027-01-03",
+      11,
+      4.43,
+      4.63,
+      5.04
+    ],
+    [
+      "2027-01-04",
+      12,
+      4.42,
+      4.64,
+      5.08
+    ],
+    [
+      "2027-01-05",
+      13,
+      4.41,
+      4.64,
+      5.11
+    ],
+    [
+      "2027-01-06",
+      14,
+      4.4,
+      4.65,
+      5.15
+    ],
+    [
+      "2027-01-07",
+      15,
+      4.39,
+      4.66,
+      5.19
+    ],
+    [
+      "2027-01-08",
+      16,
+      4.39,
+      4.66,
+      5.22
+    ],
+    [
+      "2027-01-09",
+      17,
+      4.38,
+      4.67,
+      5.26
+    ],
+    [
+      "2027-01-10",
+      18,
+      4.38,
+      4.68,
+      5.3
+    ],
+    [
+      "2027-01-11",
+      19,
+      4.37,
+      4.69,
+      5.34
+    ],
+    [
+      "2027-01-12",
+      20,
+      4.37,
+      4.69,
+      5.38
+    ],
+    [
+      "2027-01-13",
+      21,
+      4.37,
+      4.7,
+      5.42
+    ],
+    [
+      "2027-01-14",
+      22,
+      4.37,
+      4.71,
+      5.46
+    ],
+    [
+      "2027-01-15",
+      23,
+      4.36,
+      4.72,
+      5.5
+    ],
+    [
+      "2027-01-16",
+      24,
+      4.36,
+      4.73,
+      5.54
+    ],
+    [
+      "2027-01-17",
+      25,
+      4.36,
+      4.74,
+      5.58
+    ],
+    [
+      "2027-01-18",
+      26,
+      4.36,
+      4.75,
+      5.62
+    ],
+    [
+      "2027-01-19",
+      27,
+      4.36,
+      4.76,
+      5.65
+    ],
+    [
+      "2027-01-20",
+      28,
+      4.37,
+      4.77,
+      5.69
+    ],
+    [
+      "2027-01-21",
+      29,
+      4.37,
+      4.78,
+      5.72
+    ],
+    [
+      "2027-01-22",
+      30,
+      4.37,
+      4.79,
+      5.76
+    ],
+    [
+      "2027-01-23",
+      31,
+      4.37,
+      4.8,
+      5.79
+    ],
+    [
+      "2027-01-24",
+      32,
+      4.38,
+      4.81,
+      5.82
+    ],
+    [
+      "2027-01-25",
+      33,
+      4.38,
+      4.82,
+      5.85
+    ],
+    [
+      "2027-01-26",
+      34,
+      4.38,
+      4.83,
+      5.88
+    ],
+    [
+      "2027-01-27",
+      35,
+      4.38,
+      4.84,
+      5.9
+    ],
+    [
+      "2027-01-28",
+      36,
+      4.39,
+      4.85,
+      5.93
+    ],
+    [
+      "2027-01-29",
+      37,
+      4.39,
+      4.86,
+      5.96
+    ],
+    [
+      "2027-01-30",
+      38,
+      4.4,
+      4.87,
+      5.98
+    ],
+    [
+      "2027-01-31",
+      39,
+      4.4,
+      4.89,
+      6.01
+    ],
+    [
+      "2027-02-01",
+      40,
+      4.4,
+      4.9,
+      6.03
+    ],
+    [
+      "2027-02-02",
+      41,
+      4.41,
+      4.91,
+      6.06
+    ],
+    [
+      "2027-02-03",
+      42,
+      4.41,
+      4.92,
+      6.1
+    ],
+    [
+      "2027-02-04",
+      43,
+      4.42,
+      4.93,
+      6.13
+    ],
+    [
+      "2027-02-05",
+      44,
+      4.42,
+      4.94,
+      6.16
+    ],
+    [
+      "2027-02-06",
+      45,
+      4.43,
+      4.96,
+      6.2
+    ],
+    [
+      "2027-02-07",
+      46,
+      4.43,
+      4.97,
+      6.24
+    ],
+    [
+      "2027-02-08",
+      47,
+      4.44,
+      4.98,
+      6.28
+    ],
+    [
+      "2027-02-09",
+      48,
+      4.44,
+      4.99,
+      6.33
+    ],
+    [
+      "2027-02-10",
+      49,
+      4.45,
+      5.0,
+      6.37
+    ],
+    [
+      "2027-02-11",
+      50,
+      4.46,
+      5.02,
+      6.42
+    ],
+    [
+      "2027-02-12",
+      51,
+      4.46,
+      5.03,
+      6.47
+    ],
+    [
+      "2027-02-13",
+      52,
+      4.47,
+      5.04,
+      6.52
+    ],
+    [
+      "2027-02-14",
+      53,
+      4.48,
+      5.06,
+      6.57
+    ],
+    [
+      "2027-02-15",
+      54,
+      4.48,
+      5.07,
+      6.62
+    ],
+    [
+      "2027-02-16",
+      55,
+      4.49,
+      5.08,
+      6.67
+    ],
+    [
+      "2027-02-17",
+      56,
+      4.5,
+      5.1,
+      6.72
+    ],
+    [
+      "2027-02-18",
+      57,
+      4.51,
+      5.11,
+      6.77
+    ],
+    [
+      "2027-02-19",
+      58,
+      4.52,
+      5.12,
+      6.82
+    ],
+    [
+      "2027-02-20",
+      59,
+      4.53,
+      5.14,
+      6.87
+    ],
+    [
+      "2027-02-21",
+      60,
+      4.54,
+      5.15,
+      6.92
+    ],
+    [
+      "2027-02-22",
+      61,
+      4.55,
+      5.16,
+      6.97
+    ],
+    [
+      "2027-02-23",
+      62,
+      4.56,
+      5.18,
+      7.01
+    ],
+    [
+      "2027-02-24",
+      63,
+      4.57,
+      5.19,
+      7.06
+    ],
+    [
+      "2027-02-25",
+      64,
+      4.58,
+      5.21,
+      7.11
+    ],
+    [
+      "2027-02-26",
+      65,
+      4.6,
+      5.22,
+      7.15
+    ],
+    [
+      "2027-02-27",
+      66,
+      4.61,
+      5.23,
+      7.2
+    ],
+    [
+      "2027-02-28",
+      67,
+      4.63,
+      5.25,
+      7.24
+    ],
+    [
+      "2027-03-01",
+      68,
+      4.64,
+      5.26,
+      7.29
+    ],
+    [
+      "2027-03-02",
+      69,
+      4.66,
+      5.28,
+      7.33
+    ],
+    [
+      "2027-03-03",
+      70,
+      4.67,
+      5.29,
+      7.37
+    ],
+    [
+      "2027-03-04",
+      71,
+      4.69,
+      5.31,
+      7.42
+    ],
+    [
+      "2027-03-05",
+      72,
+      4.7,
+      5.32,
+      7.46
+    ],
+    [
+      "2027-03-06",
+      73,
+      4.72,
+      5.34,
+      7.5
+    ],
+    [
+      "2027-03-07",
+      74,
+      4.74,
+      5.35,
+      7.54
+    ],
+    [
+      "2027-03-08",
+      75,
+      4.75,
+      5.37,
+      7.58
+    ],
+    [
+      "2027-03-09",
+      76,
+      4.77,
+      5.38,
+      7.63
+    ],
+    [
+      "2027-03-10",
+      77,
+      4.79,
+      5.4,
+      7.67
+    ],
+    [
+      "2027-03-11",
+      78,
+      4.8,
+      5.41,
+      7.71
+    ],
+    [
+      "2027-03-12",
+      79,
+      4.82,
+      5.43,
+      7.75
+    ],
+    [
+      "2027-03-13",
+      80,
+      4.84,
+      5.44,
+      7.79
+    ],
+    [
+      "2027-03-14",
+      81,
+      4.86,
+      5.46,
+      7.83
+    ],
+    [
+      "2027-03-15",
+      82,
+      4.87,
+      5.47,
+      7.87
+    ],
+    [
+      "2027-03-16",
+      83,
+      4.89,
+      5.49,
+      7.91
+    ],
+    [
+      "2027-03-17",
+      84,
+      4.91,
+      5.5,
+      7.94
+    ],
+    [
+      "2027-03-18",
+      85,
+      4.93,
+      5.52,
+      7.98
+    ],
+    [
+      "2027-03-19",
+      86,
+      4.95,
+      5.53,
+      8.01
+    ],
+    [
+      "2027-03-20",
+      87,
+      4.97,
+      5.55,
+      8.04
+    ],
+    [
+      "2027-03-21",
+      88,
+      4.99,
+      5.57,
+      8.07
+    ],
+    [
+      "2027-03-22",
+      89,
+      5.0,
+      5.58,
+      8.1
+    ],
+    [
+      "2027-03-23",
+      90,
+      5.02,
+      5.6,
+      8.13
+    ],
+    [
+      "2027-03-24",
+      91,
+      5.04,
+      5.61,
+      8.15
+    ],
+    [
+      "2027-03-25",
+      92,
+      5.06,
+      5.62,
+      8.18
+    ],
+    [
+      "2027-03-26",
+      93,
+      5.08,
+      5.64,
+      8.2
+    ],
+    [
+      "2027-03-27",
+      94,
+      5.1,
+      5.65,
+      8.22
+    ],
+    [
+      "2027-03-28",
+      95,
+      5.12,
+      5.67,
+      8.23
+    ],
+    [
+      "2027-03-29",
+      96,
+      5.13,
+      5.68,
+      8.24
+    ],
+    [
+      "2027-03-30",
+      97,
+      5.15,
+      5.7,
+      8.25
+    ],
+    [
+      "2027-03-31",
+      98,
+      5.17,
+      5.71,
+      8.26
+    ],
+    [
+      "2027-04-01",
+      99,
+      5.19,
+      5.73,
+      8.26
+    ],
+    [
+      "2027-04-02",
+      100,
+      5.2,
+      5.74,
+      8.27
+    ],
+    [
+      "2027-04-03",
+      101,
+      5.22,
+      5.75,
+      8.27
+    ],
+    [
+      "2027-04-04",
+      102,
+      5.23,
+      5.77,
+      8.27
+    ],
+    [
+      "2027-04-05",
+      103,
+      5.25,
+      5.78,
+      8.27
+    ],
+    [
+      "2027-04-06",
+      104,
+      5.27,
+      5.8,
+      8.26
+    ],
+    [
+      "2027-04-07",
+      105,
+      5.28,
+      5.81,
+      8.26
+    ],
+    [
+      "2027-04-08",
+      106,
+      5.29,
+      5.83,
+      8.26
+    ],
+    [
+      "2027-04-09",
+      107,
+      5.31,
+      5.84,
+      8.26
+    ],
+    [
+      "2027-04-10",
+      108,
+      5.32,
+      5.86,
+      8.25
+    ],
+    [
+      "2027-04-11",
+      109,
+      5.33,
+      5.87,
+      8.25
+    ],
+    [
+      "2027-04-12",
+      110,
+      5.34,
+      5.89,
+      8.24
+    ],
+    [
+      "2027-04-13",
+      111,
+      5.35,
+      5.9,
+      8.24
+    ],
+    [
+      "2027-04-14",
+      112,
+      5.37,
+      5.92,
+      8.24
+    ],
+    [
+      "2027-04-15",
+      113,
+      5.38,
+      5.93,
+      8.24
+    ],
+    [
+      "2027-04-16",
+      114,
+      5.39,
+      5.95,
+      8.24
+    ],
+    [
+      "2027-04-17",
+      115,
+      5.4,
+      5.97,
+      8.24
+    ],
+    [
+      "2027-04-18",
+      116,
+      5.41,
+      5.98,
+      8.24
+    ],
+    [
+      "2027-04-19",
+      117,
+      5.42,
+      6.0,
+      8.24
+    ],
+    [
+      "2027-04-20",
+      118,
+      5.43,
+      6.02,
+      8.24
+    ],
+    [
+      "2027-04-21",
+      119,
+      5.44,
+      6.04,
+      8.24
+    ],
+    [
+      "2027-04-22",
+      120,
+      5.45,
+      6.05,
+      8.25
+    ],
+    [
+      "2027-04-23",
+      121,
+      5.46,
+      6.07,
+      8.25
+    ],
+    [
+      "2027-04-24",
+      122,
+      5.47,
+      6.09,
+      8.25
+    ],
+    [
+      "2027-04-25",
+      123,
+      5.48,
+      6.1,
+      8.25
+    ],
+    [
+      "2027-04-26",
+      124,
+      5.48,
+      6.12,
+      8.25
+    ],
+    [
+      "2027-04-27",
+      125,
+      5.48,
+      6.12,
+      8.25
+    ],
+    [
+      "2027-04-28",
+      126,
+      5.46,
+      6.13,
+      8.25
+    ],
+    [
+      "2027-04-29",
+      127,
+      5.44,
+      6.12,
+      8.25
+    ],
+    [
+      "2027-04-30",
+      128,
+      5.42,
+      6.12,
+      8.25
+    ],
+    [
+      "2027-05-01",
+      129,
+      5.38,
+      6.1,
+      8.24
+    ],
+    [
+      "2027-05-02",
+      130,
+      5.34,
+      6.09,
+      8.24
+    ],
+    [
+      "2027-05-03",
+      131,
+      5.29,
+      6.06,
+      8.23
+    ],
+    [
+      "2027-05-04",
+      132,
+      5.24,
+      6.04,
+      8.23
+    ],
+    [
+      "2027-05-05",
+      133,
+      5.17,
+      6.0,
+      8.22
+    ],
+    [
+      "2027-05-06",
+      134,
+      5.1,
+      5.97,
+      8.21
+    ],
+    [
+      "2027-05-07",
+      135,
+      5.02,
+      5.92,
+      8.2
+    ],
+    [
+      "2027-05-08",
+      136,
+      4.93,
+      5.88,
+      8.19
+    ],
+    [
+      "2027-05-09",
+      137,
+      4.84,
+      5.82,
+      8.18
+    ],
+    [
+      "2027-05-10",
+      138,
+      4.74,
+      5.77,
+      8.17
+    ],
+    [
+      "2027-05-11",
+      139,
+      4.64,
+      5.71,
+      8.16
+    ],
+    [
+      "2027-05-12",
+      140,
+      4.54,
+      5.65,
+      8.15
+    ],
+    [
+      "2027-05-13",
+      141,
+      4.44,
+      5.6,
+      8.14
+    ],
+    [
+      "2027-05-14",
+      142,
+      4.34,
+      5.54,
+      8.13
+    ],
+    [
+      "2027-05-15",
+      143,
+      4.23,
+      5.48,
+      8.11
+    ],
+    [
+      "2027-05-16",
+      144,
+      4.14,
+      5.43,
+      8.1
+    ],
+    [
+      "2027-05-17",
+      145,
+      4.05,
+      5.38,
+      8.09
+    ],
+    [
+      "2027-05-18",
+      146,
+      3.97,
+      5.34,
+      8.08
+    ],
+    [
+      "2027-05-19",
+      147,
+      3.9,
+      5.31,
+      8.07
+    ],
+    [
+      "2027-05-20",
+      148,
+      3.83,
+      5.27,
+      8.05
+    ],
+    [
+      "2027-05-21",
+      149,
+      3.77,
+      5.25,
+      8.04
+    ],
+    [
+      "2027-05-22",
+      150,
+      3.71,
+      5.23,
+      8.03
+    ],
+    [
+      "2027-05-23",
+      151,
+      3.66,
+      5.21,
+      8.01
+    ],
+    [
+      "2027-05-24",
+      152,
+      3.62,
+      5.2,
+      8.0
+    ],
+    [
+      "2027-05-25",
+      153,
+      3.59,
+      5.2,
+      7.99
+    ],
+    [
+      "2027-05-26",
+      154,
+      3.56,
+      5.2,
+      7.97
+    ],
+    [
+      "2027-05-27",
+      155,
+      3.54,
+      5.2,
+      7.96
+    ],
+    [
+      "2027-05-28",
+      156,
+      3.52,
+      5.21,
+      7.94
+    ],
+    [
+      "2027-05-29",
+      157,
+      3.51,
+      5.23,
+      7.93
+    ],
+    [
+      "2027-05-30",
+      158,
+      3.51,
+      5.25,
+      7.91
+    ],
+    [
+      "2027-05-31",
+      159,
+      3.51,
+      5.27,
+      7.9
+    ],
+    [
+      "2027-06-01",
+      160,
+      3.51,
+      5.29,
+      7.89
+    ],
+    [
+      "2027-06-02",
+      161,
+      3.51,
+      5.31,
+      7.87
+    ],
+    [
+      "2027-06-03",
+      162,
+      3.5,
+      5.33,
+      7.86
+    ],
+    [
+      "2027-06-04",
+      163,
+      3.5,
+      5.35,
+      7.84
+    ],
+    [
+      "2027-06-05",
+      164,
+      3.5,
+      5.37,
+      7.83
+    ],
+    [
+      "2027-06-06",
+      165,
+      3.5,
+      5.39,
+      7.81
+    ],
+    [
+      "2027-06-07",
+      166,
+      3.5,
+      5.41,
+      7.8
+    ],
+    [
+      "2027-06-08",
+      167,
+      3.49,
+      5.44,
+      7.78
+    ],
+    [
+      "2027-06-09",
+      168,
+      3.49,
+      5.46,
+      7.77
+    ],
+    [
+      "2027-06-10",
+      169,
+      3.49,
+      5.48,
+      7.75
+    ],
+    [
+      "2027-06-11",
+      170,
+      3.49,
+      5.49,
+      7.74
+    ],
+    [
+      "2027-06-12",
+      171,
+      3.48,
+      5.51,
+      7.73
+    ],
+    [
+      "2027-06-13",
+      172,
+      3.48,
+      5.53,
+      7.71
+    ],
+    [
+      "2027-06-14",
+      173,
+      3.48,
+      5.54,
+      7.7
+    ],
+    [
+      "2027-06-15",
+      174,
+      3.47,
+      5.56,
+      7.69
+    ],
+    [
+      "2027-06-16",
+      175,
+      3.47,
+      5.57,
+      7.68
+    ],
+    [
+      "2027-06-17",
+      176,
+      3.46,
+      5.58,
+      7.67
+    ],
+    [
+      "2027-06-18",
+      177,
+      3.46,
+      5.59,
+      7.65
+    ],
+    [
+      "2027-06-19",
+      178,
+      3.45,
+      5.6,
+      7.64
+    ],
+    [
+      "2027-06-20",
+      179,
+      3.45,
+      5.61,
+      7.63
+    ],
+    [
+      "2027-06-21",
+      180,
+      3.44,
+      5.61,
+      7.62
+    ],
+    [
+      "2027-06-22",
+      181,
+      3.43,
+      5.62,
+      7.61
+    ],
+    [
+      "2027-06-23",
+      182,
+      3.43,
+      5.62,
+      7.61
+    ],
+    [
+      "2027-06-24",
+      183,
+      3.42,
+      5.63,
+      7.6
+    ],
+    [
+      "2027-06-25",
+      184,
+      3.41,
+      5.63,
+      7.59
+    ],
+    [
+      "2027-06-26",
+      185,
+      3.4,
+      5.63,
+      7.58
+    ],
+    [
+      "2027-06-27",
+      186,
+      3.4,
+      5.64,
+      7.57
+    ],
+    [
+      "2027-06-28",
+      187,
+      3.39,
+      5.64,
+      7.56
+    ],
+    [
+      "2027-06-29",
+      188,
+      3.38,
+      5.64,
+      7.55
+    ],
+    [
+      "2027-06-30",
+      189,
+      3.37,
+      5.65,
+      7.54
+    ],
+    [
+      "2027-07-01",
+      190,
+      3.37,
+      5.65,
+      7.54
+    ],
+    [
+      "2027-07-02",
+      191,
+      3.36,
+      5.65,
+      7.53
+    ],
+    [
+      "2027-07-03",
+      192,
+      3.35,
+      5.65,
+      7.52
+    ],
+    [
+      "2027-07-04",
+      193,
+      3.34,
+      5.66,
+      7.51
+    ],
+    [
+      "2027-07-05",
+      194,
+      3.34,
+      5.66,
+      7.5
+    ],
+    [
+      "2027-07-06",
+      195,
+      3.33,
+      5.66,
+      7.49
+    ],
+    [
+      "2027-07-07",
+      196,
+      3.32,
+      5.67,
+      7.49
+    ],
+    [
+      "2027-07-08",
+      197,
+      3.32,
+      5.67,
+      7.48
+    ],
+    [
+      "2027-07-09",
+      198,
+      3.31,
+      5.67,
+      7.48
+    ],
+    [
+      "2027-07-10",
+      199,
+      3.31,
+      5.67,
+      7.47
+    ],
+    [
+      "2027-07-11",
+      200,
+      3.3,
+      5.67,
+      7.47
+    ]
+  ],
+  "model_by_horizon": [
+    {
+      "horizon_days": 7,
+      "model": "ridge_up"
+    },
+    {
+      "horizon_days": 14,
+      "model": "ridge_up"
+    },
+    {
+      "horizon_days": 21,
+      "model": "ridge_up"
+    },
+    {
+      "horizon_days": 30,
+      "model": "ridge_up"
+    },
+    {
+      "horizon_days": 45,
+      "model": "ridge_up"
+    },
+    {
+      "horizon_days": 60,
+      "model": "ridge_glofas"
+    },
+    {
+      "horizon_days": 75,
+      "model": "ridge_glofas"
+    },
+    {
+      "horizon_days": 90,
+      "model": "ridge_up"
+    },
+    {
+      "horizon_days": 100,
+      "model": "ridge_up"
+    },
+    {
+      "horizon_days": 110,
+      "model": "ridge_up"
+    },
+    {
+      "horizon_days": 130,
+      "model": "ridge_up"
+    },
+    {
+      "horizon_days": 150,
+      "model": "ridge_glofas"
+    },
+    {
+      "horizon_days": 175,
+      "model": "ridge_glofas"
+    },
+    {
+      "horizon_days": 200,
+      "model": "clim"
+    }
+  ],
+  "key_dates": [
+    {
+      "date": "2027-01-31",
+      "horizon_days": 39,
+      "model": "clim_change",
+      "p10": 4.4,
+      "p50": 4.89,
+      "p90": 6.01,
+      "models_raw": [
+        {
+          "model": "analog",
+          "p10": 4.99,
+          "p50": 5.43,
+          "p90": 5.91
+        },
+        {
+          "model": "clim",
+          "p10": 2.33,
+          "p50": 3.12,
+          "p90": 4.34
+        },
+        {
+          "model": "clim_change",
+          "p10": 4.25,
+          "p50": 4.88,
+          "p90": 5.47
+        },
+        {
+          "model": "persist",
+          "p10": 3.61,
+          "p50": 4.58,
+          "p90": 5.5
+        }
+      ]
+    },
+    {
+      "date": "2027-02-28",
+      "horizon_days": 67,
+      "model": "clim_change",
+      "p10": 4.63,
+      "p50": 5.25,
+      "p90": 7.24,
+      "models_raw": [
+        {
+          "model": "analog",
+          "p10": 5.22,
+          "p50": 6.46,
+          "p90": 7.24
+        },
+        {
+          "model": "clim",
+          "p10": 2.6,
+          "p50": 3.48,
+          "p90": 5.04
+        },
+        {
+          "model": "clim_change",
+          "p10": 4.36,
+          "p50": 5.25,
+          "p90": 6.2
+        },
+        {
+          "model": "persist",
+          "p10": 2.99,
+          "p50": 4.58,
+          "p90": 6.09
+        }
+      ]
+    },
+    {
+      "date": "2027-03-31",
+      "horizon_days": 98,
+      "model": "clim_change",
+      "p10": 5.17,
+      "p50": 5.71,
+      "p90": 8.26,
+      "models_raw": [
+        {
+          "model": "analog",
+          "p10": 5.67,
+          "p50": 6.94,
+          "p90": 8.31
+        },
+        {
+          "model": "clim",
+          "p10": 2.87,
+          "p50": 4.03,
+          "p90": 6.23
+        },
+        {
+          "model": "clim_change",
+          "p10": 4.71,
+          "p50": 5.72,
+          "p90": 7.14
+        },
+        {
+          "model": "persist",
+          "p10": 2.45,
+          "p50": 4.58,
+          "p90": 6.63
+        }
+      ]
+    },
+    {
+      "date": "2027-04-30",
+      "horizon_days": 128,
+      "model": "clim_change",
+      "p10": 5.42,
+      "p50": 6.12,
+      "p90": 8.25,
+      "models_raw": [
+        {
+          "model": "analog",
+          "p10": 5.91,
+          "p50": 7.32,
+          "p90": 8.27
+        },
+        {
+          "model": "clim",
+          "p10": 3.09,
+          "p50": 4.63,
+          "p90": 7.0
+        },
+        {
+          "model": "clim_change",
+          "p10": 5.11,
+          "p50": 6.18,
+          "p90": 7.94
+        },
+        {
+          "model": "persist",
+          "p10": 2.04,
+          "p50": 4.58,
+          "p90": 7.06
+        }
+      ]
+    },
+    {
+      "date": "2027-05-31",
+      "horizon_days": 159,
+      "model": "clim",
+      "p10": 3.51,
+      "p50": 5.27,
+      "p90": 7.9,
+      "models_raw": [
+        {
+          "model": "analog",
+          "p10": 5.6,
+          "p50": 7.29,
+          "p90": 7.91
+        },
+        {
+          "model": "clim",
+          "p10": 3.29,
+          "p50": 5.29,
+          "p90": 6.91
+        },
+        {
+          "model": "clim_change",
+          "p10": 5.31,
+          "p50": 6.71,
+          "p90": 8.35
+        },
+        {
+          "model": "persist",
+          "p10": 1.79,
+          "p50": 4.58,
+          "p90": 7.35
+        }
+      ]
+    },
+    {
+      "date": "2027-06-30",
+      "horizon_days": 189,
+      "model": "clim",
+      "p10": 3.37,
+      "p50": 5.65,
+      "p90": 7.54,
+      "models_raw": [
+        {
+          "model": "analog",
+          "p10": 5.12,
+          "p50": 6.95,
+          "p90": 7.56
+        },
+        {
+          "model": "clim",
+          "p10": 3.33,
+          "p50": 5.68,
+          "p90": 6.69
+        },
+        {
+          "model": "clim_change",
+          "p10": 5.35,
+          "p50": 6.94,
+          "p90": 8.52
+        },
+        {
+          "model": "persist",
+          "p10": 1.71,
+          "p50": 4.58,
+          "p90": 7.46
+        }
+      ]
+    }
+  ],
+  "analogs": [
+    {
+      "year": 1979,
+      "origin_date": "1979-01-29",
+      "distance": 2.149,
+      "level_m": 4.88,
+      "change_30d_m": 1.52,
+      "levels_at_horizon_m": {
+        "39": 7.12,
+        "67": 7.56,
+        "98": 7.11
+      }
+    },
+    {
+      "year": 1995,
+      "origin_date": "1995-01-24",
+      "distance": 2.301,
+      "level_m": 4.66,
+      "change_30d_m": 1.35,
+      "levels_at_horizon_m": {
+        "39": 5.56,
+        "67": 7.36,
+        "98": 7.79
+      }
+    },
+    {
+      "year": 1920,
+      "origin_date": "1920-01-28",
+      "distance": 2.743,
+      "level_m": 4.52,
+      "change_30d_m": 1.13,
+      "levels_at_horizon_m": {
+        "39": 5.87,
+        "67": 6.92,
+        "98": 7.55
+      }
+    },
+    {
+      "year": 1977,
+      "origin_date": "1977-01-29",
+      "distance": 2.788,
+      "level_m": 4.8,
+      "change_30d_m": 1.12,
+      "levels_at_horizon_m": {
+        "39": 5.54,
+        "67": 6.59,
+        "98": 6.8
+      }
+    },
+    {
+      "year": 1921,
+      "origin_date": "1921-01-23",
+      "distance": 2.887,
+      "level_m": 5.44,
+      "change_30d_m": 1.13,
+      "levels_at_horizon_m": {
+        "39": 6.18,
+        "67": 7.26,
+        "98": 7.25
+      }
+    },
+    {
+      "year": 1973,
+      "origin_date": "1973-01-01",
+      "distance": 2.988,
+      "level_m": 3.05,
+      "change_30d_m": 1.24,
+      "levels_at_horizon_m": {
+        "39": 2.85,
+        "67": 3.07,
+        "98": 3.22
+      }
+    },
+    {
+      "year": 1972,
+      "origin_date": "1972-12-31",
+      "distance": 3.005,
+      "level_m": 3.03,
+      "change_30d_m": 1.24,
+      "levels_at_horizon_m": {
+        "39": 2.85,
+        "67": 3.07,
+        "98": 3.21
+      }
+    },
+    {
+      "year": 2007,
+      "origin_date": "2007-12-29",
+      "distance": 3.019,
+      "level_m": 3.46,
+      "change_30d_m": 1.03,
+      "levels_at_horizon_m": {
+        "39": 3.98,
+        "67": 4.42,
+        "98": 5.0
+      }
+    }
+  ],
+  "official_projections": [
+    {
+      "date": "2026-12-24",
+      "level_m": 8.75,
+      "label": "Proyección DMH para Nochebuena",
+      "issued_on": "2026-12-17",
+      "source": "DMH, proyección del 2026-12-17 14:25 según La Nación (publicada 2026-12-17)",
+      "source_url": "https://www.lanacion.com.py/pais/2026/12/17/meteorologia-anuncio-que-el-rio-paraguay-llegaria-a-875-metros-en-asuncion-para-navidad/"
+    }
+  ],
+  "glofas_signal": {
+    "reference_date": "2026-12-23",
+    "reference_discharge_m3s": 884.1,
+    "fetched_at": "2026-12-23T21:36:32Z",
+    "points": [
+      {
+        "date": "2027-01-31",
+        "ratio_p10": 1.625,
+        "ratio_p50": 3.333,
+        "ratio_p90": 6.604
+      },
+      {
+        "date": "2027-02-28",
+        "ratio_p10": 1.928,
+        "ratio_p50": 4.962,
+        "ratio_p90": 8.006
+      },
+      {
+        "date": "2027-03-31",
+        "ratio_p10": 1.817,
+        "ratio_p50": 3.846,
+        "ratio_p90": 6.897
+      },
+      {
+        "date": "2027-04-30",
+        "ratio_p10": 1.548,
+        "ratio_p50": 2.335,
+        "ratio_p90": 3.982
+      },
+      {
+        "date": "2027-05-31",
+        "ratio_p10": 1.211,
+        "ratio_p50": 1.723,
+        "ratio_p90": 2.278
+      },
+      {
+        "date": "2027-06-30",
+        "ratio_p10": 1.095,
+        "ratio_p50": 1.497,
+        "ratio_p90": 1.953
+      }
+    ],
+    "note": "Cambio relativo del caudal GloFAS (ensamble de 50 miembros) respecto de hoy. NO entra en las bandas: con el cambio futuro del reanálisis como 'bola de cristal' no mejora el nivel de Asunción (ver `glofas_oracle` en la evaluación) y no hay archivo de pronósticos pasados para validarlo. El caudal de HOY sí es un rasgo del modelo `ridge_glofas`."
+  },
+  "skill": [
+    {
+      "horizon_days": 7,
+      "model": "ridge_up",
+      "best_baseline": "clim_change",
+      "reason": "supera a clim_change en selección (≥ 2 %) y no empeora en confirmación",
+      "historic_mae_m": 0.03,
+      "historic_persistence_mae_m": 0.1,
+      "historic_climatology_mae_m": 0.65,
+      "historic_coverage_cal": 0.8,
+      "recent_mae_m": 0.08,
+      "recent_persistence_mae_m": 0.12,
+      "recent_climatology_mae_m": 0.9,
+      "recent_coverage_cal": 0.45
+    },
+    {
+      "horizon_days": 14,
+      "model": "ridge_up",
+      "best_baseline": "clim_change",
+      "reason": "supera a clim_change en selección (≥ 2 %) y no empeora en confirmación",
+      "historic_mae_m": 0.09,
+      "historic_persistence_mae_m": 0.18,
+      "historic_climatology_mae_m": 0.65,
+      "historic_coverage_cal": 0.8,
+      "recent_mae_m": 0.13,
+      "recent_persistence_mae_m": 0.21,
+      "recent_climatology_mae_m": 0.88,
+      "recent_coverage_cal": 0.48
+    },
+    {
+      "horizon_days": 30,
+      "model": "ridge_up",
+      "best_baseline": "clim_change",
+      "reason": "supera a clim_change en selección (≥ 2 %) y no empeora en confirmación",
+      "historic_mae_m": 0.21,
+      "historic_persistence_mae_m": 0.35,
+      "historic_climatology_mae_m": 0.67,
+      "historic_coverage_cal": 0.8,
+      "recent_mae_m": 0.22,
+      "recent_persistence_mae_m": 0.37,
+      "recent_climatology_mae_m": 0.85,
+      "recent_coverage_cal": 0.57
+    },
+    {
+      "horizon_days": 60,
+      "model": "ridge_glofas",
+      "best_baseline": "clim_change",
+      "reason": "supera a clim_change en selección (≥ 2 %) y no empeora en confirmación",
+      "recent_mae_m": 0.39,
+      "recent_persistence_mae_m": 0.65,
+      "recent_climatology_mae_m": 0.8,
+      "recent_coverage_cal": 0.7
+    },
+    {
+      "horizon_days": 90,
+      "model": "ridge_up",
+      "best_baseline": "clim_change",
+      "reason": "supera a clim_change en selección (≥ 2 %) y no empeora en confirmación",
+      "historic_mae_m": 0.64,
+      "historic_persistence_mae_m": 1.25,
+      "historic_climatology_mae_m": 0.98,
+      "historic_coverage_cal": 0.8,
+      "recent_mae_m": 0.48,
+      "recent_persistence_mae_m": 0.95,
+      "recent_climatology_mae_m": 0.86,
+      "recent_coverage_cal": 0.79
+    },
+    {
+      "horizon_days": 100,
+      "model": "ridge_up",
+      "best_baseline": "clim_change",
+      "reason": "supera a clim_change en selección (≥ 2 %) y no empeora en confirmación",
+      "historic_mae_m": 0.71,
+      "historic_persistence_mae_m": 1.43,
+      "historic_climatology_mae_m": 1.04,
+      "historic_coverage_cal": 0.8,
+      "recent_mae_m": 0.52,
+      "recent_persistence_mae_m": 1.05,
+      "recent_climatology_mae_m": 0.91,
+      "recent_coverage_cal": 0.78
+    },
+    {
+      "horizon_days": 130,
+      "model": "ridge_up",
+      "best_baseline": "clim_change",
+      "reason": "supera a clim_change en selección (≥ 2 %) y no empeora en confirmación",
+      "historic_mae_m": 0.93,
+      "historic_persistence_mae_m": 1.95,
+      "historic_climatology_mae_m": 1.18,
+      "historic_coverage_cal": 0.8,
+      "recent_mae_m": 0.62,
+      "recent_persistence_mae_m": 1.32,
+      "recent_climatology_mae_m": 1.17,
+      "recent_coverage_cal": 0.74
+    },
+    {
+      "horizon_days": 150,
+      "model": "ridge_glofas",
+      "best_baseline": "clim",
+      "reason": "supera a clim en selección (≥ 2 %) y no empeora en confirmación",
+      "recent_mae_m": 0.98,
+      "recent_persistence_mae_m": 1.48,
+      "recent_climatology_mae_m": 1.4,
+      "recent_coverage_cal": 0.65
+    },
+    {
+      "horizon_days": 175,
+      "model": "ridge_glofas",
+      "best_baseline": "clim",
+      "reason": "supera a clim en selección (≥ 2 %) y no empeora en confirmación",
+      "recent_mae_m": 1.23,
+      "recent_persistence_mae_m": 1.6,
+      "recent_climatology_mae_m": 1.63,
+      "recent_coverage_cal": 0.5
+    },
+    {
+      "horizon_days": 200,
+      "model": "clim",
+      "best_baseline": "clim",
+      "reason": "ningún candidato supera a la línea base en la selección",
+      "historic_mae_m": 1.03,
+      "historic_persistence_mae_m": 2.33,
+      "historic_climatology_mae_m": 1.03,
+      "historic_coverage_cal": 0.8,
+      "recent_mae_m": 1.77,
+      "recent_persistence_mae_m": 1.62,
+      "recent_climatology_mae_m": 1.77,
+      "recent_coverage_cal": 0.6
+    }
+  ],
+  "extrapolation": {
+    "flag": true,
+    "reasons": [
+      "la subida de los últimos 30 días de hoy (2.42 m) supera el percentil 99 de esta época del año en 1900–2025 (1.09 m)"
+    ],
+    "note": "Si es verdadero, el estado actual está fuera de lo visto en esta época del año: la banda p10–p90 se ensancha con la de los años análogos y la incertidumbre real es mayor que la del backtest."
+  },
+  "band": "p10–p90 calibrada con margen CQR del backtest (ver evaluación); la línea es la mediana p50.",
+  "history": {
+    "runs": 1,
+    "first_origin_date": "2026-12-23",
+    "verified_points": 0,
+    "mae_7d_m": null,
+    "mae_7d_n": 0,
+    "backtest_mae_7d_m": 0.08
+  }
+}

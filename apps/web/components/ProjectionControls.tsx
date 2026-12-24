@@ -46,6 +46,7 @@ export function useEstimate(state: ScenarioState, data: ScenarioData, today: str
         presetId: state.presetId,
         outlook: data.outlook,
         outlookMode: state.outlookMode,
+        stationOutlooks: data.stationOutlooks,
         observations: data.obs,
         history: data.history,
         presets: data.manifest.presets,

@@ -1,7 +1,7 @@
 import type { Outlook, ScenarioPreset, TrendError } from '../contracts';
 import type { RiverForDate } from '../citizen/simple';
 import { pastLevel, pastSentence, type LevelHistory, type PastSource } from '../history/level';
-import { OUTLOOK_NOTICE, outlookEnd, outlookLevelOn, outlookSentence, usableOutlook, type OutlookMode } from '../outlook/shared';
+import { OUTLOOK_NOTICE, outlookEnd, outlookLevelOn, outlookSentence, stationLevelsOn, usableOutlook, type OutlookMode } from '../outlook/shared';
 import type { LevelEstimate } from './model';
 import { MAX_HORIZON_DAYS, diffDays, trendProjection, type Obs } from './trend';
 
@@ -21,6 +21,8 @@ export interface EstimateInput {
   /** Perspectiva estacional publicada (fuente `perspectiva`). */
   outlook?: Outlook | null;
   outlookMode?: OutlookMode;
+  /** Perspectivas de las otras estaciones (S27), para el perfil del río. */
+  stationOutlooks?: Readonly<Record<string, Outlook | null | undefined>> | null;
   /** Serie histórica (DMH + reconstruida) para fechas anteriores a hoy (fuente `historico`, y tendencia/perspectiva con fecha pasada). */
   history?: LevelHistory | null;
 }
@@ -93,7 +95,8 @@ export function estimateLevel(i: EstimateInput): Estimate {
       if (l.longRange) notes.push('Horizonte largo: la evaluación es más débil y la incertidumbre real, mayor.');
       if (o.extrapolation?.flag) notes.push(o.extrapolation.note);
       const tag = i.outlookMode === 'pesimista' ? 'pesimista razonable (p90)' : 'probable (mediana, banda p10–p90)';
-      return { ok: true, kind: 'outlook', level: l.level, label: `Perspectiva experimental, ${tag}, para el ${i.date}: ${m2(l.level.central)} m. ${outlookSentence(i.date, l)}`, notes };
+      const stations = stationLevelsOn(i.stationOutlooks, i.date, i.today, i.outlookMode ?? 'probable');
+      return { ok: true, kind: 'outlook', level: stations ? { ...l.level, stations } : l.level, label: `Perspectiva experimental, ${tag}, para el ${i.date}: ${m2(l.level.central)} m. ${outlookSentence(i.date, l)}`, notes };
     }
     case 'manual': {
       const v = i.manualLevel;

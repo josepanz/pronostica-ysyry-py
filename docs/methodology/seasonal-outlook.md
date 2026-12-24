@@ -84,7 +84,7 @@ Mediana y banda 10–90 % publicadas (ver `outlook/dmh-2000086218.json`): **31-0
 - Estado actual fuera de lo visto (p99): la incertidumbre real excede la del backtest.
 - Diferencias de datum entre estaciones (Ladário y Porto Murtinho usan su cero ANA; solo entran como rasgos).
 - La banda no es una probabilidad garantizada; cobertura reportada arriba.
-- Solo Asunción (estación DMH con serie larga vía Pilcomayo). Para otras estaciones DMH no hay proxy equivalente: no se publican perspectivas (pendiente: relación con Asunción).
+- (S27) Las otras estaciones del río Paraguay tienen su perspectiva con reconstrucción por regresión (ver la sección S27 al final); sus historias son menos firmes que la de Asunción.
 
 ## S20 — lluvia de la cuenca alta como rasgo candidato (evaluado, NO integrado)
 
@@ -120,3 +120,73 @@ en selección y lo empeora a 100 (+1,2 %); con `ridge_loc` empeora en selección
 Con ~200 orígenes de 8 temporadas muy autocorrelacionados (en la práctica, 8 años), las diferencias de 2–5 % no son distinguibles del azar; y la regla del proyecto exige que un candidato supere ≥ 2 % en selección
 y no empeore en confirmación frente a la mejor alternativa. El código (`outlook/rainfeat.py`, modelos `ridge_*_rain` en `models.py`) queda como análisis reproducible: **no entra en `MODELS` ni en `forecast outlook`**.
 Se reevaluará cuando haya más temporadas. No se agrega pronóstico de lluvia estacional: no hay uno gratuito, documentado y evaluable con histórico comparable.
+
+## S27 — perspectiva de las otras estaciones del río Paraguay
+
+Además de Asunción se publica la perspectiva de **Bahía Negra, Fuerte Olimpo, Vallemí, Concepción, Rosario, Villeta, Alberdi y Pilar**
+(`outlook/{estación}.json` + `.evaluation.json` + `.history.json` + `.reconstructed.json`, mismos contratos; se extendió `outlook` con
+`station_name` y `reconstruction`, y `reconstructed-series.method` con `kind`, `intercept_m`, `candidates`, `extension`). Isla Margarita no tiene
+punto GloFAS configurado: no se publica. Código: `outlook/stations.py` (configuración, elección del proxy,
+reconstrucción) y `outlook/run.py` (`run_station`, `run_all`). `forecast outlook` corre las 9 estaciones (Asunción primero, porque otras la usan
+como proxy candidato); si una falla o se retiene, las demás siguen (falla suave por estación). `forecast outlook --station <id>` corre una sola.
+Tiempo real medido en una PC de escritorio: **≈ 70–105 s por estación, 10,5–16 min las 9** (la mayor parte es el backtest rolling-origin).
+
+### Cómo se reconstruye la historia de cada estación
+
+Solo Asunción tiene extremos anuales (ANNP 1980–2019) y prensa para fijar el offset de Puerto Pilcomayo; las demás tienen **solo las lecturas DMH de 2021 en adelante**
+(Bahía Negra 896 días, Pilar 1113, Alberdi 1473, Fuerte Olimpo 1811, resto ≈ 1840). Entonces:
+
+1. **Candidatos** (series largas publicadas): INA Puerto Pilcomayo (1910+), INA Formosa (2006+), ANA Ladário (1900+), ANA Porto Murtinho (1939+) y la reconstrucción de Asunción (1910+).
+2. Para cada candidato y cada rezago de −30 a +60 días se ajusta `DMH(t) ≈ a + b·proxy(t + rezago)` en el solapamiento (mínimo 300 días). Un rezago positivo usa el
+   futuro del proxy: es legítimo **solo porque reconstruye el pasado**; el modelo de pronóstico nunca ve ese dato.
+3. **Se elige por el error fuera de muestra** (validación cruzada dejando un año afuera, no por r en la muestra). Entre los candidatos a ≤ 10 % del mejor σ se prefiere el de historia más larga.
+   Se exige r ≥ 0,90; si no, la perspectiva se retiene con el motivo.
+4. **Extensión hacia atrás:** si el proxy elegido empieza tarde (Formosa 2006 para Alberdi y Pilar), el tramo anterior se completa con el mejor candidato de historia más larga con r ≥ 0,85
+   (Pilcomayo), con **su propio σ, mayor**. Es peor: el backtest anterior a 2006 de esas dos estaciones mide contra un objetivo más ruidoso.
+5. **Incertidumbre** `σ`: la validación cruzada del proxy (`sigma_new`) desde 2021 y, antes de 2021, `√(σ² + 0,20²)`: el 0,20 m es el cambio de época (cero de escala o cauce) que se midió en
+   Asunción (≈ 0,18 m) y que aquí **no se puede verificar** (sin extremos anuales independientes). Son supuestos, no mediciones.
+6. La serie observada (`d`) siempre tiene prioridad; `DMH` nunca se modifica.
+
+| Estación | Proxy elegido | Rezago (d) | r | σ 2021+ / antes (m) | Historia desde | Extensión previa | Días con dato |
+|---|---|---|---|---|---|---|---|
+| Asunción (ref.) | INA Puerto Pilcomayo | −1 | 0,998 | 0,11 / 0,11 | 1910 | — | 40 192 |
+| Bahía Negra | ANA Ladário | −6 | 0,937 | 0,29 / 0,35 | 1900 | — | 46 276 |
+| Fuerte Olimpo | ANA Porto Murtinho | −5 | 0,975 | 0,31 / 0,37 | 1900 | Ladário (r 0,91, σ 0,52) antes de 1939 | 46 283 |
+| Vallemí | ANA Porto Murtinho | 0 | 0,977 | 0,30 / 0,36 | 1939 | — | 31 651 |
+| Concepción | ANA Porto Murtinho | 0 | 0,946 | 0,38 / 0,43 | 1909 | Asunción (r 0,93, σ 0,53) antes de 1939 | 41 208 |
+| Rosario | Reconstrucción de Asunción | +2 | 0,980 | 0,29 / 0,36 | 1909 | — | 40 194 |
+| Villeta | Reconstrucción de Asunción | 0 | 0,997 | 0,13 / 0,24 | 1910 | — | 40 192 |
+| Alberdi | INA Formosa | 0 | 0,992 | 0,31 / 0,37 | 1910 | Pilcomayo (r 0,93, σ 0,71) antes de 2006 | 40 188 |
+| Pilar | INA Formosa | +1 | 0,985 | 0,30 / 0,36 | 1910 | Pilcomayo (r 0,88, σ 0,82) antes de 2006 | 40 175 |
+
+Rezago negativo = el proxy va por delante (aguas arriba): `Bahía Negra(t) ≈ Ladário(t − 6)`. Para Fuerte Olimpo el mejor candidato es Porto Murtinho (aguas abajo) con −5 días:
+el río es tan plano y de onda tan lenta que el ajuste de niveles diarios lo prefiere; es un resultado de los datos (σ fuera de muestra 0,31 m contra 0,52 m de Ladário), no una relación causal.
+La serie larga de **Villeta es la de Asunción reescalada (pendiente 1,009)**: su habilidad no es independiente de la de Asunción. Rosario también depende de la reconstrucción de Asunción.
+
+### Resultados por estación (backtest rolling-origin, mismos protocolo, selección y calibración CQR que Asunción)
+
+MAE de la mediana en 2018–2026, orígenes nov–ene, en metros: **modelo elegido / si el río se quedara igual (persistencia) / clima típico**; y cobertura de la banda 10–90 % con margen CQR (objetivo 80 %).
+
+| Estación | 7 días | 30 días | 90 días |
+|---|---|---|---|
+| Asunción | ridge_glofas: 0,32 / 0,35 / 1,78 · 77 % | ridge_loc: 0,81 / 0,91 / 1,62 · 86 % | ridge_loc: 1,36 / 1,57 / 1,78 · 73 % |
+| Bahía Negra | ridge_up: 0,08 / 0,12 / 0,90 · **45 %** | ridge_up: 0,22 / 0,37 / 0,85 · **57 %** | ridge_up: 0,48 / 0,95 / 0,86 · 79 % |
+| Fuerte Olimpo | ridge_up: 0,10 / 0,14 / 1,25 · 73 % | ridge_up: 0,32 / 0,41 / 1,12 · 91 % | ridge_loc: 0,80 / 1,10 / 1,24 · 84 % |
+| Vallemí | ridge_up: 0,14 / 0,15 / 1,17 · 89 % | ridge_loc: 0,41 / 0,40 / 1,08 · 89 % | ridge_loc: 0,85 / 1,07 / 1,24 · 76 % |
+| Concepción | analog: 0,20 / 0,20 / 1,23 · 76 % | analog: 0,45 / 0,48 / 1,16 · 74 % | ridge_loc: 0,99 / 1,10 / 1,41 · 81 % |
+| Rosario | ridge_glofas: 0,31 / 0,33 / 1,63 · 75 % | ridge_loc: 0,69 / 0,78 / 1,44 · 88 % | ridge_loc: 1,19 / 1,34 / 1,59 · 76 % |
+| Villeta | ridge_glofas: 0,32 / 0,35 / 1,78 · 77 % | ridge_loc: 0,82 / 0,93 / 1,63 · 85 % | ridge_loc: 1,39 / 1,61 / 1,79 · 73 % |
+| Alberdi | ridge_up: 0,32 / 0,41 / 2,01 · 79 % | ridge_up: 1,06 / 1,28 / 1,84 · 78 % | ridge_loc: 1,53 / 2,12 / 1,72 · 70 % |
+| Pilar | ridge_up: 0,31 / 0,40 / 1,83 · 75 % | clim_change: 1,19 / 1,18 / 1,64 · 70 % | ridge_loc: 1,35 / 1,96 / 1,47 · 76 % |
+
+Lectura honesta:
+
+- **Aguas arriba (Bahía Negra, Fuerte Olimpo)** es donde mejor funciona: los niveles de Ladário y Porto Murtinho llegan días antes y bajan el error a 30 y 90 días a menos de la mitad de la persistencia (Bahía Negra 90 d: 0,48 contra 0,95 m). **Pero la banda de Bahía Negra
+  a 7 y 30 días cubre solo 45 % y 57 %** (margen calibrado con errores muy chicos que luego no se sostienen en 2018–2026): no confiar en esa banda corta; está en `evaluation.json`.
+- **Vallemí y Concepción a 7–30 días: sin ganancia sobre persistir** (el modelo elegido empata con la persistencia; la regla de selección eligió un candidato por ≥ 2 % de pérdida pinball, no por MAE). A 90 días sí mejoran sobre persistencia y clima.
+- **Pilar a 30 días:** gana la línea base (cambio climatológico), nada la superó: así se publica.
+- **A 90 días todas las estaciones** le ganan a la persistencia y, salvo Bahía Negra/Fuerte Olimpo (mucho), por poco al clima típico; la cobertura de la banda a ese plazo queda entre 70 % y 84 %.
+- En todas hoy el estado actual está fuera de lo visto para la época (p99): se ensancha la banda con los años análogos (`extrapolation.flag`).
+- Ninguna estación se retuvo por reconstrucción pobre (todas r ≥ 0,93). Si mañana alguna lo hiciera, se publica `status: withheld` con el motivo.
+- Tamaño publicado: ≈ 4 MB en `outlook/`. La reconstrucción de Asunción se publica entera (es proxy candidato de otras); las de las demás estaciones solo **desde 2020-01-01** (≈ 90 KB cada una; `method.published_from`): `period` y `coverage` describen la serie completa usada en el backtest, que se reproduce con los proxies publicados y `method`.
+- Todas las verificaciones en vivo (`history.verification`) empiezan desde cero para estas 8 estaciones: se archivan desde la primera corrida (2026-12-23).
