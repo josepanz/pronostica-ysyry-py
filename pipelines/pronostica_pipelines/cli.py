@@ -1,6 +1,6 @@
 """CLI de pronostica_pipelines.
 
-ingest {dmh,emas,dem,anuarios,hydro-osm,hydro-siaguapy,chirps,sentinel1,glofas,ana,ina,press,affected,return-periods,catalog,all} | db sync | evaluate {baselines,operational}
+ingest {dmh,emas,dem,anuarios,hydro-osm,hydro-siaguapy,chirps,sentinel1,glofas,ana,ina,press,news,affected,return-periods,catalog,all} | db sync | evaluate {baselines,operational}
 | forecast {run,outlook} | scenarios build | flood build | analyze chirps-sensitivity
 """
 
@@ -45,6 +45,7 @@ def main(argv: list[str] | None = None) -> int:
             "ana",
             "ina",
             "press",
+            "news",
             "emas",
             "affected",
             "return-periods",
@@ -279,6 +280,12 @@ def main(argv: list[str] | None = None) -> int:
                 f"{run['dataset']}: {run['status']} leídos={run['records_read']} escritos={run['records_written']}"
                 + (f" error={run['error_message']}" if run["error_message"] else "")
             )
+    if t == "news":  # recolector de titulares: workflow propio, no forma parte de `all`
+        from .news import build_news
+
+        r = build_news(paths)
+        print(f"news: {r['items']} titulares; {r['ok']} fuentes leídas, {r['failed']} con error; cambió={r['changed']}")
+        return 0 if r["ok"] else 1
     if t == "press":  # curado a mano: no forma parte de `all`
         from .press import build_press
 

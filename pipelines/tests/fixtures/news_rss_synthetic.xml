@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel><title>Medio ficticio</title>
+<item>
+  <title>Río Paraguay alcanza 8,82 metros en Asunción</title>
+  <link>http://www.medio.example/nacionales/rio-882?utm_source=rss&amp;utm_medium=rss#arriba</link>
+  <pubDate>Wed, 23 Dec 2026 13:11:43 +0000</pubDate>
+  <description><![CDATA[<p>Resumen <b>breve</b> del feed sobre la crecida. Resumen breve del feed sobre la crecida. Resumen breve del feed sobre la crecida. Resumen breve del feed sobre la crecida. Resumen breve del feed sobre la crecida. Resumen breve del feed. [&#8230;]</p>]]></description>
+  <content:encoded><![CDATA[<p>TEXTO COMPLETO DEL ARTÍCULO QUE NUNCA DEBE PUBLICARSE</p>]]></content:encoded>
+</item>
+<item>
+  <title>Resultados del fútbol de la fecha</title>
+  <link>https://www.medio.example/deportes/futbol</link>
+  <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+  <description></description>
+</item>
+<item>
+  <title>Sin fecha: inundación en Pilar</title>
+  <link>https://www.medio.example/sin-fecha</link>
+</item>
+</channel></rss>

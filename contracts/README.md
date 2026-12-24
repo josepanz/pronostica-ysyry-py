@@ -37,6 +37,7 @@ Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/
 | `upstream/{id}.json` | `upstream-series.schema.json` |
 | `upstream/index.json` | `upstream-index.schema.json` |
 | `press/{station_id}.json` | `press-levels.schema.json` |
+| `news/latest.json` | `news.schema.json` |
 | `emas/stations.json` | `emas-stations.schema.json` |
 | `emas/latest.json` | `emas-latest.schema.json` |
 | `emas/daily/{año}.json` | `emas-daily.schema.json` |

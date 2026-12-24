@@ -14,6 +14,7 @@ import { EmergencyBlock } from '@/components/EmergencyBlock';
 import { Disclosure } from '@/components/Disclosure';
 import { ReturnPeriodSection, RiverStatus } from '@/components/ReturnPeriodSection';
 import { buildCityRows } from '@/lib/cities';
+import { NewsSection } from '@/components/NewsSection';
 
 const DAY_MS = 86_400_000;
 const SPARK_DAYS = 30;
@@ -46,12 +47,13 @@ function Trend({ delta }: { delta: number }) {
 }
 
 export default async function Home() {
-  const [stations, sources, event, returnPeriods, affected] = await Promise.all([
+  const [stations, sources, event, returnPeriods, affected, news] = await Promise.all([
     serverData.stations(),
     serverData.sources(),
     serverData.event('1983'),
     serverData.returnPeriods(HIGHLIGHT_STATION_ID),
     serverData.affected(),
+    serverData.news(),
   ]);
   const featured = stations.status === 'ok' ? stations.data.stations.find((s) => s.id === HIGHLIGHT_STATION_ID) : undefined;
   const series = featured ? await serverData.series(featured.id) : null;
@@ -144,6 +146,8 @@ export default async function Home() {
       <CitiesPanel rows={cityRows} highlightId={HIGHLIGHT_STATION_ID} />
 
       <EmergencyBlock />
+
+      <NewsSection news={news} />
 
       <h2>Qué podés hacer</h2>
       <div className="grid">

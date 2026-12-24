@@ -1,0 +1,611 @@
+{
+  "updated_at": "2026-12-24T01:09:08Z",
+  "retention_days": 90,
+  "max_items": 200,
+  "sources": [
+    {
+      "id": "abc-nacionales",
+      "outlet": "ABC Color",
+      "feed_url": "https://www.abc.com.py/arc/outboundfeeds/rss/nacionales/?outputType=xml",
+      "ok": true
+    },
+    {
+      "id": "abc-del-dia",
+      "outlet": "ABC Color",
+      "feed_url": "https://www.abc.com.py/arc/outboundfeeds/rss/noticias-del-dia/?outputType=xml",
+      "ok": true
+    },
+    {
+      "id": "ultimahora",
+      "outlet": "Última Hora",
+      "feed_url": "https://www.ultimahora.com/news-sitemap-content.xml",
+      "ok": true
+    },
+    {
+      "id": "lanacion",
+      "outlet": "La Nación",
+      "feed_url": "https://www.lanacion.com.py/arc/outboundfeeds/rss/?outputType=xml",
+      "ok": true
+    },
+    {
+      "id": "elnacional",
+      "outlet": "El Nacional",
+      "feed_url": "https://elnacional.com.py/feed/",
+      "ok": true
+    },
+    {
+      "id": "megacadena",
+      "outlet": "Megacadena",
+      "feed_url": "https://megacadena.com.py/feed/",
+      "ok": true
+    },
+    {
+      "id": "adndigital",
+      "outlet": "ADN Digital",
+      "feed_url": "https://www.adndigital.com.py/feed/",
+      "ok": true
+    }
+  ],
+  "items": [
+    {
+      "title": "AUDIO: ¿Cuántos niños están siendo afectados por las inundaciones?",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T00:57:00Z",
+      "url": "https://www.abc.com.py/730am/ancho-perfil/2026/12/23/audio-cuantos-ninos-estan-siendo-afectados-por-las-inundaciones/",
+      "summary": null
+    },
+    {
+      "title": "Las inundaciones obligan a suspender plazos judiciales en tres distritos del Chaco",
+      "outlet": "La Nación",
+      "published_at": "2026-12-24T00:15:00Z",
+      "url": "https://www.lanacion.com.py/judiciales/2026/12/23/las-inundaciones-obligan-a-suspender-plazos-judiciales-en-tres-distritos-del-chaco/",
+      "summary": "La Corte Suprema de Justicia dispuso la suspensión de los plazos procesales en los Juzgados de Paz de Nueva Asunción, Nanawa y Puerto Pinasco, pertenecientes a la Circunscripción Judicial de…"
+    },
+    {
+      "title": "Av. Stella Maris, intransitable por la crecida",
+      "outlet": "La Nación",
+      "published_at": "2026-12-24T00:05:52Z",
+      "url": "https://www.lanacion.com.py/ojo/2026/12/23/av-stella-maris-intransitable-por-la-crecida/",
+      "summary": "Imágenes aéreas captadas con drones muestran cómo la crecida del río Paraguay cubrió totalmente la avenida Stella Maris, en la zona portuaria de Asunción, y dejó intransitables sus accesos."
+    },
+    {
+      "title": "Crecida complica la circulación en Asunción",
+      "outlet": "La Nación",
+      "published_at": "2026-12-24T00:05:49Z",
+      "url": "https://www.lanacion.com.py/ojo/2026/12/23/crecida-complica-la-circulacion-en-asuncion/",
+      "summary": "El avance del río Paraguay anegó sectores de la Costanera Norte de Asunción y obligó a cerrar accesos vehiculares, mientras la crecida, que llegó a 8,82 metros, agrava las complicaciones del…"
+    },
+    {
+      "title": "Concepción, bajo una crecida histórica",
+      "outlet": "La Nación",
+      "published_at": "2026-12-24T00:05:42Z",
+      "url": "https://www.lanacion.com.py/ojo/2026/12/23/concepcion-bajo-una-crecida-historica/",
+      "summary": "El río Paraguay alcanzó los 9,65 metros en Concepción, superó su récord histórico y anegó calles y viviendas. El COE pidió evacuar tres sectores ante el avance de las aguas y la saturación de…"
+    },
+    {
+      "title": "El desborde del Pilcomayo llega a la frontera",
+      "outlet": "La Nación",
+      "published_at": "2026-12-24T00:05:30Z",
+      "url": "https://www.lanacion.com.py/ojo/2026/12/23/el-desborde-del-pilcomayo-llega-a-la-frontera/",
+      "summary": "La crecida del río Pilcomayo inundó las instalaciones fronterizas de Puerto Falcón y obligó a cerrar el paso hacia Argentina, mientras las autoridades dispusieron desvíos del tránsito internacional."
+    },
+    {
+      "title": "Essap anuncia que crecida del río podría afectar la captación de agua en cinco ciudades",
+      "outlet": "La Nación",
+      "published_at": "2026-12-23T23:55:20Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/23/essap-anuncia-que-crecida-del-rio-podria-afecta-la-captacion-de-agua-en-cinco-ciudades/",
+      "summary": "La acumulación de residuos arrastrados por la crecida del río Paraguay obligó a la Empresa de Servicios Sanitarios del Paraguay (Essap) a realizar trabajos de limpieza en las bombas de captación de…"
+    },
+    {
+      "title": "Más de 4,3 millones de animales están en riesgo por las inundaciones en Paraguay",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T23:35:16Z",
+      "url": "https://www.abc.com.py/internacionales/2026/12/23/mas-de-43-millones-de-animales-estan-en-riesgo-por-las-inundaciones-en-paraguay/",
+      "summary": null
+    },
+    {
+      "title": "Inundaciones a causa de El Niño ponen en vilo al sector turístico durante la temporada de verano",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T23:21:10Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/23/inundaciones-a-causa-de-el-nino-ponen-en-vilo-al-sector-turistico-durante-la-temporada-de-verano/",
+      "summary": null
+    },
+    {
+      "title": "El río Paraguay llegó a 8,89 metros en el puerto de Asunción tras el último monitoreo",
+      "outlet": "La Nación",
+      "published_at": "2026-12-23T23:00:00Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/23/el-rio-paraguay-llego-a-889-metros-en-el-puerto-de-asuncion-tras-el-ultimo-monitoreo/",
+      "summary": "De esta forma las aguas superan las proyecciones dadas por la Dirección de Meteorología de que para Navidad el nivel llegaría a los 8,75 metros."
+    },
+    {
+      "title": "Inundaciones: Comunidad internacional anuncia más ayuda a Paraguay",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T22:35:14Z",
+      "url": "https://www.abc.com.py/politica/2026/12/23/inundaciones-comunidad-internacional-anuncia-mas-ayuda-a-paraguay/",
+      "summary": null
+    },
+    {
+      "title": "Estiman que entre 65.000 y 70.000 niños están afectados por las inundaciones",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T22:29:23Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/23/estiman-que-entre-65000-y-70000-ninos-estan-afectados-por-las-inundaciones/",
+      "summary": null
+    },
+    {
+      "title": "Cuatro bandas de metal darán show solidario para familias afectadas por la crecida del río",
+      "outlet": "La Nación",
+      "published_at": "2026-12-23T22:12:34Z",
+      "url": "https://www.lanacion.com.py/espectaculo/2026/12/23/cuatro-bandas-de-metal-daran-show-solidario-para-familias-afectadas-por-la-crecida-del-rio/",
+      "summary": "Hard Faces, The Axe, Abbadon (foto) y Sadistic Art actuarán en Asunción para recaudar donaciones destinadas a damnificados por las inundaciones. Foto: Gentileza"
+    },
+    {
+      "title": "Defensoría pide ampliar la protección laboral para familias afectadas por las inundaciones",
+      "outlet": "La Nación",
+      "published_at": "2026-12-23T22:12:26Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/23/defensoria-pide-ampliar-la-proteccion-laboral-para-familias-afectadas-por-las-inundaciones/",
+      "summary": "Walter Olmedo propone flexibilizar horarios, justificar ausencias y evitar despidos y descuentos durante la emergencia nacional. Foto: Archivo"
+    },
+    {
+      "title": "Unión Europea enviará 26 toneladas de insumos para asistir a damnificados por las inundaciones",
+      "outlet": "ADN Digital",
+      "published_at": "2026-12-23T21:55:07Z",
+      "url": "https://www.adndigital.com.py/union-europea-enviara-26-toneladas-de-insumos-para-asistir-a-damnificados-por-las-inundaciones/",
+      "summary": "Paraguay recibirá este sábado un cargamento de 26 toneladas de suministros logísticos enviados por la Unión Europea, destinados a fortalecer la atención de las familias perjudicadas por las…"
+    },
+    {
+      "title": "Inundaciones obligan a suspender la Fiesta Hawaiana de Pilar",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T21:54:52Z",
+      "url": "https://www.abc.com.py/clima/2026/12/23/inundaciones-obligan-a-suspender-la-fiesta-hawaiana-de-pilar/",
+      "summary": null
+    },
+    {
+      "title": "Asunción refuerza diques en Cateura para proteger pileta de lixiviados ante crecida del río Paraguay",
+      "outlet": "La Nación",
+      "published_at": "2026-12-23T21:09:19Z",
+      "url": "https://www.lanacion.com.py/judiciales/2026/12/23/asuncion-refuerza-diques-en-cateura-para-proteger-pileta-de-lixiviados-ante-crecida-del-rio-paraguay/",
+      "summary": "La intendenta de Asunción, Soledad Núñez, verificó este miércoles los trabajos que se ejecutan en el marco del plan de contingencia para proteger la pileta de lixiviados de Cateura ante el avance de…"
+    },
+    {
+      "title": "Río Paraguay ya inundó el Club de Caza y Pesca y llega a la avenida Perón",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T20:59:26Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/23/rio-paraguay-ya-inundo-el-club-de-caza-y-pesca-y-llega-a-la-avenida-peron/",
+      "summary": null
+    },
+    {
+      "title": "El río Paraguay alcanza los 9,65 metros y deja a más familias damnificadas en Concepción",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-23T20:50:44Z",
+      "url": "https://www.ultimahora.com/el-rio-paraguay-alcanza-los-9-65-metros-y-deja-a-mas-familias-damnificadas-en-concepcion",
+      "summary": null
+    },
+    {
+      "title": "Concepción: inician evacuación del IPS y damnificados se quejan de la falta de agua potable en el albergue",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T19:44:07Z",
+      "url": "https://www.abc.com.py/clima/2026/12/23/concepcion-inician-evacuacion-del-ips-y-damnificados-se-quejan-de-la-falta-de-agua-potable-en-el-albergue/",
+      "summary": null
+    },
+    {
+      "title": "UE enviará 26 toneladas de materiales logísticos a Paraguay ante las inundaciones",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-23T19:43:31Z",
+      "url": "https://www.ultimahora.com/ue-enviara-26-toneladas-de-materiales-logisticos-a-paraguay-ante-las-inundaciones",
+      "summary": null
+    },
+    {
+      "title": "Crecida y escuelas en peligro de derrumbe: MEC presentará plan de contingencia en 10 días",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T19:37:28Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/23/crecida-y-escuelas-en-peligro-de-derrumbe-mec-presentara-plan-de-contingencia-en-10-dias/",
+      "summary": null
+    },
+    {
+      "title": "Inundación paraliza frigorífico en Concepción y afecta a casi 1.000 empleados",
+      "outlet": "La Nación",
+      "published_at": "2026-12-23T19:17:28Z",
+      "url": "https://www.lanacion.com.py/negocios/2026/12/23/inundacion-paraliza-frigorifico-en-concepcion-y-afecta-a-casi-1000-empleados/",
+      "summary": "La crecida del río Paraguay inundó parte de las instalaciones del frigorífico Concepción, dejando máquinas bajo agua y obligando a suspender por 30 días a cerca de 1.000 trabajadores."
+    },
+    {
+      "title": "ANNP amplía mediciones ante pronóstico de crecida del río Paraguay",
+      "outlet": "ADN Digital",
+      "published_at": "2026-12-23T19:06:04Z",
+      "url": "https://www.adndigital.com.py/annp-amplia-mediciones-ante-pronostico-de-crecida-del-rio-paraguay/",
+      "summary": "La Administración Nacional de Navegación y Puertos (ANNP) puso en marcha un operativo para ampliar la infraestructura de medición del río Paraguay, ante las proyecciones de una crecida que podría…"
+    },
+    {
+      "title": "Movamos Paraguay: lanzan plataforma digital para coordinar la ayuda a damnificados",
+      "outlet": "La Nación",
+      "published_at": "2026-12-23T18:40:25Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/23/movamos-paraguay-lanzan-plataforma-digital-para-coordinar-la-ayuda-a-damnificados/",
+      "summary": "La iniciativa busca conectar a las familias afectadas por las inundaciones con ciudadanos, empresas e instituciones dispuestos a colaborar, mediante información sobre necesidades prioritarias y…"
+    },
+    {
+      "title": "¿Qué hacer en una inundación? Albergues, rutas cortadas y teléfonos de emergencia",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T18:29:17Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/15/que-hacer-en-una-inundacion-albergues-rutas-cortadas-y-telefonos-de-emergencia/",
+      "summary": null
+    },
+    {
+      "title": "De los incendios a la inundación: humedales del lago Ypacaraí quedaron bajo agua",
+      "outlet": "La Nación",
+      "published_at": "2026-12-23T18:17:52Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/23/de-los-incendios-a-la-inundacion-humedales-del-lago-ypacarai-quedaron-bajo-agua/",
+      "summary": "Esta zona era caracterizada por extensos pastizales y esteros que siempre son castigados por el fuego y la sequía."
+    },
+    {
+      "title": "Crecida frena obras y pone en jaque la provisión de arena y cemento",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-23T17:34:21Z",
+      "url": "https://www.ultimahora.com/crecida-frena-obras-y-pone-en-jaque-la-provision-de-arena-y-cemento",
+      "summary": null
+    },
+    {
+      "title": "Militares retirados colorados donan ayuda a damnificados en refugios de la ANR",
+      "outlet": "La Nación",
+      "published_at": "2026-12-23T17:32:49Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/23/militares-retirados-colorados-donan-ayuda-a-damnificados-en-refugios-de-la-anr/",
+      "summary": "Entre los productos recibidos se encuentran 210 unidades de pan dulce, 10 fardos de pañales para adultos (cuatro paquetes de 20 unidades), 1.680 rollos de papel higiénico, 220 packs de agua mineral…"
+    },
+    {
+      "title": "Unas 200 familias de Caaguycupe necesitan víveres y refugio tras las inundaciones",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-23T17:30:00Z",
+      "url": "https://elnacional.com.py/nacionales/unas-200-familias-caaguycupe-necesitan-viveres-refugio-tras-inundaciones-n117194",
+      "summary": "Alrededor de 50 viviendas quedaron bajo agua en la comunidad de Caaguycupe, distrito de Primero de Marzo, departamento de Cordillera. Los pobladores solicitan asistencia urgente con alimentos…"
+    },
+    {
+      "title": "Asunción: Río está a unos 3 metros de Avda. Colón y en apuros, comerciantes levantan muros",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-23T16:38:48Z",
+      "url": "https://www.ultimahora.com/asuncion-rio-esta-a-unos-3-metros-de-avda-colon-y-en-apuros-comerciantes-levantan-muros",
+      "summary": null
+    },
+    {
+      "title": "Congreso evacúa y cierra su estacionamiento subterráneo por avance del río",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-23T16:20:00Z",
+      "url": "https://elnacional.com.py/politica/congreso-evacua-cierra-su-estacionamiento-subterraneo-avance-rio-n117215",
+      "summary": "La medida preventiva se adoptó ante el aumento del nivel del río Paraguay. Los vehículos fueron trasladados a una zona más alta y la institución mantiene activos sus protocolos de contingencia."
+    },
+    {
+      "title": "Gobierno garantiza agua y luz en zonas afectadas por la crecida del río Paraguay",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T16:08:56Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/23/gobierno-garantiza-agua-y-luz-en-zonas-afectadas-por-la-crecida-del-rio-paraguay/",
+      "summary": null
+    },
+    {
+      "title": "Limpio: IPS habilitará predio universitario como albergue ante inundaciones",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T16:07:46Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/23/limpio-ips-habilitara-predio-universitario-como-albergue-ante-inundaciones/",
+      "summary": null
+    },
+    {
+      "title": "Essap garantiza suministro de agua en Concepción pese al avance de las inundaciones",
+      "outlet": "La Nación",
+      "published_at": "2026-12-23T16:07:01Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/23/essap-garantiza-suministro-de-agua-en-concepcion-pese-al-avance-de-las-inundaciones/",
+      "summary": "Aunque una de sus plantas quedó parcialmente afectada por la crecida del río Paraguay, la Essap aseguró que un segundo módulo sigue operativo y garantiza el suministro de agua potable en Concepción."
+    },
+    {
+      "title": "Inundaciones ponen en riesgo a más de 4,3 millones de animales en Paraguay",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T16:02:43Z",
+      "url": "https://www.abc.com.py/negocios/abc-campo/2026/12/23/inundaciones-ponen-en-riesgo-a-mas-de-43-millones-de-animales-en-paraguay/",
+      "summary": null
+    },
+    {
+      "title": "Inundación en Cateura obliga a Soledad Núñez a revisar rutas de basura",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T15:59:42Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/23/inundacion-en-cateura-obliga-a-soledad-nunez-a-revisar-rutas-de-basura/",
+      "summary": null
+    },
+    {
+      "title": "Río Paraguay comienza a bajar y renace la esperanza en el Pantanal",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T15:51:30Z",
+      "url": "https://www.abc.com.py/nacionales/chaco/2026/12/23/rio-paraguay-comienza-a-bajar-y-renace-la-esperanza-en-el-pantanal/",
+      "summary": null
+    },
+    {
+      "title": "Embajada de Taiwán dona jaulas y equipos para refugio de mascotas",
+      "outlet": "La Nación",
+      "published_at": "2026-12-23T15:06:24Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/23/embajada-de-taiwan-dona-jaulas-y-equipos-para-refugio-de-mascotas/",
+      "summary": "La Embajada de Taiwán en Paraguay anunció la entrega de 48 jaulas transportadoras y 53 kits de trabajo al refugio temporal de mascotas habilitado en el ex Buen Pastor, de Asunción."
+    },
+    {
+      "title": "La Ande corta la energía en sectores inundados para evitar accidentes",
+      "outlet": "La Nación",
+      "published_at": "2026-12-23T15:02:44Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/23/la-ande-corta-la-energia-en-sectores-inundados-para-evitar-accidentes/",
+      "summary": "La Administración Nacional de Electricidad (ANDE) suspendió temporalmente el suministro eléctrico en zonas inundadas para prevenir accidentes."
+    },
+    {
+      "title": "Evacúan y cierran el estacionamiento del Congreso, alcanzado por la crecida",
+      "outlet": "Megacadena",
+      "published_at": "2026-12-23T14:49:21Z",
+      "url": "https://megacadena.com.py/evacuan-y-cierran-el-estacionamiento-del-congreso-alcanzado-por-la-crecida/",
+      "summary": "El director de Servicios Generales del Congreso Nacional, Sebastián Romero, informó que se debió evacuar y cerrar el estacionamiento del subsuelo ante el avance de las aguas del río Paraguay. Los…"
+    },
+    {
+      "title": "Clausuran estacionamiento de Diputados tras inundación",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-23T14:37:20Z",
+      "url": "https://www.ultimahora.com/clausuran-estacionamiento-de-diputados-tras-inundacion",
+      "summary": null
+    },
+    {
+      "title": "Alliana anuncia catástrofe climática nacional y despliegue militar ante lluvias y crecidas",
+      "outlet": "La Nación",
+      "published_at": "2026-12-23T14:25:11Z",
+      "url": "https://www.lanacion.com.py/foco/2026/12/23/alliana-anuncia-catastrofe-climatica-nacional-y-despliegue-militar-ante-lluvias-y-crecidas/",
+      "summary": "El presidente de la República, Pedro Alliana, anunció la declaración de catástrofe climática en todo Paraguay. La medida amplía la intervención militar ante las lluvias persistentes, las crecidas y…"
+    },
+    {
+      "title": "Largas filas de camiones colapsan accesos a Encarnación por crecida del río Paraguay",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-23T14:11:40Z",
+      "url": "https://www.ultimahora.com/largas-filas-de-camiones-colapsan-accesos-a-encarnacion-por-crecida-del-rio-paraguay",
+      "summary": null
+    },
+    {
+      "title": "Gobierno declara “catástrofe climática” por temporal e inundaciones en todo el Paraguay",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T14:10:27Z",
+      "url": "https://www.abc.com.py/politica/2026/12/23/gobierno-declara-catastrofe-climatica-por-temporal-y-crecida-del-rio-paraguay/",
+      "summary": null
+    },
+    {
+      "title": "Río Paraguay, casi con 9 metros: inundación ya alcanza a estacionamiento del Congreso",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T14:08:07Z",
+      "url": "https://www.abc.com.py/clima/2026/12/23/rio-paraguay-casi-con-9-metros-inundacion-ya-alcanza-a-estacionamiento-del-congreso/",
+      "summary": null
+    },
+    {
+      "title": "Paraguay se declara en catástrofe climática ante inundaciones por fenómeno de El Niño",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-23T14:00:59Z",
+      "url": "https://www.ultimahora.com/paraguay-se-declara-en-catastrofe-climatica-ante-inundaciones-por-fenomeno-de-el-nino",
+      "summary": null
+    },
+    {
+      "title": "Tras crecidas, rehabilitan puentes que dejaron aisladas a comunidades de San Pedro y Amambay",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-23T13:23:52Z",
+      "url": "https://www.ultimahora.com/tras-crecidas-rehabilitan-puentes-que-dejaron-aisladas-a-comunidades-de-san-pedro-y-amambay",
+      "summary": null
+    },
+    {
+      "title": "Inundación en San Pedro: 8.000 personas fueron evacuadas en Villa del Rosario",
+      "outlet": "La Nación",
+      "published_at": "2026-12-23T12:56:52Z",
+      "url": "https://www.lanacion.com.py/politica/2026/12/23/inundacion-en-san-pedro-8000-personas-fueron-evacuadas-en-villa-del-rosario/",
+      "summary": "El intendente de Villa del Rosario, Julián Barressi, comentó este miércoles que 8.000 pobladores ya fueron evacuados por consecuencia de la inundación que golpea fuertemente al departamento de San…"
+    },
+    {
+      "title": "Concepción: IPS ordena evacuación preventiva de su Hospital Regional ante crecida",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-23T12:56:19Z",
+      "url": "https://www.ultimahora.com/concepcion-ips-ordena-evacuacion-preventiva-de-su-hospital-regional-ante-crecida",
+      "summary": null
+    },
+    {
+      "title": "Crecida del río Paraguay: El agua ya llegó al estacionamiento de Diputados",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-23T12:54:36Z",
+      "url": "https://www.ultimahora.com/crecida-del-rio-paraguay-el-agua-ya-llego-al-estacionamiento-de-diputados",
+      "summary": null
+    },
+    {
+      "title": "Crecida del río Paraguay: preparan predio del MUVH frente a la Expo para reubicar a damnificados",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T12:20:13Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/23/crecida-del-rio-paraguay-preparan-predio-del-muvh-frente-a-la-expo-para-reubicar-a-damnificados/",
+      "summary": null
+    },
+    {
+      "title": "Bachi Núñez insta a un diálogo político para buscar soluciones definitivas a las inundaciones",
+      "outlet": "La Nación",
+      "published_at": "2026-12-23T12:05:24Z",
+      "url": "https://www.lanacion.com.py/politica/2026/12/23/bachi-nunez-insta-a-un-dialogo-politico-para-buscar-soluciones-definitivas-a-las-inundaciones/",
+      "summary": "El presidente del Congreso Nacional, Basilio “Bachi” Núñez, afirmó que la emergencia nacional a raíz de las inundaciones debe convertirse en el punto de partida para un diálogo amplio entre todos…"
+    },
+    {
+      "title": "Prorrogar pago de deudas hasta junio, plantea senador ante las crecidas",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T12:02:01Z",
+      "url": "https://www.abc.com.py/politica/2026/12/23/prorrogar-pago-de-deudas-hasta-junio-plantea-senador-ante-las-crecidas/",
+      "summary": null
+    },
+    {
+      "title": "Video: Blanca Ovelar se quiebra al hablar de situación crítica de Concepción por la inundación",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-23T12:01:05Z",
+      "url": "https://www.ultimahora.com/video-blanca-ovelar-se-quiebra-al-hablar-de-situacion-critica-de-concepcion-por-la-inundacion",
+      "summary": null
+    },
+    {
+      "title": "Crecida del río Paraguay no se detiene y llega a 8,82 metros en el Puerto de Asunción",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-23T11:19:04Z",
+      "url": "https://www.ultimahora.com/crecida-del-rio-paraguay-no-se-detiene-y-llega-a-8-82-metros-en-el-puerto-de-asuncion",
+      "summary": null
+    },
+    {
+      "title": "Río Paraguay alcanza 8,82 metros y supera un registro de 121 años",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-23T11:14:21Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/23/rio-paraguay-alcanza-882-metros-y-advierten-que-superaria-los-9-metros-en-los-proximos-dias/",
+      "summary": null
+    },
+    {
+      "title": "Rescatan a un venado herido de las aguas del río Paraguay en San Antonio",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T22:13:53Z",
+      "url": "https://www.ultimahora.com/rescatan-a-un-venado-herido-de-las-aguas-del-rio-paraguay-en-san-antonio",
+      "summary": null
+    },
+    {
+      "title": "Crecida ya inundó un piso y familia resiste: \"Si sube más el agua hoy, ya vamos a subir al techo\"",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T22:09:16Z",
+      "url": "https://www.ultimahora.com/crecida-ya-inundo-un-piso-y-familia-resiste-si-sube-mas-el-agua-hoy-ya-vamos-a-subir-al-techo",
+      "summary": null
+    },
+    {
+      "title": "Agua potable: Cortes de electricidad y crecidas podrían afectar la provisión en varios puntos del país",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T19:52:35Z",
+      "url": "https://www.ultimahora.com/agua-potable-cortes-de-electricidad-y-crecidas-podrian-afectar-la-provision-en-varios-puntos-del-pais",
+      "summary": null
+    },
+    {
+      "title": "ANDE corta la energía en zonas inundadas y advierte sobre posibles problemas en la provisión de agua",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-22T19:10:00Z",
+      "url": "https://elnacional.com.py/nacionales/ande-corta-energia-zonas-inundadas-advierte-sobre-posibles-problemas-provision-agua-n117167",
+      "summary": "Ante el avance de las inundaciones en distintos puntos del país, la Administración Nacional de Electricidad (ANDE) dispuso la suspensión preventiva del suministro eléctrico en sectores considerados…"
+    },
+    {
+      "title": "\"Estamos viviendo una inundación de solidaridad\": Cardenal destaca la ayuda ante las crecidas",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T19:07:20Z",
+      "url": "https://www.ultimahora.com/estamos-viviendo-una-inundacion-de-solidaridad-cardenal-destaca-la-ayuda-ante-las-crecidas",
+      "summary": null
+    },
+    {
+      "title": "Odisea de camioneros en Falcón: Unos 100 móviles se hallan varados desde hace días por la crecida",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T17:32:58Z",
+      "url": "https://www.ultimahora.com/odisea-de-camioneros-en-falcon-unos-100-moviles-se-hallan-varados-desde-hace-dias-por-la-crecida",
+      "summary": null
+    },
+    {
+      "title": "Inundación histórica en Concepción deja a Essap fuera de servicio y familias se quedan sin agua potable",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T15:05:23Z",
+      "url": "https://www.ultimahora.com/inundacion-historica-en-concepcion-deja-a-essap-fuera-de-servicio-y-familias-se-quedan-sin-agua-potable",
+      "summary": null
+    },
+    {
+      "title": "Buses eléctricos operan desde San Lorenzo y una línea cambia de itinerario por la inundación",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T13:32:48Z",
+      "url": "https://www.ultimahora.com/buses-electricos-operan-desde-san-lorenzo-y-una-linea-cambia-de-itinerario-por-la-inundacion",
+      "summary": null
+    },
+    {
+      "title": "El Niño acorrala a damnificados: Refugios en Asunción, cerca de hundirse por crecida del río",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T13:28:33Z",
+      "url": "https://www.ultimahora.com/el-nino-acorrala-a-damnificados-refugios-en-asuncion-cerca-de-hundirse-por-crecida-del-rio",
+      "summary": null
+    },
+    {
+      "title": "Pedro Alliana no descarta subsidios de alquiler para damnificados por la crecida",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T13:28:01Z",
+      "url": "https://www.ultimahora.com/pedro-alliana-no-descarta-subsidios-de-alquiler-para-damnificados-por-la-crecida",
+      "summary": null
+    },
+    {
+      "title": "Río Paraguay alcanza los 8,70 metros en Asunción y se acerca al récord histórico",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-22T13:00:00Z",
+      "url": "https://elnacional.com.py/nacionales/rio-paraguay-alcanza-870-metros-asuncion-acerca-record-historico-n117146",
+      "summary": "El nivel del agua continúa en ascenso y ya se encuentra a poco más de 30 centímetros de la marca histórica de 9,01 metros registrada en 1983. Las proyecciones advierten que podría acercarse a los 10…"
+    },
+    {
+      "title": "Suman casi 42.000 las familias afectadas por las inundaciones a nivel nacional",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T12:37:08Z",
+      "url": "https://www.ultimahora.com/suman-casi-42-000-las-familias-afectadas-por-las-inundaciones-a-nivel-nacional",
+      "summary": null
+    },
+    {
+      "title": "Perdió a su esposo a raíz de la inundación y ahora teme por el futuro de sus hijos",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T12:20:18Z",
+      "url": "https://www.ultimahora.com/perdio-a-su-esposo-a-raiz-de-la-inundacion-y-ahora-teme-por-el-futuro-de-sus-hijos",
+      "summary": null
+    },
+    {
+      "title": "Don Eusebio vivió dos inundaciones históricas: \"Esa vez salimos, pero no fue tan grande como ahora\"",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T11:22:56Z",
+      "url": "https://www.ultimahora.com/don-eusebio-vivio-dos-inundaciones-historicas-esa-vez-salimos-pero-no-fue-tan-grande-como-ahora",
+      "summary": null
+    },
+    {
+      "title": "La lucha de Virginia y su familia: La crecida del río los dejó sin hogar y una Navidad lejos de casa",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T10:37:41Z",
+      "url": "https://www.ultimahora.com/la-lucha-de-virginia-y-su-familia-la-crecida-del-rio-los-dejo-sin-hogar-y-una-navidad-lejos-de-casa",
+      "summary": null
+    },
+    {
+      "title": "Lo que tenés que saber: Río Paraguay llegaría a 9,95 metros, Paraguay se levanta y Concepción en emergencia",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T09:30:07Z",
+      "url": "https://www.ultimahora.com/lo-que-tenes-que-saber-rio-paraguay-llegaria-a-9-95-metros-paraguay-se-levanta-y-concepcion-en-emergencia",
+      "summary": null
+    },
+    {
+      "title": "Agua potable bajo amenaza por la histórica crecida del río Paraguay",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-22T08:38:00Z",
+      "url": "https://elnacional.com.py/nacionales/agua-potable-amenaza-historica-crecida-rio-paraguay-n117132",
+      "summary": "Con el río Paraguay en 8,50 metros en Asunción y las proyecciones de una crecida aún mayor, la emergencia climática abre un nuevo frente de preocupación: la vulnerabilidad de las infraestructuras de…"
+    },
+    {
+      "title": "Alemania y Luxemburgo ofrecen a Paraguay kits de emergencia ante inundaciones por El Niño",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T02:28:53Z",
+      "url": "https://www.ultimahora.com/alemania-y-luxemburgo-ofrecen-a-paraguay-kits-de-emergencia-ante-inundaciones-por-el-nino",
+      "summary": null
+    },
+    {
+      "title": "El río Paraná suma 77 días de crecida y seguirá elevado hasta fin de año",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T01:05:44Z",
+      "url": "https://www.ultimahora.com/el-rio-parana-suma-77-dias-de-crecida-y-seguira-elevado-hasta-fin-de-ano",
+      "summary": null
+    },
+    {
+      "title": "Paso de Patria en alerta roja por crecida de los ríos Paraná y Paraguay",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-22T00:43:03Z",
+      "url": "https://www.ultimahora.com/paso-de-patria-en-alerta-roja-por-crecida-de-los-rios-parana-y-paraguay",
+      "summary": null
+    },
+    {
+      "title": "MOPC anuncia cortes en rutas de Ñeembucú para aliviar la crecida del río Paraguay en Pilar",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-21T23:24:28Z",
+      "url": "https://www.ultimahora.com/mopc-anuncia-cortes-en-rutas-de-neembucu-para-aliviar-la-crecida-del-rio-paraguay-en-pilar",
+      "summary": null
+    },
+    {
+      "title": "Congreso sanciona millonaria asistencia alimentaria para damnificados",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-21T23:04:00Z",
+      "url": "https://elnacional.com.py/politica/congreso-sanciona-millonaria-asistencia-alimentaria-damnificados-n117130",
+      "summary": "La Cámara de Diputados sancionó el proyecto de ley que establece un programa de asistencia alimentaria para las familias afectadas por las inundaciones y los temporales asociados al fenómeno El Niño."
+    },
+    {
+      "title": "El río Paraguay amenaza al Palacio de López e inunda la Biblioteca del Congreso",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-21T21:23:00Z",
+      "url": "https://elnacional.com.py/politica/el-rio-paraguay-amenaza-palacio-lopez-e-inunda-biblioteca-congreso-n117117",
+      "summary": "La incesante crecida del río Paraguay comienza a comprometer las instalaciones de las principales instituciones del Estado. Las aguas alcanzaron las inmediaciones del Palacio de López e inundaron el…"
+    }
+  ]
+}
