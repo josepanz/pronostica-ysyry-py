@@ -1,5 +1,7 @@
 # Base de datos pública (Supabase + PostGIS) — operación
 
+**Idioma / Language:** [Español](database.md) · [English](database.en.md)
+
 Decisión: [ADR-015](../architecture/decisions.md). Resumen: `data/published/v1` es la fuente de verdad;
 la base es un **espejo consultable** que se reconstruye desde ahí. La API de lectura es PostgREST
 (automática en Supabase). Sin la base, la web estática sigue funcionando.

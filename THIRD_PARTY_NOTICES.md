@@ -1,5 +1,7 @@
 # Avisos de terceros
 
+**Idioma / Language:** [Español](THIRD_PARTY_NOTICES.md) · [English](THIRD_PARTY_NOTICES.en.md)
+
 Fecha de revisión: **2026-12-20**. Licencias leídas de `apps/web/node_modules/<pkg>/package.json` y de los metadatos instalados en `pipelines/.venv` (`*.dist-info/METADATA`). Las dependencias transitivas no se listan acá.
 
 Las dependencias de `pipelines/` se declaran en [pipelines/pyproject.toml](pipelines/pyproject.toml); las de `apps/web/` en [apps/web/package.json](apps/web/package.json).

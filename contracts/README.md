@@ -1,5 +1,7 @@
 # Contrato de datos publicados (v1)
 
+**Idioma / Language:** [Español](README.md) · [English](README.en.md)
+
 Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/data/v1/`; la API
 (slice 2) expondrá el mismo contenido en `/api/v1`. Validar con JSON Schema 2020-12.
 
@@ -14,7 +16,6 @@ Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/
 | `corrections/{station_id}.json` | `corrections.schema.json` |
 | `dem/manifest.json` (+ `dem/*.tif`) | `dem-manifest.schema.json` |
 | `hydro/{layer_id}.manifest.json` (+ `hydro/{layer_id}.geojson`) | `hydro-layer.schema.json` |
-
 | `sar/manifest.json` (+ `sar/masks/*.tif`, `sar/permanent-water-*.tif`) | `sar-manifest.schema.json` |
 | `sar/flooded-area.json` | `sar-flooded-area.schema.json` |
 | `scenarios/manifest.json` (+ `scenarios/connect-level-*.tif`) | `scenario-manifest.schema.json` |

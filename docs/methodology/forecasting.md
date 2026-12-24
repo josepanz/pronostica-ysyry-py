@@ -1,5 +1,7 @@
 # Pronóstico de nivel: baselines (slice 0.5)
 
+**Idioma / Language:** [Español](forecasting.md) · [English](forecasting.en.md)
+
 > Este documento cubre la **evaluación retrospectiva de baselines** (0.5-a, S7) y, al final, el **pronóstico operativo
 > experimental** con salvaguardas (S10, ver [«Pronóstico operativo experimental (S10)»](#pronóstico-operativo-experimental-s10)).
 > La evaluación de baselines por sí sola no emite pronósticos: la serie reciente tiene un hueco (2026-01 a 2026-12-05).
@@ -234,7 +236,7 @@ Evaluación generada 2026-12-20T19:35:19Z; `data_sha256` `274d2d3f6061…`.
 | 6 | Ridge con rezagos limitados | 0,640 | 0,633 | 0,706 | no calibrado |
 | 7 | Ridge con rezagos limitados | 0,656 | 0,647 | 0,701 | no calibrado |
 
-Estado al 2026-12-20 (origen): **published**. Motivos: —
+Estado al 2026-12-23 (origen): **published**. Motivos: —
 
 
 #### Concepción (`dmh-2000086134`, rezagos ≤ 14 d)
@@ -251,7 +253,7 @@ Evaluación generada 2026-12-20T19:35:20Z; `data_sha256` `abe80703982f…`.
 | 6 | AR con rezagos limitados | 0,865 | 0,712 | 0,632 | no calibrado |
 | 7 | AR con rezagos limitados | 0,888 | 0,724 | 0,620 | no calibrado |
 
-Estado al 2026-12-20 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 6,52 m; nivel en el origen 9,04 m).
+Estado al 2026-12-23 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 6,52 m; nivel en el origen 9,65 m).
 
 
 #### Rosario (`dmh-2000086183`, rezagos ≤ 5 d)
@@ -268,7 +270,7 @@ Evaluación generada 2026-12-20T19:35:13Z; `data_sha256` `022056aafe41…`.
 | 6 | Ridge con rezagos limitados | 0,780 | 0,688 | 0,682 | no calibrado |
 | 7 | Ridge en diferencias | 0,799 | 0,743 | 0,662 | no calibrado |
 
-Estado al 2026-12-20 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 6,14 m; nivel en el origen 8,75 m).
+Estado al 2026-12-23 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 6,14 m; nivel en el origen 9,06 m).
 
 
 #### Villeta (`dmh-2000086211`, rezagos ≤ 10 d)
@@ -285,7 +287,7 @@ Evaluación generada 2026-12-20T19:35:20Z; `data_sha256` `4371cdafc2a5…`.
 | 6 | Ridge con rezagos limitados | 0,669 | 0,609 | 0,724 | no calibrado |
 | 7 | Ridge con rezagos limitados | 0,689 | 0,622 | 0,709 | no calibrado |
 
-Estado al 2026-12-20 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,64 m; nivel en el origen 8,15 m).
+Estado al 2026-12-23 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,64 m; nivel en el origen 8,67 m).
 
 
 #### Asunción (`dmh-2000086218`, rezagos ≤ 14 d)
@@ -302,7 +304,7 @@ Evaluación generada 2026-12-20T19:33:53Z; `data_sha256` `bc53fa1f2b1d…`.
 | 6 | Ridge en diferencias | 0,719 | 0,654 | 0,738 | no calibrado |
 | 7 | Ridge en diferencias | 0,741 | 0,671 | 0,715 | no calibrado |
 
-Estado al 2026-12-20 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,35 m; nivel en el origen 8,26 m).
+Estado al 2026-12-23 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,35 m; nivel en el origen 8,82 m).
 <!-- END GENERATED: operational-models -->
 
 ### Limitaciones del pronóstico operativo
