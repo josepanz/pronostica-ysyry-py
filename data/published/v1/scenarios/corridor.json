@@ -1,0 +1,616 @@
+{
+  "dataset": "flood-corridor",
+  "version": "1",
+  "generated_at": "2026-12-24T13:58:01Z",
+  "notice": "Corredor: estimación gruesa e incierta (relieve de 90 m, nivel calculado entre estaciones). Experimental, no oficial y solo de referencia: puede fallar. No ve muros ni terraplenes, no considera lluvia ni desagües.",
+  "license": "CC BY-NC-SA 4.0 (terreno y derivados) · cauces © OpenStreetMap (ODbL 1.0)",
+  "attribution": "Cauces © OpenStreetMap contributors (ODbL 1.0). FABDEM V1-2 (Hawker et al., 2022, Univ. de Bristol), CC BY-NC-SA 4.0, producido con Copernicus WorldDEM-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018 provistos bajo COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados. Este recorte y lo derivado de él (nivel de conexión) se redistribuyen bajo CC BY-NC-SA 4.0.",
+  "resolution_m": 90,
+  "split_lon": -56.72,
+  "confluence": {
+    "lat": -27.3,
+    "lon": -58.6
+  },
+  "tramos": [
+    {
+      "id": "py-vallemi",
+      "name": "Vallemí – Concepción",
+      "river": "paraguay",
+      "axis": "lat",
+      "reservoir": false,
+      "bbox": [-58.0875,-23.46,-57.368333,-22.064167],
+      "width": 863,
+      "height": 1675,
+      "nodata": -9999.0,
+      "file": {
+        "path": "scenarios/corridor-py-vallemi.tif",
+        "sha256": "6c9b5ba89df21d0c780f406ba2100b1ec2d65bb685164b645dac03ff8b2b1634",
+        "bytes": 670357
+      },
+      "dem_source": {
+        "path": "dem/corridor-py-vallemi.tif",
+        "sha256": "a398ae9f3fc1fa8e9716e4d1e4a8dee85d3d61de28e6df0176974dea57462719",
+        "bytes": 707382
+      },
+      "calibration_bias_m": 0.0,
+      "calibration_fitted": true,
+      "passes": [
+        {
+          "date": "2026-12-13",
+          "obs_cells": 0
+        },
+        {
+          "date": "2026-12-16",
+          "obs_cells": 0
+        },
+        {
+          "date": "2026-12-18",
+          "obs_cells": 25402,
+          "offset_m": 0.0,
+          "false_alarm_uncalibrated": 0.499,
+          "false_alarm": 0.499,
+          "hit_rate": 0.823
+        }
+      ]
+    },
+    {
+      "id": "py-concepcion",
+      "name": "Concepción – Rosario",
+      "river": "paraguay",
+      "axis": "lat",
+      "reservoir": false,
+      "bbox": [-57.573333,-24.451667,-57.0525,-23.363333],
+      "width": 625,
+      "height": 1306,
+      "nodata": -9999.0,
+      "file": {
+        "path": "scenarios/corridor-py-concepcion.tif",
+        "sha256": "12fe4a427576a44a6a446c1250765405e2b9f9423be2fa9c9fb4b1d9a1af2354",
+        "bytes": 450307
+      },
+      "dem_source": {
+        "path": "dem/corridor-py-concepcion.tif",
+        "sha256": "459b83812660521371ebd43c52e58866cca79c8fc94955cb218f541f52a84409",
+        "bytes": 479370
+      },
+      "calibration_bias_m": -1.38,
+      "calibration_fitted": true,
+      "passes": [
+        {
+          "date": "2026-12-13",
+          "obs_cells": 25317,
+          "offset_m": -1.5,
+          "false_alarm_uncalibrated": 0.81,
+          "false_alarm": 0.709,
+          "hit_rate": 0.7
+        },
+        {
+          "date": "2026-12-16",
+          "obs_cells": 0
+        },
+        {
+          "date": "2026-12-18",
+          "obs_cells": 39726,
+          "offset_m": -1.25,
+          "false_alarm_uncalibrated": 0.67,
+          "false_alarm": 0.524,
+          "hit_rate": 0.876
+        }
+      ]
+    },
+    {
+      "id": "py-rosario",
+      "name": "Rosario – Asunción",
+      "river": "paraguay",
+      "axis": "lat",
+      "reservoir": false,
+      "bbox": [-57.785,-25.468333,-57.051667,-24.444167],
+      "width": 880,
+      "height": 1229,
+      "nodata": -9999.0,
+      "file": {
+        "path": "scenarios/corridor-py-rosario.tif",
+        "sha256": "b4c014d403ceb17142b76e0865379a7804d221ebe9ed86ce193a259f59e14fff",
+        "bytes": 323939
+      },
+      "dem_source": {
+        "path": "dem/corridor-py-rosario.tif",
+        "sha256": "74ca46a645edcf53ddde4b02ae1e344617dbd1b7845a7dc4e4362d6a24621972",
+        "bytes": 345441
+      },
+      "calibration_bias_m": -1.0,
+      "calibration_fitted": true,
+      "passes": [
+        {
+          "date": "2026-12-13",
+          "obs_cells": 26775,
+          "offset_m": -1.0,
+          "false_alarm_uncalibrated": 0.801,
+          "false_alarm": 0.732,
+          "hit_rate": 0.619
+        },
+        {
+          "date": "2026-12-16",
+          "obs_cells": 1797,
+          "offset_m": -1.5,
+          "false_alarm_uncalibrated": 0.819,
+          "false_alarm": 0.579,
+          "hit_rate": 0.776
+        },
+        {
+          "date": "2026-12-18",
+          "obs_cells": 9072,
+          "offset_m": -0.75,
+          "false_alarm_uncalibrated": 0.722,
+          "false_alarm": 0.555,
+          "hit_rate": 0.872
+        }
+      ]
+    },
+    {
+      "id": "py-asuncion",
+      "name": "Asunción – Alberdi",
+      "river": "paraguay",
+      "axis": "lat",
+      "reservoir": false,
+      "bbox": [-58.259167,-26.2225,-57.449167,-25.4],
+      "width": 972,
+      "height": 987,
+      "nodata": -9999.0,
+      "file": {
+        "path": "scenarios/corridor-py-asuncion.tif",
+        "sha256": "22d5039d679ea58c6de05323c5e1f1ea0b6ee816d5a81802862ad54b98adab7a",
+        "bytes": 418902
+      },
+      "dem_source": {
+        "path": "dem/corridor-py-asuncion.tif",
+        "sha256": "bc713595636220f4d3a9719134bb9f1576488b88cbd32d46ef99d6b9d80a5608",
+        "bytes": 450704
+      },
+      "calibration_bias_m": -2.5,
+      "calibration_fitted": true,
+      "passes": [
+        {
+          "date": "2026-12-13",
+          "obs_cells": 13973,
+          "offset_m": -2.75,
+          "false_alarm_uncalibrated": 0.876,
+          "false_alarm": 0.8,
+          "hit_rate": 0.88
+        },
+        {
+          "date": "2026-12-16",
+          "obs_cells": 36296,
+          "offset_m": -2.25,
+          "false_alarm_uncalibrated": 0.725,
+          "false_alarm": 0.572,
+          "hit_rate": 0.895
+        },
+        {
+          "date": "2026-12-18",
+          "obs_cells": 5042,
+          "offset_m": -2.5,
+          "false_alarm_uncalibrated": 0.849,
+          "false_alarm": 0.653,
+          "hit_rate": 0.911
+        }
+      ]
+    },
+    {
+      "id": "py-alberdi",
+      "name": "Alberdi – Pilar",
+      "river": "paraguay",
+      "axis": "lat",
+      "reservoir": false,
+      "bbox": [-58.465833,-26.981667,-58.003333,-26.1825],
+      "width": 555,
+      "height": 959,
+      "nodata": -9999.0,
+      "file": {
+        "path": "scenarios/corridor-py-alberdi.tif",
+        "sha256": "a80eeb429f293ac907a478d0994737ed127fae61188565b2626825194a1a86d9",
+        "bytes": 318219
+      },
+      "dem_source": {
+        "path": "dem/corridor-py-alberdi.tif",
+        "sha256": "e17020dbc299e5aedb493449e61e1864cd4d9bb5be98430311c73d06d002e179",
+        "bytes": 351092
+      },
+      "calibration_bias_m": -2.25,
+      "calibration_fitted": true,
+      "passes": [
+        {
+          "date": "2026-12-13",
+          "obs_cells": 1872,
+          "offset_m": -2.75,
+          "false_alarm_uncalibrated": 0.946,
+          "false_alarm": 0.879,
+          "hit_rate": 0.681
+        },
+        {
+          "date": "2026-12-16",
+          "obs_cells": 15171,
+          "offset_m": -2.0,
+          "false_alarm_uncalibrated": 0.886,
+          "false_alarm": 0.791,
+          "hit_rate": 0.499
+        },
+        {
+          "date": "2026-12-18",
+          "obs_cells": 3710,
+          "offset_m": -2.25,
+          "false_alarm_uncalibrated": 0.874,
+          "false_alarm": 0.753,
+          "hit_rate": 0.685
+        }
+      ]
+    },
+    {
+      "id": "py-pilar",
+      "name": "Pilar – confluencia",
+      "river": "paraguay",
+      "axis": "lat",
+      "reservoir": false,
+      "bbox": [-58.765,-27.3075,-58.36,-26.828333],
+      "width": 486,
+      "height": 575,
+      "nodata": -9999.0,
+      "file": {
+        "path": "scenarios/corridor-py-pilar.tif",
+        "sha256": "01ab0f588bdc6539ad15b66b0af664697f243bbe20afedbe89662c2d02e773b7",
+        "bytes": 196662
+      },
+      "dem_source": {
+        "path": "dem/corridor-py-pilar.tif",
+        "sha256": "d15aa767639a45486a9af1d04453002d52a0fd71feaf4b26216fd5887de33a00",
+        "bytes": 234007
+      },
+      "calibration_bias_m": -1.0,
+      "calibration_fitted": true,
+      "passes": [
+        {
+          "date": "2026-12-13",
+          "obs_cells": 0
+        },
+        {
+          "date": "2026-12-16",
+          "obs_cells": 9606,
+          "offset_m": -2.0,
+          "false_alarm_uncalibrated": 0.915,
+          "false_alarm": 0.892,
+          "hit_rate": 0.646
+        },
+        {
+          "date": "2026-12-18",
+          "obs_cells": 827,
+          "offset_m": 0.0,
+          "false_alarm_uncalibrated": 0.924,
+          "false_alarm": 0.923,
+          "hit_rate": 0.426
+        }
+      ]
+    },
+    {
+      "id": "pr-confluencia",
+      "name": "Confluencia – Itá Pirú",
+      "river": "parana",
+      "axis": "lon",
+      "reservoir": false,
+      "bbox": [-58.705,-27.3925,-57.871667,-27.184167],
+      "width": 1000,
+      "height": 250,
+      "nodata": -9999.0,
+      "file": {
+        "path": "scenarios/corridor-pr-confluencia.tif",
+        "sha256": "23439d6f68d120d689c5bd68c5c75eaa0e450855971a5cd2583bdbc3a83c77a4",
+        "bytes": 173722
+      },
+      "dem_source": {
+        "path": "dem/corridor-pr-confluencia.tif",
+        "sha256": "4b86dc57ca872947dec9aa166b767761348d7abdbc630de0516bb9aa9ed85531",
+        "bytes": 188732
+      },
+      "calibration_bias_m": -1.0,
+      "calibration_fitted": true,
+      "passes": [
+        {
+          "date": "2026-10-26",
+          "obs_cells": 20365,
+          "offset_m": -1.5,
+          "false_alarm_uncalibrated": 0.363,
+          "false_alarm": 0.288,
+          "hit_rate": 0.977
+        },
+        {
+          "date": "2026-11-06",
+          "obs_cells": 24934,
+          "offset_m": -1.0,
+          "false_alarm_uncalibrated": 0.36,
+          "false_alarm": 0.28,
+          "hit_rate": 0.968
+        },
+        {
+          "date": "2026-12-16",
+          "obs_cells": 28394,
+          "offset_m": -0.75,
+          "false_alarm_uncalibrated": 0.332,
+          "false_alarm": 0.259,
+          "hit_rate": 0.879
+        }
+      ]
+    },
+    {
+      "id": "pr-itacora",
+      "name": "Itá Corá – Itá Ibaté",
+      "river": "parana",
+      "axis": "lon",
+      "reservoir": false,
+      "bbox": [-57.928333,-27.540833,-57.179167,-27.2025],
+      "width": 899,
+      "height": 406,
+      "nodata": -9999.0,
+      "file": {
+        "path": "scenarios/corridor-pr-itacora.tif",
+        "sha256": "e8bccd713019866680962b3dffbb37a2a725c7214d3db56e44d29b5aba8c34bb",
+        "bytes": 172340
+      },
+      "dem_source": {
+        "path": "dem/corridor-pr-itacora.tif",
+        "sha256": "d12162dd3cf90102b3061650eb755cce08ba9c515d637a99485f2b2444e99049",
+        "bytes": 188606
+      },
+      "calibration_bias_m": -1.25,
+      "calibration_fitted": true,
+      "passes": [
+        {
+          "date": "2026-10-26",
+          "obs_cells": 39757,
+          "offset_m": -1.25,
+          "false_alarm_uncalibrated": 0.35,
+          "false_alarm": 0.24,
+          "hit_rate": 0.973
+        },
+        {
+          "date": "2026-11-06",
+          "obs_cells": 0
+        },
+        {
+          "date": "2026-12-16",
+          "obs_cells": 0
+        }
+      ]
+    },
+    {
+      "id": "pr-ayolas",
+      "name": "Itá Ibaté – Ayolas",
+      "river": "parana",
+      "axis": "lon",
+      "reservoir": false,
+      "bbox": [-57.219167,-27.678333,-56.72,-27.301667],
+      "width": 599,
+      "height": 452,
+      "nodata": -9999.0,
+      "file": {
+        "path": "scenarios/corridor-pr-ayolas.tif",
+        "sha256": "63183e37fe15ed0686e1a432e554e9ebf6c59c8248d720a1ad7ee8f91e1e1b12",
+        "bytes": 175810
+      },
+      "dem_source": {
+        "path": "dem/corridor-pr-ayolas.tif",
+        "sha256": "26d0ccf55200bada248fedebbe1eb4348786d0cec06b2c4e8a92f290dec48a52",
+        "bytes": 188554
+      },
+      "calibration_bias_m": 0.0,
+      "calibration_fitted": true,
+      "passes": [
+        {
+          "date": "2026-10-26",
+          "obs_cells": 35038,
+          "offset_m": 0.0,
+          "false_alarm_uncalibrated": 0.255,
+          "false_alarm": 0.255,
+          "hit_rate": 0.962
+        },
+        {
+          "date": "2026-11-06",
+          "obs_cells": 0
+        },
+        {
+          "date": "2026-12-16",
+          "obs_cells": 0
+        }
+      ]
+    },
+    {
+      "id": "pr-embalse",
+      "name": "Embalse de Yacyretá – Encarnación",
+      "river": "parana",
+      "axis": "lon",
+      "reservoir": true,
+      "bbox": [-56.72,-27.671667,-55.483333,-27.025833],
+      "width": 1484,
+      "height": 775,
+      "nodata": -9999.0,
+      "file": {
+        "path": "scenarios/corridor-pr-embalse.tif",
+        "sha256": "f07af2521e3f80f950d3febb2e0116cfb06189a7e78e261efbf7cc4a9fd746b5",
+        "bytes": 472916
+      },
+      "dem_source": {
+        "path": "dem/corridor-pr-embalse.tif",
+        "sha256": "0b472ab8000554b54111c9da2784c0888b79b115df02c14cc63bce436b46696e",
+        "bytes": 478599
+      },
+      "calibration_bias_m": 0.0,
+      "calibration_fitted": false,
+      "passes": [
+        {
+          "date": "2026-10-26",
+          "obs_cells": 29349,
+          "offset_m": 0.0,
+          "false_alarm_uncalibrated": 0.54,
+          "false_alarm": 0.54,
+          "hit_rate": 0.741
+        },
+        {
+          "date": "2026-11-06",
+          "obs_cells": 0
+        },
+        {
+          "date": "2026-12-16",
+          "obs_cells": 0
+        }
+      ]
+    }
+  ],
+  "parana": {
+    "stations": [
+      {
+        "id": "ina-19",
+        "name": "Corrientes",
+        "lon": -58.839,
+        "lat": -27.464,
+        "zero_msnm": 42.39,
+        "zero_sigma_m": 0.6,
+        "source": "INA, ficha de la estación (cero_ign)",
+        "source_url": "https://alerta.ina.gob.ar/a5/obs/puntual/estaciones/19"
+      },
+      {
+        "id": "ina-17",
+        "name": "Itatí",
+        "lon": -58.244,
+        "lat": -27.267,
+        "zero_msnm": 45.66,
+        "zero_sigma_m": 0.6,
+        "source": "INA, ficha de la estación (cero_ign)",
+        "source_url": "https://alerta.ina.gob.ar/a5/obs/puntual/estaciones/17"
+      },
+      {
+        "id": "ina-16",
+        "name": "Itá Ibaté",
+        "lon": -57.333,
+        "lat": -27.423,
+        "zero_msnm": 52.42,
+        "zero_sigma_m": 0.6,
+        "source": "INA, ficha de la estación (cero_ign)",
+        "source_url": "https://alerta.ina.gob.ar/a5/obs/puntual/estaciones/16"
+      },
+      {
+        "id": "ina-15",
+        "name": "Ituzaingó",
+        "lon": -56.7,
+        "lat": -27.583,
+        "zero_msnm": 57.41,
+        "zero_sigma_m": 0.8,
+        "source": "ICAA Corrientes, res. 095/2018 (sobre informe de la EBY)",
+        "source_url": "https://icaa.gov.ar/wp-content/uploads/2025/10/Res095_18_Lin_Rib_Ituz.pdf"
+      }
+    ],
+    "reservoir": {
+      "station_id": "ina-14",
+      "name": "Posadas",
+      "official_level_m": 83.0,
+      "official_source_url": "https://www.abc.com.py/edicion-impresa/economia/el-embalse-de-yacyreta-sigue-sobre-la-cota-83-m-549952.html",
+      "water_dem_m": 80.0,
+      "median_level_m": 10.06,
+      "zero_msnm": 70.44,
+      "zero_sigma_m": 1.0
+    },
+    "rise_quantiles": {
+      "ina-14": {
+        "1": [-0.06,0.06],
+        "2": [-0.1,0.1],
+        "3": [-0.12,0.12],
+        "4": [-0.13,0.13],
+        "5": [-0.14,0.14],
+        "6": [-0.14,0.14],
+        "7": [-0.15,0.15],
+        "8": [-0.16,0.16],
+        "9": [-0.16,0.17],
+        "10": [-0.17,0.17],
+        "11": [-0.17,0.18],
+        "12": [-0.17,0.18],
+        "13": [-0.18,0.17],
+        "14": [-0.18,0.17]
+      },
+      "ina-15": {
+        "1": [-0.2,0.2],
+        "2": [-0.31,0.33],
+        "3": [-0.4,0.4],
+        "4": [-0.41,0.45],
+        "5": [-0.44,0.45],
+        "6": [-0.43,0.44],
+        "7": [-0.45,0.4],
+        "8": [-0.46,0.5],
+        "9": [-0.52,0.55],
+        "10": [-0.55,0.6],
+        "11": [-0.6,0.6],
+        "12": [-0.55,0.6],
+        "13": [-0.55,0.55],
+        "14": [-0.55,0.55]
+      },
+      "ina-16": {
+        "1": [-0.24,0.24],
+        "2": [-0.39,0.4],
+        "3": [-0.5,0.52],
+        "4": [-0.55,0.58],
+        "5": [-0.6,0.62],
+        "6": [-0.6,0.65],
+        "7": [-0.64,0.7],
+        "8": [-0.68,0.74],
+        "9": [-0.72,0.8],
+        "10": [-0.78,0.84],
+        "11": [-0.8,0.86],
+        "12": [-0.8,0.88],
+        "13": [-0.8,0.89],
+        "14": [-0.8,0.92]
+      },
+      "ina-17": {
+        "1": [-0.2,0.2],
+        "2": [-0.35,0.37],
+        "3": [-0.45,0.48],
+        "4": [-0.52,0.58],
+        "5": [-0.57,0.62],
+        "6": [-0.6,0.66],
+        "7": [-0.64,0.72],
+        "8": [-0.68,0.78],
+        "9": [-0.74,0.83],
+        "10": [-0.78,0.87],
+        "11": [-0.82,0.92],
+        "12": [-0.82,0.92],
+        "13": [-0.84,0.92],
+        "14": [-0.86,0.96]
+      },
+      "ina-19": {
+        "1": [-0.15,0.16],
+        "2": [-0.27,0.29],
+        "3": [-0.36,0.4],
+        "4": [-0.42,0.48],
+        "5": [-0.47,0.54],
+        "6": [-0.51,0.59],
+        "7": [-0.55,0.64],
+        "8": [-0.6,0.69],
+        "9": [-0.65,0.73],
+        "10": [-0.7,0.79],
+        "11": [-0.74,0.82],
+        "12": [-0.76,0.86],
+        "13": [-0.79,0.89],
+        "14": [-0.81,0.92]
+      }
+    }
+  },
+  "sin_mapa": [
+    {
+      "name": "Alto Paraná (Ciudad del Este, Salto del Guairá, embalse de Itaipú)",
+      "reason": "No hay cero de escala publicado y el río varía decenas de metros dentro de un cañón o embalse: no se puede calcular con honestidad."
+    },
+    {
+      "name": "Río Paraguay al norte de Vallemí (Fuerte Olimpo, Bahía Negra)",
+      "reason": "Humedales muy planos del Pantanal y ceros estimados: un mapa pintaría agua casi en todos lados."
+    },
+    {
+      "name": "Pilcomayo, Chaco y afluentes (Tebicuary, Jejuí, Ypané…)",
+      "reason": "No hay escalas suficientes ni ceros para calcular la altura del agua."
+    }
+  ]
+}

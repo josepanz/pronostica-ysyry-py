@@ -1815,7 +1815,7 @@ async function overlayPixels(page, selector) {
 const S31_POINTS = [
   ['Concepción', -23.406, -57.437, 'nota-zona', 'concepcion'],
   ['Pilar', -26.858, -58.303, 'nota-zona', 'pilar'],
-  ['Encarnación', ENCARNACION_LAT, ENCARNACION_LON, 'nota-corredor', 'pr-embalse'],
+  ['Encarnación', -27.335, -55.875, 'nota-corredor', 'pr-embalse'],
 ];
 async function e2eS28(width, scheme = 'light') {
   const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, colorScheme: scheme, deviceScaleFactor: 1 });

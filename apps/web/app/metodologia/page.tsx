@@ -42,6 +42,12 @@ export default function Metodologia() {
         el error del relieve. Las calles y rutas «probablemente anegadas» son las de OSM cuyo terreno queda bajo ese mismo nivel de agua: es una
         orientación, no un parte de transitabilidad. Números de la calibración, validación y límites en <code>docs/methodology/flood-simulation.md</code> (§S24).
       </p>
+      <p>
+        <strong>Corredor de los ríos Paraguay y Paraná (S31).</strong> Fuera de las zonas de detalle hay un mapa <strong>grueso (90 m)</strong> en una
+        franja a lo largo del río Paraguay (de Vallemí a la confluencia) y del Paraná (de la confluencia a Encarnación). En el Paraná se usan escalas
+        con cero oficial; no hay pronóstico, así que en fechas futuras se supone la última lectura, y en el embalse de Yacyretá el nivel lo fija la
+        represa. Es una orientación: seguí siempre los avisos oficiales.
+      </p>
       <h2>Categorías de información</h2>
       <ul className="cat-list">
         {CATEGORIES.map((c) => (

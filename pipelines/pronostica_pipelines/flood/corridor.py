@@ -35,11 +35,17 @@ from . import optical, roads, terrain
 KM_PER_DEG = 111.19
 PAD_DEG = 0.12
 CRS = "EPSG:4326"
-OPTICAL_DATES = ["2026-12-13", "2026-12-18"]
+# Pasadas Sentinel-2 por río. Paraguay: las de S24 más la del 16-12 (despejada). Paraná: las del 13 y 18-12 salieron nubladas; se
+# usan fechas despejadas con el río alto.
+OPTICAL_DATES = {
+    "paraguay": ["2026-12-13", "2026-12-16", "2026-12-18"],
+    "parana": ["2026-10-26", "2026-11-06", "2026-12-16"],
+}
 MIN_OBS_CELLS = 500
 OFFSET_GRID = np.arange(-3.0, 0.01, 0.25)  # el desvío nunca agrega agua
 CONFLUENCE = (-27.30, -58.60)  # lat, lon de la desembocadura del Paraguay en el Paraná
 RISE_HORIZONS = list(range(1, 15))
+DEM_STEP_M = 0.5  # redondeo del relieve: sin este margen el propio embalse quedaría «seco» por centímetros
 RIVER_QUERY = (
     "[out:json][timeout:200];\n(\n"
     '  way["waterway"="river"]["name"~"Paran"](-27.9,-58.8,-26.9,-55.4);\n'
@@ -302,7 +308,7 @@ def build_tramo(paths: Paths, cfg: dict, tramo: dict, lines: list, boxes: list, 
     ctr = tr * tr.translation(c0, r0)
     reservoir = bool(tramo.get("reservoir"))
     passes = []
-    for day in OPTICAL_DATES:
+    for day in OPTICAL_DATES[tramo["river"]]:
         if code == 1:
             z = paraguay_surface(ctx["profile"], day, ctx["levels"][day], lats, ctx["confluence"][day])
             surface = z[:, None]
@@ -394,11 +400,12 @@ def build(paths: Paths, offline: bool = False, only: list[str] | None = None) ->
         "official_source_url": rcfg["official_source_url"],
         "water_dem_m": dem_water,
         "median_level_m": round(med, 2),
-        "zero_msnm": round(dem_water - med, 2),
+        "zero_msnm": round(dem_water + DEM_STEP_M - med, 2),
         "zero_sigma_m": rcfg["zero_sigma_m"],
     }
     confluence = {
-        d: float(parana_surface(stations, series, d, np.array([CONFLUENCE[1]]))[0]) for d in OPTICAL_DATES
+        d: float(parana_surface(stations, series, d, np.array([CONFLUENCE[1]]))[0])
+        for d in OPTICAL_DATES["paraguay"]
     }
     ctx = {
         "profile": profile,
