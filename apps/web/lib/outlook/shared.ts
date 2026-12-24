@@ -54,3 +54,35 @@ export function outlookSentence(date: string, l: OutlookLevel): string {
   const when = `${Number(d)} de ${MONTHS[Number(m) - 1] ?? ''}`;
   return `Para el ${when}, lo más probable es que el río en Asunción esté en torno a ${m2(l.p50)} m (entre ${m2(l.p10)} y ${m2(l.p90)} m); en el peor caso razonable, ${m2(l.p90)} m.`;
 }
+
+/** Estaciones con perspectiva propia (S27). Asunción es el ancla del perfil: las demás la corrigen en su tramo. */
+export const OUTLOOK_STATIONS: readonly { id: string; name: string }[] = [
+  { id: 'dmh-2000086218', name: 'Asunción' },
+  { id: 'dmh-2000086033', name: 'Bahía Negra' },
+  { id: 'dmh-2000086010', name: 'Fuerte Olimpo' },
+  { id: 'dmh-2000086088', name: 'Vallemí' },
+  { id: 'dmh-2000086134', name: 'Concepción' },
+  { id: 'dmh-2000086183', name: 'Rosario' },
+  { id: 'dmh-2000086211', name: 'Villeta' },
+  { id: 'dmh-2000086254', name: 'Alberdi' },
+  { id: 'dmh-2000086255', name: 'Pilar' },
+];
+export const ANCHOR_STATION_ID = 'dmh-2000086218';
+
+/**
+ * Regla S27 (documentada en docs/methodology/flood-simulation.md): para una fecha de perspectiva, el nivel de cada estación del perfil
+ * del río (distinta de Asunción) es el de SU PROPIA perspectiva publicada y vigente (mediana con banda p10–p90, o p90 en el caso pesimista);
+ * si una estación no tiene perspectiva publicada, vencida, o no cubre la fecha, queda fuera y el perfil la deduce de Asunción (como antes).
+ */
+export function stationLevelsOn(outlooks: Readonly<Record<string, Outlook | null | undefined>> | null | undefined, date: string, today: string, mode: OutlookMode = 'probable'): Record<string, LevelEstimate> | undefined {
+  if (!outlooks) return undefined;
+  const out: Record<string, LevelEstimate> = {};
+  for (const [id, o] of Object.entries(outlooks)) {
+    if (id === ANCHOR_STATION_ID) continue;
+    const u = usableOutlook(o ?? null, today);
+    if (!u) continue;
+    const l = outlookLevelOn(u, date, mode);
+    if (l) out[id] = l.level;
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}

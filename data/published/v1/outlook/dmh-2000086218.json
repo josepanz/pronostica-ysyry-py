@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086218",
-  "generated_at": "2026-12-23T21:37:30Z",
+  "generated_at": "2026-12-24T01:00:06Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
@@ -17,6 +17,16 @@
     "Niveles aguas arriba: ANA Brasil (Ladário, Porto Murtinho)",
     "Caudal modelado GloFAS v4 (Open-Meteo)"
   ],
+  "station_name": "Asunción",
+  "reconstruction": {
+    "proxy_station": "ina-55",
+    "proxy_label": "INA Puerto Pilcomayo (1910+)",
+    "lag_days": -1,
+    "pearson_r": 0.9975,
+    "sigma_new_m": 0.11,
+    "sigma_old_m": 0.11,
+    "history_from": "1910-01-02"
+  },
   "unit": "m",
   "training": {
     "days_with_data": 40192,

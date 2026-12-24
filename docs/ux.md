@@ -51,6 +51,16 @@ Reglas:
 - Límites: sin MediaRecorder (Safari antiguo) no se ofrece video, pero sí imagen y GIF. En `/escenarios` con cota hipotética solo hay imagen
   (no hay fechas que recorrer).
 
+## Colores: claro, oscuro o del sistema
+
+- Selector en el encabezado (`components/ThemePicker.tsx` + `lib/ux/theme.ts`): **Sistema** (por defecto), **Claro**, **Oscuro**.
+  En pantallas angostas (y entre 860 y 1100 px, donde el menú no sobra) se ve solo el ícono. Se guarda en `localStorage['pronostica:tema']` y se aplica con `data-theme` en
+  `<html>`; un script mínimo en `<head>` lo pone antes del primer dibujo.
+- En `app/globals.css`, los colores salen siempre de variables. Los dos bloques oscuros (`[data-theme='oscuro']` y el del
+  sistema) tienen que ser iguales (hay una prueba). No poner fondos claros fijos con letra heredada.
+- Quedan claros a propósito en los dos temas: los gráficos, el mapa base, las muestras de la leyenda que copian colores del
+  mapa y la imagen/video que se descarga. La portada y el encabezado son siempre oscuros.
+
 ## Lugares de referencia, zonas y defensas (S28)
 
 - «Lugares de referencia» vive en «Capas y opciones del mapa» (encendida; se ven desde el zoom 13, nombres desde 14,5). Íconos
@@ -58,8 +68,8 @@ Reglas:
   nombre, tipo y «¿Me llega el agua aquí?».
 - La búsqueda muestra un grupo «Lugares de referencia» mientras se escribe (desde 3 letras), con «cerca de Barrio, Ciudad».
   Otro grupo (barrios y ciudades) puede convivir: cada grupo tiene su título.
-- Fuera de toda área con mapa se dice «sin mapa de agua» y en qué ciudades sí hay. En las zonas del corredor el aviso «estimación
-  más incierta» está siempre a la vista; el porqué se pliega.
+- Fuera de toda área con mapa se dice «sin mapa de agua» y en qué ciudades sí hay. Hoy solo tiene mapa el área
+  piloto. Si se reactiva una zona, su aviso «estimación más incierta» va siempre a la vista y el porqué se pliega.
 - Defensas: «Detrás de la costanera o defensa: protegido mientras el río en X no supere ~N m (estimado…)». Si la última lectura
   ya supera N, se agrega «no cuentes con esa protección».
 - Las calles naranjas tienen casilla propia (encendida por defecto); rojo y violeta no cambian.

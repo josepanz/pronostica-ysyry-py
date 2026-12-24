@@ -92,6 +92,7 @@ El mapa base usa teselas de OpenFreeMap (configurable con `NEXT_PUBLIC_MAP_STYLE
 ## S20 — datos y métodos añadidos
 - Open-Meteo (pronóstico de lluvia a 16 días, consultado desde el navegador y por el aviso diario): CC BY 4.0, «Weather data by Open-Meteo.com».
 - CHIRPS v3.0 mensual (lluvia areal de la cuenca alta; análisis `analyze outlook-rain`): ver DATA_LICENSES §8.
+- OpenStreetMap (índice de lugares de Paraguay `places/index.json`, S27): © colaboradores de OpenStreetMap, ODbL 1.0.
 - OpenStreetMap (drenes, zanjas y alcantarillas, capa `osm-pilot-drainage`): © colaboradores de OpenStreetMap, ODbL 1.0.
 - Barnes, Lehman y Mulla (2014), *Priority-Flood*, Computers & Geosciences 62: algoritmo implementado de forma propia (sin código de terceros).
 
@@ -100,5 +101,5 @@ El mapa base usa teselas de OpenFreeMap (configurable con `NEXT_PUBLIC_MAP_STYLE
 
 ## S23 — datos añadidos
 - Estaciones meteorológicas automáticas (EMAS) de la DMH (`emas/data.json` y listado «Precipitación Acumulada»): licencia desconocida — pendiente de verificación; atribución a la DMH. Ver DATA_LICENSES §14.
-- OpenStreetMap (lugares de referencia, costaneras/terraplenes/muros y cauces del corredor, S28): © colaboradores de OpenStreetMap, ODbL 1.0.
+- OpenStreetMap (lugares de referencia, costaneras/terraplenes/muros, S28): © colaboradores de OpenStreetMap, ODbL 1.0.
 - Sentinel-2 y JRC Global Surface Water (contraste manual de las zonas, S28): datos de Copernicus / CE JRC; no se redistribuyen.

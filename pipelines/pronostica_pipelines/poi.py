@@ -60,12 +60,13 @@ CATEGORIES: list[tuple[str, str, list[tuple[str, tuple[str, ...]]]]] = [
 
 
 def areas() -> list[dict]:
-    """Área piloto (config/regions.yml) + zonas del corredor (curated/flood_zones.yml)."""
+    """Área piloto (config/regions.yml) + recortes del corredor (curated/flood_zones.yml, activos o no)."""
     out = [
         {"id": r["id"], "name": r["name"], "bbox": r["bbox"]}
         for r in yaml.safe_load((CONFIG_DIR / "regions.yml").read_text("utf-8"))["regions"]
     ]
-    zones = yaml.safe_load((CURATED_DIR / "flood_zones.yml").read_text("utf-8"))["zones"]
+    cfg = yaml.safe_load((CURATED_DIR / "flood_zones.yml").read_text("utf-8"))
+    zones = cfg["zones"] + cfg.get("withdrawn", [])  # los lugares no dependen de que haya mapa de agua
     return out + [{"id": z["id"], "name": z["name"], "bbox": z["bbox"]} for z in zones]
 
 

@@ -739,6 +739,25 @@ export interface Outlook {
   extrapolation?: { flag: boolean; reasons: string[]; note: string };
   band?: string;
   history?: { runs: number; first_origin_date: string; verified_points: number; mae_7d_m: number | null; mae_7d_n: number; backtest_mae_7d_m: number | null };
+  /** S27: nombre de la estación y de dónde sale su serie larga. */
+  station_name?: string;
+  reconstruction?: { proxy_station: string; proxy_label?: string; lag_days: number; pearson_r: number; sigma_new_m: number; sigma_old_m: number; history_from: string };
+}
+/** S27: índice de lugares de Paraguay (contracts/places-index.schema.json). Fila: [nombre, tipo, departamento, lat, lon, caja?]. */
+export type PlaceRow = [string, number, number, number, number] | [string, number, number, number, number, [number, number, number, number]];
+export interface PlacesIndex {
+  dataset: 'places-py';
+  version: 1;
+  generated_at: string;
+  osm_data_timestamp?: string | null;
+  license: string;
+  attribution: string;
+  source: string;
+  types: string[];
+  departments: string[];
+  columns: string[];
+  items: PlaceRow[];
+  note: string;
 }
 export interface OutlookHistory {
   station_id: string;
@@ -958,4 +977,21 @@ export interface PoiData {
   categories: { id: string; label: string }[];
   localities: string[];
   points: PoiPoint[];
+}
+
+// --- S30: titulares de prensa (contracts/news.schema.json) ---
+export interface NewsItem {
+  title: string;
+  outlet: string;
+  published_at: string;
+  url: string;
+  summary: string | null;
+}
+
+export interface News {
+  updated_at: string;
+  retention_days: number;
+  max_items: number;
+  sources: { id: string; outlet: string; feed_url: string; ok: boolean }[];
+  items: NewsItem[];
 }

@@ -1,7 +1,7 @@
 {
   "dataset": "river-water-profile",
   "version": "1",
-  "generated_at": "2026-12-24T01:21:44Z",
+  "generated_at": "2026-12-24T02:35:12Z",
   "method": "Perfil de la superficie del agua a lo largo del río Paraguay a partir de las escalas de la DMH. Cero_i = z_DEM_i − (a_i + b_i · L_A0), con L_A = a + b·L entre escalas; ver docs/methodology/flood-simulation.md (S24).",
   "notice": "Ceros estimados (salvo Asunción): estimación no oficial con ±1 m o más de incertidumbre.",
   "anchor": {

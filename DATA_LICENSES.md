@@ -115,6 +115,17 @@ Los textos de licencia y atribución se copian literalmente de `sources.yml`. Do
 | Atribución | Fuente: MADES – SIAGUAPY (Inventario Nacional del Agua). Red hídrica: Servicio Geográfico Militar vía INE, 2022 (preliminar); cuencas: MADES, 2012; unidades: MADES, Res. 376/2012 y 521/2019 |
 | Restricciones | Escala sin declarar. Humedales trae en su metadato «solo dará uso oficial a la misma y no entregará la información a terceros»: excluido. Si el MADES indica condiciones por escrito, prevalecen y la capa se retira o se ajusta. |
 
+### Titulares de prensa (RSS y sitemaps de noticias, S30)
+
+| Campo | Valor |
+|---|---|
+| Organismo | ABC Color, Última Hora, La Nación, El Nacional, Megacadena, ADN Digital |
+| URL | Feeds listados en [docs/data-sources/noticias.md](docs/data-sources/noticias.md) |
+| Uso en el proyecto | «Qué dice la prensa»: título, medio, fecha, enlace a la nota original y el resumen del propio feed (≤ 200 caracteres), en `news/latest.json`. Retención 90 días, máximo 200. |
+| Licencia | Sin licencia abierta: los derechos son de cada medio. Se usa como cita y enlace; no se copia el texto de las notas ni imágenes. **No** está cubierto por la licencia del repositorio. |
+| Atribución | Nombre del medio y enlace a la nota en cada titular |
+| Restricciones | Titulares no verificados. A pedido de un medio se retiran sus titulares. |
+
 ## Correcciones y evidencia
 
 - Toda corrección de un valor publicado queda en `corrections/{station_id}.json` con motivo, evidencia (título y URL), quién y cuándo la decidió. El valor corregido figura con `quality: "estimated"` y `raw_value` con el texto original de la fuente.
@@ -259,12 +270,28 @@ Otros usos nuevos de S20 ya cubiertos arriba: Open-Meteo (§9, ahora también a 
 |---|---|
 | Organismo | OpenStreetMap contributors |
 | URL | https://www.openstreetmap.org/copyright ; Overpass https://overpass-api.de |
-| Uso en el proyecto | `poi/places.json` (comercios, estaciones, salud, escuelas, iglesias, etc.; `ingest poi`, semanal), `scenarios/defenses.geojson` y cauces de las zonas (`flood zones`). Una consulta por corrida. |
+| Uso en el proyecto | `poi/places.json` (comercios, estaciones, salud, escuelas, iglesias, etc.; `ingest poi`, semanal), `scenarios/defenses.geojson` (`flood zones`). Una consulta por corrida. |
 | Licencia | ODbL 1.0 |
 | Atribución | © OpenStreetMap contributors (ODbL), visible en el mapa |
 
-Los recortes FABDEM de Concepción, Villeta, Alberdi y Pilar y sus derivados (`connect-level-*`, `protection-*`, cotas de
-defensas) están bajo CC BY-NC-SA 4.0, igual que la entrada de FABDEM.
+Las cotas de defensas y `protection-*` derivan de FABDEM (CC BY-NC-SA 4.0), igual que la entrada de FABDEM.
 
 ### No usadas (S24)
 SWOT (NASA/CNES, PO.DAAC), Hydroweb y DAHITI: no se usaron porque exigen una cuenta personal (Earthdata / registro); sin credenciales del dueño del proyecto no se obtuvieron alturas del agua independientes para los ceros de las escalas.
+
+### 18. OpenStreetMap — índice de lugares de Paraguay (S27)
+
+| Campo | Valor |
+|---|---|
+| Organismo | OpenStreetMap contributors |
+| URL | https://overpass-api.de/ |
+| Términos | https://www.openstreetmap.org/copyright |
+| Uso en el proyecto | Índice de búsqueda `places/index.json` (nombre, tipo, departamento, centro y caja de departamentos y distritos). Detalle y motivo de no usar el INE en `docs/data-sources/admin-boundaries.md`. |
+| Licencia | ODbL 1.0 (datos © OpenStreetMap contributors) |
+| Atribución | © OpenStreetMap contributors (ODbL) |
+| Restricciones | ODbL: atribución visible y la base derivada se redistribuye bajo ODbL. Cobertura desigual; no es un límite oficial. |
+
+### Series largas de otras estaciones (S27)
+
+Las perspectivas de Bahía Negra, Fuerte Olimpo, Vallemí, Concepción, Rosario, Villeta, Alberdi y Pilar reutilizan las series ya listadas (§ DMH, § 12 INA Argentina y la serie ANA Brasil de S14) como proxies por regresión; no
+incorporan fuentes nuevas. Cada `outlook/{estación}.reconstructed.json` declara el proxy usado y los valores no observados llevan calidad `p`/`i` (nunca `d`).

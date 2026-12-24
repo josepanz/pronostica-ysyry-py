@@ -5,7 +5,7 @@ import { MIN_QUERY, searchPoi } from '@/lib/poi/search';
 import { usePoi } from '@/lib/poi/usePoi';
 
 /** Lugares de referencia que coinciden con lo que se va escribiendo (S28). No envía nada a ningún servidor. */
-export function PoiSuggestions({ query, getReference, onChoose }: { query: string; getReference: () => LatLon; onChoose: (p: LatLon) => void }) {
+export function PoiSuggestions({ query, getReference, onChoose }: { query: string; getReference: () => LatLon; onChoose: (p: LatLon, name: string) => void }) {
   const [chosen, setChosen] = useState<string | null>(null);
   const isText = query.trim().length >= MIN_QUERY && parseLocationInput(query, getReference()).status === 'search';
   const data = usePoi(isText);
@@ -21,7 +21,7 @@ export function PoiSuggestions({ query, getReference, onChoose }: { query: strin
               type="button"
               onClick={() => {
                 setChosen(query);
-                onChoose({ lat: r.lat, lon: r.lon });
+                onChoose({ lat: r.lat, lon: r.lon }, r.name);
               }}
             >
               {r.name} <span className="muted">· {r.category}{r.locality && ` · cerca de ${r.locality}`}</span>

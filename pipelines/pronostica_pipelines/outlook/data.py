@@ -50,10 +50,10 @@ def glofas_log_q(paths: Paths, first: date, n: int, point: str = "asuncion") -> 
     return np.log(q)
 
 
-def build_data(paths: Paths, rec: Reconstruction) -> Data:
+def build_data(paths: Paths, rec: Reconstruction, glofas_point: str = "asuncion") -> Data:
     n = len(rec.value)
     return Data(
-        first=rec.first, x=rec.value.copy(), lq=glofas_log_q(paths, rec.first, n),
+        first=rec.first, x=rec.value.copy(), lq=glofas_log_q(paths, rec.first, n, glofas_point),
         lad=_upstream(paths, LADARIO, rec.first, n), pm=_upstream(paths, PORTO_MURTINHO, rec.first, n),
     )  # fmt: skip
 

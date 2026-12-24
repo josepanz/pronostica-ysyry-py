@@ -30,7 +30,7 @@ MODEL_LABELS = {
     "analog": "Años análogos (años con nivel y tendencia parecidos en la misma fecha)",
     "ridge_loc": "Regresión con el propio río (nivel y tendencias de 7, 30 y 90 días)",
     "ridge_up": "Regresión con el propio río + niveles aguas arriba (Ladário, Porto Murtinho)",
-    "ridge_glofas": "Regresión con el propio río + caudal modelado GloFAS de hoy en Asunción (desde 1997)",
+    "ridge_glofas": "Regresión con el propio río + caudal modelado GloFAS de hoy en la estación (desde 1997)",
 }
 MONTH_CENTER_DOY = {m: (date(2001, m, 15) - date(2001, 1, 1)).days + 1 for m in range(1, 13)}
 

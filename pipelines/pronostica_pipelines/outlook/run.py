@@ -26,12 +26,22 @@ from .models import (
     predict_models,
 )  # fmt: skip
 from .reconstruct import STATION_ID, Reconstruction, build
+from .stations import (  # noqa: F401
+    EPOCH_SPLIT,
+    MIN_R,
+    OTHER_STATIONS,
+    PROXY_LABELS,
+    STATIONS,
+    StationSpec,
+    reconstruct_station,
+)
 
 MIN_END = date.fromisoformat(os.environ.get("OUTLOOK_MIN_END", "2027-03-31"))  # horizonte MÍNIMO (piso, no tope)
 MAX_HORIZON = int(os.environ.get("OUTLOOK_MAX_DAYS", "200"))  # alcance del ensamble GloFAS (≈ julio 2027)
 LONG_RANGE_FROM_DAYS = 110  # más allá de esto la evaluación tiene menos orígenes independientes: más incierto
 KEY_DATES = (date(2027, 1, 31), date(2027, 2, 28), date(2027, 3, 31), date(2027, 4, 30), date(2027, 5, 31), date(2027, 6, 30))
 ANALOG_KEYS = 3
+PUBLISH_FROM = date(2020, 1, 1)  # filas publicadas de las reconstrucciones que no son la de Asunción
 MAX_AGE_DAYS = 3
 HISTORY_H = tuple(range(7, 206, 7))
 REPORT_H = (7, 14, 30, 60, 90, 100, 130, 150, 175, 200)
@@ -40,17 +50,42 @@ DISCLAIMER = (
     "nuevos y va mejorando. Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones "
     "de las autoridades."
 )
-LIMITATIONS = [
+LIMITATIONS_ASU = [
     "No hay habilidad de pronóstico de lluvia a 3 meses: lo que aporta el modelo es el estado actual del río y de la cuenca (nivel, tendencia, caudal modelado) y cómo evolucionaron años parecidos; no sabe cuánto va a llover.",
     "El historial (1910–2020) es una reconstrucción a partir de Puerto Pilcomayo (INA) con un offset que cambió ≈ 0,18 m entre épocas; los niveles de años distintos no son exactamente comparables.",
     "Las bandas p10–p90 se calibran con el backtest de 1945–2026; si el régimen cambia (cauce, cero de escala, clima), pueden quedar cortas: la cobertura real figura en la evaluación.",
     "El nivel actual está en el borde superior de lo visto en el entrenamiento reciente: los modelos lineales pueden subestimar o sobrestimar en extremos nunca vistos.",
     "No es profundidad de agua en ningún barrio ni una alerta oficial.",
 ]
+LIMITATIONS = LIMITATIONS_ASU
 SOURCES = [
     "Serie reconstruida de Asunción (DMH + Puerto Pilcomayo INA + prensa verificada)",
     "Niveles aguas arriba: ANA Brasil (Ladário, Porto Murtinho)", "Caudal modelado GloFAS v4 (Open-Meteo)",
 ]
+
+
+def _limitations(spec: StationSpec, rec: Reconstruction) -> list[str]:
+    if spec.id == STATION_ID:
+        return LIMITATIONS_ASU
+    m = rec.meta["method"]
+    first_year = rec.meta["period"]["start"][:4]
+    return [
+        LIMITATIONS_ASU[0],
+        f"El historial ({first_year}–2020) es una reconstrucción por regresión lineal sobre {PROXY_LABELS.get(m['proxy_station'], m['proxy_station'])} (rezago {m['lag_days']:+d} días, r = {m['overlap_pearson_r']}) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±{m['epoch_extra_sigma_m']} m de incertidumbre de cambio de época. Los niveles de años distintos no son exactamente comparables.",  # noqa: E501
+        LIMITATIONS_ASU[2],
+        "La regresión extrapola fuera del rango visto en 2021–2026: las crecidas o estiajes extremos históricos pueden estar peor reconstruidos que su σ.",
+        LIMITATIONS_ASU[4],
+    ]
+
+
+def _sources(spec: StationSpec, rec: Reconstruction) -> list[str]:
+    if spec.id == STATION_ID:
+        return SOURCES
+    m = rec.meta["method"]
+    return [
+        f"Serie reconstruida de {spec.name} (DMH 2021+ y {PROXY_LABELS.get(m['proxy_station'], m['proxy_station'])} por regresión)",
+        "Niveles aguas arriba: ANA Brasil (Ladário, Porto Murtinho)", f"Caudal modelado GloFAS v4 (Open-Meteo), punto {spec.glofas}",
+    ]
 
 
 def _r(x, nd=3):
@@ -105,8 +140,8 @@ def _glofas_oracle(d: Data, horizons=(30, 60, 90)) -> list[dict]:
     return out
 
 
-def _glofas_signal(paths: Paths, origin: date) -> dict | None:
-    doc = read_json(paths.published / "glofas" / "asuncion.forecast.json")
+def _glofas_signal(paths: Paths, origin: date, point: str = "asuncion") -> dict | None:
+    doc = read_json(paths.published / "glofas" / f"{point}.forecast.json")
     if not doc:
         return None
     rows = doc["rows"]
@@ -147,8 +182,8 @@ def _interp_path(hs: list[int], qs: np.ndarray, hmax: int) -> np.ndarray:
     return np.sort(sm, axis=1)
 
 
-def load_history(paths: Paths) -> dict:
-    return read_json(paths.published / "outlook" / f"{STATION_ID}.history.json") or {"runs": []}
+def load_history(paths: Paths, station_id: str = STATION_ID) -> dict:
+    return read_json(paths.published / "outlook" / f"{station_id}.history.json") or {"runs": []}
 
 
 def verify(runs: list[dict], rec: Reconstruction) -> dict:
@@ -170,13 +205,28 @@ def verify(runs: list[dict], rec: Reconstruction) -> dict:
 
 
 def run_outlook(paths: Paths, now: datetime | None = None, grid_h: tuple[int, ...] = GRID_H) -> dict:
+    """Perspectiva de Asunción (estación de referencia; reconstrucción con extremos ANNP y prensa)."""
+    return run_station(paths, now, grid_h, STATIONS[STATION_ID])
+
+
+def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spec: StationSpec) -> dict:
     now = now or datetime.now(UTC)
     out_dir = paths.published / "outlook"
-    rec = build(paths, now)
+    sid = spec.id
+    rec = build(paths, now) if sid == STATION_ID else reconstruct_station(paths, spec, now)
     if rec is None:
-        return {"status": "skipped", "reason": "sin series de entrada (DMH/INA)"}
-    write_validated(out_dir / f"{STATION_ID}.reconstructed.json", "reconstructed-series", rec.to_artifact(now), compact=True)
-    d = build_data(paths, rec)
+        return {"status": "skipped", "station_id": sid, "reason": "sin series de entrada (DMH/proxy)"}
+    # Asunción se publica entera (es proxy candidato de otras estaciones); las demás, solo desde PUBLISH_FROM.
+    art = rec.to_artifact(now, since=None if sid == STATION_ID else PUBLISH_FROM)
+    write_validated(out_dir / f"{sid}.reconstructed.json", "reconstructed-series", art, compact=True)
+    limitations, sources = _limitations(spec, rec), _sources(spec, rec)
+    m_rec = rec.meta["method"]
+    reconstruction = {
+        "proxy_station": m_rec["proxy_station"], "proxy_label": PROXY_LABELS.get(m_rec["proxy_station"], m_rec["proxy_station"]),
+        "lag_days": m_rec["lag_days"], "pearson_r": m_rec["overlap_pearson_r"], "sigma_new_m": m_rec["sigma_new_m"],
+        "sigma_old_m": m_rec["sigma_old_m"], "history_from": rec.meta["period"]["start"],
+    }  # fmt: skip
+    d = build_data(paths, rec, spec.glofas)
     fin = np.nonzero(np.isfinite(d.x))[0]
     origin = int(fin[-1])
     origin_date = d.first + timedelta(days=origin)
@@ -189,7 +239,7 @@ def run_outlook(paths: Paths, now: datetime | None = None, grid_h: tuple[int, ..
     sel = bt.select(summary, grid_h)
     margins = {k: bt.conformal_margin(v, d) for k, v in res.items()}
     evaluation = {
-        "station_id": STATION_ID, "generated_at": iso(now), "model_version": __version__,
+        "station_id": sid, "generated_at": iso(now), "model_version": __version__,
         "protocol": {
             "origins": "octubre–marzo, cada 3 días", "horizons_days": list(grid_h), "block_years": bt.BLOCK_YEARS,
             "first_test_year": bt.FIRST_TEST_YEAR, "season_months": list(SEASON_MONTHS), "periods": {k: list(v) for k, v in bt.PERIODS.items()},
@@ -202,29 +252,31 @@ def run_outlook(paths: Paths, now: datetime | None = None, grid_h: tuple[int, ..
         "metrics": _metrics_rows(summary, grid_h),
         "margins": [{"model": m, "horizon_days": h, "margin_m": _r(v)} for (m, h), v in sorted(margins.items()) if v is not None],
         "glofas_oracle": _glofas_oracle(d),
-        "limitations": LIMITATIONS,
+        "limitations": limitations,
     }  # fmt: skip
-    write_validated(out_dir / f"{STATION_ID}.evaluation.json", "outlook-evaluation", evaluation)
+    write_validated(out_dir / f"{sid}.evaluation.json", "outlook-evaluation", evaluation)
 
     # ---- pronóstico de hoy (reentrenado con todos los datos) ----
-    hist = load_history(paths)
+    hist = load_history(paths, sid)
     dmh_days = int((rec.qual == "d").sum())
     n_days = int(np.isfinite(rec.value).sum())
     base = {
-        "station_id": STATION_ID, "generated_at": iso(now), "model_version": __version__, "minimum_end": MIN_END.isoformat(), "long_range_from_days": LONG_RANGE_FROM_DAYS,
-        "disclaimer": DISCLAIMER, "limitations": LIMITATIONS, "sources": SOURCES, "unit": "m",
+        "station_id": sid, "generated_at": iso(now), "model_version": __version__, "minimum_end": MIN_END.isoformat(), "long_range_from_days": LONG_RANGE_FROM_DAYS,
+        "disclaimer": DISCLAIMER, "limitations": limitations, "sources": sources, "station_name": spec.name, "reconstruction": reconstruction, "unit": "m",
         "training": {"days_with_data": n_days, "days_dmh_observed": dmh_days, "period_start": rec.meta["period"]["start"], "period_end": rec.meta["period"]["end"], "runs_to_date": len(hist["runs"]) + 1},  # noqa: E501
     }  # fmt: skip
     reasons = []
+    if m_rec["overlap_pearson_r"] < MIN_R:
+        reasons.append(f"La reconstrucción histórica es demasiado pobre (r = {m_rec['overlap_pearson_r']} < {MIN_R}).")
     if month not in SEASON_MONTHS:
         reasons.append("El origen está fuera de la temporada evaluada (octubre–marzo): no hay backtest que respalde la perspectiva.")
     if age > MAX_AGE_DAYS:
         reasons.append(f"La última observación tiene {age} días de antigüedad (máximo {MAX_AGE_DAYS}).")
     if not sel:
-        reasons.append("El backtest no produjo horizontes evaluables.")
+        reasons.append("El backtest no produjo horizontes evaluables (historia reconstruida demasiado corta o sin datos suficientes).")
     if reasons:
         doc = {**base, "status": "withheld", "withheld_reasons": reasons, "origin": {"date": origin_date.isoformat(), "level_m": _r(d.x[origin], 2)}}
-        write_validated(out_dir / f"{STATION_ID}.json", "outlook", doc)
+        write_validated(out_dir / f"{sid}.json", "outlook", doc)
         return doc
 
     hmax = min(max(grid_h), MAX_HORIZON)
@@ -243,7 +295,7 @@ def run_outlook(paths: Paths, now: datetime | None = None, grid_h: tuple[int, ..
     for k, label in (("lvl", "el nivel"), ("d30", "la subida de los últimos 30 días")):
         v = f_win[k][np.isfinite(f_win[k])]
         if np.isfinite(f_now[k][0]) and f_now[k][0] > np.percentile(v, 99):
-            out_range.append(f"{label} de hoy ({_r(f_now[k][0], 2)} m) supera el percentil 99 de esta época del año en 1910–{origin_date.year - 1} ({_r(np.percentile(v, 99), 2)} m)")  # noqa: E501
+            out_range.append(f"{label} de hoy ({_r(f_now[k][0], 2)} m) supera el percentil 99 de esta época del año en {rec.meta["period"]["start"][:4]}–{origin_date.year - 1} ({_r(np.percentile(v, 99), 2)} m)")  # noqa: E501
     extrapolation = bool(out_range)
     q_grid = [np.full(3, d.x[origin])]
     model_at: list[str] = ["-"]
@@ -315,7 +367,7 @@ def run_outlook(paths: Paths, now: datetime | None = None, grid_h: tuple[int, ..
         "horizon_days": hmax, "columns": ["date", "horizon_days", "p10", "p50", "p90"], "rows": rows,
         "model_by_horizon": [{"horizon_days": h, "model": sel[min(sel, key=lambda k: abs(k - h))]["model"]} for h in grid],
         "key_dates": key, "analogs": analogs, "official_projections": _official_projections(origin_date),
-        "glofas_signal": _glofas_signal(paths, origin_date), "skill": skill,
+        "glofas_signal": _glofas_signal(paths, origin_date, spec.glofas), "skill": skill,
         "extrapolation": {"flag": extrapolation, "reasons": out_range, "note": "Si es verdadero, el estado actual está fuera de lo visto en esta época del año: la banda p10–p90 se ensancha con la de los años análogos y la incertidumbre real es mayor que la del backtest." if extrapolation else "El estado actual está dentro del rango visto en esta época del año."},  # noqa: E501
         "band": "p10–p90 calibrada con margen CQR del backtest (ver evaluación); la línea es la mediana p50.",
     }  # fmt: skip
@@ -335,14 +387,31 @@ def run_outlook(paths: Paths, now: datetime | None = None, grid_h: tuple[int, ..
         "runs": len(runs), "first_origin_date": runs[0]["origin_date"], "verified_points": ver["verified_points"],
         "mae_7d_m": r7["mae_m"] if r7 else None, "mae_7d_n": r7["n"] if r7 else 0, "backtest_mae_7d_m": (bt7 or {}).get("recent_mae_m") or (bt7 or {}).get("historic_mae_m"),
     }  # fmt: skip
-    hist_doc = {"station_id": STATION_ID, "generated_at": iso(now), "note": "Una corrida por día (por fecha de origen). Cada pronóstico archivado se compara con lo observado por la DMH cuando llega la fecha objetivo.", "runs": runs, "verification": ver}  # noqa: E501
-    write_validated(out_dir / f"{STATION_ID}.history.json", "outlook-history", hist_doc)
-    write_validated(out_dir / f"{STATION_ID}.json", "outlook", doc)
+    hist_doc = {"station_id": sid, "generated_at": iso(now), "note": "Una corrida por día (por fecha de origen). Cada pronóstico archivado se compara con lo observado por la DMH cuando llega la fecha objetivo.", "runs": runs, "verification": ver}  # noqa: E501
+    write_validated(out_dir / f"{sid}.history.json", "outlook-history", hist_doc)
+    write_validated(out_dir / f"{sid}.json", "outlook", doc)
     return doc
 
 
 def format_report(doc: dict) -> str:
     if doc.get("status") != "published":
-        return f"forecast outlook: {doc.get('status')} {doc.get('withheld_reasons') or doc.get('reason')}"
+        return f"forecast outlook {doc.get('station_id', '')}: {doc.get('status')} {doc.get('withheld_reasons') or doc.get('reason')}"
     ks = "; ".join(f"{k['date']}: {k['p50']} m ({k['p10']}–{k['p90']})" for k in doc["key_dates"])
     return f"forecast outlook {doc['station_id']}: origen {doc['origin']['date']} {doc['origin']['level_m']} m → {ks}"
+
+
+def run_all(paths: Paths, now: datetime | None = None, grid_h: tuple[int, ...] = GRID_H, stations: tuple[str, ...] | None = None) -> dict[str, dict]:
+    """Asunción primero (otras estaciones la usan como proxy candidato) y luego las demás; una falla no frena al resto."""
+    import time
+    import traceback
+
+    out: dict[str, dict] = {}
+    for sid in stations or (STATION_ID, *OTHER_STATIONS):
+        t0 = time.time()
+        try:
+            out[sid] = run_station(paths, now, grid_h, STATIONS[sid])
+        except Exception as e:  # noqa: BLE001 — falla blanda por estación
+            traceback.print_exc()
+            out[sid] = {"status": "error", "station_id": sid, "reason": f"{type(e).__name__}: {e}"}
+        out[sid]["_seconds"] = round(time.time() - t0, 1)
+    return out

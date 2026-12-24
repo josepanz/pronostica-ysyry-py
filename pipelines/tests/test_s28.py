@@ -132,6 +132,25 @@ def test_published_artifacts_are_valid_and_consistent():
     validate("poi", json.loads((paths.published / "poi" / "places.json").read_text("utf-8")))
 
 
+ZONE = {"id": "prueba", "name": "Prueba", "station_id": "x", "bbox": [-57.5, -23.46, -57.38, -23.35]}
+
+
 def test_zones_query_is_one_request():
-    q = Z.zones_query([-57.75, -25.4, -57.35, -25.05], Z.load_zones())
+    q = Z.zones_query([-57.75, -25.4, -57.35, -25.05], [ZONE])
     assert q.count("[out:json]") == 1 and "waterway" in q and "retaining_wall" in q
+
+
+def test_withdrawn_zones_publish_no_water_but_keep_places():
+    paths = Paths()
+    assert Z.load_zones() == []
+    data = json.loads((paths.published / "scenarios" / "zones.json").read_text("utf-8"))
+    assert data["zones"] == []
+    published = {p.name for p in (paths.published / "scenarios").glob("*.tif")}
+    assert published == {"connect-level-gran-asuncion-limpio.tif", "protection-gran-asuncion-limpio.tif"}
+    assert {"concepcion", "pilar", "alberdi", "villeta"} <= {a["id"] for a in poi.areas()}
+
+
+def test_defenses_outside_the_mapped_areas_are_dropped():
+    line = {"geometry": {"coordinates": [[-58.3, -26.85], [-58.31, -26.86]]}}
+    assert not Z._touches(line, [[-57.75, -25.4, -57.35, -25.05]])
+    assert Z._touches(line, [[-58.36, -26.91, -58.25, -26.82]])

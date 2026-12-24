@@ -52,6 +52,7 @@ import { IconCloudRain, IconPin } from './Icons';
 import { DateRangeControls, useRangePlayer } from './DateRangeControls';
 import { LocationPicker } from './LocationPicker';
 import { PlaceRain } from './PlaceRain';
+import { OutsideRiver } from './OutsideRiver';
 import { pondingAt, type PondingResult } from '@/lib/citizen/pluvial';
 import { clientData } from '@/lib/data/client';
 import type { PluvialManifest } from '@/lib/contracts';
@@ -125,7 +126,7 @@ function Loaded({ data }: { data: ScenarioData }) {
   const [date, setDate] = useState<string>(() => initial.shown ?? initial.range?.to ?? today);
   const [saved, setSaved] = useState<SavedPlace[]>(() => loadPlaces(window.localStorage));
   const [candidate, setCandidate] = useState<LatLon | null>(() => (initial.lat !== null && initial.lon !== null ? { lat: initial.lat, lon: initial.lon } : null));
-  const [candidateName] = useState(initial.name);
+  const [candidateName, setCandidateName] = useState(initial.name);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [terrain, setTerrain] = useState<Record<string, PlaceTerrain>>({});
   const requested = useRef(new Set<string>());
@@ -162,8 +163,9 @@ function Loaded({ data }: { data: ScenarioData }) {
   }, [saved, candidate, candidateName]);
   const active = entries.find((e) => e.id === activeId) ?? entries[entries.length - 1] ?? null;
 
-  const pick = useCallback((p: LatLon) => {
+  const pick = useCallback((p: LatLon, label?: string) => {
     setCandidate(p);
+    setCandidateName(label ?? null);
     setActiveId('candidato');
     setFocus({ ...p, n: Date.now() });
     setMsg(null);
@@ -243,12 +245,12 @@ function Loaded({ data }: { data: ScenarioData }) {
   const days = useMemo(() => nextDays(today, HORIZON), [today]);
   const riverBy = useMemo(() => {
     const m = new Map<string, RiverForDate>();
-    for (const d of days) m.set(d, riverForScenario({ date: d, today, observations: obs, presets, trend, outlook, history }, scenario));
+    for (const d of days) m.set(d, riverForScenario({ date: d, today, observations: obs, presets, trend, outlook, stationOutlooks: data.stationOutlooks, history }, scenario));
     return m;
-  }, [days, today, obs, presets, trend, outlook, scenario, history]);
+  }, [days, today, obs, presets, trend, outlook, scenario, data.stationOutlooks, history]);
   const river: RiverForDate = useMemo(
-    () => riverBy.get(date) ?? riverForScenario({ date, today, observations: obs, presets, trend, outlook, history }, scenario),
-    [riverBy, date, today, obs, presets, trend, outlook, scenario, history],
+    () => riverBy.get(date) ?? riverForScenario({ date, today, observations: obs, presets, trend, outlook, stationOutlooks: data.stationOutlooks, history }, scenario),
+    [riverBy, date, today, obs, presets, trend, outlook, scenario, data.stationOutlooks, history],
   );
   const past = date < today;
   const last = obs[obs.length - 1] ?? null;
@@ -350,7 +352,7 @@ function Loaded({ data }: { data: ScenarioData }) {
     [],
   );
   const frameInfo = (d: string): FrameInfo => {
-    const r = riverBy.get(d) ?? riverForScenario({ date: d, today, observations: obs, presets, trend, outlook, history }, scenario);
+    const r = riverBy.get(d) ?? riverForScenario({ date: d, today, observations: obs, presets, trend, outlook, stationOutlooks: data.stationOutlooks, history }, scenario);
     return {
       range,
       date: d,
@@ -389,7 +391,7 @@ function Loaded({ data }: { data: ScenarioData }) {
           saved={saved}
           point={active ? { lat: active.lat, lon: active.lon } : null}
           getReference={() => ({ lat: -25.28, lon: -57.63 })}
-          onSelect={(p) => pick(p)}
+          onSelect={(p, _source, label) => pick(p, label)}
           mapHint="También podés tocar un punto en el mapa de más abajo o arrastrar el punto."
         />
         <div className="actions">
@@ -520,7 +522,8 @@ function Loaded({ data }: { data: ScenarioData }) {
             );
           })}
         </div>
-        {active && <SarEvidence name={active.name} lat={active.lat} lon={active.lon} date={date} today={today} />}
+        {active && terrain[keyOf(active)]?.status === 'outside' && <OutsideRiver name={active.name} lat={active.lat} lon={active.lon} scenario={scenario} />}
+        {active && terrain[keyOf(active)]?.status !== 'outside' && <SarEvidence name={active.name} lat={active.lat} lon={active.lon} date={date} today={today} />}
         {active && <PlaceRain name={active.name} lat={active.lat} lon={active.lon} today={today} range={range} date={date} ponding={ponding} />}
         <p className="msg msg-info" role="note">
           <IconCloudRain className="note-icon" /> {NOT_ONLY_RIVER}{' '}
@@ -575,7 +578,7 @@ function Loaded({ data }: { data: ScenarioData }) {
           <span><i className="sw sw-none" /> Sin color: el agua no llegaría según el relieve</span>
         </div>
         <p className="help">Tocá un punto del mapa para ver ese lugar. {river.ok ? '' : 'Para esta fecha no se dibuja agua porque no hay dato ni estimación.'}</p>
-        <CreditsLine>Mapa base y calles © OpenStreetMap contributors (OpenFreeMap) · relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0) · mapa de agua: Gran Asunción, Concepción, Villeta, Alberdi y Pilar</CreditsLine>
+        <CreditsLine>Mapa base y calles © OpenStreetMap contributors (OpenFreeMap) · relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0) · mapa de agua: {areas.map((a) => a.name).join(', ')}</CreditsLine>
       </section>
 
       {/* Qué hacer */}

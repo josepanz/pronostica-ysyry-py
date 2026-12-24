@@ -9,7 +9,7 @@ import type { LatLon } from '@/lib/location/parse';
  * «Lugares de referencia» en el mapa (S28): supermercados, escuelas, hospitales, etc. de OpenStreetMap, visibles desde el
  * zoom 13. Al tocar uno se abre su nombre y tipo y el botón para consultar si el agua llega ahí.
  */
-export function PoiLayerPanel({ map, ready, idPrefix, onAsk }: { map: maplibregl.Map | null; ready: boolean; idPrefix: string; onAsk: (p: LatLon) => void }) {
+export function PoiLayerPanel({ map, ready, idPrefix, onAsk }: { map: maplibregl.Map | null; ready: boolean; idPrefix: string; onAsk: (p: LatLon, name?: string) => void }) {
   const data = usePoi();
   const [on, setOn] = useState(true);
   const ask = useRef(onAsk);
@@ -63,7 +63,7 @@ export function PoiLayerPanel({ map, ready, idPrefix, onAsk }: { map: maplibregl
       btn.textContent = '¿Me llega el agua aquí?';
       btn.addEventListener('click', () => {
         popup?.remove();
-        ask.current({ lat, lon });
+        ask.current({ lat, lon }, name.textContent ?? undefined);
       });
       wrap.append(name, kind, btn);
       popup?.remove();

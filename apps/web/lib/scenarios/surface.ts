@@ -38,12 +38,13 @@ function interp(x: number, xs: readonly number[], ys: readonly number[]): number
 }
 
 /** Cotas del agua en cada estación para una fecha y un nivel de Asunción (m en la escala). */
-export function knotsFor(profile: WaterProfile, levelA: number, date?: string): Knot[] {
+export function knotsFor(profile: WaterProfile, levelA: number, date?: string, stationLevels?: Readonly<Record<string, number>>): Knot[] {
   const idx = date ? profile.recent.dates.indexOf(date) : -1;
   const out: Knot[] = [];
   for (const g of profile.gauges) {
     const measured = idx >= 0 ? (profile.recent.levels[g.station_id]?.[idx] ?? null) : null;
-    const level = g.is_anchor ? levelA : (measured ?? g.regression.a + g.regression.b * levelA);
+    // Prioridad: Asunción (ancla) → lectura de esa fecha → perspectiva/pronóstico PROPIO de la estación (S27) → regresión con Asunción.
+    const level = g.is_anchor ? levelA : (measured ?? stationLevels?.[g.station_id] ?? g.regression.a + g.regression.b * levelA);
     out.push({ lat: g.lat, z: g.zero_msnm + level, d: interp(g.lat, profile.river_profile.lat, profile.river_profile.z_dem_m) });
   }
   return out.sort((a, b) => a.lat - b.lat);
@@ -72,8 +73,8 @@ export function surfaceFromKnots(profile: WaterProfile, knots: readonly Knot[], 
   return last.z;
 }
 
-export function surfaceAt(profile: WaterProfile, lat: number, levelA: number, date?: string): number {
-  return surfaceFromKnots(profile, knotsFor(profile, levelA, date), lat);
+export function surfaceAt(profile: WaterProfile, lat: number, levelA: number, date?: string, stationLevels?: Readonly<Record<string, number>>): number {
+  return surfaceFromKnots(profile, knotsFor(profile, levelA, date, stationLevels), lat);
 }
 
 /** Perfil activo (se fija al cargar los datos de escenarios). `waterBand` lo usa si existe; sin perfil vuelve al modelo anterior. */

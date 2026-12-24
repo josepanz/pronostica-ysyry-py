@@ -8,7 +8,7 @@ import { estimateLevel, type Estimate, type EstimateInput } from './estimate';
 
 export function estimateAny(i: EstimateInput): Estimate {
   if (i.source !== 'combinada') return estimateLevel(i);
-  const r = riverForScenario({ date: i.date, today: i.today, observations: i.observations, presets: i.presets, trend: i.trend, outlook: i.outlook, history: i.history }, i.outlookMode ?? 'probable');
+  const r = riverForScenario({ date: i.date, today: i.today, observations: i.observations, presets: i.presets, trend: i.trend, outlook: i.outlook, stationOutlooks: i.stationOutlooks, history: i.history }, i.outlookMode ?? 'probable');
   if (!r.ok) return { ok: false, reason: r.reason };
   const last = i.observations[i.observations.length - 1] ?? null;
   const notes = [`Fuente del nivel: ${r.sourceText}.`, ...(r.assumption ? [r.assumption] : []), ...r.cautions];

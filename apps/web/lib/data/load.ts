@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { Affected, ReturnPeriods, EmasDaily, EmasLatest, EmasRecent, EmasStations, Outlook, OutlookHistory, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, PluvialManifest, ScenarioManifest, FloodZones, PoiData, WaterProfile, PilotRoads, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
+import type { Affected, ReturnPeriods, EmasDaily, EmasLatest, EmasRecent, EmasStations, Outlook, OutlookHistory, PlacesIndex, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, News, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, PluvialManifest, ScenarioManifest, FloodZones, PoiData, WaterProfile, PilotRoads, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
 import {
   affectedSchema,
   returnPeriodsSchema,
@@ -17,8 +17,10 @@ import {
   glofasSeriesSchema,
   outlookHistorySchema,
   outlookSchema,
+  placesIndexSchema,
   reconstructedSchema,
   pressLevelsSchema,
+  newsSchema,
   eventSchema,
   hydroManifestSchema,
   rainSeriesSchema,
@@ -101,6 +103,7 @@ export interface DataLoader {
   sarManifest(): Promise<Loaded<SarManifest>>;
   sarFloodedArea(): Promise<Loaded<SarFloodedArea>>;
   outlook(stationId: string): Promise<Loaded<Outlook>>;
+  placesIndex(): Promise<Loaded<PlacesIndex>>;
   outlookHistory(stationId: string): Promise<Loaded<OutlookHistory>>;
   reconstructed(stationId: string): Promise<Loaded<ReconstructedSeries>>;
   emasStations(): Promise<Loaded<EmasStations>>;
@@ -111,6 +114,7 @@ export interface DataLoader {
   affected(): Promise<Loaded<Affected>>;
   floodZones(): Promise<Loaded<FloodZones>>;
   poi(): Promise<Loaded<PoiData>>;
+  news(): Promise<Loaded<News>>;
 }
 
 export function createDataLoader(read: ReadText): DataLoader {
@@ -138,6 +142,7 @@ export function createDataLoader(read: ReadText): DataLoader {
     pilotRoads: () => load(read, 'roads/pilot-roads.json', pilotRoadsSchema),
     pluvialManifest: () => load(read, 'pluvial/manifest.json', pluvialManifestSchema),
     outlook: (id) => load(read, `outlook/${id}.json`, outlookSchema),
+    placesIndex: () => load(read, 'places/index.json', placesIndexSchema),
     outlookHistory: (id) => load(read, `outlook/${id}.history.json`, outlookHistorySchema),
     reconstructed: (id) => load(read, `outlook/${id}.reconstructed.json`, reconstructedSchema),
     trendError: (id) => load(read, `scenarios/trend-error-${id}.json`, trendErrorSchema),
@@ -149,5 +154,6 @@ export function createDataLoader(read: ReadText): DataLoader {
     emasRecent: () => load(read, 'emas/recent.json', emasRecentSchema),
     returnPeriods: (id) => load(read, `return-periods/${id}.json`, returnPeriodsSchema),
     affected: () => load(read, 'affected/latest.json', affectedSchema),
+    news: () => load(read, 'news/latest.json', newsSchema),
   };
 }

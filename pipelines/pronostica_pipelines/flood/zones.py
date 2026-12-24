@@ -181,6 +181,10 @@ def load_features(paths: Paths) -> list[dict]:
     return json.loads(p.read_text("utf-8"))["features"] if p.exists() else []
 
 
+def _touches(feature: dict, boxes: list[list[float]]) -> bool:
+    return any(w <= x <= e and s <= y <= n for x, y in feature["geometry"]["coordinates"] for w, s, e, n in boxes)
+
+
 def build(paths: Paths, offline: bool = False, client: httpx.Client | None = None) -> dict:
     pub = paths.published
     zones = load_zones()
@@ -193,7 +197,8 @@ def build(paths: Paths, offline: bool = False, client: httpx.Client | None = Non
         raw_path.parent.mkdir(parents=True, exist_ok=True)
         raw_path.write_text(json.dumps(raw), "utf-8")
     raw = json.loads(raw_path.read_text("utf-8"))
-    features = D.from_overpass(raw)
+    boxes = [manifest["bbox"], *(z["bbox"] for z in zones)]
+    features = [f for f in D.from_overpass(raw) if _touches(f, boxes)]
     lines = lines_from(raw)
     write_text_if_changed(
         pub / "scenarios" / "defenses.geojson",

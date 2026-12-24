@@ -271,7 +271,7 @@ function Loaded({ data }: { data: ScenarioData }) {
     if (state.mode === 'cota') {
       return { range: headerRange, date: d, levelText: null, tag: null, places, title: `Cota hipotética de ${f2(hTarget)} m s.n.m.`, subtitle: 'Simulación hipotética: no es una fecha ni un nivel medido.' };
     }
-    const e = estimateAny({ source: state.source, date: d, today, windowDays: state.windowDays, manualLevel: state.manualLevel, presetId: state.presetId, outlook: data.outlook, outlookMode: state.outlookMode, observations: data.obs, history: data.history, presets: manifest.presets, trend: data.trend });
+    const e = estimateAny({ source: state.source, date: d, today, windowDays: state.windowDays, manualLevel: state.manualLevel, presetId: state.presetId, outlook: data.outlook, outlookMode: state.outlookMode, stationOutlooks: data.stationOutlooks, observations: data.obs, history: data.history, presets: manifest.presets, trend: data.trend });
     return { range: headerRange, date: d, levelText: e.ok ? levelSummary(e.level) : null, tag: e.ok ? estimateTag(e) : null, scenarioLabel: pessLabel, places };
   };
   const shareLink = () => window.location.href;

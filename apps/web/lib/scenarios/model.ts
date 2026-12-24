@@ -22,6 +22,11 @@ export interface LevelEstimate {
   high: number;
   /** Fecha (YYYY-MM-DD) a la que corresponde: con ella se usan las lecturas de las otras estaciones ese día (perfil del río). */
   date?: string;
+  /**
+   * S27: niveles de las OTRAS estaciones (escala propia de cada una) para esa fecha, tomados de sus perspectivas estacionales.
+   * Si faltan, el perfil las deduce de Asunción con la regresión de 2021–2026 (como antes).
+   */
+  stations?: Record<string, { central: number; low: number; high: number }>;
 }
 
 export interface WaterBand {
@@ -40,16 +45,23 @@ export interface WaterBand {
  * Sin perfil (datos viejos): central = cero + nivel + pendiente_media × distancia_norte (+ desvío si lo hay);
  * low = cero + nivel_bajo − U + min(s·d) | high = cero + nivel_alto + U + max(s·d), s ∈ [sMin, sMax].
  */
+function stationPick(l: LevelEstimate, k: 'central' | 'low' | 'high'): Record<string, number> | undefined {
+  if (!l.stations) return undefined;
+  const out: Record<string, number> = {};
+  for (const [id, v] of Object.entries(l.stations)) out[id] = v[k];
+  return out;
+}
+
 export function waterBand(g: ScenarioGauge, level: LevelEstimate, lat: number): WaterBand {
   const profile = getActiveProfile();
   const bias = g.calibration_bias_m ?? 0;
   if (profile) {
     const u = g.vertical_uncertainty_m;
     return {
-      central: surfaceAt(profile, lat, level.central, level.date) + bias,
-      low: surfaceAt(profile, lat, level.low, level.date) + bias - u,
+      central: surfaceAt(profile, lat, level.central, level.date, stationPick(level, 'central')) + bias,
+      low: surfaceAt(profile, lat, level.low, level.date, stationPick(level, 'low')) + bias - u,
       // Seguridad primero: la calibración con satélite (desvío negativo) solo baja el azul. El peor caso parte del nivel SIN calibrar.
-      high: surfaceAt(profile, lat, level.high, level.date) + Math.max(bias, 0) + u,
+      high: surfaceAt(profile, lat, level.high, level.date, stationPick(level, 'high')) + Math.max(bias, 0) + u,
     };
   }
   const d = distanceNorthKm(lat, g.port.lat);

@@ -216,6 +216,21 @@ async function check(path, width, scheme) {
   if (overflow) failures.push(`DESBORDE ${path} @${width}: scrollWidth ${m.sw} > ${m.iw}; ${m.off.join(' | ')}`);
   if (isMap && mapState !== 'ok') failures.push(`MAPA ${path} @${width}: ${mapState}`);
   for (const e of errors) consoleNotes.push(`${path} @${width}${scheme === 'dark' ? ' dark' : ''}: ${e}`);
+  // S30: la sección de prensa se renderiza en la portada, con su aviso y enlaces en pestaña nueva.
+  if (path === '/') {
+    const prensa = page.getByTestId('prensa');
+    if ((await prensa.count()) !== 1) failures.push(`PRENSA @${width}: la sección no está en la portada`);
+    else {
+      const t = (await prensa.textContent()) ?? '';
+      if (!/Qué dice la prensa/.test(t) || !/no los verificamos/.test(t) || !/no oficial/.test(t)) failures.push(`PRENSA @${width}: falta el título o el aviso`);
+      await prensa.locator('summary').click();
+      const links = prensa.locator('li a');
+      if ((await links.count()) < 1 || !(await links.first().isVisible())) failures.push(`PRENSA @${width}: sin titulares visibles`);
+      else if ((await links.first().getAttribute('target')) !== '_blank' || !/noopener/.test((await links.first().getAttribute('rel')) ?? '')) failures.push(`PRENSA @${width}: el enlace no abre en pestaña nueva con noopener`);
+      await prensa.screenshot({ path: join(shots, `prensa-${scheme}-${width}.png`) });
+      if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) failures.push(`PRENSA @${width}: desborde horizontal`);
+    }
+  }
   // Menú hamburguesa por debajo de 860 px
   if (path === '/' && scheme === 'light' && (width === 360 || width === 768)) {
     const toggle = page.locator('.nav-toggle');
@@ -1582,7 +1597,127 @@ async function e2eContexto(width, scheme = 'light') {
 for (const w of [360, 390, 768, 1440]) await e2eContexto(w);
 await e2eContexto(390, 'dark');
 await e2eContexto(1440, 'dark');
-// S28 — lugares de referencia (capa y búsqueda), zonas del corredor (Concepción, Pilar) y casilla propia de calles naranjas.
+// S27 — perspectiva por estación (selector en /pronostico y ficha de estación) y búsqueda nacional de lugares (Pilar / Concepción / Encarnación) con la respuesta fuera del piloto
+async function e2eS27(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `S27 @${width}`);
+  const fail = (m) => failures.push(`S27 @${width}: ${m}`);
+  await mockRain(page);
+  // 1) selector de estación de la perspectiva
+  await page.goto(`${origin}${BASE}/pronostico/`, { waitUntil: 'networkidle' });
+  const sel = page.locator('#perspectiva-estacion');
+  await sel.waitFor({ timeout: 20000 }).catch(() => fail('/pronostico sin selector de estación de la perspectiva'));
+  const opts = await sel.locator('option').allTextContents().catch(() => []);
+  if (opts.length < 9) fail(`el selector ofrece ${opts.length} estaciones (se esperaban 9): ${opts.join(', ')}`);
+  for (const name of ['Pilar', 'Concepción', 'Bahía Negra']) {
+    await sel.selectOption({ label: name });
+    await page.waitForFunction((n) => (document.querySelector('#perspectiva')?.textContent ?? '').includes(n), name, { timeout: 15000 }).catch(() => fail(`al elegir ${name} el título de la perspectiva no cambió`));
+    try { await page.waitForSelector('[data-testid=perspectiva-selector] .chart canvas, [data-testid=perspectiva-selector] canvas', { timeout: 20000 }); } catch { fail(`${name}: sin gráfico de perspectiva`); }
+    const txt = ((await page.getByTestId('perspectiva-selector').textContent()) ?? '').replace(/\s+/g, ' ');
+    if (!/no oficial/i.test(txt) || !/puede fallar/i.test(txt)) fail(`${name}: sin el aviso «no oficial / puede fallar»`);
+    if (!/Lo más probable/.test(txt)) fail(`${name}: sin fechas clave de la perspectiva`);
+    if (!/reconstru/i.test(txt)) fail(`${name}: no aclara que la historia es reconstruida`);
+  }
+  await page.screenshot({ path: join(shots, `s27-pronostico-selector-${width}.png`) });
+  const swP = await page.evaluate(() => document.documentElement.scrollWidth);
+  if (swP > width) fail(`desborde horizontal en /pronostico: ${swP} > ${width}`);
+  // 2) ficha de estación con su perspectiva
+  await page.goto(`${origin}${BASE}/estaciones/dmh-2000086134/`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('#perspectiva', { timeout: 20000 }).catch(() => fail('la ficha de Concepción no muestra su perspectiva'));
+  if (!/Concepción/.test((await page.locator('#perspectiva').textContent().catch(() => '')) ?? '')) fail('la perspectiva de la ficha no nombra la estación');
+  // 3) búsqueda nacional y respuesta fuera del piloto
+  const CASES = [
+    { q: 'pilar', name: /Pilar/, lat: [-27.0, -26.7], river: /Paraguay|Pilar/ },
+    { q: 'Concepcion', name: /Concepci/, lat: [-23.6, -23.2], river: /Concepci/ },
+    { q: 'encarnación', name: /Encarnaci/, lat: [-27.5, -27.2], river: /Paraná/ },
+  ];
+  for (const c of CASES) {
+    await page.goto(`${origin}${BASE}/me-llega-el-agua/`, { waitUntil: 'networkidle' });
+    const input = page.locator('#loc');
+    await input.waitFor({ timeout: 20000 });
+    await input.fill(c.q);
+    const hits = page.getByTestId('place-hits');
+    await hits.waitFor({ timeout: 15000 }).catch(() => fail(`«${c.q}»: sin sugerencias del índice de lugares`));
+    const hitsTxt = (await hits.textContent().catch(() => '')) ?? '';
+    if (!c.name.test(hitsTxt)) fail(`«${c.q}»: las sugerencias no incluyen el lugar (${hitsTxt.slice(0, 120)})`);
+    await hits.getByRole('button').first().click();
+    await page.waitForFunction(() => /lat=/.test(window.location.search), null, { timeout: 10000 }).catch(() => fail(`«${c.q}»: elegir el resultado no puso el punto en la URL`));
+    const lat = Number(/lat=(-?[\d.]+)/.exec(await page.evaluate(() => window.location.search))?.[1]);
+    if (!(lat >= c.lat[0] && lat <= c.lat[1])) fail(`«${c.q}»: el punto quedó en lat ${lat}, fuera de ${c.lat.join('…')}`);
+    const out = page.getByTestId('fuera-del-mapa');
+    await out.waitFor({ timeout: 20000 }).catch(() => fail(`«${c.q}»: sin la respuesta de «fuera del mapa»`));
+    const t = ((await out.textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+    if (!/todavía no cubre esta zona/.test(t)) fail(`«${c.q}»: no dice que el mapa del río no cubre la zona: ${t.slice(0, 160)}`);
+    if (!c.name.test(((await out.locator('h3').first().textContent().catch(() => '')) ?? ''))) fail(`«${c.q}»: el título no lleva el nombre del lugar elegido`);
+    if (!/Estación más cercana/.test(t) || !/Último nivel|Sin lectura/.test(t)) fail(`«${c.q}»: sin estación más cercana ni su nivel: ${t.slice(0, 200)}`);
+    if (!c.river.test(t)) fail(`«${c.q}»: el texto no menciona el río esperado ${c.river}: ${t.slice(0, 200)}`);
+    if (c.q.startsWith('encarn') && !/todavía no tenemos datos del río/.test(t)) fail('Encarnación (Paraná): no dice que no hay datos de río');
+    await page.getByTestId('lluvia-lugar').waitFor({ timeout: 15000 }).catch(() => fail(`«${c.q}»: sin la lluvia del lugar fuera del piloto`));
+    const verdict = ((await page.locator('.answer').first().textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+    if (!/todavía no cubre esta zona/.test(verdict)) fail(`«${c.q}»: la tarjeta de respuesta no explica que no hay mapa del río`);
+    if (/🟢|🔴/.test(verdict) || (await page.locator('.answer.tone-safe, .answer.tone-likely').count()) > 0) fail(`«${c.q}»: se inventó un veredicto de agua fuera del piloto`);
+    answersLog.push(`@${width} S27 «${c.q}» → ${t.slice(0, 200)}`);
+    await page.screenshot({ path: join(shots, `s27-fuera-${c.q.slice(0, 5)}-${width}.png`) });
+    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+    if (sw > width) fail(`«${c.q}»: desborde horizontal ${sw} > ${width}`);
+  }
+  // 4) un lugar DENTRO del piloto sigue dando su veredicto (el índice no lo rompe)
+  await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
+  await waitCitizenReady(page, fail);
+  if ((await page.getByTestId('fuera-del-mapa').count()) !== 0) fail('un lugar del piloto muestra la respuesta de «fuera del mapa»');
+  for (const e of errors) consoleNotes.push(`S27 @${width}: ${e}`);
+  await ctx.close();
+}
+for (const w of [390, 1440]) await e2eS27(w);
+// Tema elegido a mano (encabezado): se impone al del sistema, persiste al recargar y las calles cercanas se leen.
+async function e2eTema(width, tema) {
+  const contrario = tema === 'oscuro' ? 'light' : 'dark';
+  const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, colorScheme: contrario, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `tema ${tema} @${width}`);
+  const fail = (m) => failures.push(`TEMA ${tema} @${width}: ${m}`);
+  await mockRain(page);
+  await page.goto(`${origin}${BASE}${UX_URL}`, { waitUntil: 'networkidle' });
+  await waitCitizenReady(page, fail);
+  const sel = page.getByTestId('tema');
+  if (!(await sel.isVisible())) fail('no se ve el selector de tema');
+  const opciones = (await sel.locator('option').allTextContents()).join(',');
+  if (opciones !== 'Sistema,Claro,Oscuro' || (await sel.inputValue()) !== 'sistema') fail(`opciones ${opciones}, elegido ${await sel.inputValue()}`);
+  await sel.selectOption(tema);
+  await page.reload({ waitUntil: 'networkidle' });
+  await waitCitizenReady(page, fail);
+  if ((await page.getByTestId('tema').inputValue()) !== tema) fail('la elección no persiste tras recargar');
+  if ((await page.evaluate(() => document.documentElement.dataset.theme)) !== tema) fail('<html> sin data-theme tras recargar');
+  await page.getByTestId('calles-cerca').first().waitFor({ timeout: 30000 }).catch(() => fail('no apareció el bloque de calles cercanas'));
+  const r = await page.evaluate(() => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+    const cx = cv.getContext('2d', { willReadFrequently: true });
+    const rgb = (c) => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); return [...cx.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+    const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const box = document.querySelector('[data-testid=calles-cerca]');
+    if (!box) return null;
+    const bg = rgb(getComputedStyle(box).backgroundColor);
+    const texts = [box, ...box.querySelectorAll('p, strong')];
+    return { min: Math.min(...texts.map((e) => ratio(rgb(getComputedStyle(e).color), bg))), pageLum: lum(rgb(getComputedStyle(document.body).backgroundColor)) };
+  });
+  if (r) {
+    if (r.min < 4.5) fail(`calles cercanas: contraste ${r.min.toFixed(2)}:1 < 4.5`);
+    if ((r.pageLum < 0.2) !== (tema === 'oscuro')) fail(`el fondo no sigue el tema elegido (luminancia ${r.pageLum.toFixed(2)})`);
+    answersLog.push(`tema ${tema} @${width}: calles cercanas ${r.min.toFixed(1)}:1`);
+    await page.getByTestId('calles-cerca').first().screenshot({ path: join(shots, `tema-calles-${tema}-${width}.png`) });
+  }
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
+  await assertButtonContrast(page, `tema ${tema} @${width}`, { hover: false });
+  await page.screenshot({ path: join(shots, `tema-${tema}-${width}.png`) });
+  for (const e of errors) consoleNotes.push(`tema ${tema} @${width}: ${e}`);
+  await ctx.close();
+}
+for (const w of [360, 1440]) for (const t of ['claro', 'oscuro']) await e2eTema(w, t);
+// S28 — lugares de referencia (capa y búsqueda), corredor sin mapa (Concepción, Pilar) y casilla propia de calles naranjas.
 async function e2eS28(width, scheme = 'light') {
   const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, colorScheme: scheme, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
@@ -1635,25 +1770,60 @@ async function e2eS28(width, scheme = 'light') {
     await found.first().click();
     if ((await page.getByTestId('lugares-referencia').count()) !== 0) fail('la lista sigue abierta tras elegir un lugar');
   }
-  // Zonas del corredor: agua dibujada y aviso de estimación más incierta
-  for (const [name, lat, lon, zone] of [['Concepción', -23.406, -57.437, 'concepcion'], ['Pilar', -26.858, -58.303, 'pilar']]) {
+  // Corredor sin mapa (zonas retiradas): respuesta «fuera del mapa», sin agua dibujada y sin veredicto inventado
+  for (const [name, lat, lon] of [['Concepción', -23.406, -57.437], ['Pilar', -26.858, -58.303]]) {
     await open(lat, lon);
-    await page.waitForFunction((z) => (document.querySelector('[data-testid=zonas-mapa]')?.getAttribute('data-zones') ?? '').includes(z), zone, { timeout: 20000 }).catch(() => fail(`${name}: no se cargó el mapa de agua de la zona`));
-    await page.waitForTimeout(2500);
-    const title = ((await page.locator('.answer .answer-title').first().textContent()) ?? '').trim();
+    await page.getByTestId('fuera-del-mapa').waitFor({ timeout: 20000 }).catch(() => fail(`${name}: sin la respuesta de «fuera del mapa»`));
     const px = await waterPixels(page, mapSel);
-    answersLog.push(`@${width} S28 ${name}: ${title} | azul ${px.blue} px, ámbar ${px.amber} px`);
-    if (/Fuera del área/.test(title)) fail(`${name}: dice fuera del área`);
-    if (px.blue + px.amber < 300) fail(`${name}: el mapa no muestra agua (${px.blue} azul, ${px.amber} ámbar)`);
-    if ((await page.getByTestId('nota-zona').count()) === 0) fail(`${name}: falta el aviso de zona`);
-    await page.screenshot({ path: join(shots, `s28-${zone}-${tag}.png`), fullPage: false });
+    answersLog.push(`@${width} S28 ${name}: azul ${px.blue} px, ámbar ${px.amber} px`);
+    if (px.blue + px.amber > 100) fail(`${name}: dibuja agua sin tener mapa (${px.blue} azul, ${px.amber} ámbar)`);
+    if ((await page.locator('.answer.tone-safe, .answer.tone-likely, .answer.tone-near').count()) > 0) fail(`${name}: da un veredicto sin mapa`);
+    if ((await page.getByTestId('nota-zona').count()) !== 0) fail(`${name}: muestra aviso de una zona retirada`);
+    await page.screenshot({ path: join(shots, `s28-sin-mapa-${name.slice(0, 5)}-${tag}.png`), fullPage: false });
+    // La imagen exportada sale del mismo mapa: tampoco debe traer agua
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.getByRole('button', { name: /Descargar imagen/ }).click()]).catch(() => [null]);
+    if (!dl) fail(`${name}: no se pudo descargar la imagen`);
+    else {
+      const buf = await readDownload(dl);
+      writeFileSync(join(shots, `s28-export-${name.slice(0, 5)}-${tag}.png`), buf);
+      const ex = await page.evaluate(async (b64) => {
+        const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode();
+        const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+        const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+        const d = x.getImageData(0, Math.floor(img.height * 0.2), c.width, Math.floor(img.height * 0.55)).data;
+        let amber = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i] > 215 && d[i + 1] > 130 && d[i + 1] < 200 && d[i + 2] < 90) amber++;
+        return { amber };
+      }, buf.toString('base64'));
+      if (ex.amber > 100) fail(`${name}: la imagen exportada trae rayado ámbar (${ex.amber} px)`);
+    }
+    if (name === 'Concepción') {
+      // GIF (mismo compositor que el video): todos los cuadros salen del mismo mapa, sin agua
+      await page.getByRole('button', { name: 'En 1 semana', exact: true }).click();
+      await page.getByTestId('descargar-gif').click();
+      await page.waitForFunction(() => document.querySelector('[data-testid=exportacion-lista]')?.getAttribute('data-kind') === 'gif', null, { timeout: 120000 }).catch(() => fail('sin mapa: el GIF nunca terminó'));
+      const gif = await page.evaluate(async () => {
+        const img = document.querySelector('[data-testid=exportacion-lista] img');
+        if (!img) return null;
+        await img.decode();
+        const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+        const d = x.getImageData(0, Math.floor(c.height * 0.2), c.width, Math.floor(c.height * 0.55)).data;
+        let amber = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i] > 215 && d[i + 1] > 130 && d[i + 1] < 200 && d[i + 2] < 90) amber++;
+        return { amber };
+      });
+      if (!gif) fail('sin mapa: el GIF no tiene vista previa');
+      else if (gif.amber > 100) fail(`sin mapa: el GIF trae rayado ámbar (${gif.amber} px)`);
+    }
   }
-  // Fuera de toda zona: «sin mapa»
-  await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=-22.5&lon=-55.7`, { waitUntil: 'networkidle' });
-  await page.getByText(/Sin mapa de agua para este lugar/).first().waitFor({ timeout: 20000 }).catch(() => fail('fuera de las zonas no dice «sin mapa»'));
-  // /mapa: casilla de lugares y ficha del punto con el raster de la zona
+  // /escenarios: un punto sin mapa lo dice y no agrega capas de zona
+  await page.goto(`${origin}${BASE}/escenarios/?fuente=combinada&lat=-23.406&lon=-57.437`, { waitUntil: 'networkidle' });
+  await page.getByText(/Sin mapa de agua para este punto: solo calculamos Gran Asunción y Limpio\./).waitFor({ timeout: 20000 }).catch(() => fail('/escenarios: un punto de Concepción no dice «sin mapa»'));
+  if ((await page.getByTestId('zonas-mapa').getAttribute('data-zones')) !== '') fail('/escenarios: cargó capas de zona retiradas');
+  // /mapa: casilla de lugares y ficha del punto sin mapa de agua
   await page.goto(`${origin}${BASE}/mapa/?lat=-23.406&lon=-57.437`, { waitUntil: 'networkidle' });
-  await page.getByTestId('nota-zona').first().waitFor({ timeout: 20000 }).catch(() => fail('/mapa: la ficha de un punto de Concepción no usa la zona'));
+  await page.getByText(/Sin mapa de agua para este punto/).first().waitFor({ timeout: 20000 }).catch(() => fail('/mapa: un punto de Concepción no dice «sin mapa»'));
   await page.waitForFunction(() => Number(document.querySelector('[data-testid=poi-panel]')?.getAttribute('data-poi-applied') ?? 0) > 100, null, { timeout: 20000 }).catch(() => fail('/mapa: sin capa de lugares'));
   if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
   for (const e of errors) consoleNotes.push(`s28 @${width}: ${e}`);

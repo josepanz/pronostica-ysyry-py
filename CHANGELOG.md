@@ -6,14 +6,24 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 Versión 0.1 en curso.
 
+### Fixed
+
+- Modo oscuro: el bloque «Calles cerca» de `/me-llega-el-agua` ya se lee (tenía fondo rosado fijo con letra clara). También los gráficos sin fondo propio (área conectada, proyección, radar, evaluación) y los íconos de estado de los datos.
+
+### Added
+
+- Selector de tema en el encabezado: «Sistema» (por defecto), «Claro» u «Oscuro». Se recuerda en el navegador (`pronostica:tema`) y se aplica sin parpadeo; los controles del mapa y los campos del navegador (calendario, listas) lo siguen.
+
 ### Changed
 
 - `/me-llega-el-agua`: un único selector «Escenario» (siempre visible desde hoy en adelante) que SÍ alimenta toda la simulación —tira de días, respuestas 🟢🟡🔴, mapa azul/ámbar, calles, ▶, compartir y exportar, encabezado—: «Lo más probable» (por defecto), «Pesimista razonable» (se superaría solo 1 de cada 10 veces: p90 de la perspectiva a más de 14 días, extremo alto de la banda hasta 14 días) y «Si sigue subiendo al ritmo de la última semana» (recta de 7 días sin freno, solo hasta 14 días; más allá lo explica). Reemplaza el casillero que solo aparecía con la perspectiva y la cajita aparte «Peor caso» que no cambiaba la simulación. El enlace guarda `caso=pesimista` o `caso=ritmo` (`caso=pesimista` viejo sigue funcionando); en `/escenarios` (fuente Combinada) el caso pesimista ahora también cambia el nivel hasta 14 días. Lógica en `riverForScenario`.
 
 ### Added
 
+- S30 «Qué dice la prensa»: recolector automático de titulares (`ingest news`, workflow `noticias` 4 veces al día) desde RSS y sitemaps de noticias de 6 medios paraguayos, sin cuentas ni claves; contrato `news`, `news/latest.json` y bloque plegable en la portada con enlace a cada nota original. No copia textos de artículos ni verifica los titulares.
+- S27 perspectiva en todo el río Paraguay y búsqueda nacional: `forecast outlook` corre 9 estaciones (Asunción, Bahía Negra, Fuerte Olimpo, Vallemí, Concepción, Rosario, Villeta, Alberdi, Pilar) con proxy elegido por validación cruzada entre Pilcomayo, Formosa, Ladário, Porto Murtinho y la reconstrucción de Asunción (rezago −30…+60 d, regresión lineal, σ fuera de muestra, +0,20 m de cambio de época antes de 2021, extensión hacia atrás para Alberdi/Pilar/Fuerte Olimpo/Concepción), mismo backtest rolling-origin, selección y calibración CQR; falla suave por estación; contratos `outlook`/`reconstructed-series` extendidos y `places-index`; selector de estación en `/pronostico` y perspectiva en cada ficha; el perfil del agua usa la perspectiva propia de cada estación en fechas de perspectiva; `places build` (OSM/Overpass, ODbL) y búsqueda de departamento, distrito, ciudad, barrio y localidad sin acentos y sin conexión en `LocationPicker`; `/me-llega-el-agua` responde fuera del piloto con la estación DMH más cercana, su nivel, su perspectiva y la lluvia, y avisa que el mapa del río no cubre la zona (Paraná y Chaco: sin datos de río).
 - S28 lugares de referencia: comando `ingest poi` (una consulta Overpass por corrida, flujo semanal `poi.yml`, falla suave que conserva lo publicado, contrato `poi`), capa en `/me-llega-el-agua`, `/mapa` y `/escenarios` (casilla «Lugares de referencia», desde el zoom 13, popup con «¿Me llega el agua aquí?») y búsqueda por nombre en el selector de ubicación (sin acentos ni mayúsculas, sin enviar nada a servidores).
-- S28 mapa de agua en Concepción, Villeta, Alberdi y Pilar (`flood zones`, contrato `flood-zones`, FABDEM), con las mismas reglas de color; fuera de las áreas se dice «sin mapa». Cada zona se descarga solo si aparece en pantalla y avisa que es más incierta.
+- S28 mapa de agua del corredor: el mecanismo (`flood zones`, contrato `flood-zones`, FABDEM) queda listo, pero **no se publica ninguna zona**: Concepción, Villeta, Alberdi y Pilar se probaron y se retiraron (falsa alarma > 0,6 frente a Sentinel-2). Fuera del piloto se dice «sin mapa» y se muestra la estación más cercana.
 - S28 costaneras, terraplenes y muros de OSM como barrera (cota estimada con el percentil 75 de FABDEM menos 1 m; no el máximo) y aviso «protegido mientras el río no supere ~X m» (con advertencia cuando la última lectura ya lo supera). Cambia el piloto: `connect-level` y `pilot-roads` regenerados.
 - S28 casilla propia para las calles naranjas (peor caso), independiente del rayado ámbar.
 

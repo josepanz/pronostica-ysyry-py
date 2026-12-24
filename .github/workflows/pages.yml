@@ -9,7 +9,7 @@ on:
       - '.github/workflows/pages.yml'
   workflow_dispatch:
   workflow_run:
-    workflows: ['Ingesta', 'ingest', 'emas', 'poi']
+    workflows: ['Ingesta', 'ingest', 'emas', 'poi', 'noticias']
     types: [completed]
 
 permissions:

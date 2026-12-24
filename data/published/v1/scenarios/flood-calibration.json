@@ -1,7 +1,7 @@
 {
   "dataset": "flood-calibration",
   "version": "1",
-  "generated_at": "2026-12-24T01:21:44Z",
+  "generated_at": "2026-12-24T02:35:12Z",
   "region_id": "gran-asuncion-limpio",
   "notice": "Calibración con agua observada por satélite: compara lo simulado con lo que se ve desde el espacio. El radar y el óptico no ven agua bajo edificios, copas ni vegetación inundada: la «falsa alarma» está inflada de forma desconocida.",
   "method": {

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { BrandMark } from './Icons';
 import { NavMenu, type NavLink } from './NavMenu';
+import { ThemePicker } from './ThemePicker';
 
 const LINKS: NavLink[] = [
   { href: '/me-llega-el-agua/', label: '¿Me llega el agua?' },
@@ -26,6 +27,7 @@ export function SiteHeader() {
           </span>
         </Link>
         <NavMenu links={LINKS} />
+        <ThemePicker />
       </div>
     </header>
   );

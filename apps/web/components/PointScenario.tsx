@@ -64,7 +64,7 @@ export function PointScenario({
   }, [point.lat, point.lon, manifest, key, dem]);
 
   if (conn.status === 'loading') return <p role="status">Calculando conexión al río…</p>;
-  if (conn.status === 'outside') return <p>Sin mapa de agua para este punto: solo calculamos Gran Asunción y Limpio, Concepción, Villeta, Alberdi y Pilar.</p>;
+  if (conn.status === 'outside') return <p>Sin mapa de agua para este punto: solo calculamos {areas.map((a) => a.name).join(', ')}.</p>;
   if (conn.status === 'nodata') return <p>Sin dato de relieve en esa celda.</p>;
   if (conn.status === 'error') return <p role="alert">No se pudo leer el escenario: {conn.message}</p>;
   const c = conn.level;
