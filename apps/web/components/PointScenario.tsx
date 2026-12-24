@@ -12,7 +12,7 @@ import { todayInAsuncion } from '@/lib/scenarios/trend';
 import { NearbyRoads } from './NearbyRoads';
 import { PlaceZoneNote } from './PlaceZoneNote';
 import { useScenarioData } from '@/lib/scenarios/useScenarioData';
-import { areaAtPoint, buildAreas } from '@/lib/zones/areas';
+import { areaAtPoint, buildAreas, coveredText } from '@/lib/zones/areas';
 import { pondingPerVertex } from '@/lib/roads/pluvial';
 import { usePondingRaster } from '@/lib/roads/useRainContext';
 import { useMemo } from 'react';
@@ -64,7 +64,7 @@ export function PointScenario({
   }, [point.lat, point.lon, manifest, key, dem]);
 
   if (conn.status === 'loading') return <p role="status">Calculando conexión al río…</p>;
-  if (conn.status === 'outside') return <p>Sin mapa de agua para este punto: solo calculamos {areas.map((a) => a.name).join(', ')}.</p>;
+  if (conn.status === 'outside') return <p>Sin mapa de agua para este punto: solo calculamos {coveredText(areas)}.</p>;
   if (conn.status === 'nodata') return <p>Sin dato de relieve en esa celda.</p>;
   if (conn.status === 'error') return <p role="alert">No se pudo leer el escenario: {conn.message}</p>;
   const c = conn.level;

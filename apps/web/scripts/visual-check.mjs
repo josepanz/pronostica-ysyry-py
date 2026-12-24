@@ -1825,6 +1825,27 @@ async function e2eS28(width, scheme = 'light') {
     await found.first().click();
     if ((await page.getByTestId('lugares-referencia').count()) !== 0) fail('la lista sigue abierta tras elegir un lugar');
   }
+  // Villeta (zona activa): responde con veredicto y aviso de estimación más incierta; nunca «fuera del mapa»
+  const VILLETA = [-25.5096, -57.561];
+  const uncertain = /Estimación más incierta/;
+  await open(...VILLETA);
+  await page.getByTestId('nota-zona').first().waitFor({ timeout: 30000 }).catch(() => fail('Villeta: la respuesta no trae el aviso de estimación más incierta'));
+  if (!uncertain.test((await page.getByTestId('nota-zona').first().textContent().catch(() => '')) ?? '')) fail('Villeta: el aviso de la respuesta no dice «Estimación más incierta»');
+  if ((await page.getByTestId('fuera-del-mapa').count()) !== 0) fail('Villeta: dice «fuera del mapa»');
+  if ((await page.locator('.answer.tone-safe, .answer.tone-likely, .answer.tone-near').count()) === 0) fail('Villeta: no da respuesta');
+  await page.getByTestId('aviso-zona-mapa').waitFor({ timeout: 30000 }).catch(() => fail('Villeta: el mapa no lleva el aviso'));
+  await page.waitForFunction(() => (document.querySelector('[data-testid=zonas-mapa]')?.getAttribute('data-zones') ?? '').includes('villeta'), null, { timeout: 30000 }).catch(() => fail('Villeta: no cargó su capa de agua'));
+  await page.screenshot({ path: join(shots, `s28-villeta-${tag}.png`), fullPage: false });
+  {
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.getByRole('button', { name: /Descargar imagen/ }).click()]).catch(() => [null]);
+    if (!dl) fail('Villeta: no se pudo descargar la imagen');
+    else writeFileSync(join(shots, `s28-export-villeta-${tag}.png`), await readDownload(dl));
+  }
+  await page.goto(`${origin}${BASE}/escenarios/?fuente=combinada&lat=${VILLETA[0]}&lon=${VILLETA[1]}`, { waitUntil: 'networkidle' });
+  await page.getByTestId('nota-zona').first().waitFor({ timeout: 30000 }).catch(() => fail('/escenarios: Villeta sin aviso de estimación más incierta'));
+  await page.goto(`${origin}${BASE}/mapa/?lat=${VILLETA[0]}&lon=${VILLETA[1]}`, { waitUntil: 'networkidle' });
+  await page.getByTestId('nota-zona').first().waitFor({ state: 'attached', timeout: 30000 }).catch(() => fail('/mapa: la ficha de Villeta no trae el aviso'));
+  if ((await page.getByText(/Sin mapa de agua para este punto/).count()) !== 0) fail('/mapa: Villeta dice «sin mapa»');
   // Corredor sin mapa (zonas retiradas): respuesta «fuera del mapa», sin agua dibujada y sin veredicto inventado
   for (const [name, lat, lon] of [['Concepción', -23.406, -57.437], ['Pilar', -26.858, -58.303]]) {
     await open(lat, lon);
@@ -1875,8 +1896,8 @@ async function e2eS28(width, scheme = 'light') {
   }
   // /escenarios: un punto sin mapa lo dice y no agrega capas de zona
   await page.goto(`${origin}${BASE}/escenarios/?fuente=combinada&lat=-23.406&lon=-57.437`, { waitUntil: 'networkidle' });
-  await page.getByText(/Sin mapa de agua para este punto: solo calculamos Gran Asunción y Limpio\./).waitFor({ timeout: 20000 }).catch(() => fail('/escenarios: un punto de Concepción no dice «sin mapa»'));
-  if ((await page.getByTestId('zonas-mapa').getAttribute('data-zones')) !== '') fail('/escenarios: cargó capas de zona retiradas');
+  await page.getByText(/Sin mapa de agua para este punto: solo calculamos Gran Asunción, Limpio y Villeta\./).waitFor({ timeout: 20000 }).catch(() => fail('/escenarios: un punto de Concepción no dice «sin mapa»'));
+  if (/concepcion|pilar|alberdi/.test((await page.getByTestId('zonas-mapa').getAttribute('data-zones')) ?? '')) fail('/escenarios: cargó capas de zona retiradas');
   // /mapa: casilla de lugares y ficha del punto sin mapa de agua
   await page.goto(`${origin}${BASE}/mapa/?lat=-23.406&lon=-57.437`, { waitUntil: 'networkidle' });
   await page.getByText(/Sin mapa de agua para este punto/).first().waitFor({ timeout: 20000 }).catch(() => fail('/mapa: un punto de Concepción no dice «sin mapa»'));

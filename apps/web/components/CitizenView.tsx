@@ -71,7 +71,8 @@ import { ShareSimulation } from './ShareSimulation';
 import { PlaceZoneNote } from './PlaceZoneNote';
 import { PoiLayerPanel } from './PoiLayerPanel';
 import { ZoneWaterLayers } from './ZoneWaterLayers';
-import { areaAtPoint, buildAreas, type MapArea } from '@/lib/zones/areas';
+import { areaAtPoint, buildAreas, coveredText, zoneWarning, zonesShown, type MapArea } from '@/lib/zones/areas';
+import { boundsOf } from '@/lib/zones/waterZones';
 import { buildShareMessage } from '@/lib/share/text';
 import { waitForFrame } from '@/lib/share/wait';
 import type { FrameInfo } from '@/lib/share/overlay';
@@ -337,7 +338,8 @@ function Loaded({ data }: { data: ScenarioData }) {
     const tone: Tone = activeAnswer?.a.tone ?? 'unknown';
     const a = activeAnswer?.a;
     const head = a && a.tone !== 'unknown' ? `${centralVerdict(a, river.ok && river.source === 'perspectiva', past)}. ${worstVerdict(a, past)}` : toneTitleFor(tone, false, past);
-    return buildShareMessage({ emoji: EMOJI[tone], who: active ? `${active.saved ? active.name : 'Mi lugar'}: ` : '', head, when: past ? `el ${fullDate(date)}` : `para el ${dayMonth(date)}`, scenario: past ? null : scenarioShortLabel(scenario), url: shareUrl() });
+    const uncertain = zoneWarning(zonesShown(areas, null, active ? [active] : []));
+    return buildShareMessage({ emoji: EMOJI[tone], who: active ? `${active.saved ? active.name : 'Mi lugar'}: ` : '', head: uncertain ? `${head}. ${uncertain.replace(/\.$/, '')}` : head, when: past ? `el ${fullDate(date)}` : `para el ${dayMonth(date)}`, scenario: past ? null : scenarioShortLabel(scenario), url: shareUrl() });
   };
   /* ---- exportar imagen / video / GIF (S26): cada cuadro se arma con datos puros; la fecha la mueve el mismo estado que ▶ ---- */
   const dateRef = useRef(date);
@@ -356,6 +358,7 @@ function Loaded({ data }: { data: ScenarioData }) {
     return {
       range,
       date: d,
+      warning: zoneWarning(zonesShown(areas, boundsOf(mapObj), entries)),
       levelText: r.ok ? levelSummary(r.level) : null,
       tag: riverSourceTag(r),
       scenarioLabel: d < today ? null : scenarioShortLabel(scenario),
@@ -575,10 +578,10 @@ function Loaded({ data }: { data: ScenarioData }) {
           {showDepth && <span data-testid="leyenda-profundidad"><i className="sw sw-depth-1" /> {DEPTH_LABEL.shallow} · <i className="sw sw-depth-2" /> {DEPTH_LABEL.medium} · <i className="sw sw-depth-3" /> {DEPTH_LABEL.deep}</span>}
           {showRoads && roads && rainRoads && rainRoads.features.length > 0 && <span data-testid="leyenda-lluvia"><i className="sw" style={{ background: ROADS_RAIN_COLOR }} /> Violeta punteado: calles en terreno bajo con posible anegamiento por LLUVIA (no es el río)</span>}
           {showRoads && roads && <span data-testid="leyenda-calles"><i className="sw" style={{ background: ROADS_PROBABLE_COLOR }} /> Línea roja: calles y rutas probablemente anegadas{showOrange && <> · <i className="sw" style={{ background: ROADS_POSSIBLE_COLOR }} /> naranja discontinua: solo en el peor caso</>}</span>}
-          <span><i className="sw sw-none" /> Sin color: el agua no llegaría según el relieve (solo en {areas.map((a) => a.name).join(', ')}; fuera no hay mapa)</span>
+          <span><i className="sw sw-none" /> Sin color: el agua no llegaría según el relieve (solo en {coveredText(areas)}; fuera no hay mapa)</span>
         </div>
         <p className="help">Tocá un punto del mapa para ver ese lugar. {river.ok ? '' : 'Para esta fecha no se dibuja agua porque no hay dato ni estimación.'}</p>
-        <CreditsLine>Mapa base y calles © OpenStreetMap contributors (OpenFreeMap) · relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0) · mapa de agua: {areas.map((a) => a.name).join(', ')}</CreditsLine>
+        <CreditsLine>Mapa base y calles © OpenStreetMap contributors (OpenFreeMap) · relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0) · mapa de agua: {coveredText(areas)}</CreditsLine>
       </section>
 
       {/* Qué hacer */}

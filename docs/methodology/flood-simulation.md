@@ -387,7 +387,14 @@ No se inventa ningún veredicto 🟢🟡🔴 ni profundidad para esos lugares.
 
 ## S28 — corredor Concepción–Pilar y defensas contra el río
 
-**Zonas: probadas y retiradas; hoy no se publica ninguna.** Se calcularon Concepción, Villeta, Alberdi y Pilar (FABDEM, semillas
+**Zona activa: Villeta (2026-12-24, decisión del dueño), con aviso «estimación más incierta».** Su falsa alarma frente a
+Sentinel-2 (0,73 / 0,46) es comparable o mejor que la del piloto (0,57–0,89), que también está inflada porque el satélite no ve
+agua bajo techos ni árboles; la regla de nivel de Villeta sigue a Asunción (r = 0,997). No tiene calibración local, calles,
+hondonadas ni radar; Overpass no devolvió defensas en su recorte. El aviso va en la respuesta, el mapa, `/escenarios`, la ficha
+de `/mapa`, el mensaje de compartir y las imágenes/videos. Con el nivel del 2026-12-24 (8,75 m en Asunción, pronóstico DMH) el
+recorte queda 60,0 % azul (incluye el cauce y la margen de enfrente) y 9,1 % solo ámbar. Concepción, Alberdi y Pilar siguen retiradas.
+
+**Historial de la prueba.** Se calcularon Concepción, Villeta, Alberdi y Pilar (FABDEM, semillas
 del río de OSM, cauces quemados 2 m, perfil entre estaciones, desvío del piloto −1,62 m). Contraste con Sentinel-2 (13 y
 18-12-2026, agua fuera del cauce permanente JRC), falsa alarma por fecha: Concepción 0,79 / 0,63; Villeta 0,73 / 0,46 (0,61
 sumando celdas); Alberdi 0,89 / 0,80; Pilar 0,80 / 0,78. Alberdi y Pilar además dibujaban azul en el 81 % y 29 % del recorte,

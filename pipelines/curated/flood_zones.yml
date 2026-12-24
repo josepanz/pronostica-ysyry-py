@@ -1,11 +1,17 @@
 # S28: zonas del corredor con mapa de agua, además del área piloto (Gran Asunción y Limpio). bbox = [minLon, minLat, maxLon,
 # maxLat]; cada bbox debe caer dentro de una tesela FABDEM de 1°x1°. `station_id` = escala DMH de referencia del perfil del río.
 #
-# HOY NO HAY NINGUNA ZONA ACTIVA. Criterio de publicación: falsa alarma ≤ 0,6 frente a Sentinel-2 (13 y 18-12-2026, agua fuera
-# del cauce permanente). Ninguna de las cuatro probadas lo cumple en las dos fechas. Para reactivar una: verificarla con
-# observación local, moverla de `withdrawn` a `zones`, correr `flood zones` y actualizar el texto «hoy solo Gran Asunción y
-# Limpio» de la web (lib/citizen/simple.ts).
-zones: []
+# Zona activa: Villeta, por decisión del dueño (2026-12-24), con aviso visible «estimación más incierta». Falsa alarma frente a
+# Sentinel-2 (13 y 18-12-2026, agua fuera del cauce permanente): 0,73 y 0,46, comparable o mejor que la del piloto (0,57–0,89),
+# que también está inflada porque el satélite no ve agua bajo techos ni árboles; la regla de nivel de Villeta sigue a Asunción
+# (r = 0,997). Sin calibración local ni calles ni hondonadas.
+# Criterio general para las demás: falsa alarma ≤ 0,6. Para activar otra: verificarla con observación local, moverla de
+# `withdrawn` a `zones` y correr `flood zones` (los textos de la web listan las áreas en lib/zones/areas.ts, COVERED_AREAS).
+zones:
+  - id: villeta
+    name: Villeta
+    station_id: dmh-2000086211
+    bbox: [-57.62, -25.55, -57.52, -25.46]
 
 # Recortes retirados: no se calcula agua. Se siguen usando para los lugares de referencia (`ingest poi`).
 withdrawn:
@@ -19,12 +25,8 @@ withdrawn:
     name: Pilar
     station_id: dmh-2000086255
     bbox: [-58.36, -26.91, -58.25, -26.82]
-  # mismo criterio (> 0,6): Concepción 0,79 y 0,63; Villeta 0,73 y 0,46 (0,61 sumando las celdas de las dos fechas)
+  # mismo criterio (> 0,6): Concepción 0,79 y 0,63
   - id: concepcion
     name: Concepción
     station_id: dmh-2000086134
     bbox: [-57.50, -23.46, -57.38, -23.35]
-  - id: villeta
-    name: Villeta
-    station_id: dmh-2000086211
-    bbox: [-57.62, -25.55, -57.52, -25.46]

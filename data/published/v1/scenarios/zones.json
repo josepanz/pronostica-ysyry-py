@@ -1,7 +1,7 @@
 {
   "dataset": "flood-zones",
   "version": "1",
-  "generated_at": "2026-12-24T02:35:11Z",
+  "generated_at": "2026-12-24T03:59:43Z",
   "notice": "Mapa experimental, no oficial y solo de referencia: puede fallar. Fuera de Gran Asunción el cero de las escalas es una estimación (±1,2 m o más), no hay calibración local con satélite y no se consideran desagües ni lluvia.",
   "license": "CC BY-NC-SA 4.0 (terreno y derivados) · ODbL 1.0 (defensas y cauces OSM)",
   "attribution": "Defensas y cauces © OpenStreetMap contributors (ODbL 1.0). FABDEM V1-2 (Hawker et al., 2022, Univ. de Bristol), CC BY-NC-SA 4.0, producido con Copernicus WorldDEM-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018 provistos bajo COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados. Este recorte y lo derivado de él (nivel de conexión) se redistribuyen bajo CC BY-NC-SA 4.0.",
@@ -99,5 +99,31 @@
       }
     ]
   },
-  "zones": []
+  "zones": [
+    {
+      "id": "villeta",
+      "name": "Villeta",
+      "station_id": "dmh-2000086211",
+      "station_name": "Villeta",
+      "station_zero_msnm": 53.26,
+      "station_zero_sigma_m": 1.15,
+      "bbox": [-57.620139,-25.549861,-57.520139,-25.459861],
+      "width": 360,
+      "height": 324,
+      "nodata": -9999.0,
+      "file": {
+        "path": "scenarios/connect-level-villeta.tif",
+        "sha256": "34bbf92b445408908a74509c736cc6b67e80e4c3540fc6a0d91af622d0e3dde1",
+        "bytes": 196762
+      },
+      "dem_source": {
+        "path": "dem/fabdem-villeta.tif",
+        "sha256": "3e4109395adba4868abc010165ce6218e20c1186055923e41500b97c639c4a9a"
+      },
+      "calibration_bias_m": -1.62,
+      "note": "Usa el mismo desvío calibrado que Gran Asunción: con 2 imágenes ópticas locales de diciembre de 2026 mejora el acuerdo, pero es poco para validar. El cero de la escala local es estimado. No hay calles ni hondonadas de esta zona.",
+      "protection": null,
+      "defenses": []
+    }
+  ]
 }

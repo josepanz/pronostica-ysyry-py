@@ -140,13 +140,17 @@ def test_zones_query_is_one_request():
     assert q.count("[out:json]") == 1 and "waterway" in q and "retaining_wall" in q
 
 
-def test_withdrawn_zones_publish_no_water_but_keep_places():
+def test_only_villeta_is_active_and_withdrawn_zones_keep_places():
     paths = Paths()
-    assert Z.load_zones() == []
+    assert [z["id"] for z in Z.load_zones()] == ["villeta"]
     data = json.loads((paths.published / "scenarios" / "zones.json").read_text("utf-8"))
-    assert data["zones"] == []
+    assert [z["id"] for z in data["zones"]] == ["villeta"]
     published = {p.name for p in (paths.published / "scenarios").glob("*.tif")}
-    assert published == {"connect-level-gran-asuncion-limpio.tif", "protection-gran-asuncion-limpio.tif"}
+    assert published == {
+        "connect-level-gran-asuncion-limpio.tif",
+        "protection-gran-asuncion-limpio.tif",
+        "connect-level-villeta.tif",
+    }
     assert {"concepcion", "pilar", "alberdi", "villeta"} <= {a["id"] for a in poi.areas()}
 
 

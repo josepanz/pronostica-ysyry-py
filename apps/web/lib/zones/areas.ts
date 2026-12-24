@@ -3,6 +3,7 @@
  * Cada área se presenta como un `ScenarioManifest` (misma grilla, archivos y desvío propios), así que el texto, el color y el
  * mapa usan los mismos ayudantes en todas. Fuera de todas las áreas no hay mapa: se dice «sin mapa», no se inventa.
  */
+import { ZONE_MIN_ZOOM, zonesInView } from './waterZones';
 import type { Defense, FloodZone, FloodZones, PublishedFile, ScenarioManifest, WaterProfile } from '../contracts';
 
 export interface MapArea {
@@ -19,6 +20,35 @@ export interface MapArea {
 }
 
 export const PILOT_AREA_ID = 'piloto';
+
+/** Áreas con mapa de agua, para los textos que no cargan `zones.json` (un test exige que coincida con lo publicado). */
+export const COVERED_AREAS = 'Gran Asunción, Limpio y Villeta';
+
+/** Las áreas realmente disponibles, en una frase: «Gran Asunción, Limpio y Villeta». */
+export function coveredText(areas: readonly MapArea[]): string {
+  const names = ['Gran Asunción', 'Limpio', ...areas.filter((a) => a.zone).map((a) => a.name)];
+  return `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}`;
+}
+
+/** Qué significa que una zona sea «más incierta», en lenguaje simple. */
+export const ZONE_UNCERTAIN = 'puede mostrar agua donde no la hay (por ejemplo detrás de defensas que no conocemos bien).';
+
+/** Zonas (sin el piloto) que se ven en el mapa o contienen alguno de los lugares. */
+export function zonesShown(
+  areas: readonly MapArea[],
+  view: { west: number; south: number; east: number; north: number; zoom: number } | null,
+  places: readonly { lat: number; lon: number }[] = [],
+): MapArea[] {
+  const zones = areas.filter((a) => a.zone);
+  const inView = view && view.zoom >= ZONE_MIN_ZOOM ? zonesInView(zones, view) : [];
+  return zones.filter((z) => inView.includes(z.id) || places.some((p) => areaAtPoint([z], p.lat, p.lon) !== null));
+}
+
+/** Aviso que llevan el mapa y las imágenes/videos cuando muestran una zona; null si no muestran ninguna. */
+export function zoneWarning(zones: readonly { name: string }[]): string | null {
+  if (zones.length === 0) return null;
+  return `Estimación más incierta en ${zones.map((z) => z.name).join(', ')}: ${ZONE_UNCERTAIN}`;
+}
 
 /** Las zonas dependen del perfil del río entre estaciones: sin él no se ofrecen. */
 export function buildAreas(manifest: ScenarioManifest, zones: FloodZones | null, hasProfile = true): MapArea[] {
