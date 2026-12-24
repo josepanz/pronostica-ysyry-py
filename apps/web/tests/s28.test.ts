@@ -4,13 +4,13 @@ import type { FloodZone, FloodZones, PoiData, ScenarioManifest } from '@/lib/con
 import { clickedPoi, poiFeatures } from '@/lib/poi/layer';
 import { normalize, searchPoi } from '@/lib/poi/search';
 import { floodZonesSchema, poiSchema, scenarioManifestSchema } from '@/lib/schemas';
-import { areaAtPoint, buildAreas, lastStationLevel, protectionSentences } from '@/lib/zones/areas';
+import { COVERED_AREAS, areaAtPoint, buildAreas, coveredText, lastStationLevel, protectionSentences, zoneWarning, zonesShown } from '@/lib/zones/areas';
 import { zonesInView } from '@/lib/zones/waterZones';
 
 const published = (p: string) => JSON.parse(readFileSync(new URL(`../../../data/published/v1/${p}`, import.meta.url), 'utf8')) as unknown;
 const manifest = scenarioManifestSchema.parse(published('scenarios/manifest.json')) as ScenarioManifest;
 const zones = floodZonesSchema.parse(published('scenarios/zones.json')) as FloodZones;
-/** Zona sintética: hoy no hay ninguna publicada, pero el mecanismo debe seguir funcionando si se reactiva. */
+/** Zona sintética (Concepción está retirada): prueba el mecanismo sin depender de lo publicado. */
 const zone: FloodZone = {
   id: 'concepcion', name: 'Concepción', station_id: 'dmh-2000086134', station_name: 'Concepción', station_zero_msnm: 65.35, station_zero_sigma_m: 1.2,
   bbox: [-57.5, -23.46, -57.38, -23.35], width: 432, height: 396, nodata: -9999,
@@ -55,11 +55,15 @@ describe('búsqueda de lugares de referencia', () => {
 
 describe('zonas del corredor', () => {
   const areas = buildAreas(manifest, { ...zones, zones: [zone] });
-  it('hoy solo se publica el área piloto: Concepción, Villeta, Alberdi y Pilar quedan sin mapa', () => {
-    expect(zones.zones).toEqual([]);
+  it('además del piloto solo se publica Villeta, y los textos fijos lo dicen', () => {
+    expect(zones.zones.map((z) => z.id)).toEqual(['villeta']);
     const live = buildAreas(manifest, zones);
-    expect(live).toHaveLength(1);
-    for (const [lat, lon] of [[-23.4, -57.44], [-25.5, -57.56], [-26.18, -58.14], [-26.86, -58.3]] as const) expect(areaAtPoint(live, lat, lon)).toBeNull();
+    expect(coveredText(live)).toBe(COVERED_AREAS);
+    expect(areaAtPoint(live, -25.5096, -57.561)?.id).toBe('villeta');
+    expect(zoneWarning(zonesShown(live, null, [{ lat: -25.5096, lon: -57.561 }]))).toContain('Estimación más incierta en Villeta');
+    expect(zoneWarning(zonesShown(live, null, [{ lat: -25.28, lon: -57.63 }]))).toBeNull();
+    expect(live).toHaveLength(2);
+    for (const [lat, lon] of [[-23.4, -57.44], [-26.18, -58.14], [-26.86, -58.3]] as const) expect(areaAtPoint(live, lat, lon)).toBeNull();
     expect(areaAtPoint(live, -25.28, -57.63)?.zone).toBeNull();
   });
   it('una zona con mapa se elige según dónde está el lugar; afuera no hay mapa', () => {

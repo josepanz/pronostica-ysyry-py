@@ -10,6 +10,7 @@ import { OUTLOOK_NOTICE, outlookEnd, outlookLevelOn, outlookSentence, stationLev
 import { estimateLevel } from '../scenarios/estimate';
 import { connectMargin, waterBand, type LevelEstimate, type WaterBand } from '../scenarios/model';
 import { MAX_HORIZON_DAYS, addDays, diffDays, trendProjection, type Obs } from '../scenarios/trend';
+import { COVERED_AREAS } from '../zones/areas';
 
 /** Para el «verde» el terreno debe quedar al menos esto (m) por encima del peor caso razonable. */
 export const SAFETY_MARGIN_M = 1.0;
@@ -357,7 +358,7 @@ export function classifyPlain(connectLevel: number, band: WaterBand): 'safe' | '
 }
 
 export function answerForPlace(gauge: ScenarioGauge, river: RiverForDate, terrain: PlaceTerrain, lat: number): PlaceAnswer {
-  if (terrain.status === 'outside') return { tone: 'unknown', why: 'outside', detail: 'El mapa de inundación por el río todavía no cubre esta zona (hoy solo Gran Asunción y Limpio). Más abajo ves la estación del río más cercana y la lluvia.' };
+  if (terrain.status === 'outside') return { tone: 'unknown', why: 'outside', detail: `El mapa de inundación por el río todavía no cubre esta zona (hoy solo ${COVERED_AREAS}). Más abajo ves la estación del río más cercana y la lluvia.` };
   if (terrain.status === 'nodata') return { tone: 'unknown', why: 'nodata', detail: 'No hay dato de relieve en ese punto.' };
   if (terrain.status === 'error') return { tone: 'unknown', why: 'error', detail: terrain.message };
   if (!river.ok) return { tone: 'unknown', why: 'river', detail: river.reason };

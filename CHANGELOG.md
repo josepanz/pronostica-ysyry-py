@@ -12,6 +12,7 @@ Versión 0.1 en curso.
 
 ### Added
 
+- Mapa de agua de Villeta (zona del corredor, FABDEM), activado por decisión del dueño con el aviso visible «Estimación más incierta» en la respuesta, el mapa, `/escenarios`, la ficha de `/mapa`, el mensaje de compartir y las imágenes/videos exportados. Sin calibración local, calles, hondonadas ni radar. Concepción, Alberdi y Pilar siguen sin mapa.
 - Selector de tema en el encabezado: «Sistema» (por defecto), «Claro» u «Oscuro». Se recuerda en el navegador (`pronostica:tema`) y se aplica sin parpadeo; los controles del mapa y los campos del navegador (calendario, listas) lo siguen.
 
 ### Changed

@@ -1,10 +1,11 @@
 /**
- * Respuesta para lugares FUERA del mapa de inundación por el río (S27): hoy solo Gran Asunción y Limpio tienen relieve, perfil
- * del agua y calibración. Para el resto del país decimos lo que sí sabemos (la estación DMH más cercana, su nivel de hoy, su
+ * Respuesta para lugares FUERA del mapa de inundación por el río (S27): hoy solo Gran Asunción, Limpio y Villeta tienen relieve y
+ * perfil del agua (Villeta sin calibración local: estimación más incierta). Para el resto del país decimos lo que sí sabemos (la estación DMH más cercana, su nivel de hoy, su
  * perspectiva si está publicada, la lluvia) y lo que NO (no hay mapa del río aquí; Paraná y Chaco no tienen datos de río modelados).
  */
 import type { Station } from '../contracts';
 import { haversineMeters } from '../geo/haversine';
+import { COVERED_AREAS } from '../zones/areas';
 
 export type OutsideKind = 'paraguay' | 'parana' | 'chaco' | 'otro' | 'lejos';
 
@@ -16,7 +17,7 @@ export interface OutsideInfo {
   notes: string[];
 }
 
-export const NO_RIVER_MAP = 'El mapa de inundación por el río todavía no cubre esta zona (hoy solo Gran Asunción y Limpio).';
+export const NO_RIVER_MAP = `El mapa de inundación por el río todavía no cubre esta zona (hoy solo ${COVERED_AREAS}).`;
 /** Hasta esta distancia (km) una estación se considera «cercana» del mismo río. */
 export const NEAR_STATION_KM = 120;
 /** Margen (° de longitud) al oeste del río Paraguay a partir del cual el lugar se considera Chaco. */
