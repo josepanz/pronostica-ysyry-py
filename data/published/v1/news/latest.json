@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T01:09:08Z",
+  "updated_at": "2026-12-24T16:45:57Z",
   "retention_days": 90,
   "max_items": 200,
   "sources": [
@@ -37,7 +37,7 @@
       "id": "megacadena",
       "outlet": "Megacadena",
       "feed_url": "https://megacadena.com.py/feed/",
-      "ok": true
+      "ok": false
     },
     {
       "id": "adndigital",
@@ -47,6 +47,279 @@
     }
   ],
   "items": [
+    {
+      "title": "Crecida del río Paraguay: Taiwán dona módulos de baño y kits de higiene para damnificados",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T16:32:55Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/24/crecida-del-rio-paraguay-taiwan-dona-modulos-de-bano-y-kits-de-higiene-para-damnificados/",
+      "summary": null
+    },
+    {
+      "title": "¡Lindo gesto! Donó casitas para mascotas afectadas por la inundación",
+      "outlet": "La Nación",
+      "published_at": "2026-12-24T15:52:21Z",
+      "url": "https://www.lanacion.com.py/lnpop/2026/12/24/lindo-gesto-dono-casitas-para-mascotas-afectadas-por-la-inundacion/",
+      "summary": "“De todas las cosas que se hacen virales, ojalá esta sea una”. Así presentó Renato Prono a una emprendedora que fabrica casitas y camitas de madera para mascotas, y que tuvo un gesto muy noble."
+    },
+    {
+      "title": "Estados Unidos ofrece ayuda a Paraguay ante las inundaciones causadas por El Niño",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T15:45:09Z",
+      "url": "https://www.abc.com.py/internacionales/2026/12/24/estados-unidos-ofrece-ayuda-a-paraguay-ante-las-inundaciones-causadas-por-el-nino/",
+      "summary": null
+    },
+    {
+      "title": "Río Paraguay ya avanzó al litoral del Palacio de López",
+      "outlet": "La Nación",
+      "published_at": "2026-12-24T15:25:11Z",
+      "url": "https://www.lanacion.com.py/politica/2026/12/24/rio-paraguay-ya-avanzo-al-litoral-del-palacio-de-lopez/",
+      "summary": "Las aguas del río Paraguay ya alcanzaron el litoral del Palacio de López y la Biblioteca del Congreso Nacional. La última medición indica que el cauce alcanzó este jueves 8,97 metros."
+    },
+    {
+      "title": "Video: planta asfáltica de Asunción está inundada y bacheo queda interrumpido",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T15:24:10Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/24/planta-asfaltica-municipal-de-asuncion-esta-inundada-y-bacheo-queda-interrumpido/",
+      "summary": null
+    },
+    {
+      "title": "Gobierno registra más de 45.400 familias afectadas por inundaciones",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T15:13:59Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/24/gobierno-registra-mas-de-45400-familias-afectadas-por-las-inundaciones/",
+      "summary": null
+    },
+    {
+      "title": "Inundaciones golpean a industrias: Gobierno evalúa medidas ante suspensiones laborales",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T15:00:13Z",
+      "url": "https://www.abc.com.py/economia/2026/12/24/inundaciones-golpean-a-industrias-gobierno-evalua-medidas-ante-suspensiones-laborales/",
+      "summary": null
+    },
+    {
+      "title": "Evacuan hospital de IPS en Concepción por desborde del río",
+      "outlet": "La Nación",
+      "published_at": "2026-12-24T14:20:00Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/24/evacuan-hospital-de-ips-en-concepcion-por-desborde-del-rio/",
+      "summary": "El Instituto de Previsión Social (IPS) de Concepción inició la evacuación preventiva de su hospital regional debido a que las aguas alcanzaron una de las esquinas del edificio por el desborde del…"
+    },
+    {
+      "title": "Río Paraguay está a 4 centímetros del récord histórico de 1983 en Asunción",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T14:18:08Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/24/rio-paraguay-esta-a-solo-4-centimetros-del-record-historico-de-1983/",
+      "summary": null
+    },
+    {
+      "title": "Narcos del grupo de Macho pretendían mover 21.000 kilos de marihuana por las desbordadas aguas del río Jejuí",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T14:12:55Z",
+      "url": "https://www.abc.com.py/policiales/2026/12/24/narcos-del-grupo-de-macho-pretendian-mover-mas-de-21000-kilos-de-marihuana-por-las-desbordadas-aguas-del-rio-jejui/",
+      "summary": null
+    },
+    {
+      "title": "Caminera intensifica controles y advierte sobre rutas bloqueadas por inundaciones",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-24T14:00:00Z",
+      "url": "https://elnacional.com.py/nacionales/caminera-intensifica-controles-advierte-sobre-rutas-bloqueadas-inundaciones-n117267",
+      "summary": "El operativo Fin de Año se extenderá hasta el 3 de enero e incluye fiscalizaciones, regulación del tránsito y verificación de documentos. La institución pide consultar los canales oficiales antes de…"
+    },
+    {
+      "title": "Esperanza de Navidad: nivel del río vuelve a bajar en el Pantanal, aunque siguen las inundaciones",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T13:56:23Z",
+      "url": "https://www.abc.com.py/nacionales/chaco/2026/12/24/esperanza-de-navidad-nivel-del-rio-vuelve-a-bajar-en-el-pantanal-aunque-siguen-las-inundaciones/",
+      "summary": null
+    },
+    {
+      "title": "Crecida del río Paraguay: inundaciones en Asunción ya alcanzan Loma San Jerónimo",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T13:54:06Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/24/crecida-del-rio-paraguay-inundaciones-en-asuncion-ya-alcanzan-loma-san-jeronimo/",
+      "summary": null
+    },
+    {
+      "title": "Pilar: habilitan centro de mando para monitorear la crecida y coordinar evacuaciones las 24 horas",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T13:27:41Z",
+      "url": "https://www.abc.com.py/clima/2026/12/24/pilar-habilitan-centro-de-mando-para-monitorear-la-crecida-y-coordinar-evacuaciones-las-24-horas/",
+      "summary": null
+    },
+    {
+      "title": "Inundaciones en Asunción: 12 USF fueron evacuadas y otras dos serán trasladadas",
+      "outlet": "ADN Digital",
+      "published_at": "2026-12-24T13:20:17Z",
+      "url": "https://www.adndigital.com.py/inundaciones-en-asuncion-12-usf-fueron-evacuadas-y-otras-dos-seran-trasladadas/",
+      "summary": "ASUNCIÓN- La crecida del río Paraguay obligó al Ministerio de Salud a evacuar 12 de las 33 Unidades de Salud Familiar (USF) de Asunción. Otras dos, ubicadas en el Bañado Norte, también serán…"
+    },
+    {
+      "title": "CAF aprueba ayuda de hasta USD 250.000 para familias afectadas por las inundaciones",
+      "outlet": "La Nación",
+      "published_at": "2026-12-24T13:02:42Z",
+      "url": "https://www.lanacion.com.py/negocios/2026/12/24/caf-aprueba-ayuda-de-hasta-usd-250000-para-familias-afectadas-por-las-inundaciones/",
+      "summary": "El organismo también destinó USD 25 millones a través de la Agencia Financiera de Desarrollo (AFD) para respaldar a las pequeñas y medianas empresas y preservar las fuentes de empleo."
+    },
+    {
+      "title": "Villa Florida busca alternativas para sostener el turismo ante la crecida del río Tebicuary",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T13:01:34Z",
+      "url": "https://www.abc.com.py/clima/2026/12/24/villa-florida-busca-alternativas-para-sostener-el-turismo-ante-la-crecida-del-rio-tebicuary/",
+      "summary": null
+    },
+    {
+      "title": "Inundaciones en Ñeembucú: 1.171 familias están afectadas y 617 ya fueron evacuadas",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T13:00:13Z",
+      "url": "https://www.abc.com.py/clima/2026/12/24/inundaciones-en-neembucu-1171-familias-estan-afectadas-y-617-ya-fueron-evacuadas/",
+      "summary": null
+    },
+    {
+      "title": "El río Paraguay llegó a la avenida Colón y amenaza con igualar la marca de 1983",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-24T13:00:00Z",
+      "url": "https://elnacional.com.py/nacionales/el-rio-paraguay-llego-avenida-colon-amenaza-igualar-marca-1983-n117255",
+      "summary": "El nivel del río alcanzó los 8,93 metros en el Puerto de Asunción, a solo 8 centímetros del récord histórico registrado hace más de cuatro décadas."
+    },
+    {
+      "title": "Villa Florida: familias pasarán la Nochebuena fuera de sus casas por la crecida del río Tebicuary",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T12:58:15Z",
+      "url": "https://www.abc.com.py/clima/2026/12/24/villa-florida-familias-pasaran-la-nochebuena-fuera-de-sus-casas-por-la-crecida-del-rio-tebicuary/",
+      "summary": null
+    },
+    {
+      "title": "Inundación: Taiwán concreta la entrega de asistencia humanitaria para damnificados",
+      "outlet": "La Nación",
+      "published_at": "2026-12-24T12:52:11Z",
+      "url": "https://www.lanacion.com.py/politica/2026/12/24/inundacion-taiwan-concreta-la-entrega-de-asistencia-humanitaria-para-damnificados/",
+      "summary": "“La verdadera amistad entre nuestros pueblos se demuestra también en los momentos de mayor necesidad”, sostuvo el jefe de Estado, Pedro Alliana, tras la recepción de la asistencia humanitaria…"
+    },
+    {
+      "title": "Ollas populares organizan cena de Navidad comunitaria para familias damnificadas",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-24T12:40:00Z",
+      "url": "https://elnacional.com.py/nacionales/ollas-populares-organizan-cena-navidad-comunitaria-familias-damnificadas-n117251",
+      "summary": "Ante la crecida del río Paraguay, vecinos y organizaciones preparan mesas compartidas para que las familias evacuadas puedan celebrar la Nochebuena. Habrá pollo a la parrilla con ensalada y se…"
+    },
+    {
+      "title": "Crecida del río: comerciantes improvisan muros con bolsas en zona del Puerto de Asunción",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T12:11:53Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/24/crecida-del-rio-comerciantes-improvisan-muros-con-bolsas-en-zona-del-puerto-de-asuncion/",
+      "summary": null
+    },
+    {
+      "title": "Militares proyectan habilitar albergue para 1.000 personas cerca del INERAM",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-24T12:00:00Z",
+      "url": "https://elnacional.com.py/nacionales/militares-proyectan-habilitar-albergue-1000-personas-cerca-ineram-n117240",
+      "summary": "El predio cuenta con unas tres hectáreas y fue identificado como una alternativa para trasladar a familias afectadas por la crecida del río Paraguay."
+    },
+    {
+      "title": "ABC Solidario: más de 10 camiones con donaciones para ayudar a las familias afectadas por las inundaciones",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T11:40:14Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/24/abc-solidario-nos-unimos-con-musica-y-corazon-para-ayudar-a-las-familias-afectadas-por-las-inundaciones/",
+      "summary": null
+    },
+    {
+      "title": "Catástrofe climática: Más de 4 millones de animales en riesgo por inundaciones",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-24T11:04:47Z",
+      "url": "https://www.ultimahora.com/catastrofe-climatica-mas-de-4-millones-de-animales-en-riesgo-por-inundaciones",
+      "summary": null
+    },
+    {
+      "title": "El río Paraguay, al filo de romper en Navidad el récord histórico de 1983",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-24T10:57:00Z",
+      "url": "https://www.ultimahora.com/el-rio-paraguay-al-filo-de-romper-en-navidad-el-record-historico-de-1983",
+      "summary": null
+    },
+    {
+      "title": "Productora de cuero suspende operaciones ante crecida y afecta a 500 trabajadores",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-24T10:54:30Z",
+      "url": "https://www.ultimahora.com/productora-de-cuero-suspende-operaciones-ante-crecida-y-afecta-a-500-trabajadores",
+      "summary": null
+    },
+    {
+      "title": "El río Paraguay llegó a 8,93 metros, cada vez más cerca de superar la marca histórica",
+      "outlet": "La Nación",
+      "published_at": "2026-12-24T10:45:26Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/24/el-rio-paraguay-llego-a-893-metros-cada-vez-mas-cerca-de-superar-la-marca-historica/",
+      "summary": "El río Paraguay alcanzó 8,93 metros este jueves en el Puerto de Asunción, de acuerdo con el reporte de las 6:30 de la Administración Nacional de Navegación y Puertos (ANNP). Con la nueva medición…"
+    },
+    {
+      "title": "El Niño ya deja 30 muertos en Paraguay y las inundaciones golpean a 16 departamentos",
+      "outlet": "ADN Digital",
+      "published_at": "2026-12-24T10:38:37Z",
+      "url": "https://www.adndigital.com.py/el-nino-ya-deja-30-muertos-en-paraguay-y-las-inundaciones-golpean-a-16-departamentos/",
+      "summary": "ASUNCIÓN- La mayoría de las víctimas fallecieron por la caída de árboles, electrocuciones y ahogamientos. Mientras las inundaciones avanzan en 16 departamentos, el Gobierno declaró la catástrofe…"
+    },
+    {
+      "title": "Río Paraguay seguirá creciendo y podría superar los 9,50 metros en Asunción",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-24T10:00:00Z",
+      "url": "https://elnacional.com.py/nacionales/rio-paraguay-seguira-creciendo-podria-superar-950-metros-asuncion-n117224",
+      "summary": "Las proyecciones hidrológicas anticipan que el cauce continuará en ascenso hasta los primeros días de enero, impulsado por las lluvias registradas en la cuenca y las precipitaciones previstas para…"
+    },
+    {
+      "title": "Río Paraguay llegó a los 8,93 m en Asunción y alcanzaría récord histórico esta tarde",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T09:56:15Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/24/rio-paraguay-llego-a-los-893-m-en-asuncion-y-alcanzaria-record-historico-esta-tarde/",
+      "summary": null
+    },
+    {
+      "title": "Río Paraguay llega a 8,93 metros en el Puerto de Asunción y está a ocho centímetros del récord histórico",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-24T09:54:18Z",
+      "url": "https://www.ultimahora.com/rio-paraguay-llega-a-8-93-metros-en-el-puerto-de-asuncion-y-esta-a-ocho-centimetros-del-record-historico",
+      "summary": null
+    },
+    {
+      "title": "La ANR producirá leche de soja para las familias damnificadas",
+      "outlet": "La Nación",
+      "published_at": "2026-12-24T03:02:00Z",
+      "url": "https://www.lanacion.com.py/pais_edicion_impresa/2026/12/24/la-anr-producira-leche-de-soja-para-las-familias-damnificadas/",
+      "summary": "Acción solidaria que busca contribuir a la asistencia alimentaria de las familias damnificadas por la crecida del río Paraguay."
+    },
+    {
+      "title": "Obras de drenaje avanzan para evitar inundaciones",
+      "outlet": "La Nación",
+      "published_at": "2026-12-24T03:02:00Z",
+      "url": "https://www.lanacion.com.py/negocios_edicion_impresa/2026/12/24/obras-de-drenaje-avanzan-para-evitar-inundaciones/",
+      "summary": "Beneficiará a unos 15.000 usuarios diarios que utilizan esta vía de conexión"
+    },
+    {
+      "title": "La Nochebuena, en tiempos de inundación",
+      "outlet": "La Nación",
+      "published_at": "2026-12-24T03:02:00Z",
+      "url": "https://www.lanacion.com.py/editorial/2026/12/24/la-nochebuena-en-tiempos-de-inundacion/",
+      "summary": "No hay lugar en el planeta donde el mensaje navideño no resuene fuerte como lo es la víspera del nacimiento del Redentor; es hora de gratitud, amor y paz."
+    },
+    {
+      "title": "Puerto Casado celebró el pesebre viviente en medio de la inundación, con un mensaje de fe y esperanza",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-24T02:14:44Z",
+      "url": "https://www.ultimahora.com/puerto-casado-celebro-el-pesebre-viviente-en-medio-de-la-inundacion-con-un-mensaje-de-fe-y-esperanza",
+      "summary": null
+    },
+    {
+      "title": "CAF anuncia ayuda humanitaria de hasta US$ 250.000 por inundaciones en Paraguay",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-24T01:51:31Z",
+      "url": "https://www.abc.com.py/economia/2026/12/23/caf-anuncia-ayuda-humanitaria-de-hasta-us-250000-para-damnificados/",
+      "summary": null
+    },
+    {
+      "title": "Hallan cadáver de un hombre en una zona inundada de Asunción",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-24T01:50:42Z",
+      "url": "https://www.ultimahora.com/hallan-cadaver-de-un-hombre-en-una-zona-inundada-de-asuncion",
+      "summary": null
+    },
     {
       "title": "AUDIO: ¿Cuántos niños están siendo afectados por las inundaciones?",
       "outlet": "ABC Color",
