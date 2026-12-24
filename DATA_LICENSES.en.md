@@ -20,7 +20,7 @@ The license and attribution texts are copied literally from `sources.yml`. Where
 | License | desconocida — pendiente de verificación *(unknown — pending verification)* |
 | Attribution | Dirección de Meteorología e Hidrología (DMH), Paraguay |
 | Restrictions | No verified terms of use or license. The page only exposes ~15 days; the historical parameters (`desde/hasta`) do not work. Respectful scraping: 1 request per station per run. |
-| Corrections | None on the daily reading. `suspect` rule applied without altering values. Known anomaly: Salto del Guairá, 2026-12-09 = 21,37 m published as `raw` (see [docs/data-sources/quality.en.md](docs/data-sources/quality.en.md)). |
+| Corrections | None on the daily reading. `suspect` rule applied without altering values. Known anomaly: Salto del Guairá, 2026-12-09 = 21.37 m published as `raw` (see [docs/data-sources/quality.en.md](docs/data-sources/quality.en.md)). |
 
 ### 2. DMH — Hydrological Yearbooks (2021–2025)
 
@@ -32,7 +32,7 @@ The license and attribution texts are copied literally from `sources.yml`. Where
 | License | desconocida — pendiente de verificación *(unknown — pending verification)* |
 | Attribution | Dirección de Meteorología e Hidrología (DMH), Paraguay – Anuarios Hidrológicos *(Hydrological Yearbooks)* |
 | Restrictions | The PDFs **are not redistributed** in the repository: URL, size and SHA-256 of each run are stored; the content stays local in `data/raw/` (ignored by git). The 1904–2020 series exists in the DMH database but is not published. |
-| Corrections | **03-01-2023, Asunción**: the PDF has `0,25`; it was corrected to **−0,25 m** with documented evidence (project owner's decision, 2026-12-20). Quality `estimated`, `raw_value` = `0,25`. Documented in `corrections/dmh-2000086218.json` and in [docs/data-sources/anuarios.en.md](docs/data-sources/anuarios.en.md). |
+| Corrections | **03-01-2023, Asunción**: the PDF has `0,25`; it was corrected to **−0.25 m** with documented evidence (project owner's decision, 2026-12-20). Quality `estimated`, `raw_value` = `0,25`. Documented in `corrections/dmh-2000086218.json` and in [docs/data-sources/anuarios.en.md](docs/data-sources/anuarios.en.md). |
 
 ### 3. ANNP — Paraguay River level (bulletins)
 
@@ -44,7 +44,7 @@ The license and attribution texts are copied literally from `sources.yml`. Where
 | License | desconocida — pendiente de verificación *(unknown — pending verification)* |
 | Attribution | Administración Nacional de Navegación y Puertos (ANNP), Paraguay |
 | Restrictions | The page responds with a challenge/block to automated clients; it is not ingested automatically. The transcription has no second reading (`verified_by_second_reader: false`). The dates of the extremes are not stated in the source. 2026 is partial. |
-| Corrections | None for now. The 1983 maximum (9,01 m) matches the DMH. |
+| Corrections | None for now. The 1983 maximum (9.01 m) matches the DMH. |
 
 ### 4. Copernicus DEM GLO-30 (AWS Open Data)
 
@@ -137,7 +137,7 @@ The license and attribution texts are copied literally from `sources.yml`. Where
 
 If you find that an attribution or license in this list is incorrect, open an issue (without sensitive data) or follow [SECURITY.en.md](SECURITY.en.md) if the matter is sensitive.
 
-### 8. CHIRPS v3.0 — Daily precipitation (Climate Hazards Center, UCSB)
+### 10. CHIRPS v3.0 — Daily precipitation (Climate Hazards Center, UCSB)
 
 | Field | Value |
 |---|---|
@@ -148,7 +148,7 @@ If you find that an attribution or license in this list is incorrect, open an is
 | Attribution | Funk, C., Peterson, P., Harrison, L., Saldivar, R., Landsfeld, M., Pedreros, D., Shukla, S., Fink, A. H., Davenport, F., Peterson, S., Turner, W., Sonnier, A., Budde, M., Tabor, K., Verdin, J., Hauzaree, N. D., Naim, M., Alaso, D., & Husak, G. (2026). The Climate Hazards Center Infrared Precipitation with Stations, Version 3. *Scientific Data*, 13, 718. https://doi.org/10.1038/s41597-026-07096-4. Datos *(Data)*: CHIRPS3 Data Repository, https://doi.org/10.15780/G2JQ0P (2025), accedidos *(accessed)* 2026-12-20. |
 | Restrictions | The daily product is not independent: it distributes each pentad total with ERA5 (`rnl`) or IMERG (`sat`). The preliminary one uses stations without the final quality control and is replaced. CHIRPS v2.0 (used earlier in this project) is retired after December 2026 and is no longer published. |
 
-### 9. Open-Meteo — Weather forecast
+### 11. Open-Meteo — Weather forecast
 
 | Field | Value |
 |---|---|
@@ -157,9 +157,9 @@ If you find that an attribution or license in this list is incorrect, open an is
 | Use in the project | The browser queries the 7-day rain forecast per point; it is not redistributed or stored in the repository. |
 | License | Datos bajo CC BY 4.0 (https://open-meteo.com/en/terms). *(Data under CC BY 4.0.)* |
 | Attribution | Weather data by Open-Meteo.com (CC BY 4.0) — https://open-meteo.com/ |
-| Restrictions | The free API is for non-commercial use only (fewer than 10 000 calls/day, 5 000/hour and 600/minute); sites with advertising or subscriptions require a paid plan. |
+| Restrictions | The free API is for non-commercial use only (fewer than 10,000 calls/day, 5,000/hour and 600/minute); sites with advertising or subscriptions require a paid plan. |
 
-### 10. Sentinel-1 RTC (Microsoft Planetary Computer) and JRC Global Surface Water — radar-observed water
+### 12. Sentinel-1 RTC (Microsoft Planetary Computer) and JRC Global Surface Water — radar-observed water
 
 | Field | Value |
 |---|---|
@@ -169,7 +169,7 @@ If you find that an attribution or license in this list is incorrect, open an is
 | License | Sentinel-1 RTC: `CC-BY-4.0` según el campo `license` de la colección STAC (leído 2026-12-20); datos Copernicus Sentinel de acceso libre y gratuito. Términos de Planetary Computer: https://planetarycomputer.microsoft.com/terms (página con JavaScript, no leída automáticamente: pendiente de revisión manual). JRC GSW: el STAC lo declara `proprietary`; el JRC lo ofrece de acceso libre con cita obligatoria (no se verificó su página de política de datos). *(Sentinel-1 RTC: `CC-BY-4.0` according to the `license` field of the STAC collection (read 2026-12-20); Copernicus Sentinel data with free and open access. Planetary Computer terms: JavaScript page, not read automatically: pending manual review. JRC GSW: the STAC declares it `proprietary`; the JRC offers it with free access and mandatory citation (its data policy page was not verified).)* |
 | Attribution | «Contains modified Copernicus Sentinel data 2015–2026 processed by ESA»; Sentinel-1 RTC by Catalyst, distributed by Microsoft Planetary Computer. Pekel, J.-F., Cottam, A., Gorelick, N. & Belward, A. S. (2016), High-resolution mapping of global surface water and its long-term changes, *Nature* 540, 418–422, https://doi.org/10.1038/nature20584. |
 | Restrictions | Automatically derived product («observado por satélite (radar), estimación automática, puede fallar» *("observed by satellite (radar), automatic estimate, may fail")*): it underestimates water between buildings and under vegetation and may mistake smooth surfaces for water. Planetary Computer requires an account for some uses of SAS tokens; anonymous signing worked as of 2026-12-20, subject to the service's rate limits. |
-### 10. GloFAS v4 via Open-Meteo Flood API — Modelled discharge (S14)
+### 13. GloFAS v4 via Open-Meteo Flood API — Modelled discharge (S14)
 
 | Field | Value |
 |---|---|
@@ -178,9 +178,9 @@ If you find that an attribution or license in this list is incorrect, open an is
 | Use in the project | Modelled daily discharge (m³/s) at 10 points on the Paraguay River: `consolidated_v4` reanalysis, `forecast_v4` operational archive and quantiles of the 50-member ensemble to 210 days (`glofas/*.json`, `ingest glofas`, daily). Always labelled «modelado» *("modelled")*. |
 | License | Datos bajo CC BY 4.0 (https://open-meteo.com/en/terms). *(Data under CC BY 4.0.)* |
 | Attribution | Datos GloFAS v4 (Copernicus Emergency Management Service, JRC/ECMWF) servidos por Open-Meteo.com (CC BY 4.0) — https://open-meteo.com/ — Uso no comercial. *(GloFAS v4 data served by Open-Meteo.com (CC BY 4.0) — Non-commercial use.)* |
-| Restrictions | Free API for non-commercial use only (fewer than 10 000 calls/day, 5 000/hour and 600/minute). Discharge modelled on ~5 km cells, not observed. |
+| Restrictions | Free API for non-commercial use only (fewer than 10,000 calls/day, 5,000/hour and 600/minute). Discharge modelled on ~5 km cells, not observed. |
 
-### 11. ANA Brazil — Paraguay River levels (Ladário, Porto Murtinho)
+### 14. ANA Brazil — Paraguay River levels (Ladário, Porto Murtinho)
 
 | Field | Value |
 |---|---|
@@ -191,7 +191,7 @@ If you find that an attribution or license in this list is incorrect, open an is
 | Attribution | Agência Nacional de Águas e Saneamento Básico (ANA), Brasil — Rede Hidrometeorológica Nacional / Telemetria (SGB-CPRM) |
 | Restrictions | Local gauge zero: not comparable with the DMH. ANA's daily values are published unmodified (except for the daily mean of the 15-min telemetry); the "no derivatives" clause has not been clarified with ANA. |
 
-### 12. INA Argentina — Heights of the Paraguay River (Puerto Pilcomayo, Puerto Formosa) and of the Paraná River (S29: Puerto Iguazú, Posadas, Ituzaingó, Itá Ibaté, Itatí, Paso de la Patria, Corrientes, with alert and evacuation levels)
+### 15. INA Argentina — Heights of the Paraguay River (Puerto Pilcomayo, Puerto Formosa) and of the Paraná River (S29: Puerto Iguazú, Posadas, Ituzaingó, Itá Ibaté, Itatí, Paso de la Patria, Corrientes, with alert and evacuation levels)
 
 | Field | Value |
 |---|---|
@@ -202,7 +202,7 @@ If you find that an attribution or license in this list is incorrect, open an is
 | Attribution | Instituto Nacional del Agua (INA), Argentina — Sistema de Alerta Hidrológico |
 | Restrictions | Local gauge zero: not comparable with the DMH. If INA requests it, it is withdrawn. |
 
-### 13. Press records of the river level (2026)
+### 16. Press records of the river level (2026)
 
 | Field | Value |
 |---|---|
@@ -211,7 +211,7 @@ If you find that an attribution or license in this list is incorrect, open an is
 | License | Citas breves con fuente y enlace; el texto de las notas es de cada medio y no se redistribuye completo. *(Short quotations with source and link; article text belongs to each outlet and is not redistributed in full.)* |
 | Restrictions | Second hand, irregular sampling; it never replaces DMH observations. See [docs/data-sources/press.en.md](docs/data-sources/press.en.md). |
 
-### 11. OpenStreetMap — drains, ditches and culverts (S20)
+### 17. OpenStreetMap — drains, ditches and culverts (S20)
 
 | Field | Value |
 |---|---|
@@ -221,7 +221,7 @@ If you find that an attribution or license in this list is incorrect, open an is
 
 Other new uses from S20 already covered above: Open-Meteo (§9, now also 16 days per place) and CHIRPS v3.0 (§8, plus the monthly product for upper-basin areal rain).
 
-### 14. DMH — Automatic weather stations (EMAS) and observed rain (S23)
+### 18. DMH — Automatic weather stations (EMAS) and observed rain (S23)
 
 | Field | Value |
 |---|---|
@@ -233,18 +233,18 @@ Other new uses from S20 already covered above: Open-Meteo (§9, now also 16 days
 | Restrictions | No quality control (extreme values are published as they are); the semantics of `precipitacion` are not documented and were inferred (see [docs/data-sources/dmh-emas.en.md](docs/data-sources/dmh-emas.en.md)). `data.php` is not announced as a feed (it is the page's own request): moderate use, withdrawn if the DMH asks. |
 | Corrections | None: values outside the physical range are discarded (null), not corrected. |
 
-### 15. FABDEM V1-2 — terrain without buildings or trees (S24)
+### 19. FABDEM V1-2 — terrain without buildings or trees (S24)
 
 | Field | Value |
 |---|---|
 | Agency | Univ. of Bristol (Hawker, Uhe, Paulo, Sosa, Savage, Sampson, Neal), derived from Copernicus GLO-30 (ESA / Airbus) |
 | URL | https://doi.org/10.5523/bris.s5hqmjcdj8yo2ibzi9b4ew3sn ; COG mirror used: https://huggingface.co/datasets/links-ads/fabdem-v12 |
-| Use in the project | Crop of the pilot area (`dem/fabdem-gran-asuncion-limpio.tif`, 3,4 MB) as the terrain for connectivity and depth; derivatives: `scenarios/connect-level-*.tif`, `roads/pilot-roads.json`. |
+| Use in the project | Crop of the pilot area (`dem/fabdem-gran-asuncion-limpio.tif`, 3.4 MB) as the terrain for connectivity and depth; derivatives: `scenarios/connect-level-*.tif`, `roads/pilot-roads.json`. |
 | License | **CC BY-NC-SA 4.0** (https://creativecommons.org/licenses/by-nc-sa/4.0/): uso no comercial, compartir igual, atribución. Verificada en el `readme.txt` oficial y en `license.txt` del espejo (2026-12-23). La ficha del espejo en Hugging Face dice «other / non-commercial-government-licence-v2»: se toma la del productor. *(Non-commercial use, share alike, attribution. Verified in the official `readme.txt` and in the mirror's `license.txt` (2026-12-23). The mirror's Hugging Face card says «other / non-commercial-government-licence-v2»: the producer's license is taken.)* |
 | Attribution | FABDEM V1-2 (Hawker et al., 2022, Environ. Res. Lett. 17, 024016), produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. |
 | Restrictions | **Non-commercial.** Anyone reusing the crop or the connection level must publish them under CC BY-NC-SA 4.0 and keep the attribution. Commercial use: ask Bristol/Fathom. |
 
-### 16. Sentinel-2 L2A (Microsoft Planetary Computer) — optical water for calibration (S24)
+### 20. Sentinel-2 L2A (Microsoft Planetary Computer) — optical water for calibration (S24)
 
 | Field | Value |
 |---|---|
@@ -255,7 +255,7 @@ Other new uses from S20 already covered above: Open-Meteo (§9, now also 16 days
 | Attribution | «Contains modified Copernicus Sentinel data 2026 processed by ESA»; distributed by Microsoft Planetary Computer. |
 | Restrictions | Automatically derived product: it does not see water under clouds, canopies or buildings. |
 
-### 17. OpenStreetMap — streets and roads (S24)
+### 21. OpenStreetMap — streets and roads (S24)
 
 | Field | Value |
 |---|---|
@@ -266,7 +266,7 @@ Other new uses from S20 already covered above: Open-Meteo (§9, now also 16 days
 | Attribution | © OpenStreetMap contributors (ODbL) |
 | Restrictions | Share alike for derived databases; the published file keeps the attribution and license. Collaborative data: streets or names may be missing. |
 
-### 18. OpenStreetMap — reference places, defenses and watercourses of the corridor (S28)
+### 22. OpenStreetMap — reference places, defenses and watercourses of the corridor (S28)
 
 | Field | Value |
 |---|---|
@@ -281,7 +281,7 @@ The defense elevations and `protection-*` derive from FABDEM (CC BY-NC-SA 4.0), 
 ### Not used (S24)
 SWOT (NASA/CNES, PO.DAAC), Hydroweb and DAHITI: they were not used because they require a personal account (Earthdata / registration); without the project owner's credentials, no independent water heights were obtained for the gauge zeros.
 
-### 18. OpenStreetMap — index of places in Paraguay (S27)
+### 23. OpenStreetMap — index of places in Paraguay (S27)
 
 | Field | Value |
 |---|---|

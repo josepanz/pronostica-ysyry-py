@@ -38,13 +38,13 @@ Backtest (2022-09 to 2024-12), best model per horizon against persistence:
 
 | h | Best model (MAE) | MAE (m) | Persistence MAE (m) | MASE | p10–p90 coverage | n |
 |---|---|---|---|---|---|---|
-| 1 | AR | 0,026 | 0,044 | 0,58 | 0,77 | 852 |
-| 2 | Ridge with lags | 0,052 | 0,085 | 0,61 | 0,73 | 851 |
-| 3 | Ridge with lags | 0,080 | 0,123 | 0,65 | 0,73 | 850 |
-| 4 | AR | 0,109 | 0,159 | 0,69 | 0,71 | 849 |
-| 5 | AR | 0,138 | 0,194 | 0,71 | 0,70 | 848 |
-| 6 | AR | 0,168 | 0,228 | 0,74 | 0,68 | 847 |
-| 7 | AR | 0,199 | 0,261 | 0,76 | 0,67 | 846 |
+| 1 | AR | 0.026 | 0.044 | 0.58 | 0.77 | 852 |
+| 2 | Ridge with lags | 0.052 | 0.085 | 0.61 | 0.73 | 851 |
+| 3 | Ridge with lags | 0.080 | 0.123 | 0.65 | 0.73 | 850 |
+| 4 | AR | 0.109 | 0.159 | 0.69 | 0.71 | 849 |
+| 5 | AR | 0.138 | 0.194 | 0.71 | 0.70 | 848 |
+| 6 | AR | 0.168 | 0.228 | 0.74 | 0.68 | 847 |
+| 7 | AR | 0.199 | 0.261 | 0.76 | 0.67 | 846 |
 
 Test (2025): see [`forecasting.en.md`](forecasting.en.md). Omitted due to gaps at Asunción: none due to input or
 truth gaps (the series is continuous); only the pairs whose truth falls outside the evaluated period (end of each period).
@@ -63,15 +63,15 @@ differences and split conformal intervals with finite-sample correction (details
 [`forecasting.en.md`](forecasting.en.md#experimental-operational-forecast-s10)).
 
 <!-- BEGIN GENERATED: operational-coverage -->
-Coverage measured on **test 2025** of the p10–p90 band (nominal 0,80) of the model chosen by backtest; `*` = outside 0,80 ± 0,05 (published as «intervalo no calibrado», "uncalibrated interval").
+Coverage measured on **test 2025** of the p10–p90 band (nominal 0.80) of the model chosen by backtest; `*` = outside 0.80 ± 0.05 (published as «intervalo no calibrado», "uncalibrated interval").
 
 | Station | L | h1 | h2 | h3 | h4 | h5 | h6 | h7 |
 |---|---|---|---|---|---|---|---|---|
-| Fuerte Olimpo | 14 | 0,71* | 0,73* | 0,73* | 0,73* | 0,72* | 0,71* | 0,70* |
-| Concepción | 14 | 0,74* | 0,69* | 0,69* | 0,67* | 0,67* | 0,63* | 0,62* |
-| Rosario | 5 | 0,76 | 0,75* | 0,72* | 0,72* | 0,71* | 0,68* | 0,66* |
-| Villeta | 10 | 0,76 | 0,76 | 0,74* | 0,74* | 0,72* | 0,72* | 0,71* |
-| Asunción | 14 | 0,80 | 0,79 | 0,78 | 0,75 | 0,74* | 0,74* | 0,72* |
+| Fuerte Olimpo | 14 | 0.71* | 0.73* | 0.73* | 0.73* | 0.72* | 0.71* | 0.70* |
+| Concepción | 14 | 0.74* | 0.69* | 0.69* | 0.67* | 0.67* | 0.63* | 0.62* |
+| Rosario | 5 | 0.76 | 0.75* | 0.72* | 0.72* | 0.71* | 0.68* | 0.66* |
+| Villeta | 10 | 0.76 | 0.76 | 0.74* | 0.74* | 0.72* | 0.72* | 0.71* |
+| Asunción | 14 | 0.80 | 0.79 | 0.78 | 0.75 | 0.74* | 0.74* | 0.72* |
 <!-- END GENERATED: operational-coverage -->
 
 New automatic checks (`pipelines/tests/test_forecast_operational.py`): conformal ranges by hand, coverage on marked

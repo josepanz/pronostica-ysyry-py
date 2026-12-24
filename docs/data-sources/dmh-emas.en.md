@@ -36,9 +36,9 @@ The «Precipitación Acumulada» page (bundle `…/precipitacion-automatica/dist
 
 DMH **does not document it** in any text (no legend, header or JS: the table only says «Precipitación» and the popup «Precipitación: x mm»). It was inferred from three independent pieces of evidence (2026-12-21):
 
-1. **It is not accumulated since 00:00.** The daily listing of 2026-12-21 gave Aeropuerto Municipal Vallemi = 0,1 mm with a single reading with rain at 08:00 UTC; the 12:20 and 12:30 UTC snapshots of `data.json` for that same station said `precipitacion = 0`. If it were "since midnight" it would have said 0,1.
-2. **It is the increment of one ~10-minute reading.** Readings arrive every 10 min (`ultima_observacion.fecha` advances by 10 min between snapshots: 12:20 → 12:30 UTC in 28 stations between the 12:33 and 12:39 UTC snapshots) and the light rain events in the listing are isolated readings of 0,1 or 0,2 mm (`first_occurrence == last_occurrence`, `value` 0,1/0,2: the resolution of a tipping-bucket rain gauge).
-3. **The listing's daily total is the sum of those readings:** stations with `first_occurrence ≠ last_occurrence` accumulate several readings (e.g. Vallemi 2026-12-20: 0,6 mm between 05:50 and 02:40 UTC of the next day).
+1. **It is not accumulated since 00:00.** The daily listing of 2026-12-21 gave Aeropuerto Municipal Vallemi = 0.1 mm with a single reading with rain at 08:00 UTC; the 12:20 and 12:30 UTC snapshots of `data.json` for that same station said `precipitacion = 0`. If it were "since midnight" it would have said 0.1.
+2. **It is the increment of one ~10-minute reading.** Readings arrive every 10 min (`ultima_observacion.fecha` advances by 10 min between snapshots: 12:20 → 12:30 UTC in 28 stations between the 12:33 and 12:39 UTC snapshots) and the light rain events in the listing are isolated readings of 0.1 or 0.2 mm (`first_occurrence == last_occurrence`, `value` 0.1/0.2: the resolution of a tipping-bucket rain gauge).
+3. **The listing's daily total is the sum of those readings:** stations with `first_occurrence ≠ last_occurrence` accumulate several readings (e.g. Vallemi 2026-12-20: 0.6 mm between 05:50 and 02:40 UTC of the next day).
 
 Therefore:
 - **Daily total** (`emas/daily`): **DMH's value** is published (the «Precipitación Acumulada» listing) per local day, not a sum of our own.
@@ -46,7 +46,7 @@ Therefore:
 - **Hourly snapshots are not summed**: each snapshot carries 1 reading out of ~6 per hour, so summing snapshots would underestimate. Totals always come from the daily listing.
 - "Last 24 hours" **cannot be derived** from this (the listing is per local day, and there are no intermediate readings): «hoy hasta ahora» ("today so far") and «ayer» ("yesterday") are shown.
 
-What could **not** be checked: the exact formula of the total (DMH does not publish it), whether or not the totals include quality-controlled readings, and the exact behavior of the daily window at its edges. Extreme values are published untouched (e.g. on 2026-12-20 a station in Amambay shows 236,2 mm; it was not validated against another source): the web labels it «sin control de calidad» ("no quality control") and marks values ≥ 150 mm/day as «muy alto» ("very high").
+What could **not** be checked: the exact formula of the total (DMH does not publish it), whether or not the totals include quality-controlled readings, and the exact behavior of the daily window at its edges. Extreme values are published untouched (e.g. on 2026-12-20 a station in Amambay shows 236.2 mm; it was not validated against another source): the web labels it «sin control de calidad» ("no quality control") and marks values ≥ 150 mm/day as «muy alto» ("very high").
 
 ## Reuse terms
 
@@ -79,7 +79,7 @@ Rules:
 
 ## Expected growth
 
-Measured with the backfill 2025-01-01 → 2026-12-21 (720 days queried, ~2 s per request): `daily/2025.json` = 773 kB (full year) and `daily/2026.json` = 554 kB up to 21-12; ≈ 0,8 MB per year is to be expected (the size depends on how much it rains). In addition: `stations.json` ≈ 40 kB (stable); `latest.json` ≈ 31 kB and `recent.json` ≈ 10–40 kB, which are rewritten every hour (in the git history, ≈ 24 commits per day of a few kB each).
+Measured with the backfill 2025-01-01 → 2026-12-21 (720 days queried, ~2 s per request): `daily/2025.json` = 773 kB (full year) and `daily/2026.json` = 554 kB up to 21-12; ≈ 0.8 MB per year is to be expected (the size depends on how much it rains). In addition: `stations.json` ≈ 40 kB (stable); `latest.json` ≈ 31 kB and `recent.json` ≈ 10–40 kB, which are rewritten every hour (in the git history, ≈ 24 commits per day of a few kB each).
 
 ## Limits the web states
 

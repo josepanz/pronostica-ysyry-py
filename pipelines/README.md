@@ -30,7 +30,7 @@ datos y termina con código 0. Un bug o un artefacto que incumple el contrato la
 
 ## Qué produce
 `series/dmh-2000086218.{json,csv}` · `stations.json` · `sources.json` · `events/1983.json` ·
-`hydro/<capa>.{geojson,manifest.json}` · `ingestion/runs.json` · `dem/cop-glo30-<region>.tif` + `dem/manifest.json`. Todo se valida con
+`hydro/<capa>.{geojson,manifest.json}` ·
 `rain/<área>.{json,csv}` (+ `rain/<área>.prelim.{json,csv}`) · `ingestion/runs.json` · `dem/cop-glo30-<region>.tif` + `dem/manifest.json`. Todo se valida con
 `jsonschema` antes de escribirse. Configuración en `config/` (regiones, estaciones, fuentes) y
 `curated/` (eventos). El HTML crudo queda solo local en `data/raw/` (gitignoreado).

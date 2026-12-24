@@ -16,12 +16,12 @@ publish what is needed (station code, coordinates or series). Nothing was guesse
 
 ## What exists and what is missing (`indexautomatica.php`)
 
-- **Available** (date 2026-12-21): station name, date of the last datum, level of the day (m) and daily change (cm). Examples: «Río Jejuí - Liberación - Dpto. San Pedro» 0,97 m (21-12-2026), «Alberdi» 9,12 m (21-12-2026), «Pilar» 6,53 m (10-12-2026).
+- **Available** (date 2026-12-21): station name, date of the last datum, level of the day (m) and daily change (cm). Examples: «Río Jejuí - Liberación - Dpto. San Pedro» 0.97 m (21-12-2026), «Alberdi» 9.12 m (21-12-2026), «Pilar» 6.53 m (10-12-2026).
 - **Missing**:
   - **Station code**: there is none in the table, in `data-*` attributes or in scripts. The rows have no links (there is no equivalent to `vermas_convencional.php?code=…`; there is no `vermas_*` on the page).
   - **Coordinates**: none (neither in HTML, nor in embedded JSON, nor in JS). There is only a generic Yoast JSON-LD.
   - **Level series**: the page says «actualizados en intervalos de 10 minutos» ("updated at 10-minute intervals"), but **it only shows one value per station** (the last day). There is no linked JSON, CSV or data endpoint; the only script on the page is DataTables.
-  - **Uneven status** (anomalies, documented, not corrected): Naranjahai with last datum 24-10-2026 (12,27 m, +543 cm); Pilar 10-12-2026; Arroyos y Esteros–Yhaguy 20-02-2026; Aregua under maintenance (according to the research of 2026-12-20).
+  - **Uneven status** (anomalies, documented, not corrected): Naranjahai with last datum 24-10-2026 (12.27 m, +543 cm); Pilar 10-12-2026; Arroyos y Esteros–Yhaguy 20-02-2026; Aregua under maintenance (according to the research of 2026-12-20).
 - Alberdi also appears among the conventional stations (different values on the same day): they are different sources and are not mixed.
 
 ## Decision

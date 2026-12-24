@@ -18,7 +18,7 @@ For the nationwide search (department, district, city, neighborhood, locality) i
 
 ## Result of the run (2026-12-23, OSM data of 2026-12-23 17:25 UTC)
 
-`places build`: **2 581 places** — 18 departments, 138 districts, 235 cities/towns, 1 023 neighborhoods and 1 167 localities — in **118 KB** (36 KB compressed). One query per department, ≈ 1 min in total;
+`places build`: **2,581 places** — 18 departments, 138 districts, 235 cities/towns, 1,023 neighborhoods and 1,167 localities — in **118 KB** (36 KB compressed). One query per department, ≈ 1 min in total;
 the main Overpass server was overloaded (502/429) during the session, so the script rotates between `overpass.openstreetmap.fr` and `overpass-api.de` with retries and saves each response in `data/raw/places/` (ignored by git) so it can resume.
 There are 138 districts with a box out of the ~260 official ones: **more than 100 are missing**. When a district is not mapped as a relation, its seat still appears as a "city" (point).
 

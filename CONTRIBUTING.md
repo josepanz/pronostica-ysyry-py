@@ -2,7 +2,7 @@
 
 **Idioma / Language:** [Español](CONTRIBUTING.md) · [English](CONTRIBUTING.en.md)
 
-Gracias por tu interés. Pronostica Ysyry PY es un observatorio abierto de agua e inundaciones del Paraguay, hecho por una iniciativa ciudadana independiente. Antes de empezar, leé el [README.es.md](README.es.md) y el [plan](docs/PLAN.md). La fuente de verdad del alcance es el plan.
+Gracias por tu interés. Pronostica Ysyry PY es un observatorio abierto de agua e inundaciones del Paraguay, hecho por una iniciativa ciudadana independiente. Antes de empezar, leé el [README.md](README.md) y el [plan](docs/PLAN.md). La fuente de verdad del alcance es el plan.
 
 Las contribuciones se publican bajo la licencia del código, AGPL-3.0-or-later (ver [LICENSE](LICENSE)).
 

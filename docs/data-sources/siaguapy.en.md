@@ -14,10 +14,10 @@ under `/storage/inventory/…`). Each file used was downloaded **once**, with an
 
 | Layer (page) | File / size | Geometry and CRS | Declared date / source | Coverage | Attributes |
 |---|---|---|---|---|---|
-| Hydrology (water network) | `HIDROGRAFIA_PY_2022_PRELIMINAR_INE`, ZIP 23,8 MB | 42 770 lines, WGS 84 / UTM 21S (EPSG:32721) | «Dirección del Servicio Geográfico Militar / INE, 2022» (Military Geographic Service Directorate / INE); the file name says **PRELIMINAR** (preliminary) | Paraguay | only `NOMBRE` (uppercase; no river/stream category) |
-| River basins | `Lim_Cuencas2013`, ZIP 5,4 MB | 781 polygons, UTM 21S | «MADES, 2012» (page); field `VERSION` = 2011-11-20; file «2013» | **Eastern Region only** (lat. ≈ −27,6 to −22,2) | `Nombre` (many empty), `NUMOTTO1..7` (Otto code per level), `Area`, `VERTIENTE` |
-| Hydrographic units | `UH_2019_Res_521_Modificado`, ZIP 2,0 MB | 20 polygons, UTM 21S | «MADES, Resoluciones N° 376/2012 y 521/2019» (MADES Resolutions; the individual units: Res. 403/2024) | Paraguay | `Unid_Hidro`, `Vertiente`, `Region`, `Area_km2`, `Numero` |
-| Wetlands | `Manchas_Humedales_Py` (19 946 polygons), ZIP 26,8 MB | UTM 21S | «CIC PLATA/MADES, 2016»; embedded metadata: SAG-PY/DGPCRH-SEAM–BGR, 2007/2014 | Paraguay | sediment/geology type; **it is not flood extent** |
+| Hydrology (water network) | `HIDROGRAFIA_PY_2022_PRELIMINAR_INE`, ZIP 23.8 MB | 42,770 lines, WGS 84 / UTM 21S (EPSG:32721) | «Dirección del Servicio Geográfico Militar / INE, 2022» (Military Geographic Service Directorate / INE); the file name says **PRELIMINAR** (preliminary) | Paraguay | only `NOMBRE` (uppercase; no river/stream category) |
+| River basins | `Lim_Cuencas2013`, ZIP 5.4 MB | 781 polygons, UTM 21S | «MADES, 2012» (page); field `VERSION` = 2011-11-20; file «2013» | **Eastern Region only** (lat. ≈ −27.6 to −22.2) | `Nombre` (many empty), `NUMOTTO1..7` (Otto code per level), `Area`, `VERTIENTE` |
+| Hydrographic units | `UH_2019_Res_521_Modificado`, ZIP 2.0 MB | 20 polygons, UTM 21S | «MADES, Resoluciones N° 376/2012 y 521/2019» (MADES Resolutions; the individual units: Res. 403/2024) | Paraguay | `Unid_Hidro`, `Vertiente`, `Region`, `Area_km2`, `Numero` |
+| Wetlands | `Manchas_Humedales_Py` (19,946 polygons), ZIP 26.8 MB | UTM 21S | «CIC PLATA/MADES, 2016»; embedded metadata: SAG-PY/DGPCRH-SEAM–BGR, 2007/2014 | Paraguay | sediment/geology type; **it is not flood extent** |
 
 Other layers on the page that were **not** evaluated in depth or downloaded: Water balance, Hydrogeology (aquifers),
 Ramsar Sites and 20 files by hydrographic unit (Res. 403/2024). None of them has a layer of floodable areas or a declared
@@ -50,13 +50,13 @@ made up. Only Wetlands includes a `.shp.xml` (FGDC, ArcCatalog 9.3).
   redistribution, so **Wetlands is neither used nor published** (besides, its polygons describe sediments, not floodable
   areas, and they weigh 27 MB).
 
-## 3. Does it provide what is missing? (pilot Gran Asunción–Limpio, bbox −57,75 −25,40 −57,35 −25,05)
+## 3. Does it provide what is missing? (pilot Gran Asunción–Limpio, bbox −57.75 −25.40 −57.35 −25.05)
 
-Compared with the already published OSM layer `osm-pilot` (`waterway` lines, 1 168 km):
+Compared with the already published OSM layer `osm-pilot` (`waterway` lines, 1,168 km):
 
 | Measure | SIAGUAPY | OSM |
 |---|---|---|
-| Water network in the bbox | 365 features, 1 133 km (825 km named, 23 distinct names) | 1 168 km of lines (636 km named, 78 distinct names) |
+| Water network in the bbox | 365 features, 1,133 km (825 km named, 23 distinct names) | 1,168 km of lines (636 km named, 78 distinct names) |
 | Traces more than 100 m from any OSM line | **568 km (50 %)**, of which 391 km named | — |
 | Names that do not appear in the pilot's OSM | 12 (Lago Ypacaraí, Arroyos Mbocayaty, Cacique Lambaré, Carumbé Cuá, Mboi'y, Nemby, Tayuazape, Yuquery, Yuquyry-Mi, Ríos Verde y Riacho Verde…), **several are just spelling variants** of OSM names (Yuquery/Yukyry, Tayuazape/Tayazuape) | — |
 | Named basins covering the bbox | 29 intersecting polygons, 65 names in total in the country; e.g. Arroyos Itay, Lambaré, Mburicao, Ferreira, Ñemby, San Lorenzo, Capiatá, Ypacaraí | does not exist |
@@ -68,8 +68,8 @@ Honest reading: **SIAGUAPY's water network is a complementary source of names an
 **official basin and hydrographic unit** ("your point is in the X stream basin") and the missing names.
 That is why the three layers are published as context, not as a replacement.
 
-Examples: Limpio (−25,17 / −57,48) → *Cuenca Arroyo Itay*, unit *Ypacaraí y Patiño*. Downtown Asunción
-(−25,282 / −57,636) → unit *Ypacaraí y Patiño*; the basin polygon that contains it **has no name** in the source
+Examples: Limpio (−25.17 / −57.48) → *Cuenca Arroyo Itay*, unit *Ypacaraí y Patiño*. Downtown Asunción
+(−25.282 / −57.636) → unit *Ypacaraí y Patiño*; the basin polygon that contains it **has no name** in the source
 («sin cuenca con nombre», "no named basin", is shown; none is made up).
 
 ## 4. What is published
@@ -82,10 +82,10 @@ did not change) with the URL, the ZIP's sha256 and the processing in `query`.
 | Layer (`data/published/v1/hydro/`) | Contents | Simplification | Size |
 |---|---|---|---|
 | `siaguapy-unidades` | 20 hydrographic units, whole country (`kind=unidad-hidrografica`) | 200 m | 187 KB |
-| `siaguapy-cuencas` | 781 basins, Eastern Region (`kind=cuenca`; 65 distinct names; empty name = no name is published) | 100 m | 1,31 MB |
+| `siaguapy-cuencas` | 781 basins, Eastern Region (`kind=cuenca`; 65 distinct names; empty name = no name is published) | 100 m | 1.31 MB |
 | `siaguapy-hidro-pilot` | 365 water network lines clipped to the pilot (`kind=watercourse`, no category) | 10 m | 261 KB |
 
-Total ≈ 1,76 MB. The complete national water network (24 MB) is **not** published: for rivers across the whole country there is already `osm-py-rivers`.
+Total ≈ 1.76 MB. The complete national water network (24 MB) is **not** published: for rivers across the whole country there is already `osm-py-rivers`.
 Names come in uppercase and are converted to title case without correcting spelling or accents; a name already corrupted in
 the source (`CA�ADA`, invalid byte at origin) is discarded instead of guessed.
 

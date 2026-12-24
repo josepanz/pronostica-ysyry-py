@@ -28,7 +28,7 @@ carry a `COMMENT` in Spanish (PostgREST publishes them in the OpenAPI).
 | `rain_area` | `id`, `bbox geometry(Polygon,4326)` of each area with areal rainfall. |
 | `rain_observation` | PK `(area_id, observed_on, dataset_version)`; `value_mm`, `cells_used`. The final and the **preliminary** series (`rain/*.prelim.json`) coexist: `dataset_version` says which is which. |
 | `hydro_layer` | Manifest of each OSM layer (`osm-pilot`, `osm-py-rivers`): exact query, licence, attribution, `bbox`, `files` (sha256). |
-| `water_feature` | PK `(layer_id, id)`; `kind`, `name`, `geom geometry(Geometry,4326)`. GiST indexes on `geom` and on `geom::geography`. ~12,4 thousand features. |
+| `water_feature` | PK `(layer_id, id)`; `kind`, `name`, `geom geometry(Geometry,4326)`. GiST indexes on `geom` and on `geom::geography`. ~12.4 thousand features. |
 | `model_evaluation` | PK `(station_id, generated_at)`; `payload jsonb` = complete retrospective evaluation (it is NOT an operational forecast). |
 | `model_metric` | Metrics in flat rows (PK `station_id, generated_at, period, model, horizon, subset`): `mae`, `rmse`, `bias`, `mase`, `n`, `coverage_p10_p90`. |
 | `nearest_water(lat, lon, max_km default 20)` | `STABLE`, `SECURITY INVOKER`; the 3 nearest water features with `distance_m` (geography). `/rpc/nearest_water`; `EXECUTE` only for `anon`/`authenticated`. |

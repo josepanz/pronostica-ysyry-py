@@ -21,7 +21,7 @@ hypothetical scenario. It does **not** measure depth, it is **not** an official 
    correlations); `low_coverage` < 30 % (no mask).
 4. **Per-pass threshold** (`water.py`): `dB = 10·log10(VV)`. Otsu (1979) on the histogram of the **floodplain zone**
    (cells with DSM connection level ≤ 62 m, ≈ 20 % of the area: it mixes water and land in less unbalanced proportions
-   than the full area, where Otsu was unstable: −8,4 to −12,5 dB between passes, because land dominates), **bounded to [−17, −14] dB**.
+   than the full area, where Otsu was unstable: −8.4 to −12.5 dB between passes, because land dominates), **bounded to [−17, −14] dB**.
 5. **Water** = VV < threshold **and** DSM connection level ≤ 70 m (top of the scenario range). It discards radar shadows
    and smooth surfaces in high areas, where river water cannot reach.
 6. **Permanent channel** = JRC GSW occurrence ≥ 50 % (1984–2021). Observed water is split into class 1 (outside the
@@ -38,10 +38,10 @@ hypothetical scenario. It does **not** measure depth, it is **not** an official 
 - **The [−17, −14] dB bounds do not come from those works: they are a choice of this project**, made by looking at the
   scenes of the area itself: channel water (JRC ≥ 90 %) has a median VV ≈ −19 dB (p5 ≈ −21, p95 ≈ −13 because of
   shoreline pixels), and land with JRC = 0 has a median ≈ −8 dB and p5 ≈ −11 dB. Against JRC occurrence ≥ 50 % on four
-  passes of April–May 2023, the per-pixel F1 was highest (0,83–0,86) between −14 and −16 dB, falls to 0,61–0,83 with
-  −12/−13 dB due to false positives on wet land, and to 0,68–0,78 with −18 dB due to losing wind-roughened water
+  passes of April–May 2023, the per-pixel F1 was highest (0.83–0.86) between −14 and −16 dB, falls to 0.61–0.83 with
+  −12/−13 dB due to false positives on wet land, and to 0.68–0.78 with −18 dB due to losing wind-roughened water
   (exploration prior to implementation, 4 passes; it is not the published validation). Without bounds, Otsu on the
-  floodplain zone gave −12,1 to −13,9 dB: too permissive.
+  floodplain zone gave −12.1 to −13.9 dB: too permissive.
 - Honest consequence: Otsu **almost always lands on the upper bound** (−14 dB) and the method behaves like an almost
   fixed threshold with a small adaptation. The fraction of bounded passes is in `validation.threshold_clamped_fraction`.
 
@@ -65,12 +65,12 @@ The current numbers are in the manifest and are shown on the website (`/escenari
 - **Cadence and gaps**: one pass every 6–12 days at ~06 h; RTC archive with gaps (few passes 2022–2024). It is not a
   daily series; there is no observation between passes.
 - **Anomalous 2020 (unexplained)**: the annual median of the area outside the channel is 72 km² (other years 9–40 km²;
-  peaks of 130–244 km² with the river at historic lows) and precision against JRC drops to 0,41. It may be drought +
+  peaks of 130–244 km² with the river at historic lows) and precision against JRC drops to 0.41. It may be drought +
   wetlands/exposed soil, or a product artefact; it was not investigated further. Those passes are published in the
-  series but are **not chosen** as area "peaks" (filter: JRC precision ≥ 0,6).
+  series but are **not chosen** as area "peaks" (filter: JRC precision ≥ 0.6).
 - **Area vs level**: over all passes with a level (2021–2025 and end of 2026) the Spearman correlation is ≈ 0
-  (−0,02; Pearson 0,04; n = 129) and in the upper quarter of levels (≥ 2,13 m, n = 33) Spearman −0,03 and Pearson 0,49
-  (pushed by the Dec-2026 peak: 105 km² with 8,07 m). **The expected monotonic relationship** between observed
+  (−0.02; Pearson 0.04; n = 129) and in the upper quarter of levels (≥ 2.13 m, n = 33) Spearman −0.03 and Pearson 0.49
+  (pushed by the Dec-2026 peak: 105 km² with 8.07 m). **The expected monotonic relationship** between observed
   waterlogged area and level **was not verified**; variation in area is dominated by local rain, wetlands and false
   positives. No general relationship is claimed: the contrast is valid as point evidence (e.g. December 2026), not as a model.
 - **JRC ≤ 2021**: later channels or lagoons are counted as waterlogging.
@@ -87,4 +87,4 @@ with the validation: any change of bounds is recorded in this document.
 
 ## S22 — use in retrospect
 
-For a past date, the website looks for a pass **with a published mask within ±3 days** (the closest one; at equal distance, the earlier one) and overlays it ("agua vista por el satélite ese día" (water seen by the satellite that day), 60 % opacity over the simulated water, on by default) with its date and the difference in days; for the chosen place it says whether the radar saw water there (same sentence as S15, naming the pass). Without a nearby mask **none is invented**: the closest pass and its waterlogged area from `flooded-area.json` are reported (or that this project's radar data starts on 2015-05-14). Masks published today: 28 (1,0 MB): the 14 passes of the 2026 event (all `ok` and `partial`, from 2026-10-01), 6 historical peaks by SAR area and 8 peaks by DMH level. The pipeline did not change: extending to all peaks of the reconstructed series would require re-reading passes from Planetary Computer (≈ 35–60 KB each) and remains a future improvement.
+For a past date, the website looks for a pass **with a published mask within ±3 days** (the closest one; at equal distance, the earlier one) and overlays it ("agua vista por el satélite ese día" (water seen by the satellite that day), 60 % opacity over the simulated water, on by default) with its date and the difference in days; for the chosen place it says whether the radar saw water there (same sentence as S15, naming the pass). Without a nearby mask **none is invented**: the closest pass and its waterlogged area from `flooded-area.json` are reported (or that this project's radar data starts on 2015-05-14). Masks published today: 28 (1.0 MB): the 14 passes of the 2026 event (all `ok` and `partial`, from 2026-10-01), 6 historical peaks by SAR area and 8 peaks by DMH level. The pipeline did not change: extending to all peaks of the reconstructed series would require re-reading passes from Planetary Computer (≈ 35–60 KB each) and remains a future improvement.

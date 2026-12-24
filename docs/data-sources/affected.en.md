@@ -15,21 +15,21 @@ Figures from **official reports** (Municipality of Asunción, National Emergency
 
 | Metric | Value | Day | Who reports | Source |
 |---|---|---|---|---|
-| Evacuated in Asunción | more than 1.000 | 2026-12-07 (inferred) | Municipality of Asunción (Risk Directorate) | [Infobae/EFE, 8-12](https://www.infobae.com/america/america-latina/2026/12/08/mas-de-1000-familias-fueron-evacuadas-en-asuncion-por-la-crecida-del-rio-paraguay/) |
-| Evacuated in Asunción | 4.356 | 2026-12-11 (inferred) | Municipality of Asunción | [ABC Color, 12-12](https://www.abc.com.py/nacionales/2026/12/12/crecida-del-rio-paraguay-suman-4356-familias-evacuadas-en-asuncion/) |
-| Evacuated in Asunción | 11.271 (56.355 people, 154 shelters) | 2026-12-21 (publication date) | Municipality of Asunción | [swissinfo/EFE, 21-12](https://www.swissinfo.ch/spa/m%c3%a1s-de-la-mitad-de-los-evacuados-en-asunci%c3%b3n-por-las-inundaciones-son-menores-de-edad/92579056) |
-| Affected in the country | 40.769 | 2026-12-20 | Government / SEN | [La Nación, 22-12](https://www.lanacion.com.py/politica/2026/12/22/inundaciones-afectan-a-41919-familias-mientras-el-rio-paraguay-sube-a-868-metros-en-asuncion/) |
-| Affected in the country | 41.919 | 2026-12-21 | Government (president Alliana, «recuento oficial», "official count") | idem |
-| Affected in the country | about 41.000 (~160.000 people) | 2026-12-21 | SEN (press conference) | [La Nación, 21-12](https://www.lanacion.com.py/politica/2026/12/21/inundaciones-afectan-a-160000-personas-y-ponen-en-alerta-a-varias-ciudades/) |
-| Affected in the Capital | 11.845 → 12.771 | 20 → 21-12 | Official count | [Diario Hoy, 22-12](https://www.hoy.com.py/nacionales/2026/12/22/la-cifra-de-familias-afectadas-por-inundaciones-sube-a-41919) |
-| Sheltered in the country | 11.788 | 2026-12-20 | SEN, via PAHO/WHO | [PAHO/WHO, 22-12](https://www.paho.org/es/noticias/22-12-2026-paraguay-emergencia-por-inundaciones-plantea-importantes-desafios-para-salud) |
+| Evacuated in Asunción | more than 1,000 | 2026-12-07 (inferred) | Municipality of Asunción (Risk Directorate) | [Infobae/EFE, 8-12](https://www.infobae.com/america/america-latina/2026/12/08/mas-de-1000-familias-fueron-evacuadas-en-asuncion-por-la-crecida-del-rio-paraguay/) |
+| Evacuated in Asunción | 4,356 | 2026-12-11 (inferred) | Municipality of Asunción | [ABC Color, 12-12](https://www.abc.com.py/nacionales/2026/12/12/crecida-del-rio-paraguay-suman-4356-familias-evacuadas-en-asuncion/) |
+| Evacuated in Asunción | 11,271 (56,355 people, 154 shelters) | 2026-12-21 (publication date) | Municipality of Asunción | [swissinfo/EFE, 21-12](https://www.swissinfo.ch/spa/m%c3%a1s-de-la-mitad-de-los-evacuados-en-asunci%c3%b3n-por-las-inundaciones-son-menores-de-edad/92579056) |
+| Affected in the country | 40,769 | 2026-12-20 | Government / SEN | [La Nación, 22-12](https://www.lanacion.com.py/politica/2026/12/22/inundaciones-afectan-a-41919-familias-mientras-el-rio-paraguay-sube-a-868-metros-en-asuncion/) |
+| Affected in the country | 41,919 | 2026-12-21 | Government (president Alliana, «recuento oficial», "official count") | idem |
+| Affected in the country | about 41,000 (~160,000 people) | 2026-12-21 | SEN (press conference) | [La Nación, 21-12](https://www.lanacion.com.py/politica/2026/12/21/inundaciones-afectan-a-160000-personas-y-ponen-en-alerta-a-varias-ciudades/) |
+| Affected in the Capital | 11,845 → 12,771 | 20 → 21-12 | Official count | [Diario Hoy, 22-12](https://www.hoy.com.py/nacionales/2026/12/22/la-cifra-de-familias-afectadas-por-inundaciones-sube-a-41919) |
+| Sheltered in the country | 11,788 | 2026-12-20 | SEN, via PAHO/WHO | [PAHO/WHO, 22-12](https://www.paho.org/es/noticias/22-12-2026-paraguay-emergencia-por-inundaciones-plantea-importantes-desafios-para-salud) |
 
 Quotes verified verbatim on the page: 9 of 10. The PAHO one remains `null`: the site responds 403 to the automated client; it was read manually with `curl`.
 
 ## Deliberately left out
 
-- «Unas 12.000 familias» ("About 12.000 families") in Asunción (La Nación and swissinfo, 21-12): the article does not attribute the figure to an institution.
-- «40.769 familias desplazadas» ("40.769 displaced families") (swissinfo/EFE, 21-12, «según la SEN», "according to the SEN"): contradicts the minister's definition (40.769 are affected, not only displaced).
+- «Unas 12.000 familias» ("About 12,000 families") in Asunción (La Nación and swissinfo, 21-12): the article does not attribute the figure to an institution.
+- «40.769 familias desplazadas» ("40,769 displaced families") (swissinfo/EFE, 21-12, «según la SEN», "according to the SEN"): contradicts the minister's definition (40,769 are affected, not only displaced).
 - Figures from other dates with no verbatim quote located.
 
 ## Emergency phone numbers (home page block)

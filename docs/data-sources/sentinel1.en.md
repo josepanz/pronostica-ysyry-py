@@ -13,7 +13,7 @@
 | Declared license | `CC-BY-4.0` (`license` field of the collection in the STAC, read 2026-12-20) |
 | Terms | https://planetarycomputer.microsoft.com/terms (page rendered with JavaScript: **could not be read automatically**; review by hand) |
 | Attribution | «Contains modified Copernicus Sentinel data [año] processed by ESA; Sentinel-1 RTC by Catalyst, distributed by Microsoft Planetary Computer.» (`[año]` = year) |
-| Data access | Windowed read (HTTP range) of `vv` (COG of ~1,8 GB per scene); only the crop of the pilot area is downloaded, averaged to the DEM grid (≈30 m) |
+| Data access | Windowed read (HTTP range) of `vv` (COG of ~1.8 GB per scene); only the crop of the pilot area is downloaded, averaged to the DEM grid (≈30 m) |
 
 The collection description says that a Planetary Computer account is required to obtain SAS tokens in some
 uses; the anonymous signing this project uses worked in the tests (2026-12-20), with the service's own rate limits.

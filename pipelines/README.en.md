@@ -30,7 +30,7 @@ data and exits with code 0. A bug or an artifact that breaks the contract raises
 
 ## What it produces
 `series/dmh-2000086218.{json,csv}` · `stations.json` · `sources.json` · `events/1983.json` ·
-`hydro/<capa>.{geojson,manifest.json}` · `ingestion/runs.json` · `dem/cop-glo30-<region>.tif` + `dem/manifest.json`. Everything is validated with
+`hydro/<capa>.{geojson,manifest.json}` ·
 `rain/<área>.{json,csv}` (+ `rain/<área>.prelim.{json,csv}`) · `ingestion/runs.json` · `dem/cop-glo30-<region>.tif` + `dem/manifest.json`. Everything is validated with
 `jsonschema` before being written. Configuration in `config/` (regions, stations, sources) and
 `curated/` (events). The raw HTML stays only locally in `data/raw/` (gitignored).

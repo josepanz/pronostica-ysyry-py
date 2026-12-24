@@ -67,7 +67,7 @@ Rules:
 
 ## Reference places, zones and defences (S28)
 
-- "Lugares de referencia" (Reference places) lives in "Capas y opciones del mapa" (Map layers and options) (on; visible from zoom 13, names from 14,5). Icons
+- "Lugares de referencia" (Reference places) lives in "Capas y opciones del mapa" (Map layers and options) (on; visible from zoom 13, names from 14.5). Icons
   drawn in the browser: white letter on colour with white border and dark ring (legible in light and dark). The popup gives
   name, type and "¿Me llega el agua aquí?" (Will the water reach me here?).
 - The search shows a "Lugares de referencia" (Reference places) group while typing (from 3 letters), with "cerca de Barrio, Ciudad" (near Neighbourhood, City).

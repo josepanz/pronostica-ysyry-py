@@ -16,7 +16,6 @@ Los pipelines escriben en `data/published/v1/`; la web los sirve en `<basePath>/
 | `corrections/{station_id}.json` | `corrections.schema.json` |
 | `dem/manifest.json` (+ `dem/*.tif`) | `dem-manifest.schema.json` |
 | `hydro/{layer_id}.manifest.json` (+ `hydro/{layer_id}.geojson`) | `hydro-layer.schema.json` |
-
 | `sar/manifest.json` (+ `sar/masks/*.tif`, `sar/permanent-water-*.tif`) | `sar-manifest.schema.json` |
 | `sar/flooded-area.json` | `sar-flooded-area.schema.json` |
 | `scenarios/manifest.json` (+ `scenarios/connect-level-*.tif`) | `scenario-manifest.schema.json` |

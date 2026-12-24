@@ -6,10 +6,10 @@ Level stations with **public, programmatic and verified access** (2026-12-20). T
 
 | Station | Source | Since | Last datum | Observations |
 |---|---|---|---|---|
-| Ladário (Base Naval), Paraguay River (río Paraguai), code 66825000 | ANA | 1900-01 | 2026-12-19 | 46 251 days |
-| Porto Murtinho, Paraguay River (río Paraguai), 67100000 | ANA | 1939-01 | 2026-12-20 | 31 515 days |
-| Puerto Pilcomayo (Clorinda), Paraguay River, station 55 | INA | 1910-01-02 | 2026-12-20 | 39 809 days |
-| Puerto Formosa, Paraguay River, station 57 | INA | 2006-01-01 | 2026-12-20 | 7 554 days |
+| Ladário (Base Naval), Paraguay River (río Paraguai), code 66825000 | ANA | 1900-01 | 2026-12-19 | 46,251 days |
+| Porto Murtinho, Paraguay River (río Paraguai), 67100000 | ANA | 1939-01 | 2026-12-20 | 31,515 days |
+| Puerto Pilcomayo (Clorinda), Paraguay River, station 55 | INA | 1910-01-02 | 2026-12-20 | 39,809 days |
+| Puerto Formosa, Paraguay River, station 57 | INA | 2006-01-01 | 2026-12-20 | 7,554 days |
 
 ## ANA Brazil — works, with a licensing doubt
 
@@ -17,7 +17,7 @@ Level stations with **public, programmatic and verified access** (2026-12-20). T
   - `HidroSerieHistorica?codEstacao=…&dataInicio=dd/mm/aaaa&dataFim=…&tipoDados=1&nivelConsistencia=` → one row per month and consistency level with `Cota01..Cota31` (cm). The consistency 2 row (consisted) wins over 1 (raw). For Ladário: consisted up to 2023-12 and raw up to 2026-07.
   - `DadosHidrometeorologicos?codEstacao=…&dataInicio=…&dataFim=…` → telemetry every 15 min (cm), not consisted. It is averaged per complete day (≥ 48 of 96 readings) for what comes after the last historical datum (quality `t`). The response declares no time zone.
   - `ListaEstacoesTelemetricas` → list with coordinates (that is where the stations' coordinates come from).
-- Cross-check: DMH republishes Ladário and Porto Murtinho; the last level of the Ladário telemetry (1,51–1,53 m) matches that of DMH (1,54 m) on the same day.
+- Cross-check: DMH republishes Ladário and Porto Murtinho; the last level of the Ladário telemetry (1.51–1.53 m) matches that of DMH (1.54 m) on the same day.
 - **License**: ANA's open data page says «Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada» ("All content on this site is published under the Creative Commons Attribution-NoDerivs 3.0 Unported license") (<https://www.gov.br/ana/pt-br/acesso-a-informacao/dados-abertos>) and offers its data for society's use, but there is no specific license text for the web service. The daily values are published **without modifying them** (except the daily telemetry average) and with attribution; the "no derivatives" clause is not clarified: **pending verification**. If ANA objects, it is removed.
 - Respectful treatment: 2 requests per station per daily run (the full history, ~10 MB of XML, only the first time; then ~400 days).
 
@@ -26,7 +26,7 @@ Level stations with **public, programmatic and verified access** (2026-12-20). T
 - Public, documented REST API (<https://www.argentina.gob.ar/ina/recursos/aplicacionweb-datos-hidrologicos>), without a key: `https://alerta.ina.gob.ar/a5/obs/puntual/estaciones?rio=PARAGUAY` and `https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=55&timestart=…&timeend=…` (JSON with `valor` in m). `series_id` of observed heights = station id (55 Puerto Pilcomayo, 57 Puerto Formosa; gauge network of the Prefectura Naval).
 - The day is Argentina's local day (UTC−3); if there are several readings on the same day, the last one is kept.
 - The page declares no license or terms of use: **unknown — pending verification**; it is published with attribution and removed if INA asks. There is no `robots.txt` (404).
-- INA also publishes DMH stations (Bahía Negra, Olimpo, Concepción, Rosario, Asunción, Villeta, Alberdi, Pilar) and an alert/evacuation level per station; they are not ingested (they duplicate DMH). Formosa: alert 7,8 m and evacuation 8,3 m according to INA (PNA scale).
+- INA also publishes DMH stations (Bahía Negra, Olimpo, Concepción, Rosario, Asunción, Villeta, Alberdi, Pilar) and an alert/evacuation level per station; they are not ingested (they duplicate DMH). Formosa: alert 7.8 m and evacuation 8.3 m according to INA (PNA scale).
 
 ## Finding for the seasonal outlook (S16)
 
@@ -34,12 +34,12 @@ Over the overlap with DMH Asunción (2021–2025, ~1660–1830 days), Pearson co
 
 | Station | r | lag | mean difference (Asunción − station) |
 |---|---|---|---|
-| Puerto Pilcomayo (INA) | **0,996** | 0 d | −0,57 m |
-| Puerto Formosa (INA) | 0,906 | 0 d | −1,31 m |
-| Porto Murtinho (ANA) | 0,827 | 5 d | −1,50 m |
-| Ladário (ANA) | 0,679 | 0 d | −0,37 m |
+| Puerto Pilcomayo (INA) | **0.996** | 0 d | −0.57 m |
+| Puerto Formosa (INA) | 0.906 | 0 d | −1.31 m |
+| Porto Murtinho (ANA) | 0.827 | 5 d | −1.50 m |
+| Ladário (ANA) | 0.679 | 0 d | −0.37 m |
 
-Puerto Pilcomayo (across from Asunción) is practically the same scale and has a daily record since 1910: it serves as a **proxy for Asunción for earlier years** (e.g. 1983: its daily maximum is 9,22 m on 1983-05-30, not verified against DMH or ANNP, whose maximum is 9,01 m; the gauge zeros differ). This is an exploratory finding; it is not published as an Asunción series.
+Puerto Pilcomayo (across from Asunción) is practically the same scale and has a daily record since 1910: it serves as a **proxy for Asunción for earlier years** (e.g. 1983: its daily maximum is 9.22 m on 1983-05-30, not verified against DMH or ANNP, whose maximum is 9.01 m; the gauge zeros differ). This is an exploratory finding; it is not published as an Asunción series.
 
 ## S29: Paraná and Pilcomayo rivers (verified 2026-12-23)
 

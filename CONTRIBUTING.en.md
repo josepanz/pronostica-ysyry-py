@@ -2,7 +2,7 @@
 
 **Idioma / Language:** [Español](CONTRIBUTING.md) · [English](CONTRIBUTING.en.md)
 
-Thank you for your interest. Pronostica Ysyry PY is an open observatory for water and floods in Paraguay, made by an independent citizen initiative. Before you start, read the [README.md](README.md) and the [plan](docs/PLAN.en.md). The source of truth for the scope is the plan.
+Thank you for your interest. Pronostica Ysyry PY is an open observatory for water and floods in Paraguay, made by an independent citizen initiative. Before you start, read the [README.en.md](README.en.md) and the [plan](docs/PLAN.en.md). The source of truth for the scope is the plan.
 
 Contributions are published under the code license, AGPL-3.0-or-later (see [LICENSE](LICENSE)).
 
