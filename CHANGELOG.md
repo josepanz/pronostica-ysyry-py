@@ -6,6 +6,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 Versión 0.1 en curso.
 
+### Fixed
+
+- Modo oscuro: el bloque «Calles cerca» de `/me-llega-el-agua` ya se lee (tenía fondo rosado fijo con letra clara). También los gráficos sin fondo propio (área conectada, proyección, radar, evaluación) y los íconos de estado de los datos.
+
+### Added
+
+- Selector de tema en el encabezado: «Sistema» (por defecto), «Claro» u «Oscuro». Se recuerda en el navegador (`pronostica:tema`) y se aplica sin parpadeo; los controles del mapa y los campos del navegador (calendario, listas) lo siguen.
+
 ### Changed
 
 - `/me-llega-el-agua`: un único selector «Escenario» (siempre visible desde hoy en adelante) que SÍ alimenta toda la simulación —tira de días, respuestas 🟢🟡🔴, mapa azul/ámbar, calles, ▶, compartir y exportar, encabezado—: «Lo más probable» (por defecto), «Pesimista razonable» (se superaría solo 1 de cada 10 veces: p90 de la perspectiva a más de 14 días, extremo alto de la banda hasta 14 días) y «Si sigue subiendo al ritmo de la última semana» (recta de 7 días sin freno, solo hasta 14 días; más allá lo explica). Reemplaza el casillero que solo aparecía con la perspectiva y la cajita aparte «Peor caso» que no cambiaba la simulación. El enlace guarda `caso=pesimista` o `caso=ritmo` (`caso=pesimista` viejo sigue funcionando); en `/escenarios` (fuente Combinada) el caso pesimista ahora también cambia el nivel hasta 14 días. Lógica en `riverForScenario`.
