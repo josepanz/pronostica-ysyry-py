@@ -68,8 +68,8 @@ Reglas:
   nombre, tipo y «¿Me llega el agua aquí?».
 - La búsqueda muestra un grupo «Lugares de referencia» mientras se escribe (desde 3 letras), con «cerca de Barrio, Ciudad».
   Otro grupo (barrios y ciudades) puede convivir: cada grupo tiene su título.
-- Fuera de toda área con mapa se dice «sin mapa de agua» y en qué ciudades sí hay. Hoy solo tiene mapa el área
-  piloto. Si se reactiva una zona, su aviso «estimación más incierta» va siempre a la vista y el porqué se pliega.
+- Fuera de toda área con mapa se dice «sin mapa de agua» y en qué ciudades sí hay. Hoy tienen mapa el área
+  piloto (Gran Asunción y Limpio) y Villeta. En una zona como Villeta, el aviso «estimación más incierta» va siempre a la vista y el porqué se pliega.
 - Defensas: «Detrás de la costanera o defensa: protegido mientras el río en X no supere ~N m (estimado…)». Si la última lectura
   ya supera N, se agrega «no cuentes con esa protección».
 - Las calles naranjas tienen casilla propia (encendida por defecto); rojo y violeta no cambian.

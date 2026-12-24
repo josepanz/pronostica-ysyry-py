@@ -32,6 +32,8 @@ export interface FrameInfo {
   /** Escenario elegido si no es el más probable: «caso pesimista razonable (1 de cada 10)». Va en la cabecera de cada cuadro. */
   scenarioLabel?: string | null;
   places: FramePlace[];
+  /** Aviso extra del cuadro (p. ej. zona con estimación más incierta): va junto al aviso general. */
+  warning?: string | null;
   /** Cabecera propia (p. ej. «cota hipotética»: no hay fechas ni barra de avance). */
   title?: string;
   subtitle?: string;
@@ -122,6 +124,7 @@ export function computeLayout(ctx: CanvasRenderingContext2D, w: number, infos: r
     for (const l of b.legend) n += wrapText(l.label, inner - s.font * 2, (x) => ctx.measureText(x).width).length;
     for (const v of b.verdicts) n += wrapText(v, inner, (x) => ctx.measureText(x).width).length;
     ctx.font = `700 ${s.font}px system-ui, sans-serif`;
+    if (i.warning) n += wrapText(i.warning, inner, (x) => ctx.measureText(x).width).length;
     n += wrapText(FOOTER_DISCLAIMER, inner, (x) => ctx.measureText(x).width).length;
     ctx.font = `${Math.round(s.font * 0.82)}px system-ui, sans-serif`;
     n += wrapText(ATTRIBUTION_LINE, inner, (x) => ctx.measureText(x).width).length * 0.85;
@@ -267,7 +270,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, o: DrawOptions): void {
   }
   ctx.fillStyle = '#8f2d07';
   ctx.font = `700 ${s.font}px system-ui, sans-serif`;
-  for (const l of wrapText(FOOTER_DISCLAIMER, inner, measure)) {
+  for (const l of [...(info.warning ? wrapText(info.warning, inner, measure) : []), ...wrapText(FOOTER_DISCLAIMER, inner, measure)]) {
     y += s.line;
     ctx.fillText(l, s.pad, y - s.font * 0.3);
   }

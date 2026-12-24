@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { WaterProfile } from '@/lib/contracts';
 import { valueAt } from '@/lib/scenarios/rasterLoad';
-import { lastStationLevel, protectionSentences, type MapArea } from '@/lib/zones/areas';
+import { ZONE_UNCERTAIN, lastStationLevel, protectionSentences, type MapArea } from '@/lib/zones/areas';
 import { Disclosure } from './Disclosure';
 
 const m1 = (n: number) => n.toFixed(1).replace('.', ',');
@@ -35,7 +35,7 @@ export function PlaceZoneNote({ area, profile, lat, lon }: { area: MapArea | nul
       {area.zone && (
         <div data-testid="nota-zona">
           <p className="msg msg-warn" role="note">
-            <strong>{area.name}: estimación más incierta.</strong> Puede mostrar agua donde no la hay (por ejemplo detrás de defensas que no conocemos bien).
+            <strong>Estimación más incierta:</strong> en {area.name} el mapa {ZONE_UNCERTAIN}
           </p>
           <Disclosure title="Por qué es más incierta" className="answer-more" memoryKey="zona-incierta">
             <p>

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadRasterField } from '@/lib/scenarios/rasterLoad';
 import { noWaterParams } from '@/lib/scenarios/waterParams';
 import { WaterLayer, type WaterParams } from '@/lib/scenarios/waterLayer';
-import type { MapArea } from '@/lib/zones/areas';
+import { zoneWarning, type MapArea } from '@/lib/zones/areas';
 import { zonesInView } from '@/lib/zones/waterZones';
 
 /**
@@ -27,12 +27,15 @@ export function ZoneWaterLayers({
   const [wanted, setWanted] = useState<string[]>([]);
   const [loaded, setLoaded] = useState<string[]>([]);
   const [failed, setFailed] = useState<string[]>([]);
+  /** Zonas que están ahora en la pantalla: mientras se vean, el mapa lleva su aviso. */
+  const [visible, setVisible] = useState('');
 
   useEffect(() => {
     if (!map || !ready) return;
     const update = () => {
       const b = map.getBounds();
       const ids = zonesInView(zones, { west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth(), zoom: map.getZoom() });
+      setVisible(ids.join(' '));
       setWanted((prev) => (ids.every((i) => prev.includes(i)) ? prev : [...new Set([...prev, ...ids])]));
     };
     update();
@@ -66,8 +69,15 @@ export function ZoneWaterLayers({
     for (const area of zones) layers.current.get(area.id)?.setParams(paramsFor(area) ?? noWaterParams());
   }, [zones, paramsFor, loaded]);
 
+  const warning = zoneWarning(zones.filter((z) => visible.split(' ').includes(z.id)));
+
   return (
     <div data-testid="zonas-mapa" data-zones={loaded.join(' ')}>
+      {warning && (
+        <p className="msg msg-warn" role="note" data-testid="aviso-zona-mapa">
+          {warning} Ahí no marcamos calles ni hondonadas.
+        </p>
+      )}
       {failed.length > 0 && <p className="msg msg-warn" role="alert">No se pudo cargar el mapa de agua de {failed.join(', ')}: ahí no se dibuja agua.</p>}
     </div>
   );
