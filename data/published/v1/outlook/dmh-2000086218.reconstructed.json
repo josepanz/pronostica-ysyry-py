@@ -2,7 +2,7 @@
   "station_id": "dmh-2000086218",
   "kind": "reconstruido",
   "unit": "m",
-  "generated_at": "2026-12-24T02:55:47Z",
+  "generated_at": "2026-12-24T03:01:31Z",
   "qualities": {
     "d": "DMH observado (serie publicada `series/dmh-2000086218.json`: anuarios y nivel-río; tiene prioridad)",
     "p": "Proxy: nivel de Puerto Pilcomayo (INA) del día siguiente + offset de época; incertidumbre en `sigma_m`",

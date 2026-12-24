@@ -8,6 +8,7 @@ import { GEOLOCATION_UNSUPPORTED, geolocationErrorMessage } from '@/lib/location
 import { parseLocationInput, type LatLon } from '@/lib/location/parse';
 import { shareLocationUrl } from '@/lib/location/url';
 import { IconPin } from './Icons';
+import { PoiSuggestions } from './PoiSuggestions';
 
 export type PickSource = 'texto' | 'gps' | 'guardado' | 'busqueda';
 
@@ -203,6 +204,7 @@ export function LocationPicker({
           )}
         </div>
       </form>
+      {hits.length > 0 && !hideHits && <p className="help"><strong>Barrios y ciudades</strong></p>}
       {hits.length > 0 && !hideHits && (
         <ul className="results place-hits" aria-label="Lugares de Paraguay que coinciden" data-testid="place-hits">
           {hits.map((h) => (
@@ -219,6 +221,7 @@ export function LocationPicker({
           <button type="button" className="btn btn-secondary" onClick={() => void nominatim(pending)} disabled={busy}>Buscar como dirección (Nominatim)</button>
         </div>
       )}
+      {!hideHits && <PoiSuggestions query={text} getReference={getReference} onChoose={(p, name) => { setText(name); setHideHits(true); setPending(null); choose(p, 'busqueda', name); }} />}
       <div className="actions">
         <button type="button" className="btn btn-secondary" onClick={useMyLocation} disabled={geoBusy}>
           <IconPin /> {geoBusy ? 'Buscando tu ubicación…' : 'Usar mi ubicación'}

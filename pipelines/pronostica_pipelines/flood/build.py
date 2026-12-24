@@ -20,8 +20,9 @@ from ..paths import Paths
 from ..scenarios import build as sb
 from ..scenarios.connect import NODATA_LEVEL, aggregates, connect_level
 from . import calibrate as C
+from . import defenses as D
 from . import gauges as G
-from . import optical, roads, terrain
+from . import optical, roads, terrain, zones
 
 REGION = sb.REGION
 OPTICAL_DATES = ["2026-12-13", "2026-12-18"]
@@ -40,8 +41,8 @@ KM_PER_DEG_LAT = 111.19
 
 TERRAIN_NOTICE = (
     "Escenario hipotético calculado con el relieve sin edificios ni bosques (FABDEM, 30 m), el perfil del río entre "
-    "estaciones y un desvío vertical calibrado con agua observada por satélite. No considera caudal, duración, diques ni "
-    "desagües. No es una predicción ni una alerta."
+    "estaciones y un desvío vertical calibrado con agua observada por satélite. No considera caudal, duración ni "
+    "desagües; de las defensas solo estima costaneras y terraplenes de OSM. No es una predicción ni una alerta."
 )
 
 
@@ -297,7 +298,12 @@ def build(paths: Paths, refresh_optical: bool = False, refresh_roads: bool = Fal
         gauge["port"]["lat"],
     )
     final_cl = cal.pop("final_cl")
-    # ráster publicado: conectividad con el terreno elegido (+ cauces quemados)
+    # defensas contra el río (S28, `flood zones`): paredes en el terreno; detrás, el río entra recién al superarlas
+    defs = D.estimate(zones.load_features(paths), fab, transform, seeds)
+    if defs:
+        walled = D.apply(terrain.burn_streams(fab, lines, transform, cal["best_burn_m"], skip=seeds)[0], defs)
+        final_cl = connect_level(walled, seeds)
+    # ráster publicado: conectividad con el terreno elegido (+ cauces quemados + defensas)
     out_dir = pub / "scenarios"
     out_path = out_dir / f"connect-level-{REGION}.tif"
     terrain.write_cog(out_path, final_cl, {"crs": crs, "transform": transform}, decimals=2)
@@ -436,7 +442,7 @@ def build(paths: Paths, refresh_optical: bool = False, refresh_roads: bool = Fal
         },
         "warnings": [
             f"Screening topográfico con relieve sin edificios (FABDEM 30 m, CC BY-NC-SA 4.0), perfil del río entre estaciones (ceros estimados) y un desvío calibrado con {len(sets)} observaciones satelitales: no es un mapa de inundación, un pronóstico ni un mapa de riesgo.",
-            "No considera caudal, duración, diques, desagües ni bombeo; la lluvia local se trata aparte (anegamiento pluvial).",
+            "No considera caudal, duración, desagües ni bombeo; de las defensas solo las costaneras y terraplenes de OSM, con cota estimada (S28). La lluvia local se trata aparte.",
             "OSM puede estar incompleto o desalineado: una semilla o un cauce desplazado cambia el resultado.",
             "Ver docs/methodology/flood-simulation.md (S24) para supuestos, calibración y límites.",
         ],

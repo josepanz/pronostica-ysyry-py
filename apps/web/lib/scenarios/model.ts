@@ -3,7 +3,7 @@ import { getActiveProfile, surfaceAt } from './surface';
 
 /** Aviso fijo de todo escenario (el manifest lo trae igual; esta copia cubre el estado de carga/error). */
 export const SCENARIO_NOTICE =
-  'Escenario hipotético calculado con el relieve sin edificios ni bosques (FABDEM, 30 m), el perfil del río entre estaciones y un desvío vertical calibrado con agua observada por satélite. No considera caudal, duración, diques ni desagües. No es una predicción ni una alerta.';
+  'Escenario hipotético calculado con el relieve sin edificios ni bosques (FABDEM, 30 m), el perfil del río entre estaciones y un desvío vertical calibrado con agua observada por satélite. No considera caudal, duración ni desagües; de las defensas solo estima costaneras y terraplenes de OSM. No es una predicción ni una alerta.';
 
 export const UNOFFICIAL_NOTICE =
   'Estimación no oficial para orientarte y prepararte. No es una alerta ni un pronóstico oficial. Seguí a la DMH, la SEN y tu municipalidad.';

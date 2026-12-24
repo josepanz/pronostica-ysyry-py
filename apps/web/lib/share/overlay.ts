@@ -37,7 +37,7 @@ export interface FrameInfo {
   subtitle?: string;
 }
 
-export const ATTRIBUTION_LINE = 'Mapa base © OpenStreetMap contributors (OpenFreeMap) · relieve Copernicus GLO-30 © DLR/Airbus, ESA · Lluvia: Open-Meteo (CC BY 4.0)';
+export const ATTRIBUTION_LINE = 'Mapa base © OpenStreetMap contributors (OpenFreeMap) · relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0; Univ. de Bristol/Fathom) © DLR/Airbus, ESA · Lluvia: Open-Meteo (CC BY 4.0)';
 export const FOOTER_DISCLAIMER = `${SHARE_DISCLAIMER} — ${SHARE_BRAND}`;
 
 const withYear = (d: string) => `${longDate(d)} de ${d.slice(0, 4)}`;

@@ -201,7 +201,7 @@ export function PointPanel({
         Es la elevación de la superficie del modelo (DSM, ~30 m por celda). <strong>No es la altura de la vivienda ni la cota
         del piso.</strong>
       </p>
-      <CreditsLine>Datos: © OpenStreetMap contributors (ODbL) · relieve Copernicus GLO-30 · MADES (SIAGUAPY)</CreditsLine>
+      <CreditsLine>Datos: © OpenStreetMap contributors (ODbL) · relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0) · MADES (SIAGUAPY)</CreditsLine>
       <Disclosure title="Más datos, fuentes y límites" memoryKey="mapa-ficha-fuentes" testId="fuentes-ficha">
       <dl className="facts">
         <dt>Curso de agua con nombre más cercano</dt>

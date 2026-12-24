@@ -264,6 +264,18 @@ Otros usos nuevos de S20 ya cubiertos arriba: Open-Meteo (§9, ahora también a 
 | Atribución | © OpenStreetMap contributors (ODbL) |
 | Restricciones | Compartir igual para bases de datos derivadas; el archivo publicado conserva la atribución y la licencia. Datos colaborativos: pueden faltar calles o nombres. |
 
+### 18. OpenStreetMap — lugares de referencia, defensas y cauces del corredor (S28)
+
+| Campo | Valor |
+|---|---|
+| Organismo | OpenStreetMap contributors |
+| URL | https://www.openstreetmap.org/copyright ; Overpass https://overpass-api.de |
+| Uso en el proyecto | `poi/places.json` (comercios, estaciones, salud, escuelas, iglesias, etc.; `ingest poi`, semanal), `scenarios/defenses.geojson` (`flood zones`). Una consulta por corrida. |
+| Licencia | ODbL 1.0 |
+| Atribución | © OpenStreetMap contributors (ODbL), visible en el mapa |
+
+Las cotas de defensas y `protection-*` derivan de FABDEM (CC BY-NC-SA 4.0), igual que la entrada de FABDEM.
+
 ### No usadas (S24)
 SWOT (NASA/CNES, PO.DAAC), Hydroweb y DAHITI: no se usaron porque exigen una cuenta personal (Earthdata / registro); sin credenciales del dueño del proyecto no se obtuvieron alturas del agua independientes para los ceros de las escalas.
 

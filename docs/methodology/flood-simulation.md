@@ -384,3 +384,24 @@ Un lugar fuera de la caja del ráster ya no queda con «fuera del área». Se mu
 - **Lejos (> 120 km de toda estación) u otro río:** se dice y se muestra solo la lluvia.
 
 No se inventa ningún veredicto 🟢🟡🔴 ni profundidad para esos lugares.
+
+## S28 — corredor Concepción–Pilar y defensas contra el río
+
+**Zonas: probadas y retiradas; hoy no se publica ninguna.** Se calcularon Concepción, Villeta, Alberdi y Pilar (FABDEM, semillas
+del río de OSM, cauces quemados 2 m, perfil entre estaciones, desvío del piloto −1,62 m). Contraste con Sentinel-2 (13 y
+18-12-2026, agua fuera del cauce permanente JRC), falsa alarma por fecha: Concepción 0,79 / 0,63; Villeta 0,73 / 0,46 (0,61
+sumando celdas); Alberdi 0,89 / 0,80; Pilar 0,80 / 0,78. Alberdi y Pilar además dibujaban azul en el 81 % y 29 % del recorte,
+probablemente por el cero estimado (±1,4 m). Se aplicó el umbral de publicación ≤ 0,6 y quedaron fuera (`withdrawn` en
+`curated/flood_zones.yml`). Ojo: el umbral es más exigente que el acuerdo del propio piloto (falsa alarma 0,57–0,89 según la
+pasada; las máscaras no ven agua bajo techos ni árboles, lo que la infla). El código (`flood zones`) sigue para reactivar una
+zona cuando haya observación local.
+
+**Defensas.** De OSM: `man_made=dyke|embankment`, `embankment=dyke`, `barrier=retaining_wall` (≥ 300 m y a ≤ 900 m del río) y
+avenidas «Costanera» (sin puentes, proyectos ni ciclovías), a ≤ 1,5 km del río. Cota = percentil 75 de FABDEM a lo largo de la
+línea (no el máximo: cae en barrancas, hasta 81 m s.n.m. en Asunción). En el modelo, la línea queda a `cota − 1 m`; el río entra
+detrás cuando supera eso o rodea los extremos. El ámbar (nivel alto + 2,5 m) la sigue mostrando como «podría llegar».
+
+**Límite principal.** Las cotas **no son oficiales ni medidas**. FABDEM deriva de datos de 2011–2015: no ve obras posteriores
+(partes de las costaneras de Asunción) y con celdas de 30 m suaviza terraplenes angostos. Varias cotas estimadas quedan por
+debajo del nivel actual del río, así que el mapa puede dibujar agua donde en realidad hay defensa. No se consideran bombeo,
+filtración ni roturas. No se encontró fuente abierta y sin cuenta con cotas de coronamiento.

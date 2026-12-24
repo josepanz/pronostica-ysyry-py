@@ -1,7 +1,7 @@
 """CLI de pronostica_pipelines.
 
-ingest {dmh,emas,dem,anuarios,hydro-osm,hydro-siaguapy,chirps,sentinel1,glofas,ana,ina,press,news,affected,return-periods,catalog,all} | db sync | evaluate {baselines,operational}
-| forecast {run,outlook} | scenarios build | flood build | analyze chirps-sensitivity
+ingest {dmh,emas,dem,anuarios,hydro-osm,poi,hydro-siaguapy,chirps,sentinel1,glofas,ana,ina,press,news,affected,return-periods,catalog,all} | db sync | evaluate {baselines,operational}
+| forecast {run,outlook} | scenarios build | flood {build,zones} | analyze chirps-sensitivity
 """
 
 from __future__ import annotations
@@ -38,6 +38,7 @@ def main(argv: list[str] | None = None) -> int:
             "dem",
             "anuarios",
             "hydro-osm",
+            "poi",
             "hydro-siaguapy",
             "chirps",
             "sentinel1",
@@ -84,8 +85,9 @@ def main(argv: list[str] | None = None) -> int:
     fc.add_argument("--once-a-day", action="store_true", help="outlook: omitir las estaciones ya calculadas hoy (UTC)")
     sc = sub.add_parser("scenarios", help="escenarios hipotéticos de screening topográfico (manual)")
     sc.add_argument("action", choices=["build"])
-    fl = sub.add_parser("flood", help="simulación de inundación S24: FABDEM, perfil del río, calibración y calles (manual)")
-    fl.add_argument("action", choices=["build"])
+    fl = sub.add_parser("flood", help="simulación de inundación: build (piloto, S24) y zones (corredor y defensas, S28)")
+    fl.add_argument("action", choices=["build", "zones"])
+    fl.add_argument("--offline", action="store_true", help="zones: reusar la última respuesta de Overpass (data/raw)")
     fl.add_argument("--refresh-optical", action="store_true", help="volver a calcular las máscaras Sentinel-2")
     fl.add_argument("--refresh-roads", action="store_true", help="volver a pedir las calles a Overpass")
     pc = sub.add_parser("places", help="índice de lugares de Paraguay para la búsqueda (OSM, manual)")
@@ -128,6 +130,19 @@ def main(argv: list[str] | None = None) -> int:
 
         pm = pluvial_build(Paths())
         print(f"pluvial build: {pm['file']['path']} {pm['file']['bytes']} bytes, {pm['stats']}")
+        return 0
+    if args.cmd == "flood" and args.action == "zones":
+        import httpx
+        import rasterio
+
+        from .flood.zones import build as zones_build
+
+        try:
+            z = zones_build(Paths(), offline=args.offline)
+        except (httpx.HTTPError, rasterio.errors.RasterioIOError) as e:  # falla suave: queda lo publicado
+            print(f"flood zones: no se pudo actualizar ({e}); se conserva lo publicado", file=sys.stderr)
+            return 0
+        print(f"flood zones: {[x['id'] for x in z['zones']]}; defensas piloto {len(z['pilot']['defenses'])}")
         return 0
     if args.cmd == "flood":
         from .flood.build import build as flood_build
@@ -242,6 +257,11 @@ def main(argv: list[str] | None = None) -> int:
             )
         if len(ms) < (len(args.layer) if args.layer else 3):
             print("hydro-osm: alguna capa falló (ver ingestion/runs.json)", file=sys.stderr)
+    if t == "poi":  # semanal (poi.yml); no forma parte de `all`
+        from .poi import ingest as ingest_poi
+
+        r = ingest_poi(paths)
+        print(f"poi: {r}")
     if t == "hydro-siaguapy":  # manual: descarga única de 3 ZIP (~32 MB); no forma parte de `all`
         from .hydro_siaguapy import ingest_hydro_siaguapy
 

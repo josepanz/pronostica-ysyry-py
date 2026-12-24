@@ -57,3 +57,8 @@ export function connectLevelAt(m: ScenarioManifest, lat: number, lon: number): P
 export async function elevationAt(m: ScenarioManifest, lat: number, lon: number): Promise<number | null> {
   return cellAt(m.dem_source.path, m, lat, lon);
 }
+
+/** Valor de cualquier raster que comparta la grilla de `m` (p. ej. la protección por defensas). null = sin dato. */
+export function valueAt(path: string, m: ScenarioManifest, lat: number, lon: number): Promise<number | null> {
+  return cellAt(path, m, lat, lon);
+}

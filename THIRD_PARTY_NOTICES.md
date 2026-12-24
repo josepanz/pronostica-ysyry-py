@@ -101,3 +101,5 @@ El mapa base usa teselas de OpenFreeMap (configurable con `NEXT_PUBLIC_MAP_STYLE
 
 ## S23 — datos añadidos
 - Estaciones meteorológicas automáticas (EMAS) de la DMH (`emas/data.json` y listado «Precipitación Acumulada»): licencia desconocida — pendiente de verificación; atribución a la DMH. Ver DATA_LICENSES §14.
+- OpenStreetMap (lugares de referencia, costaneras/terraplenes/muros, S28): © colaboradores de OpenStreetMap, ODbL 1.0.
+- Sentinel-2 y JRC Global Surface Water (contraste manual de las zonas, S28): datos de Copernicus / CE JRC; no se redistribuyen.

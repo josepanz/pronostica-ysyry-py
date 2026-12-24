@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { Affected, ReturnPeriods, EmasDaily, EmasLatest, EmasRecent, EmasStations, Outlook, OutlookHistory, PlacesIndex, UpstreamIndex, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, News, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, PluvialManifest, ScenarioManifest, WaterProfile, PilotRoads, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
+import type { Affected, ReturnPeriods, EmasDaily, EmasLatest, EmasRecent, EmasStations, Outlook, OutlookHistory, PlacesIndex, UpstreamIndex, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, News, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, PluvialManifest, ScenarioManifest, FloodZones, PoiData, WaterProfile, PilotRoads, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
 import {
   affectedSchema,
   returnPeriodsSchema,
@@ -30,6 +30,8 @@ import {
   pluvialManifestSchema,
   scenarioManifestSchema,
   waterProfileSchema,
+  floodZonesSchema,
+  poiSchema,
   pilotRoadsSchema,
   seriesSchema,
   upstreamIndexSchema,
@@ -112,6 +114,8 @@ export interface DataLoader {
   emasRecent(): Promise<Loaded<EmasRecent>>;
   returnPeriods(stationId: string): Promise<Loaded<ReturnPeriods>>;
   affected(): Promise<Loaded<Affected>>;
+  floodZones(): Promise<Loaded<FloodZones>>;
+  poi(): Promise<Loaded<PoiData>>;
   news(): Promise<Loaded<News>>;
 }
 
@@ -133,6 +137,8 @@ export function createDataLoader(read: ReadText): DataLoader {
     glofasFit: (id) => load(read, `glofas-fit/${id}.json`, glofasFitSchema),
     press: (id) => load(read, `press/${id}.json`, pressLevelsSchema),
     rain: (id) => load(read, `rain/${id}.json`, rainSeriesSchema),
+    floodZones: () => load(read, 'scenarios/zones.json', floodZonesSchema),
+    poi: () => load(read, 'poi/places.json', poiSchema),
     scenarioManifest: () => load(read, 'scenarios/manifest.json', scenarioManifestSchema),
     waterProfile: () => load(read, 'scenarios/water-profile.json', waterProfileSchema),
     pilotRoads: () => load(read, 'roads/pilot-roads.json', pilotRoadsSchema),
