@@ -35,6 +35,10 @@ ZONE_NOTE = (
     "Usa el mismo desvío calibrado que Gran Asunción: con 2 imágenes ópticas locales de diciembre de 2026 mejora el acuerdo, "
     "pero es poco para validar. El cero de la escala local es estimado. No hay calles ni hondonadas de esta zona."
 )
+CITY_NOTE = (
+    "Estimación muy incierta: el cero de la escala local es estimado, se usa el desvío calibrado en Gran Asunción y con "
+    "2 imágenes satelitales de diciembre de 2026 el mapa marca bastante más agua de la observada. No hay calles ni hondonadas."
+)
 ATTRIBUTION = "Defensas y cauces © OpenStreetMap contributors (ODbL 1.0). " + terrain.FABDEM_ATTRIBUTION
 
 
@@ -154,7 +158,9 @@ def build_zone(
         "file": _file(cl_path, f"scenarios/{cl_path.name}"),
         "dem_source": {"path": f"dem/{dem_path.name}", "sha256": terrain.sha256(dem_path)},
         "calibration_bias_m": bias,
-        "note": ZONE_NOTE,
+        "note": CITY_NOTE if z.get("very_uncertain") else ZONE_NOTE,
+        "very_uncertain": bool(z.get("very_uncertain")),
+        "false_alarm": list(z.get("false_alarm", [])),
         "protection": protection,
         "defenses": [D.public(d) for d in defs],
     }

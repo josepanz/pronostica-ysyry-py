@@ -52,6 +52,8 @@
           },
           "calibration_bias_m": { "type": "number" },
           "note": { "type": "string" },
+          "very_uncertain": { "type": "boolean" },
+          "false_alarm": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "maxItems": 2 },
           "protection": { "oneOf": [{ "$ref": "#/$defs/file" }, { "type": "null" }] },
           "defenses": { "type": "array", "items": { "$ref": "#/$defs/defense" } }
         }
