@@ -1,6 +1,8 @@
 'use client';
-import { useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { STORAGE_KEY, parsePlaces, type SavedPlace } from '@/lib/citizen/places';
+import { clientData } from '@/lib/data/client';
+import { createPlaceSearcher, describeHit, type PlaceHit, type PlaceSearcher } from '@/lib/places/search';
 import { createGeocoder, NOMINATIM_ATTRIBUTION, type GeocodeResult } from '@/lib/location/geocode';
 import { GEOLOCATION_UNSUPPORTED, geolocationErrorMessage } from '@/lib/location/geolocation';
 import { parseLocationInput, type LatLon } from '@/lib/location/parse';
@@ -12,7 +14,8 @@ export type PickSource = 'texto' | 'gps' | 'guardado' | 'busqueda';
 interface Props {
   /** Centro actual del mapa (para completar Plus Codes cortos). */
   getReference: () => LatLon;
-  onSelect: (p: LatLon, source: PickSource) => void;
+  /** `label`: nombre del lugar elegido de la lista (p. ej. «Pilar»), si lo hay. */
+  onSelect: (p: LatLon, source: PickSource, label?: string) => void;
   /** Punto elegido ahora: habilita «Copiar enlace de este punto». */
   point?: LatLon | null;
   /** Lugares guardados; si no se pasan, se leen del navegador (localStorage). */
@@ -36,6 +39,18 @@ function readStoredPlaces(): string | null {
     return null;
   }
 }
+
+let placesPromise: Promise<PlaceSearcher | null> | null = null;
+/** Índice de lugares de Paraguay (una sola carga por sesión); null si no está publicado. */
+function loadSearcher(): Promise<PlaceSearcher | null> {
+  placesPromise ??= clientData
+    .placesIndex()
+    .then((r) => (r.status === 'ok' ? createPlaceSearcher(r.data) : null))
+    .catch(() => null);
+  return placesPromise;
+}
+/** Coordenadas, enlaces y Plus Codes no son nombres de lugar: no se buscan en el índice. */
+const looksLikeName = (t: string) => /\p{L}{2}/u.test(t) && !/^https?:|^geo:|^www\./i.test(t.trim()) && !/^[\d\s.,;°'"′″NSEWnsew+-]+$/.test(t.trim());
 
 interface Msg {
   kind: 'error' | 'warn' | 'info';
@@ -67,16 +82,29 @@ export function LocationPicker({
   const [busy, setBusy] = useState(false);
   const [geoBusy, setGeoBusy] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [searcher, setSearcher] = useState<PlaceSearcher | null>(null);
+  const [wantIndex, setWantIndex] = useState(false);
+  const [pending, setPending] = useState<string | null>(null);
+  const [hideHits, setHideHits] = useState(false);
+  useEffect(() => {
+    if (!wantIndex) return;
+    let alive = true;
+    void loadSearcher().then((s) => alive && setSearcher(s));
+    return () => {
+      alive = false;
+    };
+  }, [wantIndex]);
+  const hits = useMemo<PlaceHit[]>(() => (searcher && looksLikeName(text) ? searcher.search(text, 6) : []), [searcher, text]);
   // Sin `saved`, lee los lugares del navegador (en el servidor y en la hidratación no hay ninguno).
   const raw = useSyncExternalStore(subscribeNone, readStoredPlaces, () => null);
   const ownPlaces = useMemo(() => parsePlaces(raw), [raw]);
   const places = saved ?? ownPlaces;
 
-  function choose(p: LatLon, source: PickSource) {
+  function choose(p: LatLon, source: PickSource, label?: string) {
     setMsgs([]);
     setSuggestion(null);
     setResults([]);
-    onSelect(p, source);
+    onSelect(p, source, label);
   }
 
   async function submit(e: React.FormEvent) {
@@ -98,18 +126,29 @@ export function LocationPicker({
         setMsgs([{ kind: 'error', text: out.message }]);
         return;
       case 'search': {
-        setBusy(true);
-        const res = await geocoder.search(out.query);
-        setBusy(false);
-        if (res.status === 'error') {
-          setMsgs([{ kind: 'error', text: res.message }]);
-        } else if (res.results.length === 0) {
-          setMsgs([{ kind: 'warn', text: 'No encontré resultados en Paraguay para esa búsqueda.' }]);
-        } else {
-          setResults(res.results);
-          setMsgs([{ kind: 'info', text: `${NOMINATIM_ATTRIBUTION}. Elegí un resultado.` }]);
+        const local = (searcher ?? (await loadSearcher()))?.search(out.query, 6) ?? [];
+        if (local.length > 0) {
+          setPending(out.query);
+          setMsgs([{ kind: 'info', text: 'Encontramos estos lugares de Paraguay. Elegí uno; si buscabas una dirección exacta (calle y número), buscala con Nominatim.' }]);
+          return;
         }
+        await nominatim(out.query);
       }
+    }
+  }
+
+  async function nominatim(query: string) {
+    setPending(null);
+    setBusy(true);
+    const res = await geocoder.search(query);
+    setBusy(false);
+    if (res.status === 'error') {
+      setMsgs([{ kind: 'error', text: res.message }]);
+    } else if (res.results.length === 0) {
+      setMsgs([{ kind: 'warn', text: 'No encontré resultados en Paraguay para esa búsqueda.' }]);
+    } else {
+      setResults(res.results);
+      setMsgs([{ kind: 'info', text: `${NOMINATIM_ATTRIBUTION}. Elegí un resultado.` }]);
     }
   }
 
@@ -151,18 +190,35 @@ export function LocationPicker({
       <form onSubmit={(e) => void submit(e)}>
         <label htmlFor={idPrefix}>{label}</label>
         <div className="form-row">
-          <input id={idPrefix} type="text" value={text} onChange={(e) => setText(e.target.value)} aria-describedby={`${idPrefix}-help`} autoComplete="off" />
+          <input id={idPrefix} type="text" value={text} onChange={(e) => { setText(e.target.value); setPending(null); setHideHits(false); setWantIndex(true); }} onFocus={() => setWantIndex(true)} aria-describedby={`${idPrefix}-help`} autoComplete="off" />
           <button className="btn" type="submit" disabled={busy}>{busy ? 'Buscando…' : submitText}</button>
         </div>
         <div id={`${idPrefix}-help`} className="help">
           {help ?? (
             <>
               Ejemplos: <code>-25.2867, -57.647</code> · <code>25°17&apos;12&quot;S 57°38&apos;49&quot;W</code> · un enlace <strong>largo</strong> de Google Maps, OpenStreetMap o Apple Maps · un Plus Code.
-              Los enlaces cortos (maps.app.goo.gl, goo.gl) no se pueden abrir desde acá: pegá el largo o las coordenadas. El texto libre se envía a Nominatim solo al buscar.
+              Los enlaces cortos (maps.app.goo.gl, goo.gl) no se pueden abrir desde acá: pegá el largo o las coordenadas.
+              Los nombres de departamento, distrito, ciudad, barrio o localidad se buscan en tu navegador (sin enviar nada); solo las direcciones exactas se envían a Nominatim, y únicamente si lo pedís.
             </>
           )}
         </div>
       </form>
+      {hits.length > 0 && !hideHits && (
+        <ul className="results place-hits" aria-label="Lugares de Paraguay que coinciden" data-testid="place-hits">
+          {hits.map((h) => (
+            <li key={`${h.kind}-${h.name}-${h.lat}-${h.lon}`}>
+              <button type="button" onClick={() => { setText(h.name); setHideHits(true); setPending(null); choose({ lat: h.lat, lon: h.lon }, 'busqueda', h.name); }}>
+                <IconPin /> {describeHit(h)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {pending && (
+        <div className="actions">
+          <button type="button" className="btn btn-secondary" onClick={() => void nominatim(pending)} disabled={busy}>Buscar como dirección (Nominatim)</button>
+        </div>
+      )}
       <div className="actions">
         <button type="button" className="btn btn-secondary" onClick={useMyLocation} disabled={geoBusy}>
           <IconPin /> {geoBusy ? 'Buscando tu ubicación…' : 'Usar mi ubicación'}

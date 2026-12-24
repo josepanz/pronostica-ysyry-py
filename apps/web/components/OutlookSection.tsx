@@ -11,11 +11,18 @@ const MODEL_NAME: Record<string, string> = {
 };
 const f2 = (n: number | null | undefined) => (typeof n === 'number' ? meters(n) : '—');
 
-export function OutlookSection({ outlook, history, recon, stationName }: { outlook: Outlook | null; history: OutlookHistory | null; recon: ReconstructedSeries | null; stationName: string }) {
+/** Nombre corto del proxy de la reconstrucción («Puerto Pilcomayo», «Ladário»…) para frases corridas. */
+const shortProxy = (label: string | undefined) => (label ?? 'Puerto Pilcomayo (INA, desde 1910)').replace(/\s*\(.*\)\s*$/, '').replace(/^(INA|ANA)\s+/, '').replace(/^Reconstrucción de (.*)$/, '$1 (serie reconstruida)');
+
+export function OutlookSection({ outlook, history, recon, stationName, headingLevel = 'h2' }: { outlook: Outlook | null; history: OutlookHistory | null; recon: ReconstructedSeries | null; stationName: string; headingLevel?: 'h2' | 'h3' }) {
+  const H = headingLevel;
+  const sid = outlook?.station_id ?? 'dmh-2000086218';
+  const proxy = shortProxy(outlook?.reconstruction?.proxy_label);
+  const isRef = sid === 'dmh-2000086218';
   if (!outlook) {
     return (
       <>
-        <h2 id="perspectiva">Perspectiva hasta marzo (y más allá)</h2>
+        <H id="perspectiva">Perspectiva hasta marzo (y más allá)</H>
         <div className="empty" role="status"><strong>Sin perspectiva publicada todavía.</strong> Se genera con <code>python -m pronostica_pipelines forecast outlook</code>.</div>
       </>
     );
@@ -23,10 +30,10 @@ export function OutlookSection({ outlook, history, recon, stationName }: { outlo
   const hist = recon ? recon.observations.slice(-400).map((o) => [o[0], o[1], o[2]] as [string, number, string]) : [];
   return (
     <>
-      <h2 id="perspectiva">Perspectiva hasta marzo (y más allá)</h2>
+      <H id="perspectiva">Perspectiva hasta marzo (y más allá){isRef ? '' : ` · ${stationName}`}</H>
       <div className="big-disclaimer" role="note"><strong>EXPERIMENTAL · NO OFICIAL · SOLO DE REFERENCIA · PUEDE FALLAR.</strong> {OUTLOOK_NOTICE}</div>
       <p className="lead">
-        Hasta dónde puede llegar el río en {stationName} en los próximos meses, usando todo lo disponible: la serie de la DMH, el nivel del río en Puerto Pilcomayo (INA, desde 1910) para completar el pasado y el hueco de 2026,
+        Hasta dónde puede llegar el río en {stationName} en los próximos meses, usando todo lo disponible: la serie de la DMH, el nivel del río en {proxy} para completar el pasado{isRef ? ' y el hueco de 2026' : ''},
         los niveles aguas arriba (Ladário, Porto Murtinho), el caudal modelado GloFAS y los años que se parecieron al actual. <strong>No sabe cuánto va a llover</strong>: a meses de distancia nadie lo sabe.
       </p>
       {outlook.status === 'withheld' ? (
@@ -54,7 +61,7 @@ export function OutlookSection({ outlook, history, recon, stationName }: { outlo
             />
           )}
           <p className="help">
-            Línea azul: observado por la DMH. Gris punteado: reconstruido a partir de Puerto Pilcomayo (no es lectura de la DMH). Naranja: mediana de la perspectiva con su banda 10–90 %.
+            Línea azul: observado por la DMH. Gris punteado: reconstruido a partir de {proxy} (no es lectura de la DMH). Naranja: mediana de la perspectiva con su banda 10–90 %.
             {(outlook.official_projections ?? []).map((p) => ` Rombo violeta: ${p.label} (${meters(p.level_m)} m, ${dayMonth(p.date)}; ${p.source}).`).join('')}
             {' '}Perspectiva publicada hasta el {outlook.target_end ? dayMonth(outlook.target_end) : '—'} (mínimo prometido: {outlook.minimum_end ? dayMonth(outlook.minimum_end) : '—'}); desde los {outlook.long_range_from_days ?? 110} días la evaluación es más débil y la incertidumbre, mayor.
           </p>
@@ -97,7 +104,7 @@ export function OutlookSection({ outlook, history, recon, stationName }: { outlo
               })}
             </tbody>
           </table></div>
-          <p className="help">Detalle completo, con todos los modelos, cobertura y calibración: <a href={dataUrl('outlook/dmh-2000086218.evaluation.json')}>evaluación</a> · <a href={dataUrl('outlook/dmh-2000086218.json')}>perspectiva</a> · <a href={dataUrl('outlook/dmh-2000086218.history.json')}>historial</a> · <a href={dataUrl('outlook/dmh-2000086218.reconstructed.json')}>serie reconstruida</a>.</p>
+          <p className="help">Detalle completo, con todos los modelos, cobertura y calibración: <a href={dataUrl(`outlook/${sid}.evaluation.json`)}>evaluación</a> · <a href={dataUrl(`outlook/${sid}.json`)}>perspectiva</a> · <a href={dataUrl(`outlook/${sid}.history.json`)}>historial</a> · <a href={dataUrl(`outlook/${sid}.reconstructed.json`)}>serie reconstruida</a>.</p>
           {outlook.analogs && outlook.analogs.length > 0 && (
             <>
               <h3>Años que se parecieron al actual</h3>
@@ -116,7 +123,7 @@ export function OutlookSection({ outlook, history, recon, stationName }: { outlo
       )}
       {recon && (
         <p className="help">
-          Serie reconstruida: {recon.coverage.days_with_value.toLocaleString('es')} días ({recon.period.start} a {recon.period.end}); proxy Puerto Pilcomayo, r = {recon.method.overlap_pearson_r.toFixed(3).replace('.', ',')} con la DMH en {recon.method.overlap_days} días; error del proxy ≈ {f2(recon.method.sigma_new_m)} m; contra la prensa verificada: error medio absoluto {f2(recon.press_check.mae_m)} m ({recon.press_check.n} datos).
+          Serie reconstruida: {recon.coverage.days_with_value.toLocaleString('es')} días ({recon.period.start} a {recon.period.end}); proxy {proxy}{typeof recon.method.lag_days === 'number' ? ` (rezago ${recon.method.lag_days > 0 ? '+' : ''}${recon.method.lag_days} días)` : ''}, r = {recon.method.overlap_pearson_r.toFixed(3).replace('.', ',')} con la DMH en {recon.method.overlap_days} días; error del proxy ≈ {f2(recon.method.sigma_new_m)} m{recon.press_check.n > 0 ? `; contra la prensa verificada: error medio absoluto ${f2(recon.press_check.mae_m)} m (${recon.press_check.n} datos)` : '; sin prensa ni extremos anuales para verificarla de forma independiente'}.
         </p>
       )}
       <Disclosure title="Fuentes y límites de esta perspectiva" memoryKey="perspectiva-limites">

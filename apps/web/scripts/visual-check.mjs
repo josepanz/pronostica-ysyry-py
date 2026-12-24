@@ -1574,6 +1574,80 @@ async function e2eContexto(width, scheme = 'light') {
 for (const w of [360, 390, 768, 1440]) await e2eContexto(w);
 await e2eContexto(390, 'dark');
 await e2eContexto(1440, 'dark');
+// S27 — perspectiva por estación (selector en /pronostico y ficha de estación) y búsqueda nacional de lugares (Pilar / Concepción / Encarnación) con la respuesta fuera del piloto
+async function e2eS27(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `S27 @${width}`);
+  const fail = (m) => failures.push(`S27 @${width}: ${m}`);
+  await mockRain(page);
+  // 1) selector de estación de la perspectiva
+  await page.goto(`${origin}${BASE}/pronostico/`, { waitUntil: 'networkidle' });
+  const sel = page.locator('#perspectiva-estacion');
+  await sel.waitFor({ timeout: 20000 }).catch(() => fail('/pronostico sin selector de estación de la perspectiva'));
+  const opts = await sel.locator('option').allTextContents().catch(() => []);
+  if (opts.length < 9) fail(`el selector ofrece ${opts.length} estaciones (se esperaban 9): ${opts.join(', ')}`);
+  for (const name of ['Pilar', 'Concepción', 'Bahía Negra']) {
+    await sel.selectOption({ label: name });
+    await page.waitForFunction((n) => (document.querySelector('#perspectiva')?.textContent ?? '').includes(n), name, { timeout: 15000 }).catch(() => fail(`al elegir ${name} el título de la perspectiva no cambió`));
+    try { await page.waitForSelector('[data-testid=perspectiva-selector] .chart canvas, [data-testid=perspectiva-selector] canvas', { timeout: 20000 }); } catch { fail(`${name}: sin gráfico de perspectiva`); }
+    const txt = ((await page.getByTestId('perspectiva-selector').textContent()) ?? '').replace(/\s+/g, ' ');
+    if (!/no oficial/i.test(txt) || !/puede fallar/i.test(txt)) fail(`${name}: sin el aviso «no oficial / puede fallar»`);
+    if (!/Lo más probable/.test(txt)) fail(`${name}: sin fechas clave de la perspectiva`);
+    if (!/reconstru/i.test(txt)) fail(`${name}: no aclara que la historia es reconstruida`);
+  }
+  await page.screenshot({ path: join(shots, `s27-pronostico-selector-${width}.png`) });
+  const swP = await page.evaluate(() => document.documentElement.scrollWidth);
+  if (swP > width) fail(`desborde horizontal en /pronostico: ${swP} > ${width}`);
+  // 2) ficha de estación con su perspectiva
+  await page.goto(`${origin}${BASE}/estaciones/dmh-2000086134/`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('#perspectiva', { timeout: 20000 }).catch(() => fail('la ficha de Concepción no muestra su perspectiva'));
+  if (!/Concepción/.test((await page.locator('#perspectiva').textContent().catch(() => '')) ?? '')) fail('la perspectiva de la ficha no nombra la estación');
+  // 3) búsqueda nacional y respuesta fuera del piloto
+  const CASES = [
+    { q: 'pilar', name: /Pilar/, lat: [-27.0, -26.7], river: /Paraguay|Pilar/ },
+    { q: 'Concepcion', name: /Concepci/, lat: [-23.6, -23.2], river: /Concepci/ },
+    { q: 'encarnación', name: /Encarnaci/, lat: [-27.5, -27.2], river: /Paraná/ },
+  ];
+  for (const c of CASES) {
+    await page.goto(`${origin}${BASE}/me-llega-el-agua/`, { waitUntil: 'networkidle' });
+    const input = page.locator('#loc');
+    await input.waitFor({ timeout: 20000 });
+    await input.fill(c.q);
+    const hits = page.getByTestId('place-hits');
+    await hits.waitFor({ timeout: 15000 }).catch(() => fail(`«${c.q}»: sin sugerencias del índice de lugares`));
+    const hitsTxt = (await hits.textContent().catch(() => '')) ?? '';
+    if (!c.name.test(hitsTxt)) fail(`«${c.q}»: las sugerencias no incluyen el lugar (${hitsTxt.slice(0, 120)})`);
+    await hits.getByRole('button').first().click();
+    await page.waitForFunction(() => /lat=/.test(window.location.search), null, { timeout: 10000 }).catch(() => fail(`«${c.q}»: elegir el resultado no puso el punto en la URL`));
+    const lat = Number(/lat=(-?[\d.]+)/.exec(await page.evaluate(() => window.location.search))?.[1]);
+    if (!(lat >= c.lat[0] && lat <= c.lat[1])) fail(`«${c.q}»: el punto quedó en lat ${lat}, fuera de ${c.lat.join('…')}`);
+    const out = page.getByTestId('fuera-del-mapa');
+    await out.waitFor({ timeout: 20000 }).catch(() => fail(`«${c.q}»: sin la respuesta de «fuera del mapa»`));
+    const t = ((await out.textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+    if (!/todavía no cubre esta zona/.test(t)) fail(`«${c.q}»: no dice que el mapa del río no cubre la zona: ${t.slice(0, 160)}`);
+    if (!c.name.test(((await out.locator('h3').first().textContent().catch(() => '')) ?? ''))) fail(`«${c.q}»: el título no lleva el nombre del lugar elegido`);
+    if (!/Estación más cercana/.test(t) || !/Último nivel|Sin lectura/.test(t)) fail(`«${c.q}»: sin estación más cercana ni su nivel: ${t.slice(0, 200)}`);
+    if (!c.river.test(t)) fail(`«${c.q}»: el texto no menciona el río esperado ${c.river}: ${t.slice(0, 200)}`);
+    if (c.q.startsWith('encarn') && !/todavía no tenemos datos del río/.test(t)) fail('Encarnación (Paraná): no dice que no hay datos de río');
+    await page.getByTestId('lluvia-lugar').waitFor({ timeout: 15000 }).catch(() => fail(`«${c.q}»: sin la lluvia del lugar fuera del piloto`));
+    const verdict = ((await page.locator('.answer').first().textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+    if (!/todavía no cubre esta zona/.test(verdict)) fail(`«${c.q}»: la tarjeta de respuesta no explica que no hay mapa del río`);
+    if (/🟢|🔴/.test(verdict) || (await page.locator('.answer.tone-safe, .answer.tone-likely').count()) > 0) fail(`«${c.q}»: se inventó un veredicto de agua fuera del piloto`);
+    answersLog.push(`@${width} S27 «${c.q}» → ${t.slice(0, 200)}`);
+    await page.screenshot({ path: join(shots, `s27-fuera-${c.q.slice(0, 5)}-${width}.png`) });
+    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+    if (sw > width) fail(`«${c.q}»: desborde horizontal ${sw} > ${width}`);
+  }
+  // 4) un lugar DENTRO del piloto sigue dando su veredicto (el índice no lo rompe)
+  await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
+  await waitCitizenReady(page, fail);
+  if ((await page.getByTestId('fuera-del-mapa').count()) !== 0) fail('un lugar del piloto muestra la respuesta de «fuera del mapa»');
+  for (const e of errors) consoleNotes.push(`S27 @${width}: ${e}`);
+  await ctx.close();
+}
+for (const w of [390, 1440]) await e2eS27(w);
 await browser.close();
 server.close();
 if (answersLog.length) console.log('\nRespuestas del flujo e2e (centro de Asunción, coordenadas genéricas):\n  ' + answersLog.join('\n  '));

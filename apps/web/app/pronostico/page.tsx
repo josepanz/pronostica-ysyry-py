@@ -5,6 +5,8 @@ import { Disclosure } from '@/components/Disclosure';
 import { dataUrl } from '@/lib/config';
 import { RainContextSection } from '@/components/RainContextSection';
 import { OutlookSection } from '@/components/OutlookSection';
+import { OutlookStationPicker } from '@/components/OutlookStationPicker';
+import { OUTLOOK_STATIONS } from '@/lib/outlook/shared';
 import { ForecastBlock } from '@/components/ForecastBlock';
 import { forecastArchive, serverData } from '@/lib/data/server';
 import type { Forecast, Series } from '@/lib/contracts';
@@ -37,13 +39,24 @@ export default async function Pronostico() {
         Number(b.fc.status === 'published') - Number(a.fc.status === 'published') || a.name.localeCompare(b.name, 'es'),
     );
   const badForecasts = fcs.filter(({ fc }) => fc.status === 'invalid');
-  const [ol, olHist, recon] = await Promise.all([serverData.outlook('dmh-2000086218'), serverData.outlookHistory('dmh-2000086218'), serverData.reconstructed('dmh-2000086218')]);
+  const outlooks = await Promise.all(
+    OUTLOOK_STATIONS.map(async (s) => {
+      const [ol, hist, recon] = await Promise.all([serverData.outlook(s.id), serverData.outlookHistory(s.id), serverData.reconstructed(s.id)]);
+      return { ...s, ol: ol.status === 'ok' ? ol.data : null, hist: hist.status === 'ok' ? hist.data : null, recon: recon.status === 'ok' ? recon.data : null };
+    }),
+  );
+  const withOutlook = outlooks.filter((o) => o.ol !== null);
+  const panels = Object.fromEntries(withOutlook.map((o) => [o.id, <OutlookSection key={o.id} outlook={o.ol} history={o.hist} recon={o.recon} stationName={o.name} />]));
 
   return (
     <>
       <h1>Pronóstico</h1>
       <Disclaimer />
-      <OutlookSection outlook={ol.status === 'ok' ? ol.data : null} history={olHist.status === 'ok' ? olHist.data : null} recon={recon.status === 'ok' ? recon.data : null} stationName="Asunción" />
+      {withOutlook.length > 1 ? (
+        <OutlookStationPicker stations={withOutlook.map((o) => ({ id: o.id, name: o.name }))} initial="dmh-2000086218" panels={panels} />
+      ) : (
+        <OutlookSection outlook={outlooks[0]?.ol ?? null} history={outlooks[0]?.hist ?? null} recon={outlooks[0]?.recon ?? null} stationName="Asunción" />
+      )}
       <RainContextSection />
       <h2>Pronóstico experimental por estación</h2>
       <p className="lead">

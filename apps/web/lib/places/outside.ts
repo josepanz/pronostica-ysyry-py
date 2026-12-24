@@ -1,0 +1,77 @@
+/**
+ * Respuesta para lugares FUERA del mapa de inundación por el río (S27): hoy solo Gran Asunción y Limpio tienen relieve, perfil
+ * del agua y calibración. Para el resto del país decimos lo que sí sabemos (la estación DMH más cercana, su nivel de hoy, su
+ * perspectiva si está publicada, la lluvia) y lo que NO (no hay mapa del río aquí; Paraná y Chaco no tienen datos de río modelados).
+ */
+import type { Station } from '../contracts';
+import { haversineMeters } from '../geo/haversine';
+
+export type OutsideKind = 'paraguay' | 'parana' | 'chaco' | 'otro' | 'lejos';
+
+export interface OutsideInfo {
+  kind: OutsideKind;
+  station: Station;
+  km: number;
+  headline: string;
+  notes: string[];
+}
+
+export const NO_RIVER_MAP = 'El mapa de inundación por el río todavía no cubre esta zona (hoy solo Gran Asunción y Limpio).';
+/** Hasta esta distancia (km) una estación se considera «cercana» del mismo río. */
+export const NEAR_STATION_KM = 120;
+/** Margen (° de longitud) al oeste del río Paraguay a partir del cual el lugar se considera Chaco. */
+const CHACO_MARGIN_DEG = 0.12;
+
+type Located = Station & { location: NonNullable<Station['location']> };
+const located = (s: Station): s is Located => s.location !== null;
+
+/** Longitud aproximada del río Paraguay a una latitud, interpolando entre las estaciones del propio río (aproximación). */
+export function riverLonAt(lat: number, stations: readonly Station[]): number | null {
+  const pts = stations.filter(located).filter((s) => s.river === 'Paraguay').map((s) => ({ lat: s.location.lat, lon: s.location.lon })).sort((a, b) => a.lat - b.lat);
+  if (pts.length === 0) return null;
+  const first = pts[0] as { lat: number; lon: number };
+  const last = pts[pts.length - 1] as { lat: number; lon: number };
+  if (lat <= first.lat) return first.lon;
+  if (lat >= last.lat) return last.lon;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i] as { lat: number; lon: number };
+    const b = pts[i + 1] as { lat: number; lon: number };
+    if (lat >= a.lat && lat <= b.lat) return b.lat === a.lat ? a.lon : a.lon + ((b.lon - a.lon) * (lat - a.lat)) / (b.lat - a.lat);
+  }
+  return null;
+}
+
+export function classifyOutside(lat: number, lon: number, stations: readonly Station[]): OutsideInfo | null {
+  let best: { s: Located; m: number } | null = null;
+  for (const s of stations) {
+    if (!located(s)) continue;
+    const m = haversineMeters(lat, lon, s.location.lat, s.location.lon);
+    if (!best || m < best.m) best = { s, m };
+  }
+  if (!best) return null;
+  const km = best.m / 1000;
+  const station = best.s;
+  const rLon = riverLonAt(lat, stations);
+  const chaco = rLon !== null && lon < rLon - CHACO_MARGIN_DEG;
+  if (chaco) {
+    return {
+      kind: 'chaco', station, km,
+      headline: 'Esta zona está en el Chaco: no hay estaciones del río cerca ni datos de río modelados.',
+      notes: [NO_RIVER_MAP, 'En el Chaco el agua depende mucho de la lluvia local y de desbordes de ríos y cañadas que todavía no modelamos. Te mostramos la lluvia y, como referencia lejana, la estación del río más cercana.'],
+    };
+  }
+  if (km > NEAR_STATION_KM) {
+    return { kind: 'lejos', station, km, headline: 'No hay una estación del río cerca de este lugar.', notes: [NO_RIVER_MAP, 'Te mostramos la lluvia; la estación más cercana está lejos y solo sirve como referencia general.'] };
+  }
+  if (station.river === 'Paraná') {
+    return {
+      kind: 'parana', station, km,
+      headline: 'Esta zona está cerca del río Paraná: todavía no tenemos datos del río ni mapa de inundación del Paraná.',
+      notes: [NO_RIVER_MAP, 'El Paraná está regulado por represas y no lo modelamos. La estación DMH más cercana se muestra solo como referencia, no como pronóstico para tu lugar.'],
+    };
+  }
+  if (station.river === 'Paraguay') {
+    return { kind: 'paraguay', station, km, headline: 'Esta zona está sobre el río Paraguay, pero el mapa de inundación todavía no la cubre.', notes: [NO_RIVER_MAP, 'Te mostramos el río en la estación DMH más cercana (misma agua, otro tramo): es una referencia del río, no la profundidad del agua en tu terreno.'] };
+  }
+  return { kind: 'otro', station, km, headline: `La estación DMH más cercana es de otro río (${station.river ?? 'sin dato'}).`, notes: [NO_RIVER_MAP, 'Los afluentes no tienen modelo propio: la estación se muestra solo como referencia.'] };
+}
