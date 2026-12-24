@@ -1,0 +1,108 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/places-index",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "dataset",
+  "version",
+  "generated_at",
+  "license",
+  "attribution",
+  "source",
+  "types",
+  "departments",
+  "columns",
+  "items",
+  "note"
+ ],
+ "properties": {
+  "dataset": {
+   "const": "places-py"
+  },
+  "version": {
+   "const": 1
+  },
+  "generated_at": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "osm_data_timestamp": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "license": {
+   "type": "string"
+  },
+  "attribution": {
+   "type": "string"
+  },
+  "source": {
+   "type": "string"
+  },
+  "types": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "departments": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "columns": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "note": {
+   "type": "string"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "prefixItems": [
+     {
+      "type": "string",
+      "minLength": 1
+     },
+     {
+      "type": "integer",
+      "minimum": 0
+     },
+     {
+      "type": "integer",
+      "minimum": 0
+     },
+     {
+      "type": "number",
+      "minimum": -28,
+      "maximum": -19
+     },
+     {
+      "type": "number",
+      "minimum": -63,
+      "maximum": -54
+     },
+     {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+     }
+    ],
+    "minItems": 5,
+    "maxItems": 6,
+    "items": false
+   }
+  }
+ }
+}

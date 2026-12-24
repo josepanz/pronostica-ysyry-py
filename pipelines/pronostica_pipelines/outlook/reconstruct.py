@@ -42,6 +42,13 @@ ATTRIBUTION = (
 )
 
 
+def published_from_note(since: date) -> str:
+    return (
+        f"Este archivo publica solo las filas desde {since.isoformat()} (para no inflar el sitio); `period` y `coverage` describen la serie completa "
+        "usada en el backtest, que se reproduce con los proxies publicados y los coeficientes de `method`."
+    )
+
+
 @dataclass
 class Reconstruction:
     first: date
@@ -50,23 +57,35 @@ class Reconstruction:
     qual: np.ndarray  # '' | d | p | r | i
     sigma: np.ndarray
     meta: dict
+    station_id: str = STATION_ID
+    qualities: dict | None = None
+    limitations: list | None = None
+    attribution: str | None = None
 
     def index(self, d: date) -> int:
         return (d - self.first).days
 
-    def to_artifact(self, now: datetime) -> dict:
+    def to_artifact(self, now: datetime, since: date | None = None) -> dict:
+        """`since`: publica solo las filas desde esa fecha (período y cobertura siguen describiendo la serie completa)."""
         rows = []
         for i in range(len(self.value)):
             if not math.isfinite(self.value[i]):
                 continue
-            d = (self.first + timedelta(days=i)).isoformat()
+            day = self.first + timedelta(days=i)
+            if since is not None and day < since:
+                continue
+            d = day.isoformat()
             q = str(self.qual[i])
             s = None if q == "d" else round(float(self.sigma[i]), 3)
             rows.append([d, round(float(self.value[i]), 3), q, s])
+        meta, limitations = self.meta, list(self.limitations or LIMITATIONS)
+        if since is not None:
+            meta = {**meta, "method": {**meta["method"], "published_from": since.isoformat()}}
+            limitations.append(published_from_note(since))
         return {
-            "station_id": STATION_ID, "kind": "reconstruido", "unit": "m", "generated_at": iso(now),
-            "qualities": QUALITIES, **self.meta, "observations": rows,
-            "limitations": LIMITATIONS, "attribution": ATTRIBUTION,
+            "station_id": self.station_id, "kind": "reconstruido", "unit": "m", "generated_at": iso(now),
+            "qualities": self.qualities or QUALITIES, **meta, "observations": rows,
+            "limitations": limitations, "attribution": self.attribution or ATTRIBUTION,
         }  # fmt: skip
 
 

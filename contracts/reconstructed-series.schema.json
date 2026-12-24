@@ -228,6 +228,33 @@
        }
       }
      }
+    },
+    "kind": {
+     "enum": [
+      "regression"
+     ]
+    },
+    "intercept_m": {
+     "type": "number"
+    },
+    "epoch_extra_sigma_m": {
+     "type": "number"
+    },
+    "selection": {
+     "type": "string"
+    },
+    "candidates": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "extension": {
+     "type": "object"
+    },
+    "published_from": {
+     "type": "string",
+     "format": "date"
     }
    }
   },

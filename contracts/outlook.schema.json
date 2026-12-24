@@ -487,6 +487,45 @@
   },
   "long_range_from_days": {
    "type": "integer"
+  },
+  "station_name": {
+   "type": "string"
+  },
+  "reconstruction": {
+   "type": "object",
+   "additionalProperties": true,
+   "required": [
+    "proxy_station",
+    "lag_days",
+    "pearson_r",
+    "sigma_new_m",
+    "sigma_old_m",
+    "history_from"
+   ],
+   "properties": {
+    "proxy_station": {
+     "type": "string"
+    },
+    "proxy_label": {
+     "type": "string"
+    },
+    "lag_days": {
+     "type": "integer"
+    },
+    "pearson_r": {
+     "type": "number"
+    },
+    "sigma_new_m": {
+     "type": "number"
+    },
+    "sigma_old_m": {
+     "type": "number"
+    },
+    "history_from": {
+     "type": "string",
+     "format": "date"
+    }
+   }
   }
  }
 }
