@@ -85,8 +85,9 @@ def main(argv: list[str] | None = None) -> int:
     fc.add_argument("--once-a-day", action="store_true", help="outlook: omitir las estaciones ya calculadas hoy (UTC)")
     sc = sub.add_parser("scenarios", help="escenarios hipotéticos de screening topográfico (manual)")
     sc.add_argument("action", choices=["build"])
-    fl = sub.add_parser("flood", help="simulación de inundación: build (piloto, S24) y zones (corredor y defensas, S28)")
-    fl.add_argument("action", choices=["build", "zones"])
+    fl = sub.add_parser("flood", help="simulación de inundación: build (piloto, S24), zones (zonas de 30 m y defensas, S28) y corridor (90 m, S31)")
+    fl.add_argument("action", choices=["build", "zones", "corridor"])
+    fl.add_argument("--only", nargs="*", help="corridor: recalcular solo estos tramos")
     fl.add_argument("--offline", action="store_true", help="zones: reusar la última respuesta de Overpass (data/raw)")
     fl.add_argument("--refresh-optical", action="store_true", help="volver a calcular las máscaras Sentinel-2")
     fl.add_argument("--refresh-roads", action="store_true", help="volver a pedir las calles a Overpass")
@@ -130,6 +131,12 @@ def main(argv: list[str] | None = None) -> int:
 
         pm = pluvial_build(Paths())
         print(f"pluvial build: {pm['file']['path']} {pm['file']['bytes']} bytes, {pm['stats']}")
+        return 0
+    if args.cmd == "flood" and args.action == "corridor":
+        from .flood.corridor import build as corridor_build
+
+        c = corridor_build(Paths(), offline=args.offline, only=args.only)
+        print(f"flood corridor: {[t['id'] for t in c['tramos']]}")
         return 0
     if args.cmd == "flood" and args.action == "zones":
         import httpx
