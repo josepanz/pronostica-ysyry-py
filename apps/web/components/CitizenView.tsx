@@ -71,7 +71,12 @@ import { ShareSimulation } from './ShareSimulation';
 import { PlaceZoneNote } from './PlaceZoneNote';
 import { PoiLayerPanel } from './PoiLayerPanel';
 import { ZoneWaterLayers } from './ZoneWaterLayers';
-import { areaAtPoint, buildAreas, coveredText, zoneWarning, zonesShown, type MapArea } from '@/lib/zones/areas';
+import { areaAtPoint, buildAreas, coveredText, resolveArea, shareWarning, zoneWarning, zonesShown, type MapArea } from '@/lib/zones/areas';
+import { paranaAsRiver, paranaStationAt } from '@/lib/zones/parana';
+import { useParana } from '@/lib/zones/useParana';
+import { useMapView } from '@/lib/zones/useMapView';
+import { ROADS_ONLY_PILOT, roadsInView } from '@/lib/zones/waterZones';
+import { areaBand, areaWaterParams, paranaContext, type ParanaContext } from '@/lib/zones/water';
 import { boundsOf } from '@/lib/zones/waterZones';
 import { buildShareMessage } from '@/lib/share/text';
 import { waitForFrame } from '@/lib/share/wait';
@@ -114,8 +119,9 @@ export function CitizenView() {
 function Loaded({ data }: { data: ScenarioData }) {
   const { manifest, dem, obs, trend, history } = data;
   const { gauge, presets } = manifest;
-  /** Áreas con mapa de agua: piloto + zonas del corredor (S28). */
-  const areas = useMemo(() => buildAreas(manifest, data.zones, data.profile !== null), [manifest, data.zones, data.profile]);
+  /** Áreas con mapa de agua: piloto + zonas de 30 m (S28) + tramos de 90 m del corredor (S31). */
+  const areas = useMemo(() => buildAreas(manifest, data.zones, data.profile !== null, data.corridor), [manifest, data.zones, data.profile, data.corridor]);
+  const covered = useMemo(() => coveredText(areas), [areas]);
   const today = useMemo(() => todayInAsuncion(new Date()), []);
   const outlook = useMemo(() => usableOutlook(data.outlook, today), [data.outlook, today]);
   const lastMax = outlook ? outlookEnd(outlook) : addDays(today, HORIZON);
@@ -129,7 +135,7 @@ function Loaded({ data }: { data: ScenarioData }) {
   const [candidate, setCandidate] = useState<LatLon | null>(() => (initial.lat !== null && initial.lon !== null ? { lat: initial.lat, lon: initial.lon } : null));
   const [candidateName, setCandidateName] = useState(initial.name);
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [terrain, setTerrain] = useState<Record<string, PlaceTerrain>>({});
+  const [terrain, setTerrain] = useState<Record<string, PlaceTerrain & { areaId?: string }>>({});
   const requested = useRef(new Set<string>());
   const [focus, setFocus] = useState<{ lat: number; lon: number; n: number } | null>(null);
   const [field, setField] = useState<RasterField | null>(null);
@@ -198,12 +204,13 @@ function Loaded({ data }: { data: ScenarioData }) {
       const k = keyOf(e);
       if (requested.current.has(k)) continue;
       requested.current.add(k);
-      const set = (t: PlaceTerrain) => setTerrain((prev) => ({ ...prev, [k]: t }));
-      const area = areaAtPoint(areas, e.lat, e.lon);
-      const m = area?.manifest ?? manifest;
-      Promise.all([connectLevelAt(m, e.lat, e.lon), elevationAt(m, e.lat, e.lon).catch(() => null)])
-        .then(([v, elev]) => {
-          set(!area ? { status: 'outside' } : v === null ? { status: 'nodata' } : { status: 'ok', connectLevel: v, elevation: elev });
+      const set = (t: PlaceTerrain & { areaId?: string }) => setTerrain((prev) => ({ ...prev, [k]: t }));
+      resolveArea(areas, e.lat, e.lon, (a) => connectLevelAt(a.manifest, e.lat, e.lon))
+        .then(async (r) => {
+          if (!r) return set({ status: 'outside' });
+          if (r.connect === null) return set({ status: 'nodata', areaId: r.area.id });
+          const elev = await elevationAt(r.area.manifest, e.lat, e.lon).catch(() => null);
+          set({ status: 'ok', connectLevel: r.connect, elevation: elev, areaId: r.area.id });
         })
         .catch((err: unknown) => set({ status: 'error', message: err instanceof Error ? err.message : 'No se pudo leer el relieve.' }));
     }
@@ -256,15 +263,56 @@ function Loaded({ data }: { data: ScenarioData }) {
   const past = date < today;
   const last = obs[obs.length - 1] ?? null;
 
+  /** Área que de verdad tiene mapa en el lugar (mientras se lee el relieve, la primera que lo contiene). */
+  const areaFor = useCallback(
+    (e: { lat: number; lon: number }): MapArea | null => {
+      const t = terrain[keyOf(e)];
+      return t ? (areas.find((a) => a.id === t.areaId) ?? null) : areaAtPoint(areas, e.lat, e.lon);
+    },
+    [terrain, areas],
+  );
+
+  /* ---- Paraná (S31): sus lecturas se descargan solo si hay un lugar o un mapa que las use ---- */
+  const view = useMapView(mapObj);
+  const needsParana = useMemo(() => zonesShown(areas, view, entries).some((a) => a.river === 'parana' || a.id === 'py-pilar'), [areas, view, entries]);
+  const paranaSeries = useParana(data.corridor, needsParana);
+  const paranaFor = useCallback((d: string): ParanaContext | null => paranaContext(data.corridor, paranaSeries, d, today, scenario), [data.corridor, paranaSeries, today, scenario]);
+
+  /** El río que corresponde al lugar: el de Asunción o, en el Paraná, el propio. */
+  const riverAt = useCallback(
+    (e: { lat: number; lon: number } | null, r: RiverForDate, d: string): RiverForDate => {
+      const area = e ? areaFor(e) : null;
+      if (!e || area?.river !== 'parana') return r;
+      const ctx = paranaFor(d);
+      return ctx ? paranaAsRiver(ctx.corridor, ctx.river, e.lon, area.reservoir) : { ok: false, kind: 'insufficient', reason: 'Cargando las lecturas del río Paraná…' };
+    },
+    [areaFor, paranaFor],
+  );
+
   const answerFor = useCallback(
-    (e: Entry, r: RiverForDate): PlaceAnswer => {
+    (e: Entry, r: RiverForDate, d: string): PlaceAnswer => {
       const t = terrain[keyOf(e)];
       if (!t) return { tone: 'unknown', why: 'nodata', detail: 'Calculando…' };
-      return answerForPlace(areaAtPoint(areas, e.lat, e.lon)?.manifest.gauge ?? gauge, r, t, e.lat);
+      const area = areaFor(e);
+      const rv = riverAt(e, r, d);
+      const band = area && rv.ok ? areaBand(area, rv.level, e.lat, e.lon, paranaFor(d)) : null;
+      return answerForPlace(area?.manifest.gauge ?? gauge, rv, t, e.lat, { band, covered });
     },
-    [terrain, gauge, areas],
+    [terrain, gauge, areaFor, riverAt, paranaFor, covered],
   );
-  const answers = useMemo(() => entries.map((e) => ({ e, a: answerFor(e, river), loading: terrain[keyOf(e)] === undefined })), [entries, answerFor, river, terrain]);
+  const answers = useMemo(() => entries.map((e) => ({ e, a: answerFor(e, river, date), rv: riverAt(e, river, date), loading: terrain[keyOf(e)] === undefined })), [entries, answerFor, riverAt, river, date, terrain]);
+  const activeRiver = riverAt(active, river, date);
+  const onParana = active !== null && areaFor(active)?.river === 'parana';
+  /** «río en Asunción 8,2 m» o la escala del Paraná del lugar elegido. */
+  const headerLevel = useCallback(
+    (r: RiverForDate): string | null => {
+      if (!r.ok) return null;
+      const area = active ? areaFor(active) : null;
+      if (r.source !== 'parana' || !active || !area || !data.corridor) return levelSummary(r.level);
+      return `río Paraná en ${paranaStationAt(data.corridor, active.lon, area.reservoir).name} ${meters(r.level.central)} m`;
+    },
+    [active, areaFor, data.corridor],
+  );
 
   /* ---- mapa: agua del nivel más probable de la fecha (misma banda que el texto y el color) ---- */
   const mapParams = useMemo(
@@ -280,11 +328,11 @@ function Loaded({ data }: { data: ScenarioData }) {
   const mapRainTrigger = useRainTrigger(rainAnchor.lat, rainAnchor.lon, date, today);
   const rainRoads = useMemo(() => (roads && pond && mapRainTrigger && showRoads ? pluvialFeatures(roads.ways, pond) : null), [roads, pond, mapRainTrigger, showRoads]);
   const zoneParams = useCallback(
-    (a: MapArea) =>
-      river.ok
-        ? mapWaterParams(a.manifest.gauge, river.level, { showWorst: showWorstMap, showToday: showTodayLine, todayLevel: last?.value ?? null, ...(last ? { todayDate: last.date } : {}), bbox: a.manifest.bbox, depth: showDepth })
-        : null,
-    [river, showWorstMap, showTodayLine, last, showDepth],
+    (a: MapArea) => {
+      const todayLevel = last ? { central: last.value, low: last.value, high: last.value, date: last.date } : null;
+      return areaWaterParams(a, river.ok ? river.level : null, todayLevel, paranaFor(date), paranaFor(today), { showWorst: showWorstMap, showToday: showTodayLine, depth: showDepth });
+    },
+    [river, date, today, paranaFor, showWorstMap, showTodayLine, last, showDepth],
   );
   useEffect(() => {
     const h = handle.current;
@@ -333,13 +381,15 @@ function Loaded({ data }: { data: ScenarioData }) {
 
   /* ---- compartir ---- */
   const activeAnswer = active ? answers.find((x) => x.e.id === active.id) : undefined;
+  const roadsView = roadsInView(manifest.bbox, view);
+  const roadsNote = roadsView.mixed ? ` ${ROADS_ONLY_PILOT}` : '';
   const shareUrl = () => `${window.location.origin}${window.location.pathname}?${serializeCitizenQuery({ lat: active?.lat, lon: active?.lon, range, shown: date, scenario })}`;
   const shareText = () => {
     const tone: Tone = activeAnswer?.a.tone ?? 'unknown';
     const a = activeAnswer?.a;
-    const head = a && a.tone !== 'unknown' ? `${centralVerdict(a, river.ok && river.source === 'perspectiva', past)}. ${worstVerdict(a, past)}` : toneTitleFor(tone, false, past);
-    const uncertain = zoneWarning(zonesShown(areas, null, active ? [active] : []));
-    return buildShareMessage({ emoji: EMOJI[tone], who: active ? `${active.saved ? active.name : 'Mi lugar'}: ` : '', head: uncertain ? `${head}. ${uncertain.replace(/\.$/, '')}` : head, when: past ? `el ${fullDate(date)}` : `para el ${dayMonth(date)}`, scenario: past ? null : [scenarioShortLabel(scenario), river.ok && river.lowConfidence ? river.lowConfidence.replace(/\.$/, '').toLowerCase() : null].filter(Boolean).join(', ') || null, url: shareUrl() });
+    const head = a && a.tone !== 'unknown' ? `${centralVerdict(a, activeAnswer.rv.ok && activeAnswer.rv.source === 'perspectiva', past)}. ${worstVerdict(a, past)}` : toneTitleFor(tone, false, past);
+    const uncertain = shareWarning(zonesShown(areas, null, active ? [active] : []));
+    return buildShareMessage({ emoji: EMOJI[tone], who: active ? `${active.saved ? active.name : 'Mi lugar'}: ` : '', head: uncertain ? `${head}. ${uncertain.replace(/\.$/, '')}` : head, when: past ? `el ${fullDate(date)}` : `para el ${dayMonth(date)}`, scenario: past ? null : [scenarioShortLabel(scenario), river.ok && !onParana && river.lowConfidence ? river.lowConfidence.replace(/\.$/, '').toLowerCase() : null].filter(Boolean).join(', ') || null, url: shareUrl() });
   };
   /* ---- exportar imagen / video / GIF (S26): cada cuadro se arma con datos puros; la fecha la mueve el mismo estado que ▶ ---- */
   const dateRef = useRef(date);
@@ -354,25 +404,27 @@ function Loaded({ data }: { data: ScenarioData }) {
     [],
   );
   const frameInfo = (d: string): FrameInfo => {
-    const r = riverBy.get(d) ?? riverForScenario({ date: d, today, observations: obs, presets, trend, outlook, stationOutlooks: data.stationOutlooks, history }, scenario);
+    const base = riverBy.get(d) ?? riverForScenario({ date: d, today, observations: obs, presets, trend, outlook, stationOutlooks: data.stationOutlooks, history }, scenario);
+    const r = riverAt(active, base, d);
     return {
       range,
       date: d,
       warning: zoneWarning(zonesShown(areas, boundsOf(mapObj), entries)),
-      levelText: r.ok ? levelSummary(r.level) : null,
+      levelText: headerLevel(r),
       tag: riverSourceTag(r),
       lowConfidence: r.ok ? (r.lowConfidence ?? null) : null,
       scenarioLabel: d < today ? null : scenarioShortLabel(scenario),
       places: entries.map((e) => {
         const loading = terrain[keyOf(e)] === undefined;
-        const a = answerFor(e, r);
+        const a = answerFor(e, base, d);
+        const rv = riverAt(e, base, d);
         const tone: Tone = loading ? 'unknown' : a.tone;
-        return { lat: e.lat, lon: e.lon, name: e.name, tone, symbol: SYMBOL[tone], verdict: loading ? 'calculando…' : centralVerdict(a, r.ok && r.source === 'perspectiva', d < today) };
+        return { lat: e.lat, lon: e.lon, name: e.name, tone, symbol: SYMBOL[tone], verdict: loading ? 'calculando…' : centralVerdict(a, rv.ok && rv.source === 'perspectiva', d < today) };
       }),
     };
   };
 
-  const refText = river.ok ? nearestReference(river.level.central, presets).sentence : '';
+  const refText = river.ok && !onParana ? nearestReference(river.level.central, presets).sentence : '';
   const rain = active ? `/mapa/?lat=${active.lat.toFixed(5)}&lon=${active.lon.toFixed(5)}` : '/mapa/';
 
   return (
@@ -433,7 +485,7 @@ function Loaded({ data }: { data: ScenarioData }) {
           {days.map((d) => {
             const r = riverBy.get(d);
             const e = active;
-            const t = e && r ? (terrain[keyOf(e)] ? answerFor(e, r).tone : 'unknown') : 'unknown';
+            const t = e && r ? (terrain[keyOf(e)] ? answerFor(e, r, d).tone : 'unknown') : 'unknown';
             return (
               <button key={d} type="button" className={`day tone-${t}`} aria-pressed={d === date} aria-label={`${longDate(d)}: ${active ? TONE_TITLE[t] : 'elegí un lugar'}`} onClick={() => chooseDate(d)}>
                 <span className="day-sym" aria-hidden="true">{active ? SYMBOL[t] : '·'}</span>
@@ -461,48 +513,49 @@ function Loaded({ data }: { data: ScenarioData }) {
         )}
         <div aria-live={playing ? 'off' : 'polite'} aria-atomic="false" className="answers" data-testid="respuesta">
           <div className="river-box">
-            {river.ok ? (
+            {activeRiver.ok ? (
               <>
-                <p className="river-main">{river.sentence ?? riverSentence(date, river.level, last, today)}</p>
-                {past && river.source === 'reconstruido' && <p className="msg msg-info" role="note" data-testid="aviso-reconstruido"><strong>Reconstruido, no medido.</strong> {river.assumption}</p>}
-                {river.lowConfidence && <p className="msg msg-warn" role="note" data-testid="menos-confiable"><strong>{river.lowConfidence}</strong></p>}
-                {river.source === 'perspectiva' && <p className="msg msg-warn" role="note"><strong>Perspectiva, muy incierta.</strong> {OUTLOOK_NOTICE}</p>}
-                <p className="muted">{past ? 'Fuente' : 'Dato'}: {river.sourceText}.</p>
-                {river.cautions.map((c) => <p key={c} className="msg msg-warn">{c}</p>)}
-                {(refText || (river.assumption && !(past && river.source === 'reconstruido')) || (river.daysAhead > 7 && river.source !== 'perspectiva')) && (
+                <p className="river-main">{activeRiver.sentence ?? riverSentence(date, activeRiver.level, last, today)}</p>
+                {past && activeRiver.source === 'reconstruido' && <p className="msg msg-info" role="note" data-testid="aviso-reconstruido"><strong>Reconstruido, no medido.</strong> {activeRiver.assumption}</p>}
+                {activeRiver.lowConfidence && <p className="msg msg-warn" role="note" data-testid="menos-confiable"><strong>{activeRiver.lowConfidence}</strong></p>}
+                {activeRiver.source === 'perspectiva' && <p className="msg msg-warn" role="note"><strong>Perspectiva, muy incierta.</strong> {OUTLOOK_NOTICE}</p>}
+                <p className="muted">{past ? 'Fuente' : 'Dato'}: {activeRiver.sourceText}.</p>
+                {activeRiver.cautions.map((c) => <p key={c} className="msg msg-warn">{c}</p>)}
+                {(refText || (activeRiver.assumption && !(past && activeRiver.source === 'reconstruido')) || (activeRiver.daysAhead > 7 && activeRiver.source !== 'perspectiva')) && (
                   <Disclosure title="Cómo se calcula este nivel" memoryKey="ciudadano-nivel" testId="como-se-calcula-nivel">
                     {refText && <p>{refText}</p>}
-                    {river.assumption && !(past && river.source === 'reconstruido') && <p>{river.assumption}</p>}
-                    {river.daysAhead > 7 && river.source !== 'perspectiva' && <p>Cuanto más lejos la fecha, menos confiable es la estimación.</p>}
+                    {activeRiver.assumption && !(past && activeRiver.source === 'reconstruido') && <p>{activeRiver.assumption}</p>}
+                    {activeRiver.daysAhead > 7 && activeRiver.source !== 'perspectiva' && <p>Cuanto más lejos la fecha, menos confiable es la estimación.</p>}
                   </Disclosure>
                 )}
               </>
             ) : (
               <>
-                <p className="river-main">{river.kind === 'nodata' ? 'No tenemos el nivel del río de ese día.' : river.kind === 'horizon' ? 'Para esa fecha no hay estimación posible.' : 'No pudimos estimar el nivel del río para esa fecha.'}</p>
-                <p>{river.reason}</p>
-                {river.kind === 'horizon' && scenario !== 'ritmo' && <p>{SEASON_TEXT}</p>}
+                <p className="river-main">{activeRiver.kind === 'nodata' ? 'No tenemos el nivel del río de ese día.' : activeRiver.kind === 'horizon' ? 'Para esa fecha no hay estimación posible.' : 'No pudimos estimar el nivel del río para esa fecha.'}</p>
+                <p>{activeRiver.reason}</p>
+                {activeRiver.kind === 'horizon' && scenario !== 'ritmo' && <p>{SEASON_TEXT}</p>}
               </>
             )}
           </div>
 
           {entries.length === 0 && <div className="empty">Elegí un lugar en el paso 1 y te decimos si el agua del río le llegaría.</div>}
 
-          {answers.map(({ e, a, loading }) => {
+          {answers.map(({ e, a, rv, loading }) => {
             const tone: Tone = loading ? 'unknown' : a.tone;
             return (
               <article key={e.id} className={`answer tone-${tone}${e.id === active?.id ? ' is-active' : ''}`} aria-labelledby={`ans-${e.id}`}>
                 <ToneIcon tone={tone} />
                 <div className="answer-body">
                   <p className="answer-place" id={`ans-${e.id}`}>{e.name}{e.saved ? '' : ' (sin guardar)'}</p>
-                  <p className="answer-title">{loading ? 'Calculando…' : centralVerdict(a, river.ok && river.source === 'perspectiva', past)}</p>
+                  <p className="answer-title">{loading ? 'Calculando…' : centralVerdict(a, rv.ok && rv.source === 'perspectiva', past)}</p>
                   {!loading && a.tone === 'unknown' && <p>{a.detail}</p>}
                   {!loading && a.tone !== 'unknown' && (
                     <>
                       <p className="answer-worst">{worstVerdict(a, past)}</p>
                       <p>{gapSentence(a.marginCentral, past)}</p>
-                      {roads && floodLut && river.ok && !areaAtPoint(areas, e.lat, e.lon)?.zone && <NearbyRoads roads={roads} params={floodLut} lat={e.lat} lon={e.lon} date={date} today={today} pond={pond} />}
-                      <PlaceZoneNote area={areaAtPoint(areas, e.lat, e.lon)} profile={data.profile} lat={e.lat} lon={e.lon} />
+                      {areaFor(e)?.river === 'parana' && rv.ok && <p className="muted" data-testid="rio-parana">{rv.sentence}</p>}
+                      {roads && floodLut && river.ok && areaFor(e)?.kind === 'pilot' && <NearbyRoads roads={roads} params={floodLut} lat={e.lat} lon={e.lon} date={date} today={today} pond={pond} />}
+                      <PlaceZoneNote area={areaFor(e)} profile={data.profile} lat={e.lat} lon={e.lon} />
                       <Disclosure title="Ver más sobre esta respuesta" className="answer-more" memoryKey="ciudadano-respuesta">
                       <p className="muted">
                         {past ? (
@@ -527,7 +580,7 @@ function Loaded({ data }: { data: ScenarioData }) {
             );
           })}
         </div>
-        {active && terrain[keyOf(active)]?.status === 'outside' && <OutsideRiver name={active.name} lat={active.lat} lon={active.lon} scenario={scenario} />}
+        {active && terrain[keyOf(active)]?.status === 'outside' && <OutsideRiver name={active.name} lat={active.lat} lon={active.lon} scenario={scenario} covered={covered} />}
         {active && terrain[keyOf(active)]?.status !== 'outside' && <SarEvidence name={active.name} lat={active.lat} lon={active.lon} date={date} today={today} />}
         {active && <PlaceRain name={active.name} lat={active.lat} lon={active.lon} today={today} range={range} date={date} ponding={ponding} />}
         <p className="msg msg-info" role="note">
@@ -540,7 +593,7 @@ function Loaded({ data }: { data: ScenarioData }) {
       <section className="step" aria-labelledby="mapa-h" id="mapa-ciudadano">
         <h2 id="mapa-h"><span className="step-n" aria-hidden="true">4</span> {past ? `El mapa del ${fullDate(date)}` : `El mapa para el ${dayMonth(date)}`}</h2>
         {problem && <div className="msg msg-error" role="alert">{problem}</div>}
-        <SimulationHeader range={range} date={date} levelText={river.ok ? levelSummary(river.level) : null} tag={riverSourceTag(river)} lowConfidence={river.ok ? river.lowConfidence : null} />
+        <SimulationHeader range={range} date={date} levelText={headerLevel(activeRiver)} tag={riverSourceTag(activeRiver)} lowConfidence={activeRiver.ok ? activeRiver.lowConfidence : null} />
         <div className="map-wrap citizen-map" data-tour="mapa">
           <ScenarioMap
             field={field}
@@ -578,12 +631,12 @@ function Loaded({ data }: { data: ScenarioData }) {
           {showTodayLine && <span><i className="sw sw-today" /> Línea oscura: hasta dónde llega el agua hoy</span>}
           {showWorstMap && <span><i className="sw sw-poss" /> Rayado ámbar: {past ? 'podría haber llegado (contando la incertidumbre)' : 'podría llegar (peor caso razonable)'}</span>}
           {showDepth && <span data-testid="leyenda-profundidad"><i className="sw sw-depth-1" /> {DEPTH_LABEL.shallow} · <i className="sw sw-depth-2" /> {DEPTH_LABEL.medium} · <i className="sw sw-depth-3" /> {DEPTH_LABEL.deep}</span>}
-          {showRoads && roads && rainRoads && rainRoads.features.length > 0 && <span data-testid="leyenda-lluvia"><i className="sw" style={{ background: ROADS_RAIN_COLOR }} /> Violeta punteado: calles en terreno bajo con posible anegamiento por LLUVIA (no es el río)</span>}
-          {showRoads && roads && <span data-testid="leyenda-calles"><i className="sw" style={{ background: ROADS_PROBABLE_COLOR }} /> Línea roja: calles y rutas probablemente anegadas{showOrange && <> · <i className="sw" style={{ background: ROADS_POSSIBLE_COLOR }} /> naranja discontinua: solo en el peor caso</>}</span>}
-          <span><i className="sw sw-none" /> Sin color: el agua no llegaría según el relieve (solo en {coveredText(areas)}; fuera no hay mapa)</span>
+          {showRoads && roads && roadsView.hasRoads && rainRoads && rainRoads.features.length > 0 && <span data-testid="leyenda-lluvia"><i className="sw" style={{ background: ROADS_RAIN_COLOR }} /> Violeta punteado: calles en terreno bajo con posible anegamiento por LLUVIA (no es el río){roadsNote}</span>}
+          {showRoads && roads && roadsView.hasRoads && <span data-testid="leyenda-calles"><i className="sw" style={{ background: ROADS_PROBABLE_COLOR }} /> Línea roja: calles y rutas probablemente anegadas{showOrange && <> · <i className="sw" style={{ background: ROADS_POSSIBLE_COLOR }} /> naranja discontinua: solo en el peor caso</>}{roadsNote}</span>}
+          <span><i className="sw sw-none" /> Sin color: el agua no llegaría según el relieve (solo en {covered}; fuera no hay mapa)</span>
         </div>
         <p className="help">Tocá un punto del mapa para ver ese lugar. {river.ok ? '' : 'Para esta fecha no se dibuja agua porque no hay dato ni estimación.'}</p>
-        <CreditsLine>Mapa base y calles © OpenStreetMap contributors (OpenFreeMap) · relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0) · mapa de agua: {coveredText(areas)}</CreditsLine>
+        <CreditsLine>Mapa base y calles © OpenStreetMap contributors (OpenFreeMap) · relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0) · mapa de agua: {covered}</CreditsLine>
       </section>
 
       {/* Qué hacer */}
@@ -615,7 +668,7 @@ function Loaded({ data }: { data: ScenarioData }) {
 
       {/* Detalles técnicos */}
       <Disclosure title="Cómo se calcula y detalles técnicos" memoryKey="ciudadano-tecnico" testId="detalles-tecnicos">
-        <TechDetails river={river} active={active} activeAnswer={activeAnswer?.a ?? null} terrain={active ? terrain[keyOf(active)] : undefined} gauge={gauge} date={date} />
+        <TechDetails river={activeRiver} parana={onParana} active={active} activeAnswer={activeAnswer?.a ?? null} terrain={active ? terrain[keyOf(active)] : undefined} gauge={(active ? areaFor(active)?.manifest.gauge : undefined) ?? gauge} date={date} />
       </Disclosure>
     </div>
   );
@@ -623,6 +676,7 @@ function Loaded({ data }: { data: ScenarioData }) {
 
 function TechDetails({
   river,
+  parana,
   active,
   activeAnswer,
   terrain,
@@ -630,6 +684,7 @@ function TechDetails({
   date,
 }: {
   river: RiverForDate;
+  parana: boolean;
   active: Entry | null;
   activeAnswer: PlaceAnswer | null;
   terrain: PlaceTerrain | undefined;
@@ -640,9 +695,9 @@ function TechDetails({
     <div>
       <dl className="facts">
         <dt>Fecha</dt><dd>{date}</dd>
-        <dt>Nivel del río en la escala de Asunción</dt>
+        <dt>{parana ? 'Nivel del río Paraná (escala usada)' : 'Nivel del río en la escala de Asunción'}</dt>
         <dd>{river.ok ? `${meters(river.level.central)} m (rango ${meters(river.level.low)}–${meters(river.level.high)} m). ${river.sourceText}.` : river.reason}</dd>
-        <dt>Cero de la escala</dt><dd>{gauge.zero_msnm} m s.n.m. (la escala marca 0 a esa altura sobre el nivel del mar)</dd>
+        {!parana && <><dt>Cero de la escala</dt><dd>{gauge.zero_msnm} m s.n.m. (la escala marca 0 a esa altura sobre el nivel del mar)</dd></>}
         {active && <><dt>Lugar</dt><dd>{active.lat.toFixed(5)}, {active.lon.toFixed(5)}</dd></>}
         {terrain?.status === 'ok' && <><dt>Altura del terreno para que el agua llegue (conexión al río)</dt><dd>{meters(terrain.connectLevel, 1)} m s.n.m.</dd></>}
         {activeAnswer && activeAnswer.tone !== 'unknown' && (

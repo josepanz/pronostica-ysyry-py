@@ -31,6 +31,8 @@ import type {
   ScenarioManifest,
   WaterProfile,
   FloodZones,
+  FloodCorridor,
+  UpstreamSeriesData,
   PoiData,
   PilotRoads,
   Series,
@@ -1200,6 +1202,8 @@ export const floodZonesSchema: z.ZodType<FloodZones> = z
           dem_source: z.object({ path: z.string(), sha256: z.string() }).strict(),
           calibration_bias_m: z.number(),
           note: z.string(),
+          very_uncertain: z.boolean().optional(),
+          false_alarm: z.array(z.number()).optional(),
           protection: publishedFile.nullable(),
           defenses: z.array(defense),
         })
@@ -1207,6 +1211,54 @@ export const floodZonesSchema: z.ZodType<FloodZones> = z
     ),
   })
   .strict() as unknown as z.ZodType<FloodZones>;
+
+const num = z.number();
+export const floodCorridorSchema: z.ZodType<FloodCorridor> = z
+  .object({
+    dataset: z.literal('flood-corridor'),
+    version: z.string(),
+    generated_at: dateTime,
+    notice: z.string(),
+    license: z.string(),
+    attribution: z.string(),
+    resolution_m: num,
+    split_lon: num,
+    confluence: z.object({ lat: num, lon: num }).strict(),
+    tramos: z.array(
+      z
+        .object({
+          id: z.string().regex(/^[a-z0-9-]+$/),
+          name: z.string(),
+          river: z.enum(['paraguay', 'parana']),
+          axis: z.enum(['lat', 'lon']),
+          reservoir: z.boolean(),
+          bbox: bbox4,
+          width: z.number().int().min(1),
+          height: z.number().int().min(1),
+          nodata: num,
+          file: publishedFile,
+          dem_source: publishedFile,
+          calibration_bias_m: num,
+          calibration_fitted: z.boolean(),
+          passes: z.array(z.object({ date: z.string(), obs_cells: num, offset_m: num.optional(), false_alarm_uncalibrated: num.optional(), false_alarm: num.optional(), hit_rate: num.optional() }).strict()),
+        })
+        .strict(),
+    ),
+    parana: z
+      .object({
+        stations: z.array(z.object({ id: z.string(), name: z.string(), lon: num, lat: num, zero_msnm: num, zero_sigma_m: num, source: z.string(), source_url: z.string() }).strict()),
+        reservoir: z
+          .object({ station_id: z.string(), name: z.string(), official_level_m: num, official_source_url: z.string(), water_dem_m: num, median_level_m: num, zero_msnm: num, zero_sigma_m: num })
+          .strict(),
+        rise_quantiles: z.record(z.string(), z.record(z.string(), z.tuple([num, num]))),
+      })
+      .strict(),
+    sin_mapa: z.array(z.object({ name: z.string(), reason: z.string() }).strict()),
+  })
+  .strict() as unknown as z.ZodType<FloodCorridor>;
+
+export const upstreamSeriesSchema: z.ZodType<UpstreamSeriesData> = z
+  .looseObject({ id: z.string(), observations: z.array(z.tuple([z.string(), num]).rest(z.unknown())) }) as unknown as z.ZodType<UpstreamSeriesData>;
 
 export const poiSchema: z.ZodType<PoiData> = z
   .object({

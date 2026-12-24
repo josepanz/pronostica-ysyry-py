@@ -44,7 +44,7 @@ export function mapWaterParams(gauge: ScenarioGauge, level: LevelEstimate, opt: 
     lut[k * 4 + 1] = b.high;
     lut[k * 4 + 2] = today ? waterBand(gauge, today, lat).central : -1e4;
   }
-  return { lut, lutSouth: south, lutNorth: north, showWorst: opt.showWorst, showToday, depth: opt.depth ?? false };
+  return { lut, lutSouth: south, lutNorth: north, axis: 'lat', showWorst: opt.showWorst, showToday, depth: opt.depth ?? false };
 }
 
 /** Nivel de agua constante (escenario hipotético «cota»): el mismo valor en todas las latitudes. */
@@ -55,7 +55,7 @@ export function flatWaterParams(h: number, depth: boolean, bbox: readonly [numbe
     lut[k * 4 + 1] = h;
     lut[k * 4 + 2] = -1e4;
   }
-  return { lut, lutSouth: bbox[1], lutNorth: bbox[3], showWorst: false, showToday: false, depth };
+  return { lut, lutSouth: bbox[1], lutNorth: bbox[3], axis: 'lat', showWorst: false, showToday: false, depth };
 }
 
 export const noWaterParams = (): Partial<WaterParams> => ({ ...NO_WATER });
@@ -63,6 +63,7 @@ export const noWaterParams = (): Partial<WaterParams> => ({ ...NO_WATER });
 export type PaintClass = 'water' | 'worst' | 'dry';
 
 /** Cota central/peor caso/hoy interpoladas de la tabla a una latitud (espejo del shader). */
+/** `pos`: latitud (eje 'lat') o longitud (eje 'lon'). */
 export function lutAt(p: Pick<WaterParams, 'lut' | 'lutSouth' | 'lutNorth'>, lat: number): { central: number; worst: number; today: number } {
   const t = Math.min(1, Math.max(0, (lat - p.lutSouth) / (p.lutNorth - p.lutSouth))) * (LUT_N - 1);
   const i = Math.min(LUT_N - 2, Math.floor(t));

@@ -16,13 +16,17 @@ export function ZoneWaterLayers({
   ready,
   areas,
   paramsFor,
+  includePilot = false,
 }: {
   map: maplibregl.Map | null;
   ready: boolean;
   areas: readonly MapArea[];
   paramsFor: (area: MapArea) => Partial<WaterParams> | null;
+  /** true en mapas que no dibujan el piloto por su cuenta (/mapa). */
+  includePilot?: boolean;
 }) {
-  const zones = useMemo(() => areas.filter((a) => a.zone), [areas]);
+  const zones = useMemo(() => areas.filter((a) => includePilot || a.kind !== 'pilot'), [areas, includePilot]);
+  const pilot = areas[0]?.manifest.bbox;
   const layers = useRef(new Map<string, WaterLayer>());
   const [wanted, setWanted] = useState<string[]>([]);
   const [loaded, setLoaded] = useState<string[]>([]);
@@ -34,7 +38,7 @@ export function ZoneWaterLayers({
     if (!map || !ready) return;
     const update = () => {
       const b = map.getBounds();
-      const ids = zonesInView(zones, { west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth(), zoom: map.getZoom() });
+      const ids = zonesInView(zones, { west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth(), zoom: map.getZoom() }, pilot);
       setVisible(ids.join(' '));
       setWanted((prev) => (ids.every((i) => prev.includes(i)) ? prev : [...new Set([...prev, ...ids])]));
     };
@@ -43,7 +47,7 @@ export function ZoneWaterLayers({
     return () => {
       map.off('moveend', update);
     };
-  }, [map, ready, zones]);
+  }, [map, ready, zones, pilot]);
 
   useEffect(() => {
     if (!map || !ready) return;
@@ -75,7 +79,7 @@ export function ZoneWaterLayers({
     <div data-testid="zonas-mapa" data-zones={loaded.join(' ')}>
       {warning && (
         <p className="msg msg-warn" role="note" data-testid="aviso-zona-mapa">
-          {warning} Ahí no marcamos calles ni hondonadas.
+          {warning} Fuera de Gran Asunción y Limpio no marcamos calles ni hondonadas.
         </p>
       )}
       {failed.length > 0 && <p className="msg msg-warn" role="alert">No se pudo cargar el mapa de agua de {failed.join(', ')}: ahí no se dibuja agua.</p>}

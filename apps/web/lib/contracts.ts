@@ -957,6 +957,10 @@ export interface FloodZone {
   dem_source: { path: string; sha256: string };
   calibration_bias_m: number;
   note: string;
+  /** S31: ciudad activada pese a una falsa alarma alta (aviso «muy incierta»). */
+  very_uncertain?: boolean;
+  /** Falsa alarma frente a Sentinel-2 (13 y 18-12-2026). */
+  false_alarm?: number[];
   protection: PublishedFile | null;
   defenses: Defense[];
 }
@@ -972,6 +976,75 @@ export interface FloodZones {
   pilot: { station_id: string; station_name: string; station_zero_msnm: number; protection: PublishedFile | null; defenses: Defense[] };
   zones: FloodZone[];
 }
+/** S31: corredor de 90 m (contracts/flood-corridor.schema.json). */
+export interface CorridorPass {
+  date: string;
+  obs_cells: number;
+  offset_m?: number;
+  false_alarm_uncalibrated?: number;
+  false_alarm?: number;
+  hit_rate?: number;
+}
+export interface CorridorTramo {
+  id: string;
+  name: string;
+  river: 'paraguay' | 'parana';
+  axis: 'lat' | 'lon';
+  reservoir: boolean;
+  bbox: [number, number, number, number];
+  width: number;
+  height: number;
+  nodata: number;
+  file: PublishedFile;
+  dem_source: PublishedFile;
+  calibration_bias_m: number;
+  calibration_fitted: boolean;
+  passes: CorridorPass[];
+}
+export interface ParanaStation {
+  id: string;
+  name: string;
+  lon: number;
+  lat: number;
+  zero_msnm: number;
+  zero_sigma_m: number;
+  source: string;
+  source_url: string;
+}
+export interface FloodCorridor {
+  dataset: 'flood-corridor';
+  version: string;
+  generated_at: string;
+  notice: string;
+  license: string;
+  attribution: string;
+  resolution_m: number;
+  split_lon: number;
+  confluence: { lat: number; lon: number };
+  tramos: CorridorTramo[];
+  parana: {
+    stations: ParanaStation[];
+    reservoir: {
+      station_id: string;
+      name: string;
+      official_level_m: number;
+      official_source_url: string;
+      water_dem_m: number;
+      median_level_m: number;
+      zero_msnm: number;
+      zero_sigma_m: number;
+    };
+    rise_quantiles: Record<string, Record<string, [number, number]>>;
+  };
+  sin_mapa: { name: string; reason: string }[];
+}
+
+/** Serie diaria de una escala vecina (contracts/upstream-series.schema.json), solo lo que usa la web. */
+export interface UpstreamSeriesData {
+  id: string;
+  observations: [string, number, ...unknown[]][];
+}
+
 /** [nombre, índice de categoría, lon, lat, índice de localidad o -1, marca] */
 export type PoiPoint = [string, number, number, number, number, string];
 export interface PoiData {

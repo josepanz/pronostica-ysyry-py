@@ -10,7 +10,6 @@ import { OUTLOOK_NOTICE, outlookEnd, outlookLevelOn, outlookSentence, stationLev
 import { estimateLevel } from '../scenarios/estimate';
 import { connectMargin, waterBand, type LevelEstimate, type WaterBand } from '../scenarios/model';
 import { MAX_HORIZON_DAYS, addDays, diffDays, trendProjection, type Obs } from '../scenarios/trend';
-import { COVERED_AREAS } from '../zones/areas';
 
 /** Para el «verde» el terreno debe quedar al menos esto (m) por encima del peor caso razonable. */
 export const SAFETY_MARGIN_M = 1.0;
@@ -79,7 +78,7 @@ export interface RiverInput {
   history?: LevelHistory | null;
 }
 
-export type RiverSource = 'observado' | 'dmh' | 'dmh-sostenido' | 'amortiguada' | 'lineal' | 'perspectiva' | PastSource;
+export type RiverSource = 'observado' | 'parana' | 'dmh' | 'dmh-sostenido' | 'amortiguada' | 'lineal' | 'perspectiva' | PastSource;
 
 /** «río en Asunción 8,26 m» (o con rango «entre a y b m») para la cabecera de la simulación. */
 export function levelSummary(l: LevelEstimate): string {
@@ -101,6 +100,8 @@ export function riverSourceTag(r: RiverForDate): string {
       return 'prensa';
     case 'dmh':
       return r.scenario === 'pesimista' ? 'pronóstico DMH, caso pesimista' : 'pronóstico oficial DMH';
+    case 'parana':
+      return r.scenario === 'pesimista' ? 'Paraná, caso pesimista' : r.scenario === 'ritmo' ? 'Paraná, al ritmo de la semana' : r.daysAhead > 0 ? 'Paraná: última lectura, sin pronóstico' : 'Paraná, medido';
     case 'perspectiva':
       return r.scenario === 'pesimista' ? 'perspectiva, caso pesimista' : 'perspectiva';
     default:
@@ -360,12 +361,13 @@ export function classifyPlain(connectLevel: number, band: WaterBand): 'safe' | '
   return connectLevel > band.high + SAFETY_MARGIN_M ? 'safe' : 'near';
 }
 
-export function answerForPlace(gauge: ScenarioGauge, river: RiverForDate, terrain: PlaceTerrain, lat: number): PlaceAnswer {
-  if (terrain.status === 'outside') return { tone: 'unknown', why: 'outside', detail: `El mapa de inundación por el río todavía no cubre esta zona (hoy solo ${COVERED_AREAS}). Más abajo ves la estación del río más cercana y la lluvia.` };
+/** `opts.band`: banda del agua ya calculada (Paraná y último tramo, S31); `opts.covered`: dónde hay mapa, para el texto de «fuera». */
+export function answerForPlace(gauge: ScenarioGauge, river: RiverForDate, terrain: PlaceTerrain, lat: number, opts: { band?: WaterBand | null; covered?: string } = {}): PlaceAnswer {
+  if (terrain.status === 'outside') return { tone: 'unknown', why: 'outside', detail: `El mapa de inundación por el río todavía no cubre esta zona (hoy solo ${opts.covered ?? 'Gran Asunción y Limpio'}). Más abajo ves la estación del río más cercana y la lluvia.` };
   if (terrain.status === 'nodata') return { tone: 'unknown', why: 'nodata', detail: 'No hay dato de relieve en ese punto.' };
   if (terrain.status === 'error') return { tone: 'unknown', why: 'error', detail: terrain.message };
   if (!river.ok) return { tone: 'unknown', why: 'river', detail: river.reason };
-  const band = waterBand(gauge, river.level, lat);
+  const band = opts.band ?? waterBand(gauge, river.level, lat);
   const m = connectMargin(terrain.connectLevel, band);
   let tone = classifyPlain(terrain.connectLevel, band);
   // Perspectiva (> 14 días): conservadora. El verde exige un margen extra sobre el peor caso razonable.

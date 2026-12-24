@@ -24,7 +24,11 @@ import { LocationPicker } from './LocationPicker';
 import { PointScenario } from './PointScenario';
 import { PoiLayerPanel } from './PoiLayerPanel';
 import { ZoneWaterLayers } from './ZoneWaterLayers';
-import { buildAreas, zoneWarning, zonesShown, type MapArea } from '@/lib/zones/areas';
+import { buildAreas, coveredText, shareWarning, zoneWarning, zonesShown, type MapArea } from '@/lib/zones/areas';
+import { useParana } from '@/lib/zones/useParana';
+import { useMapView } from '@/lib/zones/useMapView';
+import { ROADS_ONLY_PILOT, roadsInView } from '@/lib/zones/waterZones';
+import { areaWaterParams, paranaContext } from '@/lib/zones/water';
 import { boundsOf } from '@/lib/zones/waterZones';
 import { PondingLayerPanel } from './PondingLayerPanel';
 import { Disclosure, CreditsLine } from './Disclosure';
@@ -135,15 +139,21 @@ function Loaded({ data }: { data: ScenarioData }) {
     },
     [state.mode, state.showWorst, state.showToday, state.depth, hTarget, estimate, range.min_m, riverLevel, gauge, u, todayLevel, last, manifest.bbox],
   );
-  /** Zonas del corredor (S28): el estado final elegido (sin barrido), con la grilla y el desvío de cada zona. */
-  const areas = useMemo(() => buildAreas(manifest, data.zones, data.profile !== null), [manifest, data.zones, data.profile]);
+  /** Zonas y corredor (S28, S31): el estado final elegido (sin barrido), con la grilla y el desvío de cada área. */
+  const areas = useMemo(() => buildAreas(manifest, data.zones, data.profile !== null, data.corridor), [manifest, data.zones, data.profile, data.corridor]);
+  const view = useMapView(mapObj);
+  const needsParana = useMemo(() => zonesShown(areas, view, point ? [point] : []).some((a) => a.river === 'parana' || a.id === 'py-pilar'), [areas, view, point]);
+  const paranaSeries = useParana(data.corridor, needsParana);
+  const paranaScenario = state.source === 'tendencia' ? 'ritmo' : state.outlookMode === 'pesimista' && (state.source === 'perspectiva' || state.source === 'combinada') ? 'pesimista' : 'probable';
+  const paranaDate = state.date ?? today;
   const zoneParams = useCallback(
     (a: MapArea): Partial<WaterParams> => {
       if (state.mode === 'cota') return flatWaterParams(hTarget, true, a.manifest.bbox);
-      if (!estimate.ok) return noWaterParams();
-      return mapWaterParams(a.manifest.gauge, estimate.level, { showWorst: state.showWorst, showToday: state.showToday, todayLevel, ...(last ? { todayDate: last.date } : {}), bbox: a.manifest.bbox, depth: state.depth });
+      const todayEstimate = last ? { central: last.value, low: last.value, high: last.value, date: last.date } : null;
+      const parana = paranaContext(data.corridor, paranaSeries, paranaDate, today, paranaScenario);
+      return areaWaterParams(a, estimate.ok ? estimate.level : null, todayEstimate, parana, paranaContext(data.corridor, paranaSeries, today, today), { showWorst: state.showWorst, showToday: state.showToday, depth: state.depth });
     },
-    [state.mode, state.showWorst, state.showToday, state.depth, hTarget, estimate, todayLevel, last],
+    [state.mode, state.showWorst, state.showToday, state.depth, hTarget, estimate, last, data.corridor, paranaSeries, paranaDate, paranaScenario, today],
   );
   const [showOrange, setShowOrange] = useState(true);
   const paramsAtRef = useRef(paramsAt);
@@ -277,15 +287,19 @@ function Loaded({ data }: { data: ScenarioData }) {
     return { range: headerRange, date: d, levelText: e.ok ? levelSummary(e.level) : null, tag: e.ok ? estimateTag(e) : null, scenarioLabel: pessLabel, lowConfidence: e.ok ? (e.lowConfidence ?? null) : null, places, warning };
   };
   const shareLink = () => window.location.href;
-  const shareMessage = () =>
-    buildShareMessage({
+  const shareMessage = () => {
+    const uncertain = shareWarning(zonesShown(areas, boundsOf(mapObj), point ? [point] : []));
+    const head = state.mode === 'cota' ? `Simulación hipotética del agua del río a ${f2(hTarget)} m s.n.m.` : 'Simulación de hasta dónde podría llegar el agua del río';
+    return buildShareMessage({
       emoji: '🌊',
       who: '',
-      head: state.mode === 'cota' ? `Simulación hipotética del agua del río Paraguay a ${f2(hTarget)} m s.n.m.` : 'Simulación de hasta dónde podría llegar el agua del río Paraguay',
+      head: uncertain ? `${head}. ${uncertain}` : head,
       when: state.mode === 'cota' ? 'sin fecha' : headerRange.from === headerRange.to ? `el ${fullDate(headerRange.from)}` : `del ${fullDate(headerRange.from)} al ${fullDate(headerRange.to)}`,
       scenario: state.mode === 'cota' ? null : pessLabel,
       url: shareLink(),
     });
+  };
+  const roadsView = roadsInView(manifest.bbox, view);
   const marker = state.mode === 'cota' ? { low: liveCentral, high: liveCentral } : { low: liveCentral, high: liveWorst };
 
   return (
@@ -435,10 +449,10 @@ function Loaded({ data }: { data: ScenarioData }) {
           />
           <FloodedRoadsLayer map={mapObj} ready={mapReady} roads={roads} params={state.mode === 'escala' && estimate.ok && live.lut ? { lut: live.lut, lutSouth: live.lutSouth ?? 0, lutNorth: live.lutNorth ?? 1 } : null} show={state.mode === 'escala' && state.showRoads} includePossible={showOrange} rain={rainRoads} />
           <ZoneWaterLayers map={mapObj} ready={mapReady} areas={areas} paramsFor={zoneParams} />
-          <Legend orange={showOrange} mode={state.mode} showToday={state.showToday} showWorst={state.showWorst} depth={state.depth} roads={state.showRoads && !!roads} rainRoads={!!rainRoads && rainRoads.features.length > 0} />
+          <Legend orange={showOrange} mode={state.mode} showToday={state.showToday} showWorst={state.showWorst} depth={state.depth} roads={state.showRoads && !!roads && roadsView.hasRoads} rainRoads={!!rainRoads && rainRoads.features.length > 0} roadsNote={roadsView.mixed ? ` ${ROADS_ONLY_PILOT}` : ''} />
           {texMode === 'rgba8' && <p className="help">Texturas float no disponibles en este navegador: se usa la codificación RGBA8 (misma precisión práctica).</p>}
           <p className="help">Hacé clic en el mapa para ver la cota a la que ese punto queda conectado al río.</p>
-          <CreditsLine>Mapa base y calles © OpenStreetMap contributors (OpenFreeMap); relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0).</CreditsLine>
+          <CreditsLine>Mapa base y calles © OpenStreetMap contributors (OpenFreeMap); relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0); mapa de agua: {coveredText(areas)}.</CreditsLine>
           <p className="help">Vista 3D del terreno: no incluida. La capa de agua se dibuja plana sobre el mapa y no se adapta al relieve en 3D; no se usan teselas comerciales.</p>
         </div>
 
@@ -487,7 +501,7 @@ function Loaded({ data }: { data: ScenarioData }) {
   );
 }
 
-function Legend({ orange, mode, showToday, showWorst, depth, roads, rainRoads }: { orange: boolean; mode: 'cota' | 'escala'; showToday: boolean; showWorst: boolean; depth: boolean; roads: boolean; rainRoads: boolean }) {
+function Legend({ orange, mode, showToday, showWorst, depth, roads, rainRoads, roadsNote }: { orange: boolean; mode: 'cota' | 'escala'; showToday: boolean; showWorst: boolean; depth: boolean; roads: boolean; rainRoads: boolean; roadsNote: string }) {
   return (
     <div className="legend scen-legend" aria-label="Leyenda del escenario">
       {mode === 'escala' ? (
@@ -496,8 +510,8 @@ function Legend({ orange, mode, showToday, showWorst, depth, roads, rainRoads }:
           {showToday && <span><i className="sw sw-today" /> Línea oscura: hasta dónde llega el agua hoy</span>}
           {showWorst && <span><i className="sw sw-poss" /> Rayado ámbar: podría llegar (peor caso razonable)</span>}
           {depth && <span data-testid="leyenda-profundidad"><i className="sw sw-depth-1" /> {DEPTH_LABEL.shallow} · <i className="sw sw-depth-2" /> {DEPTH_LABEL.medium} · <i className="sw sw-depth-3" /> {DEPTH_LABEL.deep}</span>}
-          {roads && rainRoads && <span data-testid="leyenda-lluvia"><i className="sw" style={{ background: ROADS_RAIN_COLOR }} /> Violeta punteado: calles en terreno bajo con posible anegamiento por LLUVIA (no es el río)</span>}
-          {roads && <span data-testid="leyenda-calles"><i className="sw" style={{ background: '#b42318' }} /> Línea roja: calles y rutas probablemente anegadas{orange && <> · <i className="sw" style={{ background: '#b54708' }} /> naranja discontinua: solo en el peor caso</>}</span>}
+          {roads && rainRoads && <span data-testid="leyenda-lluvia"><i className="sw" style={{ background: ROADS_RAIN_COLOR }} /> Violeta punteado: calles en terreno bajo con posible anegamiento por LLUVIA (no es el río){roadsNote}</span>}
+          {roads && <span data-testid="leyenda-calles"><i className="sw" style={{ background: '#b42318' }} /> Línea roja: calles y rutas probablemente anegadas{orange && <> · <i className="sw" style={{ background: '#b54708' }} /> naranja discontinua: solo en el peor caso</>}{roadsNote}</span>}
           <span><i className="sw sw-none" /> Sin color: no conectado según el relieve</span>
         </>
       ) : (

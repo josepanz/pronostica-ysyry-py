@@ -12,7 +12,11 @@ import { todayInAsuncion } from '@/lib/scenarios/trend';
 import { NearbyRoads } from './NearbyRoads';
 import { PlaceZoneNote } from './PlaceZoneNote';
 import { useScenarioData } from '@/lib/scenarios/useScenarioData';
-import { areaAtPoint, buildAreas, coveredText } from '@/lib/zones/areas';
+import { areaAtPoint, buildAreas, coveredText, resolveArea, type MapArea } from '@/lib/zones/areas';
+import { paranaAsRiver } from '@/lib/zones/parana';
+import { useParana } from '@/lib/zones/useParana';
+import { areaBand, paranaContext } from '@/lib/zones/water';
+import type { WaterBand } from '@/lib/scenarios/model';
 import { pondingPerVertex } from '@/lib/roads/pluvial';
 import { usePondingRaster } from '@/lib/roads/useRainContext';
 import { useMemo } from 'react';
@@ -41,33 +45,39 @@ export function PointScenario({
   const st = useScenarioData();
   const profile = st.status === 'ready' ? st.data.profile : null;
   const zones = st.status === 'ready' ? st.data.zones : null;
-  const areas = useMemo(() => buildAreas(pilot, zones, profile !== null), [pilot, zones, profile]);
-  const area = areaAtPoint(areas, point.lat, point.lon);
-  const manifest = area?.manifest ?? pilot;
-  const key = `${point.lat},${point.lon},${manifest.file.path}`;
-  const [res, setRes] = useState<{ key: string; conn: ConnResult } | null>(null);
+  const corridor = st.status === 'ready' ? st.data.corridor : null;
+  const areas = useMemo(() => buildAreas(pilot, zones, profile !== null, corridor), [pilot, zones, profile, corridor]);
+  const key = `${point.lat},${point.lon},${areas.length}`;
+  const today = todayInAsuncion(new Date());
+  const [res, setRes] = useState<{ key: string; conn: ConnResult; areaId: string | null } | null>(null);
   const conn: ConnResult = res && res.key === key ? res.conn : { status: 'loading' };
+  const area: MapArea | null = res && res.key === key ? (areas.find((a) => a.id === res.areaId) ?? null) : areaAtPoint(areas, point.lat, point.lon);
+  const manifest = area?.manifest ?? pilot;
+  const paranaSeries = useParana(corridor, area !== null && (area.river === 'parana' || area.id === 'py-pilar'));
   useEffect(() => {
     let alive = true;
-    const setConn = (c: ConnResult) => setRes({ key, conn: c });
-    Promise.all([connectLevelAt(manifest, point.lat, point.lon), elevationAt(manifest, point.lat, point.lon).catch(() => null)])
-      .then(([v, elev]) => {
-        if (!alive) return;
-        const [w, s, e, n] = manifest.bbox;
-        const inside = point.lon >= w && point.lon <= e && point.lat >= s && point.lat <= n;
-        setConn(!inside ? { status: 'outside' } : v === null ? { status: 'nodata' } : { status: 'ok', level: v, elevation: elev });
+    const setConn = (c: ConnResult, areaId: string | null = null) => alive && setRes({ key, conn: c, areaId });
+    resolveArea(areas, point.lat, point.lon, (a) => connectLevelAt(a.manifest, point.lat, point.lon))
+      .then(async (r) => {
+        if (!r) return setConn({ status: 'outside' });
+        if (r.connect === null) return setConn({ status: 'nodata' }, r.area.id);
+        const elev = await elevationAt(r.area.manifest, point.lat, point.lon).catch(() => null);
+        setConn({ status: 'ok', level: r.connect, elevation: elev }, r.area.id);
       })
-      .catch((e: unknown) => alive && setConn({ status: 'error', message: e instanceof Error ? e.message : 'error' }));
+      .catch((e: unknown) => setConn({ status: 'error', message: e instanceof Error ? e.message : 'error' }));
     return () => {
       alive = false;
     };
-  }, [point.lat, point.lon, manifest, key, dem]);
+  }, [point.lat, point.lon, areas, key, dem]);
 
   if (conn.status === 'loading') return <p role="status">Calculando conexión al río…</p>;
   if (conn.status === 'outside') return <p>Sin mapa de agua para este punto: solo calculamos {coveredText(areas)}.</p>;
   if (conn.status === 'nodata') return <p>Sin dato de relieve en esa celda.</p>;
   if (conn.status === 'error') return <p role="alert">No se pudo leer el escenario: {conn.message}</p>;
   const c = conn.level;
+  const date = estimate?.ok ? (estimate.level.date ?? today) : today;
+  const scen = estimate?.ok ? (estimate.river?.ok && estimate.river.scenario ? estimate.river.scenario : 'probable') : 'probable';
+  const parana = paranaContext(corridor, paranaSeries, date, today, scen);
   return (
     <div className="point-scenario">
       {hypothetical !== undefined && hypothetical !== null && (
@@ -76,10 +86,13 @@ export function PointScenario({
           {c <= hypothetical ? `Con la cota elegida (${f1(hypothetical)} m) quedaría conectado.` : `Con la cota elegida (${f1(hypothetical)} m) no queda conectado.`}
         </p>
       )}
-      {(hypothetical === undefined || hypothetical === null) && estimate?.ok && (
-        <ScaleResult roadsHere={!area?.zone} c={c} elevation={conn.elevation} manifest={manifest} estimate={estimate} lat={point.lat} lon={point.lon} />
+      {(hypothetical === undefined || hypothetical === null) && estimate?.ok && area?.river !== 'parana' && (
+        <ScaleResult roadsHere={area?.kind === 'pilot'} band={area ? areaBand(area, estimate.level, point.lat, point.lon, parana) : null} c={c} elevation={conn.elevation} manifest={manifest} estimate={estimate} lat={point.lat} lon={point.lon} />
       )}
-      {(hypothetical === undefined || hypothetical === null) && estimate && !estimate.ok && <p>No se puede estimar el margen: {estimate.reason}</p>}
+      {(hypothetical === undefined || hypothetical === null) && area?.river === 'parana' && (
+        <ParanaResult area={area} parana={parana} c={c} elevation={conn.elevation} lat={point.lat} lon={point.lon} past={date < today} />
+      )}
+      {(hypothetical === undefined || hypothetical === null) && area?.river !== 'parana' && estimate && !estimate.ok && <p>No se puede estimar el margen: {estimate.reason}</p>}
       <PlaceZoneNote area={area} profile={profile} lat={point.lat} lon={point.lon} />
       <p className="help">{SCENARIO_NOTICE}</p>
       <p className="unofficial">{UNOFFICIAL_NOTICE}</p>
@@ -87,8 +100,28 @@ export function PointScenario({
   );
 }
 
-function ScaleResult({ roadsHere, c, elevation, manifest, estimate, lat, lon }: { roadsHere: boolean; c: number; elevation: number | null; manifest: ScenarioManifest; estimate: Extract<Estimate, { ok: true }>; lat: number; lon: number }) {
-  const band = waterBand(manifest.gauge, estimate.level, lat);
+/** Respuesta en el Paraná: con las escalas propias, no con la de Asunción. */
+function ParanaResult({ area, parana, c, elevation, lat, lon, past }: { area: MapArea; parana: ReturnType<typeof paranaContext>; c: number; elevation: number | null; lat: number; lon: number; past: boolean }) {
+  if (!parana) return <p role="status">Cargando las lecturas del río Paraná…</p>;
+  const river = paranaAsRiver(parana.corridor, parana.river, lon, area.reservoir);
+  if (!river.ok) return <p>{river.reason}</p>;
+  const band = areaBand(area, river.level, lat, lon, parana) as WaterBand;
+  const a = answerForPlace(area.manifest.gauge, river, { status: 'ok', connectLevel: c, elevation }, lat, { band });
+  return (
+    <>
+      <p data-testid="veredicto-lugar">
+        <strong>{centralVerdict(a, false, past)}.</strong> {worstVerdict(a, past)}
+      </p>
+      <p data-testid="rio-parana">{river.sentence}</p>
+      <p>
+        El agua llegaría a ~<strong>{f1(band.central)} m s.n.m.</strong> (rango {f1(band.low)}–{f1(band.high)}); este punto queda conectado al río recién a <strong>{f1(c)} m s.n.m.</strong>
+      </p>
+    </>
+  );
+}
+
+function ScaleResult({ roadsHere, band: areaWater, c, elevation, manifest, estimate, lat, lon }: { roadsHere: boolean; c: number; elevation: number | null; manifest: ScenarioManifest; estimate: Extract<Estimate, { ok: true }>; lat: number; lon: number; band: WaterBand | null }) {
+  const band = areaWater ?? waterBand(manifest.gauge, estimate.level, lat);
   const roadsSt = useRoads();
   const pondRaster = usePondingRaster();
   const pond = useMemo(() => (roadsSt.status === 'ready' && pondRaster ? pondingPerVertex(roadsSt.roads.ways, pondRaster) : null), [roadsSt, pondRaster]);
@@ -102,7 +135,7 @@ function ScaleResult({ roadsHere, c, elevation, manifest, estimate, lat, lon }: 
   let verdict: { central: string; worst: string } | null = null;
   if (estimate.river) {
     const terrain: PlaceTerrain = { status: 'ok', connectLevel: c, elevation };
-    const a = answerForPlace(manifest.gauge, estimate.river, terrain, lat);
+    const a = answerForPlace(manifest.gauge, estimate.river, terrain, lat, { band });
     const past = estimate.river.daysAhead < 0;
     verdict = { central: centralVerdict(a, estimate.river.source === 'perspectiva', past), worst: worstVerdict(a, past) };
   }
