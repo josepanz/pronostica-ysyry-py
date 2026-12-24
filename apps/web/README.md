@@ -1,5 +1,7 @@
 # Pronostica Ysyry PY — web
 
+**Idioma / Language:** [Español](README.md) · [English](README.en.md)
+
 Next.js (App Router, export estático) que lee los artefactos de `data/published/v1/` (contratos en `contracts/`).
 
 ```bash

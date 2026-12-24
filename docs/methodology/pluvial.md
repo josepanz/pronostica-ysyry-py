@@ -1,5 +1,7 @@
 # Metodología — anegamiento por lluvia (S20)
 
+**Idioma / Language:** [Español](pluvial.md) · [English](pluvial.en.md)
+
 > Indicador **experimental, no oficial**, separado del riesgo del río. No es un mapa de anegamiento ni un pronóstico.
 
 ## Qué es

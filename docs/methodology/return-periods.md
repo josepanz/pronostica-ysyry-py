@@ -1,5 +1,7 @@
 # Períodos de retorno del nivel del río Paraguay en Asunción (S25)
 
+**Idioma / Language:** [Español](return-periods.md) · [English](return-periods.en.md)
+
 > «¿Qué tan seguido llega el río a esta altura?» Estadística de los máximos anuales **del pasado**: no es un pronóstico, no dice si el río va a subir y supone un clima que no cambia. Se muestran DOS cálculos separados, el del BID y el nuestro, y la diferencia entre ambos.
 
 ## Qué quiere decir «1 en 100 años»

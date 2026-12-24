@@ -1,5 +1,7 @@
 # Perspectiva estacional del nivel del río en Asunción (S16) — EXPERIMENTAL
 
+**Idioma / Language:** [Español](seasonal-outlook.md) · [English](seasonal-outlook.en.md)
+
 > **Experimental, no oficial, solo de referencia, puede fallar.** El modelo se reentrena cada día con los datos nuevos y va mejorando.
 > Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las autoridades.
 

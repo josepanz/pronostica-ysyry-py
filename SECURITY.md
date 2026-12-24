@@ -1,5 +1,7 @@
 # Política de seguridad
 
+**Idioma / Language:** [Español](SECURITY.md) · [English](SECURITY.en.md)
+
 ## Cómo reportar una vulnerabilidad
 
 Usá el reporte privado de vulnerabilidades de GitHub: en el repositorio, **Security → Report a vulnerability** (Private Vulnerability Reporting). Así el reporte queda visible solo para el mantenedor hasta que se publique un fix.
