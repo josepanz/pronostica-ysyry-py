@@ -10,6 +10,9 @@ import { useRoads } from '@/lib/roads/useRoads';
 import { mapWaterParams } from '@/lib/scenarios/waterParams';
 import { todayInAsuncion } from '@/lib/scenarios/trend';
 import { NearbyRoads } from './NearbyRoads';
+import { PlaceZoneNote } from './PlaceZoneNote';
+import { useScenarioData } from '@/lib/scenarios/useScenarioData';
+import { areaAtPoint, buildAreas } from '@/lib/zones/areas';
 import { pondingPerVertex } from '@/lib/roads/pluvial';
 import { usePondingRaster } from '@/lib/roads/useRainContext';
 import { useMemo } from 'react';
@@ -23,7 +26,7 @@ const fs1 = (n: number) => `${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(1).repl
 /** Resultado de conexión al río para un punto: modo escala (con banda) o cota hipotética (`hypothetical`). */
 export function PointScenario({
   point,
-  manifest,
+  manifest: pilot,
   estimate,
   hypothetical,
   dem,
@@ -34,7 +37,14 @@ export function PointScenario({
   hypothetical?: number | null;
   dem?: DemManifest | null;
 }) {
-  const key = `${point.lat},${point.lon}`;
+  // La zona que contiene el punto decide qué raster y qué desvío se usan (S28).
+  const st = useScenarioData();
+  const profile = st.status === 'ready' ? st.data.profile : null;
+  const zones = st.status === 'ready' ? st.data.zones : null;
+  const areas = useMemo(() => buildAreas(pilot, zones, profile !== null), [pilot, zones, profile]);
+  const area = areaAtPoint(areas, point.lat, point.lon);
+  const manifest = area?.manifest ?? pilot;
+  const key = `${point.lat},${point.lon},${manifest.file.path}`;
   const [res, setRes] = useState<{ key: string; conn: ConnResult } | null>(null);
   const conn: ConnResult = res && res.key === key ? res.conn : { status: 'loading' };
   useEffect(() => {
@@ -54,7 +64,7 @@ export function PointScenario({
   }, [point.lat, point.lon, manifest, key, dem]);
 
   if (conn.status === 'loading') return <p role="status">Calculando conexión al río…</p>;
-  if (conn.status === 'outside') return <p>Fuera del área con escenarios publicados (Gran Asunción–Limpio).</p>;
+  if (conn.status === 'outside') return <p>Sin mapa de agua para este punto: solo calculamos Gran Asunción y Limpio, Concepción, Villeta, Alberdi y Pilar.</p>;
   if (conn.status === 'nodata') return <p>Sin dato de relieve en esa celda.</p>;
   if (conn.status === 'error') return <p role="alert">No se pudo leer el escenario: {conn.message}</p>;
   const c = conn.level;
@@ -67,16 +77,17 @@ export function PointScenario({
         </p>
       )}
       {(hypothetical === undefined || hypothetical === null) && estimate?.ok && (
-        <ScaleResult c={c} elevation={conn.elevation} manifest={manifest} estimate={estimate} lat={point.lat} lon={point.lon} />
+        <ScaleResult roadsHere={!area?.zone} c={c} elevation={conn.elevation} manifest={manifest} estimate={estimate} lat={point.lat} lon={point.lon} />
       )}
       {(hypothetical === undefined || hypothetical === null) && estimate && !estimate.ok && <p>No se puede estimar el margen: {estimate.reason}</p>}
+      <PlaceZoneNote area={area} profile={profile} lat={point.lat} lon={point.lon} />
       <p className="help">{SCENARIO_NOTICE}</p>
       <p className="unofficial">{UNOFFICIAL_NOTICE}</p>
     </div>
   );
 }
 
-function ScaleResult({ c, elevation, manifest, estimate, lat, lon }: { c: number; elevation: number | null; manifest: ScenarioManifest; estimate: Extract<Estimate, { ok: true }>; lat: number; lon: number }) {
+function ScaleResult({ roadsHere, c, elevation, manifest, estimate, lat, lon }: { roadsHere: boolean; c: number; elevation: number | null; manifest: ScenarioManifest; estimate: Extract<Estimate, { ok: true }>; lat: number; lon: number }) {
   const band = waterBand(manifest.gauge, estimate.level, lat);
   const roadsSt = useRoads();
   const pondRaster = usePondingRaster();
@@ -106,7 +117,7 @@ function ScaleResult({ c, elevation, manifest, estimate, lat, lon }: { c: number
         Con el río a <strong>{levelTxt}</strong> en Asunción, el agua llegaría a ~<strong>{f1(band.central)} m s.n.m.</strong> (rango {f1(band.low)}–{f1(band.high)}).
         Este punto queda conectado al río por el relieve recién a <strong>{f1(c)} m s.n.m.</strong> → margen ≈ <strong>{fs1(m.central)} m</strong> (rango {fs1(m.min)} a {fs1(m.max)}).
       </p>
-      {roadsSt.status === 'ready' && lut.lut && (
+      {roadsHere && roadsSt.status === 'ready' && lut.lut && (
         <NearbyRoads roads={roadsSt.roads} params={{ lut: lut.lut, lutSouth: lut.lutSouth ?? 0, lutNorth: lut.lutNorth ?? 1 }} lat={lat} lon={lon} date={estimate.level.date ?? today} today={today} pond={pond} />
       )}
       <p className={`class class-${cls}`}>

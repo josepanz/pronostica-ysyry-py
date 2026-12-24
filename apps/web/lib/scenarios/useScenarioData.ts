@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import type { DemManifest, Outlook, ScenarioManifest, TrendError, WaterProfile } from '../contracts';
+import type { DemManifest, FloodZones, Outlook, ScenarioManifest, TrendError, WaterProfile } from '../contracts';
 import { clientData } from '../data/client';
 import { buildHistory, type LevelHistory } from '../history/level';
 import { HIGHLIGHT_STATION_ID } from '../stations';
@@ -12,6 +12,8 @@ export interface ScenarioData {
   /** Perfil de la superficie del agua entre estaciones (S24); null si no está publicado (se usa el modelo anterior). */
   profile: WaterProfile | null;
   dem: DemManifest | null;
+  /** Zonas del corredor y defensas (S28); null si no está publicado (solo se calcula el área piloto). */
+  zones: FloodZones | null;
   obs: Obs[];
   trend: TrendError | null;
   /** Perspectiva estacional (null si no está publicada o no valida). */
@@ -30,7 +32,7 @@ export type ScenarioDataState =
 let cached: Promise<ScenarioDataState> | null = null;
 
 async function load(): Promise<ScenarioDataState> {
-  const [m, dem, series, trend, outlook, recon, prof] = await Promise.all([
+  const [m, dem, series, trend, outlook, recon, prof, zones] = await Promise.all([
     clientData.scenarioManifest(),
     clientData.demManifest(),
     clientData.series(HIGHLIGHT_STATION_ID),
@@ -38,6 +40,7 @@ async function load(): Promise<ScenarioDataState> {
     clientData.outlook(HIGHLIGHT_STATION_ID).catch(() => ({ status: 'missing' }) as const),
     clientData.reconstructed(HIGHLIGHT_STATION_ID).catch(() => ({ status: 'missing' }) as const),
     clientData.waterProfile().catch(() => ({ status: 'missing' }) as const),
+    clientData.floodZones().catch(() => ({ status: 'missing' }) as const),
   ]);
   if (m.status === 'missing') return { status: 'missing' };
   if (m.status === 'invalid') return { status: 'error', message: m.message };
@@ -48,6 +51,7 @@ async function load(): Promise<ScenarioDataState> {
   if (trend.status === 'missing') issues.push('Falta el cálculo de error de la tendencia: la fuente «Tendencia observada» no está disponible.');
   if (recon.status === 'invalid') issues.push(`Serie reconstruida: ${recon.message} (no se podrá elegir fechas anteriores a las lecturas de la DMH).`);
   if (prof.status === 'invalid') issues.push(`Perfil del río: ${prof.message} (se usa el modelo de una sola estación).`);
+  if (zones.status === 'invalid') issues.push(`Zonas del corredor: ${zones.message} (solo se calcula el área piloto).`);
   const profile = prof.status === 'ok' ? prof.data : null;
   setActiveProfile(profile);
   const obs = series.status === 'ok' ? series.data.observations.map((o) => ({ date: o.date, value: o.value })) : [];
@@ -56,6 +60,7 @@ async function load(): Promise<ScenarioDataState> {
     data: {
       manifest: m.data,
       profile,
+      zones: zones.status === 'ok' ? zones.data : null,
       dem: dem.status === 'ok' ? dem.data : null,
       obs,
       history: buildHistory(recon.status === 'ok' ? recon.data : null, obs),

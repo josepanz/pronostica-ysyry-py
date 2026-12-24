@@ -22,6 +22,9 @@ import { SimulationHeader } from './SimulationHeader';
 import { levelSummary, scenarioShortLabel } from '@/lib/citizen/simple';
 import { LocationPicker } from './LocationPicker';
 import { PointScenario } from './PointScenario';
+import { PoiLayerPanel } from './PoiLayerPanel';
+import { ZoneWaterLayers } from './ZoneWaterLayers';
+import { buildAreas, type MapArea } from '@/lib/zones/areas';
 import { PondingLayerPanel } from './PondingLayerPanel';
 import { Disclosure, CreditsLine } from './Disclosure';
 import { GuidedTour, TourReplayButton } from './GuidedTour';
@@ -131,6 +134,17 @@ function Loaded({ data }: { data: ScenarioData }) {
     },
     [state.mode, state.showWorst, state.showToday, state.depth, hTarget, estimate, range.min_m, riverLevel, gauge, u, todayLevel, last, manifest.bbox],
   );
+  /** Zonas del corredor (S28): el estado final elegido (sin barrido), con la grilla y el desvío de cada zona. */
+  const areas = useMemo(() => buildAreas(manifest, data.zones, data.profile !== null), [manifest, data.zones, data.profile]);
+  const zoneParams = useCallback(
+    (a: MapArea): Partial<WaterParams> => {
+      if (state.mode === 'cota') return flatWaterParams(hTarget, true, a.manifest.bbox);
+      if (!estimate.ok) return noWaterParams();
+      return mapWaterParams(a.manifest.gauge, estimate.level, { showWorst: state.showWorst, showToday: state.showToday, todayLevel, ...(last ? { todayDate: last.date } : {}), bbox: a.manifest.bbox, depth: state.depth });
+    },
+    [state.mode, state.showWorst, state.showToday, state.depth, hTarget, estimate, todayLevel, last],
+  );
+  const [showOrange, setShowOrange] = useState(true);
   const paramsAtRef = useRef(paramsAt);
   useEffect(() => {
     paramsAtRef.current = paramsAt;
@@ -396,10 +410,12 @@ function Loaded({ data }: { data: ScenarioData }) {
                 <label className="worst-toggle"><input type="checkbox" checked={state.showWorst} onChange={(e) => patch({ showWorst: e.target.checked })} /> Mostrar también hasta dónde podría llegar en el peor caso razonable (rayado ámbar)</label>
                 <label className="worst-toggle"><input type="checkbox" checked={state.depth} onChange={(e) => patch({ depth: e.target.checked })} data-testid="toggle-profundidad" /> Colorear el agua por profundidad (poca, media, mucha)</label>
                 <label className="worst-toggle"><input type="checkbox" checked={state.showRoads} onChange={(e) => patch({ showRoads: e.target.checked })} disabled={!roads} data-testid="toggle-calles" /> Marcar calles y rutas probablemente anegadas{roads ? '' : ' (sin datos de calles)'}</label>
+                <label className="worst-toggle"><input type="checkbox" checked={showOrange} onChange={(e) => setShowOrange(e.target.checked)} disabled={!roads || !state.showRoads} data-testid="toggle-calles-peor" /> Marcar en naranja las calles que solo se mojarían en el peor caso</label>
               </div>
             )}
             <SarLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" date={state.mode === 'escala' ? (state.date ?? null) : null} today={today} />
             <PondingLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" />
+            <PoiLayerPanel map={mapObj} ready={mapReady} idPrefix="esc" onAsk={setPoint} />
           </Disclosure>
           <ScenarioMap
             field={field}
@@ -415,8 +431,9 @@ function Loaded({ data }: { data: ScenarioData }) {
             focus={point && flyKey > 0 ? { lat: point.lat, lon: point.lon, n: flyKey } : null}
             onError={setProblem}
           />
-          <FloodedRoadsLayer map={mapObj} ready={mapReady} roads={roads} params={state.mode === 'escala' && estimate.ok && live.lut ? { lut: live.lut, lutSouth: live.lutSouth ?? 0, lutNorth: live.lutNorth ?? 1 } : null} show={state.mode === 'escala' && state.showRoads} includePossible={state.showWorst} rain={rainRoads} />
-          <Legend mode={state.mode} showToday={state.showToday} showWorst={state.showWorst} depth={state.depth} roads={state.showRoads && !!roads} rainRoads={!!rainRoads && rainRoads.features.length > 0} />
+          <FloodedRoadsLayer map={mapObj} ready={mapReady} roads={roads} params={state.mode === 'escala' && estimate.ok && live.lut ? { lut: live.lut, lutSouth: live.lutSouth ?? 0, lutNorth: live.lutNorth ?? 1 } : null} show={state.mode === 'escala' && state.showRoads} includePossible={showOrange} rain={rainRoads} />
+          <ZoneWaterLayers map={mapObj} ready={mapReady} areas={areas} paramsFor={zoneParams} />
+          <Legend orange={showOrange} mode={state.mode} showToday={state.showToday} showWorst={state.showWorst} depth={state.depth} roads={state.showRoads && !!roads} rainRoads={!!rainRoads && rainRoads.features.length > 0} />
           {texMode === 'rgba8' && <p className="help">Texturas float no disponibles en este navegador: se usa la codificación RGBA8 (misma precisión práctica).</p>}
           <p className="help">Hacé clic en el mapa para ver la cota a la que ese punto queda conectado al río.</p>
           <CreditsLine>Mapa base y calles © OpenStreetMap contributors (OpenFreeMap); relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0).</CreditsLine>
@@ -458,7 +475,7 @@ function Loaded({ data }: { data: ScenarioData }) {
             <li>El datum de la escala es «m s.n.m. local»; el DEM usa EGM2008. La diferencia no está cuantificada: el desvío calibrado con agua observada por satélite ({gauge.calibration_bias_m ?? 0} m, ±{gauge.calibration_bias_sd_m ?? 0} entre pasadas) absorbe a la vez ese datum y el error vertical del relieve. Al peor caso se le suma además {u} m.</li>
             <li>{gauge.distance_assumption} Los ceros de las escalas distintas de Asunción son estimaciones (ver «Perfil del río» en la metodología).</li>
             <li>El relieve es FABDEM (terreno sin edificios ni árboles) de 30 m: todavía es un modelo, no la altura de tu piso. No hay profundidad precisa: solo clases anchas (poca / media / mucha).</li>
-            <li>No se consideran caudal, duración, diques, desagües, bombeo ni edificios. Más en <a href="../metodologia/">Metodología</a>.</li>
+            <li>No se consideran caudal, duración, desagües, bombeo ni edificios; de las defensas solo se estiman costaneras y terraplenes de OpenStreetMap, con cota incierta. Más en <a href="../metodologia/">Metodología</a>.</li>
             <li>Vista 3D del terreno: no incluida. La capa de agua se dibuja plana sobre el mapa y no se adapta al relieve en 3D; no se usan teselas comerciales.</li>
           </ul>
           </Disclosure>
@@ -468,7 +485,7 @@ function Loaded({ data }: { data: ScenarioData }) {
   );
 }
 
-function Legend({ mode, showToday, showWorst, depth, roads, rainRoads }: { mode: 'cota' | 'escala'; showToday: boolean; showWorst: boolean; depth: boolean; roads: boolean; rainRoads: boolean }) {
+function Legend({ orange, mode, showToday, showWorst, depth, roads, rainRoads }: { orange: boolean; mode: 'cota' | 'escala'; showToday: boolean; showWorst: boolean; depth: boolean; roads: boolean; rainRoads: boolean }) {
   return (
     <div className="legend scen-legend" aria-label="Leyenda del escenario">
       {mode === 'escala' ? (
@@ -478,7 +495,7 @@ function Legend({ mode, showToday, showWorst, depth, roads, rainRoads }: { mode:
           {showWorst && <span><i className="sw sw-poss" /> Rayado ámbar: podría llegar (peor caso razonable)</span>}
           {depth && <span data-testid="leyenda-profundidad"><i className="sw sw-depth-1" /> {DEPTH_LABEL.shallow} · <i className="sw sw-depth-2" /> {DEPTH_LABEL.medium} · <i className="sw sw-depth-3" /> {DEPTH_LABEL.deep}</span>}
           {roads && rainRoads && <span data-testid="leyenda-lluvia"><i className="sw" style={{ background: ROADS_RAIN_COLOR }} /> Violeta punteado: calles en terreno bajo con posible anegamiento por LLUVIA (no es el río)</span>}
-          {roads && <span data-testid="leyenda-calles"><i className="sw" style={{ background: '#b42318' }} /> Línea roja: calles y rutas probablemente anegadas{showWorst && <> · <i className="sw" style={{ background: '#b54708' }} /> naranja discontinua: solo en el peor caso</>}</span>}
+          {roads && <span data-testid="leyenda-calles"><i className="sw" style={{ background: '#b42318' }} /> Línea roja: calles y rutas probablemente anegadas{orange && <> · <i className="sw" style={{ background: '#b54708' }} /> naranja discontinua: solo en el peor caso</>}</span>}
           <span><i className="sw sw-none" /> Sin color: no conectado según el relieve</span>
         </>
       ) : (

@@ -6,6 +6,7 @@ import { GEOLOCATION_UNSUPPORTED, geolocationErrorMessage } from '@/lib/location
 import { parseLocationInput, type LatLon } from '@/lib/location/parse';
 import { shareLocationUrl } from '@/lib/location/url';
 import { IconPin } from './Icons';
+import { PoiSuggestions } from './PoiSuggestions';
 
 export type PickSource = 'texto' | 'gps' | 'guardado' | 'busqueda';
 
@@ -163,6 +164,7 @@ export function LocationPicker({
           )}
         </div>
       </form>
+      <PoiSuggestions query={text} getReference={getReference} onChoose={(p) => choose(p, 'busqueda')} />
       <div className="actions">
         <button type="button" className="btn btn-secondary" onClick={useMyLocation} disabled={geoBusy}>
           <IconPin /> {geoBusy ? 'Buscando tu ubicación…' : 'Usar mi ubicación'}

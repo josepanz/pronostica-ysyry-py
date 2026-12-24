@@ -67,6 +67,10 @@ import { PondingLayerPanel } from './PondingLayerPanel';
 import { Disclosure, CreditsLine } from './Disclosure';
 import { GuidedTour, TourReplayButton } from './GuidedTour';
 import { ShareSimulation } from './ShareSimulation';
+import { PlaceZoneNote } from './PlaceZoneNote';
+import { PoiLayerPanel } from './PoiLayerPanel';
+import { ZoneWaterLayers } from './ZoneWaterLayers';
+import { areaAtPoint, buildAreas, type MapArea } from '@/lib/zones/areas';
 import { buildShareMessage } from '@/lib/share/text';
 import { waitForFrame } from '@/lib/share/wait';
 import type { FrameInfo } from '@/lib/share/overlay';
@@ -108,6 +112,8 @@ export function CitizenView() {
 function Loaded({ data }: { data: ScenarioData }) {
   const { manifest, dem, obs, trend, history } = data;
   const { gauge, presets } = manifest;
+  /** Áreas con mapa de agua: piloto + zonas del corredor (S28). */
+  const areas = useMemo(() => buildAreas(manifest, data.zones, data.profile !== null), [manifest, data.zones, data.profile]);
   const today = useMemo(() => todayInAsuncion(new Date()), []);
   const outlook = useMemo(() => usableOutlook(data.outlook, today), [data.outlook, today]);
   const lastMax = outlook ? outlookEnd(outlook) : addDays(today, HORIZON);
@@ -136,6 +142,8 @@ function Loaded({ data }: { data: ScenarioData }) {
   const [showTodayLine, setShowTodayLine] = useState(true);
   const [showDepth, setShowDepth] = useState(false);
   const [showRoads, setShowRoads] = useState(true);
+  /** Calles naranjas (solo peor caso): casilla propia, independiente del rayado ámbar (S28). */
+  const [showOrange, setShowOrange] = useState(true);
   const roadsSt = useRoads();
   const roads = roadsSt.status === 'ready' ? roadsSt.roads : null;
   const pondRaster = usePondingRaster();
@@ -188,15 +196,15 @@ function Loaded({ data }: { data: ScenarioData }) {
       if (requested.current.has(k)) continue;
       requested.current.add(k);
       const set = (t: PlaceTerrain) => setTerrain((prev) => ({ ...prev, [k]: t }));
-      Promise.all([connectLevelAt(manifest, e.lat, e.lon), elevationAt(manifest, e.lat, e.lon).catch(() => null)])
+      const area = areaAtPoint(areas, e.lat, e.lon);
+      const m = area?.manifest ?? manifest;
+      Promise.all([connectLevelAt(m, e.lat, e.lon), elevationAt(m, e.lat, e.lon).catch(() => null)])
         .then(([v, elev]) => {
-          const [w, s, ee, n] = manifest.bbox;
-          const inside = e.lon >= w && e.lon <= ee && e.lat >= s && e.lat <= n;
-          set(!inside ? { status: 'outside' } : v === null ? { status: 'nodata' } : { status: 'ok', connectLevel: v, elevation: elev });
+          set(!area ? { status: 'outside' } : v === null ? { status: 'nodata' } : { status: 'ok', connectLevel: v, elevation: elev });
         })
         .catch((err: unknown) => set({ status: 'error', message: err instanceof Error ? err.message : 'No se pudo leer el relieve.' }));
     }
-  }, [entries, manifest, dem]);
+  }, [entries, manifest, areas, dem]);
 
   /* ---- hondonadas (anegamiento por lluvia) del lugar activo ---- */
   const [pluvialM, setPluvialM] = useState<PluvialManifest | null>(null);
@@ -249,9 +257,9 @@ function Loaded({ data }: { data: ScenarioData }) {
     (e: Entry, r: RiverForDate): PlaceAnswer => {
       const t = terrain[keyOf(e)];
       if (!t) return { tone: 'unknown', why: 'nodata', detail: 'Calculando…' };
-      return answerForPlace(gauge, r, t, e.lat);
+      return answerForPlace(areaAtPoint(areas, e.lat, e.lon)?.manifest.gauge ?? gauge, r, t, e.lat);
     },
-    [terrain, gauge],
+    [terrain, gauge, areas],
   );
   const answers = useMemo(() => entries.map((e) => ({ e, a: answerFor(e, river), loading: terrain[keyOf(e)] === undefined })), [entries, answerFor, river, terrain]);
 
@@ -268,6 +276,13 @@ function Loaded({ data }: { data: ScenarioData }) {
   const rainAnchor = active ?? { lat: -25.28, lon: -57.6 };
   const mapRainTrigger = useRainTrigger(rainAnchor.lat, rainAnchor.lon, date, today);
   const rainRoads = useMemo(() => (roads && pond && mapRainTrigger && showRoads ? pluvialFeatures(roads.ways, pond) : null), [roads, pond, mapRainTrigger, showRoads]);
+  const zoneParams = useCallback(
+    (a: MapArea) =>
+      river.ok
+        ? mapWaterParams(a.manifest.gauge, river.level, { showWorst: showWorstMap, showToday: showTodayLine, todayLevel: last?.value ?? null, ...(last ? { todayDate: last.date } : {}), bbox: a.manifest.bbox, depth: showDepth })
+        : null,
+    [river, showWorstMap, showTodayLine, last, showDepth],
+  );
   useEffect(() => {
     const h = handle.current;
     if (!h) return;
@@ -479,7 +494,8 @@ function Loaded({ data }: { data: ScenarioData }) {
                     <>
                       <p className="answer-worst">{worstVerdict(a, past)}</p>
                       <p>{gapSentence(a.marginCentral, past)}</p>
-                      {roads && floodLut && river.ok && <NearbyRoads roads={roads} params={floodLut} lat={e.lat} lon={e.lon} date={date} today={today} pond={pond} />}
+                      {roads && floodLut && river.ok && !areaAtPoint(areas, e.lat, e.lon)?.zone && <NearbyRoads roads={roads} params={floodLut} lat={e.lat} lon={e.lon} date={date} today={today} pond={pond} />}
+                      <PlaceZoneNote area={areaAtPoint(areas, e.lat, e.lon)} profile={data.profile} lat={e.lat} lon={e.lon} />
                       <Disclosure title="Ver más sobre esta respuesta" className="answer-more" memoryKey="ciudadano-respuesta">
                       <p className="muted">
                         {past ? (
@@ -535,28 +551,31 @@ function Loaded({ data }: { data: ScenarioData }) {
             onError={setProblem}
           />
         </div>
+        <ZoneWaterLayers map={mapObj} ready={mapReady} areas={areas} paramsFor={zoneParams} />
         <Disclosure title="Capas y opciones del mapa" memoryKey="ciudadano-capas" testId="opciones-mapa">
           <div className="map-toggles">
             <label className="worst-toggle"><input type="checkbox" checked={showTodayLine} onChange={(e) => setShowTodayLine(e.target.checked)} /> Mostrar con una línea oscura hasta dónde llega el agua hoy</label>
             <label className="worst-toggle"><input type="checkbox" checked={showWorstMap} onChange={(e) => setShowWorstMap(e.target.checked)} /> Mostrar también hasta dónde podría llegar en el peor caso razonable (rayado ámbar)</label>
             <label className="worst-toggle"><input type="checkbox" checked={showDepth} onChange={(e) => setShowDepth(e.target.checked)} data-testid="toggle-profundidad" /> Colorear el agua por profundidad (poca, media, mucha)</label>
             <label className="worst-toggle"><input type="checkbox" checked={showRoads} onChange={(e) => setShowRoads(e.target.checked)} disabled={!roads} data-testid="toggle-calles" /> Marcar calles y rutas probablemente anegadas{roads ? '' : ' (sin datos de calles)'}</label>
+            <label className="worst-toggle"><input type="checkbox" checked={showOrange} onChange={(e) => setShowOrange(e.target.checked)} disabled={!roads || !showRoads} data-testid="toggle-calles-peor" /> Marcar en naranja las calles que solo se mojarían en el peor caso</label>
           </div>
+          <PoiLayerPanel map={mapObj} ready={mapReady} idPrefix="ciud" onAsk={pick} />
           <SarRetroOverlay map={mapObj} ready={mapReady} date={date} today={today} />
           <PondingLayerPanel map={mapObj} ready={mapReady} idPrefix="ciud" />
         </Disclosure>
-        <FloodedRoadsLayer map={mapObj} ready={mapReady} roads={roads} params={floodLut} show={showRoads && river.ok} includePossible={showWorstMap} rain={rainRoads} />
+        <FloodedRoadsLayer map={mapObj} ready={mapReady} roads={roads} params={floodLut} show={showRoads && river.ok} includePossible={showOrange} rain={rainRoads} />
         <div className="legend citizen-legend" aria-label="Leyenda del mapa">
           <span><i className="sw sw-safe" /> Azul: {past ? 'el agua del río con el nivel de ese día (medido o reconstruido)' : 'el agua del río con el nivel más probable de esa fecha'}</span>
           {showTodayLine && <span><i className="sw sw-today" /> Línea oscura: hasta dónde llega el agua hoy</span>}
           {showWorstMap && <span><i className="sw sw-poss" /> Rayado ámbar: {past ? 'podría haber llegado (contando la incertidumbre)' : 'podría llegar (peor caso razonable)'}</span>}
           {showDepth && <span data-testid="leyenda-profundidad"><i className="sw sw-depth-1" /> {DEPTH_LABEL.shallow} · <i className="sw sw-depth-2" /> {DEPTH_LABEL.medium} · <i className="sw sw-depth-3" /> {DEPTH_LABEL.deep}</span>}
           {showRoads && roads && rainRoads && rainRoads.features.length > 0 && <span data-testid="leyenda-lluvia"><i className="sw" style={{ background: ROADS_RAIN_COLOR }} /> Violeta punteado: calles en terreno bajo con posible anegamiento por LLUVIA (no es el río)</span>}
-          {showRoads && roads && <span data-testid="leyenda-calles"><i className="sw" style={{ background: ROADS_PROBABLE_COLOR }} /> Línea roja: calles y rutas probablemente anegadas{showWorstMap && <> · <i className="sw" style={{ background: ROADS_POSSIBLE_COLOR }} /> naranja discontinua: solo en el peor caso</>}</span>}
+          {showRoads && roads && <span data-testid="leyenda-calles"><i className="sw" style={{ background: ROADS_PROBABLE_COLOR }} /> Línea roja: calles y rutas probablemente anegadas{showOrange && <> · <i className="sw" style={{ background: ROADS_POSSIBLE_COLOR }} /> naranja discontinua: solo en el peor caso</>}</span>}
           <span><i className="sw sw-none" /> Sin color: el agua no llegaría según el relieve</span>
         </div>
         <p className="help">Tocá un punto del mapa para ver ese lugar. {river.ok ? '' : 'Para esta fecha no se dibuja agua porque no hay dato ni estimación.'}</p>
-        <CreditsLine>Mapa base y calles © OpenStreetMap contributors (OpenFreeMap) · relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0)</CreditsLine>
+        <CreditsLine>Mapa base y calles © OpenStreetMap contributors (OpenFreeMap) · relieve FABDEM (Copernicus GLO-30 sin edificios ni árboles, CC BY-NC-SA 4.0) · mapa de agua: Gran Asunción, Concepción, Villeta, Alberdi y Pilar</CreditsLine>
       </section>
 
       {/* Qué hacer */}

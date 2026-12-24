@@ -897,3 +897,65 @@ export interface Affected {
   records: AffectedRecord[];
   limitations: string[];
 }
+
+/* ---- S28: zonas del corredor, defensas y lugares de referencia ---- */
+export interface PublishedFile {
+  path: string;
+  sha256: string;
+  bytes: number;
+}
+export interface Defense {
+  name: string;
+  kind: 'dique' | 'muro' | 'costanera' | 'terraplén';
+  osm_ids: number[];
+  length_m: number;
+  crest_m: number;
+  crest_max_m: number;
+  wall_m: number;
+  /** Nivel en la escala de la estación de referencia hasta el que (se estima) protege. */
+  protects_below_level_m: number;
+}
+export interface FloodZone {
+  id: string;
+  name: string;
+  station_id: string;
+  station_name: string;
+  station_zero_msnm: number;
+  station_zero_sigma_m: number;
+  bbox: [number, number, number, number];
+  width: number;
+  height: number;
+  nodata: number;
+  file: PublishedFile;
+  dem_source: { path: string; sha256: string };
+  calibration_bias_m: number;
+  note: string;
+  protection: PublishedFile | null;
+  defenses: Defense[];
+}
+export interface FloodZones {
+  dataset: 'flood-zones';
+  version: string;
+  generated_at: string;
+  notice: string;
+  license: string;
+  attribution: string;
+  margin_m: number;
+  crest_method: string;
+  pilot: { station_id: string; station_name: string; station_zero_msnm: number; protection: PublishedFile | null; defenses: Defense[] };
+  zones: FloodZone[];
+}
+/** [nombre, índice de categoría, lon, lat, índice de localidad o -1, marca] */
+export type PoiPoint = [string, number, number, number, number, string];
+export interface PoiData {
+  dataset: 'poi';
+  version: string;
+  generated_at: string;
+  license: string;
+  attribution: string;
+  osm_base: string;
+  areas: { id: string; name: string; bbox: [number, number, number, number] }[];
+  categories: { id: string; label: string }[];
+  localities: string[];
+  points: PoiPoint[];
+}

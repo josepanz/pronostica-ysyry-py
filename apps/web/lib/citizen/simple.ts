@@ -354,7 +354,7 @@ export function classifyPlain(connectLevel: number, band: WaterBand): 'safe' | '
 }
 
 export function answerForPlace(gauge: ScenarioGauge, river: RiverForDate, terrain: PlaceTerrain, lat: number): PlaceAnswer {
-  if (terrain.status === 'outside') return { tone: 'unknown', why: 'outside', detail: 'Fuera del área que podemos calcular (Gran Asunción y Limpio).' };
+  if (terrain.status === 'outside') return { tone: 'unknown', why: 'outside', detail: 'Sin mapa de agua para este lugar: solo calculamos Gran Asunción y Limpio, Concepción, Villeta, Alberdi y Pilar.' };
   if (terrain.status === 'nodata') return { tone: 'unknown', why: 'nodata', detail: 'No hay dato de relieve en ese punto.' };
   if (terrain.status === 'error') return { tone: 'unknown', why: 'error', detail: terrain.message };
   if (!river.ok) return { tone: 'unknown', why: 'river', detail: river.reason };

@@ -27,6 +27,8 @@ import type {
   PluvialManifest,
   ScenarioManifest,
   WaterProfile,
+  FloodZones,
+  PoiData,
   PilotRoads,
   Series,
   SourcesFile,
@@ -1121,3 +1123,71 @@ export const affectedSchema: z.ZodType<Affected> = z
     limitations: z.array(z.string()),
   })
   .strict();
+
+/* ---- S28: espejo Zod de contracts/flood-zones y contracts/poi ---- */
+const publishedFile = z.object({ path: z.string(), sha256: z.string(), bytes: z.number().int().min(1) }).strict();
+const defense = z
+  .object({
+    name: z.string(),
+    kind: z.enum(['dique', 'muro', 'costanera', 'terraplén']),
+    osm_ids: z.array(z.number().int()),
+    length_m: z.number().int().min(0),
+    crest_m: z.number(),
+    crest_max_m: z.number(),
+    wall_m: z.number(),
+    protects_below_level_m: z.number(),
+  })
+  .strict();
+
+export const floodZonesSchema: z.ZodType<FloodZones> = z
+  .object({
+    dataset: z.literal('flood-zones'),
+    version: z.string(),
+    generated_at: dateTime,
+    notice: z.string(),
+    license: z.string(),
+    attribution: z.string(),
+    margin_m: z.number().min(0),
+    crest_method: z.string(),
+    pilot: z
+      .object({ station_id: z.string(), station_name: z.string(), station_zero_msnm: z.number(), protection: publishedFile.nullable(), defenses: z.array(defense) })
+      .strict(),
+    zones: z.array(
+      z
+        .object({
+          id: z.string().regex(/^[a-z0-9-]+$/),
+          name: z.string(),
+          station_id: z.string(),
+          station_name: z.string(),
+          station_zero_msnm: z.number(),
+          station_zero_sigma_m: z.number(),
+          bbox: bbox4,
+          width: z.number().int().min(1),
+          height: z.number().int().min(1),
+          nodata: z.number(),
+          file: publishedFile,
+          dem_source: z.object({ path: z.string(), sha256: z.string() }).strict(),
+          calibration_bias_m: z.number(),
+          note: z.string(),
+          protection: publishedFile.nullable(),
+          defenses: z.array(defense),
+        })
+        .strict(),
+    ),
+  })
+  .strict() as unknown as z.ZodType<FloodZones>;
+
+export const poiSchema: z.ZodType<PoiData> = z
+  .object({
+    dataset: z.literal('poi'),
+    version: z.string(),
+    generated_at: dateTime,
+    license: z.string(),
+    attribution: z.string(),
+    osm_base: z.string(),
+    areas: z.array(z.object({ id: z.string(), name: z.string(), bbox: bbox4 }).strict()),
+    categories: z.array(z.object({ id: z.string(), label: z.string() }).strict()),
+    localities: z.array(z.string()),
+    points: z.array(z.tuple([z.string().min(1), z.number().int().min(0), z.number(), z.number(), z.number().int().min(-1), z.string()])),
+  })
+  .strict() as unknown as z.ZodType<PoiData>;
