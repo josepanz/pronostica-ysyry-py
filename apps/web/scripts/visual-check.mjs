@@ -1674,9 +1674,9 @@ async function e2eS27(width) {
   if (!/Concepción/.test((await page.locator('#perspectiva').textContent().catch(() => '')) ?? '')) fail('la perspectiva de la ficha no nombra la estación');
   // 3) búsqueda nacional y respuesta fuera del piloto
   const CASES = [
-    { q: 'pilar', name: /Pilar/, lat: [-27.0, -26.7], river: /Paraguay|Pilar/ },
-    { q: 'Concepcion', name: /Concepci/, lat: [-23.6, -23.2], river: /Concepci/ },
-    { q: 'encarnación', name: /Encarnaci/, lat: [-27.5, -27.2], river: /Paraná/ },
+    // S31: Pilar, Concepción y Encarnación ya tienen mapa; acá van lugares que siguen sin él
+    { q: 'Bahía Negra', name: /Bah[ií]a Negra/, lat: [-20.4, -20.0], river: /Paraguay|Bah[ií]a Negra/ },
+    { q: 'Ciudad del Este', name: /Ciudad del Este/, lat: [-25.7, -25.3], river: /Paraná/ },
   ];
   for (const c of CASES) {
     await page.goto(`${origin}${BASE}/me-llega-el-agua/`, { waitUntil: 'networkidle' });
@@ -1698,13 +1698,13 @@ async function e2eS27(width) {
     if (!c.name.test(((await out.locator('h3').first().textContent().catch(() => '')) ?? ''))) fail(`«${c.q}»: el título no lleva el nombre del lugar elegido`);
     if (!/Estación más cercana/.test(t) || !/Último nivel|Sin lectura/.test(t)) fail(`«${c.q}»: sin estación más cercana ni su nivel: ${t.slice(0, 200)}`);
     if (!c.river.test(t)) fail(`«${c.q}»: el texto no menciona el río esperado ${c.river}: ${t.slice(0, 200)}`);
-    if (c.q.startsWith('encarn')) {
-      // S29: el Paraná muestra su estación, la escala de Posadas con niveles oficiales y el aviso de represas
-      await out.getByTestId('escala-vecina').waitFor({ timeout: 15000 }).catch(() => fail('Encarnación: sin la escala argentina vecina'));
+    if (c.q === 'Ciudad del Este') {
+      // S29: el Paraná muestra su estación, la escala argentina vecina y el aviso de represas
+      await out.getByTestId('escala-vecina').waitFor({ timeout: 15000 }).catch(() => fail('Ciudad del Este: sin la escala argentina vecina'));
       const tp = ((await out.textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
-      if (!/Estación más cercana: Encarnación \(río Paraná/.test(tp)) fail(`Encarnación: no muestra la estación del Paraná: ${tp.slice(0, 220)}`);
-      if (!/Posadas/.test(tp) || !/alerta 11,00 m/.test(tp) || !/evacuación 12,00 m/.test(tp)) fail(`Encarnación: sin Posadas y sus niveles oficiales: ${tp.slice(0, 400)}`);
-      if (!/regulado por las represas/.test(tp)) fail('Encarnación: no dice que el río está regulado por represas');
+      if (!/Estación más cercana: Ciudad del Este \(río Paraná/.test(tp)) fail(`Ciudad del Este: no muestra la estación del Paraná: ${tp.slice(0, 220)}`);
+      if (!/Iguazú/.test(tp) || !/alerta/.test(tp)) fail(`Ciudad del Este: sin Puerto Iguazú y sus niveles oficiales: ${tp.slice(0, 400)}`);
+      if (!/regulado por las represas/.test(tp)) fail('Ciudad del Este: no dice que el río está regulado por represas');
     }
     await page.getByTestId('lluvia-lugar').waitFor({ timeout: 15000 }).catch(() => fail(`«${c.q}»: sin la lluvia del lugar fuera del piloto`));
     const verdict = ((await page.locator('.answer').first().textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
@@ -1810,7 +1810,13 @@ async function overlayPixels(page, selector) {
     return { blue, amber };
   }, buf.toString('base64'));
 }
-// S28 — lugares de referencia (capa y búsqueda), corredor sin mapa (Concepción, Pilar) y casilla propia de calles naranjas.
+// S28/S31 — lugares de referencia (capa y búsqueda), casilla de calles naranjas, ciudades activadas y corredor de 90 m.
+// [nombre, lat, lon, testid de la aclaración, área cuya capa debe cargarse]. Puntos en zonas bajas junto al río.
+const S31_POINTS = [
+  ['Concepción', -23.406, -57.437, 'nota-zona', 'concepcion'],
+  ['Pilar', -26.858, -58.303, 'nota-zona', 'pilar'],
+  ['Encarnación', -27.335, -55.875, 'nota-corredor', 'pr-embalse'],
+];
 async function e2eS28(width, scheme = 'light') {
   const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, colorScheme: scheme, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
@@ -1884,61 +1890,50 @@ async function e2eS28(width, scheme = 'light') {
   await page.goto(`${origin}${BASE}/mapa/?lat=${VILLETA[0]}&lon=${VILLETA[1]}`, { waitUntil: 'networkidle' });
   await page.getByTestId('nota-zona').first().waitFor({ state: 'attached', timeout: 30000 }).catch(() => fail('/mapa: la ficha de Villeta no trae el aviso'));
   if ((await page.getByText(/Sin mapa de agua para este punto/).count()) !== 0) fail('/mapa: Villeta dice «sin mapa»');
-  // Corredor sin mapa (zonas retiradas): respuesta «fuera del mapa», sin agua dibujada y sin veredicto inventado
-  for (const [name, lat, lon] of [['Concepción', -23.406, -57.437], ['Pilar', -26.858, -58.303]]) {
-    await open(lat, lon);
-    await page.getByTestId('fuera-del-mapa').waitFor({ timeout: 20000 }).catch(() => fail(`${name}: sin la respuesta de «fuera del mapa»`));
-    // El mapa base ya tiene ríos celestes: se busca el azul OSCURO de la capa de agua simulada y el rayado ámbar
-    const px = await overlayPixels(page, mapSel);
-    answersLog.push(`@${width} S28 ${name}: azul simulado ${px.blue} px, ámbar ${px.amber} px`);
-    if (px.blue > 1000 || px.amber > 100) fail(`${name}: dibuja agua sin tener mapa (${px.blue} azul, ${px.amber} ámbar)`);
-    if ((await page.locator('.answer.tone-safe, .answer.tone-likely, .answer.tone-near').count()) > 0) fail(`${name}: da un veredicto sin mapa`);
-    if ((await page.getByTestId('nota-zona').count()) !== 0) fail(`${name}: muestra aviso de una zona retirada`);
-    await page.screenshot({ path: join(shots, `s28-sin-mapa-${name.slice(0, 5)}-${tag}.png`), fullPage: false });
-    // La imagen exportada sale del mismo mapa: tampoco debe traer agua
-    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.getByRole('button', { name: /Descargar imagen/ }).click()]).catch(() => [null]);
+  // Villeta no tiene calles: ni la leyenda (ni la imagen, que sale de ella) muestran líneas de calles
+  await open(...VILLETA);
+  await page.waitForTimeout(1500);
+  if ((await page.getByTestId('leyenda-calles').count()) + (await page.getByTestId('leyenda-lluvia').count()) !== 0) fail('Villeta: la leyenda muestra líneas de calles que no hay');
+  await page.screenshot({ path: join(shots, `s31-villeta-leyenda-${tag}.png`), fullPage: false });
+  // S31: ciudades activadas y corredor. Respuesta, aclaración, agua dibujada y exportación
+  const downloadImage = async (name, file) => {
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 90000 }), page.getByRole('button', { name: /Descargar imagen/ }).click()]).catch(() => [null]);
     if (!dl) fail(`${name}: no se pudo descargar la imagen`);
-    else {
-      const buf = await readDownload(dl);
-      writeFileSync(join(shots, `s28-export-${name.slice(0, 5)}-${tag}.png`), buf);
-      const ex = await page.evaluate(async (b64) => {
-        const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode();
-        const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
-        const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
-        const d = x.getImageData(0, Math.floor(img.height * 0.2), c.width, Math.floor(img.height * 0.55)).data;
-        let amber = 0;
-        for (let i = 0; i < d.length; i += 4) if (d[i] > 215 && d[i + 1] > 130 && d[i + 1] < 200 && d[i + 2] < 90) amber++;
-        return { amber };
-      }, buf.toString('base64'));
-      if (ex.amber > 100) fail(`${name}: la imagen exportada trae rayado ámbar (${ex.amber} px)`);
-    }
-    if (name === 'Concepción') {
-      // GIF (mismo compositor que el video): todos los cuadros salen del mismo mapa, sin agua
-      await page.getByRole('button', { name: 'En 1 semana', exact: true }).click();
-      await page.getByTestId('descargar-gif').click();
-      await page.waitForFunction(() => document.querySelector('[data-testid=exportacion-lista]')?.getAttribute('data-kind') === 'gif', null, { timeout: 120000 }).catch(() => fail('sin mapa: el GIF nunca terminó'));
-      const gif = await page.evaluate(async () => {
-        const img = document.querySelector('[data-testid=exportacion-lista] img');
-        if (!img) return null;
-        await img.decode();
-        const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
-        const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
-        const d = x.getImageData(0, Math.floor(c.height * 0.2), c.width, Math.floor(c.height * 0.55)).data;
-        let amber = 0;
-        for (let i = 0; i < d.length; i += 4) if (d[i] > 215 && d[i + 1] > 130 && d[i + 1] < 200 && d[i + 2] < 90) amber++;
-        return { amber };
-      });
-      if (!gif) fail('sin mapa: el GIF no tiene vista previa');
-      else if (gif.amber > 100) fail(`sin mapa: el GIF trae rayado ámbar (${gif.amber} px)`);
-    }
+    else writeFileSync(join(shots, file), await readDownload(dl));
+  };
+  for (const [name, lat, lon, note, area] of S31_POINTS) {
+    await open(lat, lon);
+    await page.getByTestId(note).first().waitFor({ timeout: 40000 }).catch(() => fail(`${name}: la respuesta no trae la aclaración`));
+    const text = (await page.getByTestId(note).first().textContent().catch(() => '')) ?? '';
+    if (!(note === 'nota-zona' ? /muy incierta/ : /gruesa e incierta/).test(text) || !/cota/.test(text)) fail(`${name}: aclaración incompleta`);
+    if ((await page.getByTestId('fuera-del-mapa').count()) !== 0) fail(`${name}: dice «fuera del mapa»`);
+    await page.waitForFunction(() => document.querySelector('.answer.tone-safe, .answer.tone-likely, .answer.tone-near'), null, { timeout: 40000 }).catch(() => fail(`${name}: no da respuesta`));
+    await page.waitForFunction((a) => (document.querySelector('[data-testid=zonas-mapa]')?.getAttribute('data-zones') ?? '').includes(a), area, { timeout: 60000 }).catch(() => fail(`${name}: no cargó la capa de agua ${area}`));
+    await page.getByTestId('aviso-zona-mapa').waitFor({ timeout: 30000 }).catch(() => fail(`${name}: el mapa no lleva el aviso`));
+    await page.waitForTimeout(2500);
+    const px = await overlayPixels(page, mapSel);
+    const title = (await page.locator('.answer .answer-title').first().textContent().catch(() => '')) ?? '';
+    answersLog.push(`@${width} S31 ${name}: azul ${px.blue} px, ámbar ${px.amber} px · ${title}`);
+    if (px.blue < 500) fail(`${name}: el mapa casi no muestra agua (${px.blue} px)`);
+    if ((await page.getByTestId('leyenda-calles').count()) !== 0) fail(`${name}: leyenda con calles que no hay`);
+    await page.screenshot({ path: join(shots, `s31-${name.slice(0, 5)}-${tag}.png`), fullPage: false });
+    await page.getByTestId('respuesta').screenshot({ path: join(shots, `s31-respuesta-${name.slice(0, 5)}-${tag}.png`) });
+    if (name === 'Pilar' || name === 'Encarnación') await downloadImage(name, `s31-export-${name.slice(0, 5)}-${tag}.png`);
+    await page.goto(`${origin}${BASE}/escenarios/?fuente=combinada&lat=${lat}&lon=${lon}`, { waitUntil: 'networkidle' });
+    await page.getByTestId(note).first().waitFor({ timeout: 40000 }).catch(() => fail(`/escenarios ${name}: sin aclaración`));
+    await page.getByTestId('veredicto-lugar').first().waitFor({ timeout: 40000 }).catch(() => fail(`/escenarios ${name}: sin veredicto`));
+    await page.goto(`${origin}${BASE}/mapa/?lat=${lat}&lon=${lon}`, { waitUntil: 'networkidle' });
+    await page.getByTestId(note).first().waitFor({ state: 'attached', timeout: 40000 }).catch(() => fail(`/mapa ${name}: la ficha no trae la aclaración`));
+    await page.waitForFunction((a) => (document.querySelector('[data-testid=agua-mapa] [data-testid=zonas-mapa]')?.getAttribute('data-zones') ?? '').includes(a), area, { timeout: 60000 }).catch(() => fail(`/mapa ${name}: no pintó el agua`));
   }
-  // /escenarios: un punto sin mapa lo dice y no agrega capas de zona
-  await page.goto(`${origin}${BASE}/escenarios/?fuente=combinada&lat=-23.406&lon=-57.437`, { waitUntil: 'networkidle' });
-  await page.getByText(/Sin mapa de agua para este punto: solo calculamos Gran Asunción, Limpio y Villeta\./).waitFor({ timeout: 20000 }).catch(() => fail('/escenarios: un punto de Concepción no dice «sin mapa»'));
-  if (/concepcion|pilar|alberdi/.test((await page.getByTestId('zonas-mapa').getAttribute('data-zones')) ?? '')) fail('/escenarios: cargó capas de zona retiradas');
-  // /mapa: casilla de lugares y ficha del punto sin mapa de agua
-  await page.goto(`${origin}${BASE}/mapa/?lat=-23.406&lon=-57.437`, { waitUntil: 'networkidle' });
-  await page.getByText(/Sin mapa de agua para este punto/).first().waitFor({ timeout: 20000 }).catch(() => fail('/mapa: un punto de Concepción no dice «sin mapa»'));
+  // Fuera del corredor sigue «sin mapa», sin veredicto inventado
+  await open(-22.5, -55.7);
+  await page.getByTestId('fuera-del-mapa').waitFor({ timeout: 20000 }).catch(() => fail('fuera del corredor: sin la respuesta de «fuera del mapa»'));
+  if ((await page.locator('.answer.tone-safe, .answer.tone-likely, .answer.tone-near').count()) > 0) fail('fuera del corredor: da un veredicto sin mapa');
+  await page.goto(`${origin}${BASE}/escenarios/?fuente=combinada&lat=-22.5&lon=-55.7`, { waitUntil: 'networkidle' });
+  await page.getByText(/Sin mapa de agua para este punto: solo calculamos Gran Asunción, Limpio, Villeta, Concepción, Alberdi y Pilar, y una franja/).waitFor({ timeout: 20000 }).catch(() => fail('/escenarios: fuera del corredor no dice «sin mapa» con las áreas publicadas'));
+  await page.goto(`${origin}${BASE}/mapa/?lat=-22.5&lon=-55.7`, { waitUntil: 'networkidle' });
+  await page.getByText(/Sin mapa de agua para este punto/).first().waitFor({ timeout: 20000 }).catch(() => fail('/mapa: fuera del corredor no dice «sin mapa»'));
   await page.waitForFunction(() => Number(document.querySelector('[data-testid=poi-panel]')?.getAttribute('data-poi-applied') ?? 0) > 100, null, { timeout: 20000 }).catch(() => fail('/mapa: sin capa de lugares'));
   if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail('desborde horizontal');
   for (const e of errors) consoleNotes.push(`s28 @${width}: ${e}`);

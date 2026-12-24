@@ -11,7 +11,7 @@ import { formatDistance } from '@/lib/geo/haversine';
 import { todayInAsuncion } from '@/lib/scenarios/trend';
 
 /** Qué podemos decir de un lugar fuera del mapa de inundación: estación DMH más cercana, nivel de hoy, perspectiva y aclaraciones. */
-export function OutsideRiver({ name, lat, lon, scenario = 'probable' }: { name: string; lat: number; lon: number; scenario?: CitizenScenario }) {
+export function OutsideRiver({ name, lat, lon, scenario = 'probable', covered }: { name: string; lat: number; lon: number; scenario?: CitizenScenario; covered?: string }) {
   const [stations, setStations] = useState<Station[] | null>(null);
   const [outlook, setOutlook] = useState<{ id: string; data: Outlook | null } | null>(null);
   const [gauges, setGauges] = useState<UpstreamStationSummary[]>([]);
@@ -24,7 +24,7 @@ export function OutsideRiver({ name, lat, lon, scenario = 'probable' }: { name: 
       alive = false;
     };
   }, []);
-  const info = useMemo(() => (stations ? classifyOutside(lat, lon, stations) : null), [stations, lat, lon]);
+  const info = useMemo(() => (stations ? classifyOutside(lat, lon, stations, covered) : null), [stations, lat, lon, covered]);
   const river = info?.station.river;
   const stationId = info && (river === 'Paraguay' || isParanaOutlook(info.station.id)) ? info.station.id : null;
   const mainId = info?.station.id;

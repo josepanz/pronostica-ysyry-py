@@ -1,5 +1,7 @@
 # Experiencia de usuario: reglas de divulgación progresiva (S26)
 
+**Idioma / Language:** [Español](ux.md) · [English](ux.en.md)
+
 Público: paraguayos y paraguayas sin formación técnica, casi siempre desde el celular. Demasiada información abruma y la gente no
 se anima a probar. **No se quita información: se agrupa mejor.**
 
@@ -68,8 +70,14 @@ Reglas:
   nombre, tipo y «¿Me llega el agua aquí?».
 - La búsqueda muestra un grupo «Lugares de referencia» mientras se escribe (desde 3 letras), con «cerca de Barrio, Ciudad».
   Otro grupo (barrios y ciudades) puede convivir: cada grupo tiene su título.
-- Fuera de toda área con mapa se dice «sin mapa de agua» y en qué ciudades sí hay. Hoy tienen mapa el área
-  piloto (Gran Asunción y Limpio) y Villeta. En una zona como Villeta, el aviso «estimación más incierta» va siempre a la vista y el porqué se pliega.
+- Fuera de toda área con mapa se dice «sin mapa de agua» y en qué ciudades sí hay. La lista sale de los archivos
+  publicados. En las zonas y en el corredor la aclaración va siempre a la vista; el detalle de la prueba se pliega (S31).
 - Defensas: «Detrás de la costanera o defensa: protegido mientras el río en X no supere ~N m (estimado…)». Si la última lectura
   ya supera N, se agrega «no cuentes con esa protección».
 - Las calles naranjas tienen casilla propia (encendida por defecto); rojo y violeta no cambian.
+
+## Corredor y leyenda (S31)
+
+- Los tramos de 90 m se descargan recién al mover o alejar el mapa (zoom ≥ 8); centrado y acercado en Gran Asunción no se bajan.
+- Las líneas de calles (roja, naranja, violeta) están en la leyenda —y en la imagen exportada— solo si la vista toca el área con
+  calles; si además se ve fuera, se aclara «(solo en Gran Asunción y Limpio)».

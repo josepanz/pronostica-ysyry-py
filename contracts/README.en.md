@@ -24,6 +24,7 @@ The pipelines write to `data/published/v1/`; the web serves them at `<basePath>/
 | `scenarios/flood-calibration.json` | `flood-calibration.schema.json` |
 | `roads/pilot-roads.json` | `pilot-roads.schema.json` |
 | `scenarios/zones.json` (+ `connect-level-<zona>.tif`, `protection-*.tif`, `defenses.geojson`) | `flood-zones.schema.json` |
+| `scenarios/corridor.json` (+ `corridor-<tramo>.tif`, `dem/corridor-<tramo>.tif`) | `flood-corridor.schema.json` |
 | `poi/places.json` | `poi.schema.json` |
 | `pluvial/manifest.json` (+ `pluvial/ponding-*.tif`) | `pluvial-manifest.schema.json` |
 | `rain/{area_id}.json` (+ `rain/{area_id}.csv`) | `rain-series.schema.json` |

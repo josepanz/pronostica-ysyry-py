@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { WaterProfile } from '@/lib/contracts';
 import { valueAt } from '@/lib/scenarios/rasterLoad';
-import { ZONE_UNCERTAIN, lastStationLevel, protectionSentences, type MapArea } from '@/lib/zones/areas';
+import { ZONE_UNCERTAIN, cityWarning, corridorWarning, lastStationLevel, protectionSentences, type MapArea } from '@/lib/zones/areas';
 import { Disclosure } from './Disclosure';
 
 const m1 = (n: number) => n.toFixed(1).replace('.', ',');
@@ -32,7 +32,28 @@ export function PlaceZoneNote({ area, profile, lat, lon }: { area: MapArea | nul
           {prot.warning && <> <strong>{prot.warning}</strong></>}
         </p>
       )}
-      {area.zone && (
+      {area.zone?.very_uncertain && (
+        <div data-testid="nota-zona">
+          <p className="msg msg-warn" role="note">
+            <strong>{cityWarning([area])}</strong>
+          </p>
+          <Disclosure title="Qué tan bien anduvo la prueba" className="answer-more" memoryKey="zona-incierta">
+            <p>
+              Comparado con imágenes de satélite (13 y 18 de diciembre de 2026), de cada 100 partes pintadas fuera del cauce, entre{' '}
+              {Math.round(Math.min(...(area.zone.false_alarm ?? [0])) * 100)} y {Math.round(Math.max(...(area.zone.false_alarm ?? [0])) * 100)} no tenían agua visible (el satélite no ve bajo techos ni árboles). Nivel: escala de {area.stationName}, cero estimado (±
+              {m1(area.zone.station_zero_sigma_m)} m). {area.zone.note}
+            </p>
+          </Disclosure>
+        </div>
+      )}
+      {area.tramo && (
+        <div data-testid="nota-corredor">
+          <p className="msg msg-warn" role="note">
+            <strong>{corridorWarning([area])}</strong>
+          </p>
+        </div>
+      )}
+      {area.zone && !area.zone.very_uncertain && (
         <div data-testid="nota-zona">
           <p className="msg msg-warn" role="note">
             <strong>Estimación más incierta:</strong> en {area.name} el mapa {ZONE_UNCERTAIN}

@@ -14,6 +14,8 @@ export interface WaterParams {
   lut: Float32Array;
   lutSouth: number;
   lutNorth: number;
+  /** Eje de la tabla: latitud (por defecto, río Paraguay) o longitud (río Paraná, S31). En 'lon', `lutSouth`/`lutNorth` son oeste/este. */
+  axis: 'lat' | 'lon';
   showWorst: boolean;
   showToday: boolean;
   /** true: el agua central se colorea por clases de profundidad (<0,5 / 0,5–1,5 / >1,5 m sobre el terreno). */
@@ -32,7 +34,7 @@ const flatLut = (v: number): Float32Array => {
 };
 
 /** Sin agua en ningún lado (cota muy baja). */
-export const NO_WATER: Partial<WaterParams> = { lut: flatLut(-1e4), lutSouth: -26, lutNorth: -25, showWorst: false, showToday: false, depth: false };
+export const NO_WATER: Partial<WaterParams> = { lut: flatLut(-1e4), lutSouth: -26, lutNorth: -25, axis: 'lat', showWorst: false, showToday: false, depth: false };
 
 export interface RasterField {
   width: number;
@@ -75,6 +77,9 @@ uniform float u_lutSouth;
 uniform float u_lutNorth;
 uniform float u_north;
 uniform float u_south;
+uniform float u_west;
+uniform float u_east;
+uniform int u_axis;
 uniform float u_opacity;
 uniform int u_depth;
 uniform int u_showWorst;
@@ -93,10 +98,10 @@ bool fetchValue(sampler2D t, vec2 uv, vec2 range, out float v) {
 
 vec4 paint(vec3 rgb, float a) { return vec4(rgb * a, a); }
 
-// Cotas del agua (x: central, y: peor caso, z: hoy) a la latitud del píxel, interpoladas de la tabla.
+// Cotas del agua (x: central, y: peor caso, z: hoy) a la latitud (o longitud) del píxel, interpoladas de la tabla.
 vec3 surface(vec2 uv) {
-  float lat = u_north - uv.y * (u_north - u_south);
-  float t = clamp((lat - u_lutSouth) / (u_lutNorth - u_lutSouth), 0.0, 1.0) * float(${LUT_N - 1});
+  float pos = u_axis == 1 ? u_west + uv.x * (u_east - u_west) : u_north - uv.y * (u_north - u_south);
+  float t = clamp((pos - u_lutSouth) / (u_lutNorth - u_lutSouth), 0.0, 1.0) * float(${LUT_N - 1});
   int i = min(${LUT_N - 2}, int(floor(t)));
   float f = t - float(i);
   return mix(u_lut[i].xyz, u_lut[i + 1].xyz, f);
@@ -331,6 +336,9 @@ export class WaterLayer implements CustomLayerInterface {
     gl.uniform2f(this.loc(gl, 'u_texel'), 1 / f.width, 1 / f.height);
     gl.uniform1f(this.loc(gl, 'u_north'), f.bbox[3]);
     gl.uniform1f(this.loc(gl, 'u_south'), f.bbox[1]);
+    gl.uniform1f(this.loc(gl, 'u_west'), f.bbox[0]);
+    gl.uniform1f(this.loc(gl, 'u_east'), f.bbox[2]);
+    gl.uniform1i(this.loc(gl, 'u_axis'), p.axis === 'lon' ? 1 : 0);
     gl.uniform1f(this.loc(gl, 'u_opacity'), p.opacity);
     gl.uniform1i(this.loc(gl, 'u_depth'), p.depth ? 1 : 0);
     gl.uniform1i(this.loc(gl, 'u_showWorst'), p.showWorst ? 1 : 0);

@@ -11,6 +11,7 @@ import { clickedPoi } from '@/lib/poi/layer';
 import { PRECISION_LABEL } from '@/lib/labels';
 import { countWithoutLocation } from '@/lib/stations';
 import { EmasLayerPanel } from './EmasLayerPanel';
+import { MapWater } from './MapWater';
 import { PoiLayerPanel } from './PoiLayerPanel';
 import { PondingLayerPanel } from './PondingLayerPanel';
 import { SarLayerPanel } from './SarLayerPanel';
@@ -63,6 +64,8 @@ export default function MapView({ stations, manifest, hydro, point, flyTo, onCen
     map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
     map.on('load', () => {
       loaded.current = true;
+      // La capa de agua dibuja en Mercator.
+      map.setProjection({ type: 'mercator' });
       setMapObj(map);
       setReady(true);
     });
@@ -233,6 +236,7 @@ export default function MapView({ stations, manifest, hydro, point, flyTo, onCen
       <SiaguapyLayerPanel map={mapObj} ready={ready} idPrefix="mapa" />
       {error && <div className="msg msg-error" role="alert">{error}</div>}
       <div ref={box} className="map" aria-label="Mapa interactivo" />
+      <MapWater map={mapObj} ready={ready} />
       <div className="legend" aria-label="Leyenda">
         <span><i className="swatch swatch-station" /> Estación</span>
         <span><i className="swatch swatch-approx" /> Estación con ubicación aproximada</span>

@@ -72,8 +72,15 @@ Rules:
   name, type and "¿Me llega el agua aquí?" (Will the water reach me here?).
 - The search shows a "Lugares de referencia" (Reference places) group while typing (from 3 letters), with "cerca de Barrio, Ciudad" (near Neighbourhood, City).
   Another group (neighbourhoods and cities) can coexist: each group has its title.
-- Outside any area with a map it says "sin mapa de agua" (no water map) and in which cities there is one. Today the pilot
-  area (Greater Asunción and Limpio) and Villeta have a map. In a zone such as Villeta, the notice "estimación más incierta" (more uncertain estimate) is always visible and the reason is collapsed.
+- Outside any area with a map it says "sin mapa de agua" (no water map) and in which cities there is one. The list comes from the published
+  files. In the zones and in the corridor the notice is always visible; the details of the test are collapsed (S31).
 - Defences: "Detrás de la costanera o defensa: protegido mientras el río en X no supere ~N m (estimado…)" (Behind the riverfront road or flood defence: protected as long as the river at X does not exceed ~N m (estimated…)). If the latest reading
   already exceeds N, "no cuentes con esa protección" (do not count on that protection) is added.
 - Orange streets have their own checkbox (on by default); red and violet do not change.
+
+## Corridor and legend (S31)
+
+- The 90 m stretches are downloaded only when the map is moved or zoomed out (zoom ≥ 8); they are not fetched while centred and zoomed in
+  on Greater Asunción.
+- The street lines (red, orange, violet) appear in the legend —and in the exported image— only if the view touches the area with streets;
+  if it also shows other places, it states «(solo en Gran Asunción y Limpio)» *("only in Greater Asunción and Limpio")*.

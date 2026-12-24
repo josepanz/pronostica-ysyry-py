@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pronostica-ysyry-py/v1/flood-corridor",
+  "description": "Mapa de agua grueso (90 m) del corredor de los ríos Paraguay y Paraná (S31). Experimental, no oficial.",
+  "type": "object",
+  "required": [
+    "dataset",
+    "version",
+    "generated_at",
+    "notice",
+    "license",
+    "attribution",
+    "resolution_m",
+    "split_lon",
+    "confluence",
+    "tramos",
+    "parana",
+    "sin_mapa"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": {
+      "const": "flood-corridor"
+    },
+    "version": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notice": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "attribution": {
+      "type": "string"
+    },
+    "resolution_m": {
+      "type": "number"
+    },
+    "split_lon": {
+      "type": "number"
+    },
+    "confluence": {
+      "type": "object",
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        }
+      }
+    },
+    "tramos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "river",
+          "axis",
+          "reservoir",
+          "bbox",
+          "width",
+          "height",
+          "nodata",
+          "file",
+          "dem_source",
+          "calibration_bias_m",
+          "calibration_fitted",
+          "passes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "river": {
+            "enum": [
+              "paraguay",
+              "parana"
+            ]
+          },
+          "axis": {
+            "enum": [
+              "lat",
+              "lon"
+            ]
+          },
+          "reservoir": {
+            "type": "boolean"
+          },
+          "bbox": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "nodata": {
+            "type": "number"
+          },
+          "file": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "dem_source": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "calibration_bias_m": {
+            "type": "number"
+          },
+          "calibration_fitted": {
+            "type": "boolean"
+          },
+          "passes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "date",
+                "obs_cells"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "date": {
+                  "type": "string"
+                },
+                "obs_cells": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "offset_m": {
+                  "type": "number"
+                },
+                "false_alarm_uncalibrated": {
+                  "type": "number"
+                },
+                "false_alarm": {
+                  "type": "number"
+                },
+                "hit_rate": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "parana": {
+      "type": "object",
+      "required": [
+        "stations",
+        "reservoir",
+        "rise_quantiles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "stations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "lon",
+              "lat",
+              "zero_msnm",
+              "zero_sigma_m",
+              "source",
+              "source_url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "lon": {
+                "type": "number"
+              },
+              "lat": {
+                "type": "number"
+              },
+              "zero_msnm": {
+                "type": "number"
+              },
+              "zero_sigma_m": {
+                "type": "number"
+              },
+              "source": {
+                "type": "string"
+              },
+              "source_url": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reservoir": {
+          "type": "object",
+          "required": [
+            "station_id",
+            "name",
+            "official_level_m",
+            "official_source_url",
+            "water_dem_m",
+            "median_level_m",
+            "zero_msnm",
+            "zero_sigma_m"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "station_id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "official_level_m": {
+              "type": "number"
+            },
+            "official_source_url": {
+              "type": "string"
+            },
+            "water_dem_m": {
+              "type": "number"
+            },
+            "median_level_m": {
+              "type": "number"
+            },
+            "zero_msnm": {
+              "type": "number"
+            },
+            "zero_sigma_m": {
+              "type": "number"
+            }
+          }
+        },
+        "rise_quantiles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        }
+      }
+    },
+    "sin_mapa": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

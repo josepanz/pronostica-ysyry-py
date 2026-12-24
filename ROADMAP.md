@@ -1,5 +1,7 @@
 # Roadmap
 
+**Idioma / Language:** [Español](ROADMAP.md) · [English](ROADMAP.en.md)
+
 Fuente de verdad: [docs/PLAN.md](docs/PLAN.md). Estado al 2026-12-20. Leyenda: ✅ hecho · 🟡 en curso · ⬜ planificado.
 
 ## 0.1 — Observatorio de nivel de río y punto (✅)
@@ -34,6 +36,7 @@ validación a la vista; el modelo se reentrena cada día con los datos nuevos.
 
 - ✅ S29 Río Paraná y Pilcomayo/Chaco: escalas INA con niveles oficiales, respuesta por río fuera del piloto y estaciones agrupadas por río; perspectiva del Paraná evaluada y retenida (no fue confiable). Regla general: se publica hasta el último plazo con banda 10–90 % que acertó ≥ 70 %; los tramos intermedios que no llegan se avisan como «menos confiables».
 - ✅ S30 «Qué dice la prensa»: recolector automático de titulares (solo RSS/sitemaps de noticias, sin claves) sobre la crecida y los anegamientos, con filtro, sin duplicados, retención de 90 días y enlace a la nota original (`docs/data-sources/noticias.md`).
+- ✅ S31 Concepción, Alberdi y Pilar activadas (aviso «muy incierta») y mapa de agua grueso (90 m) del corredor de los ríos Paraguay (Vallemí → confluencia) y Paraná (confluencia → Encarnación), con falsa alarma por tramo; leyenda de calles solo donde hay calles. Pendiente: validar con observación local y cero oficial de las escalas del Paraguay.
 
 ## Baja prioridad
 

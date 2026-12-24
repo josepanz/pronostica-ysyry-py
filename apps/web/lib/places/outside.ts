@@ -1,12 +1,10 @@
 /**
- * Respuesta para lugares FUERA del mapa de inundación por el río (S27): hoy solo Gran Asunción, Limpio y Villeta tienen relieve y
- * perfil del agua (Villeta sin calibración local: estimación más incierta). Para el resto del país decimos lo que sí sabemos (la
+ * Respuesta para lugares FUERA del mapa de inundación por el río (S27). Dónde hay mapa sale de los archivos publicados. Para el resto del país decimos lo que sí sabemos (la
  * estación DMH más cercana, su nivel de hoy, su perspectiva si está publicada, la lluvia) y lo que NO (no hay mapa del río aquí).
  * Paraná y Pilcomayo (S29) muestran su propio río.
  */
 import type { Station } from '../contracts';
 import { haversineMeters } from '../geo/haversine';
-import { COVERED_AREAS } from '../zones/areas';
 
 export type OutsideKind = 'paraguay' | 'parana' | 'chaco' | 'otro' | 'lejos';
 
@@ -20,7 +18,7 @@ export interface OutsideInfo {
   secondary?: { station: Station; km: number };
 }
 
-export const NO_RIVER_MAP = `El mapa de inundación por el río todavía no cubre esta zona (hoy solo ${COVERED_AREAS}).`;
+export const noRiverMap = (covered: string) => `El mapa de inundación por el río todavía no cubre esta zona (hoy solo ${covered}).`;
 /** Hasta esta distancia (km) una estación se considera «cercana» del mismo río. */
 export const NEAR_STATION_KM = 120;
 /** Hasta esta distancia (km) un lugar del Chaco se atiende con la estación del Pilcomayo. */
@@ -47,7 +45,8 @@ export function riverLonAt(lat: number, stations: readonly Station[]): number | 
   return null;
 }
 
-export function classifyOutside(lat: number, lon: number, stations: readonly Station[]): OutsideInfo | null {
+export function classifyOutside(lat: number, lon: number, stations: readonly Station[], covered = 'Gran Asunción y Limpio'): OutsideInfo | null {
+  const NO_RIVER_MAP = noRiverMap(covered);
   let best: { s: Located; m: number } | null = null;
   for (const s of stations) {
     if (!located(s)) continue;

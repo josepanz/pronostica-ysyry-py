@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { Outlook, OutlookRow, PlacesIndex, ScenarioGauge, Station, WaterProfile } from '@/lib/contracts';
 import { placesIndexSchema, outlookSchema, outlookHistorySchema, reconstructedSchema } from '@/lib/schemas';
 import { createPlaceSearcher, editDistance, normalize } from '@/lib/places/search';
-import { classifyOutside, NO_RIVER_MAP, riverLonAt } from '@/lib/places/outside';
+import { classifyOutside, noRiverMap, riverLonAt } from '@/lib/places/outside';
 import { riverForDate, riverForScenario } from '@/lib/citizen/simple';
 import { OUTLOOK_STATIONS, stationLevelsOn } from '@/lib/outlook/shared';
 import { waterBand } from '@/lib/scenarios/model';
@@ -92,7 +92,7 @@ describe('lugares fuera del mapa de inundación (S27)', () => {
     const o = classifyOutside(-23.5, -57.3, stations);
     expect(o?.kind).toBe('paraguay');
     expect(o?.station.name).toBe('Concepción');
-    expect(o?.notes.join(' ')).toContain(NO_RIVER_MAP);
+    expect(o?.notes.join(' ')).toContain(noRiverMap('Gran Asunción y Limpio'));
     expect(o?.km).toBeLessThan(30);
   });
   it('Paraná: muestra su río y avisa que está regulado por represas', () => {

@@ -1,0 +1,41 @@
+# S31: corredor de los ríos Paraguay (Vallemí → confluencia) y Paraná (confluencia → Encarnación) a 90 m, como franja alrededor del
+# cauce. `band` = franja que le toca a cada tramo (latitud en el Paraguay, longitud en el Paraná). Las celdas de Gran Asunción,
+# Limpio y de las zonas de 30 m (flood_zones.yml) quedan sin dato en el corredor.
+resolution_arcsec: 3
+buffer_km: { paraguay: 10, parana: 8 }
+# La presa de Yacyretá separa el río Paraná regulado aguas abajo (escalas con cero oficial) del embalse.
+split_lon: -56.72
+
+tramos:
+  - { id: py-vallemi, name: "Vallemí – Concepción", river: paraguay, band: [-23.40, -22.10] }
+  - { id: py-concepcion, name: "Concepción – Rosario", river: paraguay, band: [-24.45, -23.40] }
+  - { id: py-rosario, name: "Rosario – Asunción", river: paraguay, band: [-25.40, -24.45] }
+  - { id: py-asuncion, name: "Asunción – Alberdi", river: paraguay, band: [-26.20, -25.40] }
+  - { id: py-alberdi, name: "Alberdi – Pilar", river: paraguay, band: [-26.90, -26.20] }
+  - { id: py-pilar, name: "Pilar – confluencia", river: paraguay, band: [-27.33, -26.90] }
+  - { id: pr-confluencia, name: "Confluencia – Itá Pirú", river: parana, band: [-58.65, -57.90] }
+  - { id: pr-itacora, name: "Itá Corá – Itá Ibaté", river: parana, band: [-57.90, -57.20] }
+  - { id: pr-ayolas, name: "Itá Ibaté – Ayolas", river: parana, band: [-57.20, -56.72] }
+  - { id: pr-embalse, name: "Embalse de Yacyretá – Encarnación", river: parana, band: [-56.72, -55.55], reservoir: true }
+
+# Ceros de escala OFICIALES (datum IGN Argentina) de la margen argentina del Paraná: mismo río, orilla de enfrente.
+parana_stations:
+  - { id: ina-19, name: Corrientes, lon: -58.839, lat: -27.464, zero_msnm: 42.39, zero_sigma_m: 0.6, source: "INA, ficha de la estación (cero_ign)", source_url: "https://alerta.ina.gob.ar/a5/obs/puntual/estaciones/19" }
+  - { id: ina-17, name: Itatí, lon: -58.244, lat: -27.267, zero_msnm: 45.66, zero_sigma_m: 0.6, source: "INA, ficha de la estación (cero_ign)", source_url: "https://alerta.ina.gob.ar/a5/obs/puntual/estaciones/17" }
+  - { id: ina-16, name: Itá Ibaté, lon: -57.333, lat: -27.423, zero_msnm: 52.42, zero_sigma_m: 0.6, source: "INA, ficha de la estación (cero_ign)", source_url: "https://alerta.ina.gob.ar/a5/obs/puntual/estaciones/16" }
+  # 61,13 m IGN = línea de ribera a 3,72 m de la escala local (art. 1 de la resolución; su considerando dice 9,72 m, incompatible
+  # con el nivel de alerta de 3,5 m y con los ceros de aguas abajo): 61,13 − 3,72 = 57,41.
+  - { id: ina-15, name: Ituzaingó, lon: -56.700, lat: -27.583, zero_msnm: 57.41, zero_sigma_m: 0.8, source: "ICAA Corrientes, res. 095/2018 (sobre informe de la EBY)", source_url: "https://icaa.gov.ar/wp-content/uploads/2025/10/Res095_18_Lin_Rib_Ituz.pdf" }
+
+reservoir:
+  station_id: ina-14
+  name: Posadas
+  official_level_m: 83.0
+  official_source_url: "https://www.abc.com.py/edicion-impresa/economia/el-embalse-de-yacyreta-sigue-sobre-la-cota-83-m-549952.html"
+  zero_sigma_m: 1.0
+  series_since: "2011-03-01"
+
+sin_mapa:
+  - { name: "Alto Paraná (Ciudad del Este, Salto del Guairá, embalse de Itaipú)", reason: "No hay cero de escala publicado y el río varía decenas de metros dentro de un cañón o embalse: no se puede calcular con honestidad." }
+  - { name: "Río Paraguay al norte de Vallemí (Fuerte Olimpo, Bahía Negra)", reason: "Humedales muy planos del Pantanal y ceros estimados: un mapa pintaría agua casi en todos lados." }
+  - { name: "Pilcomayo, Chaco y afluentes (Tebicuary, Jejuí, Ypané…)", reason: "No hay escalas suficientes ni ceros para calcular la altura del agua." }
