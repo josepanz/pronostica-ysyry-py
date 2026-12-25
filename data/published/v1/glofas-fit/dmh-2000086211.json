@@ -407,7 +407,7 @@
   "residual": {
     "mae_m": 1.05,
     "rmse_m": 1.31,
-    "bias_m": -0.0,
+    "bias_m": 0.0,
     "mae_m_train_half": 1.072,
     "mae_m_test_half": 1.179,
     "n_test": 922

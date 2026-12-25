@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086134",
-  "generated_at": "2026-12-24T17:39:02Z",
+  "generated_at": "2026-12-24T23:57:36Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
@@ -1049,7 +1049,7 @@
   "glofas_signal": {
     "reference_date": "2026-12-24",
     "reference_discharge_m3s": 3183.2,
-    "fetched_at": "2026-12-24T17:32:34Z",
+    "fetched_at": "2026-12-24T23:45:18Z",
     "points": [
       {
         "date": "2027-01-31",

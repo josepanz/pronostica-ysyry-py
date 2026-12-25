@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086288",
-  "generated_at": "2026-12-24T11:48:07Z",
+  "generated_at": "2026-12-25T00:08:41Z",
   "model_version": "0.1.0",
   "protocol": {
     "origins": "octubre–marzo, cada 3 días",
@@ -150,13 +150,13 @@
       "period": "confirmacion",
       "horizon_days": 7,
       "model": "persist",
-      "n": 78,
-      "mae_m": 0.489,
-      "pinball_m": 0.163,
-      "coverage": 0.705,
+      "n": 79,
+      "mae_m": 0.497,
+      "pinball_m": 0.165,
+      "coverage": 0.696,
       "width_m": 1.333,
-      "pinball_cal_m": 0.166,
-      "coverage_cal": 0.654,
+      "pinball_cal_m": 0.169,
+      "coverage_cal": 0.646,
       "width_cal_m": 1.155
     },
     {
@@ -164,56 +164,56 @@
       "period": "confirmacion",
       "horizon_days": 7,
       "model": "clim",
-      "n": 78,
-      "mae_m": 1.334,
-      "pinball_m": 0.482,
-      "coverage": 0.462,
-      "width_m": 2.926,
-      "pinball_cal_m": 0.518,
-      "coverage_cal": 0.372,
-      "width_cal_m": 2.365
+      "n": 79,
+      "mae_m": 1.382,
+      "pinball_m": 0.502,
+      "coverage": 0.456,
+      "width_m": 2.93,
+      "pinball_cal_m": 0.538,
+      "coverage_cal": 0.367,
+      "width_cal_m": 2.369
     },
     {
       "subset": "dic",
       "period": "confirmacion",
       "horizon_days": 7,
       "model": "clim_change",
-      "n": 78,
-      "mae_m": 0.476,
-      "pinball_m": 0.161,
-      "coverage": 0.705,
+      "n": 79,
+      "mae_m": 0.485,
+      "pinball_m": 0.164,
+      "coverage": 0.696,
       "width_m": 1.27,
-      "pinball_cal_m": 0.166,
-      "coverage_cal": 0.615,
-      "width_cal_m": 1.051
+      "pinball_cal_m": 0.169,
+      "coverage_cal": 0.608,
+      "width_cal_m": 1.052
     },
     {
       "subset": "dic",
       "period": "confirmacion",
       "horizon_days": 7,
       "model": "analog",
-      "n": 78,
-      "mae_m": 0.564,
-      "pinball_m": 0.199,
-      "coverage": 0.526,
-      "width_m": 1.152,
-      "pinball_cal_m": 0.209,
-      "coverage_cal": 0.513,
-      "width_cal_m": 0.941
+      "n": 79,
+      "mae_m": 0.579,
+      "pinball_m": 0.206,
+      "coverage": 0.519,
+      "width_m": 1.159,
+      "pinball_cal_m": 0.216,
+      "coverage_cal": 0.506,
+      "width_cal_m": 0.948
     },
     {
       "subset": "dic",
       "period": "confirmacion",
       "horizon_days": 7,
       "model": "ridge_loc",
-      "n": 78,
-      "mae_m": 0.491,
-      "pinball_m": 0.165,
-      "coverage": 0.744,
+      "n": 79,
+      "mae_m": 0.503,
+      "pinball_m": 0.17,
+      "coverage": 0.734,
       "width_m": 1.3,
-      "pinball_cal_m": 0.174,
-      "coverage_cal": 0.577,
-      "width_cal_m": 0.936
+      "pinball_cal_m": 0.179,
+      "coverage_cal": 0.57,
+      "width_cal_m": 0.935
     },
     {
       "subset": "dic",
@@ -913,7 +913,7 @@
       "width_m": 2.675,
       "pinball_cal_m": 0.421,
       "coverage_cal": 0.457,
-      "width_cal_m": 2.443
+      "width_cal_m": 2.444
     },
     {
       "subset": "dic",
@@ -1556,7 +1556,7 @@
       "coverage": 0.959,
       "width_m": 3.447,
       "pinball_cal_m": 0.201,
-      "coverage_cal": 0.918,
+      "coverage_cal": 0.904,
       "width_cal_m": 2.554
     },
     {
@@ -1652,7 +1652,7 @@
       "mae_m": 0.66,
       "pinball_m": 0.234,
       "coverage": 0.945,
-      "width_m": 3.608,
+      "width_m": 3.609,
       "pinball_cal_m": 0.222,
       "coverage_cal": 0.877,
       "width_cal_m": 2.908
@@ -1708,7 +1708,7 @@
       "mae_m": 0.879,
       "pinball_m": 0.285,
       "coverage": 0.795,
-      "width_m": 2.469,
+      "width_m": 2.47,
       "pinball_cal_m": 0.285,
       "coverage_cal": 0.795,
       "width_cal_m": 2.283
@@ -1850,7 +1850,7 @@
       "coverage": 0.821,
       "width_m": 2.066,
       "pinball_cal_m": 0.217,
-      "coverage_cal": 0.746,
+      "coverage_cal": 0.731,
       "width_cal_m": 1.717
     },
     {
@@ -2043,7 +2043,7 @@
       "n": 66,
       "mae_m": 1.551,
       "pinball_m": 0.5,
-      "coverage": 0.712,
+      "coverage": 0.727,
       "width_m": 4.023,
       "pinball_cal_m": 0.494,
       "coverage_cal": 0.773,
@@ -2110,13 +2110,13 @@
       "period": "confirmacion",
       "horizon_days": 7,
       "model": "persist",
-      "n": 244,
-      "mae_m": 0.423,
-      "pinball_m": 0.14,
-      "coverage": 0.77,
+      "n": 245,
+      "mae_m": 0.425,
+      "pinball_m": 0.141,
+      "coverage": 0.767,
       "width_m": 1.334,
-      "pinball_cal_m": 0.142,
-      "coverage_cal": 0.713,
+      "pinball_cal_m": 0.143,
+      "coverage_cal": 0.71,
       "width_cal_m": 1.155
     },
     {
@@ -2124,27 +2124,27 @@
       "period": "confirmacion",
       "horizon_days": 7,
       "model": "clim",
-      "n": 244,
-      "mae_m": 1.305,
-      "pinball_m": 0.468,
-      "coverage": 0.484,
-      "width_m": 2.951,
-      "pinball_cal_m": 0.503,
-      "coverage_cal": 0.381,
-      "width_cal_m": 2.39
+      "n": 245,
+      "mae_m": 1.321,
+      "pinball_m": 0.475,
+      "coverage": 0.482,
+      "width_m": 2.952,
+      "pinball_cal_m": 0.51,
+      "coverage_cal": 0.38,
+      "width_cal_m": 2.391
     },
     {
       "subset": "nov_ene",
       "period": "confirmacion",
       "horizon_days": 7,
       "model": "clim_change",
-      "n": 244,
-      "mae_m": 0.417,
-      "pinball_m": 0.139,
-      "coverage": 0.787,
+      "n": 245,
+      "mae_m": 0.42,
+      "pinball_m": 0.14,
+      "coverage": 0.784,
       "width_m": 1.343,
-      "pinball_cal_m": 0.141,
-      "coverage_cal": 0.693,
+      "pinball_cal_m": 0.142,
+      "coverage_cal": 0.69,
       "width_cal_m": 1.125
     },
     {
@@ -2152,27 +2152,27 @@
       "period": "confirmacion",
       "horizon_days": 7,
       "model": "analog",
-      "n": 244,
-      "mae_m": 0.479,
-      "pinball_m": 0.158,
-      "coverage": 0.639,
-      "width_m": 1.205,
-      "pinball_cal_m": 0.165,
-      "coverage_cal": 0.557,
-      "width_cal_m": 0.994
+      "n": 245,
+      "mae_m": 0.484,
+      "pinball_m": 0.16,
+      "coverage": 0.637,
+      "width_m": 1.207,
+      "pinball_cal_m": 0.168,
+      "coverage_cal": 0.555,
+      "width_cal_m": 0.996
     },
     {
       "subset": "nov_ene",
       "period": "confirmacion",
       "horizon_days": 7,
       "model": "ridge_loc",
-      "n": 244,
-      "mae_m": 0.408,
-      "pinball_m": 0.135,
-      "coverage": 0.811,
-      "width_m": 1.359,
-      "pinball_cal_m": 0.138,
-      "coverage_cal": 0.68,
+      "n": 245,
+      "mae_m": 0.412,
+      "pinball_m": 0.137,
+      "coverage": 0.808,
+      "width_m": 1.358,
+      "pinball_cal_m": 0.14,
+      "coverage_cal": 0.678,
       "width_cal_m": 0.994
     },
     {
@@ -2212,7 +2212,7 @@
       "mae_m": 0.602,
       "pinball_m": 0.201,
       "coverage": 0.784,
-      "width_m": 1.929,
+      "width_m": 1.93,
       "pinball_cal_m": 0.205,
       "coverage_cal": 0.693,
       "width_cal_m": 1.501
@@ -2587,7 +2587,7 @@
       "horizon_days": 75,
       "model": "ridge_loc",
       "n": 231,
-      "mae_m": 1.074,
+      "mae_m": 1.075,
       "pinball_m": 0.37,
       "coverage": 0.61,
       "width_m": 3.03,
@@ -2845,7 +2845,7 @@
       "width_m": 3.354,
       "pinball_cal_m": 0.393,
       "coverage_cal": 0.797,
-      "width_cal_m": 3.544
+      "width_cal_m": 3.545
     },
     {
       "subset": "nov_ene",
@@ -3163,7 +3163,7 @@
       "n": 224,
       "mae_m": 0.485,
       "pinball_m": 0.16,
-      "coverage": 0.866,
+      "coverage": 0.871,
       "width_m": 1.903,
       "pinball_cal_m": 0.159,
       "coverage_cal": 0.808,
@@ -3251,7 +3251,7 @@
       "width_m": 3.04,
       "pinball_cal_m": 0.274,
       "coverage_cal": 0.817,
-      "width_cal_m": 2.377
+      "width_cal_m": 2.378
     },
     {
       "subset": "nov_ene",
@@ -3259,7 +3259,7 @@
       "horizon_days": 21,
       "model": "clim_change",
       "n": 224,
-      "mae_m": 0.597,
+      "mae_m": 0.598,
       "pinball_m": 0.203,
       "coverage": 0.866,
       "width_m": 2.416,
@@ -3346,7 +3346,7 @@
       "mae_m": 0.77,
       "pinball_m": 0.246,
       "coverage": 0.848,
-      "width_m": 2.534,
+      "width_m": 2.535,
       "pinball_cal_m": 0.245,
       "coverage_cal": 0.794,
       "width_cal_m": 2.138
@@ -3839,7 +3839,7 @@
       "width_m": 1.983,
       "pinball_cal_m": 0.266,
       "coverage_cal": 0.796,
-      "width_cal_m": 2.53
+      "width_cal_m": 2.531
     },
     {
       "subset": "nov_ene",
@@ -3950,7 +3950,7 @@
       "coverage": 0.75,
       "width_m": 2.166,
       "pinball_cal_m": 0.324,
-      "coverage_cal": 0.802,
+      "coverage_cal": 0.807,
       "width_cal_m": 2.904
     },
     {
@@ -4003,7 +4003,7 @@
       "n": 205,
       "mae_m": 1.27,
       "pinball_m": 0.436,
-      "coverage": 0.785,
+      "coverage": 0.79,
       "width_m": 4.022,
       "pinball_cal_m": 0.437,
       "coverage_cal": 0.824,
@@ -4422,7 +4422,7 @@
   "limitations": [
     "El río Paraná está regulado por las represas de Itaipú y Yacyretá: su nivel depende de cuánta agua se turbina y se vierte, cosa que este modelo no conoce ni anticipa.",
     "No sabe cuánto va a llover ni cuánta agua van a largar las represas: usa el nivel y la tendencia actuales del río y cómo evolucionaron años parecidos.",
-    "El historial (1995–2020) es una reconstrucción por regresión lineal sobre INA Itatí (1995+) (rezago +0 días, r = 0.9873) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre.",
+    "El historial (1995–2020) es una reconstrucción por regresión lineal sobre INA Itatí (1995+) (rezago +0 días, r = 0.9874) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre.",
     "La historia usada es corta (desde 1995): crecidas o estiajes nunca vistos en ese período pueden quedar fuera de la banda.",
     "No es profundidad de agua en ningún barrio ni una alerta oficial."
   ]
