@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086088",
-  "generated_at": "2026-12-25T17:45:23Z",
+  "generated_at": "2026-12-25T23:46:46Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-01-08",
   "long_range_from_days": 110,
@@ -34,7 +34,7 @@
     "days_dmh_observed": 1840,
     "period_start": "1939-01-01",
     "period_end": "2026-12-25",
-    "runs_to_date": 3
+    "runs_to_date": 4
   },
   "target_end": "2027-01-08",
   "status": "published",
@@ -332,7 +332,7 @@
   "glofas_signal": {
     "reference_date": "2026-12-25",
     "reference_discharge_m3s": 1744.8,
-    "fetched_at": "2026-12-24T17:32:31Z",
+    "fetched_at": "2026-12-25T23:41:40Z",
     "points": [
       {
         "date": "2027-01-31",

@@ -11702,7 +11702,8 @@
     ["2026-12-21",9659.51],
     ["2026-12-22",9726.47],
     ["2026-12-23",9659.51],
-    ["2026-12-24",9681.78]
+    ["2026-12-24",9681.78],
+    ["2026-12-25",9548.93]
   ],
   "limitations": ["MODELADO, no observado: caudal simulado por GloFAS v4 (celda de ~5 km), no una medición del río.","La celda puede no coincidir con el cauce exacto de la estación: el caudal es indicativo y no equivale al de la sección de la estación.","La reanálisis (`consolidated_v4`) se publica con ~1,5 años de retraso; los días posteriores vienen del archivo operativo (`forecast_v4`, desde 2023-06), que no es la misma corrida y puede diferir.","Los puntos aguas arriba del Paraguay reflejan el Pantanal: caudal amortiguado y con retraso de semanas respecto de las lluvias."],
   "attribution": "Datos GloFAS v4 (Copernicus Emergency Management Service, JRC/ECMWF) servidos por Open-Meteo.com (CC BY 4.0) - https://open-meteo.com/ - Uso no comercial."
