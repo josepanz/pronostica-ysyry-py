@@ -1,7 +1,7 @@
 {
   "station_id": "dmh-2000086218",
-  "issued_at": "2026-12-24T23:49:28Z",
-  "origin_date": "2026-12-24",
+  "issued_at": "2026-12-25T17:38:59Z",
+  "origin_date": "2026-12-25",
   "model_id": null,
   "model_version": "eval-bc53fa1f2b1d",
   "code_version": "0.1.0",
@@ -13,12 +13,12 @@
   "lags_used": [],
   "status": "withheld",
   "withheld_reasons": [
-    "Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,35 m; nivel en el origen 8,94 m)."
+    "Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,35 m; nivel en el origen 9,01 m)."
   ],
   "guards": {
     "level_in_range": {
       "ok": false,
-      "origin_level": 8.94,
+      "origin_level": 9.01,
       "train_min": -1.61,
       "train_max": 5.35,
       "margin_fraction": 0.1
@@ -26,7 +26,7 @@
     "window_continuous": {
       "ok": true,
       "required_days": 15,
-      "observed_days": 19
+      "observed_days": 20
     },
     "last_observation_age_days": {
       "ok": true,

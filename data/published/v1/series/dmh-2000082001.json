@@ -155,6 +155,30 @@
       "source_dataset": "dmh-nivel-rio-convencional",
       "raw_value": "1.52m",
       "first_seen_at": "2026-12-22T17:52:52Z"
+    },
+    {
+      "date": "2026-12-23",
+      "value": 1.52,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "1.52m",
+      "first_seen_at": "2026-12-25T17:21:27Z"
+    },
+    {
+      "date": "2026-12-24",
+      "value": 1.49,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "1.49m",
+      "first_seen_at": "2026-12-25T17:21:27Z"
+    },
+    {
+      "date": "2026-12-25",
+      "value": 1.46,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "1.46m",
+      "first_seen_at": "2026-12-25T17:21:27Z"
     }
   ],
   "gaps": [],

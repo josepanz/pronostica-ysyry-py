@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086255",
-  "generated_at": "2026-12-25T00:05:39Z",
+  "generated_at": "2026-12-25T17:54:56Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
@@ -29,10 +29,10 @@
   },
   "unit": "m",
   "training": {
-    "days_with_data": 40176,
-    "days_dmh_observed": 1114,
+    "days_with_data": 40177,
+    "days_dmh_observed": 1115,
     "period_start": "1910-01-02",
-    "period_end": "2026-12-24",
+    "period_end": "2026-12-25",
     "runs_to_date": 2
   },
   "status": "withheld",
@@ -40,7 +40,7 @@
     "Hoy faltan datos que necesita el método elegido, y el método de reemplazo no fue confiable en las pruebas con años recientes."
   ],
   "origin": {
-    "date": "2026-12-24",
-    "level_m": 8.97
+    "date": "2026-12-25",
+    "level_m": 9.12
   }
 }

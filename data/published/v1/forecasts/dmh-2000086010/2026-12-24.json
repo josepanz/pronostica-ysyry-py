@@ -185,5 +185,18 @@
     "No es una alerta oficial ni sustituye indicaciones de las autoridades (DMH, SEN).",
     "Modelos estadísticos simples entrenados con pocos años de datos: no extrapolan a niveles nunca vistos (por eso se retienen).",
     "La evaluación retrospectiva (backtest y test 2025) es la única medida de habilidad; los intervalos son empíricos, sin garantía de cobertura."
-  ]
+  ],
+  "verification": {
+    "checked_at": "2026-12-25T17:38:59Z",
+    "complete": false,
+    "items": [
+      {
+        "valid_date": "2026-12-25",
+        "lead_days": 1,
+        "observed": 6.73,
+        "error": 0.026,
+        "inside_interval": true
+      }
+    ]
+  }
 }
