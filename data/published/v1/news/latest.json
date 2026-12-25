@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T23:12:22Z",
+  "updated_at": "2026-12-25T03:20:06Z",
   "retention_days": 90,
   "max_items": 200,
   "sources": [
@@ -48,6 +48,83 @@
   ],
   "items": [
     {
+      "title": "Taiwán entrega asistencia para damnificados",
+      "outlet": "La Nación",
+      "published_at": "2026-12-25T03:02:00Z",
+      "url": "https://www.lanacion.com.py/politica_edicion_impresa/2026/12/25/taiwan-entrega-asistencia-para-damnificados/",
+      "summary": "La ayuda humanitaria permitirá brindar mejores condiciones a las familias afectadas por las inundaciones."
+    },
+    {
+      "title": "Cancillería coordina más ayuda internacional ante las crecidas",
+      "outlet": "La Nación",
+      "published_at": "2026-12-25T03:02:00Z",
+      "url": "https://www.lanacion.com.py/politica_edicion_impresa/2026/12/25/cancilleria-coordina-mas-ayuda-internacional-ante-las-crecidas/",
+      "summary": "La Cancillería refuerza la coordinación con representantes diplomáticos y organismos internacionales para sostener la asistencia a las familias afectadas por las inundaciones."
+    },
+    {
+      "title": "Bachi plantea consensuar obras para enfrentar las inundaciones",
+      "outlet": "La Nación",
+      "published_at": "2026-12-25T03:02:00Z",
+      "url": "https://www.lanacion.com.py/politica_edicion_impresa/2026/12/25/bachi-plantea-consensuar-obras-para-enfrentar-las-inundaciones/",
+      "summary": "El titular del Congreso avizora proyectos de gran envergadura (como el de Pilar) que puedan replicarse en otras localidades ribereñas."
+    },
+    {
+      "title": "Inundación paraliza a frigorífico y afecta a casi 1.000 empleados",
+      "outlet": "La Nación",
+      "published_at": "2026-12-25T03:02:00Z",
+      "url": "https://www.lanacion.com.py/negocios_edicion_impresa/2026/12/25/inundacion-paraliza-a-frigorifico-y-afecta-a-casi-1000-empleados/",
+      "summary": "En cuanto a los daños materiales, la empresa logró retirar algunas máquinas, pero otras quedaron bajo agua."
+    },
+    {
+      "title": "Crecidas ponen en alerta a sectores productivos por impacto en logística",
+      "outlet": "La Nación",
+      "published_at": "2026-12-25T03:02:00Z",
+      "url": "https://www.lanacion.com.py/negocios_edicion_impresa/2026/12/25/crecidas-ponen-en-alerta-a-sectores-productivos-por-impacto-en-logistica/",
+      "summary": "Sector privado y público evalúan los efectos de la emergencia y también coordinar respuestas."
+    },
+    {
+      "title": "Entre inundaciones y ausencias, la Navidad invita a fortalecer los vínculos familiares",
+      "outlet": "La Nación",
+      "published_at": "2026-12-25T02:26:00Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/24/entre-inundaciones-y-ausencias-la-navidad-invita-a-fortalecer-los-vinculos-familiares/",
+      "summary": "Es importante el rol de los referentes adultos para garantizar un entorno seguro para los niños y niñas dentro de los albergues."
+    },
+    {
+      "title": "¡Récord histórico! Río Paraguay supera la marca de 1983 y Asunción está bajo agua",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-25T01:22:10Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/24/record-historico-rio-paraguay-supera-la-marca-de-1983-y-asuncion-esta-bajo-agua/",
+      "summary": null
+    },
+    {
+      "title": "Más de 45.000 familias fueron asistidas por el Gobierno ante las inundaciones en el país",
+      "outlet": "La Nación",
+      "published_at": "2026-12-25T01:13:52Z",
+      "url": "https://www.lanacion.com.py/politica/2026/12/24/mas-de-45000-familias-fueron-asistidas-por-el-gobierno-ante-las-inundaciones-en-el-pais/",
+      "summary": "El presidente Pedro Alliana informó que el Gobierno ya asistió a 45.475 familias afectadas por las inundaciones en todo el país."
+    },
+    {
+      "title": "EE. UU. ratifica su apoyo a Paraguay con nuevas donaciones para familias afectadas por inundaciones",
+      "outlet": "La Nación",
+      "published_at": "2026-12-25T01:05:17Z",
+      "url": "https://www.lanacion.com.py/politica/2026/12/24/ee-uu-ratifica-su-apoyo-a-paraguay-con-nuevas-donaciones-para-familias-afectadas-por-inundaciones/",
+      "summary": "La Embajada destacó la asistencia a familias damnificadas y la coordinación con el Gobierno paraguayo ante la emergencia climática."
+    },
+    {
+      "title": "Un adolescente de 14 años dona un cuadro para ayudar a familias afectadas por las inundaciones",
+      "outlet": "La Nación",
+      "published_at": "2026-12-25T00:45:08Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/24/un-adolescente-de-14-anos-dona-un-cuadro-para-ayudar-a-familias-afectadas-por-las-inundaciones/",
+      "summary": "Las muestras de solidaridad con los damnificados se multiplican en la ciudadanía. El desplazamiento de miles de familias por la crecida de los ríos ha demostrado una vez el espíritu generoso de los…"
+    },
+    {
+      "title": "El Puerto de Asunción enfrenta otra inundación",
+      "outlet": "La Nación",
+      "published_at": "2026-12-25T00:33:10Z",
+      "url": "https://www.lanacion.com.py/ojo/2026/12/24/el-puerto-de-asuncion-enfrenta-otra-inundacion/",
+      "summary": "La crecida del río Paraguay inundó el Puerto de Asunción y alcanzó los 9,01 metros, igualando el récord histórico de 1983. El avance del agua afectó calles, comercios y dependencias portuarias en…"
+    },
+    {
       "title": "Inundaciones: EE.UU. anuncia más donaciones a Paraguay",
       "outlet": "ABC Color",
       "published_at": "2026-12-24T22:43:31Z",
@@ -76,6 +153,13 @@
       "summary": null
     },
     {
+      "title": "Impactante crecida del río Paraguay iguala récord histórico de 1983 en Asunción",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-24T20:38:27Z",
+      "url": "https://www.ultimahora.com/impactante-crecida-del-rio-paraguay-iguala-record-historico-de-1983-en-asuncion",
+      "summary": null
+    },
+    {
       "title": "Río Paraguay iguala su récord histórico de 1983 en Asunción",
       "outlet": "ABC Color",
       "published_at": "2026-12-24T20:31:44Z",
@@ -83,11 +167,32 @@
       "summary": null
     },
     {
+      "title": "Alto Paraguay registra leve bajante del río, pero cientos de familias siguen afectadas por inundaciones",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-24T20:15:13Z",
+      "url": "https://www.ultimahora.com/alto-paraguay-registra-leve-bajante-del-rio-pero-cientos-de-familias-siguen-afectadas-por-inundaciones",
+      "summary": null
+    },
+    {
+      "title": "CAF destina USD 250.000 en cooperación para asistir por inundaciones en Paraguay",
+      "outlet": "ADN Digital",
+      "published_at": "2026-12-24T20:00:27Z",
+      "url": "https://www.adndigital.com.py/caf-destina-usd-250-000-en-cooperacion-para-asistir-por-inundaciones-en-paraguay/",
+      "summary": "El Banco de Desarrollo de América Latina (CAF) aprobó un aporte de hasta USD 250.000 no reembolsables para asistir a familias damnificadas por las lluvias y crecidas de los ríos en Paraguay. La…"
+    },
+    {
       "title": "Asunción solicita donaciones para asistir a perros y gatos afectados por las inundaciones",
       "outlet": "La Nación",
       "published_at": "2026-12-24T20:00:00Z",
       "url": "https://www.lanacion.com.py/pais/2026/12/24/asuncion-solicita-donaciones-para-asistir-a-perros-y-gatos-afectados-por-las-inundaciones/",
       "summary": "La Municipalidad de Asunción apela a la solidaridad ciudadana para reunir alimentos, medicamentos e insumos veterinarios."
+    },
+    {
+      "title": "Crecida del río Paraguay inunda el 90% de la planta asfáltica y paraliza la producción de mezcla en Asunción",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-24T19:33:11Z",
+      "url": "https://www.ultimahora.com/crecida-del-rio-paraguay-inunda-el-90-de-la-planta-asfaltica-y-paraliza-la-produccion-de-mezcla-en-asuncion",
+      "summary": null
     },
     {
       "title": "Taiwán aporta US$ 200.000 para asistir a familias damnificadas por las inundaciones",
@@ -150,6 +255,13 @@
       "outlet": "ABC Color",
       "published_at": "2026-12-24T17:55:38Z",
       "url": "https://www.abc.com.py/politica/2026/12/24/inundaciones-reino-unido-anuncia-donacion-de-fondos-y-equipos-a-paraguay/",
+      "summary": null
+    },
+    {
+      "title": "Podrían clausurar el Puente Seco por la crecida del río Acaray y piden evacuar zonas bajas",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-24T17:26:41Z",
+      "url": "https://www.ultimahora.com/podrian-clausurar-el-puente-seco-por-la-crecida-del-rio-acaray-y-piden-evacuar-zonas-bajas",
       "summary": null
     },
     {
