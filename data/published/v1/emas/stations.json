@@ -926,19 +926,6 @@
       "source_status": "activo"
     },
     {
-      "code": "0000086295",
-      "omm_code": "86295",
-      "name": "Club Social Villa Permanente San Cosme y San Damián",
-      "city": "San Cosme y Damián",
-      "department": "Itapúa",
-      "network": "Dirección de Meteorología e Hidrología",
-      "lat": -27.314541,
-      "lon": -56.339534,
-      "elevation_m": 125.0,
-      "station_type": "Meteorológica Automática",
-      "source_status": "activo"
-    },
-    {
       "code": "0000086297",
       "omm_code": "86297",
       "name": "Costanera Encarnación",
@@ -1270,5 +1257,5 @@
     "Estaciones sin coordenadas válidas en Paraguay se descartan (conteo en `rejected_stations`).",
     "`source_status` es el estado administrativo de la fuente; si la estación transmite hoy se ve en emas-latest."
   ],
-  "generated_at": "2026-12-21T12:43:10Z"
+  "generated_at": "2026-12-26T16:17:35Z"
 }
