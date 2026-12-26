@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T23:10:04Z",
+  "updated_at": "2026-12-26T03:17:26Z",
   "retention_days": 90,
   "max_items": 200,
   "sources": [
@@ -48,6 +48,62 @@
   ],
   "items": [
     {
+      "title": "Crecidas: militares abren todos sus predios como albergues temporales",
+      "outlet": "La Nación",
+      "published_at": "2026-12-26T03:02:00Z",
+      "url": "https://www.lanacion.com.py/politica_edicion_impresa/2026/12/26/crecidas-militares-abren-todos-sus-predios-como-albergues-temporales/",
+      "summary": "El comandante de las FF.MM. informó que ya no quedan espacios disponibles y que Concepción se convirtió en el principal foco de preocupación."
+    },
+    {
+      "title": "Inundaciones afectan a 4,3 millones de cabezas de ganado en el país",
+      "outlet": "La Nación",
+      "published_at": "2026-12-26T03:02:00Z",
+      "url": "https://www.lanacion.com.py/negocios_edicion_impresa/2026/12/26/inundaciones-afectan-a-43-millones-de-cabezas-de-ganado-en-el-pais/",
+      "summary": "Las condiciones climáticas adversas ya obligaron a dos frigoríficos a paralizar sus actividades productivas y operativas."
+    },
+    {
+      "title": "Con 9,03 metros, el río Paraguay supera su marca histórica y la catástrofe deja 28 fallecidos",
+      "outlet": "La Nación",
+      "published_at": "2026-12-26T01:08:47Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/25/con-903-metros-el-rio-paraguay-supera-su-marca-historica-y-la-catastrofe-deja-28-fallecidos/",
+      "summary": "El cauce alcanzó 9,03 metros en Asunción y superó la marca de 1983, mientras las inundaciones y el temporal dejaron 28 fallecidos."
+    },
+    {
+      "title": "Río Paraguay inunda el Puerto de Asunción",
+      "outlet": "La Nación",
+      "published_at": "2026-12-26T00:36:29Z",
+      "url": "https://www.lanacion.com.py/ojo/2026/12/25/rio-paraguay-inunda-el-puerto-de-asuncion/",
+      "summary": "El río Paraguay alcanzó los 9,03 metros en el Puerto de Asunción, superando la marca histórica de 1983, mientras las aguas avanzaron sobre la avenida Colón, la Costanera y las instalaciones del…"
+    },
+    {
+      "title": "Puerto Antequera, 134 años de historia y la peor inundación: el 80% de su población se ve obligada a evacuar",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-26T00:11:07Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/25/puerto-antequera-134-anos-de-historia-y-la-peor-inundacion-el-80-de-su-poblacion-se-ve-obligada-a-evacuar/",
+      "summary": null
+    },
+    {
+      "title": "Brasil envía una misión humanitaria a Paraguay por las inundaciones",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-26T00:05:12Z",
+      "url": "https://www.abc.com.py/internacionales/2026/12/25/brasil-envia-una-mision-humanitaria-a-paraguay-por-las-inundaciones/",
+      "summary": null
+    },
+    {
+      "title": "Alberdi en máxima alerta: temen que el río Paraguay desborde el muro construido tras la tragedia de 1983",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-25T23:42:16Z",
+      "url": "https://www.abc.com.py/clima/2026/12/25/alberdi-en-maxima-alerta-temen-que-el-rio-paraguay-desborde-el-muro-construido-tras-la-tragedia-de-1983/",
+      "summary": null
+    },
+    {
+      "title": "Gobierno recomienda evacuación preventiva en Alberdi ante crecida del río Paraguay por El Niño",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-25T23:39:53Z",
+      "url": "https://www.ultimahora.com/gobierno-recomienda-evacuacion-preventiva-en-alberdi-ante-crecida-del-rio-paraguay-por-el-nino",
+      "summary": null
+    },
+    {
       "title": "Gobierno recomienda evacuar Alberdi ante las inundaciones",
       "outlet": "La Nación",
       "published_at": "2026-12-25T22:54:57Z",
@@ -60,6 +116,20 @@
       "published_at": "2026-12-25T22:52:34Z",
       "url": "https://www.abc.com.py/clima/2026/12/25/evacuan-museo-militar-en-concepcion-por-crecida-del-rio/",
       "summary": null
+    },
+    {
+      "title": "Video: Salió de su casa tras la cena de Navidad y murió ahogado en la zona inundada en Asunción",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-25T22:48:19Z",
+      "url": "https://www.ultimahora.com/video-salio-de-su-casa-tras-la-cena-de-navidad-y-murio-ahogado-en-la-zona-inundada-en-asuncion",
+      "summary": null
+    },
+    {
+      "title": "Gobierno recomienda evacuación preventiva de familias en Alberdi",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-25T22:44:00Z",
+      "url": "https://elnacional.com.py/nacionales/gobierno-recomienda-evacuacion-preventiva-familias-alberdi-n117322",
+      "summary": "Ante el aumento sostenido del nivel del río Paraguay y el pronóstico de nuevas lluvias, el Ejecutivo insta a las familias que tengan medios propios a abandonar voluntariamente la ciudad. Las Fuerzas…"
     },
     {
       "title": "Yabebyry: asisten con alimentos a familias golpeadas por inundaciones",
@@ -90,6 +160,20 @@
       "summary": "Los efectos del fenómeno de El Niño se hicieron visibles en los últimos días de diciembre de 2026 en distintos puntos del planeta: inundaciones que dejaron muertos en Ecuador y Tanzania, una sequía…"
     },
     {
+      "title": "Tras un leve respiro, el río Paraguay vuelve a subir 2 centímetros en Asunción y alcanza los 9,03 metros",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-25T19:22:50Z",
+      "url": "https://www.ultimahora.com/tras-un-leve-respiro-el-rio-paraguay-vuelve-a-subir-2-centimetros-en-asuncion-y-alcanza-los-9-03-metros",
+      "summary": null
+    },
+    {
+      "title": "Inundaciones causan mortandad de terneros y afectan la producción ganadera en el Chaco",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-25T19:16:48Z",
+      "url": "https://www.ultimahora.com/inundaciones-causan-mortandad-de-terneros-y-afectan-la-produccion-ganadera-en-el-chaco",
+      "summary": null
+    },
+    {
       "title": "Inundaciones: Río Paraguay supera nuevamente su récord histórico en Asunción",
       "outlet": "ABC Color",
       "published_at": "2026-12-25T19:05:32Z",
@@ -108,6 +192,13 @@
       "outlet": "ABC Color",
       "published_at": "2026-12-25T18:11:42Z",
       "url": "https://www.abc.com.py/nacionales/2026/12/25/camiones-recolectores-no-pueden-acceder-a-cateura-por-crecida-del-rio-paraguay/",
+      "summary": null
+    },
+    {
+      "title": "Essap: Cuatro sistemas fuera de servicio por la crecida del río",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-25T18:05:40Z",
+      "url": "https://www.ultimahora.com/essap-cuatro-sistemas-fuera-de-servicio-por-la-crecida-del-rio",
       "summary": null
     },
     {
@@ -1354,97 +1445,6 @@
       "outlet": "Última Hora",
       "published_at": "2026-12-22T22:09:16Z",
       "url": "https://www.ultimahora.com/crecida-ya-inundo-un-piso-y-familia-resiste-si-sube-mas-el-agua-hoy-ya-vamos-a-subir-al-techo",
-      "summary": null
-    },
-    {
-      "title": "Agua potable: Cortes de electricidad y crecidas podrían afectar la provisión en varios puntos del país",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-22T19:52:35Z",
-      "url": "https://www.ultimahora.com/agua-potable-cortes-de-electricidad-y-crecidas-podrian-afectar-la-provision-en-varios-puntos-del-pais",
-      "summary": null
-    },
-    {
-      "title": "ANDE corta la energía en zonas inundadas y advierte sobre posibles problemas en la provisión de agua",
-      "outlet": "El Nacional",
-      "published_at": "2026-12-22T19:10:00Z",
-      "url": "https://elnacional.com.py/nacionales/ande-corta-energia-zonas-inundadas-advierte-sobre-posibles-problemas-provision-agua-n117167",
-      "summary": "Ante el avance de las inundaciones en distintos puntos del país, la Administración Nacional de Electricidad (ANDE) dispuso la suspensión preventiva del suministro eléctrico en sectores considerados…"
-    },
-    {
-      "title": "\"Estamos viviendo una inundación de solidaridad\": Cardenal destaca la ayuda ante las crecidas",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-22T19:07:20Z",
-      "url": "https://www.ultimahora.com/estamos-viviendo-una-inundacion-de-solidaridad-cardenal-destaca-la-ayuda-ante-las-crecidas",
-      "summary": null
-    },
-    {
-      "title": "Odisea de camioneros en Falcón: Unos 100 móviles se hallan varados desde hace días por la crecida",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-22T17:32:58Z",
-      "url": "https://www.ultimahora.com/odisea-de-camioneros-en-falcon-unos-100-moviles-se-hallan-varados-desde-hace-dias-por-la-crecida",
-      "summary": null
-    },
-    {
-      "title": "Inundación histórica en Concepción deja a Essap fuera de servicio y familias se quedan sin agua potable",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-22T15:05:23Z",
-      "url": "https://www.ultimahora.com/inundacion-historica-en-concepcion-deja-a-essap-fuera-de-servicio-y-familias-se-quedan-sin-agua-potable",
-      "summary": null
-    },
-    {
-      "title": "Buses eléctricos operan desde San Lorenzo y una línea cambia de itinerario por la inundación",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-22T13:32:48Z",
-      "url": "https://www.ultimahora.com/buses-electricos-operan-desde-san-lorenzo-y-una-linea-cambia-de-itinerario-por-la-inundacion",
-      "summary": null
-    },
-    {
-      "title": "El Niño acorrala a damnificados: Refugios en Asunción, cerca de hundirse por crecida del río",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-22T13:28:33Z",
-      "url": "https://www.ultimahora.com/el-nino-acorrala-a-damnificados-refugios-en-asuncion-cerca-de-hundirse-por-crecida-del-rio",
-      "summary": null
-    },
-    {
-      "title": "Pedro Alliana no descarta subsidios de alquiler para damnificados por la crecida",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-22T13:28:01Z",
-      "url": "https://www.ultimahora.com/pedro-alliana-no-descarta-subsidios-de-alquiler-para-damnificados-por-la-crecida",
-      "summary": null
-    },
-    {
-      "title": "Río Paraguay alcanza los 8,70 metros en Asunción y se acerca al récord histórico",
-      "outlet": "El Nacional",
-      "published_at": "2026-12-22T13:00:00Z",
-      "url": "https://elnacional.com.py/nacionales/rio-paraguay-alcanza-870-metros-asuncion-acerca-record-historico-n117146",
-      "summary": "El nivel del agua continúa en ascenso y ya se encuentra a poco más de 30 centímetros de la marca histórica de 9,01 metros registrada en 1983. Las proyecciones advierten que podría acercarse a los 10…"
-    },
-    {
-      "title": "Suman casi 42.000 las familias afectadas por las inundaciones a nivel nacional",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-22T12:37:08Z",
-      "url": "https://www.ultimahora.com/suman-casi-42-000-las-familias-afectadas-por-las-inundaciones-a-nivel-nacional",
-      "summary": null
-    },
-    {
-      "title": "Perdió a su esposo a raíz de la inundación y ahora teme por el futuro de sus hijos",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-22T12:20:18Z",
-      "url": "https://www.ultimahora.com/perdio-a-su-esposo-a-raiz-de-la-inundacion-y-ahora-teme-por-el-futuro-de-sus-hijos",
-      "summary": null
-    },
-    {
-      "title": "Don Eusebio vivió dos inundaciones históricas: \"Esa vez salimos, pero no fue tan grande como ahora\"",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-22T11:22:56Z",
-      "url": "https://www.ultimahora.com/don-eusebio-vivio-dos-inundaciones-historicas-esa-vez-salimos-pero-no-fue-tan-grande-como-ahora",
-      "summary": null
-    },
-    {
-      "title": "La lucha de Virginia y su familia: La crecida del río los dejó sin hogar y una Navidad lejos de casa",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-22T10:37:41Z",
-      "url": "https://www.ultimahora.com/la-lucha-de-virginia-y-su-familia-la-crecida-del-rio-los-dejo-sin-hogar-y-una-navidad-lejos-de-casa",
       "summary": null
     }
   ]
