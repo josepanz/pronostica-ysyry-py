@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086248",
-  "generated_at": "2026-12-25T00:07:55Z",
+  "generated_at": "2026-12-26T17:00:00Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
@@ -8,7 +8,7 @@
   "limitations": [
     "El río Paraná está regulado por las represas de Itaipú y Yacyretá: su nivel depende de cuánta agua se turbina y se vierte, cosa que este modelo no conoce ni anticipa.",
     "No sabe cuánto va a llover ni cuánta agua van a largar las represas: usa el nivel y la tendencia actuales del río y cómo evolucionaron años parecidos.",
-    "El historial (1995–2020) es una reconstrucción por regresión lineal sobre INA Puerto Iguazú (1995+) (rezago +0 días, r = 0.9717) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre.",
+    "El historial (1995–2020) es una reconstrucción por regresión lineal sobre INA Puerto Iguazú (1995+) (rezago +0 días, r = 0.9741) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre.",
     "La historia usada es corta (desde 1995): crecidas o estiajes nunca vistos en ese período pueden quedar fuera de la banda.",
     "No es profundidad de agua en ningún barrio ni una alerta oficial."
   ],
@@ -20,17 +20,17 @@
     "proxy_station": "ina-9",
     "proxy_label": "INA Puerto Iguazú (1995+)",
     "lag_days": 0,
-    "pearson_r": 0.9717,
-    "sigma_new_m": 0.996,
-    "sigma_old_m": 1.016,
+    "pearson_r": 0.9741,
+    "sigma_new_m": 0.998,
+    "sigma_old_m": 1.017,
     "history_from": "1995-01-01"
   },
   "unit": "m",
   "training": {
-    "days_with_data": 11673,
-    "days_dmh_observed": 1059,
+    "days_with_data": 11676,
+    "days_dmh_observed": 1062,
     "period_start": "1995-01-01",
-    "period_end": "2026-12-22",
+    "period_end": "2026-12-25",
     "runs_to_date": 2
   },
   "status": "withheld",
@@ -38,7 +38,7 @@
     "El rango de incertidumbre no fue confiable en las pruebas con años recientes: a 7 días ya incluyó lo que pasó menos del 70 % de las veces."
   ],
   "origin": {
-    "date": "2026-12-22",
-    "level_m": 33.09
+    "date": "2026-12-25",
+    "level_m": 32.71
   }
 }

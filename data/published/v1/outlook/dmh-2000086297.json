@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086297",
-  "generated_at": "2026-12-25T00:08:11Z",
+  "generated_at": "2026-12-26T17:00:11Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
@@ -8,7 +8,7 @@
   "limitations": [
     "El río Paraná está regulado por las represas de Itaipú y Yacyretá: su nivel depende de cuánta agua se turbina y se vierte, cosa que este modelo no conoce ni anticipa.",
     "No sabe cuánto va a llover ni cuánta agua van a largar las represas: usa el nivel y la tendencia actuales del río y cómo evolucionaron años parecidos.",
-    "El historial (1995–2020) es una reconstrucción por regresión lineal sobre INA Puerto Iguazú (1995+) (rezago -5 días, r = 0.1943) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre.",
+    "El historial (1995–2020) es una reconstrucción por regresión lineal sobre INA Puerto Iguazú (1995+) (rezago -5 días, r = 0.1968) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre.",
     "La historia usada es corta (desde 1995): crecidas o estiajes nunca vistos en ese período pueden quedar fuera de la banda.",
     "No es profundidad de agua en ningún barrio ni una alerta oficial."
   ],
@@ -20,27 +20,27 @@
     "proxy_station": "ina-9",
     "proxy_label": "INA Puerto Iguazú (1995+)",
     "lag_days": -5,
-    "pearson_r": 0.1943,
+    "pearson_r": 0.1968,
     "sigma_new_m": 0.369,
     "sigma_old_m": 0.42,
     "history_from": "1995-01-06"
   },
   "unit": "m",
   "training": {
-    "days_with_data": 11668,
-    "days_dmh_observed": 1291,
+    "days_with_data": 11671,
+    "days_dmh_observed": 1294,
     "period_start": "1995-01-06",
-    "period_end": "2026-12-22",
+    "period_end": "2026-12-25",
     "runs_to_date": 1
   },
   "status": "withheld",
   "withheld_reasons": [
     "Está en el embalse de Yacyretá: el nivel lo fija la represa y casi no varía (cerca de 10 m), así que no hay nada que pronosticar.",
-    "La reconstrucción histórica es demasiado pobre (r = 0.1943 < 0.9).",
+    "La reconstrucción histórica es demasiado pobre (r = 0.1968 < 0.9).",
     "El rango de incertidumbre no fue confiable en las pruebas con años recientes: a 7 días ya incluyó lo que pasó menos del 70 % de las veces."
   ],
   "origin": {
-    "date": "2026-12-22",
-    "level_m": 9.89
+    "date": "2026-12-25",
+    "level_m": 10.26
   }
 }

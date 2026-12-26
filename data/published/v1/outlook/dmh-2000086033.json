@@ -1,13 +1,13 @@
 {
   "station_id": "dmh-2000086033",
-  "generated_at": "2026-12-25T23:44:00Z",
+  "generated_at": "2026-12-26T16:47:30Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
   "disclaimer": "Experimental, no oficial, solo de referencia, puede fallar. El modelo se reentrena cada día con los datos nuevos y va mejorando. Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las autoridades.",
   "limitations": [
     "No hay habilidad de pronóstico de lluvia a 3 meses: lo que aporta el modelo es el estado actual del río y de la cuenca (nivel, tendencia, caudal modelado) y cómo evolucionaron años parecidos; no sabe cuánto va a llover.",
-    "El historial (1900–2020) es una reconstrucción por regresión lineal sobre ANA Ladário (1900+) (rezago -7 días, r = 0.9328) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre de cambio de época. Los niveles de años distintos no son exactamente comparables.",
+    "El historial (1900–2020) es una reconstrucción por regresión lineal sobre ANA Ladário (1900+) (rezago -7 días, r = 0.9309) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre de cambio de época. Los niveles de años distintos no son exactamente comparables.",
     "Las bandas p10–p90 se calibran con pruebas hasta 2017 y se verifican con 2018 en adelante; publicamos hasta el último plazo donde acertaron al menos el 70 % de las veces (se busca 80 %) y marcamos «menos confiable» los tramos intermedios que no llegan. Si el régimen cambia (cauce, cero de escala, clima), pueden quedar cortas.",
     "La regresión extrapola fuera del rango visto en 2021–2026: las crecidas o estiajes extremos históricos pueden estar peor reconstruidos que su σ.",
     "No es profundidad de agua en ningún barrio ni una alerta oficial."
@@ -22,17 +22,17 @@
     "proxy_station": "ana-66825000",
     "proxy_label": "ANA Ladário (1900+)",
     "lag_days": -7,
-    "pearson_r": 0.9328,
-    "sigma_new_m": 0.293,
-    "sigma_old_m": 0.355,
+    "pearson_r": 0.9309,
+    "sigma_new_m": 0.295,
+    "sigma_old_m": 0.356,
     "history_from": "1900-01-08"
   },
   "unit": "m",
   "training": {
-    "days_with_data": 46277,
-    "days_dmh_observed": 898,
+    "days_with_data": 46278,
+    "days_dmh_observed": 899,
     "period_start": "1900-01-08",
-    "period_end": "2026-12-25",
+    "period_end": "2026-12-26",
     "runs_to_date": 2
   },
   "status": "withheld",
@@ -40,7 +40,7 @@
     "Hoy faltan datos que necesita el método elegido, y el método de reemplazo no fue confiable en las pruebas con años recientes."
   ],
   "origin": {
-    "date": "2026-12-25",
-    "level_m": 4.72
+    "date": "2026-12-26",
+    "level_m": 4.8
   }
 }

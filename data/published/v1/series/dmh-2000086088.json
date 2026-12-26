@@ -14723,6 +14723,14 @@
       "source_dataset": "dmh-nivel-rio-convencional",
       "raw_value": "7.79m",
       "first_seen_at": "2026-12-25T17:24:47Z"
+    },
+    {
+      "date": "2026-12-26",
+      "value": 7.74,
+      "quality": "raw",
+      "source_dataset": "dmh-nivel-rio-convencional",
+      "raw_value": "7.74m",
+      "first_seen_at": "2026-12-26T16:34:16Z"
     }
   ],
   "gaps": [

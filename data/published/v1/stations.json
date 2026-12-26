@@ -18,8 +18,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:31:45Z",
-        "last_attempt_at": "2026-12-25T23:31:45Z"
+        "last_success_at": "2026-12-26T16:32:58Z",
+        "last_attempt_at": "2026-12-26T16:32:58Z"
       }
     },
     {
@@ -40,8 +40,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:31:48Z",
-        "last_attempt_at": "2026-12-25T23:31:48Z"
+        "last_success_at": "2026-12-26T16:33:02Z",
+        "last_attempt_at": "2026-12-26T16:33:02Z"
       }
     },
     {
@@ -62,8 +62,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:31:51Z",
-        "last_attempt_at": "2026-12-25T23:31:51Z"
+        "last_success_at": "2026-12-26T16:33:35Z",
+        "last_attempt_at": "2026-12-26T16:33:35Z"
       }
     },
     {
@@ -84,13 +84,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 7.27
+        "date": "2026-12-26",
+        "value": 7.2
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:32:25Z",
-        "last_attempt_at": "2026-12-25T23:32:25Z"
+        "last_success_at": "2026-12-26T16:33:38Z",
+        "last_attempt_at": "2026-12-26T16:33:38Z"
       }
     },
     {
@@ -111,13 +111,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 6.73
+        "date": "2026-12-26",
+        "value": 6.71
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:32:28Z",
-        "last_attempt_at": "2026-12-25T23:32:28Z"
+        "last_success_at": "2026-12-26T16:34:11Z",
+        "last_attempt_at": "2026-12-26T16:34:11Z"
       }
     },
     {
@@ -138,13 +138,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 4.72
+        "date": "2026-12-26",
+        "value": 4.8
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:32:31Z",
-        "last_attempt_at": "2026-12-25T23:32:31Z"
+        "last_success_at": "2026-12-26T16:34:14Z",
+        "last_attempt_at": "2026-12-26T16:34:14Z"
       }
     },
     {
@@ -165,13 +165,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 7.79
+        "date": "2026-12-26",
+        "value": 7.74
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:33:05Z",
-        "last_attempt_at": "2026-12-25T23:33:05Z"
+        "last_success_at": "2026-12-26T16:34:17Z",
+        "last_attempt_at": "2026-12-26T16:34:17Z"
       }
     },
     {
@@ -192,13 +192,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 9.7
+        "date": "2026-12-26",
+        "value": 9.69
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:33:08Z",
-        "last_attempt_at": "2026-12-25T23:33:08Z"
+        "last_success_at": "2026-12-26T16:34:21Z",
+        "last_attempt_at": "2026-12-26T16:34:21Z"
       }
     },
     {
@@ -219,13 +219,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 9.14
+        "date": "2026-12-26",
+        "value": 9.18
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:33:12Z",
-        "last_attempt_at": "2026-12-25T23:33:12Z"
+        "last_success_at": "2026-12-26T16:34:54Z",
+        "last_attempt_at": "2026-12-26T16:34:54Z"
       }
     },
     {
@@ -241,13 +241,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 8.87
+        "date": "2026-12-26",
+        "value": 8.91
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:33:15Z",
-        "last_attempt_at": "2026-12-25T23:33:15Z"
+        "last_success_at": "2026-12-26T16:35:27Z",
+        "last_attempt_at": "2026-12-26T16:35:27Z"
       }
     },
     {
@@ -268,13 +268,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 8.9
+        "date": "2026-12-26",
+        "value": 9.0
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:33:48Z",
-        "last_attempt_at": "2026-12-25T23:33:48Z"
+        "last_success_at": "2026-12-26T16:35:31Z",
+        "last_attempt_at": "2026-12-26T16:35:31Z"
       }
     },
     {
@@ -295,13 +295,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 9.01
+        "date": "2026-12-26",
+        "value": 9.09
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:34:22Z",
-        "last_attempt_at": "2026-12-25T23:34:22Z"
+        "last_success_at": "2026-12-26T16:35:34Z",
+        "last_attempt_at": "2026-12-26T16:35:34Z"
       }
     },
     {
@@ -317,13 +317,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 9.18
+        "date": "2026-12-26",
+        "value": 9.28
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:34:55Z",
-        "last_attempt_at": "2026-12-25T23:34:55Z"
+        "last_success_at": "2026-12-26T16:35:37Z",
+        "last_attempt_at": "2026-12-26T16:35:37Z"
       }
     },
     {
@@ -339,13 +339,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 8.48
+        "date": "2026-12-26",
+        "value": 8.58
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:34:58Z",
-        "last_attempt_at": "2026-12-25T23:34:58Z"
+        "last_success_at": "2026-12-26T16:35:40Z",
+        "last_attempt_at": "2026-12-26T16:35:40Z"
       }
     },
     {
@@ -366,13 +366,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 9.97
+        "date": "2026-12-26",
+        "value": 10.14
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:35:02Z",
-        "last_attempt_at": "2026-12-25T23:35:02Z"
+        "last_success_at": "2026-12-26T16:36:13Z",
+        "last_attempt_at": "2026-12-26T16:36:13Z"
       }
     },
     {
@@ -393,13 +393,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 9.12
+        "date": "2026-12-26",
+        "value": 9.25
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:35:35Z",
-        "last_attempt_at": "2026-12-25T23:35:35Z"
+        "last_success_at": "2026-12-26T16:36:16Z",
+        "last_attempt_at": "2026-12-26T16:36:16Z"
       }
     },
     {
@@ -415,13 +415,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 6.74
+        "date": "2026-12-26",
+        "value": 6.64
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:35:38Z",
-        "last_attempt_at": "2026-12-25T23:35:38Z"
+        "last_success_at": "2026-12-26T16:36:20Z",
+        "last_attempt_at": "2026-12-26T16:36:20Z"
       }
     },
     {
@@ -442,13 +442,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 7.7
+        "date": "2026-12-26",
+        "value": 7.58
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:36:12Z",
-        "last_attempt_at": "2026-12-25T23:36:12Z"
+        "last_success_at": "2026-12-26T16:36:23Z",
+        "last_attempt_at": "2026-12-26T16:36:23Z"
       }
     },
     {
@@ -469,13 +469,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-24",
-        "value": 33.08
+        "date": "2026-12-25",
+        "value": 32.71
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:36:15Z",
-        "last_attempt_at": "2026-12-25T23:36:15Z"
+        "last_success_at": "2026-12-26T16:36:26Z",
+        "last_attempt_at": "2026-12-26T16:36:26Z"
       }
     },
     {
@@ -491,13 +491,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 7.15
+        "date": "2026-12-26",
+        "value": 7.2
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:36:19Z",
-        "last_attempt_at": "2026-12-25T23:36:19Z"
+        "last_success_at": "2026-12-26T16:36:29Z",
+        "last_attempt_at": "2026-12-26T16:36:29Z"
       }
     },
     {
@@ -518,13 +518,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 9.85
+        "date": "2026-12-26",
+        "value": 9.9
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:36:52Z",
-        "last_attempt_at": "2026-12-25T23:36:52Z"
+        "last_success_at": "2026-12-26T16:37:02Z",
+        "last_attempt_at": "2026-12-26T16:37:02Z"
       }
     },
     {
@@ -540,13 +540,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 8.72
+        "date": "2026-12-26",
+        "value": 8.75
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:37:25Z",
-        "last_attempt_at": "2026-12-25T23:37:25Z"
+        "last_success_at": "2026-12-26T16:37:05Z",
+        "last_attempt_at": "2026-12-26T16:37:05Z"
       }
     },
     {
@@ -567,13 +567,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 6.42
+        "date": "2026-12-26",
+        "value": 6.43
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:37:59Z",
-        "last_attempt_at": "2026-12-25T23:37:59Z"
+        "last_success_at": "2026-12-26T16:37:09Z",
+        "last_attempt_at": "2026-12-26T16:37:09Z"
       }
     },
     {
@@ -589,13 +589,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 7.4
+        "date": "2026-12-26",
+        "value": 7.44
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:38:32Z",
-        "last_attempt_at": "2026-12-25T23:38:32Z"
+        "last_success_at": "2026-12-26T16:37:42Z",
+        "last_attempt_at": "2026-12-26T16:37:42Z"
       }
     },
     {
@@ -611,13 +611,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 6.37
+        "date": "2026-12-26",
+        "value": 6.38
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:39:05Z",
-        "last_attempt_at": "2026-12-25T23:39:05Z"
+        "last_success_at": "2026-12-26T16:37:45Z",
+        "last_attempt_at": "2026-12-26T16:37:45Z"
       }
     },
     {
@@ -638,13 +638,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "value": 9.0
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:39:40Z",
-        "last_attempt_at": "2026-12-25T23:39:40Z"
+        "last_success_at": "2026-12-26T16:38:19Z",
+        "last_attempt_at": "2026-12-26T16:38:19Z"
       }
     },
     {
@@ -660,13 +660,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
-        "value": 9.68
+        "date": "2026-12-26",
+        "value": 9.75
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:40:13Z",
-        "last_attempt_at": "2026-12-25T23:40:13Z"
+        "last_success_at": "2026-12-26T16:38:22Z",
+        "last_attempt_at": "2026-12-26T16:38:22Z"
       }
     },
     {
@@ -687,13 +687,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-24",
-        "value": 10.17
+        "date": "2026-12-25",
+        "value": 10.26
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:40:46Z",
-        "last_attempt_at": "2026-12-25T23:40:46Z"
+        "last_success_at": "2026-12-26T16:38:26Z",
+        "last_attempt_at": "2026-12-26T16:38:26Z"
       }
     },
     {
@@ -709,13 +709,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "value": 3.07
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:40:50Z",
-        "last_attempt_at": "2026-12-25T23:40:50Z"
+        "last_success_at": "2026-12-26T16:38:29Z",
+        "last_attempt_at": "2026-12-26T16:38:29Z"
       }
     },
     {
@@ -736,8 +736,8 @@
       },
       "freshness": {
         "status": "stale",
-        "last_success_at": "2026-12-25T23:41:23Z",
-        "last_attempt_at": "2026-12-25T23:41:23Z"
+        "last_success_at": "2026-12-26T16:38:32Z",
+        "last_attempt_at": "2026-12-26T16:38:32Z"
       }
     },
     {
@@ -753,15 +753,15 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "value": 5.66
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-25T23:41:26Z",
-        "last_attempt_at": "2026-12-25T23:41:26Z"
+        "last_success_at": "2026-12-26T16:38:35Z",
+        "last_attempt_at": "2026-12-26T16:38:35Z"
       }
     }
   ],
-  "generated_at": "2026-12-25T23:41:26Z"
+  "generated_at": "2026-12-26T16:38:35Z"
 }
