@@ -7601,7 +7601,8 @@
       ["0000086239",3.4,"2026-12-25T05:50:00Z","2026-12-26T00:00:00Z",3,3.3]
     ],
     "2026-12-26": [
-      ["0000086069",7.8,"2026-12-26T20:30:00Z","2026-12-26T22:40:00Z",0,null],
+      ["0000086068",5.7,"2026-12-26T23:00:00Z","2026-12-27T01:00:00Z",0,null],
+      ["0000086069",40.9,"2026-12-26T20:30:00Z","2026-12-27T02:50:00Z",1,7.8],
       ["0000086088",0.2,"2026-12-26T03:00:00Z","2026-12-26T12:50:00Z",1,0.1],
       ["0000086095",0.1,"2026-12-26T10:40:00Z","2026-12-26T10:40:00Z",0,null],
       ["0000086097",1.0,"2026-12-26T19:30:00Z","2026-12-26T20:00:00Z",0,null],
@@ -7628,8 +7629,14 @@
       ["0000086297",1.8,"2026-12-26T15:00:00Z","2026-12-26T16:30:00Z",1,1.7],
       ["0000086298",4.3,"2026-12-26T15:20:00Z","2026-12-26T21:00:00Z",1,2.0],
       ["0000086299",4.5,"2026-12-26T16:00:00Z","2026-12-26T18:20:00Z",1,3.1],
-      ["0015226597",0.5,"2026-12-26T19:30:00Z","2026-12-26T22:20:00Z",0,null],
+      ["0015226597",13.8,"2026-12-26T19:30:00Z","2026-12-27T02:50:00Z",1,0.5],
       ["07272557",3.9,"2026-12-26T15:20:00Z","2026-12-26T20:50:00Z",1,2.6]
+    ],
+    "2026-12-27": [
+      ["0000086069",13.1,"2026-12-27T03:00:00Z","2026-12-27T07:00:00Z",0,null],
+      ["0000086088",0.1,"2026-12-27T03:30:00Z","2026-12-27T03:30:00Z",0,null],
+      ["0000086192",0.8,"2026-12-27T05:10:00Z","2026-12-27T05:20:00Z",0,null],
+      ["0015226597",3.3,"2026-12-27T03:00:00Z","2026-12-27T06:10:00Z",0,null]
     ]
   },
   "limitations": ["Total del día local de Paraguay según el listado «Precipitación Acumulada» de la DMH; solo figuran estaciones con lluvia. Una estación ausente significa «sin lluvia registrada» O «sin transmisión»: no se distingue.","Suma de las lecturas de ~10 min (la DMH no documenta la semántica; se infirió, ver docs/data-sources/dmh-emas.md).","Sin control de calidad: valores muy altos o de sensores averiados se publican tal cual (la DMH no declara validación).","La ventana del día de la DMH puede incluir hasta ~1 h del día siguiente en alguna estación (observado).","Si la DMH cambia un total ya publicado (datos que llegan tarde), se guarda el nuevo y se cuenta la revisión (`rev`, `prev_mm`)."]
