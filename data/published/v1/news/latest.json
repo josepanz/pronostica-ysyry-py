@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T22:19:25Z",
+  "updated_at": "2026-12-27T02:45:57Z",
   "retention_days": 90,
   "max_items": 200,
   "sources": [
@@ -48,10 +48,59 @@
   ],
   "items": [
     {
+      "title": "Inundaciones en Paraguay: 28 muertos y más de 50.000 evacuados",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-27T00:40:07Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/26/inundaciones-en-paraguay-28-muertos-y-mas-de-50000-evacuados/",
+      "summary": null
+    },
+    {
+      "title": "Rescatan animales de las inundaciones en Alberdi para evitar que las familias pierdan su sustento",
+      "outlet": "La Nación",
+      "published_at": "2026-12-26T23:54:34Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/26/rescatan-animales-de-las-inundaciones-en-alberdi-para-evitar-que-las-familias-pierdan-su-sustento/",
+      "summary": "La emergencia por la crecida del río Paraguay en Alberdi no solo obliga a evacuar a las familias y proteger sus viviendas. También moviliza un operativo para poner a salvo a los animales de granja y…"
+    },
+    {
+      "title": "Crecida del río ya suma a 50.000 personas evacuadas, informa el Gobierno",
+      "outlet": "La Nación",
+      "published_at": "2026-12-26T23:48:13Z",
+      "url": "https://www.lanacion.com.py/politica/2026/12/26/crecida-del-rio-ya-suma-a-50000-personas-evacuadas-informa-el-gobierno/",
+      "summary": "La incesante crecida del río ya desplazó de sus hogares a más de 50.000 personas y el Gobierno ya brindó asistencia 45.610 familias a nivel nacional."
+    },
+    {
+      "title": "Ministerio de Salud garantizará servicios de urgencias durante la evacuación de Alberdi",
+      "outlet": "La Nación",
+      "published_at": "2026-12-26T23:40:00Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/26/ministerio-de-salud-garantizara-servicios-de-urgencias-durante-la-evacuacion-de-alberdi/",
+      "summary": "El Ministerio de Salud Pública anunció que garantizará los servicios de urgencias durante la evacuación preventiva de Alberdi ante el avance de las aguas a raíz de la crecida del río Paraguay."
+    },
+    {
+      "title": "Hay 45.610 familias afectadas y más de 50.000 evacuados por las inundaciones en Paraguay",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-26T23:03:14Z",
+      "url": "https://www.ultimahora.com/hay-45-610-familias-afectadas-y-mas-de-50-000-evacuados-por-las-inundaciones-en-paraguay",
+      "summary": null
+    },
+    {
+      "title": "Inundaciones: Fiscalía habilita atención telemática y traslada sedes afectadas",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-26T22:21:19Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/26/inundaciones-fiscalia-habilita-atencion-telematica-y-traslada-sedes-afectadas/",
+      "summary": null
+    },
+    {
       "title": "Vídeo: así se moviliza Brasil para ayudar en las inundaciones en Paraguay",
       "outlet": "ABC Color",
       "published_at": "2026-12-26T21:49:37Z",
       "url": "https://www.abc.com.py/este/2026/12/26/video-asi-se-moviliza-brasil-para-ayudar-en-las-inundaciones-en-paraguay/",
+      "summary": null
+    },
+    {
+      "title": "Buscan a adolescente desaparecido en una zona inundada de la Costanera Norte de Asunción",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-26T21:21:58Z",
+      "url": "https://www.ultimahora.com/buscan-a-adolescente-desaparecido-en-una-zona-inundada-de-la-costanera-norte-de-asuncion",
       "summary": null
     },
     {
@@ -90,6 +139,13 @@
       "summary": "Óscar Daniel Zárate, de 27 años, falleció ahogado en la madrugada de Navidad en una zona inundada del barrio Tacumbú de Asunción. De esta manera suman 28 las víctimas por los efectos del fenómeno El…"
     },
     {
+      "title": "Sigue bajando el río Paraguay y crece el optimismo de los damnificados en Concepción",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-26T20:28:10Z",
+      "url": "https://www.ultimahora.com/sigue-bajando-el-rio-paraguay-y-crece-el-optimismo-de-los-damnificados-en-concepcion",
+      "summary": null
+    },
+    {
       "title": "Costanera de Asunción: buscan a adolescente que desapareció mientras se bañaba en zona inundada",
       "outlet": "ABC Color",
       "published_at": "2026-12-26T20:21:08Z",
@@ -122,6 +178,13 @@
       "outlet": "ABC Color",
       "published_at": "2026-12-26T19:35:13Z",
       "url": "https://www.abc.com.py/internacionales/2026/12/26/paraguay-evacua-a-2000-familias-de-ciudad-cercana-a-argentina-por-temor-a-inundaciones/",
+      "summary": null
+    },
+    {
+      "title": "Reubican a unas 2.000 familias damnificadas en Asunción ante la crecida histórica del río Paraguay",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-26T19:35:08Z",
+      "url": "https://www.ultimahora.com/reubican-a-unas-2-000-familias-damnificadas-en-asuncion-ante-la-crecida-historica-del-rio-paraguay",
       "summary": null
     },
     {
@@ -179,6 +242,13 @@
       "published_at": "2026-12-26T18:30:00Z",
       "url": "https://www.lanacion.com.py/pais/2026/12/26/inundaciones-evacuan-a-mas-de-300-familias-de-humaita-con-apoyo-de-yacyreta/",
       "summary": "Ante el avance de las aguas del río Paraguay, la Entidad Binacional Yacyretá (EBY) acompaña a las familias damnificadas de la ciudad de Humaitá, departamento de Ñeembucú, en la evacuación, el…"
+    },
+    {
+      "title": "El río Paraguay marca una nueva medición histórica y sube a 9,11 metros en Asunción",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-26T17:56:25Z",
+      "url": "https://www.ultimahora.com/el-rio-paraguay-marca-una-nueva-medicion-historica-y-sube-a-9-11-metros-en-asuncion",
+      "summary": null
     },
     {
       "title": "“No esperemos a que la situación se agrave”: Alliana insta a evacuar Alberdi ante crecida del río Paraguay",
@@ -1376,76 +1446,6 @@
       "published_at": "2026-12-24T09:54:18Z",
       "url": "https://www.ultimahora.com/rio-paraguay-llega-a-8-93-metros-en-el-puerto-de-asuncion-y-esta-a-ocho-centimetros-del-record-historico",
       "summary": null
-    },
-    {
-      "title": "La ANR producirá leche de soja para las familias damnificadas",
-      "outlet": "La Nación",
-      "published_at": "2026-12-24T03:02:00Z",
-      "url": "https://www.lanacion.com.py/pais_edicion_impresa/2026/12/24/la-anr-producira-leche-de-soja-para-las-familias-damnificadas/",
-      "summary": "Acción solidaria que busca contribuir a la asistencia alimentaria de las familias damnificadas por la crecida del río Paraguay."
-    },
-    {
-      "title": "Obras de drenaje avanzan para evitar inundaciones",
-      "outlet": "La Nación",
-      "published_at": "2026-12-24T03:02:00Z",
-      "url": "https://www.lanacion.com.py/negocios_edicion_impresa/2026/12/24/obras-de-drenaje-avanzan-para-evitar-inundaciones/",
-      "summary": "Beneficiará a unos 15.000 usuarios diarios que utilizan esta vía de conexión"
-    },
-    {
-      "title": "La Nochebuena, en tiempos de inundación",
-      "outlet": "La Nación",
-      "published_at": "2026-12-24T03:02:00Z",
-      "url": "https://www.lanacion.com.py/editorial/2026/12/24/la-nochebuena-en-tiempos-de-inundacion/",
-      "summary": "No hay lugar en el planeta donde el mensaje navideño no resuene fuerte como lo es la víspera del nacimiento del Redentor; es hora de gratitud, amor y paz."
-    },
-    {
-      "title": "Puerto Casado celebró el pesebre viviente en medio de la inundación, con un mensaje de fe y esperanza",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-24T02:14:44Z",
-      "url": "https://www.ultimahora.com/puerto-casado-celebro-el-pesebre-viviente-en-medio-de-la-inundacion-con-un-mensaje-de-fe-y-esperanza",
-      "summary": null
-    },
-    {
-      "title": "CAF anuncia ayuda humanitaria de hasta US$ 250.000 por inundaciones en Paraguay",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-24T01:51:31Z",
-      "url": "https://www.abc.com.py/economia/2026/12/23/caf-anuncia-ayuda-humanitaria-de-hasta-us-250000-para-damnificados/",
-      "summary": null
-    },
-    {
-      "title": "Hallan cadáver de un hombre en una zona inundada de Asunción",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-24T01:50:42Z",
-      "url": "https://www.ultimahora.com/hallan-cadaver-de-un-hombre-en-una-zona-inundada-de-asuncion",
-      "summary": null
-    },
-    {
-      "title": "AUDIO: ¿Cuántos niños están siendo afectados por las inundaciones?",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-24T00:57:00Z",
-      "url": "https://www.abc.com.py/730am/ancho-perfil/2026/12/23/audio-cuantos-ninos-estan-siendo-afectados-por-las-inundaciones/",
-      "summary": null
-    },
-    {
-      "title": "Las inundaciones obligan a suspender plazos judiciales en tres distritos del Chaco",
-      "outlet": "La Nación",
-      "published_at": "2026-12-24T00:15:00Z",
-      "url": "https://www.lanacion.com.py/judiciales/2026/12/23/las-inundaciones-obligan-a-suspender-plazos-judiciales-en-tres-distritos-del-chaco/",
-      "summary": "La Corte Suprema de Justicia dispuso la suspensión de los plazos procesales en los Juzgados de Paz de Nueva Asunción, Nanawa y Puerto Pinasco, pertenecientes a la Circunscripción Judicial de…"
-    },
-    {
-      "title": "Av. Stella Maris, intransitable por la crecida",
-      "outlet": "La Nación",
-      "published_at": "2026-12-24T00:05:52Z",
-      "url": "https://www.lanacion.com.py/ojo/2026/12/23/av-stella-maris-intransitable-por-la-crecida/",
-      "summary": "Imágenes aéreas captadas con drones muestran cómo la crecida del río Paraguay cubrió totalmente la avenida Stella Maris, en la zona portuaria de Asunción, y dejó intransitables sus accesos."
-    },
-    {
-      "title": "Crecida complica la circulación en Asunción",
-      "outlet": "La Nación",
-      "published_at": "2026-12-24T00:05:49Z",
-      "url": "https://www.lanacion.com.py/ojo/2026/12/23/crecida-complica-la-circulacion-en-asuncion/",
-      "summary": "El avance del río Paraguay anegó sectores de la Costanera Norte de Asunción y obligó a cerrar accesos vehiculares, mientras la crecida, que llegó a 8,82 metros, agrava las complicaciones del…"
     }
   ]
 }
