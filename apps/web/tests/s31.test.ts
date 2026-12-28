@@ -69,7 +69,7 @@ describe('río Paraná del corredor (S31)', () => {
     expect(paranaZ(corridor, r, -57.75, 'central', false)).toBeCloseTo((50 + 61.7) / 2);
     expect(paranaZ(corridor, r, -55.9, 'central', true)).toBe(80);
     const b = paranaBand(corridor, r, -59, -1, 2.5, false);
-    expect(b).toEqual({ central: 49, low: 46.5, high: 52.5 });
+    expect(b).toEqual({ central: 50, low: 47.5, high: 52.5 }); // S33: el desvío −1 no se aplica
     // Verde solo si el terreno supera el ámbar en más de 1 m
     expect(classifyPlain(53.4, b)).toBe('near');
     expect(classifyPlain(53.6, b)).toBe('safe');

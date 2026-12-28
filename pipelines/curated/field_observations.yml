@@ -1,0 +1,17 @@
+# Observaciones de campo de agua (S33). SIN coordenadas, direcciones ni datos personales: solo la zona.
+decision: >-
+  Desde S33 el azul («más probable») ya no resta el desvío satelital negativo: desvío aplicado = máx(medido, 0). El satélite no
+  ve agua bajo techos ni árboles y en zonas con casas el azul subestimaba. Las métricas satelitales se siguen publicando como
+  referencia; el ámbar y la regla del verde no cambian.
+observations:
+  - id: limpio-2026-12-27
+    zone: Limpio
+    source: observación ciudadana con fotos
+    date: "2026-12-27"
+    time_local: "11:11"
+    level_asuncion_m: 9.17
+    terrain_fabdem_msnm: 64.11
+    result: el agua del río llegó al terreno, a nivel del suelo
+    previous_model_answer: no llegaba (faltaban unos 1,5 m)
+    previous_model_error_m: "≈ 1,5–1,6"
+    surface_without_offset_msnm: "≈ 64,2"

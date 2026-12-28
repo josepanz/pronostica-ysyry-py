@@ -1,3 +1,4 @@
+import { appliedOffset } from '../scenarios/model';
 /**
  * Nivel del río Paraná para el mapa del corredor (S31). No hay pronóstico confiable (S29): las fechas futuras suponen que se
  * mantiene la última lectura, con la banda de cambios que se vieron a esa cantidad de días. Las alturas salen de escalas con cero
@@ -92,12 +93,13 @@ export function paranaZ(c: FloodCorridor, river: ParanaOk, lon: number, key: 'ce
   return a.z + ((b.z - a.z) * (lon - a.lon)) / (b.lon - a.lon);
 }
 
-/** Banda igual que la del Paraguay: azul con el desvío, peor caso sin reducirlo y con la incertidumbre `u`. */
+/** Banda igual que la del Paraguay: el desvío negativo no se aplica (S33) y el peor caso suma la incertidumbre `u`. */
 export function paranaBand(c: FloodCorridor, river: ParanaOk, lon: number, bias: number, u: number, reservoir: boolean): WaterBand {
+  const off = appliedOffset(bias);
   return {
-    central: paranaZ(c, river, lon, 'central', reservoir) + bias,
-    low: paranaZ(c, river, lon, 'low', reservoir) + bias - u,
-    high: paranaZ(c, river, lon, 'high', reservoir) + Math.max(bias, 0) + u,
+    central: paranaZ(c, river, lon, 'central', reservoir) + off,
+    low: paranaZ(c, river, lon, 'low', reservoir) + off - u,
+    high: paranaZ(c, river, lon, 'high', reservoir) + off + u,
   };
 }
 

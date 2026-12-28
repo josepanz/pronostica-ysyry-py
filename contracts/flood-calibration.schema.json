@@ -86,6 +86,29 @@
     "final_per_pass": {
       "type": "array"
     },
+    "field_observations": {
+      "type": "array",
+      "description": "S33: observaciones de campo sin coordenadas ni datos personales.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "zone", "source", "date", "level_asuncion_m", "terrain_fabdem_msnm", "result"],
+        "properties": {
+          "id": { "type": "string" },
+          "zone": { "type": "string" },
+          "source": { "type": "string" },
+          "date": { "type": "string" },
+          "time_local": { "type": "string" },
+          "level_asuncion_m": { "type": "number" },
+          "terrain_fabdem_msnm": { "type": "number" },
+          "result": { "type": "string" },
+          "previous_model_answer": { "type": "string" },
+          "previous_model_error_m": { "type": "string" },
+          "surface_without_offset_msnm": { "type": "string" }
+        }
+      }
+    },
+    "field_decision": { "type": "string" },
     "limitations": {
       "type": "array",
       "items": {

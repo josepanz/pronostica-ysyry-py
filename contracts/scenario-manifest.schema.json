@@ -288,7 +288,7 @@
         },
         "calibration_bias_m": {
           "type": "number",
-          "description": "Desvío vertical calibrado con agua observada (m); se suma a la cota del agua."
+          "description": "Desvío vertical APLICADO (m), se suma a la cota del agua. S33: máx(medido, 0); el medido queda en calibration.bias_m."
         },
         "calibration_bias_sd_m": {
           "type": "number",

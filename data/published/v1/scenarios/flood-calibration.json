@@ -1798,7 +1798,8 @@
       -2.5,
       -1.25
     ],
-    "n_passes": 10
+    "n_passes": 10,
+    "applied_bias_m": 0.0
   },
   "final_per_pass": [
     {
@@ -2517,5 +2518,21 @@
     "Las máscaras no ven agua bajo edificios y árboles ni vegetación inundada: el acierto en zonas construidas está subestimado y la falsa alarma sobreestimada.",
     "El desvío absorbe a la vez el datum (EGM2008 vs escala local), el error vertical del DEM y el nivel real del agua en la orilla; no se puede separar.",
     "Las observaciones son de una sola hora del día (~06 h local radar, ~11 h óptico); el nivel diario del río puede haber cambiado unos cm."
-  ]
+  ],
+  "field_observations": [
+    {
+      "id": "limpio-2026-12-27",
+      "zone": "Limpio",
+      "source": "observación ciudadana con fotos",
+      "date": "2026-12-27",
+      "time_local": "11:11",
+      "level_asuncion_m": 9.17,
+      "terrain_fabdem_msnm": 64.11,
+      "result": "el agua del río llegó al terreno, a nivel del suelo",
+      "previous_model_answer": "no llegaba (faltaban unos 1,5 m)",
+      "previous_model_error_m": "≈ 1,5–1,6",
+      "surface_without_offset_msnm": "≈ 64,2"
+    }
+  ],
+  "field_decision": "Desde S33 el azul («más probable») ya no resta el desvío satelital negativo: desvío aplicado = máx(medido, 0). El satélite no ve agua bajo techos ni árboles y en zonas con casas el azul subestimaba. Las métricas satelitales se siguen publicando como referencia; el ámbar y la regla del verde no cambian."
 }

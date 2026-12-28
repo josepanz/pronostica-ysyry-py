@@ -478,3 +478,51 @@ Vallemí: flat wetlands and estimated zeros; Pilcomayo, Chaco and tributaries. O
 
 **Reproducing:** `flood zones` and then `flood corridor` (`--only <stretch>` recomputes one; `--offline` reuses OSM and `data/raw/corridor`).
 The Paraná readings used by the web are those of `upstream/ina-*.json` (updated daily).
+
+## S33 — blue no longer subtracts the satellite offset (correction, 28-12-2026)
+
+**Replaces the blue rule of S24, S28 and S31.** Experimental and unofficial.
+
+**Field evidence** (citizen observation in Limpio, 27-12-2026): with the river at 9.17 m in Asunción the water reached the property at
+ground level where the site said "it does not reach, about 1.5 m short". FABDEM terrain at the point is 64.11 m a.s.l. and the water
+surface without the offset ≈ 64.2 m: the error (≈ 1.5–1.6 m) is practically the −1.62 m offset. Likely cause: radar and optical imagery
+do not see water under roofs or trees (38.9 % of the calibration area is built-up or wooded), so fitting against the satellite pushed
+the water down. It is **a single case**: it justifies no longer subtracting, not fitting something new.
+
+**New rule** (one helper, `appliedOffset` on the web and `applied_offset` in the pipelines): applied offset = max(measured, 0).
+
+- `blue = surface(central level) + max(offset, 0)`
+- `amber = surface(high level) + max(offset, 0) + 2.5 m` (unchanged)
+- 🟢 still requires terrain > amber + 1 m.
+
+It applies to the pilot, the 30 m zones and every corridor stretch (Paraná included). The **measured** offset is still published for
+reference (`calibration.bias_m` in the manifest, `selected.bias_m` in `flood-calibration.json`, `passes[].offset_m` in `corridor.json`);
+the S24 and S31 satellite metrics with offset describe the previous model. The observation is in `flood-calibration.json`
+(`field_observations`, no coordinates; source `curated/field_observations.yml`).
+
+**Cost:** in open ground blue may now show too much water. False alarm of the 30 m zones against Sentinel-2 (13 and 18-12), before →
+after: Villeta 73/46 % → 83/49 %; Concepción 79/63 % → 81/68 %; Alberdi 89/80 % → 93/82 %; Pilar 80/78 % → 83/84 %.
+
+**Blue cells** (% of cells with data in each raster; Paraguay with Asunción at 9.17 m on 27-12; Paraná with the latest reading):
+
+| Área / area | Desvío anterior / old offset (m) | Azul antes → ahora / blue before → after |
+|---|---|---|
+| Piloto (Gran Asunción y Limpio) | −1,62 | 23,1 % → 35,8 % |
+| Villeta | −1,62 | 61,1 % → 65,4 % |
+| Concepción | −1,62 | 31,3 % → 40,1 % |
+| Alberdi | −1,62 | 84,4 % → 96,6 % |
+| Pilar | −1,62 | 55,1 % → 92,1 % |
+| Vallemí – Concepción | 0,00 | 26,0 % → 26,0 % |
+| Concepción – Rosario | −1,38 | 42,2 % → 62,1 % |
+| Rosario – Asunción | −1,00 | 67,8 % → 85,1 % |
+| Asunción – Alberdi | −2,50 | 47,1 % → 86,0 % |
+| Alberdi – Pilar | −2,25 | 50,7 % → 94,6 % |
+| Pilar – confluencia | −1,00 | 70,7 % → 87,3 % |
+| Confluencia – Itá Pirú (Paraná) | −1,00 | 46,8 % → 53,5 % |
+| Itá Corá – Itá Ibaté (Paraná) | −1,25 | 56,8 % → 61,4 % |
+| Itá Ibaté – Ayolas | 0,00 | 50,4 % → 50,4 % |
+| Embalse – Encarnación | 0,00 | 45,6 % → 45,6 % |
+
+The terrain rasters did not change (they do not depend on the offset): the published metadata was updated. `flood build` was not rerun,
+because with the new data it would also change the stream burn depth (2 → 3 m) and the measured offset (−1.62 → −1.50 m), which is
+unrelated to this correction.

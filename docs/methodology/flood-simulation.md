@@ -471,3 +471,51 @@ Paraguay al norte de Vallemí: humedales planos y ceros estimados; Pilcomayo, Ch
 
 **Reproducir:** `flood zones` y después `flood corridor` (`--only <tramo>` recalcula uno; `--offline` reusa OSM y `data/raw/corridor`).
 Las lecturas del Paraná que usa la web son las de `upstream/ina-*.json` (se actualizan a diario).
+
+## S33 — el azul ya no resta el desvío satelital (corrección, 28-12-2026)
+
+**Reemplaza la regla del azul de S24, S28 y S31.** Experimental y no oficial.
+
+**Evidencia de campo** (observación ciudadana en Limpio, 27-12-2026): con el río en Asunción a 9,17 m el agua llegó al terreno, a
+nivel del suelo, donde el sitio decía «no llega, faltan unos 1,5 m». El relieve FABDEM del punto es 64,11 m s.n.m. y la superficie del
+agua sin desvío ≈ 64,2 m: el error (≈ 1,5–1,6 m) es prácticamente el desvío −1,62 m. Causa probable: el radar y el óptico no ven agua
+bajo techos ni árboles (38,9 % del área de calibración está construida o arbolada), así que el ajuste contra el satélite empujaba el
+agua hacia abajo. Es **un solo caso**: justifica dejar de restar, no calibrar algo nuevo.
+
+**Regla nueva** (un solo ayudante, `appliedOffset` en la web y `applied_offset` en los pipelines): desvío aplicado = máx(medido, 0).
+
+- `azul = superficie(nivel central) + máx(desvío, 0)`
+- `ámbar = superficie(nivel alto) + máx(desvío, 0) + 2,5 m` (sin cambios)
+- 🟢 sigue exigiendo terreno > ámbar + 1 m.
+
+Vale para el piloto, las zonas de 30 m y todos los tramos del corredor (incluido el Paraná). El desvío **medido** se sigue publicando
+como referencia (`calibration.bias_m` en el manifest, `selected.bias_m` en `flood-calibration.json`, `passes[].offset_m` en
+`corridor.json`); las métricas satelitales de S24 y S31 con desvío describen el modelo anterior. La observación queda en
+`flood-calibration.json` (`field_observations`, sin coordenadas; fuente `curated/field_observations.yml`).
+
+**Costo:** en campo abierto el azul ahora puede marcar agua de más. Falsa alarma de las zonas de 30 m contra Sentinel-2 (13 y 18-12),
+antes → ahora: Villeta 73/46 % → 83/49 %; Concepción 79/63 % → 81/68 %; Alberdi 89/80 % → 93/82 %; Pilar 80/78 % → 83/84 %.
+
+**Celdas en azul** (% de las celdas con dato de cada ráster; Paraguay con Asunción a 9,17 m del 27-12; Paraná con la última lectura):
+
+| Área / area | Desvío anterior / old offset (m) | Azul antes → ahora / blue before → after |
+|---|---|---|
+| Piloto (Gran Asunción y Limpio) | −1,62 | 23,1 % → 35,8 % |
+| Villeta | −1,62 | 61,1 % → 65,4 % |
+| Concepción | −1,62 | 31,3 % → 40,1 % |
+| Alberdi | −1,62 | 84,4 % → 96,6 % |
+| Pilar | −1,62 | 55,1 % → 92,1 % |
+| Vallemí – Concepción | 0,00 | 26,0 % → 26,0 % |
+| Concepción – Rosario | −1,38 | 42,2 % → 62,1 % |
+| Rosario – Asunción | −1,00 | 67,8 % → 85,1 % |
+| Asunción – Alberdi | −2,50 | 47,1 % → 86,0 % |
+| Alberdi – Pilar | −2,25 | 50,7 % → 94,6 % |
+| Pilar – confluencia | −1,00 | 70,7 % → 87,3 % |
+| Confluencia – Itá Pirú (Paraná) | −1,00 | 46,8 % → 53,5 % |
+| Itá Corá – Itá Ibaté (Paraná) | −1,25 | 56,8 % → 61,4 % |
+| Itá Ibaté – Ayolas | 0,00 | 50,4 % → 50,4 % |
+| Embalse – Encarnación | 0,00 | 45,6 % → 45,6 % |
+
+Los rásteres de terreno no cambiaron (no dependen del desvío): se actualizaron los metadatos publicados. No se volvió a correr
+`flood build`, porque con los datos nuevos cambiaría además la profundidad de quemado de cauces (2 → 3 m) y el desvío medido
+(−1,62 → −1,50 m), algo ajeno a esta corrección.

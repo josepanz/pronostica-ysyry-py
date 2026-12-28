@@ -710,7 +710,7 @@ function TechDetails({
         )}
       </dl>
       <p>
-        Método: el nivel de la escala se convierte en altura sobre el nivel del mar sumando el cero de la escala; entre estaciones de la DMH (Concepción, Rosario, Asunción, Villeta, Alberdi, Pilar…) la superficie del agua se interpola por latitud (los ceros distintos de Asunción son estimaciones). Se suma un desvío de {gauge.calibration_bias_m ?? 0} m calibrado con agua observada por satélite y, solo para el peor caso, {gauge.vertical_uncertainty_m} m más de incertidumbre.
+        Método: el nivel de la escala se convierte en altura sobre el nivel del mar sumando el cero de la escala; entre estaciones de la DMH (Concepción, Rosario, Asunción, Villeta, Alberdi, Pilar…) la superficie del agua se interpola por latitud (los ceros distintos de Asunción son estimaciones). No se resta nada por la comparación con satélite (no ve agua bajo techos ni árboles); solo para el peor caso se suman {gauge.vertical_uncertainty_m} m de incertidumbre.
         El agua «llega» donde el relieve queda conectado al río por debajo de esa altura. El agua se pinta en azul donde el relieve queda conectado al río por debajo de la altura del nivel más probable. Rojo: ese nivel llega. Amarillo: no llega, pero sí en el peor caso razonable (nivel alto + incertidumbre) o queda a menos de 1 m de margen. Verde: el terreno queda más de 1 m por encima del peor caso razonable.
         El relieve es un modelo de 30 m que incluye edificios y árboles: no es la altura de tu piso.
       </p>

@@ -37,9 +37,10 @@ export default function Metodologia() {
         El agua del mapa sale de tres cosas, todas con sus límites: (1) un <strong>relieve sin edificios ni árboles</strong> (FABDEM, derivado de
         Copernicus GLO-30; licencia CC BY-NC-SA 4.0) con los arroyos de OpenStreetMap «quemados» para que el agua entre por cauces más angostos que
         30 m; (2) la <strong>superficie del río entre estaciones</strong> de la DMH (Concepción, Rosario, Asunción, Villeta, Alberdi, Pilar…):
-        solo el cero de la escala de Asunción es público, los demás son <strong>estimaciones de ±1 m o más</strong>; y (3) un <strong>desvío vertical
-        calibrado</strong> comparando lo simulado con agua observada por radar (Sentinel-1) y por imagen óptica (Sentinel-2), que absorbe el datum y
-        el error del relieve. Las calles y rutas «probablemente anegadas» son las de OSM cuyo terreno queda bajo ese mismo nivel de agua: es una
+        solo el cero de la escala de Asunción es público, los demás son <strong>estimaciones de ±1 m o más</strong>; y (3) una <strong>comparación con agua
+        observada por satélite</strong> (radar Sentinel-1 e imagen óptica Sentinel-2). Esa comparación sugería bajar el agua unos 1,5 m, pero el
+        satélite no ve bajo techos ni árboles y en zonas con casas eso marcaba menos agua de la real (observación ciudadana en Limpio, 27-12-2026):
+        desde entonces <strong>no se resta</strong>. Por eso, en campo abierto, el azul puede marcar agua de más. Las calles y rutas «probablemente anegadas» son las de OSM cuyo terreno queda bajo ese mismo nivel de agua: es una
         orientación, no un parte de transitabilidad. Números de la calibración, validación y límites en <code>docs/methodology/flood-simulation.md</code> (§S24).
       </p>
       <p>

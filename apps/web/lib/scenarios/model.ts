@@ -3,7 +3,7 @@ import { getActiveProfile, surfaceAt } from './surface';
 
 /** Aviso fijo de todo escenario (el manifest lo trae igual; esta copia cubre el estado de carga/error). */
 export const SCENARIO_NOTICE =
-  'Escenario hipotético calculado con el relieve sin edificios ni bosques (FABDEM, 30 m), el perfil del río entre estaciones y un desvío vertical calibrado con agua observada por satélite. No considera caudal, duración ni desagües; de las defensas solo estima costaneras y terraplenes de OSM. No es una predicción ni una alerta.';
+  'Escenario hipotético calculado con el relieve sin edificios ni bosques (FABDEM, 30 m), el perfil del río entre estaciones; se compara con agua observada por satélite, pero no se resta agua por esa comparación. No considera caudal, duración ni desagües; de las defensas solo estima costaneras y terraplenes de OSM. No es una predicción ni una alerta.';
 
 export const UNOFFICIAL_NOTICE =
   'Estimación no oficial para orientarte y prepararte. No es una alerta ni un pronóstico oficial. Seguí a la DMH, la SEN y tu municipalidad.';
@@ -29,6 +29,14 @@ export interface LevelEstimate {
   stations?: Record<string, { central: number; low: number; high: number }>;
 }
 
+/**
+ * Desvío que se aplica al agua (S33): nunca negativo. El desvío satelital negativo hacía que el azul subestimara en zonas con
+ * casas (el radar y el óptico no ven bajo techos ni árboles); observación ciudadana en Limpio, 27-12-2026.
+ */
+export function appliedOffset(biasM: number | null | undefined): number {
+  return Math.max(biasM ?? 0, 0);
+}
+
 export interface WaterBand {
   /** Cota de agua (m s.n.m., datum del DEM) por debajo de la cual la conexión es "segura". */
   low: number;
@@ -39,9 +47,9 @@ export interface WaterBand {
 
 /**
  * Nivel en la escala → cota del agua en un punto.
- * Con perfil del río (S24): central = superficie(lat, nivel central) + desvío calibrado; low = lo mismo con el nivel bajo − U; high = superficie
- * del nivel alto SIN el desvío negativo + U (el peor caso no se achica con la calibración: el radar y el óptico no ven agua bajo techos y copas,
- * así que la calibración tiende a dibujar menos agua). U = incertidumbre vertical (1 m); el azul NO lleva U.
+ * Con perfil del río (S24): central = superficie(lat, nivel central) + máx(desvío, 0); low = lo mismo con el nivel bajo − U; high = superficie
+ * del nivel alto + máx(desvío, 0) + U. El desvío satelital negativo NO se aplica a nada (S33): el radar y el óptico no ven agua bajo techos y
+ * copas. U = incertidumbre vertical; el azul NO lleva U.
  * Sin perfil (datos viejos): central = cero + nivel + pendiente_media × distancia_norte (+ desvío si lo hay);
  * low = cero + nivel_bajo − U + min(s·d) | high = cero + nivel_alto + U + max(s·d), s ∈ [sMin, sMax].
  */
@@ -54,14 +62,13 @@ function stationPick(l: LevelEstimate, k: 'central' | 'low' | 'high'): Record<st
 
 export function waterBand(g: ScenarioGauge, level: LevelEstimate, lat: number): WaterBand {
   const profile = getActiveProfile();
-  const bias = g.calibration_bias_m ?? 0;
+  const bias = appliedOffset(g.calibration_bias_m);
   if (profile) {
     const u = g.vertical_uncertainty_m;
     return {
       central: surfaceAt(profile, lat, level.central, level.date, stationPick(level, 'central')) + bias,
       low: surfaceAt(profile, lat, level.low, level.date, stationPick(level, 'low')) + bias - u,
-      // Seguridad primero: la calibración con satélite (desvío negativo) solo baja el azul. El peor caso parte del nivel SIN calibrar.
-      high: surfaceAt(profile, lat, level.high, level.date, stationPick(level, 'high')) + Math.max(bias, 0) + u,
+      high: surfaceAt(profile, lat, level.high, level.date, stationPick(level, 'high')) + bias + u,
     };
   }
   const d = distanceNorthKm(lat, g.port.lat);
@@ -72,7 +79,7 @@ export function waterBand(g: ScenarioGauge, level: LevelEstimate, lat: number): 
   return {
     central: g.zero_msnm + level.central + ((sMin + sMax) / 2) * d + bias,
     low: g.zero_msnm + level.low - u + Math.min(...effects) + bias,
-    high: g.zero_msnm + level.high + u + Math.max(...effects) + Math.max(bias, 0),
+    high: g.zero_msnm + level.high + u + Math.max(...effects) + bias,
   };
 }
 

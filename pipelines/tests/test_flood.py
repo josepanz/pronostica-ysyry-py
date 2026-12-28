@@ -317,3 +317,13 @@ def test_incertidumbre_del_peor_caso_se_conserva_en_2_5_m():
     m = json.loads((PUB / "scenarios" / "manifest.json").read_text("utf-8"))
     assert m["gauge"]["vertical_uncertainty_m"] == 2.5
     assert m["calibration"]["bias_m"] < 0  # el desvío solo baja el azul
+
+
+def test_s33_desvio_negativo_no_se_aplica_y_el_punto_de_campo_queda_mojado():
+    from pronostica_pipelines.flood import calibrate as C
+
+    assert C.applied_offset(-1.62) == 0.0 and C.applied_offset(0.7) == 0.7
+    ground = np.array([[64.11]], dtype="float32")  # punto sintético equivalente a la observación ciudadana
+    surface = np.array([64.2])
+    assert C.simulate(ground, surface, C.applied_offset(-1.62)).all()
+    assert not C.simulate(ground, surface, -1.62).any()  # el modelo anterior lo dejaba seco

@@ -2,7 +2,7 @@
  * Un solo lugar donde se decide qué agua se dibuja (S20, S24). Lo usan la vista ciudadana y /escenarios.
  *
  * - AZUL = agua del nivel CENTRAL (el más probable) de la fecha: superficie del río por latitud (perfil entre estaciones) + desvío
- *   calibrado con agua observada por satélite. NO se le suma ni resta la incertidumbre vertical: es un error desconocido y
+ *   aplicado (nunca negativo, S33). NO se le suma ni resta la incertidumbre vertical: es un error desconocido y
  *   simétrico; desplazar el azul hacia abajo lo hacía desaparecer, y hacia arriba afirmaría agua que no es lo más probable.
  * - RAYADO ÁMBAR (encendido por defecto, se puede ocultar) = peor caso razonable: nivel alto (p90 / DMH alta) + incertidumbre.
  * - LÍNEA = hasta dónde llega el agua con el nivel de hoy (comparación).
