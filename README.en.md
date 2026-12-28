@@ -108,6 +108,8 @@ Read [CONTRIBUTING.en.md](CONTRIBUTING.en.md) before opening a PR. To report a s
 
 All documentation is kept in Spanish and English. The exception is the [access-to-information request to the DMH](docs/governance/solicitud-dmh-2026-12-20.md), a formal letter written in Spanish only.
 
+How does this forecast, explained simply (kids included), with a glossary and what GloFAS is? See [docs/methodology/como-pronosticamos.en.md](docs/methodology/como-pronosticamos.en.md).
+
 ## Licenses
 
 - **Code**: GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later). See [LICENSE](LICENSE).
