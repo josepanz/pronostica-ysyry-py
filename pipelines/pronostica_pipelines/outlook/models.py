@@ -22,7 +22,9 @@ ANALOG_K = 20
 GRID_H = (7, 14, 21, 30, 45, 60, 75, 90, 100, 110, 130, 150, 175, 200)
 BASELINES = ("persist", "clim", "clim_change")
 CANDIDATES = ("analog", "ridge_loc", "ridge_up", "ridge_glofas")
-MODELS = BASELINES + CANDIDATES
+# S34: retadores con vecinas; solo reemplazan a lo elegido si lo superan ≥ 2 % en selección Y en confirmación.
+CHALLENGERS = ("ridge_up_dmh", "ridge_up_pn")
+MODELS = BASELINES + CANDIDATES + CHALLENGERS
 MODEL_LABELS = {
     "persist": "Persistencia (el nivel de hoy + variación histórica de cualquier época)",
     "clim": "Climatología (nivel típico de esa fecha, sin mirar el nivel actual)",
@@ -31,6 +33,8 @@ MODEL_LABELS = {
     "ridge_loc": "Regresión con el propio río (nivel y tendencias de 7, 30 y 90 días)",
     "ridge_up": "Regresión con el propio río + niveles aguas arriba (Ladário, Porto Murtinho)",
     "ridge_glofas": "Regresión con el propio río + caudal modelado GloFAS de hoy en la estación (desde 1997)",
+    "ridge_up_dmh": "Regresión con Ladário, Porto Murtinho y las dos estaciones DMH aguas arriba (series reconstruidas)",
+    "ridge_up_pn": "Regresión con Ladário, Porto Murtinho y el río Paraná (Corrientes, Itá Ibaté: remanso)",
 }
 MONTH_CENTER_DOY = {m: (date(2001, m, 15) - date(2001, 1, 1)).days + 1 for m in range(1, 13)}
 
@@ -46,6 +50,10 @@ class Data:
     lq: np.ndarray | None = None  # ln del caudal GloFAS de Asunción (reanálisis, luego archivo operativo); NaN antes de 1997
     rain1: np.ndarray | None = None  # lluvia areal (mm) del último mes completo, cuenca alta del río Paraguay (CHIRPS v3; S20)
     rain3: np.ndarray | None = None  # ídem, suma de los últimos 3 meses completos
+    u0: np.ndarray | None = None  # DMH aguas arriba (reconstruida): la segunda más cercana (S34)
+    u1: np.ndarray | None = None  # DMH aguas arriba (reconstruida): la más cercana
+    co: np.ndarray | None = None  # Corrientes (río Paraná), cero local
+    ib: np.ndarray | None = None  # Itá Ibaté (río Paraná), cero local
 
     @property
     def n(self) -> int:
@@ -69,7 +77,13 @@ def _d(a: np.ndarray, o: np.ndarray, k: int) -> np.ndarray:
 
 
 def features(d: Data, o: np.ndarray) -> dict[str, np.ndarray]:
+    extra: dict[str, np.ndarray] = {}
+    for k in ("u0", "u1", "co", "ib"):
+        a = getattr(d, k)
+        extra[k] = a[o] if a is not None else np.full(len(o), np.nan)
+        extra[f"{k}_d30"] = _d(a, o, 30) if a is not None else np.full(len(o), np.nan)
     return {
+        **extra,
         "lvl": d.x[o], "d7": _d(d.x, o, 7), "d30": _d(d.x, o, 30), "d90": _d(d.x, o, 90),
         "lad_lvl": d.lad[o], "lad_d30": _d(d.lad, o, 30), "lad_d90": _d(d.lad, o, 90),
         "lq": d.lq[o] if d.lq is not None else np.full(len(o), np.nan),
@@ -83,6 +97,8 @@ FEATS = {
     "loc": ("lvl", "d7", "d30", "d90"),
     "up": ("lvl", "d7", "d30", "d90", "lad_lvl", "lad_d30", "lad_d90", "pm_lvl", "pm_d10", "pm_d30"),
     "gf": ("lvl", "d7", "d30", "d90", "lq"),
+    "up_dmh": ("lvl", "d7", "d30", "d90", "lad_lvl", "lad_d30", "lad_d90", "pm_lvl", "pm_d10", "pm_d30", "u0", "u0_d30", "u1", "u1_d30"),
+    "up_pn": ("lvl", "d7", "d30", "d90", "lad_lvl", "lad_d30", "lad_d90", "pm_lvl", "pm_d10", "pm_d30", "co", "co_d30", "ib", "ib_d30"),
     # S20 (experimental, solo en el análisis `analyze outlook-rain`; no entra en MODELS ni en el pronóstico diario)
     "loc_rain": ("lvl", "d7", "d30", "d90", "rain1", "rain3"),
     "up_rain": ("lvl", "d7", "d30", "d90", "lad_lvl", "lad_d30", "lad_d90", "pm_lvl", "pm_d10", "pm_d30", "rain1", "rain3"),
@@ -187,7 +203,7 @@ def predict_models(
                 res[k] = lvl_te[k] + _wq(y_all[rows])
         out["analog"] = res
     for name, key in (
-        ("ridge_loc", "loc"), ("ridge_up", "up"), ("ridge_glofas", "gf"),
+        ("ridge_loc", "loc"), ("ridge_up", "up"), ("ridge_glofas", "gf"), ("ridge_up_dmh", "up_dmh"), ("ridge_up_pn", "up_pn"),
         ("ridge_loc_rain", "loc_rain"), ("ridge_up_rain", "up_rain"),
     ):  # fmt: skip
         if name not in models:

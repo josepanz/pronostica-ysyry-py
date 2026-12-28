@@ -108,7 +108,7 @@ jobs:
       # sale mal no frena la ingesta ni borra la perspectiva anterior.
       - name: Perspectiva estacional (reentrenamiento diario)
         continue-on-error: true
-        timeout-minutes: 25
+        timeout-minutes: 30
         run: python -m pronostica_pipelines forecast outlook
       # S29: río Paraná (6 estaciones, regulado por represas). Solo una vez al día (las demás corridas lo saltean) y en suave.
       - name: Perspectiva estacional del río Paraná (una vez al día)

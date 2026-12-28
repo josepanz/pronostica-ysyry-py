@@ -20,7 +20,28 @@ export const SUBSET_LABEL: Record<EvalSubset, string> = {
   normal: 'Normal',
 };
 
+/** Modelos con estaciones vecinas (S34): `forma+grupo`, p. ej. `ridge_diff+parana`. */
+const EXOG_KIND: Record<string, string> = {
+  ridge: 'Ridge',
+  ridge_diff: 'Ridge en diferencias',
+  hgb_diff: 'árboles (HistGB) en diferencias',
+};
+const EXOG_GROUP: Record<string, string> = {
+  propio: 'historia larga del propio río',
+  ana: 'con Ladário y Porto Murtinho',
+  ana_gf: 'con Brasil y caudal GloFAS',
+  abajo: 'con Brasil, Pilcomayo y Formosa',
+  parana: 'con Brasil y el río Paraná',
+  todo: 'con todas las vecinas',
+  dmh: 'con estaciones DMH aguas arriba',
+  dmh_ana: 'con DMH aguas arriba y Brasil',
+  lluvia: 'con vecinas y lluvia',
+  automaticas: 'con estaciones automáticas',
+};
+
 export function modelLabel(id: string): string {
+  const [kind = '', group] = id.split('+');
+  if (group) return `${EXOG_KIND[kind] ?? kind}, ${EXOG_GROUP[group] ?? group}`;
   return MODEL_LABEL[id] ?? id;
 }
 

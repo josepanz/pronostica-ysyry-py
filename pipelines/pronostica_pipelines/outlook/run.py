@@ -17,6 +17,7 @@ from . import backtest as bt
 from .data import build_data
 from .models import (
     CANDIDATES,
+    CHALLENGERS,
     GRID_H,
     MODEL_LABELS,
     MODELS,
@@ -279,9 +280,11 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
     age = (now.date() - origin_date).days
 
     # ---- backtest y selección ----
-    res = bt.run_backtest(d, grid_h)
+    res = bt.run_backtest(d, grid_h, models=tuple(m for m in MODELS if m not in CHALLENGERS))
+    # los retadores solo se comparan desde 2010 (selección y confirmación): no hace falta recorrer 1945–2009
+    res.update(bt.run_backtest(d, grid_h, first_test_year=bt.PERIODS["seleccion"][0], models=CHALLENGERS))
     summary = bt.summarize(res, d, grid_h)
-    sel = bt.select(summary, grid_h)
+    sel = bt.challenge(res, d, summary, bt.select(summary, grid_h))
     margins = {k: bt.holdout_margin(v, d) for k, v in res.items()}  # sin mirar `confirmacion`
     evaluation = {
         "station_id": sid, "generated_at": iso(now), "model_version": __version__,
@@ -289,7 +292,7 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
             "origins": "octubre–marzo, cada 3 días", "horizons_days": list(grid_h), "block_years": bt.BLOCK_YEARS,
             "first_test_year": bt.FIRST_TEST_YEAR, "season_months": list(SEASON_MONTHS), "periods": {k: list(v) for k, v in bt.PERIODS.items()},
             "metrics": "mae_m = error absoluto medio de la mediana; pinball_m = pérdida pinball media sobre p10/p50/p90 (≈ CRPS aproximado); coverage = fracción de observaciones dentro de p10–p90 (objetivo 0,80); *_cal = con el margen de calibración CQR.",  # noqa: E501
-            "selection_rule": "Por horizonte: la mejor línea base, salvo que un candidato la supere ≥ 2 % en `seleccion` (2010–2017) y no la empeore en `confirmacion` (2018–2026), con orígenes de nov–ene comunes a todos los modelos.",  # noqa: E501
+            "selection_rule": "Por horizonte: la mejor línea base, salvo que un candidato la supere ≥ 2 % en `seleccion` (2010–2017) y no la empeore en `confirmacion` (2018–2026), con orígenes de nov–ene comunes a todos los modelos. Después, un retador con vecinas (`ridge_up_dmh`, `ridge_up_pn`) reemplaza lo elegido solo si lo supera ≥ 2 % en ambos periodos sin perder cobertura.",  # noqa: E501
             "calibration": "Margen CQR por (modelo, horizonte): cuantil 80 % de max(p10 − y, y − p90) en orígenes nov–ene 2010–2017 (si no alcanzan, 1990–2017). La banda publicada usa ese mismo margen: `confirmacion` (2018+) nunca calibra.",  # noqa: E501
             "publication_rule": f"Retenida si el primer plazo tiene cobertura p10–p90 < {round(bt.MIN_COVERAGE * 100)} % en `confirmacion` o si ningún plazo es a la vez confiable y mejor que la línea base. Si no, se publica hasta el último plazo que cumple ambas cosas; los tramos intermedios con cobertura menor van en `low_confidence_ranges`.",  # noqa: E501
         },
@@ -364,7 +367,7 @@ def run_station(paths: Paths, now: datetime | None, grid_h: tuple[int, ...], spe
         grid.append(h)
         q_grid.append(pr)
         model_at.append(name)
-        checks.append(bt.HorizonCheck(h, bt.holdout_coverage(summary, h, name), name in CANDIDATES))
+        checks.append(bt.HorizonCheck(h, bt.holdout_coverage(summary, h, name), name in (*CANDIDATES, *CHALLENGERS)))
     hmax, why_not = bt.horizon_plan(checks)
     if sel and why_not == "coverage":
         reasons.append(FALLBACK_REASON if fallback_first else UNRELIABLE_REASON)

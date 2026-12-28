@@ -8,6 +8,7 @@ import { Disclosure } from './Disclosure';
 const MODEL_NAME: Record<string, string> = {
   persist: 'persistencia', clim: 'climatología', clim_change: 'cambio climatológico', analog: 'años análogos',
   ridge_loc: 'regresión con el propio río', ridge_up: 'regresión + aguas arriba', ridge_glofas: 'regresión + caudal GloFAS de hoy',
+  ridge_up_dmh: 'regresión + estaciones aguas arriba', ridge_up_pn: 'regresión + aguas arriba y río Paraná',
 };
 const isMonthEnd = (iso: string) => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).getUTCDate() === 1;
 const f2 = (n: number | null | undefined) => (typeof n === 'number' ? meters(n) : '—');

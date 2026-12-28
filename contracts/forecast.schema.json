@@ -1,6 +1,6 @@
 {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"pronostica-ysyry-py/v1/forecast",
 "type":"object",
-"description":"Pronóstico operativo EXPERIMENTAL de nivel en la escala hidrométrica de una estación (h=1..7 d) con salvaguardas. No es una alerta oficial ni indica profundidad de agua en ningún barrio. Si status = withheld, values está vacío y withheld_reasons explica por qué.",
+"description":"Pronóstico operativo EXPERIMENTAL de nivel en la escala hidrométrica de una estación (h=1..14 d) con salvaguardas. No es una alerta oficial ni indica profundidad de agua en ningún barrio. Si status = withheld, values está vacío y withheld_reasons explica por qué.",
 "required":["station_id","issued_at","origin_date","model_id","model_version","code_version","training_period","max_lag","lags_used","status","withheld_reasons","guards","values","skill_summary","limitations"],
 "additionalProperties":false,
 "properties":{
@@ -33,7 +33,9 @@
   "lead_days":{"type":"integer","minimum":1},
   "model_id":{"type":"string"},
   "p10":{"type":"number"},"p50":{"type":"number"},"p90":{"type":"number"},
-  "interval_calibrated":{"type":"boolean","description":"false ⇒ la cobertura medida en test cae fuera de 0,80 ± 0,05: mostrar «intervalo no calibrado»."}}}},
+  "interval_calibrated":{"type":"boolean","description":"false ⇒ la cobertura medida en test cae fuera de 0,80 ± 0,05: mostrar «intervalo no calibrado»."},
+  "inputs":{"type":"array","description":"Estaciones/variables que usó este plazo además del nivel propio (vacío = solo el propio río).","items":{"type":"object","additionalProperties":false,"required":["id","name","days_before"],"properties":{"id":{"type":"string"},"name":{"type":"string"},"days_before":{"type":"array","items":{"type":"integer","minimum":0},"description":"Antigüedad en días (respecto del origen) de los datos usados de esa fuente."}}}},
+  "mae_test_m":{"type":["number","null"],"description":"Error absoluto medio (m) del modelo de este plazo en el test 2025."}}}},
 "skill_summary":{"type":"object","additionalProperties":false,"required":["nominal_coverage","mase_backtest","coverage_test"],
  "properties":{
   "nominal_coverage":{"type":"number"},

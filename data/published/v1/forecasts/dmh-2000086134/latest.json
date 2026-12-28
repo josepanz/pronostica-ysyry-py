@@ -1,9 +1,9 @@
 {
   "station_id": "dmh-2000086134",
-  "issued_at": "2026-12-28T14:55:47Z",
-  "origin_date": "2026-12-28",
+  "issued_at": "2026-12-28T15:59:56Z",
+  "origin_date": "2026-12-27",
   "model_id": null,
-  "model_version": "eval-abe80703982f",
+  "model_version": "eval-ca748f1ee095",
   "code_version": "0.1.0",
   "training_period": {
     "start": "2021-01-01",
@@ -13,12 +13,13 @@
   "lags_used": [],
   "status": "withheld",
   "withheld_reasons": [
-    "Nivel actual fuera del rango de entrenamiento (máx. entrenado 6,52 m; nivel en el origen 9,54 m)."
+    "Nivel actual fuera del rango de entrenamiento (máx. entrenado 6,52 m; nivel en el origen 9,62 m).",
+    "Ningún horizonte supera las salvaguardas de habilidad y calibración."
   ],
   "guards": {
     "level_in_range": {
       "ok": false,
-      "origin_level": 9.54,
+      "origin_level": 9.62,
       "train_min": 0.38,
       "train_max": 6.52,
       "margin_fraction": 0.1
@@ -26,11 +27,11 @@
     "window_continuous": {
       "ok": true,
       "required_days": 15,
-      "observed_days": 23
+      "observed_days": 22
     },
     "last_observation_age_days": {
       "ok": true,
-      "value": 0,
+      "value": 1,
       "max_allowed": 2
     },
     "horizons_withheld": []
@@ -73,6 +74,41 @@
         "lead_days": 7,
         "model_id": "ar_capped",
         "mase": 0.888153
+      },
+      {
+        "lead_days": 8,
+        "model_id": "ar_capped",
+        "mase": 0.89943
+      },
+      {
+        "lead_days": 9,
+        "model_id": "ar_capped",
+        "mase": 0.913203
+      },
+      {
+        "lead_days": 10,
+        "model_id": "ar_capped",
+        "mase": 0.916305
+      },
+      {
+        "lead_days": 11,
+        "model_id": "ar_capped",
+        "mase": 0.920442
+      },
+      {
+        "lead_days": 12,
+        "model_id": "ar_capped",
+        "mase": 0.922874
+      },
+      {
+        "lead_days": 13,
+        "model_id": "ar_capped",
+        "mase": 0.927339
+      },
+      {
+        "lead_days": 14,
+        "model_id": "ar_capped",
+        "mase": 0.92852
       }
     ],
     "coverage_test": [
@@ -110,13 +146,48 @@
         "lead_days": 7,
         "model_id": "ar_capped",
         "coverage": 0.620112
+      },
+      {
+        "lead_days": 8,
+        "model_id": "ar_capped",
+        "coverage": 0.62465
+      },
+      {
+        "lead_days": 9,
+        "model_id": "ar_capped",
+        "coverage": 0.629213
+      },
+      {
+        "lead_days": 10,
+        "model_id": "ar_capped",
+        "coverage": 0.622535
+      },
+      {
+        "lead_days": 11,
+        "model_id": "ar_capped",
+        "coverage": 0.612994
+      },
+      {
+        "lead_days": 12,
+        "model_id": "ar_capped",
+        "coverage": 0.583569
+      },
+      {
+        "lead_days": 13,
+        "model_id": "ar_capped",
+        "coverage": 0.5625
+      },
+      {
+        "lead_days": 14,
+        "model_id": "ar_capped",
+        "coverage": 0.532764
       }
     ]
   },
   "limitations": [
     "Pronóstico experimental de nivel en la escala hidrométrica de la estación; no es profundidad de agua en ningún barrio.",
     "No es una alerta oficial ni sustituye indicaciones de las autoridades (DMH, SEN).",
-    "Modelos estadísticos simples entrenados con pocos años de datos: no extrapolan a niveles nunca vistos (por eso se retienen).",
+    "Modelos estadísticos simples: no extrapolan a niveles que no vieron al entrenar (en esos casos se retienen). Los que usan vecinas con historia larga se entrenan desde 1975, con años previos a 2021 reconstruidos (no medidos por la DMH).",
     "La evaluación retrospectiva (backtest y test 2025) es la única medida de habilidad; los intervalos son empíricos, sin garantía de cobertura."
   ]
 }

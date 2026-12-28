@@ -1,6 +1,8 @@
 # S33: estaciones AUTOMÁTICAS de nivel de la DMH (indexautomatica.php). La fuente no publica código, coordenadas, cero de escala ni
 # niveles de alerta. La clave es el nombre tal cual figura en la tabla (`source_name`); si la DMH lo cambia, la fila queda sin
 # reconocer y se informa. Las coordenadas son APROXIMADAS: localidad o puente ubicado en OpenStreetMap (ODbL), nunca el sensor.
+# S34: con al menos estas lecturas diarias, la estación entra sola a `evaluate exog` como predictor candidato.
+eval_min_days: 365
 stations:
   - id: dmh-auto-jejui-liberacion
     source_name: "Río Jejuí - Liberación - Dpto. San Pedro"

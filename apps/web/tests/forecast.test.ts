@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { modelLabel } from '@/lib/evaluation';
 import { forecastSchema, seriesSchema } from '@/lib/schemas';
 import {
   FORECAST_NOTICE,
@@ -8,6 +9,8 @@ import {
   buildForecastChartModel,
   skillRows,
   summarizeVerification,
+  usesByHorizon,
+  usesSentence,
   verifiedRows,
 } from '@/lib/forecast';
 
@@ -97,5 +100,27 @@ describe('pronósticos publicados', () => {
       const r = forecastSchema.safeParse(JSON.parse(readFileSync(f, 'utf8')));
       expect(r.success, f).toBe(true);
     }
+  });
+});
+
+describe('qué usó cada pronóstico (S34)', () => {
+  const inputs = [{ id: 'dmh-2000086134', name: 'Concepción', days_before: [0, 3] }];
+  const v = { ...fixture.values[0], lead_days: 1, inputs, mae_test_m: 0.02 };
+
+  it('acepta los campos nuevos y los anteriores sin ellos', () => {
+    expect(forecastSchema.safeParse({ ...fixture, values: [v] }).success).toBe(true);
+  });
+  it('frase en lenguaje simple', () => {
+    expect(usesSentence(v)).toBe(
+      'Usa: nivel de hoy y de los días anteriores de esta estación + Concepción (de hoy y de hace 3 días).',
+    );
+    expect(usesSentence({ ...v, inputs: [] })).toBe('Usa: nivel de hoy y de los días anteriores de esta estación.');
+  });
+  it('agrupa plazos consecutivos con las mismas fuentes', () => {
+    const values = [v, { ...v, lead_days: 2 }, { ...v, lead_days: 3, inputs: [] }];
+    expect(usesByHorizon({ ...fc, values }).map((u) => [u.from, u.to])).toEqual([[1, 2], [3, 3]]);
+  });
+  it('nombra los modelos con vecinas', () => {
+    expect(modelLabel('ridge_diff+parana')).toBe('Ridge en diferencias, con Brasil y el río Paraná');
   });
 });

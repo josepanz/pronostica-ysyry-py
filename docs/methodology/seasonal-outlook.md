@@ -235,3 +235,23 @@ El Paraná está **regulado por las represas de Itaipú y Yacyretá**: su nivel 
 - Corre una vez al día (`forecast outlook --river parana --once-a-day`, ≈ 1 min).
 
 **Resultado al 2026-12-24: las 6 estaciones quedan retenidas** (tabla de arriba). Ciudad del Este, Encarnación y Salto del Guairá fallan la cobertura ya a 7 días; en Ayolas, Itá Corá e Itá Pirú ningún plazo es a la vez confiable y mejor que la persistencia. La web muestra el nivel de hoy, la tendencia, la escala argentina vecina y el motivo. Encarnación está en el embalse de Yacyretá (nivel casi constante, ≈ 10 m; la serie DMH además tiene 46 días que difieren más de 0,5 m de Posadas) y Salto del Guairá en el de Itaipú.
+
+## S34 — retadores con estaciones DMH aguas arriba y río Paraná
+
+Se agregaron dos candidatos: `ridge_up_dmh` (Ladário, Porto Murtinho y las dos estaciones DMH inmediatamente aguas
+arriba, como series reconstruidas) y `ridge_up_pn` (Ladário, Porto Murtinho, Corrientes e Itá Ibaté: remanso del
+Paraná). La regla de selección y la de cobertura no cambian; además, un retador **reemplaza lo elegido solo si su pérdida
+pinball es ≥ 2 % menor sobre los mismos orígenes nov–ene en `seleccion` (2010–2017) y en `confirmacion` (2018+)** sin
+perder cobertura. Los modelos anteriores y sus métricas no se tocan.
+
+Resultado (origen 2026-12-27): `ridge_up_pn` quedó elegido solo donde muestra la tabla; `ridge_up_dmh` no quedó en ningún
+plazo (la reconstrucción DMH aporta poco porque antes de 2021 sale de los mismos proxies de Brasil). Pilar sigue retenida.
+MAE (m) / cobertura en `confirmacion`, nov–ene:
+
+| Estación | Plazo (d) | Antes | Después |
+|---|---|---|---|
+| Asunción | 7 | `ridge_glofas` 0,32 / 0,77 | `ridge_up_pn` 0,31 / 0,78 |
+| Villeta | 7 | `ridge_glofas` 0,32 / 0,77 | `ridge_up_pn` 0,30 / 0,78 |
+| Alberdi | 14 | `ridge_up` 0,63 / 0,74 | `ridge_up_pn` 0,64 / 0,73 |
+| Alberdi | 21 | `clim_change` 1,02 / 0,70 | `ridge_up_pn` 0,89 / 0,74 |
+| Pilar | 21 | `clim_change` 0,95 / 0,68 | `ridge_up_pn` 0,82 / 0,73 |

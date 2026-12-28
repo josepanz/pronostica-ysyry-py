@@ -1,20 +1,23 @@
 {
   "station_id": "dmh-2000086010",
-  "issued_at": "2026-12-28T14:55:47Z",
-  "origin_date": "2026-12-28",
-  "model_id": "ridge_lags_capped",
-  "model_version": "eval-274d2d3f6061",
+  "issued_at": "2026-12-28T15:59:56Z",
+  "origin_date": "2026-12-27",
+  "model_id": "ridge+propio",
+  "model_version": "eval-c7c34acc811f",
   "code_version": "0.1.0",
   "training_period": {
-    "start": "2021-01-01",
-    "end": "2025-10-22"
+    "start": "1975-01-15",
+    "end": "2026-12-20"
   },
   "max_lag": 14,
   "lags_used": [
     1,
     2,
     3,
-    7
+    4,
+    5,
+    7,
+    14
   ],
   "status": "published",
   "withheld_reasons": [],
@@ -29,78 +32,248 @@
     "window_continuous": {
       "ok": true,
       "required_days": 15,
-      "observed_days": 23
+      "observed_days": 22
     },
     "last_observation_age_days": {
       "ok": true,
-      "value": 0,
+      "value": 1,
       "max_allowed": 2
     },
     "horizons_withheld": []
   },
   "values": [
     {
-      "valid_date": "2026-12-29",
+      "valid_date": "2026-12-28",
       "lead_days": 1,
       "model_id": "ridge_diff_capped",
-      "p10": 6.677,
-      "p50": 6.707,
-      "p90": 6.724,
-      "interval_calibrated": false
+      "p10": 6.674,
+      "p50": 6.704,
+      "p90": 6.721,
+      "interval_calibrated": false,
+      "inputs": [],
+      "mae_test_m": 0.018882
+    },
+    {
+      "valid_date": "2026-12-29",
+      "lead_days": 2,
+      "model_id": "ridge_diff_capped",
+      "p10": 6.638,
+      "p50": 6.698,
+      "p90": 6.723,
+      "interval_calibrated": false,
+      "inputs": [],
+      "mae_test_m": 0.032697
     },
     {
       "valid_date": "2026-12-30",
-      "lead_days": 2,
+      "lead_days": 3,
       "model_id": "ridge_diff_capped",
-      "p10": 6.644,
-      "p50": 6.704,
-      "p90": 6.729,
-      "interval_calibrated": false
+      "p10": 6.609,
+      "p50": 6.691,
+      "p90": 6.721,
+      "interval_calibrated": false,
+      "inputs": [],
+      "mae_test_m": 0.048492
     },
     {
       "valid_date": "2026-12-31",
-      "lead_days": 3,
-      "model_id": "ridge_diff_capped",
-      "p10": 6.618,
-      "p50": 6.701,
-      "p90": 6.73,
-      "interval_calibrated": false
+      "lead_days": 4,
+      "model_id": "ridge_lags_capped",
+      "p10": 6.575,
+      "p50": 6.663,
+      "p90": 6.703,
+      "interval_calibrated": false,
+      "inputs": [],
+      "mae_test_m": 0.061525
     },
     {
       "valid_date": "2027-01-01",
-      "lead_days": 4,
+      "lead_days": 5,
       "model_id": "ridge_lags_capped",
-      "p10": 6.588,
-      "p50": 6.676,
-      "p90": 6.716,
-      "interval_calibrated": false
+      "p10": 6.54,
+      "p50": 6.648,
+      "p90": 6.69,
+      "interval_calibrated": false,
+      "inputs": [],
+      "mae_test_m": 0.076112
     },
     {
       "valid_date": "2027-01-02",
-      "lead_days": 5,
+      "lead_days": 6,
       "model_id": "ridge_lags_capped",
-      "p10": 6.557,
-      "p50": 6.666,
-      "p90": 6.708,
-      "interval_calibrated": false
+      "p10": 6.501,
+      "p50": 6.634,
+      "p90": 6.682,
+      "interval_calibrated": false,
+      "inputs": [],
+      "mae_test_m": 0.091579
     },
     {
       "valid_date": "2027-01-03",
-      "lead_days": 6,
-      "model_id": "ridge_lags_capped",
-      "p10": 6.523,
-      "p50": 6.655,
-      "p90": 6.704,
-      "interval_calibrated": false
+      "lead_days": 7,
+      "model_id": "ridge+propio",
+      "p10": 6.257,
+      "p50": 6.715,
+      "p90": 6.747,
+      "interval_calibrated": false,
+      "inputs": [],
+      "mae_test_m": 0.1053
     },
     {
       "valid_date": "2027-01-04",
-      "lead_days": 7,
-      "model_id": "ridge_lags_capped",
-      "p10": 6.494,
-      "p50": 6.643,
-      "p90": 6.704,
-      "interval_calibrated": false
+      "lead_days": 8,
+      "model_id": "ridge+propio",
+      "p10": 6.276,
+      "p50": 6.712,
+      "p90": 6.748,
+      "interval_calibrated": false,
+      "inputs": [],
+      "mae_test_m": 0.1197
+    },
+    {
+      "valid_date": "2027-01-05",
+      "lead_days": 9,
+      "model_id": "ridge+propio",
+      "p10": 6.285,
+      "p50": 6.715,
+      "p90": 6.758,
+      "interval_calibrated": false,
+      "inputs": [],
+      "mae_test_m": 0.1361
+    },
+    {
+      "valid_date": "2027-01-06",
+      "lead_days": 10,
+      "model_id": "ridge+ana",
+      "p10": 6.474,
+      "p50": 6.491,
+      "p90": 6.6,
+      "interval_calibrated": false,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1,
+            3
+          ]
+        }
+      ],
+      "mae_test_m": 0.1531
+    },
+    {
+      "valid_date": "2027-01-07",
+      "lead_days": 11,
+      "model_id": "ridge+ana_gf",
+      "p10": 6.453,
+      "p50": 6.474,
+      "p90": 6.5,
+      "interval_calibrated": false,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "glofas-fuerte-olimpo",
+          "name": "caudal modelado GloFAS",
+          "days_before": [
+            1
+          ]
+        }
+      ],
+      "mae_test_m": 0.1623
+    },
+    {
+      "valid_date": "2027-01-08",
+      "lead_days": 12,
+      "model_id": "ridge_diff+ana_gf",
+      "p10": 6.592,
+      "p50": 6.636,
+      "p90": 6.656,
+      "interval_calibrated": true,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1
+          ]
+        },
+        {
+          "id": "glofas-fuerte-olimpo",
+          "name": "caudal modelado GloFAS",
+          "days_before": [
+            1
+          ]
+        }
+      ],
+      "mae_test_m": 0.1959
+    },
+    {
+      "valid_date": "2027-01-09",
+      "lead_days": 13,
+      "model_id": "ridge+propio",
+      "p10": 5.722,
+      "p50": 6.732,
+      "p90": 6.788,
+      "interval_calibrated": true,
+      "inputs": [],
+      "mae_test_m": 0.198
+    },
+    {
+      "valid_date": "2027-01-10",
+      "lead_days": 14,
+      "model_id": "ridge_diff+ana",
+      "p10": 6.339,
+      "p50": 6.562,
+      "p90": 6.596,
+      "interval_calibrated": false,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1
+          ]
+        }
+      ],
+      "mae_test_m": 0.2323
     }
   ],
   "skill_summary": {
@@ -138,8 +311,43 @@
       },
       {
         "lead_days": 7,
-        "model_id": "ridge_lags_capped",
-        "mase": 0.655898
+        "model_id": "ridge+propio",
+        "mase": 0.636
+      },
+      {
+        "lead_days": 8,
+        "model_id": "ridge+propio",
+        "mase": 0.651
+      },
+      {
+        "lead_days": 9,
+        "model_id": "ridge+propio",
+        "mase": 0.667
+      },
+      {
+        "lead_days": 10,
+        "model_id": "ridge+ana",
+        "mase": 0.629
+      },
+      {
+        "lead_days": 11,
+        "model_id": "ridge+ana_gf",
+        "mase": 0.613
+      },
+      {
+        "lead_days": 12,
+        "model_id": "ridge_diff+ana_gf",
+        "mase": 0.641
+      },
+      {
+        "lead_days": 13,
+        "model_id": "ridge+propio",
+        "mase": 0.727
+      },
+      {
+        "lead_days": 14,
+        "model_id": "ridge_diff+ana",
+        "mase": 0.635
       }
     ],
     "coverage_test": [
@@ -175,15 +383,50 @@
       },
       {
         "lead_days": 7,
-        "model_id": "ridge_lags_capped",
-        "coverage": 0.700617
+        "model_id": "ridge+propio",
+        "coverage": 0.719
+      },
+      {
+        "lead_days": 8,
+        "model_id": "ridge+propio",
+        "coverage": 0.72
+      },
+      {
+        "lead_days": 9,
+        "model_id": "ridge+propio",
+        "coverage": 0.713
+      },
+      {
+        "lead_days": 10,
+        "model_id": "ridge+ana",
+        "coverage": 0.686
+      },
+      {
+        "lead_days": 11,
+        "model_id": "ridge+ana_gf",
+        "coverage": 0.712
+      },
+      {
+        "lead_days": 12,
+        "model_id": "ridge_diff+ana_gf",
+        "coverage": 0.768
+      },
+      {
+        "lead_days": 13,
+        "model_id": "ridge+propio",
+        "coverage": 0.753
+      },
+      {
+        "lead_days": 14,
+        "model_id": "ridge_diff+ana",
+        "coverage": 0.74
       }
     ]
   },
   "limitations": [
     "Pronóstico experimental de nivel en la escala hidrométrica de la estación; no es profundidad de agua en ningún barrio.",
     "No es una alerta oficial ni sustituye indicaciones de las autoridades (DMH, SEN).",
-    "Modelos estadísticos simples entrenados con pocos años de datos: no extrapolan a niveles nunca vistos (por eso se retienen).",
+    "Modelos estadísticos simples: no extrapolan a niveles que no vieron al entrenar (en esos casos se retienen). Los que usan vecinas con historia larga se entrenan desde 1975, con años previos a 2021 reconstruidos (no medidos por la DMH).",
     "La evaluación retrospectiva (backtest y test 2025) es la única medida de habilidad; los intervalos son empíricos, sin garantía de cobertura."
   ]
 }
