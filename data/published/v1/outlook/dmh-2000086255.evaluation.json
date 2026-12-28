@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086255",
-  "generated_at": "2026-12-27T23:22:20Z",
+  "generated_at": "2026-12-28T16:14:41Z",
   "model_version": "0.1.0",
   "protocol": {
     "origins": "octubre–marzo, cada 3 días",
@@ -45,7 +45,7 @@
       ]
     },
     "metrics": "mae_m = error absoluto medio de la mediana; pinball_m = pérdida pinball media sobre p10/p50/p90 (≈ CRPS aproximado); coverage = fracción de observaciones dentro de p10–p90 (objetivo 0,80); *_cal = con el margen de calibración CQR.",
-    "selection_rule": "Por horizonte: la mejor línea base, salvo que un candidato la supere ≥ 2 % en `seleccion` (2010–2017) y no la empeore en `confirmacion` (2018–2026), con orígenes de nov–ene comunes a todos los modelos.",
+    "selection_rule": "Por horizonte: la mejor línea base, salvo que un candidato la supere ≥ 2 % en `seleccion` (2010–2017) y no la empeore en `confirmacion` (2018–2026), con orígenes de nov–ene comunes a todos los modelos. Después, un retador con vecinas (`ridge_up_dmh`, `ridge_up_pn`) reemplaza lo elegido solo si lo supera ≥ 2 % en ambos periodos sin perder cobertura.",
     "calibration": "Margen CQR por (modelo, horizonte): cuantil 80 % de max(p10 − y, y − p90) en orígenes nov–ene 2010–2017 (si no alcanzan, 1990–2017). La banda publicada usa ese mismo margen: `confirmacion` (2018+) nunca calibra.",
     "publication_rule": "Retenida si el primer plazo tiene cobertura p10–p90 < 70 % en `confirmacion` o si ningún plazo es a la vez confiable y mejor que la línea base. Si no, se publica hasta el último plazo que cumple ambas cosas; los tramos intermedios con cobertura menor van en `low_confidence_ranges`."
   },
@@ -56,7 +56,9 @@
     "analog": "Años análogos (años con nivel y tendencia parecidos en la misma fecha)",
     "ridge_loc": "Regresión con el propio río (nivel y tendencias de 7, 30 y 90 días)",
     "ridge_up": "Regresión con el propio río + niveles aguas arriba (Ladário, Porto Murtinho)",
-    "ridge_glofas": "Regresión con el propio río + caudal modelado GloFAS de hoy en la estación (desde 1997)"
+    "ridge_glofas": "Regresión con el propio río + caudal modelado GloFAS de hoy en la estación (desde 1997)",
+    "ridge_up_dmh": "Regresión con Ladário, Porto Murtinho y las dos estaciones DMH aguas arriba (series reconstruidas)",
+    "ridge_up_pn": "Regresión con Ladário, Porto Murtinho y el río Paraná (Corrientes, Itá Ibaté: remanso)"
   },
   "selected": [
     {
@@ -73,9 +75,9 @@
     },
     {
       "horizon_days": 21,
-      "model": "clim_change",
+      "model": "ridge_up_pn",
       "best_baseline": "clim_change",
-      "reason": "ningún candidato supera a la línea base en la selección"
+      "reason": "supera a clim_change (≥ 2 %) en selección y en confirmación (retador con vecinas)"
     },
     {
       "horizon_days": 30,
@@ -4362,6 +4364,20 @@
     {
       "subset": "nov_ene",
       "period": "confirmacion",
+      "horizon_days": 21,
+      "model": "ridge_up_pn",
+      "n": 252,
+      "mae_m": 0.816,
+      "pinball_m": 0.26,
+      "coverage": 0.659,
+      "width_m": 1.811,
+      "pinball_cal_m": 0.255,
+      "coverage_cal": 0.734,
+      "width_cal_m": 2.089
+    },
+    {
+      "subset": "nov_ene",
+      "period": "confirmacion",
       "horizon_days": 30,
       "model": "persist",
       "n": 256,
@@ -6624,7 +6640,7 @@
       "coverage": 0.605,
       "width_m": 0.676,
       "pinball_cal_m": 0.103,
-      "coverage_cal": 0.809,
+      "coverage_cal": 0.805,
       "width_cal_m": 1.004
     },
     {
@@ -6906,6 +6922,20 @@
       "pinball_cal_m": 0.243,
       "coverage_cal": 0.807,
       "width_cal_m": 2.604
+    },
+    {
+      "subset": "nov_ene",
+      "period": "seleccion",
+      "horizon_days": 21,
+      "model": "ridge_up_pn",
+      "n": 197,
+      "mae_m": 0.624,
+      "pinball_m": 0.214,
+      "coverage": 0.756,
+      "width_m": 1.706,
+      "pinball_cal_m": 0.213,
+      "coverage_cal": 0.807,
+      "width_cal_m": 1.984
     },
     {
       "subset": "nov_ene",
@@ -7310,7 +7340,7 @@
       "coverage": 0.664,
       "width_m": 4.118,
       "pinball_cal_m": 0.447,
-      "coverage_cal": 0.794,
+      "coverage_cal": 0.789,
       "width_cal_m": 5.046
     },
     {
@@ -8476,6 +8506,146 @@
       "model": "ridge_up",
       "horizon_days": 200,
       "margin_m": 0.081
+    },
+    {
+      "model": "ridge_up_dmh",
+      "horizon_days": 7,
+      "margin_m": 0.157
+    },
+    {
+      "model": "ridge_up_dmh",
+      "horizon_days": 14,
+      "margin_m": 0.196
+    },
+    {
+      "model": "ridge_up_dmh",
+      "horizon_days": 21,
+      "margin_m": 0.313
+    },
+    {
+      "model": "ridge_up_dmh",
+      "horizon_days": 30,
+      "margin_m": 0.485
+    },
+    {
+      "model": "ridge_up_dmh",
+      "horizon_days": 45,
+      "margin_m": 0.497
+    },
+    {
+      "model": "ridge_up_dmh",
+      "horizon_days": 60,
+      "margin_m": 0.514
+    },
+    {
+      "model": "ridge_up_dmh",
+      "horizon_days": 75,
+      "margin_m": 0.72
+    },
+    {
+      "model": "ridge_up_dmh",
+      "horizon_days": 90,
+      "margin_m": 0.512
+    },
+    {
+      "model": "ridge_up_dmh",
+      "horizon_days": 100,
+      "margin_m": 0.379
+    },
+    {
+      "model": "ridge_up_dmh",
+      "horizon_days": 110,
+      "margin_m": 0.368
+    },
+    {
+      "model": "ridge_up_dmh",
+      "horizon_days": 130,
+      "margin_m": 0.423
+    },
+    {
+      "model": "ridge_up_dmh",
+      "horizon_days": 150,
+      "margin_m": 0.198
+    },
+    {
+      "model": "ridge_up_dmh",
+      "horizon_days": 175,
+      "margin_m": 0.116
+    },
+    {
+      "model": "ridge_up_dmh",
+      "horizon_days": 200,
+      "margin_m": 0.235
+    },
+    {
+      "model": "ridge_up_pn",
+      "horizon_days": 7,
+      "margin_m": 0.035
+    },
+    {
+      "model": "ridge_up_pn",
+      "horizon_days": 14,
+      "margin_m": 0.019
+    },
+    {
+      "model": "ridge_up_pn",
+      "horizon_days": 21,
+      "margin_m": 0.139
+    },
+    {
+      "model": "ridge_up_pn",
+      "horizon_days": 30,
+      "margin_m": 0.093
+    },
+    {
+      "model": "ridge_up_pn",
+      "horizon_days": 45,
+      "margin_m": 0.587
+    },
+    {
+      "model": "ridge_up_pn",
+      "horizon_days": 60,
+      "margin_m": 1.054
+    },
+    {
+      "model": "ridge_up_pn",
+      "horizon_days": 75,
+      "margin_m": 0.998
+    },
+    {
+      "model": "ridge_up_pn",
+      "horizon_days": 90,
+      "margin_m": 0.734
+    },
+    {
+      "model": "ridge_up_pn",
+      "horizon_days": 100,
+      "margin_m": 0.723
+    },
+    {
+      "model": "ridge_up_pn",
+      "horizon_days": 110,
+      "margin_m": 0.64
+    },
+    {
+      "model": "ridge_up_pn",
+      "horizon_days": 130,
+      "margin_m": 0.52
+    },
+    {
+      "model": "ridge_up_pn",
+      "horizon_days": 150,
+      "margin_m": 0.355
+    },
+    {
+      "model": "ridge_up_pn",
+      "horizon_days": 175,
+      "margin_m": 0.401
+    },
+    {
+      "model": "ridge_up_pn",
+      "horizon_days": 200,
+      "margin_m": 0.796
     }
   ],
   "glofas_oracle": [

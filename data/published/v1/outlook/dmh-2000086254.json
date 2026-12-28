@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086254",
-  "generated_at": "2026-12-27T23:21:06Z",
+  "generated_at": "2026-12-28T16:11:57Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
@@ -978,11 +978,11 @@
     },
     {
       "horizon_days": 14,
-      "model": "ridge_up"
+      "model": "ridge_up_pn"
     },
     {
       "horizon_days": 21,
-      "model": "clim_change"
+      "model": "ridge_up_pn"
     },
     {
       "horizon_days": 30,
@@ -1363,17 +1363,13 @@
     },
     {
       "horizon_days": 14,
-      "model": "ridge_up",
+      "model": "ridge_up_pn",
       "best_baseline": "clim_change",
-      "reason": "supera a clim_change en selección (≥ 2 %) y no empeora en confirmación",
-      "historic_mae_m": 0.46,
-      "historic_persistence_mae_m": 0.58,
-      "historic_climatology_mae_m": 1.45,
-      "historic_coverage_cal": 0.8,
-      "recent_mae_m": 0.63,
+      "reason": "supera a ridge_up (≥ 2 %) en selección y en confirmación (retador con vecinas)",
+      "recent_mae_m": 0.64,
       "recent_persistence_mae_m": 0.75,
       "recent_climatology_mae_m": 1.96,
-      "recent_coverage_cal": 0.74
+      "recent_coverage_cal": 0.73
     },
     {
       "horizon_days": 30,
