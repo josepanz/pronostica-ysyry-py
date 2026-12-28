@@ -13,13 +13,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-27",
+        "date": "2026-12-28",
         "value": 1.43
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:38:02Z",
-        "last_attempt_at": "2026-12-28T14:38:02Z"
+        "last_success_at": "2026-12-28T20:57:17Z",
+        "last_attempt_at": "2026-12-28T20:57:17Z"
       }
     },
     {
@@ -35,13 +35,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-27",
-        "value": 7.14
+        "date": "2026-12-28",
+        "value": 7.04
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:38:05Z",
-        "last_attempt_at": "2026-12-28T14:38:05Z"
+        "last_success_at": "2026-12-28T20:57:20Z",
+        "last_attempt_at": "2026-12-28T20:57:20Z"
       }
     },
     {
@@ -57,13 +57,13 @@
       "gauge_zero_elevation": null,
       "vertical_datum": null,
       "latest": {
-        "date": "2026-12-27",
-        "value": 2.53
+        "date": "2026-12-28",
+        "value": 2.43
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:38:08Z",
-        "last_attempt_at": "2026-12-28T14:38:08Z"
+        "last_success_at": "2026-12-28T20:57:53Z",
+        "last_attempt_at": "2026-12-28T20:57:53Z"
       }
     },
     {
@@ -89,8 +89,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:38:42Z",
-        "last_attempt_at": "2026-12-28T14:38:42Z"
+        "last_success_at": "2026-12-28T20:58:27Z",
+        "last_attempt_at": "2026-12-28T20:58:27Z"
       }
     },
     {
@@ -116,8 +116,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:39:15Z",
-        "last_attempt_at": "2026-12-28T14:39:15Z"
+        "last_success_at": "2026-12-28T20:59:00Z",
+        "last_attempt_at": "2026-12-28T20:59:00Z"
       }
     },
     {
@@ -143,8 +143,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:39:18Z",
-        "last_attempt_at": "2026-12-28T14:39:18Z"
+        "last_success_at": "2026-12-28T20:59:04Z",
+        "last_attempt_at": "2026-12-28T20:59:04Z"
       }
     },
     {
@@ -170,8 +170,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:39:51Z",
-        "last_attempt_at": "2026-12-28T14:39:51Z"
+        "last_success_at": "2026-12-28T20:59:07Z",
+        "last_attempt_at": "2026-12-28T20:59:07Z"
       }
     },
     {
@@ -197,8 +197,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:40:25Z",
-        "last_attempt_at": "2026-12-28T14:40:25Z"
+        "last_success_at": "2026-12-28T20:59:10Z",
+        "last_attempt_at": "2026-12-28T20:59:10Z"
       }
     },
     {
@@ -224,8 +224,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:40:28Z",
-        "last_attempt_at": "2026-12-28T14:40:28Z"
+        "last_success_at": "2026-12-28T20:59:44Z",
+        "last_attempt_at": "2026-12-28T20:59:44Z"
       }
     },
     {
@@ -246,8 +246,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:41:01Z",
-        "last_attempt_at": "2026-12-28T14:41:01Z"
+        "last_success_at": "2026-12-28T20:59:47Z",
+        "last_attempt_at": "2026-12-28T20:59:47Z"
       }
     },
     {
@@ -273,8 +273,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:41:04Z",
-        "last_attempt_at": "2026-12-28T14:41:04Z"
+        "last_success_at": "2026-12-28T21:00:21Z",
+        "last_attempt_at": "2026-12-28T21:00:21Z"
       }
     },
     {
@@ -300,8 +300,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:41:07Z",
-        "last_attempt_at": "2026-12-28T14:41:07Z"
+        "last_success_at": "2026-12-28T21:00:24Z",
+        "last_attempt_at": "2026-12-28T21:00:24Z"
       }
     },
     {
@@ -322,8 +322,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:41:10Z",
-        "last_attempt_at": "2026-12-28T14:41:10Z"
+        "last_success_at": "2026-12-28T21:00:27Z",
+        "last_attempt_at": "2026-12-28T21:00:27Z"
       }
     },
     {
@@ -344,8 +344,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:41:44Z",
-        "last_attempt_at": "2026-12-28T14:41:44Z"
+        "last_success_at": "2026-12-28T21:01:01Z",
+        "last_attempt_at": "2026-12-28T21:01:01Z"
       }
     },
     {
@@ -371,8 +371,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:41:47Z",
-        "last_attempt_at": "2026-12-28T14:41:47Z"
+        "last_success_at": "2026-12-28T21:01:04Z",
+        "last_attempt_at": "2026-12-28T21:01:04Z"
       }
     },
     {
@@ -398,8 +398,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:42:20Z",
-        "last_attempt_at": "2026-12-28T14:42:20Z"
+        "last_success_at": "2026-12-28T21:01:37Z",
+        "last_attempt_at": "2026-12-28T21:01:37Z"
       }
     },
     {
@@ -420,8 +420,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:42:53Z",
-        "last_attempt_at": "2026-12-28T14:42:53Z"
+        "last_success_at": "2026-12-28T21:02:11Z",
+        "last_attempt_at": "2026-12-28T21:02:11Z"
       }
     },
     {
@@ -447,8 +447,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:43:26Z",
-        "last_attempt_at": "2026-12-28T14:43:26Z"
+        "last_success_at": "2026-12-28T21:02:44Z",
+        "last_attempt_at": "2026-12-28T21:02:44Z"
       }
     },
     {
@@ -474,8 +474,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:43:59Z",
-        "last_attempt_at": "2026-12-28T14:43:59Z"
+        "last_success_at": "2026-12-28T21:03:17Z",
+        "last_attempt_at": "2026-12-28T21:03:17Z"
       }
     },
     {
@@ -496,8 +496,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:44:32Z",
-        "last_attempt_at": "2026-12-28T14:44:32Z"
+        "last_success_at": "2026-12-28T21:03:21Z",
+        "last_attempt_at": "2026-12-28T21:03:21Z"
       }
     },
     {
@@ -523,8 +523,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:45:05Z",
-        "last_attempt_at": "2026-12-28T14:45:05Z"
+        "last_success_at": "2026-12-28T21:03:24Z",
+        "last_attempt_at": "2026-12-28T21:03:24Z"
       }
     },
     {
@@ -545,8 +545,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:45:08Z",
-        "last_attempt_at": "2026-12-28T14:45:08Z"
+        "last_success_at": "2026-12-28T21:03:27Z",
+        "last_attempt_at": "2026-12-28T21:03:27Z"
       }
     },
     {
@@ -572,8 +572,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:45:42Z",
-        "last_attempt_at": "2026-12-28T14:45:42Z"
+        "last_success_at": "2026-12-28T21:03:31Z",
+        "last_attempt_at": "2026-12-28T21:03:31Z"
       }
     },
     {
@@ -594,8 +594,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:46:15Z",
-        "last_attempt_at": "2026-12-28T14:46:15Z"
+        "last_success_at": "2026-12-28T21:04:04Z",
+        "last_attempt_at": "2026-12-28T21:04:04Z"
       }
     },
     {
@@ -616,8 +616,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:46:18Z",
-        "last_attempt_at": "2026-12-28T14:46:18Z"
+        "last_success_at": "2026-12-28T21:04:07Z",
+        "last_attempt_at": "2026-12-28T21:04:07Z"
       }
     },
     {
@@ -643,8 +643,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:46:21Z",
-        "last_attempt_at": "2026-12-28T14:46:21Z"
+        "last_success_at": "2026-12-28T21:04:11Z",
+        "last_attempt_at": "2026-12-28T21:04:11Z"
       }
     },
     {
@@ -665,8 +665,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:46:54Z",
-        "last_attempt_at": "2026-12-28T14:46:54Z"
+        "last_success_at": "2026-12-28T21:04:44Z",
+        "last_attempt_at": "2026-12-28T21:04:44Z"
       }
     },
     {
@@ -692,8 +692,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:47:27Z",
-        "last_attempt_at": "2026-12-28T14:47:27Z"
+        "last_success_at": "2026-12-28T21:04:47Z",
+        "last_attempt_at": "2026-12-28T21:04:47Z"
       }
     },
     {
@@ -714,8 +714,8 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:48:00Z",
-        "last_attempt_at": "2026-12-28T14:48:00Z"
+        "last_success_at": "2026-12-28T21:04:51Z",
+        "last_attempt_at": "2026-12-28T21:04:51Z"
       }
     },
     {
@@ -736,8 +736,8 @@
       },
       "freshness": {
         "status": "stale",
-        "last_success_at": "2026-12-28T14:48:04Z",
-        "last_attempt_at": "2026-12-28T14:48:04Z"
+        "last_success_at": "2026-12-28T21:05:24Z",
+        "last_attempt_at": "2026-12-28T21:05:24Z"
       }
     },
     {
@@ -758,10 +758,10 @@
       },
       "freshness": {
         "status": "fresh",
-        "last_success_at": "2026-12-28T14:48:37Z",
-        "last_attempt_at": "2026-12-28T14:48:37Z"
+        "last_success_at": "2026-12-28T21:05:27Z",
+        "last_attempt_at": "2026-12-28T21:05:27Z"
       }
     }
   ],
-  "generated_at": "2026-12-28T14:48:37Z"
+  "generated_at": "2026-12-28T21:05:27Z"
 }
