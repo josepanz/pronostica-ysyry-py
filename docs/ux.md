@@ -37,6 +37,14 @@ Reglas:
 - Sin dependencias: resalte con `getBoundingClientRect`, tarjeta con foco, Esc cierra, ← → cambian de paso, en pantallas angostas la
   tarjeta queda abajo; respeta `prefers-reduced-motion`. Los pasos cuyo elemento no existe se saltan (`data-tour="…"`).
 
+## Ver día por día: paso y velocidad
+
+- ▶ avanza **de a un día** en cualquier rango de hasta un año (366 días); no hay paso semanal. Más allá avanza de a un mes
+  (de a tres si pasa de unos diez años) y el texto bajo el botón lo dice. Al terminar, el último día queda en pantalla.
+- **Velocidad día por día** (junto a ▶): Lenta (2,5 s), Normal (1,5 s, por defecto) o Rápida (0,8 s). Se recuerda en
+  `localStorage['pronostica:velocidad']` (`lib/ux/speed.ts`) y vale también para el video y el GIF. ▶ solo cambia la fecha:
+  no agrega animaciones (compatible con `prefers-reduced-motion`).
+
 ## Compartir y descargar
 
 `components/ShareSimulation.tsx` (compartido por ambas pantallas) y `lib/share/*`:
@@ -44,10 +52,18 @@ Reglas:
 - **Compartir** (Web Share; si el navegador no lo tiene, el botón principal es «Compartir por WhatsApp»), **Copiar link**.
   El enlace reproduce lugar + rango + fecha mostrada + caso. Aviso: el enlace incluye la ubicación elegida.
 - **Descargar imagen** (PNG), **Descargar video** (MP4 o WebM según el navegador; MediaRecorder) y **Descargar GIF**.
-  Cuadros = las fechas que recorre ▶ (`planFrames` ejecuta `reducePlayback`; no duplica la lógica), ≤ 40 cuadros.
+  Cuadros = TODAS las fechas que recorre ▶, sin muestreo (`planFrames` ejecuta `reducePlayback`; no duplica la lógica).
   Cada cuadro: píxeles del mapa (se copian en el evento `render`) + cabecera (rango, fecha, nivel, fuente, barra de avance) +
   marcadores con la respuesta de cada lugar + leyenda (se lee de la que está en pantalla) + aviso «Experimental, no oficial…» +
   atribución del mapa base.
+- Cada cuadro dura lo mismo que la velocidad elegida y el último 4 s. Antes de grabar se muestran los días, la duración y el
+  tamaño aproximado. Si dura más de 2 minutos (o el GIF pasaría de 15 MB) se pide confirmar y se ofrece acortar el rango,
+  conservando el «hasta»; no es obligatorio.
+- **Video**: se graba en tiempo real (tarda lo que dura), con progreso «Grabando día X de N», botón «Cancelar» y pantalla
+  encendida si el navegador lo permite. Bitrate = mín(1,5 Mbit/s; 14 MB × 8 / duración), con piso de 100 kbit/s, para quedar
+  bajo los ~16 MB de WhatsApp (`videoBitrate`).
+- **GIF**: desde el segundo cuadro solo se guardan los píxeles que cambian. Ancho/colores según los cuadros (`gifSettings`):
+  hasta 31 → 640 px/128; hasta 92 → 540/96; hasta 185 → 420/64; más → 360/64. Si no baja de 15 MB se avisa y se sugiere video.
 - Con soporte de Web Share con archivos (celulares), tras generar el video aparece «Compartir el video» (va directo a WhatsApp);
   si no, «Descargar». Se muestra progreso y se puede cancelar.
 - Límites: sin MediaRecorder (Safari antiguo) no se ofrece video, pero sí imagen y GIF. En `/escenarios` con cota hipotética solo hay imagen

@@ -1,7 +1,11 @@
 'use client';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Map as MapLibreMap } from 'maplibre-gl';
-import type { DateRange } from '@/lib/citizen/range';
+import { playbackStep, type DateRange } from '@/lib/citizen/range';
+import { shortDate } from '@/lib/citizen/simple';
+import { diffDays } from '@/lib/scenarios/trend';
+import { GIF_LIMIT_BYTES, LONG_EXPORT_MS, VIDEO_LIMIT_BYTES, durationMs, formatDuration, formatMB, gifBytes, gifSettings, outputSize, planFrames, shortenRange, videoBytes } from '@/lib/share/frames';
+import { useSpeed } from '@/lib/ux/speed';
 import { exportFileName, whatsappUrl } from '@/lib/share/text';
 import type { FrameInfo, LegendItem } from '@/lib/share/overlay';
 import type { ExportResult } from '@/lib/share/export';
@@ -30,6 +34,8 @@ interface Props {
   /** Acciones extra (por ejemplo, exportar JSON en /escenarios). */
   extra?: ReactNode;
   tour?: string;
+  /** Aplica un rango más corto (se ofrece cuando el video/GIF sería muy largo). */
+  onShorten: (r: DateRange) => void;
 }
 
 /** Lee la leyenda que se ve en pantalla (colores incluidos) para dibujarla igual en la imagen. */
@@ -66,12 +72,26 @@ function saveBlob(blob: Blob, name: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
-export function ShareSimulation({ idPrefix, map, range, date, shareLink, shareMessage, setFrame, frameInfo, legendSelectors, stopPlayback, animatable, extra, tour }: Props) {
+export function ShareSimulation({ idPrefix, map, range, date, shareLink, shareMessage, setFrame, frameInfo, legendSelectors, stopPlayback, animatable, extra, tour, onShorten }: Props) {
   const [busy, setBusy] = useState<{ kind: Kind; done: number; total: number } | null>(null);
   const [result, setResult] = useState<{ kind: Kind; url: string; res: ExportResult; name: string } | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [caps, setCaps] = useState({ share: false, video: false });
   const ctl = useRef<AbortController | null>(null);
+  const speed = useSpeed();
+  /** Exportación larga pendiente de confirmar (vale solo para el rango en el que se pidió). */
+  const [ask, setAsk] = useState<{ kind: 'video' | 'gif'; key: string } | null>(null);
+  const rangeKey = `${range.from}_${range.to}`;
+  const frames = animatable ? planFrames(range).length : 1;
+  const duration = durationMs(frames, speed.ms);
+  const unit = playbackStep(diffDays(range.from, range.to)).unit === 'day' ? 'día' : 'fecha';
+  /** Tamaño aproximado del GIF, a partir del tamaño del mapa en pantalla (más la cabecera y el pie). */
+  const gifEstimate = (): number => {
+    const canvas = map?.getCanvas();
+    const size = outputSize(canvas?.width || 640, canvas?.height || 480, gifSettings(frames).maxWidth);
+    return gifBytes(frames, size.w, size.h + Math.round(size.w * 0.5));
+  };
+  const isHeavy = (kind: 'video' | 'gif') => duration > LONG_EXPORT_MS || (kind === 'gif' && gifEstimate() > GIF_LIMIT_BYTES);
 
   useEffect(() => {
     void import('@/lib/share/export').then((m) => setCaps({ share: typeof navigator.share === 'function', video: m.canRecordVideo() }));
@@ -104,7 +124,13 @@ export function ShareSimulation({ idPrefix, map, range, date, shareLink, shareMe
     return { m, h: { map, range, date, setFrame, frameInfo, legend: () => legendFromDom(legendSelectors) } };
   };
 
+  const request = (kind: 'video' | 'gif') => {
+    if (isHeavy(kind)) setAsk({ kind, key: rangeKey });
+    else void run(kind);
+  };
+
   const run = async (kind: Kind) => {
+    setAsk(null);
     setNote(null);
     setResult(null);
     const ac = new AbortController();
@@ -119,9 +145,12 @@ export function ShareSimulation({ idPrefix, map, range, date, shareLink, shareMe
         setNote('Imagen descargada.');
         return;
       }
-      const res = kind === 'video' ? await m.exportVideo(h, { onProgress, signal: ac.signal }) : await m.exportGif(h, { onProgress, signal: ac.signal });
+      const res = kind === 'video' ? await m.exportVideo(h, { speedMs: speed.ms, onProgress, signal: ac.signal }) : await m.exportGif(h, { speedMs: speed.ms, onProgress, signal: ac.signal });
       const name = exportFileName(range, res.ext);
       setResult({ kind, url: URL.createObjectURL(res.blob), res, name });
+      if (res.blob.size > (kind === 'video' ? VIDEO_LIMIT_BYTES : GIF_LIMIT_BYTES)) {
+        setNote(kind === 'video' ? `El video pesa ${formatMB(res.blob.size)}: WhatsApp puede rechazarlo. Probá con un rango más corto.` : `El GIF pesa ${formatMB(res.blob.size)}, demasiado para compartir: probá con «Descargar video» o un rango más corto.`);
+      }
     } catch (e) {
       setNote(e instanceof Error ? (e.message === 'Exportación cancelada' ? 'Cancelado.' : e.message) : 'No se pudo generar el archivo.');
     } finally {
@@ -151,6 +180,8 @@ export function ShareSimulation({ idPrefix, map, range, date, shareLink, shareMe
 
   const ready = map !== null && busy === null;
   const msg = shareMessage();
+  const asking = ask && ask.key === rangeKey && ready ? ask.kind : null;
+  const shorter = asking ? shortenRange(range, speed.ms) : null;
   return (
     <div className="share-box" data-testid="compartir-simulacion" data-tour={tour}>
       <div className="actions">
@@ -164,14 +195,35 @@ export function ShareSimulation({ idPrefix, map, range, date, shareLink, shareMe
       </div>
       <div className="actions" role="group" aria-label="Descargar la simulación">
         <button type="button" className="btn btn-secondary" disabled={!ready} onClick={() => void run('imagen')} data-testid="descargar-imagen">Descargar imagen</button>
-        {animatable && caps.video && <button type="button" className="btn btn-secondary" disabled={!ready} onClick={() => void run('video')} data-testid="descargar-video">Descargar video</button>}
-        {animatable && <button type="button" className="btn btn-secondary" disabled={!ready} onClick={() => void run('gif')} data-testid="descargar-gif">Descargar GIF</button>}
+        {animatable && caps.video && <button type="button" className="btn btn-secondary" disabled={!ready} onClick={() => request('video')} data-testid="descargar-video">Descargar video</button>}
+        {animatable && <button type="button" className="btn btn-secondary" disabled={!ready} onClick={() => request('gif')} data-testid="descargar-gif">Descargar GIF</button>}
         {extra}
       </div>
       {!animatable && <p className="help">Para bajar un video o GIF de la simulación, elegí un rango de fechas («desde» antes de «hasta»).</p>}
+      {animatable && (
+        <p className="help" data-testid="estimacion-exportacion">
+          Video o GIF: {frames} {unit === 'día' ? 'días' : 'fechas'}, duran {formatDuration(duration)}.
+          {caps.video ? ` Video: hasta ${formatMB(videoBytes(duration))}, tarda ${formatDuration(duration)} en grabarse.` : ''}
+          {map ? ` GIF: unos ${formatMB(gifEstimate())}.` : ''}
+        </p>
+      )}
+      {asking && (
+        <div className="msg msg-warn" role="group" aria-label="Antes de grabar" data-testid="exportacion-larga">
+          <p>
+            {asking === 'video' ? `El video va a durar ${formatDuration(duration)} (hasta ${formatMB(videoBytes(duration))}) y tarda lo mismo en grabarse.` : `El GIF va a durar ${formatDuration(duration)} y pesar unos ${formatMB(gifEstimate())}.`}
+            {asking === 'gif' && gifEstimate() > GIF_LIMIT_BYTES ? ' Es demasiado para compartir: conviene el video o un rango más corto.' : ' Podés seguir así o elegir un rango más corto.'}
+          </p>
+          <div className="actions">
+            <button type="button" className="btn" onClick={() => void run(asking)} data-testid="exportar-igual">{asking === 'video' ? 'Grabar el video completo' : 'Armar el GIF completo'}</button>
+            {shorter && <button type="button" className="btn btn-secondary" onClick={() => { setAsk(null); onShorten(shorter); }} data-testid="acortar-rango">Acortar el rango: {shortDate(shorter.from)} a {shortDate(shorter.to)}</button>}
+            {asking === 'gif' && caps.video && gifEstimate() > GIF_LIMIT_BYTES && <button type="button" className="btn btn-secondary" onClick={() => request('video')}>Mejor un video</button>}
+            <button type="button" className="btn btn-secondary" onClick={() => setAsk(null)}>No, volver</button>
+          </div>
+        </div>
+      )}
       {busy && (
         <div className="share-progress" role="status" aria-live="polite" data-testid="exportando">
-          <span>{busy.kind === 'imagen' ? 'Armando la imagen…' : `Armando ${busy.kind === 'video' ? 'el video' : 'el GIF'}… ${busy.total ? `cuadro ${busy.done} de ${busy.total}` : 'preparando'}`}</span>
+          <span>{busy.kind === 'imagen' ? 'Armando la imagen…' : !busy.total ? 'Preparando…' : busy.kind === 'video' ? `Grabando ${unit} ${busy.done} de ${busy.total}…` : `Armando el GIF: ${unit} ${busy.done} de ${busy.total}…`}</span>
           <progress max={busy.total || 1} value={busy.done} />
           {busy.kind !== 'imagen' && <button type="button" className="btn btn-secondary" onClick={() => ctl.current?.abort()}>Cancelar</button>}
           <span className="help">No cambies de pantalla hasta que termine.</span>

@@ -14,23 +14,26 @@ export interface DateRange {
 export const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 export const isIsoDate = (v: string | null | undefined): v is string => !!v && ISO_DATE.test(v) && !Number.isNaN(Date.parse(v));
 
-/** Hasta este tamaño de rango (días) se avanza de a 1 día; más allá, de a 7 hasta un año, luego por mes. */
-export const DAILY_MAX_SPAN_DAYS = 21;
-export const WEEK_STEP = 7;
-export const WEEKLY_MAX_SPAN_DAYS = 366;
+/** Hasta este tamaño de rango (días, un año) se avanza de a 1 día, sin saltear; más allá, por mes. */
+export const DAILY_MAX_SPAN_DAYS = 366;
 /** Más allá de ~10 años: de a 3 meses (de lo contrario serían más de 1.400 cuadros para 1910–hoy). */
 export const MONTHLY_MAX_SPAN_DAYS = 3650;
 
 export type PlaybackStep = { unit: 'day'; n: number } | { unit: 'month'; n: number };
 export function playbackStep(spanDays: number): PlaybackStep {
   if (spanDays <= DAILY_MAX_SPAN_DAYS) return { unit: 'day', n: 1 };
-  if (spanDays <= WEEKLY_MAX_SPAN_DAYS) return { unit: 'day', n: WEEK_STEP };
   return { unit: 'month', n: spanDays <= MONTHLY_MAX_SPAN_DAYS ? 1 : 3 };
 }
 export function stepLabel(spanDays: number): string {
   const s = playbackStep(spanDays);
-  if (s.unit === 'day') return s.n === 1 ? 'de a un día' : 'de a una semana';
+  if (s.unit === 'day') return 'de a un día';
   return s.n === 1 ? 'de a un mes' : 'de a tres meses';
+}
+/** Aclaración en lenguaje simple cuando ▶ no puede ir día por día; vacía si va de a un día. */
+export function stepNote(spanDays: number): string {
+  const s = playbackStep(spanDays);
+  if (s.unit === 'day') return '';
+  return s.n === 1 ? 'Para rangos de más de un año avanza de a un mes.' : 'Para rangos de más de diez años avanza de a tres meses.';
 }
 
 /** Suma `n` meses calendario (día del mes acotado al último día del mes de destino). */
@@ -161,7 +164,7 @@ export function atajoRange(q: QuickRange): DateRange {
 }
 
 /**
- * Fechas que recorre ▶: de a 1 día si el rango dura ≤ 21 días, de a 7 hasta un año, luego de a 1 mes (de a 3 si pasa de ~10 años);
+ * Fechas que recorre ▶: de a 1 día si el rango dura hasta un año (366 días), más allá de a 1 mes (de a 3 si pasa de ~10 años);
  * siempre empieza en «desde» y termina en «hasta».
  */
 export function playbackDates(r: DateRange): string[] {

@@ -196,7 +196,7 @@ línea «hoy»          = cero + último nivel observado + pendiente_media · di
   espejo en TypeScript del shader y se prueba contra `answerForPlace`). Cada lugar dice primero sí/no para lo más probable, con la
   altura del agua sobre el relieve del DSM en cm (redondeada a propósito: el DSM incluye edificios y árboles), y aparte el peor caso.
 - `/escenarios` usa el mismo azul y el mismo rayado ámbar opcional; el modo «cota hipotética» sigue con clases de profundidad.
-- Rango «desde / hasta» y ▶: ver `apps/web/lib/citizen/range.ts` (diario hasta 21 días, semanal después; el enlace lleva `desde`, `hasta`, `fecha`).
+- Rango «desde / hasta» y ▶: ver `apps/web/lib/citizen/range.ts` (diario hasta un año, mensual después; el enlace lleva `desde`, `hasta`, `fecha`).
 
 ## S22 — retrospectiva (fechas pasadas)
 
@@ -219,7 +219,7 @@ El botón se marca solo si «desde» y «hasta» coinciden exactamente con la re
 4. sin dato → no se dibuja agua. Antes de 1980: aviso de que no hay verificación independiente. La DMH siempre pisa al proxy del mismo día. La lógica de futuro (hoy en adelante) no cambió.
 La respuesta se redacta en pasado («ese día el río estaba en… / el agua llegó / no llegó a este lugar, según el relieve»); el rayado ámbar se lee «podría haber llegado (contando la incertidumbre)»; el «peor caso» de tendencia solo existe hacia adelante.
 
-**▶.** Hasta 21 días: de a 1 día; hasta 366 días: semanal; más: mensual; más de ~10 años: trimestral. Cada cuadro muestra su fuente (medido / reconstruido / pronóstico oficial / estimación propia / perspectiva) y si hay imagen del satélite. La cámara del mapa no se mueve durante ▶.
+**▶.** Hasta 366 días: de a 1 día, sin saltear; más: mensual; más de ~10 años: trimestral. Cada cuadro muestra su fuente (medido / reconstruido / pronóstico oficial / estimación propia / perspectiva) y si hay imagen del satélite. La cámara del mapa no se mueve durante ▶.
 
 **`/escenarios`.** Fuente nueva «Histórico (medido o reconstruido, fechas pasadas)» (hoy o antes). «Tendencia» y «Perspectiva» con una fecha pasada se resuelven con el mismo histórico para que ▶ cruce del pasado al futuro. La capa del satélite propone sola la pasada con máscara a ±3 días de la fecha.
 

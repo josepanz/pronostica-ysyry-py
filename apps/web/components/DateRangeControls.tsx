@@ -11,6 +11,7 @@ import {
   setFrom,
   setTo,
   stepLabel,
+  stepNote,
   type DateRange,
   type QuickRange,
 } from '@/lib/citizen/range';
@@ -19,13 +20,15 @@ import type { LevelHistory } from '@/lib/history/level';
 import { useSar } from '@/lib/sar/useSar';
 import { longDate, shortDate } from '@/lib/citizen/simple';
 import { diffDays } from '@/lib/scenarios/trend';
+import { SPEEDS, parseSpeed, setSpeed, useSpeed } from '@/lib/ux/speed';
 import { Disclosure } from './Disclosure';
 
 /**
  * ▶ recorre el rango elegido (máquina de estados en `lib/citizen/playback.ts`). Al terminar NO vuelve a «desde»: se queda en el
  * último cuadro («hasta») hasta que la persona cambie algo; «Pausa» conserva el cuadro actual. `setDate` mueve la fecha que se muestra.
  */
-export function useRangePlayer(range: DateRange, date: string, setDate: (d: string) => void, intervalMs = 900) {
+export function useRangePlayer(range: DateRange, date: string, setDate: (d: string) => void) {
+  const { ms: intervalMs } = useSpeed();
   const [status, setStatus] = useState<PlaybackStatus>('idle');
   // El intervalo es estable: lee siempre lo último desde refs (el rango suele ser un objeto nuevo en cada render).
   const latest = useRef({ status, range, date, setDate });
@@ -81,6 +84,7 @@ interface Props {
 /** Rango «desde / hasta» con calendario nativo, atajos (que marcan el botón que corresponde) y ▶ día por día. */
 export function DateRangeControls({ idPrefix, today, min: minProp, max, history, frameTag, showFuture = true, range, date, player, onRange }: Props) {
   const min = minProp ?? today;
+  const speed = useSpeed();
   const sar = useSar();
   const eventStart = sar.status === 'ready' ? sar.data.manifest.event_window_start : null;
   const future = useMemo(() => (showFuture ? quickRanges(today, max) : []), [today, max, showFuture]);
@@ -131,9 +135,19 @@ export function DateRangeControls({ idPrefix, today, min: minProp, max, history,
         </button>
         <p id={`${idPrefix}-play-help`} className="help" style={{ margin: 0 }}>
           {player.playable
-            ? `Recorre de ${shortDate(range.from)} a ${shortDate(range.to)}, ${stepLabel(span)}.`
+            ? `Recorre de ${shortDate(range.from)} a ${shortDate(range.to)}, ${stepLabel(span)}. ${stepNote(span)}`
             : 'Elegí un «hasta» posterior a «desde» (por ejemplo «En 1 semana» o «Hace 1 semana») para ver cómo cambia día por día.'}
         </p>
+      </div>
+      <div className="play-speed">
+        <label htmlFor={`${idPrefix}-velocidad`}>Velocidad día por día</label>
+        <select id={`${idPrefix}-velocidad`} data-testid="velocidad" value={speed.id} onChange={(e) => setSpeed(parseSpeed(e.target.value))}>
+          {SPEEDS.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.label}
+            </option>
+          ))}
+        </select>
       </div>
     </div>
   );

@@ -507,6 +507,8 @@ fieldset.modes label { font-weight: 500; display: flex; gap: .5rem; align-items:
 .timeline { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem .9rem; align-items: center; margin-top: var(--space-3); }
 .timeline label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .timeline input[type=range] { width: 100%; min-height: 2.75rem; accent-color: var(--color-brand); }
+.play-speed { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin-top: var(--space-2, .5rem); }
+.play-speed select { min-height: 2.75rem; max-width: 100%; }
 .timeline .btn-accent[aria-pressed='true'] { background: var(--color-brand); color: var(--color-brand-ink); }
 .day-strip { display: flex; gap: .3rem; overflow-x: auto; padding: .35rem .1rem .6rem; -webkit-overflow-scrolling: touch; }
 .day { --tone: var(--color-muted); flex: none; width: 3.5rem; display: grid; justify-items: center; gap: .05rem; padding: .3rem .1rem; border-radius: var(--radius-sm); border: 2px solid var(--tone); background: color-mix(in srgb, var(--tone) 10%, var(--color-surface)); color: var(--color-ink); font: inherit; font-size: .78rem; cursor: pointer; }

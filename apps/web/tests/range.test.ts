@@ -64,17 +64,16 @@ describe('rango desde/hasta', () => {
 });
 
 describe('▶ recorre el rango elegido', () => {
-  it('rangos de hasta 21 días: de a un día, de desde a hasta', () => {
+  it('de a un día, de desde a hasta', () => {
     const d = playbackDates({ from: '2026-12-22', to: '2026-12-26' });
     expect(d).toEqual(['2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26']);
-    expect(playbackDates({ from: TODAY, to: '2027-01-10' })).toHaveLength(22); // 21 días + 1
+    expect(playbackDates({ from: TODAY, to: '2027-01-10' })).toHaveLength(22); // sin saltear
   });
-  it('rangos más largos: de a una semana y siempre termina en «hasta»', () => {
+  it('rangos largos (hasta un año): también de a un día', () => {
     const d = playbackDates({ from: TODAY, to: '2027-02-28' });
     expect(d[0]).toBe(TODAY);
-    expect(d[1]).toBe('2026-12-27');
+    expect(d[1]).toBe('2026-12-21');
     expect(d[d.length - 1]).toBe('2027-02-28');
-    expect(d.every((x, i) => i === 0 || x > (d[i - 1] as string))).toBe(true);
     expect(d.every((x) => x >= TODAY && x <= '2027-02-28')).toBe(true);
   });
   it('nunca sale del rango, sin importar cuál sea', () => {

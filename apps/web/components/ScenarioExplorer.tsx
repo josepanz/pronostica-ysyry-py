@@ -406,6 +406,7 @@ function Loaded({ data }: { data: ScenarioData }) {
           legendSelectors={['.scen-legend', '.sar-legend', '.ponding-legend']}
           stopPlayback={() => { stop(); rangeStop.current?.(); }}
           animatable={animatable}
+          onShorten={(r) => { rangeStop.current?.(); patch({ from: r.from, to: r.to, date: r.to }); }}
           extra={<button type="button" className="btn btn-secondary" onClick={exportJson}>Exportar datos (JSON)</button>}
         />
         {data.issues.length > 0 && <div className="msg msg-warn" role="status">{data.issues.join(' ')}</div>}

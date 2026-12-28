@@ -420,7 +420,7 @@ async function e2eCiudadano(width, scheme = 'light') {
   if ((await page.locator('[data-testid=rango-fechas] button[aria-pressed=true]').count()) !== 0) fail('con «desde» ≠ hoy ningún atajo debe quedar marcado');
   await page.getByRole('button', { name: /Ver día por día/ }).click();
   const seen = new Set();
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 24; i++) {
     const f = new URLSearchParams(await page.evaluate(() => window.location.search)).get('fecha');
     if (f) seen.add(f);
     const lbl = (await page.getByTestId('fecha-mostrada').textContent()) ?? '';
@@ -433,6 +433,33 @@ async function e2eCiudadano(width, scheme = 'light') {
   if (seen.size < 2) fail(`▶ no avanzó por los días del rango (vio ${[...seen].join(', ') || 'ninguno'})`);
   if (!/paso 5 de 5/.test((await page.getByTestId('fecha-mostrada').textContent()) ?? '')) fail('▶ no llegó al último día del rango');
   answersLog.push(`@${width} ▶ ${d1} → ${d5}: fechas vistas ${[...seen].sort().join(', ')}`);
+  // ▶ en 30 días muestra días consecutivos (no saltea) y la velocidad se elige y se recuerda
+  const speedSel = page.getByTestId('velocidad');
+  const speedText = (await speedSel.textContent().catch(() => '')) ?? '';
+  for (const t of ['Lenta (2,5 s por día)', 'Normal (1,5 s por día)', 'Rápida (0,8 s por día)']) if (!speedText.includes(t)) fail(`falta la opción de velocidad «${t}»`);
+  if ((await speedSel.inputValue()) !== 'normal') fail('la velocidad por defecto no es «Normal»');
+  await speedSel.selectOption('rapida');
+  if ((await page.evaluate(() => localStorage.getItem('pronostica:velocidad'))) !== 'rapida') fail('la velocidad elegida no se recuerda');
+  const d30 = await isoPlus(30);
+  await page.locator('#rango-desde').fill(d1);
+  await page.locator('#rango-hasta').fill(d30);
+  await page.evaluate(() => {
+    window.__pasos = new Map();
+    window.__espia = setInterval(() => {
+      const m = /paso (\d+) de (\d+)/.exec(document.querySelector('[data-testid=fecha-mostrada]')?.textContent ?? '');
+      const f = new URLSearchParams(window.location.search).get('fecha');
+      if (m && m[2] === '30' && f) window.__pasos.set(Number(m[1]), f);
+    }, 80);
+  });
+  await page.getByRole('button', { name: /Ver día por día|Seguir/ }).click();
+  await page.waitForFunction(() => document.querySelector('[data-testid=rango-fechas]')?.getAttribute('data-playback') === 'finished', null, { timeout: 60000 }).catch(() => fail('▶ de 30 días nunca terminó'));
+  const pasos = await page.evaluate(() => { clearInterval(window.__espia); return [...window.__pasos].sort((a, b) => a[0] - b[0]); });
+  const salto = pasos.find(([n, f], i) => i > 0 && (n !== pasos[i - 1][0] + 1 || (Date.parse(f) - Date.parse(pasos[i - 1][1])) !== 86400000));
+  if (pasos.length < 29 || salto) fail(`▶ de 30 días saltea días (${pasos.length} vistos${salto ? `, salto en ${salto.join(' ')}` : ''})`);
+  answersLog.push(`@${width} ▶ 30 días: ${pasos.length} pasos consecutivos (${pasos[0]?.[1]} → ${pasos.at(-1)?.[1]})`);
+  await speedSel.selectOption('normal');
+  await page.locator('#rango-desde').fill(d1);
+  await page.locator('#rango-hasta').fill(d5);
   // Un enlace compartido reproduce el rango
   const shared = await page.evaluate(() => window.location.href);
   await page.goto(shared, { waitUntil: 'networkidle' });
@@ -646,6 +673,7 @@ async function e2eRetro(width) {
   const errors = [];
   watch(page, errors, `retro @${width}`);
   const fail = (m) => failures.push(`E2E retrospectiva @${width}: ${m}`);
+  await ctx.addInitScript(() => localStorage.setItem('pronostica:velocidad', 'rapida'));
   await mockRain(page);
   await page.goto(`${origin}${BASE}/me-llega-el-agua/?lat=${CIUDADANO.lat}&lon=${CIUDADANO.lon}`, { waitUntil: 'networkidle' });
   await page.getByTestId('respuesta').waitFor({ timeout: 20000 });
@@ -674,7 +702,7 @@ async function e2eRetro(width) {
   // ▶ recorre 19 may → 8 jun de 1983 de a un día y cada cuadro dice su fuente
   await page.getByRole('button', { name: /Ver día por día/ }).click();
   const tags = new Set();
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 60; i++) {
     const lbl = (await page.getByTestId('fecha-mostrada').textContent()) ?? '';
     tags.add(((await page.getByTestId('fuente-cuadro').textContent().catch(() => '')) ?? '').trim());
     if (/paso 21 de 21/.test(lbl)) break;
@@ -697,9 +725,9 @@ async function e2eRetro(width) {
     await page.locator('#rango-hasta').fill('2027-01-31');
     await page.getByRole('button', { name: /Ver día por día/ }).click();
     const srcs = new Set();
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 140; i++) {
       srcs.add(((await page.getByTestId('fuente-cuadro').textContent().catch(() => '')) ?? '').trim());
-      if (/paso 10 de 10/.test((await page.getByTestId('fecha-mostrada').textContent()) ?? '')) break;
+      if (/paso 62 de 62/.test((await page.getByTestId('fecha-mostrada').textContent()) ?? '')) break;
       await page.waitForTimeout(450);
     }
     const all = [...srcs].join(' | ');
