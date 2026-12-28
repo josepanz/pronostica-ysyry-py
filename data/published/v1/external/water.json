@@ -4,7 +4,7 @@
   "interval_days": 12,
   "threshold_db": -17.0,
   "columns": ["from","water_km2","coverage_pct"],
-  "processing_units_last_run": 121.9,
+  "processing_units_last_run": 8.0,
   "zones": [
     {
       "id": "limpio",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T16:05:56Z",
+  "generated_at": "2026-12-28T16:12:03Z",
   "notice": "Experimental, no oficial, solo de referencia, puede fallar. No es una alerta.",
   "sources": [
     {
@@ -117,7 +117,7 @@
           }
         ]
       },
-      "updated_at": "2026-12-28T16:05:56Z",
+      "updated_at": "2026-12-28T16:12:03Z",
       "title": "ANA Brasil: reglas del alto Paraguay y el Pantanal",
       "kind": "observado",
       "status": "ok",
@@ -135,7 +135,7 @@
       "title": "GloFAS estacional: caudal previsto a varios meses",
       "kind": "modelado",
       "status": "failed",
-      "note": "La última actualización falló; se muestra lo anterior, si existe.",
+      "note": "Falta aceptar la licencia del conjunto de datos en el portal de Copernicus.",
       "verdict": {
         "status": "contexto",
         "text": "Solo contexto: no se usa en el cálculo del pronóstico."
@@ -149,7 +149,7 @@
       "title": "ERA5-Land: suelo, escurrimiento y lluvia en la cuenca alta",
       "kind": "modelado",
       "status": "failed",
-      "note": "La última actualización falló; se muestra lo anterior, si existe.",
+      "note": "Falta aceptar la licencia del conjunto de datos en el portal de Copernicus.",
       "verdict": {
         "status": "contexto",
         "text": "Solo contexto: no se usa en el cálculo del pronóstico."
@@ -163,7 +163,7 @@
       "title": "SEAS5: lluvia prevista para los próximos meses",
       "kind": "modelado",
       "status": "failed",
-      "note": "La última actualización falló; se muestra lo anterior, si existe.",
+      "note": "Falta aceptar la licencia del conjunto de datos en el portal de Copernicus.",
       "verdict": {
         "status": "contexto",
         "text": "Solo contexto: no se usa en el cálculo del pronóstico."
@@ -171,13 +171,20 @@
     },
     {
       "id": "gpm-imerg",
-      "data_until": null,
-      "latest": null,
-      "updated_at": null,
+      "data_until": "2026-12-27",
+      "latest": {
+        "days": 30,
+        "sum_mm": {
+          "alto-paraguay": 127.3,
+          "taquari-miranda": 170.6,
+          "apa-medio": 376.1
+        }
+      },
+      "updated_at": "2026-12-28T16:12:03Z",
       "title": "GPM IMERG: lluvia vista por satélite",
       "kind": "estimado",
-      "status": "failed",
-      "note": "La última actualización falló; se muestra lo anterior, si existe.",
+      "status": "ok",
+      "note": null,
       "verdict": {
         "status": "contexto",
         "text": "Solo contexto: no se usa en el cálculo del pronóstico."
@@ -264,7 +271,7 @@
           }
         ]
       },
-      "updated_at": "2026-12-28T16:05:56Z",
+      "updated_at": "2026-12-28T16:12:03Z",
       "title": "SWOT: altura del agua desde el espacio",
       "kind": "observado",
       "status": "ok",
@@ -278,7 +285,7 @@
       "id": "cdse-sentinel1",
       "data_until": "2026-12-16",
       "latest": {
-        "processing_units": 121.9,
+        "processing_units": 8.0,
         "zones": [
           {
             "name": "Gran Asunción – Limpio",
@@ -308,7 +315,7 @@
           }
         ]
       },
-      "updated_at": "2026-12-28T16:05:56Z",
+      "updated_at": "2026-12-28T16:12:03Z",
       "title": "Sentinel-1: superficie de agua en zonas piloto",
       "kind": "estimado",
       "status": "ok",
