@@ -1,0 +1,1486 @@
+{
+  "kind": "evaluacion",
+  "target": "cambio del nivel de Asunción (serie reconstruida)",
+  "selection_years": [2010,2017],
+  "confirmation_from": 2018,
+  "min_gain_pct": 2.0,
+  "tests": [
+    {
+      "id": "ana-66070004",
+      "source_id": "ana-pantanal",
+      "feature": "regla ANA Cáceres",
+      "rows": [
+        {
+          "base": "loc",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.055,
+            "mae_cand_m": 1.101,
+            "gain_pct": -6.0
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 0.796,
+            "mae_cand_m": 0.816,
+            "gain_pct": -2.3
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.382,
+            "mae_cand_m": 1.443,
+            "gain_pct": -9.5
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.113,
+            "mae_cand_m": 1.139,
+            "gain_pct": -1.5
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.413,
+            "mae_cand_m": 1.47,
+            "gain_pct": -9.0
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.232,
+            "mae_cand_m": 1.196,
+            "gain_pct": 1.0
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.374,
+            "mae_cand_m": 1.437,
+            "gain_pct": -7.9
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.235,
+            "mae_cand_m": 1.211,
+            "gain_pct": 1.1
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.026,
+            "mae_cand_m": 1.04,
+            "gain_pct": -1.7
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 0.764,
+            "mae_cand_m": 0.767,
+            "gain_pct": -0.6
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.447,
+            "mae_cand_m": 1.472,
+            "gain_pct": -1.8
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.153,
+            "mae_cand_m": 1.177,
+            "gain_pct": -1.8
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.455,
+            "mae_cand_m": 1.436,
+            "gain_pct": 0.3
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.23,
+            "mae_cand_m": 1.241,
+            "gain_pct": -1.4
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.437,
+            "mae_cand_m": 1.397,
+            "gain_pct": 0.6
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.24,
+            "mae_cand_m": 1.257,
+            "gain_pct": -2.4
+          }
+        }
+      ],
+      "verdict": {
+        "status": "no_mejora",
+        "horizons": [],
+        "text": "No mejora el pronóstico. Ganancia selección / confirmación: 30 d: -1.7 % / -0.6 %; 60 d: -1.8 % / -1.8 %; 90 d: +0.3 % / -1.4 %; 110 d: +0.6 % / -2.4 %."
+      }
+    },
+    {
+      "id": "ana-66125000",
+      "source_id": "ana-pantanal",
+      "feature": "regla ANA Bela Vista do Norte",
+      "rows": [
+        {
+          "base": "loc",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 160,
+            "years": 8,
+            "mae_base_m": 1.061,
+            "mae_cand_m": 1.052,
+            "gain_pct": -0.1
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 0.807,
+            "mae_cand_m": 0.79,
+            "gain_pct": 2.9
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 161,
+            "years": 8,
+            "mae_base_m": 1.487,
+            "mae_cand_m": 1.47,
+            "gain_pct": -2.5
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 1.111,
+            "mae_cand_m": 1.079,
+            "gain_pct": 2.4
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 161,
+            "years": 8,
+            "mae_base_m": 1.506,
+            "mae_cand_m": 1.527,
+            "gain_pct": -2.8
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 1.207,
+            "mae_cand_m": 1.173,
+            "gain_pct": 4.3
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 161,
+            "years": 8,
+            "mae_base_m": 1.505,
+            "mae_cand_m": 1.556,
+            "gain_pct": -2.7
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 1.222,
+            "mae_cand_m": 1.217,
+            "gain_pct": 1.8
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 160,
+            "years": 8,
+            "mae_base_m": 1.053,
+            "mae_cand_m": 1.056,
+            "gain_pct": -0.2
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 0.776,
+            "mae_cand_m": 0.784,
+            "gain_pct": -1.6
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 161,
+            "years": 8,
+            "mae_base_m": 1.56,
+            "mae_cand_m": 1.564,
+            "gain_pct": -0.4
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 1.143,
+            "mae_cand_m": 1.198,
+            "gain_pct": -4.1
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 161,
+            "years": 8,
+            "mae_base_m": 1.596,
+            "mae_cand_m": 1.561,
+            "gain_pct": 2.5
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 1.189,
+            "mae_cand_m": 1.273,
+            "gain_pct": -6.3
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 161,
+            "years": 8,
+            "mae_base_m": 1.604,
+            "mae_cand_m": 1.555,
+            "gain_pct": 2.9
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 1.219,
+            "mae_cand_m": 1.342,
+            "gain_pct": -12.2
+          }
+        }
+      ],
+      "verdict": {
+        "status": "no_mejora",
+        "horizons": [],
+        "text": "No mejora el pronóstico. Ganancia selección / confirmación: 30 d: -0.2 % / -1.6 %; 60 d: -0.4 % / -4.1 %; 90 d: +2.5 % / -6.3 %; 110 d: +2.9 % / -12.2 %."
+      }
+    },
+    {
+      "id": "ana-66280000",
+      "source_id": "ana-pantanal",
+      "feature": "regla ANA Barão de Melgaço",
+      "rows": [
+        {
+          "base": "loc",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.055,
+            "mae_cand_m": 1.085,
+            "gain_pct": -2.9
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 0.796,
+            "mae_cand_m": 0.794,
+            "gain_pct": -0.3
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.382,
+            "mae_cand_m": 1.475,
+            "gain_pct": -8.1
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.113,
+            "mae_cand_m": 1.11,
+            "gain_pct": -0.3
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.413,
+            "mae_cand_m": 1.533,
+            "gain_pct": -10.6
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.232,
+            "mae_cand_m": 1.204,
+            "gain_pct": 0.3
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.374,
+            "mae_cand_m": 1.473,
+            "gain_pct": -6.1
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.235,
+            "mae_cand_m": 1.211,
+            "gain_pct": 1.1
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.026,
+            "mae_cand_m": 1.024,
+            "gain_pct": -0.4
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 0.764,
+            "mae_cand_m": 0.771,
+            "gain_pct": -0.9
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.447,
+            "mae_cand_m": 1.445,
+            "gain_pct": -0.2
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.153,
+            "mae_cand_m": 1.177,
+            "gain_pct": -1.7
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.455,
+            "mae_cand_m": 1.475,
+            "gain_pct": -1.6
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.23,
+            "mae_cand_m": 1.231,
+            "gain_pct": -0.8
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.437,
+            "mae_cand_m": 1.429,
+            "gain_pct": 0.5
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.24,
+            "mae_cand_m": 1.235,
+            "gain_pct": -0.2
+          }
+        }
+      ],
+      "verdict": {
+        "status": "no_mejora",
+        "horizons": [],
+        "text": "No mejora el pronóstico. Ganancia selección / confirmación: 30 d: -0.4 % / -0.9 %; 60 d: -0.2 % / -1.7 %; 90 d: -1.6 % / -0.8 %; 110 d: +0.5 % / -0.2 %."
+      }
+    },
+    {
+      "id": "ana-66460000",
+      "source_id": "ana-pantanal",
+      "feature": "regla ANA Acima do Córrego Grande",
+      "rows": [
+        {
+          "base": "loc",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.055,
+            "mae_cand_m": 1.073,
+            "gain_pct": -2.4
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 0.796,
+            "mae_cand_m": 0.793,
+            "gain_pct": 0.1
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.382,
+            "mae_cand_m": 1.437,
+            "gain_pct": -5.2
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.113,
+            "mae_cand_m": 1.113,
+            "gain_pct": -0.2
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.413,
+            "mae_cand_m": 1.486,
+            "gain_pct": -7.2
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.232,
+            "mae_cand_m": 1.196,
+            "gain_pct": 1.1
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.374,
+            "mae_cand_m": 1.469,
+            "gain_pct": -8.0
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.235,
+            "mae_cand_m": 1.191,
+            "gain_pct": 2.9
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.026,
+            "mae_cand_m": 1.032,
+            "gain_pct": -0.8
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 0.764,
+            "mae_cand_m": 0.767,
+            "gain_pct": -1.0
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.447,
+            "mae_cand_m": 1.46,
+            "gain_pct": -0.9
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.153,
+            "mae_cand_m": 1.175,
+            "gain_pct": -1.2
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.455,
+            "mae_cand_m": 1.448,
+            "gain_pct": -0.0
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.23,
+            "mae_cand_m": 1.243,
+            "gain_pct": -0.9
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.437,
+            "mae_cand_m": 1.442,
+            "gain_pct": -1.4
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.24,
+            "mae_cand_m": 1.231,
+            "gain_pct": 0.4
+          }
+        }
+      ],
+      "verdict": {
+        "status": "no_mejora",
+        "horizons": [],
+        "text": "No mejora el pronóstico. Ganancia selección / confirmación: 30 d: -0.8 % / -1.0 %; 60 d: -0.9 % / -1.2 %; 90 d: -0.0 % / -0.9 %; 110 d: -1.4 % / +0.4 %."
+      }
+    },
+    {
+      "id": "ana-66710000",
+      "source_id": "ana-pantanal",
+      "feature": "regla ANA Pousada Taiamã (Porto Jofre)",
+      "rows": [
+        {
+          "base": "loc",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.06,
+            "mae_cand_m": 1.103,
+            "gain_pct": -3.8
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 0.798,
+            "mae_cand_m": 0.816,
+            "gain_pct": -2.2
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.402,
+            "mae_cand_m": 1.51,
+            "gain_pct": -10.2
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.118,
+            "mae_cand_m": 1.136,
+            "gain_pct": -1.7
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.469,
+            "mae_cand_m": 1.534,
+            "gain_pct": -8.5
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.232,
+            "mae_cand_m": 1.198,
+            "gain_pct": -0.3
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.407,
+            "mae_cand_m": 1.513,
+            "gain_pct": -9.1
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.222,
+            "mae_cand_m": 1.189,
+            "gain_pct": -0.1
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.03,
+            "mae_cand_m": 1.043,
+            "gain_pct": -1.5
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 0.759,
+            "mae_cand_m": 0.767,
+            "gain_pct": -1.6
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.466,
+            "mae_cand_m": 1.489,
+            "gain_pct": -1.3
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.148,
+            "mae_cand_m": 1.187,
+            "gain_pct": -2.5
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.501,
+            "mae_cand_m": 1.482,
+            "gain_pct": 0.1
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.247,
+            "mae_cand_m": 1.248,
+            "gain_pct": -1.5
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.488,
+            "mae_cand_m": 1.478,
+            "gain_pct": -0.1
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.244,
+            "mae_cand_m": 1.251,
+            "gain_pct": -2.9
+          }
+        }
+      ],
+      "verdict": {
+        "status": "no_mejora",
+        "horizons": [],
+        "text": "No mejora el pronóstico. Ganancia selección / confirmación: 30 d: -1.5 % / -1.6 %; 60 d: -1.3 % / -2.5 %; 90 d: +0.1 % / -1.5 %; 110 d: -0.1 % / -2.9 %."
+      }
+    },
+    {
+      "id": "ana-66810000",
+      "source_id": "ana-pantanal",
+      "feature": "regla ANA São Francisco",
+      "rows": [
+        {
+          "base": "loc",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.055,
+            "mae_cand_m": 1.06,
+            "gain_pct": -1.8
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 0.797,
+            "mae_cand_m": 0.791,
+            "gain_pct": 1.5
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.382,
+            "mae_cand_m": 1.401,
+            "gain_pct": -4.4
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.113,
+            "mae_cand_m": 1.156,
+            "gain_pct": -1.2
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.413,
+            "mae_cand_m": 1.477,
+            "gain_pct": -6.7
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.233,
+            "mae_cand_m": 1.268,
+            "gain_pct": -2.4
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.374,
+            "mae_cand_m": 1.439,
+            "gain_pct": -4.7
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.236,
+            "mae_cand_m": 1.275,
+            "gain_pct": -4.5
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.026,
+            "mae_cand_m": 1.03,
+            "gain_pct": -0.6
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 0.764,
+            "mae_cand_m": 0.767,
+            "gain_pct": -0.0
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.447,
+            "mae_cand_m": 1.453,
+            "gain_pct": -0.5
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.153,
+            "mae_cand_m": 1.172,
+            "gain_pct": -1.3
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.455,
+            "mae_cand_m": 1.464,
+            "gain_pct": -0.3
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.23,
+            "mae_cand_m": 1.257,
+            "gain_pct": -2.4
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.437,
+            "mae_cand_m": 1.437,
+            "gain_pct": -0.1
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.24,
+            "mae_cand_m": 1.262,
+            "gain_pct": -2.0
+          }
+        }
+      ],
+      "verdict": {
+        "status": "no_mejora",
+        "horizons": [],
+        "text": "No mejora el pronóstico. Ganancia selección / confirmación: 30 d: -0.6 % / -0.0 %; 60 d: -0.5 % / -1.3 %; 90 d: -0.3 % / -2.4 %; 110 d: -0.1 % / -2.0 %."
+      }
+    },
+    {
+      "id": "ana-66870000",
+      "source_id": "ana-pantanal",
+      "feature": "regla ANA Coxim",
+      "rows": [
+        {
+          "base": "loc",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.055,
+            "mae_cand_m": 1.097,
+            "gain_pct": -4.7
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 0.796,
+            "mae_cand_m": 0.821,
+            "gain_pct": -1.5
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.382,
+            "mae_cand_m": 1.501,
+            "gain_pct": -6.7
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.113,
+            "mae_cand_m": 1.177,
+            "gain_pct": -4.9
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.413,
+            "mae_cand_m": 1.557,
+            "gain_pct": -9.5
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.232,
+            "mae_cand_m": 1.356,
+            "gain_pct": -9.6
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.374,
+            "mae_cand_m": 1.472,
+            "gain_pct": -3.6
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.235,
+            "mae_cand_m": 1.362,
+            "gain_pct": -10.7
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.026,
+            "mae_cand_m": 1.059,
+            "gain_pct": -3.6
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 0.764,
+            "mae_cand_m": 0.769,
+            "gain_pct": -0.6
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.447,
+            "mae_cand_m": 1.53,
+            "gain_pct": -5.1
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.153,
+            "mae_cand_m": 1.189,
+            "gain_pct": -3.0
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.455,
+            "mae_cand_m": 1.546,
+            "gain_pct": -5.0
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.23,
+            "mae_cand_m": 1.307,
+            "gain_pct": -6.1
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.437,
+            "mae_cand_m": 1.479,
+            "gain_pct": -3.0
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.24,
+            "mae_cand_m": 1.31,
+            "gain_pct": -7.2
+          }
+        }
+      ],
+      "verdict": {
+        "status": "no_mejora",
+        "horizons": [],
+        "text": "No mejora el pronóstico. Ganancia selección / confirmación: 30 d: -3.6 % / -0.6 %; 60 d: -5.1 % / -3.0 %; 90 d: -5.0 % / -6.1 %; 110 d: -3.0 % / -7.2 %."
+      }
+    },
+    {
+      "id": "ana-66910000",
+      "source_id": "ana-pantanal",
+      "feature": "regla ANA Miranda",
+      "rows": [
+        {
+          "base": "loc",
+          "horizon_days": 30,
+          "accepted": true,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.061,
+            "mae_cand_m": 1.055,
+            "gain_pct": 2.0
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 0.793,
+            "mae_cand_m": 0.786,
+            "gain_pct": 0.3
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 60,
+          "accepted": true,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.388,
+            "mae_cand_m": 1.373,
+            "gain_pct": 3.0
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 1.098,
+            "mae_cand_m": 1.092,
+            "gain_pct": 1.9
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.427,
+            "mae_cand_m": 1.381,
+            "gain_pct": 4.5
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 1.215,
+            "mae_cand_m": 1.215,
+            "gain_pct": -0.6
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.377,
+            "mae_cand_m": 1.336,
+            "gain_pct": 2.7
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 1.224,
+            "mae_cand_m": 1.243,
+            "gain_pct": -1.9
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 30,
+          "accepted": true,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.026,
+            "mae_cand_m": 1.004,
+            "gain_pct": 2.1
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 0.768,
+            "mae_cand_m": 0.757,
+            "gain_pct": 0.7
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.446,
+            "mae_cand_m": 1.426,
+            "gain_pct": 1.5
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 1.142,
+            "mae_cand_m": 1.135,
+            "gain_pct": 0.5
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.455,
+            "mae_cand_m": 1.433,
+            "gain_pct": 0.4
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 1.225,
+            "mae_cand_m": 1.239,
+            "gain_pct": -2.4
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.435,
+            "mae_cand_m": 1.445,
+            "gain_pct": -1.2
+          },
+          "confirmacion": {
+            "n": 249,
+            "years": 9,
+            "mae_base_m": 1.241,
+            "mae_cand_m": 1.263,
+            "gain_pct": -2.3
+          }
+        }
+      ],
+      "verdict": {
+        "status": "mejora",
+        "horizons": [30],
+        "text": "Mejora en las pruebas a 30 días (queda como candidata, no está en el pronóstico). Ganancia selección / confirmación: 30 d: +2.1 % / +0.7 %; 60 d: +1.5 % / +0.5 %; 90 d: +0.4 % / -2.4 %; 110 d: -1.2 % / -2.3 %."
+      }
+    },
+    {
+      "id": "ana-66945000",
+      "source_id": "ana-pantanal",
+      "feature": "regla ANA Aquidauana",
+      "rows": [
+        {
+          "base": "loc",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.055,
+            "mae_cand_m": 1.062,
+            "gain_pct": -0.4
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 0.796,
+            "mae_cand_m": 0.769,
+            "gain_pct": 2.4
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.382,
+            "mae_cand_m": 1.397,
+            "gain_pct": -0.6
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.113,
+            "mae_cand_m": 1.082,
+            "gain_pct": 3.1
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.413,
+            "mae_cand_m": 1.427,
+            "gain_pct": -1.7
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.232,
+            "mae_cand_m": 1.188,
+            "gain_pct": 2.3
+          }
+        },
+        {
+          "base": "loc",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.374,
+            "mae_cand_m": 1.377,
+            "gain_pct": -0.3
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.235,
+            "mae_cand_m": 1.207,
+            "gain_pct": 0.8
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 30,
+          "accepted": false,
+          "seleccion": {
+            "n": 207,
+            "years": 8,
+            "mae_base_m": 1.026,
+            "mae_cand_m": 1.04,
+            "gain_pct": -1.0
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 0.764,
+            "mae_cand_m": 0.784,
+            "gain_pct": -2.7
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 60,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.447,
+            "mae_cand_m": 1.442,
+            "gain_pct": 0.0
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.153,
+            "mae_cand_m": 1.177,
+            "gain_pct": -1.9
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 90,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.455,
+            "mae_cand_m": 1.447,
+            "gain_pct": 0.4
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.23,
+            "mae_cand_m": 1.241,
+            "gain_pct": -2.4
+          }
+        },
+        {
+          "base": "up",
+          "horizon_days": 110,
+          "accepted": false,
+          "seleccion": {
+            "n": 208,
+            "years": 8,
+            "mae_base_m": 1.437,
+            "mae_cand_m": 1.418,
+            "gain_pct": 1.3
+          },
+          "confirmacion": {
+            "n": 256,
+            "years": 9,
+            "mae_base_m": 1.24,
+            "mae_cand_m": 1.232,
+            "gain_pct": -0.4
+          }
+        }
+      ],
+      "verdict": {
+        "status": "no_mejora",
+        "horizons": [],
+        "text": "No mejora el pronóstico. Ganancia selección / confirmación: 30 d: -1.0 % / -2.7 %; 60 d: +0.0 % / -1.9 %; 90 d: +0.4 % / -2.4 %; 110 d: +1.3 % / -0.4 %."
+      }
+    }
+  ],
+  "limitations": ["Pocos años independientes: una mejora chica puede ser casualidad, más cuando se prueban muchas variables.","Las reanálisis y hindcasts se calculan hoy con datos que en su momento llegaban más tarde o no existían.","Experimental, no oficial, solo de referencia, puede fallar. No es una alerta."]
+}
