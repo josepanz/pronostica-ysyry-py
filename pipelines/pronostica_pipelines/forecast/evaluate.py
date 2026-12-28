@@ -24,7 +24,8 @@ from ..paths import Paths
 from .conclusion import build_conclusion
 from .models import GRIDS, MAX_LAG, MIN_CAPPED_LAG, SEED, Frame, build_capped_grids
 
-HORIZONS = list(range(1, 8))
+HORIZONS = list(range(1, 8))  # baselines S7 y criterio de elección de hiperparámetros
+OPERATIONAL_HORIZONS = list(range(1, 15))  # S34: la variante operativa llega a 14 días
 VALIDATION_DAYS = 180
 MIN_TRAIN_DAYS = 600
 FLOOD_Q = 0.90
@@ -125,31 +126,35 @@ def empirical_bounds(resid: np.ndarray) -> tuple[float, float]:
     return float(np.quantile(resid, Q_LO)), float(np.quantile(resid, Q_HI))
 
 
-def fit_select(f: Frame, valid: np.ndarray, fin: np.ndarray, v0: int, m: int, cls: type, grid: list[dict]):
+def fit_select(
+    f: Frame, valid: np.ndarray, fin: np.ndarray, v0: int, m: int, cls: type, grid: list[dict],
+    horizons: list[int] = HORIZONS,
+):  # fmt: skip
     """Elige hiperparámetros con el bloque de validación [v0, m) y reajusta con todo el train anterior a m.
 
     Devuelve (modelo final, params elegidos, residuos de validación por horizonte: verdad − pronóstico).
     """
     best, best_score, best_res = None, np.inf, None
     for params in grid:
-        mdl = cls(**params).fit(f, {h: _rows(valid, fin, h, v0, v0) for h in HORIZONS})
+        mdl = cls(**params).fit(f, {h: _rows(valid, fin, h, v0, v0) for h in horizons})
         maes, res = [], {}
-        for h in HORIZONS:
+        for h in horizons:
             vi = _rows(valid, fin, h, m, m, origin_ge=v0)
             err = f.y[vi + h] - mdl.predict(f, vi, h)
-            maes.append(np.abs(err).mean())
+            if h in HORIZONS:  # la elección de hiperparámetros se hace a 1–7 d (misma que antes de S34)
+                maes.append(np.abs(err).mean())
             res[h] = err
         score = float(np.mean(maes))
         if score < best_score:
             best, best_score, best_res = params, score, res
     assert best is not None and best_res is not None
-    final = cls(**best).fit(f, {h: _rows(valid, fin, h, m, m) for h in HORIZONS})
+    final = cls(**best).fit(f, {h: _rows(valid, fin, h, m, m) for h in horizons})
     return final, best, best_res
 
 
 def run_fold(
     f: Frame, valid: np.ndarray, m: int, e: int, truth_limit: int, model_ids: list[str],
-    grids: dict | None = None, interval: str = "empirical",
+    grids: dict | None = None, interval: str = "empirical", horizons: list[int] = HORIZONS,
 ) -> tuple[dict, dict, dict]:  # fmt: skip
     """Un fold mensual [m, e). Devuelve (predicciones por (modelo, h), elecciones, omitidos)."""
     fin = np.isfinite(f.y)
@@ -162,7 +167,7 @@ def run_fold(
     chosen: dict[str, dict] = {}
     # origen-horizonte con verdad disponible (mismo conjunto para todos los modelos)
     truth_idx: dict[int, np.ndarray] = {}
-    for h in HORIZONS:
+    for h in horizons:
         beyond = ok_origins + h >= truth_limit
         miss = ~beyond & ~fin[np.minimum(ok_origins + h, f.n - 1)]
         skipped["beyond_period_end"] += int(beyond.sum())
@@ -172,9 +177,9 @@ def run_fold(
     bounds = conformal_bounds if interval == "conformal" else empirical_bounds
     for mid in model_ids:
         cls, grid = grids[mid]
-        final, best, best_res = fit_select(f, valid, fin, v0, m, cls, grid)
+        final, best, best_res = fit_select(f, valid, fin, v0, m, cls, grid, horizons)
         chosen[mid] = best
-        for h in HORIZONS:
+        for h in horizons:
             ti = truth_idx[h]
             if len(ti) == 0:
                 continue
@@ -183,7 +188,7 @@ def run_fold(
             lo, hi = bounds(r)
             preds[(mid, h)] = {
                 "pred": p, "truth": f.y[ti + h], "y0": f.y[ti], "flood": f.y[ti] >= p90,
-                "lo": p + lo, "hi": p + hi,
+                "lo": p + lo, "hi": p + hi, "origin": ti,
             }  # fmt: skip
     return preds, chosen, skipped
 
@@ -230,7 +235,7 @@ OPERATIONAL_MODEL_ORDER = list(build_capped_grids(MAX_LAG_CAP))
 
 def evaluate_station(
     paths: Paths, station_id: str, now: datetime | None = None, model_ids: list[str] | None = None,
-    max_lag: int | None = None,
+    max_lag: int | None = None, collect: dict | None = None,
 ) -> dict:  # fmt: skip
     """Evaluación S7 (`max_lag=None`: rezagos hasta 28, intervalos empíricos) o variante operativa
     (`max_lag=L`: rezagos ≤ L, variantes en diferencias, intervalos por conformal split)."""
@@ -239,6 +244,7 @@ def evaluate_station(
     model_ids = model_ids or (list(grids) if operational else MODEL_ORDER)
     interval = "conformal" if operational else "empirical"
     window = max_lag if operational else MAX_LAG
+    horizons = OPERATIONAL_HORIZONS if operational else HORIZONS
     spath = paths.published / "series" / f"{station_id}.json"
     f, days, sha = load_series(spath)
     first = days[0].astype(date)
@@ -257,7 +263,7 @@ def evaluate_station(
         m = idx_of(s)
         e = idx_of(date(s.year + (s.month == 12), s.month % 12 + 1, 1))
         limit = f.n if period == "test" else test_i
-        preds, chosen, sk = run_fold(f, valid, m, e, limit, model_ids, grids, interval)
+        preds, chosen, sk = run_fold(f, valid, m, e, limit, model_ids, grids, interval, horizons)
         for (mid, h), d in preds.items():
             acc.add((period, mid, h), **d)
         for mid, params in chosen.items():
@@ -267,10 +273,12 @@ def evaluate_station(
     metrics = []
     for period in ("backtest", "test"):
         for mid in model_ids:
-            for h in HORIZONS:
+            for h in horizons:
                 if (period, mid, h) not in acc.rec:
                     continue
                 d = acc.cat((period, mid, h))
+                if collect is not None:  # S34: pares origen–verdad para comparar con los modelos con vecinas
+                    collect[(period, mid, h)] = {**d, "day": days[d["origin"]]}
                 for subset, mask in (
                     ("all", np.ones(len(d["pred"]), bool)), ("crecida", d["flood"]), ("normal", ~d["flood"]),
                 ):  # fmt: skip
@@ -301,7 +309,7 @@ def evaluate_station(
         "code_version": __version__,
         "data_sha256": sha,
         "protocol": {
-            "horizons_days": HORIZONS,
+            "horizons_days": horizons,
             "origin_scheme": (
                 "Rolling-origin: reentrenamiento el primer día de cada mes con train expandible (solo filas cuyo "
                 "objetivo cae antes de ese día); se evalúa desde cada origen diario del mes."
@@ -358,7 +366,7 @@ def evaluate_station(
         "metrics": metrics,
         "test_period": {"start": TEST_START.isoformat(), "end": TEST_END.isoformat()},
         "skipped_origins": skipped_out,
-        "conclusion_text": build_conclusion(metrics, name, HORIZONS, "2025", max_lag),
+        "conclusion_text": build_conclusion(metrics, name, horizons, "2025", max_lag),
     }
     return out
 
@@ -381,11 +389,14 @@ def run_operational_eval(
     paths: Paths, only: str | None = None, cap: int = MAX_LAG_CAP
 ) -> list[tuple[str, dict]]:
     """Evaluación ampliada de la variante operativa → evaluation/{id}.operational.json."""
+    from .exog import eligible_stations  # S34: también las que tienen test 2025 aunque su serie tenga huecos
+
+    extra = set(eligible_stations(paths))
     out = []
     for p in sorted((paths.published / "series").glob("*.json")):
         if only and p.stem != only:
             continue
-        if not is_eligible(p):
+        if not (is_eligible(p) or p.stem in extra):
             continue
         try:
             lag = operational_max_lag(p, cap)

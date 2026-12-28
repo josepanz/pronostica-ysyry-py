@@ -8,6 +8,7 @@ import {
   formatBand,
   skillRows,
   summarizeVerification,
+  usesByHorizon,
   verifiedRows,
 } from '@/lib/forecast';
 import { formatDate } from '@/lib/series';
@@ -51,7 +52,7 @@ export function ForecastBlock({
       <p className="muted">
         Emitido el {formatDateTime(forecast.issued_at)} · último dato observado: {formatDate(forecast.origin_date)} · modelo:{' '}
         {forecast.model_id ? modelLabel(forecast.model_id) : 'ninguno (retenido)'}
-        {forecast.max_lag ? ` · usa hasta ${forecast.max_lag} días previos` : ''}.
+        {forecast.max_lag ? ` · mira hasta ${forecast.max_lag} días hacia atrás` : ''}.
       </p>
       {!published && (
         <div className="forecast-withheld" role="alert">
@@ -81,13 +82,14 @@ export function ForecastBlock({
           </p>
           <div className="table-wide">
             <table className="forecast-table">
-              <caption>Pronóstico experimental de nivel (m, escala de la estación) a 1 a 7 días.</caption>
+              <caption>Pronóstico experimental de nivel (m, escala de la estación) a {forecast.values[forecast.values.length - 1]?.lead_days ?? 14} días.</caption>
               <thead>
                 <tr>
                   <th scope="col">Fecha</th>
                   <th scope="col">Horizonte</th>
                   <th scope="col">p50 (m)</th>
                   <th scope="col">Banda p10–p90</th>
+                  <th scope="col">Error típico en 2025</th>
                   <th scope="col">Modelo</th>
                 </tr>
               </thead>
@@ -101,12 +103,20 @@ export function ForecastBlock({
                       {formatBand(v)}
                       {!v.interval_calibrated && <span className="forecast-tag"> {UNCALIBRATED_LABEL}</span>}
                     </td>
+                    <td>{v.mae_test_m == null ? 'n/d' : `${formatNum(v.mae_test_m, 2)} m`}</td>
                     <td>{modelLabel(v.model_id)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <ul className="muted">
+            {usesByHorizon(forecast).map((u) => (
+              <li key={u.from}>
+                <strong>{u.from === u.to ? `A ${u.from} d` : `De ${u.from} a ${u.to} d`}.</strong> {u.text}
+              </li>
+            ))}
+          </ul>
         </>
       )}
       <Disclosure title="Habilidad medida en el pasado, por horizonte" defaultOpen={!published} memoryKey={`forecast-habilidad-${stationName}`}>

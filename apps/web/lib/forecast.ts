@@ -1,4 +1,4 @@
-import type { Forecast, ForecastValue, Series } from './contracts';
+import type { Forecast, ForecastInput, ForecastValue, Series } from './contracts';
 import { formatNum } from './evaluation';
 
 export const FORECAST_NOTICE =
@@ -114,4 +114,30 @@ export function anyUncalibrated(fc: Forecast): boolean {
 
 export function formatBand(v: ForecastValue): string {
   return `${formatNum(v.p10, 2)} – ${formatNum(v.p90, 2)} m`;
+}
+
+function whenText(days: number): string {
+  return days === 0 ? 'de hoy' : days === 1 ? 'de ayer' : `de hace ${days} días`;
+}
+
+function inputText(i: ForecastInput): string {
+  const times = i.days_before.map(whenText);
+  return `${i.name} (${times.length > 1 ? `${times.slice(0, -1).join(', ')} y ${times[times.length - 1]}` : times[0]})`;
+}
+
+/** «Usa: nivel de hoy + Concepción (de hoy y de hace 3 días) + …», en lenguaje simple. */
+export function usesSentence(v: ForecastValue): string {
+  return ['Usa: nivel de hoy y de los días anteriores de esta estación', ...(v.inputs ?? []).map(inputText)].join(' + ') + '.';
+}
+
+/** Plazos consecutivos que usan exactamente lo mismo, agrupados para no repetir la frase. */
+export function usesByHorizon(fc: Forecast): { from: number; to: number; text: string }[] {
+  const out: { from: number; to: number; text: string }[] = [];
+  for (const v of fc.values) {
+    const text = usesSentence(v);
+    const last = out[out.length - 1];
+    if (last && last.text === text && last.to === v.lead_days - 1) last.to = v.lead_days;
+    else out.push({ from: v.lead_days, to: v.lead_days, text });
+  }
+  return out;
 }

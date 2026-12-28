@@ -74,7 +74,8 @@ export default async function Pronostico() {
       <RainContextSection />
       <h2>Pronóstico experimental por estación</h2>
       <p className="lead">
-        Cada día, para las estaciones con modelo evaluado, calculamos el nivel esperado a 1 a 7 días. Si alguna salvaguarda falla
+        Cada día, para las estaciones con modelo evaluado, calculamos el nivel esperado a 1 a 14 días,
+        usando el propio río y, cuando en las pruebas ayudó, lo que pasa río arriba y río abajo. Si alguna salvaguarda falla
         (nivel nunca visto en el entrenamiento, datos con huecos o desactualizados, habilidad insuficiente), no publicamos cifras y
         decimos por qué.
       </p>

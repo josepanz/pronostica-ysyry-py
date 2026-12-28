@@ -412,6 +412,10 @@ export const forecastSchema: z.ZodType<Forecast> = z
           p50: z.number(),
           p90: z.number(),
           interval_calibrated: z.boolean(),
+          inputs: z
+            .array(z.object({ id: z.string(), name: z.string(), days_before: z.array(z.number().int().min(0)) }).strict())
+            .optional(),
+          mae_test_m: nullableNum.optional(),
         })
         .strict(),
     ),

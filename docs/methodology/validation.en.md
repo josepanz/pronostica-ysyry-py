@@ -65,13 +65,14 @@ differences and split conformal intervals with finite-sample correction (details
 <!-- BEGIN GENERATED: operational-coverage -->
 Coverage measured on **test 2025** of the p10–p90 band (nominal 0.80) of the model chosen by backtest; `*` = outside 0.80 ± 0.05 (published as «intervalo no calibrado», "uncalibrated interval").
 
-| Station | L | h1 | h2 | h3 | h4 | h5 | h6 | h7 |
-|---|---|---|---|---|---|---|---|---|
-| Fuerte Olimpo | 14 | 0.71* | 0.73* | 0.73* | 0.73* | 0.72* | 0.71* | 0.70* |
-| Concepción | 14 | 0.74* | 0.69* | 0.69* | 0.67* | 0.67* | 0.63* | 0.62* |
-| Rosario | 5 | 0.76 | 0.75* | 0.72* | 0.72* | 0.71* | 0.68* | 0.66* |
-| Villeta | 10 | 0.76 | 0.76 | 0.74* | 0.74* | 0.72* | 0.72* | 0.71* |
-| Asunción | 14 | 0.80 | 0.79 | 0.78 | 0.75 | 0.74* | 0.74* | 0.72* |
+| Station | L | h1 | h2 | h3 | h4 | h5 | h6 | h7 | h8 | h9 | h10 | h11 | h12 | h13 | h14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fuerte Olimpo | 14 | 0.71* | 0.73* | 0.73* | 0.73* | 0.72* | 0.71* | 0.70* | 0.70* | 0.68* | 0.68* | 0.70* | 0.72* | 0.71* | 0.71* |
+| Vallemi | 14 | 0.77 | 0.75* | 0.72* | 0.70* | 0.72* | 0.67* | 0.64* | 0.67* | 0.67* | 0.63* | 0.62* | 0.63* | 0.63* | 0.63* |
+| Concepción | 14 | 0.74* | 0.69* | 0.69* | 0.67* | 0.67* | 0.63* | 0.62* | 0.62* | 0.63* | 0.62* | 0.61* | 0.58* | 0.56* | 0.53* |
+| Rosario | 12 | 0.75 | 0.75* | 0.73* | 0.73* | 0.71* | 0.68* | 0.67* | 0.67* | 0.66* | 0.65* | 0.64* | 0.63* | 0.61* | 0.61* |
+| Villeta | 14 | 0.76 | 0.75 | 0.73* | 0.73* | 0.72* | 0.73* | 0.72* | 0.69* | 0.68* | 0.70* | 0.69* | 0.68* | 0.67* | 0.66* |
+| Asunción | 14 | 0.80 | 0.79 | 0.78 | 0.75 | 0.74* | 0.74* | 0.72* | 0.71* | 0.71* | 0.71* | 0.72* | 0.73* | 0.72* | 0.72* |
 <!-- END GENERATED: operational-coverage -->
 
 New automatic checks (`pipelines/tests/test_forecast_operational.py`): conformal ranges by hand, coverage on marked

@@ -11,7 +11,17 @@ from datetime import date
 
 import numpy as np
 
-from .models import BASELINES, CANDIDATES, GRID_H, MODELS, QS, SEASON_MONTHS, Data, predict_models
+from .models import (
+    BASELINES,
+    CANDIDATES,
+    CHALLENGERS,
+    GRID_H,
+    MODELS,
+    QS,
+    SEASON_MONTHS,
+    Data,
+    predict_models,
+)
 
 FIRST_TEST_YEAR = 1945
 BLOCK_YEARS = 5
@@ -162,10 +172,11 @@ def summarize(res: dict, d: Data, horizons: tuple[int, ...]) -> dict:
     """
     year, month = d.year(), d.month()
     out: dict = {}
-    no_gf = tuple(m for m in MODELS if m != "ridge_glofas")
+    main = tuple(m for m in MODELS if m not in CHALLENGERS)  # los retadores no achican los orígenes comunes
+    no_gf = tuple(m for m in main if m != "ridge_glofas")
     for h in horizons:
         for pname, (ya, yb) in PERIODS.items():
-            names = no_gf if pname == "larga" else MODELS
+            names = no_gf if pname == "larga" else main
             common = _common_origins(res, h, names)
             if not common:
                 continue
@@ -178,18 +189,61 @@ def summarize(res: dict, d: Data, horizons: tuple[int, ...]) -> dict:
                     m = np.isin(o, list(common)) & np.isin(month[o], ms) & (year[o] >= ya) & (year[o] <= yb)
                     if m.sum() < 20:
                         continue
-                    y, q = arr[m, 1], arr[m, 2:5]
-                    cal_until = 2009 if pname == "larga" else 2017
-                    delta = conformal_margin(arr, d, 1945, cal_until) if pname == "larga" else holdout_margin(arr, d)
-                    qc = apply_margin(q, delta)
-                    out.setdefault((sname, pname, h), {})[name] = {
-                        "n": int(m.sum()), "mae": float(np.mean(np.abs(y - q[:, 1]))),
-                        "pinball": float(np.mean(pinball(y, q))), "coverage": float(np.mean((y >= q[:, 0]) & (y <= q[:, 2]))),
-                        "width": float(np.mean(q[:, 2] - q[:, 0])),
-                        "pinball_cal": float(np.mean(pinball(y, qc))), "coverage_cal": float(np.mean((y >= qc[:, 0]) & (y <= qc[:, 2]))),
-                        "width_cal": float(np.mean(qc[:, 2] - qc[:, 0])),
-                    }  # fmt: skip
+                    delta = conformal_margin(arr, d, 1945, 2009) if pname == "larga" else holdout_margin(arr, d)
+                    out.setdefault((sname, pname, h), {})[name] = _metrics(arr[m], delta)
     return out
+
+
+def _metrics(rows: np.ndarray, delta: float | None) -> dict:
+    y, q = rows[:, 1], rows[:, 2:5]
+    qc = apply_margin(q, delta)
+    return {
+        "n": int(len(y)), "mae": float(np.mean(np.abs(y - q[:, 1]))),
+        "pinball": float(np.mean(pinball(y, q))), "coverage": float(np.mean((y >= q[:, 0]) & (y <= q[:, 2]))),
+        "width": float(np.mean(q[:, 2] - q[:, 0])),
+        "pinball_cal": float(np.mean(pinball(y, qc))), "coverage_cal": float(np.mean((y >= qc[:, 0]) & (y <= qc[:, 2]))),
+        "width_cal": float(np.mean(qc[:, 2] - qc[:, 0])),
+    }  # fmt: skip
+
+
+def challenge(res: dict, d: Data, summary: dict, sel: dict[int, dict]) -> dict[int, dict]:
+    """S34: un retador con vecinas reemplaza lo elegido en un plazo solo si, sobre los MISMOS orígenes nov–ene, su
+    pérdida es ≥ 2 % menor en `seleccion` y en `confirmacion` sin perder cobertura. Agrega sus métricas a `summary`."""
+    year, month = d.year(), d.month()
+    for h, choice in sel.items():
+        current = choice["model"]
+        best: tuple[float, str, dict] | None = None
+        for name in CHALLENGERS:
+            if (name, h) not in res or (current, h) not in res:
+                continue
+            common = _common_origins(res, h, (name, current))
+            tables = {}
+            for pname in ("seleccion", "confirmacion"):
+                ya, yb = PERIODS[pname]
+                pair = {}
+                for m in (name, current):
+                    arr = res[(m, h)]
+                    o = arr[:, 0].astype(int)
+                    k = np.isin(o, list(common)) & np.isin(month[o], SUBSETS["nov_ene"]) & (year[o] >= ya) & (year[o] <= yb)
+                    if k.sum() >= 20:
+                        pair[m] = _metrics(arr[k], holdout_margin(arr, d))
+                if len(pair) == 2:
+                    tables[pname] = pair
+            if len(tables) != 2:
+                continue
+            wins = all(t[name]["pinball"] <= (1 - MIN_GAIN) * t[current]["pinball"] for t in tables.values())
+            conf = tables["confirmacion"]
+            if wins and conf[name]["coverage_cal"] >= min(MIN_COVERAGE, conf[current]["coverage_cal"]):
+                score = tables["seleccion"][name]["pinball"]
+                if best is None or score < best[0]:
+                    best = (score, name, tables)
+        if best:
+            _, name, tables = best
+            for pname, t in tables.items():
+                summary.setdefault(("nov_ene", pname, h), {})[name] = t[name]
+            choice["model"] = name
+            choice["reason"] = f"supera a {current} (≥ 2 %) en selección y en confirmación (retador con vecinas)"
+    return sel
 
 
 def select(summary: dict, horizons: tuple[int, ...]) -> dict[int, dict]:

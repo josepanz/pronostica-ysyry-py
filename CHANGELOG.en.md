@@ -14,6 +14,7 @@ Version 0.1 in progress.
 
 ### Added
 
+- **S34: the short forecast looks up and down the river.** 1 to 14 days (previously 1 to 7) using DMH stations upstream, Ladário, Porto Murtinho, Pilcomayo, Formosa, the Paraná (Corrientes, Itá Ibaté) and GloFAS discharge, with measured travel times; only where it beats the previous model in both the backtest and the 2025 test. `evaluate exog`, `exog-evaluation` contract. The website says what each lead time used and its typical error.
 - S33 DMH automatic river level stations (experimental): adapter and ingestion every 3 h, `/estaciones` grouped by river with charts, a reference in `/me-llega-el-agua` when it is the closest one, and «lectura más reciente (automática)» *("latest reading (automatic)")* for Alberdi and Pilar. `auto-stations` contract.
 - S31 corridor water map (experimental, unofficial): Concepción, Alberdi and Pilar activated with the notice «estimación muy incierta» *("very uncertain estimate")*; 90 m strip along the Paraguay River (Vallemí → confluence) and the Paraná (confluence → Encarnación) on `/me-llega-el-agua`, `/mapa` and `/escenarios`, with notices per stretch, official zeros on the Paraná and a dam warning. `flood corridor` command, `flood-corridor` contract.
 - The texts about where there is a map now come from the published files.

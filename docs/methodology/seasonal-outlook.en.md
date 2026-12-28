@@ -235,3 +235,23 @@ The Paraná is **regulated by the Itaipú and Yacyretá dams**: its downstream l
 - Runs once a day (`forecast outlook --river parana --once-a-day`, ≈ 1 min).
 
 **Result as of 2026-12-24: all 6 stations are withheld** (table above). Ciudad del Este, Encarnación and Salto del Guairá already fail coverage at 7 days; at Ayolas, Itá Corá and Itá Pirú no lead time is both reliable and better than persistence. The website shows today's level, the trend, the neighbouring Argentine gauge and the reason. Encarnación is in the Yacyretá reservoir (nearly constant level, ≈ 10 m; the DMH series also has 46 days that differ by more than 0.5 m from Posadas) and Salto del Guairá in that of Itaipú.
+
+## S34 — challengers with DMH stations upstream and the Paraná River
+
+Two candidates were added: `ridge_up_dmh` (Ladário, Porto Murtinho and the two DMH stations immediately upstream, as
+reconstructed series) and `ridge_up_pn` (Ladário, Porto Murtinho, Corrientes and Itá Ibaté: Paraná backwater). The
+selection and coverage rules are unchanged; in addition, a challenger **replaces the chosen model only if its pinball
+loss is ≥ 2 % lower on the same Nov–Jan origins in both `seleccion` (2010–2017) and `confirmacion` (2018+)** without
+losing coverage. The previous models and their metrics are untouched.
+
+Result (origin 2026-12-27): `ridge_up_pn` was chosen only where the table shows; `ridge_up_dmh` was not chosen at any
+lead time (the DMH reconstruction adds little because before 2021 it comes from the same Brazilian proxies). Pilar stays
+withheld. `confirmacion` MAE (m) / coverage, Nov–Jan:
+
+| Station | Lead (d) | Before | After |
+|---|---|---|---|
+| Asunción | 7 | `ridge_glofas` 0.32 / 0.77 | `ridge_up_pn` 0.31 / 0.78 |
+| Villeta | 7 | `ridge_glofas` 0.32 / 0.77 | `ridge_up_pn` 0.30 / 0.78 |
+| Alberdi | 14 | `ridge_up` 0.63 / 0.74 | `ridge_up_pn` 0.64 / 0.73 |
+| Alberdi | 21 | `clim_change` 1.02 / 0.70 | `ridge_up_pn` 0.89 / 0.74 |
+| Pilar | 21 | `clim_change` 0.95 / 0.68 | `ridge_up_pn` 0.82 / 0.73 |

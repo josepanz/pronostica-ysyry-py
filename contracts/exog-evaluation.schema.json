@@ -1,0 +1,31 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/exog-evaluation",
+ "type": "object",
+ "description": "Evaluación retrospectiva (NO es un pronóstico) de modelos a 1–14 días que usan estaciones vecinas, GloFAS y lluvia, comparados con el modelo operativo actual sobre los mismos días.",
+ "additionalProperties": false,
+ "required": ["station_id", "generated_at", "code_version", "horizons_days", "backtest_start", "test_period", "history_start", "reference_models", "sources", "skipped_groups", "candidates", "results", "adopted"],
+ "properties": {
+  "station_id": {"type": "string"},
+  "generated_at": {"type": "string", "format": "date-time"},
+  "code_version": {"type": "string"},
+  "horizons_days": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+  "backtest_start": {"type": "string", "format": "date"},
+  "test_period": {"type": "object", "additionalProperties": false, "required": ["start", "end"], "properties": {"start": {"type": "string", "format": "date"}, "end": {"type": "string", "format": "date"}}},
+  "history_start": {"type": "string", "format": "date"},
+  "reference_models": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["horizon", "model"], "properties": {"horizon": {"type": "integer"}, "model": {"type": "string"}}}},
+  "sources": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "name", "kind", "delay_days", "travel_days", "travel_r"], "properties": {
+   "id": {"type": "string"}, "name": {"type": "string"}, "kind": {"enum": ["dmh", "upstream", "glofas", "lluvia", "auto"]},
+   "delay_days": {"type": "integer", "minimum": 0}, "travel_days": {"type": ["integer", "null"]}, "travel_r": {"type": ["number", "null"]}}}},
+  "skipped_groups": {"type": "array", "items": {"type": "string"}},
+  "candidates": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "group", "model", "long_history", "sources", "travel_days"], "properties": {
+   "id": {"type": "string"}, "group": {"type": "string"}, "model": {"type": "string"}, "long_history": {"type": "boolean"},
+   "sources": {"type": "array", "items": {"type": "string"}}, "travel_days": {"type": "object", "additionalProperties": {"type": "integer"}}}}},
+  "results": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+   "required": ["candidate", "horizon", "period", "n", "mae", "mase", "persistence_mae", "coverage", "ref_mae", "ref_coverage", "ref_n", "passes"], "properties": {
+   "candidate": {"type": "string"}, "horizon": {"type": "integer"}, "period": {"enum": ["backtest", "test", "recent"]},
+   "n": {"type": "integer"}, "mae": {"type": "number"}, "mase": {"type": ["number", "null"]}, "persistence_mae": {"type": "number"},
+   "coverage": {"type": ["number", "null"]}, "ref_mae": {"type": "number"}, "ref_coverage": {"type": ["number", "null"]}, "ref_n": {"type": "integer"}, "passes": {"type": "boolean"}}}},
+  "adopted": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["horizon", "candidates"], "properties": {"horizon": {"type": "integer"}, "candidates": {"type": "array", "items": {"type": "string"}, "minItems": 1}}}}
+ }
+}

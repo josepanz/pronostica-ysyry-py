@@ -40,6 +40,10 @@ REASONS_EN = [
     (r"Ningún horizonte supera las salvaguardas de habilidad y calibración\.",
      "No horizon passes the skill and calibration safeguards."),
     (r"Sin métricas de backtest para este horizonte\.", "No backtest metrics for this horizon."),
+    (r"Horizonte (\d+) d: sin modelo con vecinas que gane al actual\. Nivel actual fuera del rango de entrenamiento "
+     r"\(máx\. entrenado (.+?) m; nivel en el origen (.+?) m\)\.",
+     r"Horizon \1 d: no neighbour model beats the current one. Current level outside the training range "
+     r"(max. trained \2 m; level at the origin \3 m)."),
     (r"Horizonte (\d+) d: el mejor modelo no supera con claridad a la persistencia en el backtest "
      r"\(MASE (.+?) ≥ (.+?)\)\.",
      r"Horizon \1 d: the best model does not clearly beat persistence in the backtest (MASE \2 ≥ \3)."),
@@ -164,6 +168,112 @@ def validation_block(paths: Paths, lang: str = "es") -> str:
     return "\n".join(lines)
 
 
+EXOG_H = (1, 3, 7, 14)
+
+
+def _exog_docs(paths: Paths):
+    st = {s["id"]: s["name"] for s in json.loads((paths.published / "stations.json").read_text("utf-8"))["stations"]}
+    for p in sorted((paths.published / "evaluation-exog").glob("*.json")):
+        doc = json.loads(p.read_text("utf-8"))
+        yield st.get(doc["station_id"], doc["station_id"]), doc
+
+
+def _res(doc: dict) -> dict:
+    return {(r["candidate"], r["horizon"], r["period"]): r for r in doc["results"]}
+
+
+def _best(res: dict, names: list[str], h: int) -> str | None:
+    """El de menor MAE de backtest (así se elige; el test solo decide si se publica)."""
+    have = [n for n in names if (n, h, "backtest") in res and (n, h, "test") in res]
+    return min(have, key=lambda n: res[(n, h, "backtest")]["mae"]) if have else None
+
+
+def exog_block(paths: Paths, lang: str = "es") -> str:
+    en = lang == "en"
+    lines: list[str] = []
+    for name, doc in _exog_docs(paths):
+        res = _res(doc)
+        adopted = {a["horizon"]: a["candidates"] for a in doc["adopted"]}
+        ref = {r["horizon"]: r["model"] for r in doc["reference_models"]}
+        ids = [c["id"] for c in doc["candidates"]]
+        lines += [
+            f"#### {name} (`{doc['station_id']}`)",
+            "",
+            (
+                "Test 2025, same days for both. «Before» = current model (own level only; persistence where there is none). "
+                "«After» = model adopted for that lead time, or the best candidate by backtest marked «not adopted»."
+                if en
+                else "Test 2025, mismos días para ambos. «Antes» = modelo actual (solo nivel propio; persistencia donde "
+                "no hay). «Después» = modelo adoptado en ese plazo, o el mejor candidato por backtest marcado «no se adopta»."
+            ),
+            "",
+            "| h | MAE before (m) | MASE before | Coverage before | Candidate | MAE after (m) | MASE after | Coverage after | Adopted |"
+            if en
+            else "| h | MAE antes (m) | MASE antes | Cobertura antes | Candidato | MAE después (m) | MASE después "
+            "| Cobertura después | Se adopta |",
+            "|---|---|---|---|---|---|---|---|---|",
+        ]
+        for h in EXOG_H:
+            pick = adopted.get(h, [None])[0] or _best(res, ids, h)
+            if pick is None:
+                continue
+            r = res[(pick, h, "test")]
+            before_mase = r["ref_mae"] / r["persistence_mae"] if ref else 1.0
+            yes = ("yes" if en else "sí") if h in adopted else ("not adopted" if en else "no se adopta")
+            lines.append(
+                f"| {h} | {fmt(r['ref_mae'], lang=lang)} | {fmt(before_mase, 2, lang)} | {fmt(r['ref_coverage'], 2, lang)} | "
+                f"`{pick}` | {fmt(r['mae'], lang=lang)} | {fmt(r['mase'], 2, lang)} | {fmt(r['coverage'], 2, lang)} | {yes} |"
+            )
+        lines += [
+            "",
+            "Test 2025 MAE (m) of the best model of each predictor group (chosen by backtest), against the current model:"
+            if en
+            else "MAE de test 2025 (m) del mejor modelo de cada grupo de predictores (elegido por backtest):",
+            "",
+            f"| {'Group' if en else 'Grupo'} | " + " | ".join(f"h{h}" for h in EXOG_H) + " |",
+            "|---|" + "---|" * len(EXOG_H),
+        ]
+        groups = dict.fromkeys(c["group"] for c in doc["candidates"])
+        for g in groups:
+            names = [c["id"] for c in doc["candidates"] if c["group"] == g]
+            cells = []
+            for h in EXOG_H:
+                b = _best(res, names, h)
+                cells.append(fmt(res[(b, h, "test")]["mae"], lang=lang) if b else "—")
+            lines.append(f"| {g} | " + " | ".join(cells) + " |")
+        cur = []
+        for h in EXOG_H:
+            b = _best(res, ids, h)
+            cur.append(fmt(res[(b, h, "test")]["ref_mae"], lang=lang) if b else "—")
+        lines.append(f"| {'current model' if en else 'modelo actual'} | " + " | ".join(cur) + " |")
+        used = [s for s in doc["sources"] if s["travel_days"] is not None]
+        if used:
+            lines += [
+                "",
+                "Travel time found by cross-correlation (data before 2022-09 only):"
+                if en
+                else "Rezago físico hallado por correlación cruzada (solo datos anteriores a 2022-09):",
+                "",
+                "; ".join(f"{s['name']}: {s['travel_days']} d (r = {fmt(s['travel_r'], 2, lang)})" for s in used) + ".",
+            ]
+        recent = []
+        for h in EXOG_H:
+            if h in adopted and (adopted[h][0], h, "recent") in res:
+                r = res[(adopted[h][0], h, "recent")]
+                recent.append(
+                    f"h{h}: MAE {fmt(r['mae'], 2, lang)} m ({'persistence' if en else 'persistencia'} "
+                    f"{fmt(r['persistence_mae'], 2, lang)} m, n = {r['n']})"
+                )
+        if recent:
+            lines += [
+                "",
+                ("Check on the current flood (December 2026, informative only, few cases): " if en
+                 else "Control en la crecida actual (diciembre 2026, solo informativo, pocos casos): ") + "; ".join(recent) + ".",
+            ]  # fmt: skip
+        lines.append("")
+    return "\n".join(lines).rstrip()
+
+
 def replace_block(path, key: str, body: str) -> None:
     text = path.read_text("utf-8")
     pat = re.compile(rf"(<!-- BEGIN GENERATED: {key} -->\n).*?(\n<!-- END GENERATED: {key} -->)", re.S)
@@ -178,6 +288,7 @@ def main() -> int:
     for lang, suffix in (("es", ".md"), ("en", ".en.md")):
         replace_block(docs / f"forecasting{suffix}", "operational-models", forecasting_block(paths, lang))
         replace_block(docs / f"validation{suffix}", "operational-coverage", validation_block(paths, lang))
+        replace_block(docs / f"forecasting{suffix}", "exog-results", exog_block(paths, lang))
     print("docs regeneradas")
     return 0
 

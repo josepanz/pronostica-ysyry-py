@@ -35,8 +35,17 @@ LIMITATIONS = [
 ]
 
 
+def _config() -> dict:
+    return yaml.safe_load((CONFIG_DIR / "auto_stations.yml").read_text("utf-8"))
+
+
 def load_config() -> list[dict]:
-    return yaml.safe_load((CONFIG_DIR / "auto_stations.yml").read_text("utf-8"))["stations"]
+    return _config()["stations"]
+
+
+def eval_min_days() -> int:
+    """Lecturas diarias que necesita una estación automática para entrar a la evaluación (S34)."""
+    return int(_config().get("eval_min_days", 365))
 
 
 def is_stale(day: str | None, today: date) -> bool:

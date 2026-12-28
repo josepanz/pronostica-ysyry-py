@@ -77,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
     db = sub.add_parser("db", help="base de datos Postgres/Supabase")
     db.add_argument("action", choices=["sync"])
     ev = sub.add_parser("evaluate", help="evaluación retrospectiva (no publica pronósticos)")
-    ev.add_argument("target", choices=["baselines", "operational", "glofas-fit"])
+    ev.add_argument("target", choices=["baselines", "operational", "glofas-fit", "exog"])
     ev.add_argument("--station", help="solo esta estación (por defecto, todas las elegibles)")
     fc = sub.add_parser("forecast", help="pronóstico operativo experimental de nivel (con salvaguardas)")
     fc.add_argument("action", choices=["run", "outlook"])
@@ -183,6 +183,14 @@ def main(argv: list[str] | None = None) -> int:
                     else f"r={r['pearson_r']} lag={r['best_lag_days']} MAE={r['residual']['mae_m']} m (test {r['residual']['mae_m_test_half']} m)"
                 )
             )
+        return 0
+    if args.cmd == "evaluate" and args.target == "exog":
+        from .forecast.exog import eligible_stations, evaluate_exog
+
+        for sid in [args.station] if args.station else eligible_stations(Paths()):
+            r = evaluate_exog(Paths(), sid)
+            used = {a["horizon"]: a["candidates"][0] for a in r["adopted"]}
+            print(f"evaluate exog {sid}: {len(r['candidates'])} candidatos, adoptados {used or 'ninguno'}")
         return 0
     if args.cmd == "evaluate":
         from .forecast.evaluate import run_baselines, run_operational_eval

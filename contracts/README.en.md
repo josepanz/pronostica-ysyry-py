@@ -33,6 +33,7 @@ The pipelines write to `data/published/v1/`; the web serves them at `<basePath>/
 | `glofas/{point_id}.forecast.json` | `glofas-forecast.schema.json` |
 | `outlook/{station_id}.json` | `outlook.schema.json` |
 | `outlook/{station_id}.evaluation.json` | `outlook-evaluation.schema.json` |
+| `evaluation-exog/{station_id}.json` | `exog-evaluation.schema.json` |
 | `outlook/{station_id}.history.json` | `outlook-history.schema.json` |
 | `outlook/{station_id}.reconstructed.json` | `reconstructed-series.schema.json` |
 | `places/index.json` | `places-index.schema.json` |

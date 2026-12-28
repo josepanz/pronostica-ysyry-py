@@ -1,4 +1,4 @@
-"""Pronóstico operativo EXPERIMENTAL de nivel (h = 1..7 d) con salvaguardas.
+"""Pronóstico operativo EXPERIMENTAL de nivel (h = 1..14 d) con salvaguardas.
 
 Flujo por estación: evaluación operativa publicada (`evaluation/{id}.operational.json`) → modelo elegido por
 horizonte SOLO con métricas de backtest → salvaguardas → ajuste con los tramos continuos largos de la serie →
@@ -18,13 +18,14 @@ from .. import __version__
 from ..io import iso, read_json, write_validated
 from ..paths import Paths
 from .evaluate import (
-    HORIZONS,
+    MAX_LAG_CAP,
     MIN_CALIBRATION,
     VALIDATION_DAYS,
     conformal_bounds,
     fit_select,
     load_series,
 )
+from .exog import OWN_LAGS, Forecaster
 from .models import Frame, build_capped_grids
 
 MAX_AGE_DAYS = 2  # (d) antigüedad máxima de la última observación
@@ -38,7 +39,7 @@ KEEP_DECIMALS = 3
 LIMITATIONS = [
     "Pronóstico experimental de nivel en la escala hidrométrica de la estación; no es profundidad de agua en ningún barrio.",
     "No es una alerta oficial ni sustituye indicaciones de las autoridades (DMH, SEN).",
-    "Modelos estadísticos simples entrenados con pocos años de datos: no extrapolan a niveles nunca vistos (por eso se retienen).",
+    "Modelos estadísticos simples: no extrapolan a niveles que no vieron al entrenar (en esos casos se retienen). Los que usan vecinas con historia larga se entrenan desde 1975, con años previos a 2021 reconstruidos (no medidos por la DMH).",
     "La evaluación retrospectiva (backtest y test 2025) es la única medida de habilidad; los intervalos son empíricos, sin garantía de cobertura.",
 ]
 
@@ -119,10 +120,17 @@ def _tail_run(y: np.ndarray, i0: int) -> int:
     return n
 
 
-def build_forecast(ev: dict, series_path: Path, station_id: str, now: datetime) -> dict:
-    """Pronóstico (publicado o retenido) de una estación a partir de su evaluación operativa."""
-    L = int(ev["protocol"]["max_lag"])
-    sel = select_models(ev)
+def build_forecast(
+    ev: dict | None, series_path: Path, station_id: str, now: datetime, exog: Forecaster | None = None
+) -> dict:
+    """Pronóstico (publicado o retenido) de una estación.
+
+    Por horizonte: primero el modelo con estaciones vecinas adoptado en `evaluation-exog` (si tiene todos sus datos);
+    si no, el modelo actual (solo nivel propio) de la evaluación operativa, con sus salvaguardas.
+    """
+    horizons = sorted({*(ev["protocol"]["horizons_days"] if ev else []), *(exog.adopted if exog else [])})
+    L = int(ev["protocol"]["max_lag"]) if ev else MAX_LAG_CAP
+    sel = select_models(ev) if ev else {}
     f, days, _ = load_series(series_path, cutoff=_last_date(series_path))
     first = days[0].astype(date)
     fin = np.isfinite(f.y)
@@ -137,33 +145,29 @@ def build_forecast(ev: dict, series_path: Path, station_id: str, now: datetime) 
     tr_period = None
     if tfin.any():
         idx = np.nonzero(tfin)[0]
-        tr_period = {
-            "start": (first + timedelta(days=int(idx[0]))).isoformat(),
-            "end": (first + timedelta(days=int(idx[-1]))).isoformat(),
-        }
+        tr_period = (first + timedelta(days=int(idx[0])), first + timedelta(days=int(idx[-1])))
 
-    reasons: list[str] = []
+    local_reasons: list[str] = []  # salvaguardas del modelo actual (solo nivel propio)
     # (a) nivel fuera del rango de entrenamiento con margen del 10 % del rango
     level_ok = False
     if tr_min is not None and tr_max is not None:
         margin = RANGE_MARGIN * (tr_max - tr_min)
         level_ok = tr_min - margin <= origin_level <= tr_max + margin
         if not level_ok:
-            reasons.append(
+            local_reasons.append(
                 f"Nivel actual fuera del rango de entrenamiento (máx. entrenado {_fmt(tr_max)} m; "
                 f"nivel en el origen {_fmt(origin_level)} m)."
             )
     else:
-        reasons.append("Sin tramos continuos de entrenamiento suficientes.")
+        local_reasons.append("Sin tramos continuos de entrenamiento suficientes.")
     # (b) ventana de entrada continua
     run = _tail_run(f.y, i0)
     window_ok = run >= L + 1
     if not window_ok:
-        reasons.append(f"Ventana de entrada con huecos: se necesitan {L + 1} días seguidos y hay {run}.")
-    # (d) antigüedad de la última observación
+        local_reasons.append(f"Ventana de entrada con huecos: se necesitan {L + 1} días seguidos y hay {run}.")
+    # (d) antigüedad de la última observación: vale para todos los modelos
     age_ok = age <= MAX_AGE_DAYS
-    if not age_ok:
-        reasons.append(f"La última observación es de hace {age} días (máximo permitido: {MAX_AGE_DAYS}).")
+    stale = [] if age_ok else [f"La última observación es de hace {age} días (máximo permitido: {MAX_AGE_DAYS})."]
 
     guards: dict = {
         "level_in_range": {
@@ -174,87 +178,112 @@ def build_forecast(ev: dict, series_path: Path, station_id: str, now: datetime) 
         "last_observation_age_days": {"ok": age_ok, "value": age, "max_allowed": MAX_AGE_DAYS},
         "horizons_withheld": [],
     }  # fmt: skip
-    skill = {
-        "nominal_coverage": ev["protocol"]["interval"]["nominal_coverage"],
-        "mase_backtest": [{"lead_days": h, "model_id": s["model"], "mase": s["mase"]} for h, s in sel.items()],
-        "coverage_test": [{"lead_days": h, "model_id": s["model"], "coverage": s["coverage_test"]} for h, s in sel.items()],
-    }  # fmt: skip
+    mase = {h: {"lead_days": h, "model_id": s["model"], "mase": s["mase"]} for h, s in sel.items()}
+    cover = {h: {"lead_days": h, "model_id": s["model"], "coverage": s["coverage_test"]} for h, s in sel.items()}
     values: list[dict] = []
+    held: list[dict] = []
     lags_used: set[int] = set()
+    train_starts, train_ends = [], []
+    max_lag = L
 
-    if not reasons:  # salvaguardas globales superadas
-        allowed = []
-        for h in HORIZONS:
-            s = sel.get(h)
-            if s is None:
-                guards["horizons_withheld"].append(
-                    {"lead_days": h, "reason": "Sin métricas de backtest para este horizonte."}
-                )
-            elif s["mase"] is None or s["mase"] >= MASE_LIMIT:
-                txt = "n/d" if s["mase"] is None else _fmt(s["mase"])
-                guards["horizons_withheld"].append(
-                    {"lead_days": h, "reason": f"Horizonte {h} d: el mejor modelo no supera con claridad a la persistencia en el backtest (MASE {txt} ≥ {_fmt(MASE_LIMIT)})."}
-                )  # fmt: skip
-            else:
-                allowed.append(h)
-        grids = build_capped_grids(L)
-        valid_t = tf.valid_input(L)
-        cands = np.nonzero(valid_t[:-1] & tfin[1:])[0]
-        fitted: dict[str, tuple] = {}
-        if allowed and len(cands) < MIN_TRAIN_ORIGINS:
-            guards["horizons_withheld"] += [
-                {"lead_days": h, "reason": "Datos de entrenamiento insuficientes para calibrar el intervalo."}
-                for h in allowed
-            ]
-            allowed = []
-        if allowed:
-            v0 = int(cands[-VALIDATION_DAYS])
-            for h in allowed:
-                mid = sel[h]["model"]
-                if mid not in fitted:
-                    cls, grid = grids[mid]
-                    model, params, res = fit_select(tf, valid_t, tfin, v0, tf.n, cls, grid)
-                    fitted[mid] = (model, params, res)
-                model, params, res = fitted[mid]
-                lo, hi = conformal_bounds(res[h])
-                if not np.isfinite(lo) or len(res[h]) < MIN_CALIBRATION:
-                    guards["horizons_withheld"].append(
-                        {
-                            "lead_days": h,
-                            "reason": f"Horizonte {h} d: calibración del intervalo insuficiente.",
-                        }
-                    )
-                    continue
-                p50 = float(model.predict(f, np.array([i0]), h)[0])
-                p10, p90 = min(p50 + lo, p50), max(p50 + hi, p50)
-                lags_used |= _model_lags(mid, params)
-                values.append({
-                    "valid_date": (origin_date + timedelta(days=h)).isoformat(), "lead_days": h, "model_id": mid,
-                    "p10": round(p10, KEEP_DECIMALS), "p50": round(p50, KEEP_DECIMALS), "p90": round(p90, KEEP_DECIMALS),
-                    "interval_calibrated": is_calibrated(sel[h]["coverage_test"]),
-                })  # fmt: skip
+    local_ok = ev is not None and level_ok and window_ok
+    grids = build_capped_grids(L) if local_ok else {}
+    valid_t = tf.valid_input(L) if local_ok else None
+    cands = np.nonzero(valid_t[:-1] & tfin[1:])[0] if local_ok else []
+    fitted: dict[str, tuple] = {}
+
+    for h in horizons if age_ok else []:
+        x = exog.predict(h, origin_date) if exog else None
+        if x is not None:
+            values.append({
+                "valid_date": (origin_date + timedelta(days=h)).isoformat(), "lead_days": h, "model_id": x["model_id"],
+                "p10": round(x["p10"], KEEP_DECIMALS), "p50": round(x["p50"], KEEP_DECIMALS),
+                "p90": round(x["p90"], KEEP_DECIMALS), "interval_calibrated": is_calibrated(x["coverage_test"]),
+                "inputs": x["inputs"], "mae_test_m": x["mae_test"],
+            })  # fmt: skip
+            mase[h] = {"lead_days": h, "model_id": x["model_id"], "mase": x["mase_backtest"]}
+            cover[h] = {"lead_days": h, "model_id": x["model_id"], "coverage": x["coverage_test"]}
+            train_starts.append(x["train_start"])
+            train_ends.append(x["train_end"])
+            lags_used |= set(OWN_LAGS) | {d for i in x["inputs"] for d in i["days_before"] if d > 0}
+            max_lag = max(max_lag, x["max_lag"])
+            continue
+        if not local_ok:
+            continue
+        s = sel.get(h)
+        if s is None:
+            held.append({"lead_days": h, "reason": "Sin métricas de backtest para este horizonte."})
+            continue
+        if s["mase"] is None or s["mase"] >= MASE_LIMIT:
+            txt = "n/d" if s["mase"] is None else _fmt(s["mase"])
+            held.append({"lead_days": h, "reason": f"Horizonte {h} d: el mejor modelo no supera con claridad a la persistencia en el backtest (MASE {txt} ≥ {_fmt(MASE_LIMIT)})."})  # fmt: skip
+            continue
+        if len(cands) < MIN_TRAIN_ORIGINS:
+            held.append({"lead_days": h, "reason": "Datos de entrenamiento insuficientes para calibrar el intervalo."})
+            continue
+        mid = s["model"]
+        if mid not in fitted:
+            cls, grid = grids[mid]
+            model, params, res = fit_select(tf, valid_t, tfin, int(cands[-VALIDATION_DAYS]), tf.n, cls, grid, ev["protocol"]["horizons_days"])  # fmt: skip
+            fitted[mid] = (model, params, res)
+        model, params, res = fitted[mid]
+        lo, hi = conformal_bounds(res[h])
+        if not np.isfinite(lo) or len(res[h]) < MIN_CALIBRATION:
+            held.append({"lead_days": h, "reason": f"Horizonte {h} d: calibración del intervalo insuficiente."})
+            continue
+        p50 = float(model.predict(f, np.array([i0]), h)[0])
+        p10, p90 = min(p50 + lo, p50), max(p50 + hi, p50)
+        lags_used |= _model_lags(mid, params)
+        if tr_period:
+            train_starts.append(tr_period[0])
+            train_ends.append(tr_period[1])
+        mae = next((m["mae"] for m in ev["metrics"] if m["period"] == "test" and m["subset"] == "all" and m["model"] == mid and m["horizon"] == h), None)  # fmt: skip
+        values.append({
+            "valid_date": (origin_date + timedelta(days=h)).isoformat(), "lead_days": h, "model_id": mid,
+            "p10": round(p10, KEEP_DECIMALS), "p50": round(p50, KEEP_DECIMALS), "p90": round(p90, KEEP_DECIMALS),
+            "interval_calibrated": is_calibrated(s["coverage_test"]), "inputs": [], "mae_test_m": mae,
+        })  # fmt: skip
+
+    reasons = list(stale)
+    if age_ok:
+        done = {v["lead_days"] for v in values} | {w["lead_days"] for w in held}
+        rest = [h for h in horizons if h not in done]
+        if not values:
+            reasons += local_reasons
+        else:  # hay cifras en otros plazos: el motivo del modelo actual va por plazo
+            held += [{"lead_days": h, "reason": f"Horizonte {h} d: sin modelo con vecinas que gane al actual. {' '.join(local_reasons)}".strip()} for h in rest]  # fmt: skip
+        held.sort(key=lambda w: w["lead_days"])
         if not values:
             reasons.append("Ningún horizonte supera las salvaguardas de habilidad y calibración.")
-        reasons += [w["reason"] for w in guards["horizons_withheld"]]
+        reasons += [w["reason"] for w in held]
+    else:
+        reasons = local_reasons + stale
+    guards["horizons_withheld"] = held
 
     status = "published" if values else "withheld"
     ids = [v["model_id"] for v in values]
     model_id = max(set(ids), key=lambda m: (ids.count(m), m)) if ids else None
+    if values:
+        tr_period = (min(train_starts), max(train_ends)) if train_starts else tr_period
     return {
         "station_id": station_id,
         "issued_at": iso(now),
         "origin_date": origin_date.isoformat(),
         "model_id": model_id,
-        "model_version": f"eval-{ev['data_sha256'][:12]}",
+        "model_version": f"eval-{ev['data_sha256'][:12]}" if ev else f"exog-{exog.doc['generated_at'][:10]}",
         "code_version": __version__,
-        "training_period": tr_period,
-        "max_lag": L,
-        "lags_used": sorted(lags_used),
+        "training_period": {"start": tr_period[0].isoformat(), "end": tr_period[1].isoformat()} if tr_period else None,
+        "max_lag": max_lag,
+        "lags_used": sorted(x for x in lags_used if x > 0),
         "status": status,
         "withheld_reasons": reasons,
         "guards": guards,
         "values": values,
-        "skill_summary": skill,
+        "skill_summary": {
+            "nominal_coverage": ev["protocol"]["interval"]["nominal_coverage"] if ev else 0.8,
+            "mase_backtest": [mase[h] for h in sorted(mase)],
+            "coverage_test": [cover[h] for h in sorted(cover)],
+        },
         "limitations": LIMITATIONS,
     }
 
@@ -298,13 +327,15 @@ def run_forecasts(paths: Paths, now: datetime | None = None, only: str | None = 
     """Emite el pronóstico de cada estación con evaluación operativa publicada y verifica los archivados."""
     now = now or datetime.now(UTC)
     out = []
-    for evp in sorted((paths.published / "evaluation").glob("*.operational.json")):
-        sid = evp.name.removesuffix(".operational.json")
+    pub = paths.published
+    ids = {p.name.removesuffix(".operational.json") for p in (pub / "evaluation").glob("*.operational.json")}
+    ids |= {p.stem for p in (pub / "evaluation-exog").glob("*.json") if (read_json(p) or {}).get("adopted")}
+    for sid in sorted(ids):
         if only and sid != only:
             continue
-        ev = read_json(evp)
-        fc = build_forecast(ev, paths.published / "series" / f"{sid}.json", sid, now)
-        d = paths.published / "forecasts" / sid
+        ev = read_json(pub / "evaluation" / f"{sid}.operational.json")
+        fc = build_forecast(ev, pub / "series" / f"{sid}.json", sid, now, Forecaster(paths, sid))
+        d = pub / "forecasts" / sid
         verify_archive(paths, sid, now)
         write_validated(d / "latest.json", "forecast", fc)
         arch = d / f"{fc['origin_date']}.json"

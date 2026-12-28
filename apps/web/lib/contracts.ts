@@ -285,6 +285,15 @@ export interface ForecastValue {
   p50: number;
   p90: number;
   interval_calibrated: boolean;
+  /** Fuentes además del nivel propio; vacío = solo el propio río. */
+  inputs?: ForecastInput[];
+  mae_test_m?: number | null;
+}
+export interface ForecastInput {
+  id: string;
+  name: string;
+  /** Antigüedad (días respecto del último dato) de las lecturas usadas de esa fuente. */
+  days_before: number[];
 }
 export interface ForecastVerificationItem {
   valid_date: string;

@@ -167,7 +167,7 @@ Elecciones de Ridge en los folds de test de Asunción (hiperparámetros → nº 
 ## Pronóstico operativo experimental (S10)
 
 Desde que hay ≥ 15 días continuos de acumulación diaria DMH (desde 2026-12-06) se emite un pronóstico **experimental**
-de nivel a 1–7 días en la escala hidrométrica de cada estación. **No es una alerta oficial ni indica profundidad de agua
+de nivel a 1–14 días (1–7 hasta S34) en la escala hidrométrica de cada estación. **No es una alerta oficial ni indica profundidad de agua
 en ningún barrio.** Se publica solo si pasan las salvaguardas; si no, se publica `status: withheld` con los motivos y
 ninguna cifra.
 
@@ -202,7 +202,7 @@ antes de `catalog`). Para cada estación con evaluación operativa:
   entrada pero no de entrenamiento; cuando cumpla un año se incorpora solo). Elige hiperparámetros con las últimas 180 filas
   válidas como validación y calibra el intervalo con esos residuos. ≈ 2 s por estación: **no se guardan artefactos de
   modelo** (no hace falta `data/models/`); se reentrena en cada corrida.
-- Emite h = 1..7 (p10, p50, p90) desde la **última observación**. Salida `forecasts/{id}/latest.json` y, si está
+- Emite h = 1..14 (p10, p50, p90) desde la **última observación**. Salida `forecasts/{id}/latest.json` y, si está
   publicado, `forecasts/{id}/{origin_date}.json` (histórico). Cuando llegan los valores reales, cada corrida agrega
   `verification` (p50 − observado, ¿dentro de p10–p90?) a los archivos viejos.
 - Contrato: `contracts/forecast.schema.json` (2020-12, `additionalProperties: false`).
@@ -224,7 +224,7 @@ Regenerar con `python pipelines/scripts/build_forecast_docs.py`.
 <!-- BEGIN GENERATED: operational-models -->
 #### Fuerte Olimpo (`dmh-2000086010`, rezagos ≤ 14 d)
 
-Evaluación generada 2026-12-20T19:35:19Z; `data_sha256` `274d2d3f6061…`.
+Evaluación generada 2026-12-28T15:23:59Z; `data_sha256` `c7c34acc811f…`.
 
 | h | Modelo elegido (solo backtest) | MASE backtest | MASE test 2025 | Cobertura test | Intervalo |
 |---|---|---|---|---|---|
@@ -235,13 +235,44 @@ Evaluación generada 2026-12-20T19:35:19Z; `data_sha256` `274d2d3f6061…`.
 | 5 | Ridge con rezagos limitados | 0,629 | 0,623 | 0,716 | no calibrado |
 | 6 | Ridge con rezagos limitados | 0,640 | 0,633 | 0,706 | no calibrado |
 | 7 | Ridge con rezagos limitados | 0,656 | 0,647 | 0,701 | no calibrado |
+| 8 | Ridge con rezagos limitados | 0,671 | 0,652 | 0,696 | no calibrado |
+| 9 | Ridge con rezagos limitados | 0,688 | 0,661 | 0,678 | no calibrado |
+| 10 | Ridge en diferencias | 0,706 | 0,714 | 0,682 | no calibrado |
+| 11 | Ridge con rezagos limitados | 0,720 | 0,682 | 0,696 | no calibrado |
+| 12 | Ridge en diferencias | 0,736 | 0,743 | 0,717 | no calibrado |
+| 13 | Ridge en diferencias | 0,748 | 0,758 | 0,712 | no calibrado |
+| 14 | Ridge en diferencias | 0,756 | 0,768 | 0,714 | no calibrado |
 
-Estado al 2026-12-23 (origen): **published**. Motivos: —
+Estado al 2026-12-27 (origen): **published**. Motivos: —
+
+
+#### Vallemi (`dmh-2000086088`, rezagos ≤ 14 d)
+
+Evaluación generada 2026-12-28T15:23:59Z; `data_sha256` `c3cf811639ec…`.
+
+| h | Modelo elegido (solo backtest) | MASE backtest | MASE test 2025 | Cobertura test | Intervalo |
+|---|---|---|---|---|---|
+| 1 | Ridge en diferencias | 0,783 | 0,623 | 0,766 | calibrado |
+| 2 | Ridge en diferencias | 0,745 | 0,620 | 0,749 | no calibrado |
+| 3 | Ridge en diferencias | 0,765 | 0,648 | 0,721 | no calibrado |
+| 4 | Ridge en diferencias | 0,795 | 0,685 | 0,701 | no calibrado |
+| 5 | Ridge con rezagos limitados | 0,816 | 0,686 | 0,717 | no calibrado |
+| 6 | Ridge con rezagos limitados | 0,830 | 0,712 | 0,674 | no calibrado |
+| 7 | Ridge con rezagos limitados | 0,843 | 0,731 | 0,642 | no calibrado |
+| 8 | Ridge en diferencias | 0,851 | 0,816 | 0,672 | no calibrado |
+| 9 | Ridge en diferencias | 0,858 | 0,832 | 0,669 | no calibrado |
+| 10 | Ridge con rezagos limitados | 0,863 | 0,758 | 0,625 | no calibrado |
+| 11 | Ridge con rezagos limitados | 0,869 | 0,762 | 0,621 | no calibrado |
+| 12 | Ridge con rezagos limitados | 0,878 | 0,762 | 0,635 | no calibrado |
+| 13 | Ridge con rezagos limitados | 0,888 | 0,762 | 0,628 | no calibrado |
+| 14 | Ridge con rezagos limitados | 0,898 | 0,767 | 0,627 | no calibrado |
+
+Estado al 2026-12-27 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,66 m; nivel en el origen 7,50 m).; Ningún horizonte supera las salvaguardas de habilidad y calibración.
 
 
 #### Concepción (`dmh-2000086134`, rezagos ≤ 14 d)
 
-Evaluación generada 2026-12-20T19:35:20Z; `data_sha256` `abe80703982f…`.
+Evaluación generada 2026-12-28T15:23:59Z; `data_sha256` `ca748f1ee095…`.
 
 | h | Modelo elegido (solo backtest) | MASE backtest | MASE test 2025 | Cobertura test | Intervalo |
 |---|---|---|---|---|---|
@@ -252,47 +283,68 @@ Evaluación generada 2026-12-20T19:35:20Z; `data_sha256` `abe80703982f…`.
 | 5 | Ridge en diferencias | 0,831 | 0,763 | 0,669 | no calibrado |
 | 6 | AR con rezagos limitados | 0,865 | 0,712 | 0,632 | no calibrado |
 | 7 | AR con rezagos limitados | 0,888 | 0,724 | 0,620 | no calibrado |
+| 8 | AR con rezagos limitados | 0,899 | 0,725 | 0,625 | no calibrado |
+| 9 | AR con rezagos limitados | 0,913 | 0,731 | 0,629 | no calibrado |
+| 10 | AR con rezagos limitados | 0,916 | 0,742 | 0,623 | no calibrado |
+| 11 | AR con rezagos limitados | 0,920 | 0,750 | 0,613 | no calibrado |
+| 12 | AR con rezagos limitados | 0,923 | 0,762 | 0,584 | no calibrado |
+| 13 | AR con rezagos limitados | 0,927 | 0,774 | 0,562 | no calibrado |
+| 14 | AR con rezagos limitados | 0,929 | 0,783 | 0,533 | no calibrado |
 
-Estado al 2026-12-23 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 6,52 m; nivel en el origen 9,65 m).
+Estado al 2026-12-27 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 6,52 m; nivel en el origen 9,62 m).; Ningún horizonte supera las salvaguardas de habilidad y calibración.
 
 
-#### Rosario (`dmh-2000086183`, rezagos ≤ 5 d)
+#### Rosario (`dmh-2000086183`, rezagos ≤ 12 d)
 
-Evaluación generada 2026-12-20T19:35:13Z; `data_sha256` `022056aafe41…`.
+Evaluación generada 2026-12-28T15:23:59Z; `data_sha256` `be7c89617032…`.
 
 | h | Modelo elegido (solo backtest) | MASE backtest | MASE test 2025 | Cobertura test | Intervalo |
 |---|---|---|---|---|---|
-| 1 | Ridge en diferencias | 0,637 | 0,597 | 0,755 | calibrado |
-| 2 | Ridge con rezagos limitados | 0,641 | 0,587 | 0,749 | no calibrado |
-| 3 | Ridge en diferencias | 0,669 | 0,635 | 0,721 | no calibrado |
-| 4 | Ridge con rezagos limitados | 0,708 | 0,647 | 0,720 | no calibrado |
-| 5 | Ridge con rezagos limitados | 0,745 | 0,670 | 0,708 | no calibrado |
-| 6 | Ridge con rezagos limitados | 0,780 | 0,688 | 0,682 | no calibrado |
-| 7 | Ridge en diferencias | 0,799 | 0,743 | 0,662 | no calibrado |
+| 1 | Ridge en diferencias | 0,638 | 0,597 | 0,753 | calibrado |
+| 2 | Ridge con rezagos limitados | 0,641 | 0,587 | 0,747 | no calibrado |
+| 3 | Ridge con rezagos limitados | 0,669 | 0,616 | 0,729 | no calibrado |
+| 4 | Ridge con rezagos limitados | 0,707 | 0,647 | 0,726 | no calibrado |
+| 5 | Ridge con rezagos limitados | 0,744 | 0,668 | 0,708 | no calibrado |
+| 6 | Ridge en diferencias | 0,778 | 0,721 | 0,680 | no calibrado |
+| 7 | Ridge en diferencias | 0,797 | 0,740 | 0,670 | no calibrado |
+| 8 | Ridge en diferencias | 0,813 | 0,758 | 0,667 | no calibrado |
+| 9 | Ridge en diferencias | 0,828 | 0,775 | 0,663 | no calibrado |
+| 10 | Ridge en diferencias | 0,842 | 0,795 | 0,654 | no calibrado |
+| 11 | Ridge en diferencias | 0,850 | 0,821 | 0,638 | no calibrado |
+| 12 | Ridge en diferencias | 0,861 | 0,844 | 0,626 | no calibrado |
+| 13 | Ridge en diferencias | 0,867 | 0,865 | 0,605 | no calibrado |
+| 14 | Ridge en diferencias | 0,875 | 0,882 | 0,613 | no calibrado |
 
-Estado al 2026-12-23 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 6,14 m; nivel en el origen 9,06 m).
+Estado al 2026-12-27 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 6,14 m; nivel en el origen 9,21 m).; Ningún horizonte supera las salvaguardas de habilidad y calibración.
 
 
-#### Villeta (`dmh-2000086211`, rezagos ≤ 10 d)
+#### Villeta (`dmh-2000086211`, rezagos ≤ 14 d)
 
-Evaluación generada 2026-12-20T19:35:20Z; `data_sha256` `4371cdafc2a5…`.
+Evaluación generada 2026-12-28T15:23:59Z; `data_sha256` `21d823d11181…`.
 
 | h | Modelo elegido (solo backtest) | MASE backtest | MASE test 2025 | Cobertura test | Intervalo |
 |---|---|---|---|---|---|
 | 1 | AR con rezagos limitados | 0,532 | 0,485 | 0,761 | calibrado |
-| 2 | Ridge con rezagos limitados | 0,548 | 0,512 | 0,758 | calibrado |
-| 3 | Ridge en diferencias | 0,585 | 0,556 | 0,740 | no calibrado |
-| 4 | Ridge en diferencias | 0,617 | 0,579 | 0,737 | no calibrado |
-| 5 | Ridge con rezagos limitados | 0,646 | 0,591 | 0,719 | no calibrado |
-| 6 | Ridge con rezagos limitados | 0,669 | 0,609 | 0,724 | no calibrado |
-| 7 | Ridge con rezagos limitados | 0,689 | 0,622 | 0,709 | no calibrado |
+| 2 | Ridge con rezagos limitados | 0,546 | 0,513 | 0,755 | calibrado |
+| 3 | Ridge con rezagos limitados | 0,583 | 0,546 | 0,727 | no calibrado |
+| 4 | Ridge con rezagos limitados | 0,615 | 0,570 | 0,729 | no calibrado |
+| 5 | Ridge con rezagos limitados | 0,643 | 0,590 | 0,717 | no calibrado |
+| 6 | Ridge con rezagos limitados | 0,666 | 0,607 | 0,727 | no calibrado |
+| 7 | Ridge con rezagos limitados | 0,685 | 0,619 | 0,715 | no calibrado |
+| 8 | Ridge con rezagos limitados | 0,711 | 0,636 | 0,689 | no calibrado |
+| 9 | Ridge con rezagos limitados | 0,730 | 0,652 | 0,683 | no calibrado |
+| 10 | Ridge con rezagos limitados | 0,745 | 0,671 | 0,701 | no calibrado |
+| 11 | AR con rezagos limitados | 0,757 | 0,703 | 0,692 | no calibrado |
+| 12 | AR con rezagos limitados | 0,763 | 0,724 | 0,683 | no calibrado |
+| 13 | AR con rezagos limitados | 0,769 | 0,742 | 0,670 | no calibrado |
+| 14 | AR con rezagos limitados | 0,778 | 0,757 | 0,661 | no calibrado |
 
-Estado al 2026-12-23 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,64 m; nivel en el origen 8,67 m).
+Estado al 2026-12-27 (origen): **published**. Motivos: Horizonte 1 d: sin modelo con vecinas que gane al actual. Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,64 m; nivel en el origen 9,09 m).; Horizonte 2 d: sin modelo con vecinas que gane al actual. Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,64 m; nivel en el origen 9,09 m).; Horizonte 3 d: sin modelo con vecinas que gane al actual. Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,64 m; nivel en el origen 9,09 m).
 
 
 #### Asunción (`dmh-2000086218`, rezagos ≤ 14 d)
 
-Evaluación generada 2026-12-20T19:33:53Z; `data_sha256` `bc53fa1f2b1d…`.
+Evaluación generada 2026-12-28T15:23:59Z; `data_sha256` `de2e1d36eaeb…`.
 
 | h | Modelo elegido (solo backtest) | MASE backtest | MASE test 2025 | Cobertura test | Intervalo |
 |---|---|---|---|---|---|
@@ -303,17 +355,254 @@ Evaluación generada 2026-12-20T19:33:53Z; `data_sha256` `bc53fa1f2b1d…`.
 | 5 | Ridge en diferencias | 0,693 | 0,640 | 0,744 | no calibrado |
 | 6 | Ridge en diferencias | 0,719 | 0,654 | 0,738 | no calibrado |
 | 7 | Ridge en diferencias | 0,741 | 0,671 | 0,715 | no calibrado |
+| 8 | Ridge en diferencias | 0,759 | 0,692 | 0,711 | no calibrado |
+| 9 | Ridge en diferencias | 0,777 | 0,711 | 0,705 | no calibrado |
+| 10 | Ridge en diferencias | 0,791 | 0,734 | 0,710 | no calibrado |
+| 11 | Ridge en diferencias | 0,802 | 0,754 | 0,718 | no calibrado |
+| 12 | Ridge en diferencias | 0,811 | 0,777 | 0,731 | no calibrado |
+| 13 | Ridge en diferencias | 0,820 | 0,797 | 0,719 | no calibrado |
+| 14 | Ridge en diferencias | 0,830 | 0,817 | 0,718 | no calibrado |
 
-Estado al 2026-12-23 (origen): **withheld**. Motivos: Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,35 m; nivel en el origen 8,82 m).
+Estado al 2026-12-27 (origen): **published**. Motivos: Horizonte 1 d: sin modelo con vecinas que gane al actual. Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,35 m; nivel en el origen 9,17 m).; Horizonte 2 d: sin modelo con vecinas que gane al actual. Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,35 m; nivel en el origen 9,17 m).; Horizonte 3 d: sin modelo con vecinas que gane al actual. Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,35 m; nivel en el origen 9,17 m).
 <!-- END GENERATED: operational-models -->
 
 ### Limitaciones del pronóstico operativo
 
-- El entrenamiento (2021–2025) no contiene niveles como los actuales en Asunción, Concepción, Rosario y Villeta: el
-  modelo **no extrapola**, por eso la salvaguarda (a) retiene esas estaciones. Es el comportamiento correcto y no se relaja.
+- El entrenamiento del modelo de solo nivel propio (2021–2025) no contiene niveles como los actuales en Asunción,
+  Concepción, Rosario y Villeta: **no extrapola** y la salvaguarda (a) lo retiene. No se relaja. Desde S34, donde un
+  modelo con vecinas e historia larga ganó en las pruebas y sí vio niveles así (Asunción y Villeta desde 4 días), se
+  publica ese; Concepción y Rosario siguen retenidas. Los errores medidos en 2025 son de un año de aguas bajas: en
+  crecida hay que esperar errores bastante mayores (ver el control de diciembre 2026).
 - Fuerte Olimpo se publica porque su nivel actual está dentro del rango de entrenamiento ± 10 %, pero en el borde superior
   y con la banda sin calibrar (cobertura 0,70–0,73 frente a 0,80).
 - Los intervalos conformal no son garantía: asumen residuos intercambiables y el año de test no lo es del todo
   (la banda subcubre en casi todos los horizontes: solo Asunción h1–h4 y Villeta/Rosario h1–h2 quedan dentro de 0,80 ± 0,05).
-- Una sola variable (nivel de la propia estación): sin lluvia ni estaciones aguas arriba.
+- El modelo de solo nivel propio no usa otras variables; las estaciones vecinas entran según la sección S34.
 
+## Río arriba y río abajo en el pronóstico corto (S34)
+
+Antes, el pronóstico de 1–7 días usaba solo el nivel de la propia estación. Ahora llega a **14 días** y, por estación y
+plazo, puede usar lo que pasa en las vecinas, **solo donde las pruebas muestran que ayuda**.
+
+Comando: `python -m pronostica_pipelines evaluate exog [--station ID]` → `evaluation-exog/{id}.json` (contrato
+`exog-evaluation`). Es manual (≈ 6–10 min por estación), igual que `evaluate operational`; el cron diario solo reajusta
+los modelos ya adoptados.
+
+- **Candidatos**: Ridge, Ridge en diferencias y HistGradientBoosting en diferencias, con estos grupos de predictores:
+  historia larga del propio río; Ladário + Porto Murtinho (ANA); + caudal GloFAS; + Pilcomayo y Formosa; + Corrientes e
+  Itá Ibaté (remanso del Paraná); todo junto; estaciones DMH aguas arriba; DMH + ANA.
+- **Rezago físico**: para cada fuente, el desfase de 0 a 30 días que maximiza la correlación de las variaciones de 3 días,
+  medido **solo con datos anteriores al backtest** (antes de 2022-09).
+- **Historia**: los grupos largos entrenan desde 1975 (incluye las crecidas de 1979, 1983 y 1992). Antes de 2021 el nivel
+  DMH es una **reconstrucción** (no medida): Asunción usa la serie reconstruida del proyecto; las demás, una regresión
+  sobre el proxy largo ajustada solo con datos anteriores al backtest. Las métricas se miden siempre contra lecturas DMH.
+- **Sin mirar el futuro**: ANA y GloFAS entran con 1 día de atraso; los huecos ≤ 3 días se rellenan con el último dato
+  anterior; la evaluación es el mismo walk-forward mensual (árboles: reentrenados cada trimestre).
+- **Regla de adopción**: se elige por MAE de backtest y se publica solo si gana **≥ 2 %** al modelo actual en backtest **y**
+  en test 2025, mejora a la persistencia (MASE < 0,95), no aleja la cobertura de 0,80 más que el modelo actual y puede
+  pronosticar ≥ 75 % de los mismos días. El test 2025 actúa así como filtro: sus números son algo optimistas.
+- **Si falta un dato**: se usa el siguiente candidato que también pasó; si ninguno, el modelo de solo nivel propio. Cada
+  cifra publicada guarda `model_id` e `inputs` (qué usó). Un candidato tampoco se usa si el nivel de hoy (o el de una
+  fuente) queda fuera de lo visto hasta 2025 ± 10 % del rango.
+
+### Antes y después (generado desde `evaluation-exog/*.json`)
+
+<!-- BEGIN GENERATED: exog-results -->
+#### Fuerte Olimpo (`dmh-2000086010`)
+
+Test 2025, mismos días para ambos. «Antes» = modelo actual (solo nivel propio; persistencia donde no hay). «Después» = modelo adoptado en ese plazo, o el mejor candidato por backtest marcado «no se adopta».
+
+| h | MAE antes (m) | MASE antes | Cobertura antes | Candidato | MAE después (m) | MASE después | Cobertura después | Se adopta |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0,019 | 0,70 | 0,71 | `ridge+propio` | 0,019 | 0,69 | 0,75 | no se adopta |
+| 3 | 0,049 | 0,64 | 0,73 | `ridge+propio` | 0,047 | 0,61 | 0,74 | no se adopta |
+| 7 | 0,108 | 0,65 | 0,70 | `ridge+propio` | 0,105 | 0,63 | 0,72 | sí |
+| 14 | 0,246 | 0,77 | 0,71 | `ridge_diff+ana` | 0,232 | 0,72 | 0,74 | sí |
+
+MAE de test 2025 (m) del mejor modelo de cada grupo de predictores (elegido por backtest):
+
+| Grupo | h1 | h3 | h7 | h14 |
+|---|---|---|---|---|
+| propio | 0,019 | 0,047 | 0,105 | 0,213 |
+| ana | 0,022 | 0,050 | 0,126 | 0,188 |
+| ana_gf | 0,021 | 0,050 | 0,118 | 0,195 |
+| abajo | 0,018 | 0,040 | 0,110 | 0,153 |
+| parana | 0,022 | 0,050 | 0,120 | 0,194 |
+| todo | 0,019 | 0,041 | 0,108 | 0,156 |
+| modelo actual | 0,019 | 0,049 | 0,108 | 0,246 |
+
+Rezago físico hallado por correlación cruzada (solo datos anteriores a 2022-09):
+
+Ladário (Brasil): 14 d (r = 0,99); Porto Murtinho (Brasil): 12 d (r = 0,45); caudal modelado GloFAS: 11 d (r = 0,13); Puerto Pilcomayo (Argentina): 9 d (r = 0,19); Formosa (Argentina): 30 d (r = 0,21); Corrientes (río Paraná): 6 d (r = 0,00); Itá Ibaté (río Paraná): 7 d (r = -0,01).
+
+Control en la crecida actual (diciembre 2026, solo informativo, pocos casos): h7: MAE 0,75 m (persistencia 0,52 m, n = 15); h14: MAE 0,87 m (persistencia 0,93 m, n = 4).
+
+#### Vallemi (`dmh-2000086088`)
+
+Test 2025, mismos días para ambos. «Antes» = modelo actual (solo nivel propio; persistencia donde no hay). «Después» = modelo adoptado en ese plazo, o el mejor candidato por backtest marcado «no se adopta».
+
+| h | MAE antes (m) | MASE antes | Cobertura antes | Candidato | MAE después (m) | MASE después | Cobertura después | Se adopta |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0,017 | 0,62 | 0,77 | `hgb_diff+propio` | 0,017 | 0,60 | 0,75 | sí |
+| 3 | 0,052 | 0,65 | 0,72 | `hgb_diff+propio` | 0,048 | 0,61 | 0,74 | sí |
+| 7 | 0,129 | 0,72 | 0,65 | `ridge+dmh_ana` | 0,122 | 0,69 | 0,71 | sí |
+| 14 | 0,240 | 0,75 | 0,64 | `ridge+dmh_ana` | 0,234 | 0,73 | 0,68 | sí |
+
+MAE de test 2025 (m) del mejor modelo de cada grupo de predictores (elegido por backtest):
+
+| Grupo | h1 | h3 | h7 | h14 |
+|---|---|---|---|---|
+| propio | 0,017 | 0,048 | 0,118 | 0,219 |
+| ana | 0,023 | 0,064 | 0,164 | 0,260 |
+| ana_gf | 0,021 | 0,063 | 0,161 | 0,257 |
+| abajo | 0,022 | 0,057 | 0,137 | 0,233 |
+| parana | 0,021 | 0,063 | 0,161 | 0,249 |
+| todo | 0,022 | 0,058 | 0,140 | 0,221 |
+| dmh | 0,016 | 0,048 | 0,129 | 0,261 |
+| dmh_ana | 0,016 | 0,048 | 0,122 | 0,234 |
+| modelo actual | 0,017 | 0,052 | 0,129 | 0,240 |
+
+Rezago físico hallado por correlación cruzada (solo datos anteriores a 2022-09):
+
+Ladário (Brasil): 30 d (r = 0,44); Porto Murtinho (Brasil): 29 d (r = 0,97); caudal modelado GloFAS: 30 d (r = 0,28); Puerto Pilcomayo (Argentina): 24 d (r = 0,42); Formosa (Argentina): 23 d (r = 0,28); Corrientes (río Paraná): 25 d (r = 0,09); Itá Ibaté (río Paraná): 29 d (r = 0,06); Fuerte Olimpo: 0 d (r = 0,53).
+
+Control en la crecida actual (diciembre 2026, solo informativo, pocos casos): h1: MAE 0,05 m (persistencia 0,05 m, n = 7); h3: MAE 0,10 m (persistencia 0,10 m, n = 5).
+
+#### Concepción (`dmh-2000086134`)
+
+Test 2025, mismos días para ambos. «Antes» = modelo actual (solo nivel propio; persistencia donde no hay). «Después» = modelo adoptado en ese plazo, o el mejor candidato por backtest marcado «no se adopta».
+
+| h | MAE antes (m) | MASE antes | Cobertura antes | Candidato | MAE después (m) | MASE después | Cobertura después | Se adopta |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0,021 | 0,59 | 0,74 | `ridge+propio` | 0,020 | 0,57 | 0,74 | sí |
+| 3 | 0,067 | 0,65 | 0,69 | `hgb_diff+dmh` | 0,049 | 0,48 | 0,73 | sí |
+| 7 | 0,157 | 0,72 | 0,61 | `hgb_diff+dmh` | 0,128 | 0,59 | 0,74 | sí |
+| 14 | 0,295 | 0,77 | 0,54 | `ridge+dmh_ana` | 0,271 | 0,71 | 0,63 | sí |
+
+MAE de test 2025 (m) del mejor modelo de cada grupo de predictores (elegido por backtest):
+
+| Grupo | h1 | h3 | h7 | h14 |
+|---|---|---|---|---|
+| propio | 0,020 | 0,062 | 0,160 | 0,329 |
+| ana | 0,023 | 0,072 | 0,185 | 0,328 |
+| ana_gf | 0,022 | 0,070 | 0,179 | 0,329 |
+| abajo | 0,023 | 0,068 | 0,154 | 0,255 |
+| parana | 0,022 | 0,070 | 0,168 | 0,328 |
+| todo | 0,023 | 0,073 | 0,176 | 0,262 |
+| dmh | 0,017 | 0,049 | 0,128 | 0,266 |
+| dmh_ana | 0,017 | 0,046 | 0,117 | 0,271 |
+| modelo actual | 0,021 | 0,067 | 0,157 | 0,295 |
+
+Rezago físico hallado por correlación cruzada (solo datos anteriores a 2022-09):
+
+Ladário (Brasil): 19 d (r = 0,43); Porto Murtinho (Brasil): 17 d (r = 0,93); caudal modelado GloFAS: 18 d (r = 0,26); Puerto Pilcomayo (Argentina): 12 d (r = 0,40); Formosa (Argentina): 11 d (r = 0,23); Corrientes (río Paraná): 12 d (r = 0,08); Itá Ibaté (río Paraná): 17 d (r = 0,05); Fuerte Olimpo: 0 d (r = 0,50); Vallemi: 2 d (r = 0,63).
+
+Control en la crecida actual (diciembre 2026, solo informativo, pocos casos): h1: MAE 0,08 m (persistencia 0,15 m, n = 19).
+
+#### Rosario (`dmh-2000086183`)
+
+Test 2025, mismos días para ambos. «Antes» = modelo actual (solo nivel propio; persistencia donde no hay). «Después» = modelo adoptado en ese plazo, o el mejor candidato por backtest marcado «no se adopta».
+
+| h | MAE antes (m) | MASE antes | Cobertura antes | Candidato | MAE después (m) | MASE después | Cobertura después | Se adopta |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0,024 | 0,59 | 0,75 | `ridge_diff+dmh` | 0,021 | 0,51 | 0,80 | sí |
+| 3 | 0,070 | 0,60 | 0,73 | `ridge_diff+dmh` | 0,054 | 0,47 | 0,80 | sí |
+| 7 | 0,188 | 0,74 | 0,67 | `ridge+ana_gf` | 0,150 | 0,59 | 0,74 | sí |
+| 14 | 0,404 | 0,88 | 0,61 | `ridge+ana_gf` | 0,316 | 0,69 | 0,72 | sí |
+
+MAE de test 2025 (m) del mejor modelo de cada grupo de predictores (elegido por backtest):
+
+| Grupo | h1 | h3 | h7 | h14 |
+|---|---|---|---|---|
+| propio | 0,026 | 0,074 | 0,186 | 0,396 |
+| ana | 0,024 | 0,065 | 0,154 | 0,323 |
+| ana_gf | 0,024 | 0,063 | 0,150 | 0,316 |
+| abajo | 0,026 | 0,073 | 0,164 | 0,328 |
+| parana | 0,025 | 0,065 | 0,155 | 0,322 |
+| todo | 0,027 | 0,071 | 0,169 | 0,332 |
+| dmh | 0,021 | 0,054 | 0,140 | 0,302 |
+| dmh_ana | 0,021 | 0,055 | 0,137 | 0,302 |
+| modelo actual | 0,024 | 0,070 | 0,188 | 0,404 |
+
+Rezago físico hallado por correlación cruzada (solo datos anteriores a 2022-09):
+
+Ladário (Brasil): 3 d (r = 0,19); Porto Murtinho (Brasil): 3 d (r = 0,44); caudal modelado GloFAS: 4 d (r = 0,20); Puerto Pilcomayo (Argentina): 0 d (r = 0,78); Formosa (Argentina): 0 d (r = 0,54); Corrientes (río Paraná): 0 d (r = 0,20); Itá Ibaté (río Paraná): 4 d (r = 0,11); Fuerte Olimpo: 3 d (r = 0,42); Vallemi: 4 d (r = 0,49); Concepción: 1 d (r = 0,79).
+
+Control en la crecida actual (diciembre 2026, solo informativo, pocos casos): h7: MAE 0,82 m (persistencia 1,03 m, n = 4); h14: MAE 1,71 m (persistencia 2,42 m, n = 4).
+
+#### Villeta (`dmh-2000086211`)
+
+Test 2025, mismos días para ambos. «Antes» = modelo actual (solo nivel propio; persistencia donde no hay). «Después» = modelo adoptado en ese plazo, o el mejor candidato por backtest marcado «no se adopta».
+
+| h | MAE antes (m) | MASE antes | Cobertura antes | Candidato | MAE después (m) | MASE después | Cobertura después | Se adopta |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0,020 | 0,47 | 0,77 | `ridge_diff+dmh` | 0,016 | 0,38 | 0,81 | sí |
+| 3 | 0,066 | 0,54 | 0,73 | `ridge_diff+dmh` | 0,050 | 0,41 | 0,79 | sí |
+| 7 | 0,164 | 0,62 | 0,71 | `ridge+ana_gf` | 0,143 | 0,54 | 0,76 | sí |
+| 14 | 0,360 | 0,76 | 0,66 | `ridge+parana` | 0,312 | 0,66 | 0,76 | sí |
+
+MAE de test 2025 (m) del mejor modelo de cada grupo de predictores (elegido por backtest):
+
+| Grupo | h1 | h3 | h7 | h14 |
+|---|---|---|---|---|
+| propio | 0,023 | 0,067 | 0,162 | 0,356 |
+| ana | 0,021 | 0,062 | 0,145 | 0,316 |
+| ana_gf | 0,021 | 0,060 | 0,143 | 0,308 |
+| abajo | 0,024 | 0,067 | 0,149 | 0,311 |
+| parana | 0,021 | 0,060 | 0,144 | 0,312 |
+| todo | 0,024 | 0,066 | 0,152 | 0,310 |
+| dmh | 0,016 | 0,050 | 0,135 | 0,324 |
+| dmh_ana | 0,017 | 0,051 | 0,133 | 0,310 |
+| modelo actual | 0,020 | 0,066 | 0,173 | 0,372 |
+
+Rezago físico hallado por correlación cruzada (solo datos anteriores a 2022-09):
+
+Ladário (Brasil): 4 d (r = 0,19); Porto Murtinho (Brasil): 4 d (r = 0,45); caudal modelado GloFAS: 5 d (r = 0,23); Puerto Pilcomayo (Argentina): 0 d (r = 0,90); Formosa (Argentina): 0 d (r = 0,66); Corrientes (río Paraná): 0 d (r = 0,21); Itá Ibaté (río Paraná): 5 d (r = 0,11); Fuerte Olimpo: 4 d (r = 0,44); Vallemi: 6 d (r = 0,49); Concepción: 3 d (r = 0,68); Rosario: 2 d (r = 0,86); Asunción: 0 d (r = 0,98).
+
+Control en la crecida actual (diciembre 2026, solo informativo, pocos casos): h7: MAE 0,57 m (persistencia 1,35 m, n = 7); h14: MAE 1,69 m (persistencia 2,58 m, n = 5).
+
+#### Asunción (`dmh-2000086218`)
+
+Test 2025, mismos días para ambos. «Antes» = modelo actual (solo nivel propio; persistencia donde no hay). «Después» = modelo adoptado en ese plazo, o el mejor candidato por backtest marcado «no se adopta».
+
+| h | MAE antes (m) | MASE antes | Cobertura antes | Candidato | MAE después (m) | MASE después | Cobertura después | Se adopta |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0,023 | 0,52 | 0,80 | `ridge_diff+dmh` | 0,019 | 0,44 | 0,80 | sí |
+| 3 | 0,072 | 0,59 | 0,79 | `ridge_diff+dmh` | 0,057 | 0,47 | 0,79 | sí |
+| 7 | 0,177 | 0,67 | 0,71 | `ridge+ana_gf` | 0,149 | 0,56 | 0,77 | sí |
+| 14 | 0,386 | 0,82 | 0,72 | `ridge+ana_gf` | 0,318 | 0,67 | 0,78 | sí |
+
+MAE de test 2025 (m) del mejor modelo de cada grupo de predictores (elegido por backtest):
+
+| Grupo | h1 | h3 | h7 | h14 |
+|---|---|---|---|---|
+| propio | 0,025 | 0,071 | 0,166 | 0,359 |
+| ana | 0,024 | 0,065 | 0,148 | 0,323 |
+| ana_gf | 0,024 | 0,064 | 0,149 | 0,318 |
+| abajo | 0,027 | 0,073 | 0,171 | 0,312 |
+| parana | 0,024 | 0,067 | 0,155 | 0,324 |
+| todo | 0,026 | 0,070 | 0,158 | 0,322 |
+| dmh | 0,019 | 0,057 | 0,144 | 0,323 |
+| dmh_ana | 0,019 | 0,058 | 0,143 | 0,319 |
+| modelo actual | 0,023 | 0,072 | 0,189 | 0,411 |
+
+Rezago físico hallado por correlación cruzada (solo datos anteriores a 2022-09):
+
+Ladário (Brasil): 4 d (r = 0,19); Porto Murtinho (Brasil): 4 d (r = 0,45); caudal modelado GloFAS: 5 d (r = 0,23); Puerto Pilcomayo (Argentina): 0 d (r = 0,90); Formosa (Argentina): 0 d (r = 0,65); Corrientes (río Paraná): 0 d (r = 0,21); Itá Ibaté (río Paraná): 5 d (r = 0,11); Fuerte Olimpo: 4 d (r = 0,45); Vallemi: 6 d (r = 0,49); Concepción: 3 d (r = 0,71); Rosario: 1 d (r = 0,88).
+
+Control en la crecida actual (diciembre 2026, solo informativo, pocos casos): h7: MAE 0,62 m (persistencia 1,55 m, n = 6); h14: MAE 1,81 m (persistencia 2,87 m, n = 4).
+<!-- END GENERATED: exog-results -->
+
+### Lo que no entró
+
+- **Bahía Negra, Alberdi, Pilar, Isla Margarita**: la serie DMH no tiene lecturas en 2025, así que no hay test con qué
+  medir ni como estación a pronosticar ni como predictor (Pilar y Alberdi como remanso tampoco).
+- **Remanso del Paraná**: probado con Corrientes e Itá Ibaté; ver la fila `parana` de cada tabla (ayuda respecto de usar
+  solo Brasil en algunos plazos, casi nunca más que GloFAS).
+- **Lluvia**: probada con CHIRPS diario en la cuenca aportante Concepción–Asunción (bbox −59,0 −25,4 −55,5 −22,5; 2021+, con 6 días de atraso), sumada a DMH + ANA. No mejora de forma consistente: en Asunción el MAE de test pasa de 0,0195 a 0,0195 (1 d), 0,0575 a 0,0568 (3 d), 0,143 a 0,142 (7 d) y 0,319 a 0,327 (14 d), y en backtest empeora a plazos largos. No se publica ni se agrega descarga diaria. Las EMAS observadas no tienen historia suficiente para entrenar.
+- **Estaciones automáticas DMH** (Jejuí, Aguaray, Ypané, Tebicuary, Ypacaraí): historia insuficiente. Entran solas a
+  `evaluate exog` (grupo `automaticas`) cuando acumulan `eval_min_days` lecturas (365, en
+  `pipelines/config/auto_stations.yml`); para publicarse necesitan además datos en el período de test, que habrá que
+  actualizar entonces.
+- **Ojo con la crecida actual**: la historia reciente (2021–2025) fue de aguas bajas. El control de diciembre 2026 tiene
+  muy pocos casos; en Fuerte Olimpo el modelo adoptado viene errando más que la persistencia en esta crecida.

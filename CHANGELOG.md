@@ -14,6 +14,7 @@ Versión 0.1 en curso.
 
 ### Added
 
+- **S34: el pronóstico corto mira río arriba y río abajo.** 1 a 14 días (antes 1 a 7) con estaciones DMH aguas arriba, Ladário, Porto Murtinho, Pilcomayo, Formosa, el Paraná (Corrientes, Itá Ibaté) y caudal GloFAS, con el rezago medido; solo donde gana al modelo anterior en backtest y en el test 2025. `evaluate exog`, contrato `exog-evaluation`. La web dice qué usó cada plazo y su error típico.
 - S33 estaciones automáticas de nivel de la DMH (experimental): adapter e ingesta cada 3 h, `/estaciones` por río con gráfico, referencia en `/me-llega-el-agua` cuando es la más cercana y «lectura más reciente (automática)» en Alberdi y Pilar. Contrato `auto-stations`.
 - S31 mapa de agua del corredor (experimental, no oficial): Concepción, Alberdi y Pilar activadas con el aviso «estimación muy incierta»; franja de 90 m a lo largo del río Paraguay (Vallemí → confluencia) y del Paraná (confluencia → Encarnación) en `/me-llega-el-agua`, `/mapa` y `/escenarios`, con aclaraciones por tramo, ceros oficiales en el Paraná y aviso de represas. Comando `flood corridor`, contrato `flood-corridor`.
 - Los textos de «dónde hay mapa» salen de los archivos publicados.
