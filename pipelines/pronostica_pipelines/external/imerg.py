@@ -29,8 +29,11 @@ def index(value: float, origin: float) -> int:
     return int(round((value - origin) / 0.1))
 
 
-def url_for(day: date) -> str:
-    name = f"3B-DAY-L.MS.MRG.3IMERG.{day:%Y%m%d}-S000000-E235959.V07B.nc4"
+VERSIONS = ("V07C", "V07B")  # NASA cambia la subversión sin cambiar de colección
+
+
+def url_for(day: date, version: str = VERSIONS[0]) -> str:
+    name = f"3B-DAY-L.MS.MRG.3IMERG.{day:%Y%m%d}-S000000-E235959.{version}.nc4"
     i0, i1 = index(WEST + 0.05, -179.95), index(EAST - 0.05, -179.95)
     j0, j1 = index(SOUTH + 0.05, -89.95), index(NORTH - 0.05, -89.95)
     sel = f"precipitation[0:0][{i0}:{i1}][{j0}:{j1}],lon[{i0}:{i1}],lat[{j0}:{j1}]"
@@ -47,6 +50,16 @@ def earthdata_get(client: httpx.Client, url: str, auth: tuple[str, str]) -> http
             return r
         url = urljoin(url, r.headers["location"])
     raise RuntimeError("demasiados redireccionamientos en Earthdata")
+
+
+def _download(client: httpx.Client, day: date, auth: tuple[str, str]) -> bytes:
+    for version in VERSIONS:
+        try:
+            return earthdata_get(client, url_for(day, version), auth).content
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code != 404 or version == VERSIONS[-1]:
+                raise
+    raise RuntimeError("sin versiones de IMERG configuradas")
 
 
 def box_means(precip: np.ndarray, lons: np.ndarray, lats: np.ndarray) -> dict[str, float]:
@@ -74,7 +87,7 @@ def ingest(paths: Paths, now: datetime, client: httpx.Client | None = None) -> d
             continue
         target = cache / f"{day:%Y%m%d}.nc4"
         try:
-            target.write_bytes(earthdata_get(client, url_for(day), auth).content)
+            target.write_bytes(_download(client, day, auth))
             nc = read_nc(target)
             precip = next(iter(nc["vars"].values()))[1][0]
             means = box_means(precip, nc["coords"]["lon"][1], nc["coords"]["lat"][1])

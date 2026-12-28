@@ -58,7 +58,10 @@ def run(paths: Paths, only: list[str] | None = None, now: datetime | None = None
             raise
         except Exception as exc:  # falla de fuente: queda lo anterior
             status, error = "failed", f"{type(exc).__name__}: {str(exc)[:600]}"
-            card.update(status="failed", note="La última actualización falló; se muestra lo anterior, si existe.")
+            note = "La última actualización falló; se muestra lo anterior, si existe."
+            if "licences not accepted" in str(exc) or "licence" in str(exc).lower():
+                note = "Falta aceptar la licencia del conjunto de datos en el portal de Copernicus."
+            card.update(status="failed", note=note)
         print(f"external {source_id}: {status}" + (f" — {error}" if error else f" leídos={read}"))
         if status != "skipped":
             record_run(paths, new_run(source_id, source_id, started, datetime.now(UTC), status, read=read, written=read, error=error))

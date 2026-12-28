@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -13,10 +14,14 @@ from ..io import write_validated
 from ..paths import Paths
 from .common import NOTICE, cds_retrieve, decode_times, out_dir, raw_dir, read_nc
 
-FORECAST_DATASET, REFORECAST_DATASET = "cems-glofas-seasonal", "cems-glofas-seasonal-reforecast"
+# El dataset `cems-glofas-seasonal-reforecast` está retirado (403 «deprecated»): el pasado re-corrido de la
+# versión 4.0 (desde 1981) se pide al mismo dataset estacional.
+FORECAST_DATASET = "cems-glofas-seasonal"
 FORECAST_LEADS = [str(h) for h in range(120, 5161, 120)]  # cada 5 días hasta ~7 meses
 REFC_LEADS = [str(h) for h in (24, *range(240, 3601, 240))]  # día 1 y cada 10 días hasta 150
 REFC_YEARS = list(range(1981, 2024))
+REFC_MONTHS = ("10", "11", "12", "01", "02", "03")  # las épocas que se evalúan (cada pedido ≤ 150 unidades de EWDS)
+REFC_BUDGET_SECONDS = 3600  # la cola de EWDS es lenta: se baja por tandas y sigue en la corrida siguiente
 ATTRIBUTION = "Copernicus Emergency Management Service (GloFAS), JRC/ECMWF, vía EWDS. Contiene información de Copernicus modificada."
 LIMITATIONS = [
     "MODELADO: caudal simulado, no una medición ni un nivel del río.",
@@ -149,25 +154,30 @@ def ingest(paths: Paths, now: datetime) -> dict:
 
 
 def reforecast(paths: Paths, point_id: str = "asuncion") -> dict[date, list[tuple[int, float]]]:
-    """{inicio: [(días de plazo, mediana m³/s), …]} del reforecast v4.0 en Asunción (1981–2023)."""
+    """{inicio: [(días de plazo, mediana m³/s), …]} del pasado v4.0 en Asunción (1981–2023, inicios de oct–mar)."""
     p = next(p for p in load_points() if p["id"] == point_id)
     lat, lon = p["requested"]["lat"], p["requested"]["lon"]
     cache = raw_dir(paths, "glofas-reforecast")
     rows: list[tuple[date, date, int, float]] = []
-    for i in range(0, len(REFC_YEARS), 5):
-        years = REFC_YEARS[i : i + 5]
-        files = sorted(cache.glob(f"rf-{years[0]}*.nc"))
+    started, missing = time.monotonic(), 0
+    for year in REFC_YEARS:
+        files = sorted(cache.glob(f"rf-{year}*.nc"))
         if not files:
+            if time.monotonic() - started > REFC_BUDGET_SECONDS:
+                missing += 1
+                continue
             req = {
-                "system_version": ["version_4_0"], "hydrological_model": ["lisflood"],
-                "variable": ["river_discharge_in_the_last_24_hours"], "hyear": [str(y) for y in years],
-                "hmonth": [f"{m:02d}" for m in range(1, 13)], "leadtime_hour": REFC_LEADS,
+                "system_version": ["version_4_0"], "timespan": ["time_mean"],
+                "variable": "average_river_discharge_in_the_last_24_hours", "year": [str(year)],
+                "month": list(REFC_MONTHS), "leadtime_hour": REFC_LEADS,
                 "area": [round(lat + 0.06, 2), round(lon - 0.06, 2), round(lat - 0.06, 2), round(lon + 0.06, 2)],
                 "data_format": "netcdf", "download_format": "zip",
             }  # fmt: skip
-            files = cds_retrieve("EWDS", REFORECAST_DATASET, req, cache / f"rf-{years[0]}.nc")
+            files = cds_retrieve("EWDS", FORECAST_DATASET, req, cache / f"rf-{year}.nc")
         for f in files:
             rows += cell_series(read_nc(f), lat, lon)[0]
+    if missing:  # no se evalúa con el pasado a medias
+        raise RuntimeError(f"pasado de GloFAS incompleto: faltan {missing} año(s), se completan en las próximas corridas")
     per: dict[tuple[date, int], list[float]] = defaultdict(list)
     for r, v, _, q in rows:
         per[(r, (v - r).days)].append(q)
