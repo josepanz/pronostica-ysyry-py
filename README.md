@@ -104,8 +104,8 @@ Pendiente: ver [docs/operations/database.md](docs/operations/database.md).
 
 Leé [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir un PR. Para reportar un problema de seguridad, seguí [SECURITY.md](SECURITY.md). Las normas de convivencia están en [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
-
 ¿Cómo pronostica esto, explicado fácil (también para niños), con glosario y qué es GloFAS? Ver [docs/methodology/como-pronosticamos.md](docs/methodology/como-pronosticamos.md).
+
 Toda la documentación se mantiene en español e inglés. La excepción es la [solicitud de acceso a la información a la DMH](docs/governance/solicitud-dmh-2026-12-20.md), una carta formal escrita solo en español.
 
 ## Licencias
