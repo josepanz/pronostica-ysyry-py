@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T16:12:03Z",
+  "generated_at": "2026-12-28T16:38:25Z",
   "notice": "Experimental, no oficial, solo de referencia, puede fallar. No es una alerta.",
   "sources": [
     {
@@ -117,7 +117,7 @@
           }
         ]
       },
-      "updated_at": "2026-12-28T16:12:03Z",
+      "updated_at": "2026-12-28T16:38:25Z",
       "title": "ANA Brasil: reglas del alto Paraguay y el Pantanal",
       "kind": "observado",
       "status": "ok",
@@ -180,7 +180,7 @@
           "apa-medio": 376.1
         }
       },
-      "updated_at": "2026-12-28T16:12:03Z",
+      "updated_at": "2026-12-28T16:38:25Z",
       "title": "GPM IMERG: lluvia vista por satélite",
       "kind": "estimado",
       "status": "ok",
@@ -271,7 +271,7 @@
           }
         ]
       },
-      "updated_at": "2026-12-28T16:12:03Z",
+      "updated_at": "2026-12-28T16:38:25Z",
       "title": "SWOT: altura del agua desde el espacio",
       "kind": "observado",
       "status": "ok",
@@ -315,7 +315,7 @@
           }
         ]
       },
-      "updated_at": "2026-12-28T16:12:03Z",
+      "updated_at": "2026-12-28T16:38:25Z",
       "title": "Sentinel-1: superficie de agua en zonas piloto",
       "kind": "estimado",
       "status": "ok",
