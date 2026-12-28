@@ -302,19 +302,6 @@
       "source_status": "activo"
     },
     {
-      "code": "0000086181",
-      "omm_code": "86181",
-      "name": "Centro de Investigación del Chaco Americano  - Fundación Manuel Gondra",
-      "city": "Benjamín Aceval",
-      "department": "Presidente Hayes",
-      "network": "Dirección de Meteorología e Hidrología",
-      "lat": -24.961589,
-      "lon": -57.368561,
-      "elevation_m": 65.0,
-      "station_type": "Meteorológica Automática",
-      "source_status": "activo"
-    },
-    {
       "code": "0000086185",
       "omm_code": "86185",
       "name": "Aeropuerto Mayor PAM Job Von Zastrow",
@@ -1257,5 +1244,5 @@
     "Estaciones sin coordenadas válidas en Paraguay se descartan (conteo en `rejected_stations`).",
     "`source_status` es el estado administrativo de la fuente; si la estación transmite hoy se ve en emas-latest."
   ],
-  "generated_at": "2026-12-26T16:17:35Z"
+  "generated_at": "2026-12-28T23:20:28Z"
 }
