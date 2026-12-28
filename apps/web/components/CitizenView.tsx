@@ -349,7 +349,7 @@ function Loaded({ data }: { data: ScenarioData }) {
     [answers, active?.id],
   );
 
-  /* ---- ▶ recorrer el rango elegido (de a 1 día; de a 7 si dura más de 21 días) ---- */
+  /* ---- ▶ recorrer el rango elegido (de a 1 día hasta un año; más allá, por mes) ---- */
   const player = useRangePlayer(range, date, setDate);
   const playing = player.playing;
   /** Fuente del cuadro mostrado («medido (DMH)», «reconstruido · satélite»…), para el ▶ pasado→futuro. */
@@ -662,6 +662,7 @@ function Loaded({ data }: { data: ScenarioData }) {
           frameInfo={frameInfo}
           legendSelectors={['.citizen-legend', '.sar-legend', '.ponding-legend']}
           stopPlayback={player.stop}
+          onShorten={(r) => { player.stop(); applyRange(r); }}
           animatable={diffDays(range.from, range.to) > 0}
         />
       </section>

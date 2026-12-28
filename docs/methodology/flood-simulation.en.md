@@ -204,7 +204,7 @@ línea «hoy»          = cero + último nivel observado + pendiente_media · di
   TypeScript mirror of the shader and is tested against `answerForPlace`). Each place first says yes/no for the most likely, with the
   height of the water above the DSM relief in cm (deliberately rounded: the DSM includes buildings and trees), and separately the worst case.
 - `/escenarios` uses the same blue and the same optional amber hatching; the «hypothetical elevation» mode keeps the depth classes.
-- «From / to» range and ▶: see `apps/web/lib/citizen/range.ts` (daily up to 21 days, weekly after; the link carries `desde`, `hasta`, `fecha`).
+- «From / to» range and ▶: see `apps/web/lib/citizen/range.ts` (daily up to one year, monthly after; the link carries `desde`, `hasta`, `fecha`).
 
 ## S22 — retrospective (past dates)
 
@@ -227,7 +227,7 @@ The button is highlighted only if «desde» and «hasta» match the rule exactly
 4. no data → no water is drawn. Before 1980: notice that there is no independent verification. The DMH always overrides the proxy for the same day. The future logic (today onwards) did not change.
 The answer is worded in the past tense («that day the river was at… / the water reached / did not reach this place, according to the relief»); the amber hatching reads «could have reached (counting the uncertainty)»; the trend «worst case» only exists going forward.
 
-**▶.** Up to 21 days: 1 day at a time; up to 366 days: weekly; more: monthly; more than ~10 years: quarterly. Each frame shows its source (measured / reconstructed / official forecast / own estimate / outlook) and whether there is satellite imagery. The map camera does not move during ▶.
+**▶.** Up to 366 days: 1 day at a time, none skipped; more: monthly; more than ~10 years: quarterly. Each frame shows its source (measured / reconstructed / official forecast / own estimate / outlook) and whether there is satellite imagery. The map camera does not move during ▶.
 
 **`/escenarios`.** New source «Histórico (medido o reconstruido, fechas pasadas)» ("Historical (measured or reconstructed, past dates)") (today or earlier). «Tendencia» (trend) and «Perspectiva» (outlook) with a past date are resolved with the same historical data so that ▶ crosses from past to future. The satellite layer on its own proposes the pass with a mask within ±3 days of the date.
 

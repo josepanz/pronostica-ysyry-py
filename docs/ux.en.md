@@ -39,6 +39,14 @@ Rules:
 - No dependencies: highlight with `getBoundingClientRect`, card with focus, Esc closes, ← → change step, on narrow screens the
   card sits at the bottom; respects `prefers-reduced-motion`. Steps whose element does not exist are skipped (`data-tour="…"`).
 
+## Day by day: step and speed
+
+- ▶ moves **one day at a time** for any range of up to one year (366 days); there is no weekly step. Beyond that it moves one
+  month at a time (three months past about ten years) and the text under the button says so. When it ends, the last day stays on screen.
+- **Velocidad día por día** (day-by-day speed, next to ▶): Lenta (slow, 2.5 s), Normal (1.5 s, default) or Rápida (fast, 0.8 s).
+  It is remembered in `localStorage['pronostica:velocidad']` (`lib/ux/speed.ts`) and also applies to the video and the GIF.
+  ▶ only changes the date: it adds no animations (compatible with `prefers-reduced-motion`).
+
 ## Share and download
 
 `components/ShareSimulation.tsx` (shared by both screens) and `lib/share/*`:
@@ -46,10 +54,18 @@ Rules:
 - **Compartir** (Share) (Web Share; if the browser lacks it, the main button is "Compartir por WhatsApp" (Share via WhatsApp)), **Copiar link** (Copy link).
   The link reproduces place + range + date shown + case. Notice: the link includes the chosen location.
 - **Descargar imagen** (Download image) (PNG), **Descargar video** (Download video) (MP4 or WebM depending on the browser; MediaRecorder) and **Descargar GIF** (Download GIF).
-  Frames = the dates that ▶ walks through (`planFrames` runs `reducePlayback`; it does not duplicate the logic), ≤ 40 frames.
+  Frames = ALL the dates that ▶ walks through, with no sampling (`planFrames` runs `reducePlayback`; it does not duplicate the logic).
   Each frame: map pixels (copied on the `render` event) + header (range, date, level, source, progress bar) +
   markers with the answer for each place + legend (read from the one on screen) + notice "Experimental, no oficial…" (Experimental, unofficial…) +
   base map attribution.
+- Each frame lasts as long as the chosen speed, and the last one 4 s. Before recording, the number of days, the duration and the
+  approximate size are shown. If it lasts over 2 minutes (or the GIF would exceed 15 MB) it asks for confirmation and offers to
+  shorten the range, keeping the «hasta» (to) date; it is not mandatory.
+- **Video**: recorded in real time (it takes as long as it lasts), with progress "Grabando día X de N" (recording day X of N), a
+  "Cancelar" (Cancel) button, and the screen kept on if the browser allows it. Bitrate = min(1.5 Mbit/s; 14 MB × 8 / duration),
+  floor 100 kbit/s, to stay under WhatsApp's ~16 MB (`videoBitrate`).
+- **GIF**: from the second frame on, only the pixels that change are stored. Width/colours by frame count (`gifSettings`):
+  up to 31 → 640 px/128; up to 92 → 540/96; up to 185 → 420/64; more → 360/64. If it cannot get under 15 MB it warns and suggests video.
 - With support for Web Share with files (phones), after generating the video "Compartir el video" (Share the video) appears (goes straight to WhatsApp);
   if not, "Descargar" (Download). Progress is shown and it can be cancelled.
 - Limits: without MediaRecorder (old Safari) video is not offered, but image and GIF are. In `/escenarios` with a hypothetical elevation there is only an image

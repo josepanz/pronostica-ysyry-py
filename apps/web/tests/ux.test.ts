@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { TOUR_KEY, TOUR_STEPS, TOUR_VERSION, hasSeenTour, markTourSeen, shouldAutoStart } from '../lib/ux/tour';
 import { SHARE_DISCLAIMER, buildShareLink, buildShareMessage, exportFileName, whatsappUrl } from '../lib/share/text';
-import { GIF_MAX_FRAMES, VIDEO_MAX_FRAMES, holdMs, outputSize, planFrames } from '../lib/share/frames';
+import { GIF_LIMIT_BYTES, LONG_EXPORT_MS, VIDEO_LIMIT_BYTES, VIDEO_MAX_BITRATE, durationMs, formatDuration, formatMB, gifBytes, gifSettings, holdMs, outputSize, planFrames, shortenRange, videoBitrate, videoBytes } from '../lib/share/frames';
+import { DEFAULT_SPEED, SPEEDS, parseSpeed, speedMs } from '../lib/ux/speed';
+import { addDays } from '../lib/scenarios/trend';
 import { playbackDates } from '../lib/citizen/range';
 import { ATTRIBUTION_LINE, FOOTER_DISCLAIMER, frameSubtitle, frameTitle, headerSubtitle, headerTitle, progressOf, wrapText, type FrameInfo } from '../lib/share/overlay';
 
@@ -79,38 +81,64 @@ describe('texto y enlace para compartir', () => {
 describe('plan de cuadros de la exportación', () => {
   it('son exactamente las fechas que recorre ▶', () => {
     for (const r of [{ from: '2026-03-01', to: '2026-03-06' }, { from: '2026-01-01', to: '2026-01-21' }, { from: '2026-01-01', to: '2026-06-01' }, { from: '1983-05-19', to: '1983-06-08' }]) {
-      expect(planFrames(r, 500)).toEqual(playbackDates(r));
+      expect(planFrames(r)).toEqual(playbackDates(r));
     }
   });
   it('un solo día da un cuadro', () => {
-    expect(planFrames({ from: '2026-03-01', to: '2026-03-01' }, 40)).toEqual(['2026-03-01']);
+    expect(planFrames({ from: '2026-03-01', to: '2026-03-01' })).toEqual(['2026-03-01']);
   });
-  it('si hay demasiados cuadros, se reparten con la primera y la última', () => {
-    const r = { from: '2026-01-01', to: '2026-12-31' };
-    const all = playbackDates(r);
-    expect(all.length).toBeGreaterThan(40);
-    const f = planFrames(r, 40);
-    expect(f.length).toBeLessThanOrEqual(40);
-    expect(f[0]).toBe(all[0]);
-    expect(f[f.length - 1]).toBe(all[all.length - 1]);
-    expect([...f].sort()).toEqual(f);
-    expect(new Set(f).size).toBe(f.length);
-    for (const d of f) expect(all).toContain(d);
+  it('todos los días, sin saltear: 90 días y un año entero', () => {
+    for (const days of [90, 366]) {
+      const r = { from: '2027-01-01', to: addDays('2027-01-01', days - 1) };
+      const f = planFrames(r);
+      expect(f).toHaveLength(days);
+      expect(f.every((d, i) => d === addDays(r.from, i))).toBe(true);
+    }
+    expect(planFrames({ from: '2027-01-01', to: addDays('2027-01-01', 366) })).toHaveLength(367);
   });
-  it('los topes de video y GIF son los acordados', () => {
-    expect(VIDEO_MAX_FRAMES).toBeLessThanOrEqual(60);
-    expect(GIF_MAX_FRAMES).toBeLessThanOrEqual(60);
+  it('más de un año (366 días): de a un mes', () => {
+    const f = planFrames({ from: '2025-01-15', to: '2026-03-15' });
+    expect(f).toHaveLength(15);
+    expect(f.slice(0, 3)).toEqual(['2025-01-15', '2025-02-15', '2025-03-15']);
   });
   it('el tamaño de salida es par y nunca se agranda', () => {
     expect(outputSize(1440, 900, 720)).toEqual({ w: 720, h: 450 });
     expect(outputSize(390, 801, 720)).toEqual({ w: 390, h: 802 });
     expect(outputSize(1000, 1001, 640).w % 2).toBe(0);
   });
-  it('cada cuadro dura más cuando hay pocos', () => {
-    expect(holdMs(4).each).toBeGreaterThan(holdMs(30).each);
-    expect(holdMs(4).last).toBeGreaterThan(holdMs(4).each);
-    // El último cuadro se queda unos segundos: el video/GIF no se corta de golpe al llegar al final.
-    expect(holdMs(4).last).toBeGreaterThanOrEqual(3000);
+  it('cada cuadro dura lo que dice la velocidad elegida y el último 4 s', () => {
+    expect(SPEEDS.map((s) => s.ms)).toEqual([2500, 1500, 800]);
+    expect(speedMs(DEFAULT_SPEED)).toBe(1500);
+    expect(parseSpeed('rapida')).toBe('rapida');
+    expect(parseSpeed('turbo')).toBe('normal');
+    expect(parseSpeed(null)).toBe('normal');
+    for (const s of SPEEDS) expect(holdMs(s.ms)).toEqual({ each: s.ms, last: 4000 });
+    expect(durationMs(90, 1500)).toBe(89 * 1500 + 4000);
+    expect(formatDuration(durationMs(90, 1500))).toBe('2 min 18 s');
+    expect(formatDuration(23_500)).toBe('24 s');
+    expect(formatMB(4_406_250)).toBe('4,4 MB');
+  });
+  it('bitrate según duración: los videos largos entran en WhatsApp', () => {
+    expect(videoBitrate(durationMs(14, 1500))).toBe(VIDEO_MAX_BITRATE);
+    expect(videoBitrate(137_500)).toBe(Math.round((14_000_000 * 8) / 137.5));
+    for (const n of [14, 30, 90, 367, 470]) for (const s of SPEEDS) expect(videoBytes(durationMs(n, s.ms))).toBeLessThan(VIDEO_LIMIT_BYTES);
+  });
+  it('GIF: más chico y con menos colores en rangos largos, y 90 días entran', () => {
+    expect(gifSettings(14)).toEqual({ maxWidth: 640, colors: 128 });
+    expect(gifSettings(366).maxWidth).toBeLessThan(gifSettings(90).maxWidth);
+    expect(gifSettings(366).colors).toBeLessThan(gifSettings(14).colors);
+    expect(gifBytes(90, gifSettings(90).maxWidth, 900)).toBeLessThan(GIF_LIMIT_BYTES);
+    expect(gifBytes(30, 640, 900)).toBeGreaterThan(gifBytes(14, 640, 900));
+  });
+  it('ofrece acortar solo si pasa de unos 2 minutos, sin cambiar «hasta»', () => {
+    expect(shortenRange({ from: '2027-01-01', to: '2027-01-30' }, 1500)).toBeNull();
+    const r = shortenRange({ from: '2027-01-01', to: '2027-03-31' }, 1500);
+    expect(r?.to).toBe('2027-03-31');
+    if (!r) throw new Error('x');
+    expect(durationMs(planFrames(r).length, 1500)).toBeLessThanOrEqual(LONG_EXPORT_MS);
+    const long = shortenRange({ from: '1910-01-01', to: '2026-12-01' }, 1500);
+    if (!long) throw new Error('x');
+    expect(durationMs(planFrames(long).length, 1500)).toBeLessThanOrEqual(LONG_EXPORT_MS);
   });
 });
 

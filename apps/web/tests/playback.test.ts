@@ -44,7 +44,7 @@ describe('máquina de estados de ▶', () => {
     const one = { from: '2026-12-21', to: '2026-12-21' };
     expect(reducePlayback({ status: 'idle', date: one.to }, { type: 'play' }, one)).toEqual({ status: 'idle', date: one.to });
   });
-  it('rangos largos (de a 7 días / mensual) también terminan en «hasta»', () => {
+  it('rangos largos (diario / mensual) también terminan en «hasta»', () => {
     for (const r of [{ from: '2026-01-01', to: '2026-06-15' }, { from: '2010-01-01', to: '2026-12-21' }]) {
       let s: PlaybackState = reducePlayback({ status: 'idle', date: r.to }, { type: 'play' }, r);
       for (let i = 0; i < 2000 && s.status === 'playing'; i++) s = reducePlayback(s, { type: 'tick' }, r);

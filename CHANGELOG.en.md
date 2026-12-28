@@ -16,6 +16,10 @@ Version 0.1 in progress.
 
 - **S33: the map showed less water than real in built-up areas.** Blue ("most likely") no longer subtracts the negative satellite offset (−1.62 m in Greater Asunción and Limpio, and that of each zone and stretch): applied offset = max(measured, 0). Reason: citizen observation in Limpio, 27-12-2026. Amber and the green rule are unchanged. In open ground blue may now show too much water.
 
+### Changed
+
+- ▶ "day by day", the video and the GIF now show **every day** for ranges of up to one year (before: weekly steps from 22 days and at most 40 frames). Selectable speed (2.5 / 1.5 / 0.8 s per day; 1.5 s by default), estimated duration and size before recording, video bitrate adjusted for WhatsApp, and a GIF that only stores what changes.
+
 ### Added
 
 - S33 DMH automatic river level stations (experimental): adapter and ingestion every 3 h, `/estaciones` grouped by river with charts, a reference in `/me-llega-el-agua` when it is the closest one, and «lectura más reciente (automática)» *("latest reading (automatic)")* for Alberdi and Pilar. `auto-stations` contract.

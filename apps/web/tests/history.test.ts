@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ReconstructedSeries, SarFloodedArea, SarManifest } from '@/lib/contracts';
-import { clampRange, matchingQuick, pastQuickRanges, playbackDates, playbackStep, quickRanges, setFrom, setTo, stepLabel, addMonths, atajoRange } from '@/lib/citizen/range';
+import { clampRange, matchingQuick, pastQuickRanges, playbackDates, playbackStep, quickRanges, setFrom, setTo, stepLabel, stepNote, addMonths, atajoRange } from '@/lib/citizen/range';
 import { parseCitizenQuery, serializeCitizenQuery } from '@/lib/citizen/url';
 import { centralVerdict, gapSentence, riverForDate, riverSourceTag, toneTitleFor, worstVerdict, answerForPlace } from '@/lib/citizen/simple';
 import { buildHistory, fullDate, NO_DATA_PAST, pastLevel } from '@/lib/history/level';
@@ -153,25 +153,27 @@ describe('rango retrospectivo', () => {
 });
 
 describe('▶ de pasado a futuro', () => {
-  it('un rango de pasado→futuro de ≤ 21 días va de a un día', () => {
+  it('un rango de pasado→futuro va de a un día', () => {
     const d = playbackDates({ from: '2026-12-15', to: '2026-12-25' });
     expect(d).toHaveLength(11);
     expect(d[0]).toBe('2026-12-15');
     expect(d.includes(TODAY)).toBe(true);
   });
-  it('pasos: día, semana (hasta un año), mes, 3 meses', () => {
+  it('pasos: día (hasta un año), mes, 3 meses; y se explica en lenguaje simple', () => {
     expect(stepLabel(10)).toBe('de a un día');
-    expect(stepLabel(60)).toBe('de a una semana');
+    expect(stepLabel(60)).toBe('de a un día');
     expect(stepLabel(400)).toBe('de a un mes');
     expect(stepLabel(20000)).toBe('de a tres meses');
-    expect(playbackStep(366)).toEqual({ unit: 'day', n: 7 });
+    expect(stepNote(366)).toBe('');
+    expect(stepNote(400)).toBe('Para rangos de más de un año avanza de a un mes.');
+    expect(playbackStep(366)).toEqual({ unit: 'day', n: 1 });
     expect(playbackStep(367)).toEqual({ unit: 'month', n: 1 });
   });
-  it('de 1 dic a fin de enero: semanal, empieza en desde y termina en hasta, sin salirse', () => {
+  it('de 1 dic a fin de enero: todos los días, empieza en desde y termina en hasta', () => {
     const d = playbackDates({ from: '2026-12-01', to: '2027-01-31' });
     expect(d[0]).toBe('2026-12-01');
     expect(d[d.length - 1]).toBe('2027-01-31');
-    expect(d).toHaveLength(10);
+    expect(d).toHaveLength(62);
     expect(d.every((x, i) => i === 0 || x > (d[i - 1] as string))).toBe(true);
   });
   it('más de un año: mensual; décadas: trimestral; siempre termina en «hasta»', () => {
