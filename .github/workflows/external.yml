@@ -40,8 +40,12 @@ jobs:
           path: data/raw/external
           key: external-raw-${{ github.run_id }}
           restore-keys: external-raw-
+      # Tope propio: si la cola de Copernicus se demora, igual se guarda la caché y se publica lo bajado.
       - name: Fuentes externas y backtest independiente
+        timeout-minutes: 140
+        continue-on-error: true
         env:
+          PYTHONUNBUFFERED: "1"
           ONLY: ${{ inputs.only }}
           EWDS_API_KEY: ${{ secrets.EWDS_API_KEY }}
           CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
@@ -61,6 +65,7 @@ jobs:
           path: data/raw/external
           key: external-raw-${{ github.run_id }}
       - name: Publicar cambios
+        if: always()
         run: |
           paths="data/published/v1/external data/published/v1/ingestion/runs.json"
           if [ -z "$(git status --porcelain $paths)" ]; then

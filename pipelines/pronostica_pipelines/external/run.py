@@ -11,14 +11,14 @@ from . import ana, era5land, evaluate, glofas_seasonal, imerg, seas5, swot, wate
 from .common import NOTICE, Skipped, out_dir
 
 # (id en sources.yml, nombre visible, tipo de dato, módulo)
-SOURCES = (
+SOURCES = (  # las rápidas primero; GloFAS estacional al final (su cola en EWDS puede tardar más de media hora por pedido)
     ("ana-pantanal", "ANA Brasil: reglas del alto Paraguay y el Pantanal", "observado", ana),
-    ("glofas-seasonal", "GloFAS estacional: caudal previsto a varios meses", "modelado", glofas_seasonal),
-    ("era5-land", "ERA5-Land: suelo, escurrimiento y lluvia en la cuenca alta", "modelado", era5land),
-    ("seas5", "SEAS5: lluvia prevista para los próximos meses", "modelado", seas5),
     ("gpm-imerg", "GPM IMERG: lluvia vista por satélite", "estimado", imerg),
     ("swot", "SWOT: altura del agua desde el espacio", "observado", swot),
     ("cdse-sentinel1", "Sentinel-1: superficie de agua en zonas piloto", "estimado", water),
+    ("era5-land", "ERA5-Land: suelo, escurrimiento y lluvia en la cuenca alta", "modelado", era5land),
+    ("seas5", "SEAS5: lluvia prevista para los próximos meses", "modelado", seas5),
+    ("glofas-seasonal", "GloFAS estacional: caudal previsto a varios meses", "modelado", glofas_seasonal),
 )
 
 
@@ -35,10 +35,16 @@ def _verdict(source_id: str, tests: list[dict]) -> dict:
     return {"status": "no_mejora", "text": f"No mejora el pronóstico ({len(mine)} prueba(s)); queda como contexto."}
 
 
+def _write_summary(paths: Paths, now: datetime, cards: dict[str, dict], tests: list[dict]) -> None:
+    sources = [{**cards[sid], "verdict": _verdict(sid, tests)} for sid, *_ in SOURCES if sid in cards]
+    write_validated(out_dir(paths) / "summary.json", "external-summary", {"generated_at": iso(now), "notice": NOTICE, "sources": sources})
+
+
 def run(paths: Paths, only: list[str] | None = None, now: datetime | None = None, with_eval: bool = True) -> list[dict]:
     now = now or datetime.now(UTC)
     path = out_dir(paths) / "summary.json"
     cards = {c["id"]: c for c in (read_json(path) or {}).get("sources", [])}
+    prev_tests = (read_json(out_dir(paths) / "evaluation.json") or {}).get("tests", [])
     results = []
     for source_id, title, kind, module in SOURCES:
         if only and source_id not in only:
@@ -67,8 +73,9 @@ def run(paths: Paths, only: list[str] | None = None, now: datetime | None = None
             record_run(paths, new_run(source_id, source_id, started, datetime.now(UTC), status, read=read, written=read, error=error))
         cards[source_id] = card
         results.append({"id": source_id, "status": status, "error": error})
+        _write_summary(paths, now, cards, prev_tests)  # si la corrida se corta por tiempo, lo ya bajado queda publicado
 
-    tests = (read_json(out_dir(paths) / "evaluation.json") or {}).get("tests", [])
+    tests = prev_tests
     if with_eval:
         runs = None
         if not only or "glofas-seasonal" in only:
@@ -84,10 +91,5 @@ def run(paths: Paths, only: list[str] | None = None, now: datetime | None = None
             raise
         except Exception as exc:
             print(f"external evaluación: failed — {type(exc).__name__}: {str(exc)[:600]}")
-    sources = []
-    for source_id, *_ in SOURCES:
-        if source_id in cards:
-            sources.append({**cards[source_id], "verdict": _verdict(source_id, tests)})
-    doc = {"generated_at": iso(now), "notice": NOTICE, "sources": sources}
-    write_validated(path, "external-summary", doc)
+    _write_summary(paths, now, cards, tests)
     return results
