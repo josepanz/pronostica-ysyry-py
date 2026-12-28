@@ -1,0 +1,159 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/external-evaluation",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "kind",
+  "target",
+  "selection_years",
+  "confirmation_from",
+  "min_gain_pct",
+  "tests",
+  "limitations"
+ ],
+ "properties": {
+  "kind": {
+   "const": "evaluacion"
+  },
+  "target": {
+   "type": "string"
+  },
+  "selection_years": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   }
+  },
+  "confirmation_from": {
+   "type": "number"
+  },
+  "min_gain_pct": {
+   "type": "number"
+  },
+  "tests": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "source_id",
+     "feature",
+     "verdict",
+     "rows"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "source_id": {
+      "type": "string"
+     },
+     "feature": {
+      "type": "string"
+     },
+     "correlations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "horizon_days",
+        "n",
+        "pearson_r"
+       ],
+       "properties": {
+        "horizon_days": {
+         "type": "number"
+        },
+        "n": {
+         "type": "number"
+        },
+        "pearson_r": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "status",
+       "horizons",
+       "text"
+      ],
+      "properties": {
+       "status": {
+        "enum": [
+         "mejora",
+         "no_mejora",
+         "sin_datos"
+        ]
+       },
+       "horizons": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "text": {
+        "type": "string"
+       }
+      }
+     },
+     "rows": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "base",
+        "horizon_days",
+        "accepted",
+        "seleccion",
+        "confirmacion"
+       ],
+       "properties": {
+        "base": {
+         "enum": [
+          "loc",
+          "up"
+         ]
+        },
+        "horizon_days": {
+         "type": "number"
+        },
+        "accepted": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        },
+        "seleccion": {
+         "type": [
+          "object",
+          "null"
+         ]
+        },
+        "confirmacion": {
+         "type": [
+          "object",
+          "null"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

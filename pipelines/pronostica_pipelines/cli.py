@@ -1,7 +1,7 @@
 """CLI de pronostica_pipelines.
 
 ingest {dmh,emas,automaticas,dem,anuarios,hydro-osm,poi,hydro-siaguapy,chirps,sentinel1,glofas,ana,ina,press,news,affected,return-periods,catalog,all} | db sync | evaluate {baselines,operational}
-| forecast {run,outlook} | scenarios build | flood {build,zones} | analyze chirps-sensitivity
+| forecast {run,outlook} | external run | scenarios build | flood {build,zones} | analyze chirps-sensitivity
 """
 
 from __future__ import annotations
@@ -96,6 +96,10 @@ def main(argv: list[str] | None = None) -> int:
     pc.add_argument("action", choices=["build"])
     pl = sub.add_parser("pluvial", help="hondonadas y acumulación de flujo sobre el DSM (manual)")
     pl.add_argument("action", choices=["build"])
+    ex = sub.add_parser("external", help="fuentes externas S35 (algunas requieren cuenta gratuita)")
+    ex.add_argument("action", choices=["run"])
+    ex.add_argument("--only", nargs="*", help="solo estas fuentes (ids de external/summary.json)")
+    ex.add_argument("--no-eval", action="store_true", help="no repetir el backtest")
     an = sub.add_parser("analyze", help="análisis manuales reproducibles (no publican datos)")
     an.add_argument("target", choices=["chirps-sensitivity", "outlook-rain"])
     an.add_argument("--area", help="área de lluvia (por defecto, la primera de rain_areas.yml)")
@@ -126,6 +130,11 @@ def main(argv: list[str] | None = None) -> int:
 
             Path(args.out).write_text(text + "\n", encoding="utf-8")
         print(text)
+        return 0
+    if args.cmd == "external":
+        from .external.run import run as run_external
+
+        run_external(Paths(), only=args.only, with_eval=not args.no_eval)
         return 0
     if args.cmd == "pluvial":
         from .pluvial.build import build as pluvial_build

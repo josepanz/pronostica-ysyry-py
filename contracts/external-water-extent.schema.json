@@ -1,0 +1,112 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/external-water-extent",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "kind",
+  "source_id",
+  "interval_days",
+  "threshold_db",
+  "columns",
+  "processing_units_last_run",
+  "zones",
+  "limitations",
+  "attribution"
+ ],
+ "properties": {
+  "kind": {
+   "const": "estimado"
+  },
+  "source_id": {
+   "type": "string"
+  },
+  "interval_days": {
+   "type": "integer"
+  },
+  "threshold_db": {
+   "type": "number"
+  },
+  "columns": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "processing_units_last_run": {
+   "type": "number"
+  },
+  "zones": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "station_id",
+     "bbox",
+     "area_km2",
+     "vs_level",
+     "rows"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "station_id": {
+      "type": "string"
+     },
+     "bbox": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     },
+     "area_km2": {
+      "type": "number"
+     },
+     "vs_level": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "rows": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "prefixItems": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "items": false,
+       "minItems": 3,
+       "maxItems": 3
+      }
+     }
+    }
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "attribution": {
+   "type": "string"
+  }
+ }
+}

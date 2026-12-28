@@ -1,0 +1,104 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/external-summary",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "generated_at",
+  "notice",
+  "sources"
+ ],
+ "properties": {
+  "generated_at": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "notice": {
+   "type": "string"
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "title",
+     "kind",
+     "status",
+     "data_until",
+     "updated_at",
+     "latest",
+     "verdict"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "observado",
+       "modelado",
+       "estimado"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "failed",
+       "skipped"
+      ]
+     },
+     "data_until": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_at": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "latest": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "status",
+       "text"
+      ],
+      "properties": {
+       "status": {
+        "enum": [
+         "contexto",
+         "candidata",
+         "no_mejora",
+         "sin_datos"
+        ]
+       },
+       "text": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

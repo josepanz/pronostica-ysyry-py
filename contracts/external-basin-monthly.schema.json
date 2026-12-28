@@ -1,0 +1,70 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "pronostica-ysyry-py/v1/external-basin-monthly",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "kind",
+  "source_id",
+  "bbox",
+  "columns",
+  "rows",
+  "limitations",
+  "attribution"
+ ],
+ "properties": {
+  "kind": {
+   "const": "modelado"
+  },
+  "source_id": {
+   "type": "string"
+  },
+  "bbox": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   }
+  },
+  "system": {
+   "type": "string"
+  },
+  "columns": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "prefixItems": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "number"
+     },
+     {
+      "type": "number"
+     },
+     {
+      "type": "number"
+     }
+    ],
+    "items": false,
+    "minItems": 4,
+    "maxItems": 4
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "attribution": {
+   "type": "string"
+  }
+ }
+}

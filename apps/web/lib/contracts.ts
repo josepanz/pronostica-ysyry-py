@@ -19,6 +19,9 @@ export interface Source {
   attribution: string;
   variables?: string[];
   status: SourceStatus;
+  kind?: 'observado' | 'modelado' | 'estimado';
+  frequency?: string;
+  requires_account?: boolean;
   ingestion_method?: string;
   last_verified_at: string | null;
   limitations: string[];
@@ -1136,4 +1139,22 @@ export interface AutoStationsFile {
   stale_days: number;
   limitations: string[];
   stations: AutoStation[];
+}
+
+/** external/summary.json (S35): qué aporta cada fuente externa y su veredicto. */
+export interface ExternalSourceCard {
+  id: string;
+  title: string;
+  kind: 'observado' | 'modelado' | 'estimado';
+  status: 'ok' | 'failed' | 'skipped';
+  data_until: string | null;
+  updated_at: string | null;
+  latest: Record<string, unknown> | null;
+  note?: string | null;
+  verdict: { status: 'contexto' | 'candidata' | 'no_mejora' | 'sin_datos'; text: string };
+}
+export interface ExternalSummary {
+  generated_at: string;
+  notice: string;
+  sources: ExternalSourceCard[];
 }

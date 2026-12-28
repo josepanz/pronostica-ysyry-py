@@ -1,10 +1,24 @@
 import type { Metadata } from 'next';
 import { CATEGORIES, CategoryIcon } from '@/components/Categories';
+import { ExternalVariables } from '@/components/ExternalVariables';
 import { Disclaimer } from '@/components/Notices';
+import { serverData } from '@/lib/data/server';
+import { variableRows } from '@/lib/external/rows';
 
 export const metadata: Metadata = { title: 'Metodología' };
 
-export default function Metodologia() {
+const ASUNCION = 'dmh-2000086218';
+
+export default async function Metodologia() {
+  const [external, outlook, fit] = await Promise.all([
+    serverData.externalSummary(),
+    serverData.outlook(ASUNCION),
+    serverData.glofasFit(ASUNCION),
+  ]);
+  const rows = variableRows(external.status === 'ok' ? external.data : null, {
+    modelByHorizon: outlook.status === 'ok' ? outlook.data.model_by_horizon : undefined,
+    glofasPearson: fit.status === 'ok' ? fit.data.pearson_r : undefined,
+  });
   return (
     <>
       <h1>Metodología</h1>
@@ -24,6 +38,7 @@ export default function Metodologia() {
         <li>La cercanía a una estación no implica relación hidráulica con el punto consultado.</li>
         <li>Los huecos en las series se muestran como huecos; nunca se interpolan.</li>
       </ul>
+      <ExternalVariables rows={rows} />
       <h2>Agua observada por satélite (radar)</h2>
       <p>
         En el <a href="../mapa/">mapa</a> y en <a href="../escenarios/">escenarios</a> podés activar una capa con el agua que vio el

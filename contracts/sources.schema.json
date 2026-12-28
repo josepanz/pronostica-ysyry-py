@@ -8,5 +8,6 @@
 "license":{"type":"string","description":"Licencia declarada o 'desconocida — pendiente de verificación'"},
 "attribution":{"type":"string"},"variables":{"type":"array","items":{"type":"string"}},
 "status":{"enum":["active","degraded","manual","experimental","planned"]},
+"kind":{"enum":["observado","modelado","estimado"]},"frequency":{"type":"string"},"requires_account":{"type":"boolean"},
 "ingestion_method":{"type":"string"},"last_verified_at":{"type":["string","null"],"format":"date-time"},
 "limitations":{"type":"array","items":{"type":"string"}}}}}}}

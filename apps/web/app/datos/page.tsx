@@ -26,6 +26,9 @@ export default async function Datos() {
             <dl className="facts">
               <dt>Organización</dt><dd>{s.organization}</dd>
               <dt>Estado</dt><dd>{SOURCE_STATUS_LABEL[s.status]}</dd>
+              {s.kind && (<><dt>Tipo de dato</dt><dd>{s.kind}</dd></>)}
+              {s.frequency && (<><dt>Frecuencia</dt><dd>{s.frequency}</dd></>)}
+              {s.requires_account !== undefined && (<><dt>¿Pide cuenta?</dt><dd>{s.requires_account ? 'Sí, gratuita' : 'No'}</dd></>)}
               <dt>Licencia</dt><dd>{s.license}</dd>
               <dt>Atribución</dt><dd>{s.attribution}</dd>
               <dt>Sitio</dt><dd>{safeHref(s.url) ? <a href={s.url}>{s.url}</a> : s.url}</dd>

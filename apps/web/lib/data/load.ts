@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { AutoStationsFile, Affected, ReturnPeriods, EmasDaily, EmasLatest, EmasRecent, EmasStations, Outlook, OutlookHistory, PlacesIndex, UpstreamIndex, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, News, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, PluvialManifest, ScenarioManifest, FloodZones, FloodCorridor, UpstreamSeriesData, PoiData, WaterProfile, PilotRoads, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
+import type { AutoStationsFile, Affected, ReturnPeriods, EmasDaily, EmasLatest, EmasRecent, EmasStations, Outlook, OutlookHistory, PlacesIndex, UpstreamIndex, ExternalSummary, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, News, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, PluvialManifest, ScenarioManifest, FloodZones, FloodCorridor, UpstreamSeriesData, PoiData, WaterProfile, PilotRoads, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
 import {
   affectedSchema,
   autoStationsSchema,
@@ -36,6 +36,7 @@ import {
   pilotRoadsSchema,
   seriesSchema,
   upstreamIndexSchema,
+  externalSummarySchema,
   upstreamSeriesSchema,
   floodCorridorSchema,
   sourcesSchema,
@@ -110,6 +111,7 @@ export interface DataLoader {
   outlook(stationId: string): Promise<Loaded<Outlook>>;
   placesIndex(): Promise<Loaded<PlacesIndex>>;
   upstreamIndex(): Promise<Loaded<UpstreamIndex>>;
+  externalSummary(): Promise<Loaded<ExternalSummary>>;
   outlookHistory(stationId: string): Promise<Loaded<OutlookHistory>>;
   reconstructed(stationId: string): Promise<Loaded<ReconstructedSeries>>;
   emasStations(): Promise<Loaded<EmasStations>>;
@@ -155,6 +157,7 @@ export function createDataLoader(read: ReadText): DataLoader {
     outlook: (id) => load(read, `outlook/${id}.json`, outlookSchema),
     placesIndex: () => load(read, 'places/index.json', placesIndexSchema),
     upstreamIndex: () => load(read, 'upstream/index.json', upstreamIndexSchema),
+    externalSummary: () => load(read, 'external/summary.json', externalSummarySchema),
     outlookHistory: (id) => load(read, `outlook/${id}.history.json`, outlookHistorySchema),
     reconstructed: (id) => load(read, `outlook/${id}.reconstructed.json`, reconstructedSchema),
     trendError: (id) => load(read, `scenarios/trend-error-${id}.json`, trendErrorSchema),

@@ -369,7 +369,158 @@
         "Se publican como serie aparte; nunca reemplazan observaciones DMH.",
         "Las páginas se leyeron con una herramienta que las resume; `quote_verified` indica qué citas se encontraron textuales en el HTML."
       ]
+    },
+    {
+      "id": "ana-pantanal",
+      "organization": "Agência Nacional de Águas e Saneamento Básico (ANA), Brasil",
+      "name": "ANA Brasil: reglas del alto Paraguay y el Pantanal (Cáceres, Cuiabá, São Lourenço, Taquari, Miranda, Aquidauana)",
+      "url": "https://telemetriaws1.ana.gov.br/ServiceANA.asmx",
+      "terms_url": null,
+      "license": "desconocida — pendiente de verificación (ver docs/data-sources/ana-pantanal.md)",
+      "attribution": "Agência Nacional de Águas e Saneamento Básico (ANA), Brasil",
+      "variables": [
+        "nivel_del_rio_aguas_arriba"
+      ],
+      "status": "experimental",
+      "kind": "observado",
+      "frequency": "diaria",
+      "requires_account": false,
+      "ingestion_method": "Diario: ServiceANA.asmx (HidroSerieHistorica y DadosHidrometeorologicos), sin clave, 3 s de pausa entre estaciones",
+      "last_verified_at": null,
+      "limitations": [
+        "Cero de escala local; no comparable con la DMH.",
+        "Licencia del servicio web no aclarada."
+      ]
+    },
+    {
+      "id": "glofas-seasonal",
+      "organization": "Copernicus Emergency Management Service (GloFAS), JRC/ECMWF",
+      "name": "GloFAS estacional: caudal previsto a varios meses (EWDS)",
+      "url": "https://ewds.climate.copernicus.eu/datasets/cems-glofas-seasonal",
+      "terms_url": null,
+      "license": "CEMS-FLOODS datasets licence (Copernicus): uso libre con atribución",
+      "attribution": "Copernicus Emergency Management Service (GloFAS), JRC/ECMWF. Contiene información de Copernicus modificada.",
+      "variables": [
+        "caudal_previsto"
+      ],
+      "status": "experimental",
+      "kind": "modelado",
+      "frequency": "mensual (se revisa a diario)",
+      "requires_account": true,
+      "ingestion_method": "API de EWDS (cdsapi) con clave personal gratuita",
+      "last_verified_at": null,
+      "limitations": [
+        "Caudal modelado, no medido.",
+        "Ensamble sin calibrar."
+      ]
+    },
+    {
+      "id": "era5-land",
+      "organization": "Copernicus Climate Change Service (C3S), ECMWF",
+      "name": "ERA5-Land mensual: humedad del suelo, escurrimiento y lluvia en la cuenca alta",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-monthly-means",
+      "terms_url": null,
+      "license": "CC BY 4.0 (licencia del CDS)",
+      "attribution": "Contiene información modificada del Copernicus Climate Change Service (ERA5-Land).",
+      "variables": [
+        "humedad_del_suelo"
+      ],
+      "status": "experimental",
+      "kind": "modelado",
+      "frequency": "mensual",
+      "requires_account": true,
+      "ingestion_method": "API del CDS (cdsapi) con clave personal gratuita",
+      "last_verified_at": null,
+      "limitations": [
+        "Reanálisis: modelada.",
+        "Llega con días de atraso."
+      ]
+    },
+    {
+      "id": "seas5",
+      "organization": "Copernicus Climate Change Service (C3S), ECMWF",
+      "name": "SEAS5: lluvia prevista para los próximos meses",
+      "url": "https://cds.climate.copernicus.eu/datasets/seasonal-monthly-single-levels",
+      "terms_url": null,
+      "license": "CC BY 4.0 (licencia del CDS)",
+      "attribution": "Contiene información modificada del Copernicus Climate Change Service (SEAS5).",
+      "variables": [
+        "lluvia_prevista"
+      ],
+      "status": "experimental",
+      "kind": "modelado",
+      "frequency": "mensual",
+      "requires_account": true,
+      "ingestion_method": "API del CDS (cdsapi) con clave personal gratuita",
+      "last_verified_at": null,
+      "limitations": [
+        "A meses de plazo la lluvia se acierta poco."
+      ]
+    },
+    {
+      "id": "gpm-imerg",
+      "organization": "NASA GES DISC",
+      "name": "GPM IMERG diario (Late): lluvia vista por satélite",
+      "url": "https://disc.gsfc.nasa.gov/datasets/GPM_3IMERGDL_07/summary",
+      "terms_url": null,
+      "license": "Datos abiertos de NASA (libre con cita)",
+      "attribution": "NASA GPM IMERG Late Run v07, GES DISC.",
+      "variables": [
+        "lluvia_satelital"
+      ],
+      "status": "experimental",
+      "kind": "estimado",
+      "frequency": "diaria",
+      "requires_account": true,
+      "ingestion_method": "OPeNDAP de GES DISC con cuenta NASA Earthdata",
+      "last_verified_at": null,
+      "limitations": [
+        "Estimación satelital sin ajuste con pluviómetros."
+      ]
+    },
+    {
+      "id": "swot",
+      "organization": "NASA / CNES (PO.DAAC)",
+      "name": "SWOT: altura del agua en tramos de los ríos",
+      "url": "https://podaac.github.io/hydrocron/",
+      "terms_url": null,
+      "license": "Datos abiertos de NASA/CNES (libre con cita)",
+      "attribution": "SWOT RiverSP, NASA/CNES, vía Hydrocron (PO.DAAC).",
+      "variables": [
+        "altura_satelital"
+      ],
+      "status": "experimental",
+      "kind": "observado",
+      "frequency": "cada pasada (ciclo de 21 días)",
+      "requires_account": false,
+      "ingestion_method": "API pública Hydrocron, sin clave",
+      "last_verified_at": null,
+      "limitations": [
+        "Altura sobre el geoide, no la de la regla.",
+        "Huecos entre pasadas."
+      ]
+    },
+    {
+      "id": "cdse-sentinel1",
+      "organization": "Unión Europea / ESA (Copernicus Data Space Ecosystem)",
+      "name": "Sentinel-1: superficie de agua en zonas piloto",
+      "url": "https://dataspace.copernicus.eu/",
+      "terms_url": null,
+      "license": "Datos Copernicus Sentinel: uso libre con atribución",
+      "attribution": "Contiene datos modificados de Copernicus Sentinel-1.",
+      "variables": [
+        "superficie_de_agua"
+      ],
+      "status": "experimental",
+      "kind": "estimado",
+      "frequency": "cada 12 días",
+      "requires_account": true,
+      "ingestion_method": "Sentinel Hub Statistical API con cliente OAuth gratuito",
+      "last_verified_at": null,
+      "limitations": [
+        "Umbral fijo de radar; no ve agua bajo vegetación ni entre casas."
+      ]
     }
   ],
-  "generated_at": "2026-12-28T13:48:27Z"
+  "generated_at": "2026-12-28T15:49:49Z"
 }

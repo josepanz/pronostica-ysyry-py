@@ -31,6 +31,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
+# S35: fuentes externas (solo el workflow external.yml las instala)
+external = ["cdsapi>=0.7.7", "netCDF4>=1.7"]
 
 [tool.setuptools.packages.find]
 include = ["pronostica_pipelines*"]
@@ -86,3 +88,5 @@ select = ["E", "F", "I", "B", "UP"]
 "scripts/build_forecast_docs.py" = ["E501"]
 "pronostica_pipelines/outlook/*" = ["E501"]  # textos en español
 "tests/test_outlook.py" = ["E501"]
+"pronostica_pipelines/external/*" = ["E501"]  # textos en español
+"tests/test_external.py" = ["E501"]

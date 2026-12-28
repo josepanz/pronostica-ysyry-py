@@ -22,6 +22,7 @@ import type {
   EmasLatest,
   EmasRecent,
   EmasStations,
+  ExternalSummary,
   HydroManifest,
   HydroEvent,
   RainSeries,
@@ -56,6 +57,9 @@ const source = z
     attribution: z.string(),
     variables: z.array(z.string()).optional(),
     status: z.enum(['active', 'degraded', 'manual', 'experimental', 'planned']),
+    kind: z.enum(['observado', 'modelado', 'estimado']).optional(),
+    frequency: z.string().optional(),
+    requires_account: z.boolean().optional(),
     ingestion_method: z.string().optional(),
     last_verified_at: dateTime.nullable(),
     limitations: z.array(z.string()),
@@ -1347,6 +1351,30 @@ export const autoStationsSchema: z.ZodType<AutoStationsFile> = z
           stale: z.boolean(),
           latest: z.object(autoReading).strict().nullable(),
           observations: z.array(z.object({ ...autoReading, first_seen_at: dateTime }).strict()),
+        })
+        .strict(),
+    ),
+  })
+  .strict();
+
+export const externalSummarySchema: z.ZodType<ExternalSummary> = z
+  .object({
+    generated_at: dateTime,
+    notice: z.string(),
+    sources: z.array(
+      z
+        .object({
+          id: z.string(),
+          title: z.string(),
+          kind: z.enum(['observado', 'modelado', 'estimado']),
+          status: z.enum(['ok', 'failed', 'skipped']),
+          data_until: z.string().nullable(),
+          updated_at: z.string().nullable(),
+          latest: z.record(z.string(), z.unknown()).nullable(),
+          note: z.string().nullable().optional(),
+          verdict: z
+            .object({ status: z.enum(['contexto', 'candidata', 'no_mejora', 'sin_datos']), text: z.string() })
+            .strict(),
         })
         .strict(),
     ),
