@@ -2531,7 +2531,7 @@
       "result": "el agua del río llegó al terreno, a nivel del suelo",
       "previous_model_answer": "no llegaba (faltaban unos 1,5 m)",
       "previous_model_error_m": "≈ 1,5–1,6",
-      "surface_without_offset_msnm": "≈ 64,2"
+      "surface_without_offset_msnm": "≈ 64,1 (unos 4 cm bajo el relieve: con 9,17 m el punto queda en amarillo; en azul desde ≈ 9,2 m)"
     }
   ],
   "field_decision": "Desde S33 el azul («más probable») ya no resta el desvío satelital negativo: desvío aplicado = máx(medido, 0). El satélite no ve agua bajo techos ni árboles y en zonas con casas el azul subestimaba. Las métricas satelitales se siguen publicando como referencia; el ámbar y la regla del verde no cambian."

@@ -478,7 +478,8 @@ Las lecturas del Paraná que usa la web son las de `upstream/ina-*.json` (se act
 
 **Evidencia de campo** (observación ciudadana en Limpio, 27-12-2026): con el río en Asunción a 9,17 m el agua llegó al terreno, a
 nivel del suelo, donde el sitio decía «no llega, faltan unos 1,5 m». El relieve FABDEM del punto es 64,11 m s.n.m. y la superficie del
-agua sin desvío ≈ 64,2 m: el error (≈ 1,5–1,6 m) es prácticamente el desvío −1,62 m. Causa probable: el radar y el óptico no ven agua
+agua sin desvío ≈ 64,1 m: el error (≈ 1,5–1,6 m) es prácticamente el desvío −1,62 m. Aun sin desvío quedan unos 4 cm: con 9,17 m ese punto
+sale en amarillo («queda cerca») y pasa a azul desde ≈ 9,2 m. No se ajustó nada para forzarlo. Causa probable: el radar y el óptico no ven agua
 bajo techos ni árboles (38,9 % del área de calibración está construida o arbolada), así que el ajuste contra el satélite empujaba el
 agua hacia abajo. Es **un solo caso**: justifica dejar de restar, no calibrar algo nuevo.
 

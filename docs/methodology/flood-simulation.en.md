@@ -485,7 +485,8 @@ The Paraná readings used by the web are those of `upstream/ina-*.json` (updated
 
 **Field evidence** (citizen observation in Limpio, 27-12-2026): with the river at 9.17 m in Asunción the water reached the property at
 ground level where the site said "it does not reach, about 1.5 m short". FABDEM terrain at the point is 64.11 m a.s.l. and the water
-surface without the offset ≈ 64.2 m: the error (≈ 1.5–1.6 m) is practically the −1.62 m offset. Likely cause: radar and optical imagery
+surface without the offset ≈ 64.1 m: the error (≈ 1.5–1.6 m) is practically the −1.62 m offset. Even without the offset about 4 cm remain: at 9.17 m that point
+shows yellow ("close") and turns blue from ≈ 9.2 m. Nothing was tuned to force it. Likely cause: radar and optical imagery
 do not see water under roofs or trees (38.9 % of the calibration area is built-up or wooded), so fitting against the satellite pushed
 the water down. It is **a single case**: it justifies no longer subtracting, not fitting something new.
 
