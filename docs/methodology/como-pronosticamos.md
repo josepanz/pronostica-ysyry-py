@@ -160,6 +160,24 @@ Comparado directamente con el nivel de la DMH, **GloFAS solo acierta poco**: en 
 
 ---
 
+## Variables externas: de dónde vienen y si ayudan (S35)
+
+**Para niños:** además de mirar la bañera, preguntamos a otros: a las reglas que están muy arriba, a satélites y a computadoras de Europa. Pero antes de hacerles caso les tomamos examen con años viejos. Si no ayudan a adivinar mejor, los escuchamos como noticia y **no los usamos para adivinar**.
+
+| Dato | De dónde sale | Cuenta | ¿Para qué? | ¿Entra al pronóstico? |
+|---|---|---|---|---|
+| Ladário y Porto Murtinho | ANA Brasil | no | agua que viene bajando | sí, cuando gana el examen (`ridge_up`) |
+| GloFAS de hoy | Copernicus vía Open-Meteo | no | caudal estimado | sí, cuando gana el examen (`ridge_glofas`) |
+| 9 reglas del Pantanal | ANA Brasil | no | ver más arriba | no todavía; solo Miranda mejoró un poquito a 30 días |
+| Altura SWOT | satélite NASA/CNES | no | controlar el río desde el espacio | no; es un control |
+| Agua por radar (Sentinel-1) | Copernicus Data Space | gratis | cuánta superficie se moja | no; es un control |
+| GloFAS de meses, ERA5-Land, SEAS5 | Copernicus | gratis | suelo mojado, lluvia y caudal futuros | no; todavía sin datos (falta aceptar licencias) |
+| Lluvia IMERG | NASA | gratis | cuánto llovió | no; contexto |
+
+Cada fuente tiene su página en [docs/data-sources](../data-sources/) y los números están en `data/published/v1/external/evaluation.json`. La regla: una variable nueva solo es candidata si mejora al menos 2 % en 2010–2017 **y** no empeora desde 2018. Como se prueban muchas, una mejora chica puede ser pura suerte.
+
+---
+
 ## 5. Lo que tomamos del primer prototipo (LSTM de COVID)
 
 El punto de partida del proyecto fue un cuaderno con modelos LSTM autorregresivos para el número reproductivo de COVID, con ventanas de 7 a 42 días y "factores externos". De ahí tomamos y corregimos:

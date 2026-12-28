@@ -8,6 +8,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Ver
 
 Version 0.1 in progress.
 
+### Added
+
+- S35 external variables (experimental): 9 ANA Pantanal gauges, SWOT height, radar water (Copernicus Data Space) and, once their licences or permissions are accepted, seasonal GloFAS, ERA5-Land, SEAS5 and IMERG; independent backtest, a section in `/metodologia` and the `external` workflow. Nothing feeds the forecast yet.
+
 ### Fixed
 
 - **S33: the map showed less water than real in built-up areas.** Blue ("most likely") no longer subtracts the negative satellite offset (−1.62 m in Greater Asunción and Limpio, and that of each zone and stretch): applied offset = max(measured, 0). Reason: citizen observation in Limpio, 27-12-2026. Amber and the green rule are unchanged. In open ground blue may now show too much water.

@@ -160,6 +160,24 @@ Compared directly with the DMH level, **GloFAS only matches weakly**: in Asunci�
 
 ---
 
+## External variables: where they come from and whether they help (S35)
+
+**For children:** besides watching the bathtub, we ask others: gauges far upstream, satellites and computers in Europe. But first we give them an exam with old years. If they don't help us guess better, we listen to them as news and **don't use them to guess**.
+
+| Data | Source | Account | What for? | In the forecast? |
+|---|---|---|---|---|
+| Ladário and Porto Murtinho | ANA Brazil | no | water on its way down | yes, when it wins the exam (`ridge_up`) |
+| Today's GloFAS | Copernicus via Open-Meteo | no | estimated discharge | yes, when it wins the exam (`ridge_glofas`) |
+| 9 Pantanal gauges | ANA Brazil | no | looking further up | not yet; only Miranda improved slightly at 30 days |
+| SWOT height | NASA/CNES satellite | no | checking the river from space | no; a check |
+| Radar water (Sentinel-1) | Copernicus Data Space | free | how much ground gets wet | no; a check |
+| Seasonal GloFAS, ERA5-Land, SEAS5 | Copernicus | free | wet soil, future rain and discharge | no; no data yet (licences pending) |
+| IMERG rain | NASA | free | how much it rained | no; context |
+
+Each source has its page in [docs/data-sources](../data-sources/) and the numbers are in `data/published/v1/external/evaluation.json`. The rule: a new variable is only a candidate if it improves at least 2 % in 2010–2017 **and** does not get worse from 2018 on. With so many tests, a small gain can be pure luck.
+
+---
+
 ## 5. What we took from the first prototype (COVID LSTM)
 
 The project's starting point was a notebook with autoregressive LSTM models for the COVID reproduction number, with 7 to 42-day windows and "external factors". From it we took and corrected:

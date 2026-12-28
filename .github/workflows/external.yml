@@ -11,9 +11,6 @@ on:
         description: "Solo estas fuentes (ids separados por espacio); vacío = todas"
         type: string
         default: ""
-  push:
-    branches: [feat/s35-fuentes-cuenta]  # TEMPORAL: un workflow nuevo no se puede disparar a mano hasta que esté en main
-    paths: [".github/workflows/external.yml", "pipelines/pronostica_pipelines/external/**"]
 
 permissions:
   contents: write

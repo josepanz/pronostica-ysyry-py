@@ -8,6 +8,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 Versión 0.1 en curso.
 
+### Added
+
+- S35 variables externas (experimental): 9 reglas ANA del Pantanal, altura SWOT, agua por radar (Copernicus Data Space) y, cuando se aceptan sus licencias o permisos, GloFAS estacional, ERA5-Land, SEAS5 e IMERG; backtest independiente, sección en `/metodologia` y workflow `external`. Nada entra todavía al pronóstico.
+
 ### Fixed
 
 - **S33: el mapa marcaba menos agua de la real en zonas con casas.** El azul («más probable») ya no resta el desvío satelital negativo (−1,62 m en Gran Asunción y Limpio, y el de cada zona y tramo): desvío aplicado = máx(medido, 0). Motivo: observación ciudadana en Limpio, 27-12-2026. El ámbar y la regla del verde no cambian. En campo abierto el azul puede marcar agua de más.

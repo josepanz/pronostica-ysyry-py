@@ -310,3 +310,7 @@ incorporate new sources. Each `outlook/{estación}.reconstructed.json` declares 
 
 The corridor (`scenarios/corridor*`, `dem/corridor-*`) derives from FABDEM (**CC BY-NC-SA 4.0**, § 19), OpenStreetMap watercourses
 (ODbL, Overpass query of `flood corridor`), INA series (§ 15) and Sentinel-2 / JRC GSW for calibration (§ 12 and § 20).
+
+### S35 — External sources
+
+ANA Brazil (service licence pending verification), Copernicus GloFAS/CEMS, ERA5-Land and SEAS5 (Copernicus attribution; CC BY 4.0 on the CDS), NASA GPM IMERG and SWOT (open data with citation) and Copernicus Sentinel-1 (free use with attribution). Details and exact attribution in `pipelines/config/sources.yml` and `docs/data-sources/`.
