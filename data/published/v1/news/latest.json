@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T22:36:55Z",
+  "updated_at": "2026-12-28T03:10:19Z",
   "retention_days": 90,
   "max_items": 200,
   "sources": [
@@ -43,16 +43,65 @@
       "id": "adndigital",
       "outlet": "ADN Digital",
       "feed_url": "https://www.adndigital.com.py/feed/",
-      "ok": false
+      "ok": true
     }
   ],
   "items": [
+    {
+      "title": "Las inundaciones causadas por El Niño ya afectan a casi 50.000 familias en Paraguay",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-28T00:10:07Z",
+      "url": "https://www.abc.com.py/internacionales/2026/12/27/las-inundaciones-causadas-por-el-nino-ya-afectan-a-casi-50000-familias-en-paraguay/",
+      "summary": null
+    },
+    {
+      "title": "Yacyretá prevé descenso del Paraná, pero persiste riesgo de inundación",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-27T23:53:12Z",
+      "url": "https://www.abc.com.py/clima/2026/12/27/yacyreta-preve-descenso-del-parana-pero-persiste-riesgo-de-inundacion/",
+      "summary": null
+    },
+    {
+      "title": "Satélites revelan el avance de las inundaciones y fortalecen el monitoreo de los ríos del país",
+      "outlet": "La Nación",
+      "published_at": "2026-12-27T23:41:30Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/27/satelites-revelan-el-avance-de-las-inundaciones-y-fortalecen-el-monitoreo-de-los-rios-del-pais/",
+      "summary": "La Agencia Espacial utiliza imágenes satelitales y datos hidrológicos para medir las áreas anegadas y seguir las crecidas en Paraguay. Foto: Gentileza"
+    },
+    {
+      "title": "Panamá solicita apoyo para Paraguay y se suma a la respuesta internacional ante las inundaciones",
+      "outlet": "La Nación",
+      "published_at": "2026-12-27T23:14:11Z",
+      "url": "https://www.lanacion.com.py/politica/2026/12/27/panama-solicita-apoyo-para-paraguay-y-se-suma-a-la-respuesta-internacional-ante-las-inundaciones/",
+      "summary": "El mandatario panameño José Raúl Mulino pidió coordinar asistencia para el país, que ya recibe ayuda humanitaria de Brasil, Europa y otros organismos."
+    },
+    {
+      "title": "Río Paraguay llega a 9,20 metros en Asunción y establece un nuevo récord histórico de altura",
+      "outlet": "La Nación",
+      "published_at": "2026-12-27T23:12:52Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/27/rio-paraguay-llega-a-920-metros-en-asuncion-y-establece-un-nuevo-record-historico-de-altura/",
+      "summary": "El cauce volvió a subir en la capital y también registra niveles elevados en Alberdi y Pilar, según el último reporte de la ANNP."
+    },
+    {
+      "title": "La defensa costera que protege a Pilar en donde el río Paraguay alcanza 9,42 metros",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-27T23:00:56Z",
+      "url": "https://www.ultimahora.com/la-defensa-costera-que-protege-a-pilar-en-donde-el-rio-paraguay-alcanza-9-42-metros",
+      "summary": null
+    },
     {
       "title": "Baruja supervisa obras de drenaje en la ruta PY04 para proteger a Pilar de las inundaciones",
       "outlet": "La Nación",
       "published_at": "2026-12-27T22:18:18Z",
       "url": "https://www.lanacion.com.py/politica/2026/12/27/baruja-supervisa-obras-de-drenaje-en-la-ruta-py04-para-proteger-a-pilar-de-las-inundaciones/",
       "summary": "El ministro de Obras Públicas y Comunicaciones (MOPC), Juan Carlos Baruja, indicó que concretó este domingo en la localidad de Pilar, departamento de Ñeembucú la verificación de la culminación de…"
+    },
+    {
+      "title": "El río Paraguay marca un nuevo récord histórico al alcanzar los 9,20 metros en Asunción",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-27T22:14:11Z",
+      "url": "https://www.ultimahora.com/el-rio-paraguay-marca-un-nuevo-record-historico-al-alcanzar-los-9-20-metros-en-asuncion",
+      "summary": null
     },
     {
       "title": "Río Paraguay alcanza una nueva marca histórica y llega a los 9,20 metros en Asunción",
@@ -90,11 +139,25 @@
       "summary": "La evacuación preventiva avanza en Ñeembucú, mientras las autoridades habilitan refugios en Villeta y coordinan el traslado de los pobladores. Foto: Gentileza"
     },
     {
+      "title": "Video: Familias aprovechan las aguas que inundan la plaza para darse un chapuzón en Ayolas",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-27T20:32:16Z",
+      "url": "https://www.ultimahora.com/video-familias-aprovechan-las-aguas-que-inundan-la-plaza-para-darse-un-chapuzon-en-ayolas",
+      "summary": null
+    },
+    {
       "title": "Villa Hayes y Alberdi reubican sus sedes fiscales ante la crecida del río Paraguay",
       "outlet": "La Nación",
       "published_at": "2026-12-27T20:25:15Z",
       "url": "https://www.lanacion.com.py/pais/2026/12/27/villa-hayes-y-alberdi-reubican-sus-sedes-fiscales-ante-la-crecida-del-rio-paraguay/",
       "summary": "El avance del río motivó medidas preventivas en Villa Hayes y Alberdi para proteger al personal y mantener la atención ciudadana. Foto: Gentileza"
+    },
+    {
+      "title": "Continúan refuerzos del dique del vertedero Cateura para evitar contaminación de río Paraguay",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-27T19:57:19Z",
+      "url": "https://www.ultimahora.com/continuan-refuerzos-del-dique-del-vertedero-cateura-para-evitar-contaminacion-de-rio-paraguay",
+      "summary": null
     },
     {
       "title": "ANDE desconecta redes en zonas inundadas y refuerza el suministro eléctrico en albergues",
@@ -111,6 +174,13 @@
       "summary": "Estas aguas pueden contener desechos cloacales, basura, residuos químicos y restos de animales."
     },
     {
+      "title": "El Niño golpea a Latinoamérica con inundaciones, sequías y temperaturas récord",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-27T19:31:00Z",
+      "url": "https://www.ultimahora.com/el-nino-golpea-a-latinoamerica-con-inundaciones-sequias-y-temperaturas-record",
+      "summary": null
+    },
+    {
       "title": "Crecida del río Paraguay amenaza con aislar a Alberdi y pone en alerta a sus pobladores",
       "outlet": "La Nación",
       "published_at": "2026-12-27T19:26:32Z",
@@ -122,6 +192,13 @@
       "outlet": "ABC Color",
       "published_at": "2026-12-27T19:25:13Z",
       "url": "https://www.abc.com.py/clima/2026/12/27/humaita-bajo-agua-vecinos-cuestionan-al-intendente-y-las-inundaciones-amenazan-las-historicas-ruinas/",
+      "summary": null
+    },
+    {
+      "title": "Ñeembucú: MOPC repara un pozo en la ruta PY19 y refuerza defensas contra la crecida del río Paraguay",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-27T19:24:17Z",
+      "url": "https://www.ultimahora.com/neembucu-mopc-repara-un-pozo-en-la-ruta-py19-y-refuerza-defensas-contra-la-crecida-del-rio-paraguay",
       "summary": null
     },
     {
@@ -1369,83 +1446,6 @@
       "published_at": "2026-12-25T01:05:17Z",
       "url": "https://www.lanacion.com.py/politica/2026/12/24/ee-uu-ratifica-su-apoyo-a-paraguay-con-nuevas-donaciones-para-familias-afectadas-por-inundaciones/",
       "summary": "La Embajada destacó la asistencia a familias damnificadas y la coordinación con el Gobierno paraguayo ante la emergencia climática."
-    },
-    {
-      "title": "El río Paraguay sube en Asunción a 9,02 metros y supera récord de 1983",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-25T00:58:20Z",
-      "url": "https://www.ultimahora.com/el-rio-paraguay-sube-en-asuncion-a-9-02-metros-y-supera-record-de-1983",
-      "summary": null
-    },
-    {
-      "title": "Un adolescente de 14 años dona un cuadro para ayudar a familias afectadas por las inundaciones",
-      "outlet": "La Nación",
-      "published_at": "2026-12-25T00:45:08Z",
-      "url": "https://www.lanacion.com.py/pais/2026/12/24/un-adolescente-de-14-anos-dona-un-cuadro-para-ayudar-a-familias-afectadas-por-las-inundaciones/",
-      "summary": "Las muestras de solidaridad con los damnificados se multiplican en la ciudadanía. El desplazamiento de miles de familias por la crecida de los ríos ha demostrado una vez el espíritu generoso de los…"
-    },
-    {
-      "title": "El Puerto de Asunción enfrenta otra inundación",
-      "outlet": "La Nación",
-      "published_at": "2026-12-25T00:33:10Z",
-      "url": "https://www.lanacion.com.py/ojo/2026/12/24/el-puerto-de-asuncion-enfrenta-otra-inundacion/",
-      "summary": "La crecida del río Paraguay inundó el Puerto de Asunción y alcanzó los 9,01 metros, igualando el récord histórico de 1983. El avance del agua afectó calles, comercios y dependencias portuarias en…"
-    },
-    {
-      "title": "Cardenal pide al Estado soluciones duraderas ante crecidas y llama a una Navidad de \"puertas abiertas\"",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-25T00:00:00Z",
-      "url": "https://www.ultimahora.com/cardenal-pide-al-estado-soluciones-duraderas-ante-crecidas-y-llama-a-una-navidad-de-puertas-abiertas",
-      "summary": null
-    },
-    {
-      "title": "Inundaciones: EE.UU. anuncia más donaciones a Paraguay",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-24T22:43:31Z",
-      "url": "https://www.abc.com.py/politica/2026/12/24/inundaciones-eeuu-anuncia-mas-donaciones-a-paraguay/",
-      "summary": null
-    },
-    {
-      "title": "El río Paraguay sube en Asunción a 9,01 metros, nivel récord de 1983 en medio de El Niño",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-24T22:05:16Z",
-      "url": "https://www.abc.com.py/internacionales/2026/12/24/el-rio-paraguay-sube-en-asuncion-a-901-metros-nivel-record-de-1983-en-medio-de-el-nino/",
-      "summary": null
-    },
-    {
-      "title": "El río Paraguay iguala en Asunción el récord histórico de 1983 al alcanzar los 9,01 metros",
-      "outlet": "La Nación",
-      "published_at": "2026-12-24T21:42:58Z",
-      "url": "https://www.lanacion.com.py/pais/2026/12/24/el-rio-paraguay-iguala-en-asuncion-el-record-historico-de-1983-al-alcanzar-los-901-metros/",
-      "summary": "El río Paraguay llegó a 9,01 metros en Asunción, igualó la marca de 1983 y profundizó la preocupación por las inundaciones."
-    },
-    {
-      "title": "Concepción: río Paraguay presenta lento avance y ganaderos evitan que agua corte ruta PY05",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-24T21:24:18Z",
-      "url": "https://www.abc.com.py/clima/2026/12/24/concepcion-rio-paraguay-presenta-lento-avance-y-ganaderos-evitan-que-agua-corte-ruta-py05/",
-      "summary": null
-    },
-    {
-      "title": "Impactante crecida del río Paraguay iguala récord histórico de 1983 en Asunción",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-24T20:38:27Z",
-      "url": "https://www.ultimahora.com/impactante-crecida-del-rio-paraguay-iguala-record-historico-de-1983-en-asuncion",
-      "summary": null
-    },
-    {
-      "title": "Río Paraguay iguala su récord histórico de 1983 en Asunción",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-24T20:31:44Z",
-      "url": "https://www.abc.com.py/nacionales/2026/12/24/rio-paraguay-iguala-su-record-historico-de-1983-en-asuncion/",
-      "summary": null
-    },
-    {
-      "title": "Alto Paraguay registra leve bajante del río, pero cientos de familias siguen afectadas por inundaciones",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-24T20:15:13Z",
-      "url": "https://www.ultimahora.com/alto-paraguay-registra-leve-bajante-del-rio-pero-cientos-de-familias-siguen-afectadas-por-inundaciones",
-      "summary": null
     }
   ]
 }
