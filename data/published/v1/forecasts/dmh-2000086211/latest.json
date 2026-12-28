@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086211",
-  "issued_at": "2026-12-28T17:37:07Z",
+  "issued_at": "2026-12-28T21:12:50Z",
   "origin_date": "2026-12-28",
   "model_id": "hgb_diff+ana",
   "model_version": "eval-21d823d11181",
@@ -61,9 +61,9 @@
       "valid_date": "2027-01-01",
       "lead_days": 4,
       "model_id": "hgb_diff+ana",
-      "p10": 9.292,
-      "p50": 9.391,
-      "p90": 9.909,
+      "p10": 9.28,
+      "p50": 9.389,
+      "p90": 9.899,
       "interval_calibrated": true,
       "inputs": [
         {
@@ -87,9 +87,9 @@
       "valid_date": "2027-01-02",
       "lead_days": 5,
       "model_id": "hgb_diff+ana",
-      "p10": 9.262,
-      "p50": 9.387,
-      "p90": 10.072,
+      "p10": 9.285,
+      "p50": 9.408,
+      "p90": 10.079,
       "interval_calibrated": true,
       "inputs": [
         {
@@ -113,8 +113,8 @@
       "valid_date": "2027-01-03",
       "lead_days": 6,
       "model_id": "hgb_diff+ana",
-      "p10": 9.206,
-      "p50": 9.394,
+      "p10": 9.187,
+      "p50": 9.367,
       "p90": 10.264,
       "interval_calibrated": true,
       "inputs": [
@@ -139,9 +139,9 @@
       "valid_date": "2027-01-04",
       "lead_days": 7,
       "model_id": "hgb_diff+ana",
-      "p10": 9.152,
-      "p50": 9.345,
-      "p90": 10.373,
+      "p10": 9.166,
+      "p50": 9.348,
+      "p90": 10.388,
       "interval_calibrated": true,
       "inputs": [
         {
@@ -165,9 +165,9 @@
       "valid_date": "2027-01-05",
       "lead_days": 8,
       "model_id": "hgb_diff+ana",
-      "p10": 9.151,
-      "p50": 9.363,
-      "p90": 10.596,
+      "p10": 9.169,
+      "p50": 9.374,
+      "p90": 10.599,
       "interval_calibrated": true,
       "inputs": [
         {
@@ -191,9 +191,9 @@
       "valid_date": "2027-01-06",
       "lead_days": 9,
       "model_id": "hgb_diff+ana",
-      "p10": 9.064,
-      "p50": 9.335,
-      "p90": 10.803,
+      "p10": 9.116,
+      "p50": 9.383,
+      "p90": 10.839,
       "interval_calibrated": true,
       "inputs": [
         {
@@ -217,9 +217,9 @@
       "valid_date": "2027-01-07",
       "lead_days": 10,
       "model_id": "hgb_diff+ana",
-      "p10": 8.98,
-      "p50": 9.318,
-      "p90": 10.971,
+      "p10": 9.003,
+      "p50": 9.323,
+      "p90": 10.939,
       "interval_calibrated": false,
       "inputs": [
         {
@@ -243,9 +243,9 @@
       "valid_date": "2027-01-08",
       "lead_days": 11,
       "model_id": "hgb_diff+ana",
-      "p10": 8.896,
-      "p50": 9.263,
-      "p90": 11.188,
+      "p10": 8.889,
+      "p50": 9.265,
+      "p90": 11.19,
       "interval_calibrated": false,
       "inputs": [
         {
@@ -269,9 +269,9 @@
       "valid_date": "2027-01-09",
       "lead_days": 12,
       "model_id": "hgb_diff+ana",
-      "p10": 8.832,
-      "p50": 9.238,
-      "p90": 11.344,
+      "p10": 8.771,
+      "p50": 9.202,
+      "p90": 11.324,
       "interval_calibrated": false,
       "inputs": [
         {
@@ -295,9 +295,9 @@
       "valid_date": "2027-01-10",
       "lead_days": 13,
       "model_id": "hgb_diff+ana",
-      "p10": 8.734,
-      "p50": 9.172,
-      "p90": 11.564,
+      "p10": 8.761,
+      "p50": 9.217,
+      "p90": 11.59,
       "interval_calibrated": false,
       "inputs": [
         {

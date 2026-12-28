@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086134",
-  "generated_at": "2026-12-28T17:43:54Z",
+  "generated_at": "2026-12-28T21:21:47Z",
   "model_version": "0.1.0",
   "protocol": {
     "origins": "octubre–marzo, cada 3 días",
@@ -7634,7 +7634,7 @@
       "coverage": 0.768,
       "width_m": 3.34,
       "pinball_cal_m": 0.333,
-      "coverage_cal": 0.805,
+      "coverage_cal": 0.809,
       "width_cal_m": 3.944
     },
     {
