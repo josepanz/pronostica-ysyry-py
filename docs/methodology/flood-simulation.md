@@ -496,6 +496,8 @@ como referencia (`calibration.bias_m` en el manifest, `selected.bias_m` en `floo
 **Costo:** en campo abierto el azul ahora puede marcar agua de más. Falsa alarma de las zonas de 30 m contra Sentinel-2 (13 y 18-12),
 antes → ahora: Villeta 73/46 % → 83/49 %; Concepción 79/63 % → 81/68 %; Alberdi 89/80 % → 93/82 %; Pilar 80/78 % → 83/84 %.
 
+Falsa alarma del corredor (mismas pasadas de S31, por pasada), antes → ahora: Concepción–Rosario 71/52 % → 81/67 %; Rosario–Asunción 73/58/56 % → 80/82/72 %; Asunción–Alberdi 80/57/65 % → 88/73/85 %; Alberdi–Pilar 88/79/75 % → 95/89/87 %; Pilar–confluencia 89/92 % → 92/92 %; Confluencia–Itá Pirú 29/28/26 % → 36/36/33 %; Itá Corá–Itá Ibaté 24 % → 35 %.
+
 **Celdas en azul** (% de las celdas con dato de cada ráster; Paraguay con Asunción a 9,17 m del 27-12; Paraná con la última lectura):
 
 | Área / area | Desvío anterior / old offset (m) | Azul antes → ahora / blue before → after |

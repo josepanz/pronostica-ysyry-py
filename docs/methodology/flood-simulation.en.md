@@ -503,6 +503,8 @@ the S24 and S31 satellite metrics with offset describe the previous model. The o
 **Cost:** in open ground blue may now show too much water. False alarm of the 30 m zones against Sentinel-2 (13 and 18-12), before →
 after: Villeta 73/46 % → 83/49 %; Concepción 79/63 % → 81/68 %; Alberdi 89/80 % → 93/82 %; Pilar 80/78 % → 83/84 %.
 
+Corridor false alarm (same S31 passes, per pass), before → after: Concepción–Rosario 71/52 % → 81/67 %; Rosario–Asunción 73/58/56 % → 80/82/72 %; Asunción–Alberdi 80/57/65 % → 88/73/85 %; Alberdi–Pilar 88/79/75 % → 95/89/87 %; Pilar–confluence 89/92 % → 92/92 %; Confluence–Itá Pirú 29/28/26 % → 36/36/33 %; Itá Corá–Itá Ibaté 24 % → 35 %.
+
 **Blue cells** (% of cells with data in each raster; Paraguay with Asunción at 9.17 m on 27-12; Paraná with the latest reading):
 
 | Área / area | Desvío anterior / old offset (m) | Azul antes → ahora / blue before → after |
