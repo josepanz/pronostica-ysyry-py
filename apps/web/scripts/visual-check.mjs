@@ -1747,6 +1747,39 @@ async function e2eS27(width) {
   await ctx.close();
 }
 for (const w of [390, 1440]) await e2eS27(w);
+// S33 — estaciones automáticas: buscar «Liberación» muestra la del Jejuí; listado y ficha
+async function e2eS33(width) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors, `S33 @${width}`);
+  const fail = (m) => failures.push(`S33 @${width}: ${m}`);
+  await mockRain(page);
+  await page.goto(`${origin}${BASE}/me-llega-el-agua/`, { waitUntil: 'networkidle' });
+  await page.locator('#loc').fill('Liberación');
+  const hits = page.getByTestId('place-hits');
+  await hits.waitFor({ timeout: 15000 }).catch(() => fail('«Liberación»: sin sugerencias'));
+  await hits.getByRole('button').first().click();
+  const auto = page.getByTestId('estacion-automatica');
+  await auto.waitFor({ timeout: 20000 }).catch(() => fail('«Liberación»: no muestra la estación automática'));
+  const t = ((await page.getByTestId('fuera-del-mapa').textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ');
+  if (!/Río Jejuí/.test(t) || !/Liberación \(automática\)/.test(t) || !/Nivel: \d+,\d{2} m/.test(t)) fail(`«Liberación»: respuesta sin la automática del Jejuí: ${t.slice(0, 300)}`);
+  if ((await page.locator('.answer.tone-safe, .answer.tone-likely, .answer.tone-near').count()) > 0) fail('«Liberación»: inventa un veredicto');
+  answersLog.push(`@${width} S33 «Liberación» → ${t.slice(0, 220)}`);
+  await page.screenshot({ path: join(shots, `s33-liberacion-${width}.png`) });
+  await page.goto(`${origin}${BASE}/estaciones/`, { waitUntil: 'networkidle' });
+  const list = (await page.getByTestId('estaciones-automaticas').textContent().catch(() => '')) ?? '';
+  for (const r of ['Río Jejuí', 'Río Aguaray', 'Río Ypané', 'Río Tebicuary', 'Lago Ypacaraí', 'Río Yhaguy']) if (!list.includes(r)) fail(`/estaciones: falta el grupo ${r}`);
+  await page.goto(`${origin}${BASE}/estaciones/dmh-auto-jejui-liberacion/`, { waitUntil: 'networkidle' });
+  if (!/niveles de alerta/.test((await page.locator('main').textContent().catch(() => '')) ?? '')) fail('la ficha automática no avisa que no hay niveles de alerta');
+  await page.waitForSelector('main canvas', { timeout: 20000 }).catch(() => fail('la ficha automática no tiene gráfico'));
+  await page.screenshot({ path: join(shots, `s33-ficha-${width}.png`), fullPage: true });
+  const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+  if (sw > width) fail(`desborde horizontal: ${sw} > ${width}`);
+  for (const e of errors) consoleNotes.push(`S33 @${width}: ${e}`);
+  await ctx.close();
+}
+for (const w of [390, 1440]) await e2eS33(w);
 // Tema elegido a mano (encabezado): se impone al del sistema, persiste al recargar y las calles cercanas se leen.
 async function e2eTema(width, tema) {
   const contrario = tema === 'oscuro' ? 'light' : 'dark';

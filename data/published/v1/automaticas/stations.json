@@ -1,0 +1,324 @@
+{
+  "dataset": "dmh-auto-stations",
+  "version": "1",
+  "source_url": "https://www.meteorologia.gov.py/nivel-rio/indexautomatica.php",
+  "attribution": "Dirección de Meteorología e Hidrología (DMH/DINAC), Paraguay. Ubicaciones aproximadas © OpenStreetMap contributors (ODbL 1.0).",
+  "stale_days": 2,
+  "limitations": [
+    "La DMH no publica cero de escala, niveles de alerta, coordenadas ni código de estas estaciones: el número solo sirve para ver si sube o baja en ese punto.",
+    "Las ubicaciones son aproximadas (localidad o puente en OpenStreetMap), no la del sensor.",
+    "La fuente muestra solo la última lectura: la serie se acumula desde el 28-12-2026, con un valor por día (el último visto), sin control de calidad.",
+    "Una lectura con fecha de más de 2 días se marca como desactualizada."
+  ],
+  "stations": [
+    {
+      "id": "dmh-auto-jejui-liberacion",
+      "name": "Liberación (automática)",
+      "source_name": "Río Jejuí - Liberación - Dpto. San Pedro",
+      "river": "Jejuí",
+      "department": "San Pedro",
+      "location": {
+        "lat": -24.1921,
+        "lon": -56.435,
+        "precision": "approximate",
+        "note": "Ubicación aproximada: la localidad de Liberación (OpenStreetMap)."
+      },
+      "companion_station_id": null,
+      "status": "ok",
+      "stale": false,
+      "latest": {
+        "date": "2026-12-27",
+        "value": 0.96,
+        "change_cm": 0.0
+      },
+      "observations": [
+        {
+          "date": "2026-12-27",
+          "value": 0.96,
+          "change_cm": 0.0,
+          "first_seen_at": "2026-12-28T13:46:04Z"
+        }
+      ]
+    },
+    {
+      "id": "dmh-auto-aguaray-santa-rosa",
+      "name": "Santa Rosa del Aguaray (automática)",
+      "source_name": "Río Aguaray - Santa Rosa del Aguaray - Dpto. San Pedro",
+      "river": "Aguaray",
+      "department": "San Pedro",
+      "location": {
+        "lat": -23.8697,
+        "lon": -56.509,
+        "precision": "approximate",
+        "note": "Ubicación aproximada: el puente de la ruta PY08 sobre el Aguaray Guazú, junto a Santa Rosa del Aguaray (OpenStreetMap)."
+      },
+      "companion_station_id": null,
+      "status": "ok",
+      "stale": false,
+      "latest": {
+        "date": "2026-12-28",
+        "value": 2.09,
+        "change_cm": 3.0
+      },
+      "observations": [
+        {
+          "date": "2026-12-28",
+          "value": 2.09,
+          "change_cm": 3.0,
+          "first_seen_at": "2026-12-28T13:46:04Z"
+        }
+      ]
+    },
+    {
+      "id": "dmh-auto-ypane-azotey",
+      "name": "Puente del Ypané, Azotey (automática)",
+      "source_name": "Puente RN 3 - Río Ypané - Azotey - Dpto. Concepción",
+      "river": "Ypané",
+      "department": "Concepción",
+      "location": {
+        "lat": -23.4243,
+        "lon": -56.4929,
+        "precision": "approximate",
+        "note": "Ubicación aproximada: el puente de la ruta sobre el río Ypané cerca de Azotey (OpenStreetMap)."
+      },
+      "companion_station_id": null,
+      "status": "ok",
+      "stale": false,
+      "latest": {
+        "date": "2026-12-28",
+        "value": 1.33,
+        "change_cm": -2.0
+      },
+      "observations": [
+        {
+          "date": "2026-12-28",
+          "value": 1.33,
+          "change_cm": -2.0,
+          "first_seen_at": "2026-12-28T13:46:04Z"
+        }
+      ]
+    },
+    {
+      "id": "dmh-auto-naranjahai",
+      "name": "Naranjahai, Arroyos y Esteros (automática)",
+      "source_name": "Naranjahai - Arroyos y Esteros Dpto. Cordillera",
+      "river": "Paraguay",
+      "department": "Cordillera",
+      "location": {
+        "lat": -24.9757,
+        "lon": -57.2141,
+        "precision": "approximate",
+        "note": "Ubicación aproximada: Puerto Naranjahai (OpenStreetMap). La DMH la lista bajo «Río Paraguay»."
+      },
+      "companion_station_id": null,
+      "status": "ok",
+      "stale": true,
+      "latest": {
+        "date": "2026-10-24",
+        "value": 12.27,
+        "change_cm": 543.0
+      },
+      "observations": [
+        {
+          "date": "2026-10-24",
+          "value": 12.27,
+          "change_cm": 543.0,
+          "first_seen_at": "2026-12-28T13:46:04Z"
+        }
+      ]
+    },
+    {
+      "id": "dmh-auto-alberdi",
+      "name": "Alberdi (automática)",
+      "source_name": "Alberdi",
+      "river": "Paraguay",
+      "department": "Ñeembucú",
+      "location": {
+        "lat": -26.183,
+        "lon": -58.1383,
+        "precision": "approximate",
+        "note": "Ubicación aproximada: la estación convencional de la DMH en Alberdi (la DMH no publica dónde está el sensor automático)."
+      },
+      "companion_station_id": "dmh-2000086254",
+      "status": "ok",
+      "stale": false,
+      "latest": {
+        "date": "2026-12-28",
+        "value": 10.55,
+        "change_cm": 11.0
+      },
+      "observations": [
+        {
+          "date": "2026-12-28",
+          "value": 10.55,
+          "change_cm": 11.0,
+          "first_seen_at": "2026-12-28T13:46:04Z"
+        }
+      ]
+    },
+    {
+      "id": "dmh-auto-pilar",
+      "name": "Pilar (automática)",
+      "source_name": "Pilar",
+      "river": "Paraguay",
+      "department": "Ñeembucú",
+      "location": {
+        "lat": -26.8691,
+        "lon": -58.3289,
+        "precision": "approximate",
+        "note": "Ubicación aproximada: la estación convencional de la DMH en Pilar (la DMH no publica dónde está el sensor automático)."
+      },
+      "companion_station_id": "dmh-2000086255",
+      "status": "ok",
+      "stale": false,
+      "latest": {
+        "date": "2026-12-28",
+        "value": 9.51,
+        "change_cm": 9.0
+      },
+      "observations": [
+        {
+          "date": "2026-12-28",
+          "value": 9.51,
+          "change_cm": 9.0,
+          "first_seen_at": "2026-12-28T13:46:04Z"
+        }
+      ]
+    },
+    {
+      "id": "dmh-auto-tebicuary-yuty",
+      "name": "Yuty (automática)",
+      "source_name": "Yuty - Río Tebicuary",
+      "river": "Tebicuary",
+      "department": "Caazapá",
+      "location": {
+        "lat": -26.6141,
+        "lon": -56.2475,
+        "precision": "approximate",
+        "note": "Ubicación aproximada: la ciudad de Yuty (OpenStreetMap)."
+      },
+      "companion_station_id": null,
+      "status": "ok",
+      "stale": false,
+      "latest": {
+        "date": "2026-12-28",
+        "value": 4.4,
+        "change_cm": -7.0
+      },
+      "observations": [
+        {
+          "date": "2026-12-28",
+          "value": 4.4,
+          "change_cm": -7.0,
+          "first_seen_at": "2026-12-28T13:46:04Z"
+        }
+      ]
+    },
+    {
+      "id": "dmh-auto-tebicuary-villa-florida",
+      "name": "Villa Florida (automática)",
+      "source_name": "Villa Florida - Río Tebicuary",
+      "river": "Tebicuary",
+      "department": "Misiones",
+      "location": {
+        "lat": -26.4028,
+        "lon": -57.1295,
+        "precision": "approximate",
+        "note": "Ubicación aproximada: el puente de la ruta PY01 sobre el Tebicuary en Villa Florida (OpenStreetMap)."
+      },
+      "companion_station_id": null,
+      "status": "ok",
+      "stale": false,
+      "latest": {
+        "date": "2026-12-28",
+        "value": 5.56,
+        "change_cm": -5.0
+      },
+      "observations": [
+        {
+          "date": "2026-12-28",
+          "value": 5.56,
+          "change_cm": -5.0,
+          "first_seen_at": "2026-12-28T13:46:04Z"
+        }
+      ]
+    },
+    {
+      "id": "dmh-auto-ypacarai-san-bernardino",
+      "name": "San Bernardino (automática)",
+      "source_name": "CNSB - San Bernardino - Dpto. Cordillera",
+      "river": "Lago Ypacaraí",
+      "department": "Cordillera",
+      "location": {
+        "lat": -25.3088,
+        "lon": -57.2958,
+        "precision": "approximate",
+        "note": "Ubicación aproximada: la ciudad de San Bernardino (OpenStreetMap)."
+      },
+      "companion_station_id": null,
+      "status": "ok",
+      "stale": false,
+      "latest": {
+        "date": "2026-12-28",
+        "value": 1.36,
+        "change_cm": 6.0
+      },
+      "observations": [
+        {
+          "date": "2026-12-28",
+          "value": 1.36,
+          "change_cm": 6.0,
+          "first_seen_at": "2026-12-28T13:46:04Z"
+        }
+      ]
+    },
+    {
+      "id": "dmh-auto-yukyry-aregua",
+      "name": "Areguá, arroyo Yukyry (automática)",
+      "source_name": "Aregua - Arroyo Yukyrymi",
+      "river": "Yukyry",
+      "department": "Central",
+      "location": {
+        "lat": -25.3129,
+        "lon": -57.3847,
+        "precision": "approximate",
+        "note": "Ubicación aproximada: la ciudad de Areguá (OpenStreetMap)."
+      },
+      "companion_station_id": null,
+      "status": "maintenance",
+      "stale": true,
+      "latest": null,
+      "observations": []
+    },
+    {
+      "id": "dmh-auto-yhaguy-arroyos-y-esteros",
+      "name": "Arroyos y Esteros (automática)",
+      "source_name": "Arroyos y Esteros - Rio Yhahuy",
+      "river": "Yhaguy",
+      "department": "Cordillera",
+      "location": {
+        "lat": -25.0465,
+        "lon": -57.0537,
+        "precision": "approximate",
+        "note": "Ubicación aproximada: el puente de la ruta PY03 sobre el Yhaguy junto a Arroyos y Esteros (OpenStreetMap)."
+      },
+      "companion_station_id": null,
+      "status": "ok",
+      "stale": true,
+      "latest": {
+        "date": "2026-02-20",
+        "value": 0.04,
+        "change_cm": null
+      },
+      "observations": [
+        {
+          "date": "2026-02-20",
+          "value": 0.04,
+          "change_cm": null,
+          "first_seen_at": "2026-12-28T13:46:04Z"
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-28T13:46:04Z"
+}

@@ -45,6 +45,7 @@ The pipelines write to `data/published/v1/`; the web serves them at `<basePath>/
 | `news/latest.json` | `news.schema.json` |
 | `emas/stations.json` | `emas-stations.schema.json` |
 | `emas/latest.json` | `emas-latest.schema.json` |
+| `automaticas/stations.json` | `auto-stations.schema.json` |
 | `emas/daily/{año}.json` | `emas-daily.schema.json` |
 | `emas/recent.json` | `emas-recent.schema.json` |
 

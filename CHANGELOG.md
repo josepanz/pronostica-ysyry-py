@@ -8,8 +8,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 Versión 0.1 en curso.
 
+### Fixed
+
+- **S33: el mapa marcaba menos agua de la real en zonas con casas.** El azul («más probable») ya no resta el desvío satelital negativo (−1,62 m en Gran Asunción y Limpio, y el de cada zona y tramo): desvío aplicado = máx(medido, 0). Motivo: observación ciudadana en Limpio, 27-12-2026. El ámbar y la regla del verde no cambian. En campo abierto el azul puede marcar agua de más.
+
 ### Added
 
+- S33 estaciones automáticas de nivel de la DMH (experimental): adapter e ingesta cada 3 h, `/estaciones` por río con gráfico, referencia en `/me-llega-el-agua` cuando es la más cercana y «lectura más reciente (automática)» en Alberdi y Pilar. Contrato `auto-stations`.
 - S31 mapa de agua del corredor (experimental, no oficial): Concepción, Alberdi y Pilar activadas con el aviso «estimación muy incierta»; franja de 90 m a lo largo del río Paraguay (Vallemí → confluencia) y del Paraná (confluencia → Encarnación) en `/me-llega-el-agua`, `/mapa` y `/escenarios`, con aclaraciones por tramo, ceros oficiales en el Paraná y aviso de represas. Comando `flood corridor`, contrato `flood-corridor`.
 - Los textos de «dónde hay mapa» salen de los archivos publicados.
 

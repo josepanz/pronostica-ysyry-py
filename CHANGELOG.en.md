@@ -8,8 +8,13 @@ Format based on [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Ver
 
 Version 0.1 in progress.
 
+### Fixed
+
+- **S33: the map showed less water than real in built-up areas.** Blue ("most likely") no longer subtracts the negative satellite offset (−1.62 m in Greater Asunción and Limpio, and that of each zone and stretch): applied offset = max(measured, 0). Reason: citizen observation in Limpio, 27-12-2026. Amber and the green rule are unchanged. In open ground blue may now show too much water.
+
 ### Added
 
+- S33 DMH automatic river level stations (experimental): adapter and ingestion every 3 h, `/estaciones` grouped by river with charts, a reference in `/me-llega-el-agua` when it is the closest one, and «lectura más reciente (automática)» *("latest reading (automatic)")* for Alberdi and Pilar. `auto-stations` contract.
 - S31 corridor water map (experimental, unofficial): Concepción, Alberdi and Pilar activated with the notice «estimación muy incierta» *("very uncertain estimate")*; 90 m strip along the Paraguay River (Vallemí → confluence) and the Paraná (confluence → Encarnación) on `/me-llega-el-agua`, `/mapa` and `/escenarios`, with notices per stretch, official zeros on the Paraná and a dam warning. `flood corridor` command, `flood-corridor` contract.
 - The texts about where there is a map now come from the published files.
 

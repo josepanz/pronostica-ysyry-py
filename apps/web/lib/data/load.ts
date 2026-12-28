@@ -1,7 +1,8 @@
 import type { z } from 'zod';
-import type { Affected, ReturnPeriods, EmasDaily, EmasLatest, EmasRecent, EmasStations, Outlook, OutlookHistory, PlacesIndex, UpstreamIndex, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, News, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, PluvialManifest, ScenarioManifest, FloodZones, FloodCorridor, UpstreamSeriesData, PoiData, WaterProfile, PilotRoads, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
+import type { AutoStationsFile, Affected, ReturnPeriods, EmasDaily, EmasLatest, EmasRecent, EmasStations, Outlook, OutlookHistory, PlacesIndex, UpstreamIndex, ReconstructedSeries, GlofasFit, GlofasForecast, GlofasSeries, PressLevels, News, AnnualExtremes, CorrectionsFile, DemManifest, Evaluation, Forecast, HydroEvent, HydroManifest, RainSeries, RunsFile, SarFloodedArea, SarManifest, PluvialManifest, ScenarioManifest, FloodZones, FloodCorridor, UpstreamSeriesData, PoiData, WaterProfile, PilotRoads, Series, SourcesFile, StationsFile, TrendError } from '../contracts';
 import {
   affectedSchema,
+  autoStationsSchema,
   returnPeriodsSchema,
   annualExtremesSchema,
   correctionsSchema,
@@ -84,6 +85,7 @@ async function load<T>(read: ReadText, relPath: string, schema: z.ZodType<T>): P
 export interface DataLoader {
   sources(): Promise<Loaded<SourcesFile>>;
   stations(): Promise<Loaded<StationsFile>>;
+  autoStations(): Promise<Loaded<AutoStationsFile>>;
   series(stationId: string): Promise<Loaded<Series>>;
   runs(): Promise<Loaded<RunsFile>>;
   event(code: string): Promise<Loaded<HydroEvent>>;
@@ -127,6 +129,7 @@ export function createDataLoader(read: ReadText): DataLoader {
   return {
     sources: () => load(read, 'sources.json', sourcesSchema),
     stations: () => load(read, 'stations.json', stationsSchema),
+    autoStations: () => load(read, 'automaticas/stations.json', autoStationsSchema),
     series: (id) => load(read, `series/${id}.json`, seriesSchema),
     runs: () => load(read, 'ingestion/runs.json', runsSchema),
     event: (code) => load(read, `events/${code}.json`, eventSchema),

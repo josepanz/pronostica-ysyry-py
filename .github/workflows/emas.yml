@@ -46,17 +46,22 @@ jobs:
           else
             python -m pronostica_pipelines ingest emas
           fi
-      # Solo toca data/published/v1/emas; si la ingesta diaria empujó entretanto, se rebasa y se reintenta.
+      # S33: nivel en las estaciones automáticas (1 pedido; la fuente solo muestra la última lectura y se acumula acá).
+      - name: Ingesta estaciones automáticas de nivel (falla suave)
+        continue-on-error: true
+        run: python -m pronostica_pipelines ingest automaticas
+      # Solo toca data/published/v1/{emas,automaticas}; si la ingesta diaria empujó entretanto, se rebasa y se reintenta.
       - name: Publicar cambios
         run: |
-          if [ -z "$(git status --porcelain data/published/v1/emas)" ]; then
-            echo "Sin cambios en data/published/v1/emas"
+          paths="data/published/v1/emas data/published/v1/automaticas"
+          if [ -z "$(git status --porcelain $paths)" ]; then
+            echo "Sin cambios en $paths"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/published/v1/emas
-          git commit -m "data: EMAS DMH $(date -u +%FT%H:%MZ)"
+          git add $paths
+          git commit -m "data: EMAS y niveles automáticos DMH $(date -u +%FT%H:%MZ)"
           for i in 1 2 3 4 5; do
             if git push; then exit 0; fi
             echo "push rechazado (intento $i); se rebasa sobre origin/${GITHUB_REF_NAME}"

@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { AutoStationView } from '@/components/AutoStationView';
+import { COMPANION_NOTE, changeText, newerCompanion } from '@/lib/places/auto';
 import { AnnualExtremesSection } from '@/components/AnnualExtremesSection';
 import { GlofasPressSection } from '@/components/GlofasPressSection';
 import { StationRain } from '@/components/StationRain';
@@ -31,6 +34,8 @@ const PLACEHOLDER_ID = 'sin-datos';
 export async function generateStaticParams(): Promise<{ id: string }[]> {
   const stations = await serverData.stations();
   const ids = stations.status === 'ok' ? stations.data.stations.map((s) => s.id) : [];
+  const autos = await serverData.autoStations();
+  if (autos.status === 'ok') ids.push(...autos.data.stations.map((s) => s.id));
   return (ids.length > 0 ? ids : [PLACEHOLDER_ID]).map((id) => ({ id }));
 }
 
@@ -43,6 +48,9 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
   const { id } = await params;
   const stations = await serverData.stations();
   const station = stations.status === 'ok' ? stations.data.stations.find((s) => s.id === id) : undefined;
+  const autos = await serverData.autoStations();
+  const auto = autos.status === 'ok' ? autos.data.stations.find((s) => s.id === id) : undefined;
+  if (auto && autos.status === 'ok') return <AutoStationView station={auto} file={autos.data} />;
   if (!station) {
     return (
       <>
@@ -53,6 +61,7 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
       </>
     );
   }
+  const companion = autos.status === 'ok' ? newerCompanion(autos.data.stations, id, station.latest?.date) : null;
   const series = await serverData.series(id);
   const extremes = await serverData.annualExtremes(id);
   const corrections = await serverData.corrections(id);
@@ -83,6 +92,12 @@ export default async function EstacionPage({ params }: { params: Promise<{ id: s
         <p>Última lectura: <strong>{formatMeters(station.latest.value)}</strong> el {formatDate(station.latest.date)}.</p>
       ) : (
         <p>Sin lectura todavía.</p>
+      )}
+      {companion?.latest && (
+        <p data-testid="lectura-automatica">
+          Lectura más reciente (automática): <strong>{formatMeters(companion.latest.value)}</strong> el {formatDate(companion.latest.date)}; {changeText(companion.latest.change_cm)}. {COMPANION_NOTE}{' '}
+          <Link href={`/estaciones/${companion.id}/`}>Ver la estación automática</Link>
+        </p>
       )}
       {station.location && (
         <p className="muted">

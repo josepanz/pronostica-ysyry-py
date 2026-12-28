@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import type { Outlook, Station, UpstreamStationSummary } from '@/lib/contracts';
+import type { AutoStation, Outlook, Station, UpstreamStationSummary } from '@/lib/contracts';
+import { COMPANION_NOTE, changeText, newerCompanion, riverLabel } from '@/lib/places/auto';
 import { pairedGauge, shortTrend, trendText, withApproxLocations, type ShortTrend } from '@/lib/places/rivers';
 import { clientData } from '@/lib/data/client';
 import { dayMonth, meters, type CitizenScenario } from '@/lib/citizen/simple';
@@ -15,16 +16,19 @@ export function OutsideRiver({ name, lat, lon, scenario = 'probable', covered }:
   const [stations, setStations] = useState<Station[] | null>(null);
   const [outlook, setOutlook] = useState<{ id: string; data: Outlook | null } | null>(null);
   const [gauges, setGauges] = useState<UpstreamStationSummary[]>([]);
+  const [autos, setAutos] = useState<AutoStation[]>([]);
   const [trends, setTrends] = useState<Record<string, ShortTrend | null>>({});
   useEffect(() => {
     let alive = true;
     void clientData.stations().then((r) => alive && setStations(r.status === 'ok' ? withApproxLocations(r.data.stations) : []));
+    void clientData.autoStations().then((r) => alive && setAutos(r.status === 'ok' ? r.data.stations : [])).catch(() => undefined);
     void clientData.upstreamIndex().then((r) => alive && setGauges(r.status === 'ok' ? r.data.stations : [])).catch(() => undefined);
     return () => {
       alive = false;
     };
   }, []);
-  const info = useMemo(() => (stations ? classifyOutside(lat, lon, stations, covered) : null), [stations, lat, lon, covered]);
+  const today = useMemo(() => todayInAsuncion(new Date()), []);
+  const info = useMemo(() => (stations ? classifyOutside(lat, lon, stations, covered, autos, today) : null), [stations, lat, lon, covered, autos, today]);
   const river = info?.station.river;
   const stationId = info && (river === 'Paraguay' || isParanaOutlook(info.station.id)) ? info.station.id : null;
   const mainId = info?.station.id;
@@ -49,12 +53,13 @@ export function OutsideRiver({ name, lat, lon, scenario = 'probable', covered }:
       alive = false;
     };
   }, [stationId]);
-  const today = useMemo(() => todayInAsuncion(new Date()), []);
   const usable = outlook && outlook.id === stationId ? usableOutlook(outlook.data, today) : null;
 
   if (!stations) return <p role="status">Buscando la estación del río más cercana…</p>;
   if (!info) return <div className="msg msg-warn" role="status">{`${name}: sin estaciones del río con ubicación publicada.`}</div>;
   const s = info.station;
+  const auto = info.auto;
+  const companion = newerCompanion(autos, s.id, s.latest?.date);
   const keys = usable?.key_dates?.slice(0, 3) ?? [];
   const pair = river === 'Paraná' ? pairedGauge(s, gauges) : null;
   const withheld = outlook && outlook.id === stationId && outlook.data?.status === 'withheld' ? outlook.data.withheld_reasons?.[0] : null;
@@ -63,11 +68,25 @@ export function OutsideRiver({ name, lat, lon, scenario = 'probable', covered }:
       <h3 id="fuera-mapa">Río cerca de {name}</h3>
       <p className="msg msg-warn" role="note"><strong>{info.headline}</strong></p>
       {info.notes.map((n) => <p key={n} className="muted">{n}</p>)}
+      {auto?.station.latest && (
+        <div data-testid="estacion-automatica">
+          <p>
+            Estación automática más cercana: <strong>{auto.station.name}</strong> ({riverLabel(auto.station.river)}, a {formatDistance(auto.km * 1000)}). Nivel: <strong>{meters(auto.station.latest.value)} m</strong> el {dayMonth(auto.station.latest.date)}; {changeText(auto.station.latest.change_cm)}.{' '}
+            <Link href={`/estaciones/${auto.station.id}/`} prefetch={false}>Ver la estación automática</Link>
+          </p>
+          <p className="muted">{auto.station.location.note}</p>
+        </div>
+      )}
       <p data-testid="estacion-cercana">
-        Estación más cercana: <strong>{s.name}</strong> (río {s.river ?? '—'}, a {formatDistance(info.km * 1000)}).{' '}
+        {auto ? 'Estación convencional más cercana' : 'Estación más cercana'}: <strong>{s.name}</strong> (río {s.river ?? '—'}, a {formatDistance(info.km * 1000)}).{' '}
         {s.latest ? <>Último nivel: <strong>{meters(s.latest.value)} m</strong> el {dayMonth(s.latest.date)}.</> : 'Sin lectura reciente.'}{' '}
         <Link href={`/estaciones/${s.id}/`} prefetch={false}>Ver la estación</Link>
       </p>
+      {companion?.latest && (
+        <p data-testid="lectura-automatica">
+          Lectura más reciente (automática): <strong>{meters(companion.latest.value)} m</strong> el {dayMonth(companion.latest.date)}; {changeText(companion.latest.change_cm)}. {COMPANION_NOTE}
+        </p>
+      )}
       {trends[s.id] !== undefined && <p data-testid="tendencia-estacion">{trendText(trends[s.id] ?? null)}</p>}
       {s.location?.precision === 'approximate' && <p className="muted">{s.location.note}</p>}
       {pair?.gauge.latest && (

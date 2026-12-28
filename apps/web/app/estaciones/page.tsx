@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { AUTO_NO_REFERENCE } from '@/components/AutoStationView';
+import { changeText, groupByAutoRiver, riverLabel, statusText } from '@/lib/places/auto';
+import { todayInAsuncion } from '@/lib/scenarios/trend';
 import { DataProblem, Disclaimer } from '@/components/Notices';
 import { Freshness } from '@/components/StatusIcon';
 import { serverData } from '@/lib/data/server';
@@ -14,6 +17,8 @@ export default async function Estaciones() {
   const stations = await serverData.stations();
   const rows = stations.status === 'ok' ? sortStations(stations.data.stations) : [];
   const without = countWithoutLocation(rows);
+  const autos = await serverData.autoStations();
+  const today = todayInAsuncion(new Date());
   const upstream = await serverData.upstreamIndex();
   const parana = upstream.status === 'ok' ? upstream.data.stations.filter((g) => g.river === 'Paraná') : [];
 
@@ -68,6 +73,33 @@ export default async function Estaciones() {
             </section>
           ))}
         </>
+      )}
+      {autos.status === 'ok' && autos.data.stations.length > 0 && (
+        <section aria-labelledby="automaticas" data-testid="estaciones-automaticas">
+          <h2 id="automaticas">Estaciones automáticas de la DMH (afluentes, lago y Paraguay)</h2>
+          <p className="msg msg-warn" role="note">{AUTO_NO_REFERENCE} Las ubicaciones son aproximadas.</p>
+          {groupByAutoRiver(autos.data.stations).map(([river, list]) => (
+            <div className="table-wide" key={river}>
+              <table>
+                <caption>{riverLabel(river)}</caption>
+                <thead>
+                  <tr><th scope="col">Estación</th><th scope="col">Último valor</th><th scope="col">Fecha</th><th scope="col">Variación diaria</th><th scope="col">Estado</th></tr>
+                </thead>
+                <tbody>
+                  {list.map((s) => (
+                    <tr key={s.id}>
+                      <th scope="row"><Link href={`/estaciones/${s.id}/`}>{s.name}</Link></th>
+                      <td>{s.latest ? formatMeters(s.latest.value) : 'Sin lectura'}</td>
+                      <td>{s.latest ? formatDate(s.latest.date) : '—'}</td>
+                      <td>{s.latest ? changeText(s.latest.change_cm) : '—'}</td>
+                      <td>{statusText(s, today)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+        </section>
       )}
       {parana.length > 0 && (
         <section aria-labelledby="escalas-argentinas">

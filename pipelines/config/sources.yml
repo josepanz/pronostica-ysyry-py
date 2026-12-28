@@ -36,6 +36,21 @@ sources:
       - Sin control de calidad; valores extremos se publican tal cual. Muchas estaciones no transmiten al día (en 2026-12-21, 47 de 97 sí).
       - Las estaciones que no transmiten al día se muestran en gris y no se usan para «lluvia medida cerca» (≤ 25 km, criterio propio).
       - La página invita a consumir emas/data.json directamente, pero no publica licencia ni términos de uso.
+  - id: dmh-automaticas
+    organization: Dirección de Meteorología e Hidrología (DMH), Paraguay
+    name: Nivel del río – estaciones automáticas
+    url: https://www.meteorologia.gov.py/nivel-rio/indexautomatica.php
+    terms_url: null
+    license: desconocida — pendiente de verificación
+    attribution: Dirección de Meteorología e Hidrología (DMH), Paraguay
+    variables: [nivel_del_rio]
+    status: active
+    ingestion_method: Cada 3 h (emas.yml), 1 pedido a la tabla HTML pública (solo la última lectura de cada estación) y acumulación diaria propia
+    last_verified_at: "2026-12-28T00:00:00Z"
+    limitations:
+      - Sin código de estación, coordenadas, cero de escala ni niveles de alerta publicados; las ubicaciones son aproximadas (OpenStreetMap) y el nivel solo sirve para ver la tendencia.
+      - La tabla muestra solo la última lectura; algunas estaciones están en mantenimiento o con fechas viejas.
+      - Sin términos de uso ni licencia verificados.
   - id: dmh-anuarios
     organization: Dirección de Meteorología e Hidrología (DMH), Paraguay
     name: Anuarios Hidrológicos (valores diarios del nivel del río, 16 estaciones, 2021–2025)

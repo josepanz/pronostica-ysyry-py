@@ -1,0 +1,94 @@
+# S33: estaciones AUTOMÁTICAS de nivel de la DMH (indexautomatica.php). La fuente no publica código, coordenadas, cero de escala ni
+# niveles de alerta. La clave es el nombre tal cual figura en la tabla (`source_name`); si la DMH lo cambia, la fila queda sin
+# reconocer y se informa. Las coordenadas son APROXIMADAS: localidad o puente ubicado en OpenStreetMap (ODbL), nunca el sensor.
+stations:
+  - id: dmh-auto-jejui-liberacion
+    source_name: "Río Jejuí - Liberación - Dpto. San Pedro"
+    name: "Liberación (automática)"
+    river: "Jejuí"
+    department: "San Pedro"
+    lat: -24.1921
+    lon: -56.4350
+    place: "la localidad de Liberación (OpenStreetMap)"
+  - id: dmh-auto-aguaray-santa-rosa
+    source_name: "Río Aguaray - Santa Rosa del Aguaray - Dpto. San Pedro"
+    name: "Santa Rosa del Aguaray (automática)"
+    river: "Aguaray"
+    department: "San Pedro"
+    lat: -23.8697
+    lon: -56.5090
+    place: "el puente de la ruta PY08 sobre el Aguaray Guazú, junto a Santa Rosa del Aguaray (OpenStreetMap)"
+  - id: dmh-auto-ypane-azotey
+    source_name: "Puente RN 3 - Río Ypané - Azotey - Dpto. Concepción"
+    name: "Puente del Ypané, Azotey (automática)"
+    river: "Ypané"
+    department: "Concepción"
+    lat: -23.4243
+    lon: -56.4929
+    place: "el puente de la ruta sobre el río Ypané cerca de Azotey (OpenStreetMap)"
+  - id: dmh-auto-naranjahai
+    source_name: "Naranjahai - Arroyos y Esteros Dpto. Cordillera"
+    name: "Naranjahai, Arroyos y Esteros (automática)"
+    river: "Paraguay"
+    department: "Cordillera"
+    lat: -24.9757
+    lon: -57.2141
+    place: "Puerto Naranjahai (OpenStreetMap). La DMH la lista bajo «Río Paraguay»"
+  - id: dmh-auto-alberdi
+    source_name: "Alberdi"
+    name: "Alberdi (automática)"
+    river: "Paraguay"
+    department: "Ñeembucú"
+    lat: -26.1830
+    lon: -58.1383
+    place: "la estación convencional de la DMH en Alberdi (la DMH no publica dónde está el sensor automático)"
+    companion_station_id: dmh-2000086254
+  - id: dmh-auto-pilar
+    source_name: "Pilar"
+    name: "Pilar (automática)"
+    river: "Paraguay"
+    department: "Ñeembucú"
+    lat: -26.8691
+    lon: -58.3289
+    place: "la estación convencional de la DMH en Pilar (la DMH no publica dónde está el sensor automático)"
+    companion_station_id: dmh-2000086255
+  - id: dmh-auto-tebicuary-yuty
+    source_name: "Yuty - Río Tebicuary"
+    name: "Yuty (automática)"
+    river: "Tebicuary"
+    department: "Caazapá"
+    lat: -26.6141
+    lon: -56.2475
+    place: "la ciudad de Yuty (OpenStreetMap)"
+  - id: dmh-auto-tebicuary-villa-florida
+    source_name: "Villa Florida - Río Tebicuary"
+    name: "Villa Florida (automática)"
+    river: "Tebicuary"
+    department: "Misiones"
+    lat: -26.4028
+    lon: -57.1295
+    place: "el puente de la ruta PY01 sobre el Tebicuary en Villa Florida (OpenStreetMap)"
+  - id: dmh-auto-ypacarai-san-bernardino
+    source_name: "CNSB - San Bernardino - Dpto. Cordillera"
+    name: "San Bernardino (automática)"
+    river: "Lago Ypacaraí"
+    department: "Cordillera"
+    lat: -25.3088
+    lon: -57.2958
+    place: "la ciudad de San Bernardino (OpenStreetMap)"
+  - id: dmh-auto-yukyry-aregua
+    source_name: "Aregua - Arroyo Yukyrymi"
+    name: "Areguá, arroyo Yukyry (automática)"
+    river: "Yukyry"
+    department: "Central"
+    lat: -25.3129
+    lon: -57.3847
+    place: "la ciudad de Areguá (OpenStreetMap)"
+  - id: dmh-auto-yhaguy-arroyos-y-esteros
+    source_name: "Arroyos y Esteros - Rio Yhahuy"
+    name: "Arroyos y Esteros (automática)"
+    river: "Yhaguy"
+    department: "Cordillera"
+    lat: -25.0465
+    lon: -57.0537
+    place: "el puente de la ruta PY03 sobre el Yhaguy junto a Arroyos y Esteros (OpenStreetMap)"
