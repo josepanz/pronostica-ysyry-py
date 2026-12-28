@@ -376,7 +376,7 @@ export interface ScenarioGauge {
   accessed_on: string;
   verification: Record<string, unknown>;
   distance_assumption: string;
-  /** S24: desvío vertical calibrado con agua observada por satélite (m). Se suma a la cota del agua. */
+  /** Desvío vertical aplicado (m), se suma a la cota del agua. S33: máx(medido con satélite, 0); nunca resta. */
   calibration_bias_m?: number;
   calibration_bias_sd_m?: number;
 }
@@ -1103,4 +1103,37 @@ export interface UpstreamStationSummary {
 
 export interface UpstreamIndex {
   stations: UpstreamStationSummary[];
+}
+
+/* ---------- S33: estaciones automáticas de nivel de la DMH (automaticas/stations.json) ---------- */
+export interface AutoReading {
+  date: string;
+  value: number;
+  /** Variación diaria que publica la DMH (cm); null si dice S/D. */
+  change_cm: number | null;
+}
+export interface AutoStation {
+  id: string;
+  name: string;
+  source_name: string;
+  /** Río o lago, sin la palabra «Río» (p. ej. «Jejuí», «Lago Ypacaraí»). */
+  river: string;
+  department: string;
+  location: { lat: number; lon: number; precision: 'approximate'; note: string };
+  /** Estación convencional de la misma ciudad (Alberdi, Pilar); los valores pueden diferir. */
+  companion_station_id: string | null;
+  status: 'ok' | 'maintenance' | 'no_data' | 'missing';
+  stale: boolean;
+  latest: AutoReading | null;
+  observations: (AutoReading & { first_seen_at: string })[];
+}
+export interface AutoStationsFile {
+  dataset: 'dmh-auto-stations';
+  version: string;
+  generated_at: string;
+  source_url: string;
+  attribution: string;
+  stale_days: number;
+  limitations: string[];
+  stations: AutoStation[];
 }

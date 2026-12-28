@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { AutoStationsFile } from './contracts';
 import type {
   Affected,
   ReturnPeriods,
@@ -1315,6 +1316,37 @@ export const upstreamIndexSchema: z.ZodType<UpstreamIndex> = z
           glofas_point: z.string().nullable(),
           recent: z.array(z.tuple([date, z.number()])).optional(),
           reference_levels: z.object({ alert_m: z.number(), evacuation_m: z.number(), source: z.string(), source_url: z.string() }).strict().optional(),
+        })
+        .strict(),
+    ),
+  })
+  .strict();
+
+/* ---------- S33: estaciones automáticas de nivel ---------- */
+const autoReading = { date, value: z.number(), change_cm: z.number().nullable() };
+export const autoStationsSchema: z.ZodType<AutoStationsFile> = z
+  .object({
+    dataset: z.literal('dmh-auto-stations'),
+    version: z.string(),
+    generated_at: dateTime,
+    source_url: z.string(),
+    attribution: z.string(),
+    stale_days: z.number().int(),
+    limitations: z.array(z.string()),
+    stations: z.array(
+      z
+        .object({
+          id: z.string(),
+          name: z.string(),
+          source_name: z.string(),
+          river: z.string(),
+          department: z.string(),
+          location: z.object({ lat: z.number(), lon: z.number(), precision: z.literal('approximate'), note: z.string() }).strict(),
+          companion_station_id: z.string().nullable(),
+          status: z.enum(['ok', 'maintenance', 'no_data', 'missing']),
+          stale: z.boolean(),
+          latest: z.object(autoReading).strict().nullable(),
+          observations: z.array(z.object({ ...autoReading, first_seen_at: dateTime }).strict()),
         })
         .strict(),
     ),

@@ -53,6 +53,16 @@ def agreement(sim: np.ndarray, obs: np.ndarray, domain: np.ndarray) -> Agreement
     return Agreement(iou, r, 1 - p if tp + fp else 0.0, f2, int(o.sum()), int(s.sum()))
 
 
+def applied_offset(measured_m: float) -> float:
+    """Desvío que se APLICA al azul (S33): nunca negativo.
+
+    El desvío medido con satélite puede ser negativo (−1,62 m en el piloto), pero el radar y el óptico no ven agua bajo techos
+    y árboles: en zonas con casas eso hacía que el azul subestimara (observación ciudadana en Limpio, 27-12-2026). El valor
+    medido se sigue publicando como referencia; al agua solo se le suma si es positivo.
+    """
+    return max(float(measured_m), 0.0)
+
+
 def simulate(connect: np.ndarray, surface_row: np.ndarray, offset_m: float) -> np.ndarray:
     """Agua simulada: celdas con nivel de conexión ≤ cota del agua de su fila + desvío. `surface_row`: (alto,) m s.n.m."""
     return (connect != NODATA_LEVEL) & (connect <= (surface_row + offset_m)[:, None])

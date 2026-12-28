@@ -1,6 +1,6 @@
 """CLI de pronostica_pipelines.
 
-ingest {dmh,emas,dem,anuarios,hydro-osm,poi,hydro-siaguapy,chirps,sentinel1,glofas,ana,ina,press,news,affected,return-periods,catalog,all} | db sync | evaluate {baselines,operational}
+ingest {dmh,emas,automaticas,dem,anuarios,hydro-osm,poi,hydro-siaguapy,chirps,sentinel1,glofas,ana,ina,press,news,affected,return-periods,catalog,all} | db sync | evaluate {baselines,operational}
 | forecast {run,outlook} | scenarios build | flood {build,zones} | analyze chirps-sensitivity
 """
 
@@ -48,6 +48,7 @@ def main(argv: list[str] | None = None) -> int:
             "press",
             "news",
             "emas",
+            "automaticas",
             "affected",
             "return-periods",
             "catalog",
@@ -156,7 +157,7 @@ def main(argv: list[str] | None = None) -> int:
 
         m = flood_build(Paths(), refresh_optical=args.refresh_optical, refresh_roads=args.refresh_roads)
         print(
-            f"flood build: {m['file']['path']} {m['file']['bytes']} bytes, desvío {m['calibration']['bias_m']} m "
+            f"flood build: {m['file']['path']} {m['file']['bytes']} bytes, desvío medido {m['calibration']['bias_m']} m (aplicado máx(., 0)) "
             f"(±{m['calibration']['robust_sd_m']}), calles {m['_roads']}, {m['_timing']}"
         )
         return 0
@@ -354,6 +355,16 @@ def main(argv: list[str] | None = None) -> int:
             f"días_consultados={r['fetched_days']} días_cambiados={r.get('changed_days')} revisiones={r.get('revised_rows')}"
             + (f" errores={r['errors']}" if r["errors"] else "")
         )
+    if t == "automaticas":  # cada 3 h (emas.yml): no forma parte de `all`; falla suave
+        from .automaticas import ingest_automaticas
+
+        r = ingest_automaticas(paths)
+        if r["status"] != "success":
+            print(f"automaticas: {r['status']} {r['error']} (se conserva lo publicado)", file=sys.stderr)
+        else:
+            print(f"automaticas: {r['read']} filas, sin reconocer: {r['unknown']}")
+            for row in r["stations"]:
+                print("  {} estado={} fecha={} nivel={} desactualizada={}".format(*row))
     if t in ("catalog", "all"):
         from .catalog import build_catalog
 

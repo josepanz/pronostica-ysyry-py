@@ -47,11 +47,12 @@ def test_calibration_never_adds_water_and_uses_fallback_without_observation():
     obs = (cl <= 106).astype("uint8")
     p = {"date": "d", "surface": np.full((20, 100), 108.0), "obs": obs, "perm": np.zeros((20, 100), bool)}
     cal = K.calibrate_tramo(cl, np.ones((20, 100), bool), [p], -1.62, fit=True)
-    assert cal["bias_m"] == -1.25 and cal["fitted"]  # empate: el desvío de menor módulo
+    assert cal["passes"][0]["offset_m"] == -1.25 and cal["fitted"]  # empate: el desvío de menor módulo
+    assert cal["bias_m"] == 0.0  # S33: medido negativo, no se aplica
     assert cal["passes"][0]["false_alarm"] <= cal["passes"][0]["false_alarm_uncalibrated"]
     empty = dict(p, obs=np.zeros((20, 100), "uint8"))
     cal = K.calibrate_tramo(cl, np.ones((20, 100), bool), [empty], -1.62, fit=True)
-    assert cal["bias_m"] == -1.62 and not cal["fitted"]
+    assert cal["bias_m"] == 0.0 and not cal["fitted"]  # S33: el desvío negativo no se aplica
     assert max(K.OFFSET_GRID) == 0.0
 
 

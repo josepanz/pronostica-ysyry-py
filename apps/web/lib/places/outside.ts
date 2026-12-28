@@ -3,8 +3,9 @@
  * estación DMH más cercana, su nivel de hoy, su perspectiva si está publicada, la lluvia) y lo que NO (no hay mapa del río aquí).
  * Paraná y Pilcomayo (S29) muestran su propio río.
  */
-import type { Station } from '../contracts';
+import type { AutoStation, Station } from '../contracts';
 import { haversineMeters } from '../geo/haversine';
+import { nearestAuto, riverLabel } from './auto';
 
 export type OutsideKind = 'paraguay' | 'parana' | 'chaco' | 'otro' | 'lejos';
 
@@ -16,6 +17,8 @@ export interface OutsideInfo {
   notes: string[];
   /** Segunda referencia de otro río (Chaco: la del Pilcomayo cuando la principal es la del Paraguay). */
   secondary?: { station: Station; km: number };
+  /** S33: estación automática de otro río (o lago) más cercana que la convencional. */
+  auto?: { station: AutoStation; km: number };
 }
 
 export const noRiverMap = (covered: string) => `El mapa de inundación por el río todavía no cubre esta zona (hoy solo ${covered}).`;
@@ -45,7 +48,21 @@ export function riverLonAt(lat: number, stations: readonly Station[]): number | 
   return null;
 }
 
-export function classifyOutside(lat: number, lon: number, stations: readonly Station[], covered = 'Gran Asunción y Limpio'): OutsideInfo | null {
+/** Como la convencional, sumando la estación automática del río que corresponda cuando es la más cercana (S33). */
+export function classifyOutside(lat: number, lon: number, stations: readonly Station[], covered = 'Gran Asunción y Limpio', autos: readonly AutoStation[] = [], today = ''): OutsideInfo | null {
+  const info = classifyConventional(lat, lon, stations, covered);
+  if (!info || info.kind === 'chaco' || !today) return info;
+  const auto = nearestAuto(autos, lat, lon, today);
+  if (!auto || auto.km >= info.km) return info;
+  return {
+    ...info,
+    auto,
+    headline: `Cerca hay una estación automática de la DMH (${riverLabel(auto.station.river)}): te mostramos su nivel. No hay mapa de inundación.`,
+    notes: [noRiverMap(covered), 'Esa estación no tiene cero de escala ni niveles de alerta publicados: sirve para ver si el agua sube o baja ahí, no para saber si llega a tu lugar.'],
+  };
+}
+
+function classifyConventional(lat: number, lon: number, stations: readonly Station[], covered = 'Gran Asunción y Limpio'): OutsideInfo | null {
   const NO_RIVER_MAP = noRiverMap(covered);
   let best: { s: Located; m: number } | null = null;
   for (const s of stations) {

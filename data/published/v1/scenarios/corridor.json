@@ -1,7 +1,7 @@
 {
   "dataset": "flood-corridor",
   "version": "1",
-  "generated_at": "2026-12-24T13:58:01Z",
+  "generated_at": "2026-12-28T14:12:35Z",
   "notice": "Corredor: estimación gruesa e incierta (relieve de 90 m, nivel calculado entre estaciones). Experimental, no oficial y solo de referencia: puede fallar. No ve muros ni terraplenes, no considera lluvia ni desagües.",
   "license": "CC BY-NC-SA 4.0 (terreno y derivados) · cauces © OpenStreetMap (ODbL 1.0)",
   "attribution": "Cauces © OpenStreetMap contributors (ODbL 1.0). FABDEM V1-2 (Hawker et al., 2022, Univ. de Bristol), CC BY-NC-SA 4.0, producido con Copernicus WorldDEM-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018 provistos bajo COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados. Este recorte y lo derivado de él (nivel de conexión) se redistribuyen bajo CC BY-NC-SA 4.0.",
@@ -73,7 +73,7 @@
         "sha256": "459b83812660521371ebd43c52e58866cca79c8fc94955cb218f541f52a84409",
         "bytes": 479370
       },
-      "calibration_bias_m": -1.38,
+      "calibration_bias_m": 0.0,
       "calibration_fitted": true,
       "passes": [
         {
@@ -81,8 +81,8 @@
           "obs_cells": 25317,
           "offset_m": -1.5,
           "false_alarm_uncalibrated": 0.81,
-          "false_alarm": 0.709,
-          "hit_rate": 0.7
+          "false_alarm": 0.81,
+          "hit_rate": 0.791
         },
         {
           "date": "2026-12-16",
@@ -93,8 +93,8 @@
           "obs_cells": 39726,
           "offset_m": -1.25,
           "false_alarm_uncalibrated": 0.67,
-          "false_alarm": 0.524,
-          "hit_rate": 0.876
+          "false_alarm": 0.67,
+          "hit_rate": 0.978
         }
       ]
     },
@@ -118,7 +118,7 @@
         "sha256": "74ca46a645edcf53ddde4b02ae1e344617dbd1b7845a7dc4e4362d6a24621972",
         "bytes": 345441
       },
-      "calibration_bias_m": -1.0,
+      "calibration_bias_m": 0.0,
       "calibration_fitted": true,
       "passes": [
         {
@@ -126,24 +126,24 @@
           "obs_cells": 26775,
           "offset_m": -1.0,
           "false_alarm_uncalibrated": 0.801,
-          "false_alarm": 0.732,
-          "hit_rate": 0.619
+          "false_alarm": 0.801,
+          "hit_rate": 0.672
         },
         {
           "date": "2026-12-16",
           "obs_cells": 1797,
           "offset_m": -1.5,
           "false_alarm_uncalibrated": 0.819,
-          "false_alarm": 0.579,
-          "hit_rate": 0.776
+          "false_alarm": 0.819,
+          "hit_rate": 0.834
         },
         {
           "date": "2026-12-18",
           "obs_cells": 9072,
           "offset_m": -0.75,
           "false_alarm_uncalibrated": 0.722,
-          "false_alarm": 0.555,
-          "hit_rate": 0.872
+          "false_alarm": 0.722,
+          "hit_rate": 0.975
         }
       ]
     },
@@ -167,7 +167,7 @@
         "sha256": "bc713595636220f4d3a9719134bb9f1576488b88cbd32d46ef99d6b9d80a5608",
         "bytes": 450704
       },
-      "calibration_bias_m": -2.5,
+      "calibration_bias_m": 0.0,
       "calibration_fitted": true,
       "passes": [
         {
@@ -175,24 +175,24 @@
           "obs_cells": 13973,
           "offset_m": -2.75,
           "false_alarm_uncalibrated": 0.876,
-          "false_alarm": 0.8,
-          "hit_rate": 0.88
+          "false_alarm": 0.876,
+          "hit_rate": 0.92
         },
         {
           "date": "2026-12-16",
           "obs_cells": 36296,
           "offset_m": -2.25,
           "false_alarm_uncalibrated": 0.725,
-          "false_alarm": 0.572,
-          "hit_rate": 0.895
+          "false_alarm": 0.725,
+          "hit_rate": 0.945
         },
         {
           "date": "2026-12-18",
           "obs_cells": 5042,
           "offset_m": -2.5,
           "false_alarm_uncalibrated": 0.849,
-          "false_alarm": 0.653,
-          "hit_rate": 0.911
+          "false_alarm": 0.849,
+          "hit_rate": 0.96
         }
       ]
     },
@@ -216,7 +216,7 @@
         "sha256": "e17020dbc299e5aedb493449e61e1864cd4d9bb5be98430311c73d06d002e179",
         "bytes": 351092
       },
-      "calibration_bias_m": -2.25,
+      "calibration_bias_m": 0.0,
       "calibration_fitted": true,
       "passes": [
         {
@@ -224,24 +224,24 @@
           "obs_cells": 1872,
           "offset_m": -2.75,
           "false_alarm_uncalibrated": 0.946,
-          "false_alarm": 0.879,
-          "hit_rate": 0.681
+          "false_alarm": 0.946,
+          "hit_rate": 0.962
         },
         {
           "date": "2026-12-16",
           "obs_cells": 15171,
           "offset_m": -2.0,
           "false_alarm_uncalibrated": 0.886,
-          "false_alarm": 0.791,
-          "hit_rate": 0.499
+          "false_alarm": 0.886,
+          "hit_rate": 0.687
         },
         {
           "date": "2026-12-18",
           "obs_cells": 3710,
           "offset_m": -2.25,
           "false_alarm_uncalibrated": 0.874,
-          "false_alarm": 0.753,
-          "hit_rate": 0.685
+          "false_alarm": 0.874,
+          "hit_rate": 0.73
         }
       ]
     },
@@ -265,7 +265,7 @@
         "sha256": "d15aa767639a45486a9af1d04453002d52a0fd71feaf4b26216fd5887de33a00",
         "bytes": 234007
       },
-      "calibration_bias_m": -1.0,
+      "calibration_bias_m": 0.0,
       "calibration_fitted": true,
       "passes": [
         {
@@ -277,16 +277,16 @@
           "obs_cells": 9606,
           "offset_m": -2.0,
           "false_alarm_uncalibrated": 0.915,
-          "false_alarm": 0.892,
-          "hit_rate": 0.646
+          "false_alarm": 0.915,
+          "hit_rate": 0.679
         },
         {
           "date": "2026-12-18",
           "obs_cells": 827,
           "offset_m": 0.0,
           "false_alarm_uncalibrated": 0.924,
-          "false_alarm": 0.923,
-          "hit_rate": 0.426
+          "false_alarm": 0.924,
+          "hit_rate": 0.671
         }
       ]
     },
@@ -310,7 +310,7 @@
         "sha256": "4b86dc57ca872947dec9aa166b767761348d7abdbc630de0516bb9aa9ed85531",
         "bytes": 188732
       },
-      "calibration_bias_m": -1.0,
+      "calibration_bias_m": 0.0,
       "calibration_fitted": true,
       "passes": [
         {
@@ -318,24 +318,24 @@
           "obs_cells": 20365,
           "offset_m": -1.5,
           "false_alarm_uncalibrated": 0.363,
-          "false_alarm": 0.288,
-          "hit_rate": 0.977
+          "false_alarm": 0.363,
+          "hit_rate": 0.989
         },
         {
           "date": "2026-11-06",
           "obs_cells": 24934,
           "offset_m": -1.0,
           "false_alarm_uncalibrated": 0.36,
-          "false_alarm": 0.28,
-          "hit_rate": 0.968
+          "false_alarm": 0.36,
+          "hit_rate": 0.988
         },
         {
           "date": "2026-12-16",
           "obs_cells": 28394,
           "offset_m": -0.75,
           "false_alarm_uncalibrated": 0.332,
-          "false_alarm": 0.259,
-          "hit_rate": 0.879
+          "false_alarm": 0.332,
+          "hit_rate": 0.906
         }
       ]
     },
@@ -359,7 +359,7 @@
         "sha256": "d12162dd3cf90102b3061650eb755cce08ba9c515d637a99485f2b2444e99049",
         "bytes": 188606
       },
-      "calibration_bias_m": -1.25,
+      "calibration_bias_m": 0.0,
       "calibration_fitted": true,
       "passes": [
         {
@@ -367,8 +367,8 @@
           "obs_cells": 39757,
           "offset_m": -1.25,
           "false_alarm_uncalibrated": 0.35,
-          "false_alarm": 0.24,
-          "hit_rate": 0.973
+          "false_alarm": 0.35,
+          "hit_rate": 0.987
         },
         {
           "date": "2026-11-06",
@@ -527,15 +527,15 @@
         "7": [-0.15,0.15],
         "8": [-0.16,0.16],
         "9": [-0.16,0.17],
-        "10": [-0.17,0.17],
+        "10": [-0.17,0.18],
         "11": [-0.17,0.18],
         "12": [-0.17,0.18],
-        "13": [-0.18,0.17],
+        "13": [-0.18,0.18],
         "14": [-0.18,0.17]
       },
       "ina-15": {
         "1": [-0.2,0.2],
-        "2": [-0.31,0.33],
+        "2": [-0.31,0.32],
         "3": [-0.4,0.4],
         "4": [-0.41,0.45],
         "5": [-0.44,0.45],
@@ -546,7 +546,7 @@
         "10": [-0.55,0.6],
         "11": [-0.6,0.6],
         "12": [-0.55,0.6],
-        "13": [-0.55,0.55],
+        "13": [-0.55,0.56],
         "14": [-0.55,0.55]
       },
       "ina-16": {
@@ -559,7 +559,7 @@
         "7": [-0.64,0.7],
         "8": [-0.68,0.74],
         "9": [-0.72,0.8],
-        "10": [-0.78,0.84],
+        "10": [-0.78,0.85],
         "11": [-0.8,0.86],
         "12": [-0.8,0.88],
         "13": [-0.8,0.89],
@@ -575,10 +575,10 @@
         "7": [-0.64,0.72],
         "8": [-0.68,0.78],
         "9": [-0.74,0.83],
-        "10": [-0.78,0.87],
+        "10": [-0.78,0.88],
         "11": [-0.82,0.92],
         "12": [-0.82,0.92],
-        "13": [-0.84,0.92],
+        "13": [-0.84,0.93],
         "14": [-0.86,0.96]
       },
       "ina-19": {
@@ -590,12 +590,12 @@
         "6": [-0.51,0.59],
         "7": [-0.55,0.64],
         "8": [-0.6,0.69],
-        "9": [-0.65,0.73],
+        "9": [-0.65,0.74],
         "10": [-0.7,0.79],
-        "11": [-0.74,0.82],
+        "11": [-0.74,0.83],
         "12": [-0.76,0.86],
         "13": [-0.79,0.89],
-        "14": [-0.81,0.92]
+        "14": [-0.81,0.93]
       }
     }
   },

@@ -42,7 +42,7 @@ OPTICAL_DATES = {
     "parana": ["2026-10-26", "2026-11-06", "2026-12-16"],
 }
 MIN_OBS_CELLS = 500
-OFFSET_GRID = np.arange(-3.0, 0.01, 0.25)  # el desvío nunca agrega agua
+OFFSET_GRID = np.arange(-3.0, 0.01, 0.25)  # rango de ajuste contra satélite (referencia; S33: el negativo no se aplica)
 CONFLUENCE = (-27.30, -58.60)  # lat, lon de la desembocadura del Paraguay en el Paraná
 RISE_HORIZONS = list(range(1, 15))
 DEM_STEP_M = 0.5  # redondeo del relieve: sin este margen el propio embalse quedaría «seco» por centímetros
@@ -265,7 +265,7 @@ def calibrate_tramo(cl: np.ndarray, valid: np.ndarray, passes: list[dict], fallb
             row["false_alarm_uncalibrated"] = round(C.agreement(sim(0.0), obs, dom).false_alarm, 3)
             offs.append(best[1])
         rows.append((row, p, dom, obs))
-    bias = float(np.median(offs)) if fit and offs else fallback
+    bias = C.applied_offset(np.median(offs) if fit and offs else fallback)  # S33: el desvío negativo no se aplica
     out = []
     for row, p, dom, obs in rows:
         if row["obs_cells"] >= MIN_OBS_CELLS:

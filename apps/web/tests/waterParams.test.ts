@@ -35,10 +35,12 @@ describe('qué agua se dibuja (azul = nivel central; ámbar = peor caso opcional
     expect(paintClassAt(62.3 + 0.015 * d - 0.01, north, p(false))).toBe('water');
     expect(paintClassAt(62.3 + 0.015 * d + 0.02, north, p(false))).toBe('dry');
   });
-  it('el desvío calibrado se suma a la cota del agua', () => {
-    const g = { ...gauge, calibration_bias_m: -1.5 };
-    expect(lutAt(p(false, g), gauge.port.lat).central).toBeCloseTo(54.04 + 8.26 - 1.5, 2);
-    expect(waterBand(g, level, gauge.port.lat).central).toBeCloseTo(54.04 + 8.26 - 1.5, 6);
+  it('S33: un desvío positivo se suma a la cota del agua; uno negativo no resta', () => {
+    for (const [bias, add] of [[0.7, 0.7], [-1.5, 0]] as const) {
+      const g = { ...gauge, calibration_bias_m: bias };
+      expect(lutAt(p(false, g), gauge.port.lat).central).toBeCloseTo(54.04 + 8.26 + add, 2);
+      expect(waterBand(g, level, gauge.port.lat).central).toBeCloseTo(54.04 + 8.26 + add, 6);
+    }
   });
   it('el mapa y el texto de un lugar usan las mismas cotas (la tabla interpolada difiere en milímetros)', () => {
     for (const lat of [-25.4, -25.276, -25.1]) {
@@ -96,13 +98,13 @@ describe('perfil del río entre estaciones (S24)', () => {
     expect(waterBand(g, lvl, -26.5).central).toBeCloseTo(54.04 + 8.07, 6);
     expect(waterBand(g, lvl, -23.0).central).toBeCloseTo(59.4 + 8.4, 6);
   });
-  it('central lleva el desvío calibrado; el peor caso parte del nivel sin calibrar + U; low lleva el desvío − U', () => {
+  it('S33: el desvío negativo no se aplica a central, low ni high; U solo en low y high', () => {
     setActiveProfile(profile);
     const g = { ...gauge, vertical_uncertainty_m: 1, calibration_bias_m: -1.5 };
     const b = waterBand(g, { central: 8, low: 7.5, high: 8.5 }, -25.28);
-    expect(b.central).toBeCloseTo(54.04 + 8 - 1.5, 6);
+    expect(b.central).toBeCloseTo(54.04 + 8, 6);
     expect(b.high).toBeCloseTo(54.04 + 8.5 + 1, 6); // el peor caso NO se achica con el desvío negativo
-    expect(b.low).toBeCloseTo(54.04 + 7.5 - 1.5 - 1, 6);
+    expect(b.low).toBeCloseTo(54.04 + 7.5 - 1, 6);
   });
   it('el mapa (tabla) y el texto coinciden con el perfil activo', () => {
     setActiveProfile(profile);
@@ -129,8 +131,8 @@ describe('seguridad primero: la calibración nunca achica el peor caso (ámbar)'
     const { classifyPlain } = await import('@/lib/citizen/simple');
     const g = { ...gauge, vertical_uncertainty_m: 1, slope_cm_per_km: { min: 0, max: 0 }, calibration_bias_m: -1.6 };
     const b = waterBand(g, { central: 8, low: 8, high: 8 }, gauge.port.lat);
-    expect(b.high).toBeGreaterThan(b.central + 1.5);
-    expect(classifyPlain(b.central + 0.5, b)).toBe('near'); // antes del azul calibrado no llega, pero cae bajo el ámbar
+    expect(b.high).toBeCloseTo(b.central + 1, 9);
+    expect(classifyPlain(b.central + 0.5, b)).toBe('near'); // el azul no llega, pero cae bajo el ámbar
     expect(classifyPlain(b.high + 0.9, b)).toBe('near');
     expect(classifyPlain(b.high + 1.1, b)).toBe('safe');
   });
@@ -148,5 +150,17 @@ describe('clases de profundidad (un solo ayudante para texto, leyenda y mapa)', 
     expect(depthClass(62, 61.8, 63)).toBeNull();
     expect(depthClass(62, 61.8, 61.9)).toBe('shallow');
     expect(depthClass(62, 60, 61.9)).toBe('deep');
+  });
+});
+
+describe('S33 · regresión de la observación de campo (punto sintético)', () => {
+  it('relieve 64,11 con la superficie sin desvío en 64,2 es «es probable que llegue», no 🟢 ni 🟡', async () => {
+    const { classifyPlain } = await import('@/lib/citizen/simple');
+    setActiveProfile(null);
+    const g = { ...gauge, slope_cm_per_km: { min: 0, max: 0 }, calibration_bias_m: -1.62 };
+    const lvl = 64.2 - 54.04;
+    const b = waterBand(g, { central: lvl, low: lvl, high: lvl }, gauge.port.lat);
+    expect(b.central).toBeCloseTo(64.2, 6);
+    expect(classifyPlain(64.11, b)).toBe('likely');
   });
 });

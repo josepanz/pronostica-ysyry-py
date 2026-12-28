@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Estaciones automáticas de nivel de la DMH (S33)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["dataset", "version", "generated_at", "source_url", "attribution", "stale_days", "limitations", "stations"],
+  "properties": {
+    "dataset": { "const": "dmh-auto-stations" },
+    "version": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "source_url": { "type": "string" },
+    "attribution": { "type": "string" },
+    "stale_days": { "type": "integer", "minimum": 0 },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "stations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "source_name", "river", "department", "location", "companion_station_id", "status", "stale", "latest", "observations"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^dmh-auto-[a-z0-9-]+$" },
+          "name": { "type": "string" },
+          "source_name": { "type": "string" },
+          "river": { "type": "string" },
+          "department": { "type": "string" },
+          "location": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["lat", "lon", "precision", "note"],
+            "properties": {
+              "lat": { "type": "number", "minimum": -28, "maximum": -19 },
+              "lon": { "type": "number", "minimum": -63, "maximum": -54 },
+              "precision": { "const": "approximate" },
+              "note": { "type": "string" }
+            }
+          },
+          "companion_station_id": { "type": ["string", "null"] },
+          "status": { "enum": ["ok", "maintenance", "no_data", "missing"] },
+          "stale": { "type": "boolean" },
+          "latest": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/reading" }] },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["date", "value", "change_cm", "first_seen_at"],
+              "properties": {
+                "date": { "type": "string", "format": "date" },
+                "value": { "type": "number" },
+                "change_cm": { "type": ["number", "null"] },
+                "first_seen_at": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "reading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "value", "change_cm"],
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "value": { "type": "number" },
+        "change_cm": { "type": ["number", "null"] }
+      }
+    }
+  }
+}

@@ -1,34 +1,54 @@
-# DMH — estaciones automáticas de nivel del río (S19)
+# DMH — estaciones automáticas de nivel del río (S19 → S33)
 
-**Estado: `planned (sin datos)`.** Verificado de nuevo el **2026-12-21**; no se implementó adaptador ni ingesta porque la fuente no
-publica lo necesario (código de estación, coordenadas ni serie). No se adivinó nada a partir de los nombres.
+**Idioma / Language:** [Español](dmh-automaticas.md) · [English](dmh-automaticas.en.md)
 
-## Qué se consultó (1 pedido por página, `User-Agent: PronosticaYsyryPY/0.1 (+https://github.com/josepanz/pronostica-ysyry-py)`, pausa de ≥ 3 s)
+**Estado: `activa` desde S33 (28-12-2026).** Experimental y no oficial. En S19 no se ingirieron (sin código, coordenadas ni serie);
+en S33 se decidió usarlas acumulando la serie propia y con ubicaciones aproximadas.
 
-| URL | Resultado |
-|---|---|
-| `https://www.meteorologia.gov.py/nivel-rio/indexautomatica.php` | HTTP 200, HTML de ~123 kB. Una tabla por río con **11 filas** en 5 grupos (Río Paraguay 6, Río Tebicuary 2, Lago Ypacaraí 1, Río Yukyrymi 1, Río Yhaguy 1). Columnas: `ESTACIÓN`, `FECHA`, `NIVEL DEL DÍA`, `VARIACIÓN DIARIA`. |
-| `…/wp-content/themes/dmh/assets/plugins/productos/nivel-rio-automaticas.js?ver=1.1` | HTTP 200, 461 bytes: solo configura DataTables (sin pedidos de datos). |
-| `https://www.meteorologia.gov.py/ysyry/` | HTTP 200. Es el gráfico del pronóstico de Asunción (ya cubierto por el adaptador DMH); no tiene estaciones automáticas. |
-| `https://www.meteorologia.gov.py/emas/` (301 desde `http://`) | HTTP 200. Son **estaciones meteorológicas automáticas** (temperatura, humedad, presión, lluvia, viento, UV, radiación), **no nivel de río**. Trae metadatos (código, código OMM, latitud, longitud) y declara un feed abierto `https://www.meteorologia.gov.py/emas/data.json` (actualizado cada 3 min). **No se descargó**: queda fuera del alcance de esta tarea (nivel); ver «Pista» abajo. |
+## Fuente
 
-## Qué hay y qué falta (`indexautomatica.php`)
+`https://www.meteorologia.gov.py/nivel-rio/indexautomatica.php` (sin cuenta). Tabla HTML con `ESTACIÓN`, `FECHA`, `NIVEL DEL DÍA` y
+`VARIACIÓN DIARIA`; la página dice actualizarse cada 10 minutos pero muestra solo la última lectura. Declara UTF-8 y llega en latin-1
+(se prueban ambas). `MANTENIMIENTO` y `S/D` quedan sin número. 1 pedido cada 3 h (`emas.yml`), con
+`User-Agent: PronosticaYsyryPY/0.1 (+https://github.com/josepanz/pronostica-ysyry-py)`.
 
-- **Hay** (fecha 2026-12-21): nombre de la estación, fecha del último dato, nivel del día (m) y variación diaria (cm). Ejemplos: «Río Jejuí - Liberación - Dpto. San Pedro» 0,97 m (21-12-2026), «Alberdi» 9,12 m (21-12-2026), «Pilar» 6,53 m (10-12-2026).
-- **Falta**:
-  - **Código de estación**: no hay en la tabla, ni en atributos `data-*`, ni en scripts. Las filas no tienen enlaces (no existe un equivalente a `vermas_convencional.php?code=…`; no hay ningún `vermas_*` en la página).
-  - **Coordenadas**: ninguna (ni en HTML, ni en JSON embebido, ni en JS). Solo hay un JSON-LD genérico de Yoast.
-  - **Serie de nivel**: la página dice «actualizados en intervalos de 10 minutos», pero **solo muestra un valor por estación** (el último día). No hay JSON, CSV ni endpoint de datos enlazado; el único script de la página es DataTables.
-  - **Estado heterogéneo** (anomalías, se documentan, no se corrigen): Naranjahai con último dato 24-10-2026 (12,27 m, +543 cm); Pilar 10-12-2026; Arroyos y Esteros–Yhaguy 20-02-2026; Aregua en mantenimiento (según la investigación del 2026-12-20).
-- Alberdi aparece también en las convencionales (valores distintos el mismo día): son fuentes distintas, no se mezclan.
+Comando: `python -m pronostica_pipelines ingest automaticas` → `data/published/v1/automaticas/stations.json` (contrato `auto-stations`).
+La clave de cada estación es el nombre tal cual figura en la tabla (`pipelines/config/auto_stations.yml`); si la DMH lo cambia, la fila
+queda «sin reconocer» y se informa. Falla suave: sin respuesta o sin estaciones reconocidas no se pisa nada.
 
-## Decisión
+## Estaciones
 
-- No hay `location` ni identificador estable ⇒ **no se publican en `stations.json` ni en `/estaciones`** (un nombre libre no es un identificador y no se puede georreferenciar sin adivinar).
-- Un valor diario por estación sin historial se podría acumular día a día (como las convencionales), pero sin código la clave sería el texto del nombre, que la DMH puede cambiar; no se hace sin confirmación del dueño.
-- La fila `dmh-nivel-automatica` de `catalog.yml` queda `estado: parcial` con esta verificación.
+| id | Fila de la DMH / DMH row | 28-12-2026 | Ubicación usada / location used |
+|---|---|---|---|
+| `jejui-liberacion` | Río Jejuí - Liberación - Dpto. San Pedro | 0,96 m (27-12) | localidad de Liberación |
+| `aguaray-santa-rosa` | Río Aguaray - Santa Rosa del Aguaray | 2,09 m | puente PY08 sobre el Aguaray Guazú |
+| `ypane-azotey` | Puente RN 3 - Río Ypané - Azotey | 1,33 m | puente sobre el Ypané cerca de Azotey |
+| `naranjahai` | Naranjahai - Arroyos y Esteros | 12,27 m (**24-10**, vieja) | Puerto Naranjahai |
+| `alberdi` | Alberdi | 10,55 m | la de la convencional de Alberdi |
+| `pilar` | Pilar | 9,51 m | la de la convencional de Pilar |
+| `tebicuary-yuty` | Yuty - Río Tebicuary | 4,40 m | ciudad de Yuty |
+| `tebicuary-villa-florida` | Villa Florida - Río Tebicuary | 5,56 m | puente PY01 sobre el Tebicuary |
+| `ypacarai-san-bernardino` | CNSB - San Bernardino | 1,36 m | ciudad de San Bernardino |
+| `yukyry-aregua` | Aregua - Arroyo Yukyrymi | **mantenimiento** | ciudad de Areguá |
+| `yhaguy-arroyos-y-esteros` | Arroyos y Esteros - Rio Yhahuy | 0,04 m (**20-02**, vieja) | puente PY03 sobre el Yhaguy |
 
-## Pista para más adelante
+Las ubicaciones son **aproximadas** (localidad o puente en OpenStreetMap, © colaboradores de OSM, ODbL), no la del sensor. Naranjahai
+figura en la tabla bajo «Río Paraguay»; se respeta el rótulo de la fuente.
 
-1. Pedir a la DMH (DINAC) por correo el listado de estaciones automáticas con código, coordenadas y el acceso a las lecturas de 10 minutos.
-2. El feed `emas/data.json` trae código + latitud/longitud para las **meteorológicas**: se implementó en S23 (lluvia observada por estación; otra variable): ver [dmh-emas.md](dmh-emas.md). No resuelve el nivel de las automáticas del río.
+## Cómo se usan
+
+- `/estaciones`: agrupadas por río, con página, gráfico y tabla. **No hay cero de escala ni niveles de alerta publicados**: no se
+  comparan con nada ni alimentan modelos.
+- Lectura con fecha de más de 2 días: «desactualizada».
+- `/me-llega-el-agua`, fuera del mapa: si una automática vigente de otro río o lago está a menos de 100 km y más cerca que la
+  convencional, se muestra su nivel, variación y fecha, sin decir si el agua llega. No se usa en el Chaco.
+- Alberdi y Pilar: si la automática tiene una fecha posterior a la convencional, se muestra como «lectura más reciente
+  (automática)». **No la reemplaza** ni entra en los cálculos: no hay historia superpuesta para saber si ambas escalas coinciden. El
+  28-12 la automática marcaba 10,55 m (Alberdi) y 9,51 m (Pilar) con +11 y +9 cm de variación; la convencional del 27-12, 10,37 y 9,37 m
+  (la diferencia con el valor del día anterior que se deduce de la variación es de unos 5–7 cm).
+
+## Límites
+
+- La serie propia empieza el 28-12-2026 y no tiene control de calidad (p. ej. Naranjahai publica +543 cm de variación).
+- Dentro de un mismo día queda la última lectura vista.
+- Pendiente: pedir a la DMH el listado oficial con código, coordenadas, cero de escala y lecturas de 10 minutos.

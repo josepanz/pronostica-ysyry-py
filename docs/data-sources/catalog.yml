@@ -44,16 +44,16 @@ sources:
     unidad: m
     crs: null
     datum_vertical: null
-    cobertura: "11 filas; sin código ni coordenadas; estado heterogéneo (mantenimiento, datos desde feb-2026)"
-    frecuencia: null     # la página dice "intervalos de 10 minutos" pero muestra 1 valor diario; no evidenciado
+    cobertura: "11 filas (Jejuí, Aguaray, Ypané, Tebicuary, Lago Ypacaraí, Yukyry, Yhaguy, Paraguay); sin código ni coordenadas; algunas en mantenimiento o viejas"
+    frecuencia: cada 3 h          # la página dice "intervalos de 10 minutos" y muestra solo la última lectura
     licencia: null
     atribucion: "DINAC/DMH"
     autenticacion: ninguna
     cuotas: null
-    metodo_ingesta: "HTML sin enlaces de detalle (las meteorológicas automáticas, otra variable, sí tienen feed: ver dmh-emas)"
-    limitaciones: "Sin serie accesible, sin código ni coordenadas (reverificado 2026-12-21, ver docs/data-sources/dmh-automaticas.md); Alberdi difiere de la convencional (8,88 vs 8,83 m)"
-    estado: parcial
-    ultima_verificacion: 2026-12-21
+    metodo_ingesta: "1 pedido a la tabla HTML; acumulación diaria (ingest automaticas, S33)"
+    limitaciones: "Sin serie en la fuente, sin código, coordenadas, cero ni niveles de alerta; ubicaciones aproximadas por OSM (ver docs/data-sources/dmh-automaticas.md)"
+    estado: activa
+    ultima_verificacion: 2026-12-28
   - id: dmh-emas
     organismo: DMH / DINAC
     dataset: Estaciones meteorológicas automáticas (feed) y lluvia acumulada por día local

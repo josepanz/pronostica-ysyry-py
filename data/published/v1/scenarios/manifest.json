@@ -2,7 +2,7 @@
   "dataset": "scenario-connect-level",
   "version": "2",
   "method": "Priority-flood / minimax (Dijkstra, 8 vecinos): nivel mínimo de superficie de agua al que cada celda queda conectada a una semilla del río por un camino cuyo punto más alto no lo supera. Terreno: FABDEM V1-2 (sin edificios ni bosques) con cauces OSM quemados 2 m.",
-  "notice": "Escenario hipotético calculado con el relieve sin edificios ni bosques (FABDEM, 30 m), el perfil del río entre estaciones y un desvío vertical calibrado con agua observada por satélite. No considera caudal, duración ni desagües; de las defensas solo estima costaneras y terraplenes de OSM. No es una predicción ni una alerta.",
+  "notice": "Escenario hipotético calculado con el relieve sin edificios ni bosques (FABDEM, 30 m), el perfil del río entre estaciones; se compara con agua observada por satélite, pero no se resta agua por esa comparación. No considera caudal, duración ni desagües; de las defensas solo estima costaneras y terraplenes de OSM. No es una predicción ni una alerta.",
   "vertical_datum": "EGM2008",
   "bbox": [
     -57.750139,
@@ -204,7 +204,7 @@
       "note": "Valor oficial histórico 54,04 m; medido 54,1073 m (considerando la regla principal). La diferencia (~7 cm) es insignificante frente a la incertidumbre de datum y DEM."
     },
     "distance_assumption": "Cota del agua por latitud según el perfil entre estaciones de la DMH (scenarios/water-profile.json).",
-    "calibration_bias_m": -1.62,
+    "calibration_bias_m": 0.0,
     "calibration_bias_sd_m": 0.56
   },
   "presets": [
@@ -290,10 +290,10 @@
     ],
     "n_passes": 10,
     "file": "scenarios/flood-calibration.json",
-    "note": "Desvío vertical (m) que se suma a la cota del agua; negativo = el modelo sin calibrar dibujaba agua de más frente a lo observado por satélite."
+    "note": "Desvío MEDIDO con satélite (m), solo de referencia. Negativo = el satélite ve menos agua que el modelo, pero no ve bajo techos ni árboles: desde S33 no se resta (se aplica gauge.calibration_bias_m = máx(medido, 0))."
   },
   "warnings": [
-    "Screening topográfico con relieve sin edificios (FABDEM 30 m, CC BY-NC-SA 4.0), perfil del río entre estaciones (ceros estimados) y un desvío calibrado con 10 observaciones satelitales: no es un mapa de inundación, un pronóstico ni un mapa de riesgo.",
+    "Screening topográfico con relieve sin edificios (FABDEM 30 m, CC BY-NC-SA 4.0), perfil del río entre estaciones (ceros estimados) comparado con 10 observaciones satelitales sin restar agua (S33): no es un mapa de inundación, un pronóstico ni un mapa de riesgo.",
     "No considera caudal, duración, desagües ni bombeo; de las defensas solo las costaneras y terraplenes de OSM, con cota estimada (S28). La lluvia local se trata aparte.",
     "OSM puede estar incompleto o desalineado: una semilla o un cauce desplazado cambia el resultado.",
     "Ver docs/methodology/flood-simulation.md (S24) para supuestos, calibración y límites."

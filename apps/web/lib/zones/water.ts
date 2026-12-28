@@ -1,7 +1,7 @@
 /** Superficie del agua de cualquier área (S31): la misma banda para el texto, el color del lugar y el mapa. */
 import type { FloodCorridor, ScenarioGauge } from '../contracts';
 import type { CitizenScenario } from '../citizen/simple';
-import { waterBand, type LevelEstimate, type WaterBand } from '../scenarios/model';
+import { appliedOffset, waterBand, type LevelEstimate, type WaterBand } from '../scenarios/model';
 import { getActiveProfile } from '../scenarios/surface';
 import { lutLat, noWaterParams } from '../scenarios/waterParams';
 import { LUT_N, type WaterParams } from '../scenarios/waterLayer';
@@ -31,12 +31,12 @@ export function paraguayBand(area: MapArea, gauge: ScenarioGauge, level: LevelEs
   if (lat >= pilarLat) return base;
   const at = waterBand(gauge, level, pilarLat);
   const t = Math.min(1, (pilarLat - lat) / (pilarLat - confluence.lat));
-  const bias = gauge.calibration_bias_m ?? 0;
+  const bias = appliedOffset(gauge.calibration_bias_m);
   const u = gauge.vertical_uncertainty_m;
   const river = parana.river;
   const z = (k: 'central' | 'low' | 'high') => paranaZ(parana.corridor, river, confluence.lon, k, false);
   const mix = (a: number, b: number) => a + t * (Math.min(a, b) - a);
-  return { central: mix(at.central, z('central') + bias), low: mix(at.low, z('low') + bias - u), high: mix(at.high, z('high') + Math.max(bias, 0) + u) };
+  return { central: mix(at.central, z('central') + bias), low: mix(at.low, z('low') + bias - u), high: mix(at.high, z('high') + bias + u) };
 }
 
 /** Banda del agua en un punto de un área; null si falta el dato del río (Paraná sin cargar o sin estimación). */

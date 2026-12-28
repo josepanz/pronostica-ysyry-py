@@ -13,10 +13,11 @@ from datetime import UTC, datetime
 
 import numpy as np
 import rasterio
+import yaml
 from rasterio.shutil import copy as rio_copy
 
 from ..io import iso, validate, write_text_if_changed, write_validated
-from ..paths import Paths
+from ..paths import CURATED_DIR, Paths
 from ..scenarios import build as sb
 from ..scenarios.connect import NODATA_LEVEL, aggregates, connect_level
 from . import calibrate as C
@@ -41,8 +42,8 @@ KM_PER_DEG_LAT = 111.19
 
 TERRAIN_NOTICE = (
     "Escenario hipotético calculado con el relieve sin edificios ni bosques (FABDEM, 30 m), el perfil del río entre "
-    "estaciones y un desvío vertical calibrado con agua observada por satélite. No considera caudal, duración ni "
-    "desagües; de las defensas solo estima costaneras y terraplenes de OSM. No es una predicción ni una alerta."
+    "estaciones; se compara con agua observada por satélite, pero no se resta agua por esa comparación. No considera "
+    "caudal, duración ni desagües; de las defensas solo estima costaneras y terraplenes de OSM. No es una predicción ni una alerta."
 )
 
 
@@ -315,6 +316,8 @@ def build(paths: Paths, refresh_optical: bool = False, refresh_roads: bool = Fal
     cotas, areas, cells = aggregates(published_level, bbox, min_m, max_m, sb.STEP_M)
     diff = (fab - dsm)[~np.isnan(fab)]
     bias = float(cal["bias_m"])
+    applied = C.applied_offset(bias)
+    field = yaml.safe_load((CURATED_DIR / "field_observations.yml").read_text("utf-8"))
     robust = cal["final"]["summary"]
     n_s1 = sum(1 for x in sets if x["id"].startswith("S1"))
     n_s2 = len(sets) - n_s1
@@ -358,11 +361,14 @@ def build(paths: Paths, refresh_optical: bool = False, refresh_roads: bool = Fal
             "burn_depth_m": cal["best_burn_m"],
             "surface": "profile",
             "bias_m": bias,
+            "applied_bias_m": applied,
             "bias_robust_sd_m": robust["robust_sd_m"],
             "bias_range_m": [robust["min_m"], robust["max_m"]],
             "n_passes": robust["n"],
         },
         "final_per_pass": cal["final_loo"],
+        "field_observations": field["observations"],
+        "field_decision": field["decision"],
         "limitations": [
             f"{len(sets)} observaciones (radar de {years} y óptico de diciembre de 2026): poco para validar. El desvío puede cambiar con la crecida o el año.",
             "Las máscaras no ven agua bajo edificios y árboles ni vegetación inundada: el acierto en zonas construidas está subestimado y la falsa alarma sobreestimada.",
@@ -372,7 +378,7 @@ def build(paths: Paths, refresh_optical: bool = False, refresh_roads: bool = Fal
     }
     write_validated(out_dir / "flood-calibration.json", "flood-calibration", calibration)
     # manifest de escenarios (mismo contrato, ampliado)
-    gauge["calibration_bias_m"] = bias
+    gauge["calibration_bias_m"] = applied
     gauge["calibration_bias_sd_m"] = robust["robust_sd_m"]
     gauge["slope_cm_per_km"] = {
         "min": 0.0,
@@ -382,7 +388,7 @@ def build(paths: Paths, refresh_optical: bool = False, refresh_roads: bool = Fal
         "Cota del agua por latitud según el perfil entre estaciones de la DMH (scenarios/water-profile.json)."
     )
     # Incertidumbre vertical del «peor caso» (ámbar): se conserva la de siempre (±2,5 m = datum ±1 m y DEM ±2 m en cuadratura, gauge_datum.yml).
-    # El ámbar = nivel alto SIN el desvío negativo + U; la calibración solo baja el azul. El dueño validó el alcance del ámbar anterior.
+    # El ámbar = nivel alto + máx(desvío, 0) + U. S33: el azul tampoco resta el desvío negativo (ver applied_offset).
     gauge["vertical_uncertainty_m"] = AMBER_U_M
     manifest = {
         "dataset": "scenario-connect-level",
@@ -438,10 +444,10 @@ def build(paths: Paths, refresh_optical: bool = False, refresh_roads: bool = Fal
             "range_m": [robust["min_m"], robust["max_m"]],
             "n_passes": robust["n"],
             "file": "scenarios/flood-calibration.json",
-            "note": "Desvío vertical (m) que se suma a la cota del agua; negativo = el modelo sin calibrar dibujaba agua de más frente a lo observado por satélite.",
+            "note": "Desvío MEDIDO con satélite (m), solo de referencia. Negativo = el satélite ve menos agua que el modelo, pero no ve bajo techos ni árboles: desde S33 no se resta (se aplica gauge.calibration_bias_m = máx(medido, 0)).",
         },
         "warnings": [
-            f"Screening topográfico con relieve sin edificios (FABDEM 30 m, CC BY-NC-SA 4.0), perfil del río entre estaciones (ceros estimados) y un desvío calibrado con {len(sets)} observaciones satelitales: no es un mapa de inundación, un pronóstico ni un mapa de riesgo.",
+            f"Screening topográfico con relieve sin edificios (FABDEM 30 m, CC BY-NC-SA 4.0), perfil del río entre estaciones (ceros estimados), comparado con {len(sets)} observaciones satelitales sin restar agua (S33): no es un mapa de inundación, un pronóstico ni un mapa de riesgo.",
             "No considera caudal, duración, desagües ni bombeo; de las defensas solo las costaneras y terraplenes de OSM, con cota estimada (S28). La lluvia local se trata aparte.",
             "OSM puede estar incompleto o desalineado: una semilla o un cauce desplazado cambia el resultado.",
             "Ver docs/methodology/flood-simulation.md (S24) para supuestos, calibración y límites.",

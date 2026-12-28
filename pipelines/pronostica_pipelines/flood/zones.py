@@ -23,6 +23,7 @@ from ..io import iso, write_text_if_changed, write_validated
 from ..paths import CURATED_DIR, Paths
 from ..scenarios import build as sb
 from ..scenarios.connect import NODATA_LEVEL, connect_level
+from . import calibrate as C
 from . import defenses as D
 from . import roads, terrain
 
@@ -32,12 +33,12 @@ NOTICE = (
     "estimación (±1,2 m o más), no hay calibración local con satélite y no se consideran desagües ni lluvia."
 )
 ZONE_NOTE = (
-    "Usa el mismo desvío calibrado que Gran Asunción: con 2 imágenes ópticas locales de diciembre de 2026 mejora el acuerdo, "
-    "pero es poco para validar. El cero de la escala local es estimado. No hay calles ni hondonadas de esta zona."
+    "No se resta el desvío satelital: una observación ciudadana mostró que hacía que el mapa marcara menos agua de la real. "
+    "Puede marcar agua de más. El cero de la escala local es estimado. No hay calles ni hondonadas de esta zona."
 )
 CITY_NOTE = (
-    "Estimación muy incierta: el cero de la escala local es estimado, se usa el desvío calibrado en Gran Asunción y con "
-    "2 imágenes satelitales de diciembre de 2026 el mapa marca bastante más agua de la observada. No hay calles ni hondonadas."
+    "Estimación muy incierta: el cero de la escala local es estimado y, comparado con imágenes satelitales de diciembre de "
+    "2026, el mapa marca bastante más agua de la que el satélite ve. No hay calles ni hondonadas."
 )
 ATTRIBUTION = "Defensas y cauces © OpenStreetMap contributors (ODbL 1.0). " + terrain.FABDEM_ATTRIBUTION
 
@@ -222,7 +223,7 @@ def build(paths: Paths, offline: bool = False, client: httpx.Client | None = Non
         "protection": _protection(paths, sb.REGION, base, defs, seeds, ref["zero_msnm"], tr, crs),
         "defenses": [D.public(d) for d in defs],
     }
-    bias = float(manifest["gauge"].get("calibration_bias_m") or 0.0)
+    bias = C.applied_offset(manifest["gauge"].get("calibration_bias_m") or 0.0)
     built = [
         r
         for z in zones

@@ -378,7 +378,7 @@ function Loaded({ data }: { data: ScenarioData }) {
             {state.mode === 'escala' && bandAtPort && (
               <>
                 <dt>Peor caso razonable (puerto)</dt>
-                <dd>{f2(bandAtPort.high)} m s.n.m. (nivel alto + {u} m de incertidumbre sobre el desvío calibrado). El azul usa solo el nivel central, sin sumar esa incertidumbre.</dd>
+                <dd>{f2(bandAtPort.high)} m s.n.m. (nivel alto + {u} m de incertidumbre). El azul usa solo el nivel central, sin sumar esa incertidumbre.</dd>
               </>
             )}
             <dt>{state.mode === 'cota' ? 'Área conectada al río' : 'Área con agua (nivel más probable, azul)'}</dt>
@@ -488,7 +488,7 @@ function Loaded({ data }: { data: ScenarioData }) {
           <Disclosure title="Ver los supuestos y límites en detalle" memoryKey="esc-supuestos">
           <ul>
             <li>Cero de la escala de Asunción: {gauge.zero_msnm} m s.n.m. (verificado por CEMIT-UNA en 2024: {String(gauge.verification.measured_zero_msnm)} m). <a href={gauge.source_url}>Fuente</a>, consultada el {gauge.accessed_on}.</li>
-            <li>El datum de la escala es «m s.n.m. local»; el DEM usa EGM2008. La diferencia no está cuantificada: el desvío calibrado con agua observada por satélite ({gauge.calibration_bias_m ?? 0} m, ±{gauge.calibration_bias_sd_m ?? 0} entre pasadas) absorbe a la vez ese datum y el error vertical del relieve. Al peor caso se le suma además {u} m.</li>
+            <li>El datum de la escala es «m s.n.m. local»; el DEM usa EGM2008. La diferencia no está cuantificada: comparar con agua observada por satélite sugería bajar el agua {Math.abs(manifest.calibration?.bias_m ?? 0)} m, pero el satélite no ve bajo techos ni árboles y en zonas con casas eso marcaba menos agua de la real, así que no se resta (desvío aplicado: {gauge.calibration_bias_m ?? 0} m). El azul puede marcar agua de más en campo abierto. Al peor caso se le suma además {u} m.</li>
             <li>{gauge.distance_assumption} Los ceros de las escalas distintas de Asunción son estimaciones (ver «Perfil del río» en la metodología).</li>
             <li>El relieve es FABDEM (terreno sin edificios ni árboles) de 30 m: todavía es un modelo, no la altura de tu piso. No hay profundidad precisa: solo clases anchas (poca / media / mucha).</li>
             <li>No se consideran caudal, duración, desagües, bombeo ni edificios; de las defensas solo se estiman costaneras y terraplenes de OpenStreetMap, con cota incierta. Más en <a href="../metodologia/">Metodología</a>.</li>
