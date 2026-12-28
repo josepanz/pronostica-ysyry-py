@@ -1,7 +1,7 @@
 {
   "station_id": "dmh-2000086010",
-  "issued_at": "2026-12-27T23:12:22Z",
-  "origin_date": "2026-12-27",
+  "issued_at": "2026-12-28T14:55:47Z",
+  "origin_date": "2026-12-28",
   "model_id": "ridge_lags_capped",
   "model_version": "eval-274d2d3f6061",
   "code_version": "0.1.0",
@@ -29,7 +29,7 @@
     "window_continuous": {
       "ok": true,
       "required_days": 15,
-      "observed_days": 22
+      "observed_days": 23
     },
     "last_observation_age_days": {
       "ok": true,
@@ -40,66 +40,66 @@
   },
   "values": [
     {
-      "valid_date": "2026-12-28",
+      "valid_date": "2026-12-29",
       "lead_days": 1,
       "model_id": "ridge_diff_capped",
-      "p10": 6.674,
-      "p50": 6.704,
-      "p90": 6.721,
-      "interval_calibrated": false
-    },
-    {
-      "valid_date": "2026-12-29",
-      "lead_days": 2,
-      "model_id": "ridge_diff_capped",
-      "p10": 6.638,
-      "p50": 6.698,
-      "p90": 6.723,
+      "p10": 6.677,
+      "p50": 6.707,
+      "p90": 6.724,
       "interval_calibrated": false
     },
     {
       "valid_date": "2026-12-30",
-      "lead_days": 3,
+      "lead_days": 2,
       "model_id": "ridge_diff_capped",
-      "p10": 6.609,
-      "p50": 6.691,
-      "p90": 6.721,
+      "p10": 6.644,
+      "p50": 6.704,
+      "p90": 6.729,
       "interval_calibrated": false
     },
     {
       "valid_date": "2026-12-31",
-      "lead_days": 4,
-      "model_id": "ridge_lags_capped",
-      "p10": 6.575,
-      "p50": 6.663,
-      "p90": 6.703,
+      "lead_days": 3,
+      "model_id": "ridge_diff_capped",
+      "p10": 6.618,
+      "p50": 6.701,
+      "p90": 6.73,
       "interval_calibrated": false
     },
     {
       "valid_date": "2027-01-01",
-      "lead_days": 5,
+      "lead_days": 4,
       "model_id": "ridge_lags_capped",
-      "p10": 6.54,
-      "p50": 6.648,
-      "p90": 6.69,
+      "p10": 6.588,
+      "p50": 6.676,
+      "p90": 6.716,
       "interval_calibrated": false
     },
     {
       "valid_date": "2027-01-02",
-      "lead_days": 6,
+      "lead_days": 5,
       "model_id": "ridge_lags_capped",
-      "p10": 6.501,
-      "p50": 6.634,
-      "p90": 6.682,
+      "p10": 6.557,
+      "p50": 6.666,
+      "p90": 6.708,
       "interval_calibrated": false
     },
     {
       "valid_date": "2027-01-03",
+      "lead_days": 6,
+      "model_id": "ridge_lags_capped",
+      "p10": 6.523,
+      "p50": 6.655,
+      "p90": 6.704,
+      "interval_calibrated": false
+    },
+    {
+      "valid_date": "2027-01-04",
       "lead_days": 7,
       "model_id": "ridge_lags_capped",
-      "p10": 6.47,
-      "p50": 6.619,
-      "p90": 6.68,
+      "p10": 6.494,
+      "p50": 6.643,
+      "p90": 6.704,
       "interval_calibrated": false
     }
   ],
