@@ -187,7 +187,7 @@
     "La evaluación retrospectiva (backtest y test 2025) es la única medida de habilidad; los intervalos son empíricos, sin garantía de cobertura."
   ],
   "verification": {
-    "checked_at": "2026-12-28T14:55:47Z",
+    "checked_at": "2026-12-29T18:29:58Z",
     "complete": false,
     "items": [
       {
@@ -195,6 +195,13 @@
         "lead_days": 1,
         "observed": 6.71,
         "error": -0.006,
+        "inside_interval": true
+      },
+      {
+        "valid_date": "2026-12-29",
+        "lead_days": 2,
+        "observed": 6.64,
+        "error": 0.058,
         "inside_interval": true
       }
     ]
