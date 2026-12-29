@@ -93,6 +93,9 @@ def run(paths: Paths, only: list[str] | None = None, now: datetime | None = None
                 print(f"external reforecast: {exc}")
             except Exception as exc:
                 print(f"external reforecast: failed — {type(exc).__name__}: {str(exc)[:600]}")
+                if "incompleto" in str(exc) and "glofas-seasonal" in cards:  # el sitio muestra el avance
+                    cards["glofas-seasonal"]["note"] = f"Prueba con años pasados en curso: {str(exc).split(': ', 1)[-1]}."
+                    _write_summary(paths, now, cards, tests)
             if runs:
                 try:
                     tests = evaluate.run(paths, now, runs)["tests"]

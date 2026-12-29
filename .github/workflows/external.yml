@@ -46,6 +46,8 @@ jobs:
         continue-on-error: true
         env:
           PYTHONUNBUFFERED: "1"
+          # Corrida solo de GloFAS: casi todo el tope del paso para bajar años pasados (la diaria usa 25 min).
+          GLOFAS_REFC_BUDGET: ${{ inputs.only == 'glofas-seasonal' && '5400' || '1500' }}
           ONLY: ${{ inputs.only }}
           EWDS_API_KEY: ${{ secrets.EWDS_API_KEY }}
           CDS_API_KEY: ${{ secrets.CDS_API_KEY }}

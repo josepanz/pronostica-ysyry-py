@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import time
 from collections import defaultdict
 from datetime import date, datetime, timedelta
@@ -21,7 +22,7 @@ FORECAST_LEADS = [str(h) for h in range(120, 5161, 120)]  # cada 5 días hasta ~
 REFC_LEADS = [str(h) for h in (24, *range(240, 3601, 240))]  # día 1 y cada 10 días hasta 150
 REFC_YEARS = list(range(1981, 2024))
 REFC_MONTHS = ("10", "11", "12", "01", "02", "03")  # las épocas que se evalúan (cada pedido ≤ 150 unidades de EWDS)
-REFC_BUDGET_SECONDS = 1500  # un pedido puede quedar >30 min en cola: no se empieza otro pasados 25 min; la cola de EWDS es lenta: se baja por tandas y sigue en la corrida siguiente
+REFC_BUDGET_SECONDS = int(os.environ.get("GLOFAS_REFC_BUDGET", "1500"))  # un pedido puede quedar >30 min en cola: no se empieza otro pasado el tope (las corridas solo-GloFAS usan más)
 ATTRIBUTION = "Copernicus Emergency Management Service (GloFAS), JRC/ECMWF, vía EWDS. Contiene información de Copernicus modificada."
 LIMITATIONS = [
     "MODELADO: caudal simulado, no una medición ni un nivel del río.",
@@ -174,10 +175,11 @@ def reforecast(paths: Paths, point_id: str = "asuncion") -> dict[date, list[tupl
                 "data_format": "netcdf", "download_format": "zip",
             }  # fmt: skip
             files = cds_retrieve("EWDS", FORECAST_DATASET, req, cache / f"rf-{year}.nc")
+            print(f"external reforecast: bajado {year}", flush=True)
         for f in files:
             rows += cell_series(read_nc(f), lat, lon)[0]
     if missing:  # no se evalúa con el pasado a medias
-        raise RuntimeError(f"pasado de GloFAS incompleto: faltan {missing} año(s), se completan en las próximas corridas")
+        raise RuntimeError(f"pasado de GloFAS incompleto: {len(REFC_YEARS) - missing} de {len(REFC_YEARS)} años bajados, se completan en las próximas corridas")
     per: dict[tuple[date, int], list[float]] = defaultdict(list)
     for r, v, _, q in rows:
         per[(r, (v - r).days)].append(q)
