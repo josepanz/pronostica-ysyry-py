@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086088",
-  "generated_at": "2026-12-28T21:19:55Z",
+  "generated_at": "2026-12-29T04:44:55Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-01-11",
   "long_range_from_days": 110,
@@ -8,7 +8,7 @@
   "limitations": [
     "Publicamos hasta 14 días: es el último plazo en que el rango fue confiable en las pruebas con años recientes.",
     "No hay habilidad de pronóstico de lluvia a 3 meses: lo que aporta el modelo es el estado actual del río y de la cuenca (nivel, tendencia, caudal modelado) y cómo evolucionaron años parecidos; no sabe cuánto va a llover.",
-    "El historial (1939–2020) es una reconstrucción por regresión lineal sobre ANA Porto Murtinho (1939+) (rezago +0 días, r = 0.9768) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre de cambio de época. Los niveles de años distintos no son exactamente comparables.",
+    "El historial (1939–2020) es una reconstrucción por regresión lineal sobre ANA Porto Murtinho (1939+) (rezago +0 días, r = 0.9769) ajustada con ≈ 5 años de lecturas DMH; antes de 2021 se suma ±0.2 m de incertidumbre de cambio de época. Los niveles de años distintos no son exactamente comparables.",
     "Las bandas p10–p90 se calibran con pruebas hasta 2017 y se verifican con 2018 en adelante; publicamos hasta el último plazo donde acertaron al menos el 70 % de las veces (se busca 80 %) y marcamos «menos confiable» los tramos intermedios que no llegan. Si el régimen cambia (cauce, cero de escala, clima), pueden quedar cortas.",
     "La regresión extrapola fuera del rango visto en 2021–2026: las crecidas o estiajes extremos históricos pueden estar peor reconstruidos que su σ.",
     "No es profundidad de agua en ningún barrio ni una alerta oficial."
@@ -23,7 +23,7 @@
     "proxy_station": "ana-67100000",
     "proxy_label": "ANA Porto Murtinho (1939+)",
     "lag_days": 0,
-    "pearson_r": 0.9768,
+    "pearson_r": 0.9769,
     "sigma_new_m": 0.301,
     "sigma_old_m": 0.361,
     "history_from": "1939-01-01"
@@ -63,7 +63,7 @@
       "2026-12-29",
       1,
       7.26,
-      7.4,
+      7.39,
       7.53
     ],
     [
@@ -90,7 +90,7 @@
     [
       "2027-01-02",
       5,
-      7.11,
+      7.12,
       7.37,
       7.66
     ],
@@ -104,9 +104,9 @@
     [
       "2027-01-04",
       7,
-      7.02,
+      7.03,
       7.34,
-      7.72
+      7.73
     ],
     [
       "2027-01-05",
@@ -118,23 +118,23 @@
     [
       "2027-01-06",
       9,
-      6.93,
+      6.94,
       7.31,
       7.79
     ],
     [
       "2027-01-07",
       10,
-      6.89,
+      6.9,
       7.3,
       7.82
     ],
     [
       "2027-01-08",
       11,
-      6.86,
+      6.87,
       7.28,
-      7.84
+      7.85
     ],
     [
       "2027-01-09",
@@ -146,16 +146,16 @@
     [
       "2027-01-10",
       13,
-      6.8,
+      6.81,
       7.26,
       7.88
     ],
     [
       "2027-01-11",
       14,
-      6.78,
+      6.79,
       7.24,
-      7.89
+      7.9
     ]
   ],
   "model_by_horizon": [
@@ -173,9 +173,9 @@
       "date": "2027-01-04",
       "horizon_days": 7,
       "model": "clim_change",
-      "p10": 7.02,
+      "p10": 7.03,
       "p50": 7.34,
-      "p90": 7.72,
+      "p90": 7.73,
       "models_raw": [
         {
           "model": "analog",
@@ -186,7 +186,7 @@
         {
           "model": "clim",
           "p10": 1.77,
-          "p50": 2.82,
+          "p50": 2.83,
           "p90": 4.37
         },
         {
@@ -207,13 +207,13 @@
       "date": "2027-01-11",
       "horizon_days": 14,
       "model": "analog",
-      "p10": 6.78,
+      "p10": 6.79,
       "p50": 7.24,
-      "p90": 7.89,
+      "p90": 7.9,
       "models_raw": [
         {
           "model": "analog",
-          "p10": 6.71,
+          "p10": 6.72,
           "p50": 7.19,
           "p90": 7.92
         },
@@ -225,7 +225,7 @@
         },
         {
           "model": "clim_change",
-          "p10": 6.94,
+          "p10": 6.93,
           "p50": 7.42,
           "p90": 7.96
         },
@@ -247,14 +247,14 @@
       "change_30d_m": 2.87,
       "levels_at_horizon_m": {
         "7": 6.07,
-        "14": 5.85
+        "14": 5.86
       }
     },
     {
       "year": 1997,
       "origin_date": "1997-12-21",
-      "distance": 1.755,
-      "level_m": 5.6,
+      "distance": 1.745,
+      "level_m": 5.61,
       "change_30d_m": 1.82,
       "levels_at_horizon_m": {
         "7": 4.99,
@@ -264,62 +264,62 @@
     {
       "year": 1977,
       "origin_date": "1977-01-17",
-      "distance": 1.845,
+      "distance": 1.837,
       "level_m": 5.53,
       "change_30d_m": 1.98,
       "levels_at_horizon_m": {
         "7": 5.51,
-        "14": 5.6
+        "14": 5.61
       }
     },
     {
       "year": 2018,
       "origin_date": "2018-01-03",
-      "distance": 1.878,
+      "distance": 1.87,
       "level_m": 5.31,
       "change_30d_m": 2.09,
       "levels_at_horizon_m": {
         "7": 5.24,
-        "14": 5.2
+        "14": 5.21
       }
     },
     {
       "year": 2017,
       "origin_date": "2017-12-31",
-      "distance": 1.995,
+      "distance": 1.988,
       "level_m": 5.13,
       "change_30d_m": 2.2,
       "levels_at_horizon_m": {
-        "7": 5.31,
-        "14": 5.21
+        "7": 5.32,
+        "14": 5.22
       }
     },
     {
       "year": 1974,
       "origin_date": "1974-01-26",
-      "distance": 2.188,
-      "level_m": 5.6,
+      "distance": 2.179,
+      "level_m": 5.61,
       "change_30d_m": 1.5,
       "levels_at_horizon_m": {
-        "7": 5.48,
+        "7": 5.49,
         "14": 5.13
       }
     },
     {
       "year": 1982,
       "origin_date": "1982-12-24",
-      "distance": 2.304,
+      "distance": 2.293,
       "level_m": 6.32,
       "change_30d_m": 0.8,
       "levels_at_horizon_m": {
-        "7": 6.25,
+        "7": 6.26,
         "14": 5.77
       }
     },
     {
       "year": 2026,
       "origin_date": "2026-12-06",
-      "distance": 2.337,
+      "distance": 2.338,
       "level_m": 6.04,
       "change_30d_m": 3.84,
       "levels_at_horizon_m": {
@@ -400,14 +400,14 @@
       "recent_mae_m": 0.23,
       "recent_persistence_mae_m": 0.23,
       "recent_climatology_mae_m": 1.13,
-      "recent_coverage_cal": 0.7
+      "recent_coverage_cal": 0.71
     }
   ],
   "extrapolation": {
     "flag": true,
     "reasons": [
       "el nivel de hoy (7.4 m) supera el percentil 99 de esta época del año en 1939–2025 (5.91 m)",
-      "la subida de los últimos 30 días de hoy (2.4 m) supera el percentil 99 de esta época del año en 1939–2025 (1.97 m)"
+      "la subida de los últimos 30 días de hoy (2.4 m) supera el percentil 99 de esta época del año en 1939–2025 (1.98 m)"
     ],
     "note": "Si es verdadero, el estado actual está fuera de lo visto en esta época del año: la banda p10–p90 se ensancha con la de los años análogos y la incertidumbre real es mayor que la del backtest."
   },

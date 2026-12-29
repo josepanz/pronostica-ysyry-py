@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086257",
-  "generated_at": "2026-12-28T15:05:26Z",
+  "generated_at": "2026-12-29T04:59:17Z",
   "model_version": "0.1.0",
   "protocol": {
     "origins": "octubre–marzo, cada 3 días",
@@ -45,7 +45,7 @@
       ]
     },
     "metrics": "mae_m = error absoluto medio de la mediana; pinball_m = pérdida pinball media sobre p10/p50/p90 (≈ CRPS aproximado); coverage = fracción de observaciones dentro de p10–p90 (objetivo 0,80); *_cal = con el margen de calibración CQR.",
-    "selection_rule": "Por horizonte: la mejor línea base, salvo que un candidato la supere ≥ 2 % en `seleccion` (2010–2017) y no la empeore en `confirmacion` (2018–2026), con orígenes de nov–ene comunes a todos los modelos.",
+    "selection_rule": "Por horizonte: la mejor línea base, salvo que un candidato la supere ≥ 2 % en `seleccion` (2010–2017) y no la empeore en `confirmacion` (2018–2026), con orígenes de nov–ene comunes a todos los modelos. Después, un retador con vecinas (`ridge_up_dmh`, `ridge_up_pn`) reemplaza lo elegido solo si lo supera ≥ 2 % en ambos periodos sin perder cobertura.",
     "calibration": "Margen CQR por (modelo, horizonte): cuantil 80 % de max(p10 − y, y − p90) en orígenes nov–ene 2010–2017 (si no alcanzan, 1990–2017). La banda publicada usa ese mismo margen: `confirmacion` (2018+) nunca calibra.",
     "publication_rule": "Retenida si el primer plazo tiene cobertura p10–p90 < 70 % en `confirmacion` o si ningún plazo es a la vez confiable y mejor que la línea base. Si no, se publica hasta el último plazo que cumple ambas cosas; los tramos intermedios con cobertura menor van en `low_confidence_ranges`."
   },
@@ -56,7 +56,9 @@
     "analog": "Años análogos (años con nivel y tendencia parecidos en la misma fecha)",
     "ridge_loc": "Regresión con el propio río (nivel y tendencias de 7, 30 y 90 días)",
     "ridge_up": "Regresión con el propio río + niveles aguas arriba (Ladário, Porto Murtinho)",
-    "ridge_glofas": "Regresión con el propio río + caudal modelado GloFAS de hoy en la estación (desde 1997)"
+    "ridge_glofas": "Regresión con el propio río + caudal modelado GloFAS de hoy en la estación (desde 1997)",
+    "ridge_up_dmh": "Regresión con Ladário, Porto Murtinho y las dos estaciones DMH aguas arriba (series reconstruidas)",
+    "ridge_up_pn": "Regresión con Ladário, Porto Murtinho y el río Paraná (Corrientes, Itá Ibaté: remanso)"
   },
   "selected": [
     {
@@ -1133,7 +1135,7 @@
       "n": 82,
       "mae_m": 0.386,
       "pinball_m": 0.13,
-      "coverage": 0.793,
+      "coverage": 0.78,
       "width_m": 1.36,
       "pinball_cal_m": 0.131,
       "coverage_cal": 0.768,
@@ -1203,7 +1205,7 @@
       "n": 82,
       "mae_m": 0.547,
       "pinball_m": 0.176,
-      "coverage": 0.854,
+      "coverage": 0.841,
       "width_m": 1.992,
       "pinball_cal_m": 0.175,
       "coverage_cal": 0.829,
@@ -1598,7 +1600,7 @@
       "coverage": 0.89,
       "width_m": 3.343,
       "pinball_cal_m": 0.267,
-      "coverage_cal": 0.878,
+      "coverage_cal": 0.866,
       "width_cal_m": 3.22
     },
     {
@@ -1763,7 +1765,7 @@
       "n": 82,
       "mae_m": 0.945,
       "pinball_m": 0.317,
-      "coverage": 0.927,
+      "coverage": 0.915,
       "width_m": 4.073,
       "pinball_cal_m": 0.312,
       "coverage_cal": 0.902,
@@ -2393,7 +2395,7 @@
       "n": 258,
       "mae_m": 1.154,
       "pinball_m": 0.36,
-      "coverage": 0.795,
+      "coverage": 0.791,
       "width_m": 3.516,
       "pinball_cal_m": 0.368,
       "coverage_cal": 0.671,
@@ -2421,7 +2423,7 @@
       "n": 258,
       "mae_m": 1.202,
       "pinball_m": 0.377,
-      "coverage": 0.771,
+      "coverage": 0.767,
       "width_m": 3.561,
       "pinball_cal_m": 0.391,
       "coverage_cal": 0.609,
@@ -3093,7 +3095,7 @@
       "n": 244,
       "mae_m": 0.366,
       "pinball_m": 0.123,
-      "coverage": 0.82,
+      "coverage": 0.816,
       "width_m": 1.36,
       "pinball_cal_m": 0.123,
       "coverage_cal": 0.803,
@@ -3163,7 +3165,7 @@
       "n": 244,
       "mae_m": 0.544,
       "pinball_m": 0.175,
-      "coverage": 0.844,
+      "coverage": 0.84,
       "width_m": 1.993,
       "pinball_cal_m": 0.175,
       "coverage_cal": 0.803,
@@ -3558,7 +3560,7 @@
       "coverage": 0.824,
       "width_m": 3.226,
       "pinball_cal_m": 0.31,
-      "coverage_cal": 0.807,
+      "coverage_cal": 0.803,
       "width_cal_m": 3.103
     },
     {
@@ -3723,7 +3725,7 @@
       "n": 244,
       "mae_m": 1.135,
       "pinball_m": 0.364,
-      "coverage": 0.824,
+      "coverage": 0.82,
       "width_m": 4.073,
       "pinball_cal_m": 0.363,
       "coverage_cal": 0.803,
@@ -3964,7 +3966,7 @@
       "coverage": 0.672,
       "width_m": 3.882,
       "pinball_cal_m": 0.494,
-      "coverage_cal": 0.807,
+      "coverage_cal": 0.803,
       "width_cal_m": 5.182
     },
     {
