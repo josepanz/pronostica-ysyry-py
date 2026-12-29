@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T21:52:01Z",
+  "generated_at": "2026-12-29T00:14:54Z",
   "notice": "Experimental, no oficial, solo de referencia, puede fallar. No es una alerta.",
   "sources": [
     {
@@ -285,16 +285,23 @@
     },
     {
       "id": "era5-land",
-      "data_until": null,
-      "latest": null,
-      "updated_at": null,
+      "data_until": "2026-11",
+      "latest": {
+        "month": "2026-11",
+        "vs_1991_2020": {
+          "soil_moisture_pct": -21.1,
+          "runoff_pct": -70.4,
+          "precip_pct": -33.5
+        }
+      },
+      "updated_at": "2026-12-29T00:14:54Z",
       "title": "ERA5-Land: suelo, escurrimiento y lluvia en la cuenca alta",
       "kind": "modelado",
-      "status": "failed",
-      "note": "La última actualización falló; se muestra lo anterior, si existe.",
+      "status": "ok",
+      "note": null,
       "verdict": {
-        "status": "contexto",
-        "text": "Solo contexto: no se usa en el cálculo del pronóstico."
+        "status": "no_mejora",
+        "text": "No mejora el pronóstico (3 prueba(s)); queda como contexto."
       }
     },
     {
@@ -312,8 +319,8 @@
       "status": "ok",
       "note": null,
       "verdict": {
-        "status": "contexto",
-        "text": "Solo contexto: no se usa en el cálculo del pronóstico."
+        "status": "no_mejora",
+        "text": "No mejora el pronóstico (1 prueba(s)); queda como contexto."
       }
     },
     {
