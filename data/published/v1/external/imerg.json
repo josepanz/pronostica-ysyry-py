@@ -18,7 +18,6 @@
     }
   },
   "rows": [
-    ["2026-09-29",14.89,9.07,14.83],
     ["2026-09-30",3.11,5.98,19.99],
     ["2026-10-01",8.76,14.48,4.39],
     ["2026-10-02",3.2,1.41,0.24],
@@ -107,7 +106,8 @@
     ["2026-12-24",1.2,1.4,0.0],
     ["2026-12-25",0.42,0.49,0.01],
     ["2026-12-26",0.96,0.38,0.47],
-    ["2026-12-27",9.92,4.44,11.62]
+    ["2026-12-27",9.92,4.44,11.62],
+    ["2026-12-28",3.41,10.25,4.99]
   ],
   "limitations": ["ESTIMACIÓN satelital (versión «Late», sin ajuste con pluviómetros): puede errar bastante en un día puntual.","Promedios de cajas aproximadas, no de subcuencas exactas.","Experimental, no oficial, solo de referencia, puede fallar. No es una alerta."],
   "attribution": "NASA GPM IMERG Late Run v07 (GES DISC), doi:10.5067/GPM/IMERGDL/DAY/07."
