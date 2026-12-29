@@ -128,3 +128,23 @@ def test_variables_respetan_latencia():
     assert evaluate.seas5_feature([["2026-11", 5.0, 1, 1]])(date(2026, 12, 3)) == (5.0,)
     runs = {date(2026, 12, 1): [(1, 100.0), (101, 200.0)]}
     assert evaluate.glofas_feature(runs, 30)(date(2026, 12, 11))[0] == pytest.approx(np.log(1.4 / 1.0), abs=0.02)
+
+
+def test_read_nc_ignora_variables_de_texto(tmp_path):
+    """ERA5-Land trae `expver` como texto (dtype=str, sin `.kind`): no debe romper la lectura."""
+    import pytest
+
+    netCDF4 = pytest.importorskip("netCDF4")
+
+    from pronostica_pipelines.external.common import read_nc
+
+    p = tmp_path / "e5.nc"
+    with netCDF4.Dataset(p, "w") as ds:
+        ds.createDimension("valid_time", 1)
+        ds.createDimension("latitude", 2)
+        ds.createDimension("longitude", 2)
+        ds.createVariable("expver", str, ("valid_time",))[0] = "0001"
+        ds.createVariable("latitude", "f4", ("latitude",))[:] = [-18.0, -18.1]
+        ds.createVariable("swvl1", "f4", ("valid_time", "latitude", "longitude"))[:] = 0.3
+    nc = read_nc(p)
+    assert "swvl1" in nc["vars"] and "expver" not in nc["vars"] and "expver" not in nc["coords"]

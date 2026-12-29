@@ -84,7 +84,7 @@ def read_nc(path: Path, names: tuple[str, ...] | None = None) -> dict:
     out: dict = {"vars": {}, "coords": {}}
     with netCDF4.Dataset(path) as ds:
         for name, v in ds.variables.items():
-            if v.dtype.kind not in "iuf":
+            if getattr(v.dtype, "kind", "O") not in "iuf":  # las variables de texto (p. ej. expver) traen dtype=str
                 continue
             data = np.ma.filled(np.ma.asarray(v[:]).astype(float), np.nan)
             is_data = len(v.dimensions) >= 2 and any(d.startswith("lat") for d in v.dimensions) and not name.startswith(("lat", "lon"))
