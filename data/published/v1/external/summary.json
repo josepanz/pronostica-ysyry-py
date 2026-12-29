@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T16:38:25Z",
+  "generated_at": "2026-12-28T21:52:01Z",
   "notice": "Experimental, no oficial, solo de referencia, puede fallar. No es una alerta.",
   "sources": [
     {
@@ -117,7 +117,7 @@
           }
         ]
       },
-      "updated_at": "2026-12-28T16:38:25Z",
+      "updated_at": "2026-12-28T21:52:01Z",
       "title": "ANA Brasil: reglas del alto Paraguay y el Pantanal",
       "kind": "observado",
       "status": "ok",
@@ -125,48 +125,6 @@
       "verdict": {
         "status": "candidata",
         "text": "Candidata (todavía no entra al pronóstico). regla ANA Miranda: mejora a 30 días. Con tantas pruebas, una mejora chica puede ser casualidad."
-      }
-    },
-    {
-      "id": "glofas-seasonal",
-      "data_until": null,
-      "latest": null,
-      "updated_at": null,
-      "title": "GloFAS estacional: caudal previsto a varios meses",
-      "kind": "modelado",
-      "status": "failed",
-      "note": "Falta aceptar la licencia del conjunto de datos en el portal de Copernicus.",
-      "verdict": {
-        "status": "contexto",
-        "text": "Solo contexto: no se usa en el cálculo del pronóstico."
-      }
-    },
-    {
-      "id": "era5-land",
-      "data_until": null,
-      "latest": null,
-      "updated_at": null,
-      "title": "ERA5-Land: suelo, escurrimiento y lluvia en la cuenca alta",
-      "kind": "modelado",
-      "status": "failed",
-      "note": "Falta aceptar la licencia del conjunto de datos en el portal de Copernicus.",
-      "verdict": {
-        "status": "contexto",
-        "text": "Solo contexto: no se usa en el cálculo del pronóstico."
-      }
-    },
-    {
-      "id": "seas5",
-      "data_until": null,
-      "latest": null,
-      "updated_at": null,
-      "title": "SEAS5: lluvia prevista para los próximos meses",
-      "kind": "modelado",
-      "status": "failed",
-      "note": "Falta aceptar la licencia del conjunto de datos en el portal de Copernicus.",
-      "verdict": {
-        "status": "contexto",
-        "text": "Solo contexto: no se usa en el cálculo del pronóstico."
       }
     },
     {
@@ -180,7 +138,7 @@
           "apa-medio": 376.1
         }
       },
-      "updated_at": "2026-12-28T16:38:25Z",
+      "updated_at": "2026-12-28T21:52:01Z",
       "title": "GPM IMERG: lluvia vista por satélite",
       "kind": "estimado",
       "status": "ok",
@@ -271,7 +229,7 @@
           }
         ]
       },
-      "updated_at": "2026-12-28T16:38:25Z",
+      "updated_at": "2026-12-28T21:52:01Z",
       "title": "SWOT: altura del agua desde el espacio",
       "kind": "observado",
       "status": "ok",
@@ -315,9 +273,125 @@
           }
         ]
       },
-      "updated_at": "2026-12-28T16:38:25Z",
+      "updated_at": "2026-12-28T21:52:01Z",
       "title": "Sentinel-1: superficie de agua en zonas piloto",
       "kind": "estimado",
+      "status": "ok",
+      "note": null,
+      "verdict": {
+        "status": "contexto",
+        "text": "Solo contexto: no se usa en el cálculo del pronóstico."
+      }
+    },
+    {
+      "id": "era5-land",
+      "data_until": null,
+      "latest": null,
+      "updated_at": null,
+      "title": "ERA5-Land: suelo, escurrimiento y lluvia en la cuenca alta",
+      "kind": "modelado",
+      "status": "failed",
+      "note": "La última actualización falló; se muestra lo anterior, si existe.",
+      "verdict": {
+        "status": "contexto",
+        "text": "Solo contexto: no se usa en el cálculo del pronóstico."
+      }
+    },
+    {
+      "id": "seas5",
+      "data_until": "2026-12",
+      "latest": {
+        "initialized": "2026-12",
+        "anomaly_mm_per_month": -21.6,
+        "precip_3m_mm": 668.7,
+        "climatology_3m_mm": 733.5
+      },
+      "updated_at": "2026-12-28T21:52:01Z",
+      "title": "SEAS5: lluvia prevista para los próximos meses",
+      "kind": "modelado",
+      "status": "ok",
+      "note": null,
+      "verdict": {
+        "status": "contexto",
+        "text": "Solo contexto: no se usa en el cálculo del pronóstico."
+      }
+    },
+    {
+      "id": "glofas-seasonal",
+      "data_until": "2027-07",
+      "latest": {
+        "initialized": "2026-12-01",
+        "point": "Asunción",
+        "months": [
+          [
+            "2026-12",
+            10.9,
+            18.7,
+            32.6,
+            51,
+            6
+          ],
+          [
+            "2027-01",
+            13.6,
+            35.7,
+            77.5,
+            51,
+            6
+          ],
+          [
+            "2027-02",
+            15.8,
+            48.5,
+            104.5,
+            51,
+            5
+          ],
+          [
+            "2027-03",
+            14.3,
+            49.0,
+            106.8,
+            51,
+            7
+          ],
+          [
+            "2027-04",
+            23.2,
+            60.4,
+            106.2,
+            51,
+            6
+          ],
+          [
+            "2027-05",
+            16.6,
+            49.9,
+            97.2,
+            51,
+            6
+          ],
+          [
+            "2027-06",
+            11.7,
+            35.9,
+            71.9,
+            51,
+            6
+          ],
+          [
+            "2027-07",
+            9.6,
+            25.6,
+            50.1,
+            51,
+            1
+          ]
+        ]
+      },
+      "updated_at": "2026-12-28T21:52:01Z",
+      "title": "GloFAS estacional: caudal previsto a varios meses",
+      "kind": "modelado",
       "status": "ok",
       "note": null,
       "verdict": {
