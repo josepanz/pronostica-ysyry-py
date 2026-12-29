@@ -27,9 +27,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2026-12-27",
+        "date": "2026-12-28",
         "value": 0.96,
-        "change_cm": 0.0
+        "change_cm": 1.0
       },
       "observations": [
         {
@@ -37,6 +37,12 @@
           "value": 0.96,
           "change_cm": 0.0,
           "first_seen_at": "2026-12-28T13:46:04Z"
+        },
+        {
+          "date": "2026-12-28",
+          "value": 0.96,
+          "change_cm": 1.0,
+          "first_seen_at": "2026-12-29T17:56:18Z"
         }
       ]
     },
@@ -56,9 +62,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2026-12-28",
-        "value": 2.09,
-        "change_cm": 3.0
+        "date": "2026-12-29",
+        "value": 1.97,
+        "change_cm": -12.0
       },
       "observations": [
         {
@@ -66,6 +72,12 @@
           "value": 2.09,
           "change_cm": 3.0,
           "first_seen_at": "2026-12-28T13:46:04Z"
+        },
+        {
+          "date": "2026-12-29",
+          "value": 1.97,
+          "change_cm": -12.0,
+          "first_seen_at": "2026-12-29T17:56:18Z"
         }
       ]
     },
@@ -85,9 +97,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "value": 1.33,
-        "change_cm": -2.0
+        "change_cm": 0.0
       },
       "observations": [
         {
@@ -95,6 +107,12 @@
           "value": 1.33,
           "change_cm": -2.0,
           "first_seen_at": "2026-12-28T13:46:04Z"
+        },
+        {
+          "date": "2026-12-29",
+          "value": 1.33,
+          "change_cm": 0.0,
+          "first_seen_at": "2026-12-29T17:56:18Z"
         }
       ]
     },
@@ -111,7 +129,7 @@
         "note": "Ubicación aproximada: Puerto Naranjahai (OpenStreetMap). La DMH la lista bajo «Río Paraguay»."
       },
       "companion_station_id": null,
-      "status": "ok",
+      "status": "maintenance",
       "stale": true,
       "latest": {
         "date": "2026-10-24",
@@ -143,9 +161,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2026-12-28",
-        "value": 10.58,
-        "change_cm": 14.0
+        "date": "2026-12-29",
+        "value": 10.71,
+        "change_cm": 13.0
       },
       "observations": [
         {
@@ -153,6 +171,12 @@
           "value": 10.58,
           "change_cm": 14.0,
           "first_seen_at": "2026-12-28T13:46:04Z"
+        },
+        {
+          "date": "2026-12-29",
+          "value": 10.71,
+          "change_cm": 13.0,
+          "first_seen_at": "2026-12-29T17:56:18Z"
         }
       ]
     },
@@ -172,8 +196,8 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2026-12-28",
-        "value": 9.54,
+        "date": "2026-12-29",
+        "value": 9.66,
         "change_cm": 12.0
       },
       "observations": [
@@ -182,6 +206,12 @@
           "value": 9.54,
           "change_cm": 12.0,
           "first_seen_at": "2026-12-28T13:46:04Z"
+        },
+        {
+          "date": "2026-12-29",
+          "value": 9.66,
+          "change_cm": 12.0,
+          "first_seen_at": "2026-12-29T17:56:18Z"
         }
       ]
     },
@@ -201,9 +231,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2026-12-28",
-        "value": 4.38,
-        "change_cm": -9.0
+        "date": "2026-12-29",
+        "value": 4.3,
+        "change_cm": -8.0
       },
       "observations": [
         {
@@ -211,6 +241,12 @@
           "value": 4.38,
           "change_cm": -9.0,
           "first_seen_at": "2026-12-28T13:46:04Z"
+        },
+        {
+          "date": "2026-12-29",
+          "value": 4.3,
+          "change_cm": -8.0,
+          "first_seen_at": "2026-12-29T17:56:18Z"
         }
       ]
     },
@@ -230,9 +266,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2026-12-28",
-        "value": 5.54,
-        "change_cm": -7.0
+        "date": "2026-12-29",
+        "value": 5.5,
+        "change_cm": -4.0
       },
       "observations": [
         {
@@ -240,6 +276,12 @@
           "value": 5.54,
           "change_cm": -7.0,
           "first_seen_at": "2026-12-28T13:46:04Z"
+        },
+        {
+          "date": "2026-12-29",
+          "value": 5.5,
+          "change_cm": -4.0,
+          "first_seen_at": "2026-12-29T17:56:18Z"
         }
       ]
     },
@@ -259,9 +301,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2026-12-28",
-        "value": 1.37,
-        "change_cm": 7.0
+        "date": "2026-12-29",
+        "value": 1.43,
+        "change_cm": 6.0
       },
       "observations": [
         {
@@ -269,6 +311,12 @@
           "value": 1.37,
           "change_cm": 7.0,
           "first_seen_at": "2026-12-28T13:46:04Z"
+        },
+        {
+          "date": "2026-12-29",
+          "value": 1.43,
+          "change_cm": 6.0,
+          "first_seen_at": "2026-12-29T17:56:18Z"
         }
       ]
     },
@@ -320,5 +368,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-28T23:22:01Z"
+  "generated_at": "2026-12-29T17:56:18Z"
 }
