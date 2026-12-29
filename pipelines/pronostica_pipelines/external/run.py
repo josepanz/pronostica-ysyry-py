@@ -77,19 +77,28 @@ def run(paths: Paths, only: list[str] | None = None, now: datetime | None = None
 
     tests = prev_tests
     if with_eval:
-        runs = None
+        # Primero lo rápido (sin el pasado de GloFAS): si la cola de EWDS agota el tiempo, esto ya quedó publicado.
+        try:
+            tests = evaluate.run(paths, now, None)["tests"]
+            _write_summary(paths, now, cards, tests)
+        except ContractError:
+            raise
+        except Exception as exc:
+            print(f"external evaluación: failed — {type(exc).__name__}: {str(exc)[:600]}")
         if not only or "glofas-seasonal" in only:
+            runs = None
             try:
                 runs = glofas_seasonal.reforecast(paths)
             except Skipped as exc:
                 print(f"external reforecast: {exc}")
             except Exception as exc:
                 print(f"external reforecast: failed — {type(exc).__name__}: {str(exc)[:600]}")
-        try:
-            tests = evaluate.run(paths, now, runs)["tests"]
-        except ContractError:
-            raise
-        except Exception as exc:
-            print(f"external evaluación: failed — {type(exc).__name__}: {str(exc)[:600]}")
+            if runs:
+                try:
+                    tests = evaluate.run(paths, now, runs)["tests"]
+                except ContractError:
+                    raise
+                except Exception as exc:
+                    print(f"external evaluación GloFAS: failed — {type(exc).__name__}: {str(exc)[:600]}")
     _write_summary(paths, now, cards, tests)
     return results
