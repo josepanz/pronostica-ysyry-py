@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T17:15:28Z",
+  "updated_at": "2026-12-30T23:56:33Z",
   "retention_days": 90,
   "max_items": 200,
   "sources": [
@@ -48,10 +48,185 @@
   ],
   "items": [
     {
+      "title": "Río Paraguay se mantiene en 9,33 metros, pero subió 3 cm en 24 horas",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-30T22:55:03Z",
+      "url": "https://www.abc.com.py/clima/2026/12/30/rio-paraguay-se-mantiene-en-933-metros-pero-subio-3-cm-en-24-horas/",
+      "summary": null
+    },
+    {
+      "title": "Nivel del río Paraná baja 17 cm en Ayolas, pero sigue por encima de la cota de inundación",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-30T22:36:27Z",
+      "url": "https://www.abc.com.py/clima/2026/12/30/nivel-del-rio-parana-baja-17-cm-en-ayolas-pero-sigue-por-encima-de-la-cota-de-inundacion/",
+      "summary": null
+    },
+    {
+      "title": "La crecida del Ypacaraí avanza sobre la Ecovía y el agua comienza a ganar la ruta Luque-SanBer",
+      "outlet": "La Nación",
+      "published_at": "2026-12-30T22:23:19Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/30/la-crecida-del-ypacarai-avanza-sobre-la-ecovia-y-el-agua-comienza-a-ganar-la-ruta-luque-sanber/",
+      "summary": "La subida del nivel del lago y las intensas precipitaciones mantienen bajo presión a los humedales de la cuenca. El agua ya ocupa amplios sectores a ambos lados del trayecto que une Luque con San…"
+    },
+    {
+      "title": "ANDE sigue cortando la luz en zonas inundadas y advierte sobre el peligro de las conexiones clandestinas",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-30T22:06:26Z",
+      "url": "https://www.abc.com.py/economia/2026/12/30/ande-sigue-cortando-la-luz-en-zonas-inundadas-y-advierte-sobre-el-peligro-de-las-conexiones-clandestinas/",
+      "summary": null
+    },
+    {
+      "title": "Concepción: bajante del río Paraguay y arroyos permiten a algunos volver a sus casas",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-30T21:27:24Z",
+      "url": "https://www.abc.com.py/clima/2026/12/30/concepcion-bajante-del-rio-paraguay-y-arroyos-permiten-a-algunos-volver-a-sus-casas/",
+      "summary": null
+    },
+    {
+      "title": "Retiran a cuatro niños de un refugio improvisado en el monte tras perder su vivienda por las inundaciones",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-30T21:00:00Z",
+      "url": "https://elnacional.com.py/nacionales/retiran-cuatro-ninos-refugio-improvisado-monte-tras-perder-su-vivienda-inundaciones-n117527",
+      "summary": "La familia de Banco'i, en Arroyos y Esteros, quedó en situación de extrema vulnerabilidad luego de que las aguas cubrieran su casa. Ante la negativa de los padres de abandonar la zona, la Defensoría…"
+    },
+    {
+      "title": "Buscan construir 1.000 baños para devolver dignidad a familias desplazadas por las crecidas",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-30T20:30:00Z",
+      "url": "https://elnacional.com.py/nacionales/buscan-construir-1000-banos-devolver-dignidad-familias-desplazadas-crecidas-n117530",
+      "summary": "La campaña \"Jajapóta 1000 Baños\" convoca a la ciudadanía y al sector privado a financiar módulos sanitarios para miles de damnificados que hoy enfrentan condiciones precarias de higiene. Las…"
+    },
+    {
+      "title": "El operativo de la Essap en las inundaciones: elevan equipos y preparan 200 baños para albergues",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-30T20:01:49Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/30/el-operativo-de-la-essap-en-las-inundaciones-elevan-equipos-y-preparan-200-banos-para-albergues/",
+      "summary": null
+    },
+    {
+      "title": "Descenso del río Paraguay causa alivio en Villa del Rosario",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-30T19:43:18Z",
+      "url": "https://www.abc.com.py/clima/2026/12/30/descenso-del-rio-paraguay-causa-alivio-en-villa-del-rosario/",
+      "summary": null
+    },
+    {
+      "title": "ABC Solidario: funcionarios, empresas y voluntarios se unen en solidaridad con damnificados por la inundación",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-30T19:42:42Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/30/abc-solidario-funcionarios-empresas-y-voluntarios-se-unen-en-solidaridad-con-damnificados-por-la-inundacion/",
+      "summary": null
+    },
+    {
+      "title": "Alto Paraguay: inundaciones y caminos destruidos aíslan a las comunidades",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-30T19:19:35Z",
+      "url": "https://www.abc.com.py/nacionales/chaco/2026/12/30/alto-paraguay-inundaciones-y-caminos-destruidos-aislan-a-las-comunidades/",
+      "summary": null
+    },
+    {
+      "title": "Bachi convoca al Senado por permiso para Chase y no tratarán leyes sobre la crecida",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-30T19:19:26Z",
+      "url": "https://www.abc.com.py/politica/2026/12/30/bachi-convoca-al-senado-por-permiso-para-chase-y-no-trataran-leyes-sobre-la-crecida/",
+      "summary": null
+    },
+    {
+      "title": "EE. UU. entrega más de 1.800 kits para asistir a familias afectadas por las inundaciones",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-30T19:10:00Z",
+      "url": "https://elnacional.com.py/nacionales/ee-uu-entrega-mas-1800-kits-asistir-familias-afectadas-inundaciones-n117519",
+      "summary": "El Ministerio de Salud recibió 920 botiquines de primeros auxilios y 935 paquetes de higiene, financiados por el Comando Sur estadounidense. Los insumos serán destinados a comunidades damnificadas…"
+    },
+    {
+      "title": "Gobierno refuerza asistencia a familias damnificadas por inundaciones en Villa Oliva",
+      "outlet": "La Nación",
+      "published_at": "2026-12-30T18:42:43Z",
+      "url": "https://www.lanacion.com.py/politica/2026/12/30/gobierno-refuerza-asistencia-a-familias-damnificadas-por-inundaciones-en-villa-oliva/",
+      "summary": "El Gobierno nacional intensifica las tareas de asistencia a las familias damnificadas por la crecida del río Paraguay en Villa Oliva, departamento de Ñeembucú. Por instrucción del presidente de la…"
+    },
+    {
+      "title": "Arroyos y Esteros: cinco niños tuvieron que ser rescatados por orden judicial ante crecida de ríos",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-30T18:40:21Z",
+      "url": "https://www.abc.com.py/clima/2026/12/30/arroyos-y-esteros-cinco-ninos-tuvieron-que-ser-rescatados-ante-la-crecida-de-los-rios/",
+      "summary": null
+    },
+    {
+      "title": "Cateura bajo la lupa por la crecida: ¿Por qué es peligrosa su pileta de lixiviados?",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-30T18:36:25Z",
+      "url": "https://www.ultimahora.com/cateura-bajo-la-lupa-por-la-crecida-por-que-es-peligrosa-su-pileta-de-lixiviados",
+      "summary": null
+    },
+    {
+      "title": "Milei habilita puertos argentinos para asistir a Paraguay ante las inundaciones",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-30T18:30:00Z",
+      "url": "https://elnacional.com.py/economia/milei-habilita-puertos-argentinos-asistir-paraguay-inundaciones-n117520",
+      "summary": "Una autorización excepcional permitirá el ingreso de embarcaciones de la Armada Paraguaya a aguas y terminales portuarias argentinas para facilitar evacuaciones y operaciones humanitarias. Alberdi…"
+    },
+    {
+      "title": "Villa Florida: nivel del río Tebicuary está en descenso, aunque las inundaciones continúan",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-30T18:26:35Z",
+      "url": "https://www.abc.com.py/clima/2026/12/30/villa-florida-nivel-del-rio-tebicuary-esta-en-descenso-aunque-las-inundaciones-continuan/",
+      "summary": null
+    },
+    {
+      "title": "Inundación en Alberdi: Villalba pide informar primero antes de usar la fuerza si se resisten a evacuar",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-30T18:07:37Z",
+      "url": "https://www.ultimahora.com/inundacion-en-alberdi-villalba-pide-informar-primero-antes-de-usar-la-fuerza-si-se-resisten-a-evacuar",
+      "summary": null
+    },
+    {
+      "title": "La crecida apunta a Pilar: prevén que el río alcance los 10 metros en enero",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-30T17:40:00Z",
+      "url": "https://elnacional.com.py/nacionales/la-crecida-apunta-pilar-preven-rio-alcance-10-metros-enero-n117529",
+      "summary": "El nivel del río alcanzó los 9,61 metros en la capital de Ñeembucú y podría llegar a 10,07 metros entre el 4 y el 5 de enero de 2027. Cuatro puertos ya superaron sus máximos históricos, mientras los…"
+    },
+    {
+      "title": "Inundación golpea a Villa Oliva y obliga a familias a abandonar sus hogares",
+      "outlet": "El Nacional",
+      "published_at": "2026-12-30T17:20:00Z",
+      "url": "https://elnacional.com.py/nacionales/inundacion-golpea-villa-oliva-obliga-familias-abandonar-sus-hogares-n117542",
+      "summary": "La crecida del río Paraguay y el desborde de las aguas superaron las barreras de contención construidas por los propios vecinos. Prácticamente toda la ciudad quedó inundada. Los afectados reclaman…"
+    },
+    {
+      "title": "Contadores piden a DNIT flexibilización ante problemas en Marangatu e inundaciones",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-30T16:50:15Z",
+      "url": "https://www.ultimahora.com/contadores-piden-a-dnit-flexibilizacion-ante-problemas-en-marangatu-e-inundaciones",
+      "summary": null
+    },
+    {
       "title": "“Jajapóta 1000 baños” invita a la ciudadanía a construir 1.000 baños para familias afectadas por las inundaciones",
       "outlet": "ABC Color",
       "published_at": "2026-12-30T16:30:12Z",
       "url": "https://www.abc.com.py/empresariales/2026/12/30/jajapota-1000-banos-invita-a-la-ciudadania-a-construir-1000-banos-para-familias-afectadas-por-las-inundaciones/",
+      "summary": null
+    },
+    {
+      "title": "ITAIPU apoya asistencia médica a más de 200 damnificados",
+      "outlet": "ADN Digital",
+      "published_at": "2026-12-30T16:18:02Z",
+      "url": "https://www.adndigital.com.py/itaipu-apoya-asistencia-medica-a-mas-de-200-damnificados/",
+      "summary": "En 3 sectores del barrio San Rafael de Ciudad del Este se realizaron jornadas de atención gratuita para 214 personas que fueron afectadas por la crecida del río Paraná y recibieron asistencia…"
+    },
+    {
+      "title": "Stock, Techo y la Fundación Santa Librada entregan kits de refugio temporal a damnificados",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-30T16:15:48Z",
+      "url": "https://www.ultimahora.com/stock-techo-y-la-fundacion-santa-librada-entregan-kits-de-refugio-temporal-a-damnificados",
+      "summary": null
+    },
+    {
+      "title": "Turismo interno golpeado: Inundaciones y caminos intransitables afectan a posadas turísticas",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-30T15:52:29Z",
+      "url": "https://www.ultimahora.com/turismo-interno-golpeado-inundaciones-y-caminos-intransitables-afectan-a-posadas-turisticas",
       "summary": null
     },
     {
@@ -66,6 +241,13 @@
       "outlet": "ABC Color",
       "published_at": "2026-12-30T15:38:44Z",
       "url": "https://www.abc.com.py/nacionales/2026/12/30/cuales-son-los-cruces-fronterizos-que-siguen-inhabilitados-por-las-inundaciones/",
+      "summary": null
+    },
+    {
+      "title": "Advierten daño ambiental irreversible por 10 toneladas de pilas arrastradas por raudal que Lambaré no retira",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-30T15:36:53Z",
+      "url": "https://www.ultimahora.com/advierten-dano-ambiental-irreversible-por-10-toneladas-de-pilas-arrastradas-por-raudal-que-lambare-no-retira",
       "summary": null
     },
     {
@@ -104,6 +286,13 @@
       "summary": "La campaña recibirá alimentos y artículos de limpieza para asistir a familias afectadas por las inundaciones en todo el país durante meses. Foto: Gentileza"
     },
     {
+      "title": "Crecida del río amenaza al Gran Hospital de Asunción y MOPC no descarta elevar la cota",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-30T14:28:32Z",
+      "url": "https://www.ultimahora.com/crecida-del-rio-amenaza-al-gran-hospital-de-asuncion-y-mopc-no-descarta-elevar-la-cota",
+      "summary": null
+    },
+    {
       "title": "ANDE promete evitar que Asunción quede sin agua si se inunda planta de Viñas Cué",
       "outlet": "ADN Digital",
       "published_at": "2026-12-30T14:08:17Z",
@@ -111,11 +300,25 @@
       "summary": "La crecida permanente del río hace que se tema que la planta de tratamiento de la Essap en Viñas Cué quede bajo agua, lo que implicaría que Asunción y el Área Metropolitana carezcan del servicio de…"
     },
     {
+      "title": "El Niño: Más de 23.000 establecimientos ganaderos en riesgo de inundaciones",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-30T14:00:24Z",
+      "url": "https://www.ultimahora.com/el-nino-mas-de-23-000-establecimientos-ganaderos-en-riesgo-de-inundaciones",
+      "summary": null
+    },
+    {
       "title": "Villeta recibe a 750 familias afectadas por la crecida y habilita más espacios de albergue",
       "outlet": "La Nación",
       "published_at": "2026-12-30T13:56:58Z",
       "url": "https://www.lanacion.com.py/politica/2026/12/30/villeta-recibe-a-750-familias-afectadas-por-la-crecida-y-habilita-mas-espacios-de-albergue/",
       "summary": "La ciudad de Villeta alberga a familias afectadas por la crecida del río Paraguay a familias de Alberdi y Villa Oliva."
+    },
+    {
+      "title": "Piden elevar el muro de Concepción hasta 11 metros ante temor de nuevas inundaciones",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-30T13:55:39Z",
+      "url": "https://www.ultimahora.com/piden-elevar-el-muro-de-concepcion-hasta-11-metros-ante-temor-de-nuevas-inundaciones",
+      "summary": null
     },
     {
       "title": "Inundación en Alberdi: “Si el muro se rompe, será una catástrofe”, alerta gobernador",
@@ -1243,209 +1446,6 @@
       "published_at": "2026-12-28T15:00:00Z",
       "url": "https://elnacional.com.py/nacionales/alberdi-prepara-quedar-aislada-crecida-rio-n117432",
       "summary": "Con el cauce en 10,55 metros, las autoridades intensifican las evacuaciones y despliegan recursos militares para trasladar a miles de pobladores. En Asunción también se registró una nueva marca…"
-    },
-    {
-      "title": "Siete metros y medio en 41 días: la crecida que superó a 1983",
-      "outlet": "La Nación",
-      "published_at": "2026-12-28T14:57:29Z",
-      "url": "https://www.lanacion.com.py/pais/2026/12/28/siete-metros-y-medio-en-41-dias-la-crecida-que-supero-a-1983/",
-      "summary": "Hace apenas seis semanas, el río Paraguay corría bajo frente a la capital del país. El 17 de noviembre marcaba 1,71 metros según registros oficiales. Hoy lunes 28 de diciembre amaneció en 9,23…"
-    },
-    {
-      "title": "Crecida de ríos reconfigura el movimiento fronterizo",
-      "outlet": "La Nación",
-      "published_at": "2026-12-28T14:33:11Z",
-      "url": "https://www.lanacion.com.py/foco/2026/12/28/crecida-de-rios-reconfigura-el-movimiento-fronterizo/",
-      "summary": "El cierre del paso Falcón–Clorinda concentra el impacto sobre la circulación internacional de cargas, turistas y ómnibus, que ahora utilizan principalmente el corredor Posadas–Encarnación."
-    },
-    {
-      "title": "Senador Ever Villalba planteará una ley de defensa costera para proteger a las zonas ribereñas",
-      "outlet": "La Nación",
-      "published_at": "2026-12-28T14:26:49Z",
-      "url": "https://www.lanacion.com.py/politica/2026/12/28/senador-ever-villalba-planteara-una-ley-de-defensa-costera-para-proteger-a-las-zonas-riberenas/",
-      "summary": "En el marco de la catástrofe climática declarada por el gobierno a raíz de las crecidas de las aguas, el senador del Partido Liberal Radical Auténtico (PLRA), Ever Villalba, anunció que presentará…"
-    },
-    {
-      "title": "¡Ternura animal! La Navidad de Laika, la perrita rescatada de las inundaciones",
-      "outlet": "La Nación",
-      "published_at": "2026-12-28T14:01:27Z",
-      "url": "https://www.lanacion.com.py/lnpop/2026/12/28/ternura-animal-la-navidad-de-laika-la-perrita-rescatada-de-las-inundaciones/",
-      "summary": "La encontraron sola, con el agua llegando casi a su cuellito y con hambre. Hoy duerme en una casa, con el calor humano de una familia que lo recibió con amor en Navidad."
-    },
-    {
-      "title": "Más de 2.000 militares trabajan a diario en asistencia y evacuación por la crecida del río",
-      "outlet": "La Nación",
-      "published_at": "2026-12-28T13:58:21Z",
-      "url": "https://www.lanacion.com.py/politica/2026/12/28/mas-de-2000-militares-trabajan-a-diario-en-asistencia-y-evacuacion-por-la-crecida-del-rio/",
-      "summary": "Las Fuerzas Armadas realizan un intenso trabajo para la asistencia y evacuación de las personas afectadas por la crecida y las consecuencias del fenómeno climático."
-    },
-    {
-      "title": "Villa Florida: río Tebicuary da una tregua, pero 60 familias siguen evacuadas",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-28T13:33:51Z",
-      "url": "https://www.abc.com.py/clima/2026/12/28/villa-florida-rio-tebicuary-da-una-tregua-pero-60-familias-siguen-evacuadas/",
-      "summary": null
-    },
-    {
-      "title": "Inundaciones dejan 18.000 evacuados en Argentina y el río Paraguay supera los 10 metros en Formosa",
-      "outlet": "La Nación",
-      "published_at": "2026-12-28T13:27:47Z",
-      "url": "https://www.lanacion.com.py/mundo/2026/12/28/inundaciones-dejan-18000-evacuados-en-argentina-y-el-rio-paraguay-supera-los-10-metros-en-formosa/",
-      "summary": "Las crecidas de los ríos Paraná y Paraguay provocan evacuaciones masivas y agravan la situación en Formosa, Chaco y Corrientes. Foto: Prensa Municipalidad de Clorinda"
-    },
-    {
-      "title": "Impulsan campaña para construir 1.000 baños para familias afectadas por inundaciones",
-      "outlet": "La Nación",
-      "published_at": "2026-12-28T13:06:39Z",
-      "url": "https://www.lanacion.com.py/pais/2026/12/28/impulsan-campana-para-construir-1000-banos-para-familias-afectadas-por-inundaciones/",
-      "summary": "La iniciativa Jajapóta 1000 Baños busca reducir los riesgos sanitarios en los refugios. La ciudadanía podrá donar con tarjetas de crédito o débito y financiar su aporte hasta en 12 cuotas sin…"
-    },
-    {
-      "title": "Río Paraguay sigue superando marca histórica y llega a 9,23 metros en Asunción",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-28T13:05:22Z",
-      "url": "https://www.ultimahora.com/rio-paraguay-sigue-superando-marca-historica-y-llega-a-9-23-metros-en-asuncion",
-      "summary": null
-    },
-    {
-      "title": "Inundaciones: la mayoría de los vecinos de Alberdi aún se resiste a evacuar",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-28T12:56:51Z",
-      "url": "https://www.abc.com.py/nacionales/2026/12/28/inundaciones-la-mayoria-de-los-vecinos-de-alberdi-aun-se-resiste-a-evacuar/",
-      "summary": null
-    },
-    {
-      "title": "Asunción no podrá reparar baches por dos semanas debido a inundación de la planta asfáltica",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-28T12:50:19Z",
-      "url": "https://www.ultimahora.com/asuncion-no-podra-reparar-baches-por-dos-semanas-debido-a-inundacion-de-la-planta-asfaltica",
-      "summary": null
-    },
-    {
-      "title": "Guardia falleció ahogada en el subsuelo inundado del Club Mbiguá",
-      "outlet": "La Nación",
-      "published_at": "2026-12-28T12:46:06Z",
-      "url": "https://www.lanacion.com.py/pais/2026/12/28/guardia-fallecio-ahogada-en-el-subsuelo-inundado-del-club-mbigua/",
-      "summary": "Una mujer que se desempeñaba como guardia de seguridad tercerizado en el Club Mbiguá fue hallada sin vida en el subsuelo inundado del club. Aparentemente, murió ahogada."
-    },
-    {
-      "title": "El río Paraguay llega a Colón: se restringe el acceso vehicular y peatonal",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-28T12:37:58Z",
-      "url": "https://www.abc.com.py/nacionales/2026/12/28/el-rio-paraguay-llega-a-colon-se-restringe-el-acceso-vehicular-y-peatonal/",
-      "summary": null
-    },
-    {
-      "title": "Crecida del río Paraguay: ya son casi 50.000 las familias afectadas",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-28T12:15:29Z",
-      "url": "https://www.abc.com.py/clima/2026/12/28/crecida-del-rio-paraguay-ya-son-casi-50000-las-familias-damnificadas/",
-      "summary": null
-    },
-    {
-      "title": "Río Paraguay alcanza los 10,54 metros en Alberdi y preocupa avance hacia la alerta roja",
-      "outlet": "El Nacional",
-      "published_at": "2026-12-28T11:30:00Z",
-      "url": "https://elnacional.com.py/nacionales/rio-paraguay-alcanza-1054-metros-alberdi-preocupa-avance-alerta-roja-n117412",
-      "summary": "El nivel del cauce aumentó 17 centímetros en 24 horas, según informó el ministro de Emergencia Nacional, Arsenio Zárate."
-    },
-    {
-      "title": "Suman casi 50.000 las familias afectadas por las inundaciones",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-28T11:23:29Z",
-      "url": "https://www.ultimahora.com/suman-casi-50-000-las-familias-afectadas-por-las-inundaciones",
-      "summary": null
-    },
-    {
-      "title": "Crecida histórica en Concepción: Llegan bomberos brasileños e Itaipú intervendrá en caso de motobombas",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-28T11:18:05Z",
-      "url": "https://www.ultimahora.com/crecida-historica-en-concepcion-llegan-bomberos-brasilenos-e-itaipu-intervendra-en-caso-de-motobombas",
-      "summary": null
-    },
-    {
-      "title": "Cambios en sentido de calles por inundaciones: hay congestión y la PMT pide paciencia",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-28T10:51:53Z",
-      "url": "https://www.abc.com.py/nacionales/2026/12/28/cambios-en-sentido-de-calles-por-inundaciones-hay-congestion-y-la-pmt-pide-paciencia/",
-      "summary": null
-    },
-    {
-      "title": "Cierran ruta que une Ypané y Villeta por desborde del arroyo Avay",
-      "outlet": "La Nación",
-      "published_at": "2026-12-28T10:44:36Z",
-      "url": "https://www.lanacion.com.py/pais/2026/12/28/cierran-ruta-que-une-ypane-y-villeta-por-desborde-del-arroyo-avay/",
-      "summary": "Ya se encuentra clausurada la ruta que une Ypané con Villeta, como medida preventiva ante el desborde del arroyo Abay y la crecida del río Paraguay. La decisión fue coordinada entre ambos municipios…"
-    },
-    {
-      "title": "ANDE corta suministro eléctrico en cinco edificios de Oficinas de Gobierno por inundación",
-      "outlet": "La Nación",
-      "published_at": "2026-12-28T10:37:55Z",
-      "url": "https://www.lanacion.com.py/pais/2026/12/28/ande-corta-suministro-electrico-en-cinco-edificios-de-oficinas-de-gobierno-por-inundacion/",
-      "summary": "La estatal suspendió preventivamente el suministro en cinco edificios por la inundación y ejecuta mejoras eléctricas en el albergue Dinavisa."
-    },
-    {
-      "title": "Río Paraguay marca un nuevo récord tras alcanzar 9,23 metros",
-      "outlet": "La Nación",
-      "published_at": "2026-12-28T10:31:47Z",
-      "url": "https://www.lanacion.com.py/pais/2026/12/28/rio-paraguay-marca-un-nuevo-record-tras-alcanzar-923-metros/",
-      "summary": "La constante crecida del río Paraguay registra una nueva medición histórica este lunes al alcanzar los 9,23 metros, cifra que representa un aumento de 3 centímetros con respecto a la última lectura…"
-    },
-    {
-      "title": "El río Paraguay vuelve a romper su marca: 9,20 m en Asunción",
-      "outlet": "La Nación",
-      "published_at": "2026-12-28T10:30:28Z",
-      "url": "https://www.lanacion.com.py/pais_edicion_impresa/2026/12/28/el-rio-paraguay-vuelve-a-romper-su-marca-920-m-en-asuncion/",
-      "summary": "Este nuevo repunte confirma la proyección en ascenso del cauce y mantiene en alerta a las autoridades."
-    },
-    {
-      "title": "Inundaciones encarecen hasta 20% los fletes y complican el ingreso de importaciones",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-28T10:00:00Z",
-      "url": "https://www.abc.com.py/economia/2026/12/28/inundaciones-encarecen-hasta-20-los-fletes-y-complican-el-ingreso-de-importaciones/",
-      "summary": null
-    },
-    {
-      "title": "Inundaciones: ¿en qué mes podrían regresar los damnificados a sus hogares?",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-28T09:55:02Z",
-      "url": "https://www.abc.com.py/clima/2026/12/28/rio-paraguay-en-que-mes-podrian-regresar-los-damnificados-a-sus-hogares/",
-      "summary": null
-    },
-    {
-      "title": "¿Qué tan cerca está el río Paraguay de superar el muro de contención de Alberdi?",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-28T09:43:54Z",
-      "url": "https://www.abc.com.py/nacionales/2026/12/28/que-tan-cerca-esta-el-rio-paraguay-de-superar-el-muro-de-contencion-de-alberdi/",
-      "summary": null
-    },
-    {
-      "title": "Lo que tenés que saber: Río Paraguay en 9,20 metros, Argentina da paso a buques y cardenal interpela a todos",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-28T09:24:31Z",
-      "url": "https://www.ultimahora.com/lo-que-tenes-que-saber-rio-paraguay-en-9-20-metros-argentina-da-paso-a-buques-y-cardenal-interpela-a-todos",
-      "summary": null
-    },
-    {
-      "title": "Río Paraguay sigue creciendo y rompiendo récords históricos este lunes",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-28T09:09:35Z",
-      "url": "https://www.abc.com.py/clima/2026/12/28/rio-paraguay-sigue-creciendo-y-rompiendo-records-historicos-este-lunes/",
-      "summary": null
-    },
-    {
-      "title": "Inundaciones desbordan la capacidad de respuesta y presionan los servicios básicos",
-      "outlet": "El Nacional",
-      "published_at": "2026-12-28T08:00:00Z",
-      "url": "https://elnacional.com.py/nacionales/inundaciones-desbordan-capacidad-respuesta-presionan-servicios-basicos-n117393",
-      "summary": "Más de 45.000 familias fueron afectadas por las crecidas y más de 50.000 personas debieron ser evacuadas, según el último balance del Centro de Coordinación de Apoyo Militar. Mientras se multiplican…"
-    },
-    {
-      "title": "Inundaciones: más de 51.000 evacuados y 260 albergues activos",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-28T07:05:27Z",
-      "url": "https://www.abc.com.py/nacionales/2026/12/28/inundaciones-mas-de-51000-evacuados-y-260-albergues-activos/",
-      "summary": null
     }
   ]
 }
