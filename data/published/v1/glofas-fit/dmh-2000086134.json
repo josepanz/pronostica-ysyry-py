@@ -14,23 +14,23 @@
   "lag_search": [
     {
       "lag": -5,
-      "spearman_rho": 0.4392
+      "spearman_rho": 0.44
     },
     {
       "lag": -4,
-      "spearman_rho": 0.4505
+      "spearman_rho": 0.4513
     },
     {
       "lag": -3,
-      "spearman_rho": 0.4614
+      "spearman_rho": 0.4621
     },
     {
       "lag": -2,
-      "spearman_rho": 0.4716
+      "spearman_rho": 0.4723
     },
     {
       "lag": -1,
-      "spearman_rho": 0.4812
+      "spearman_rho": 0.4819
     },
     {
       "lag": 0,
