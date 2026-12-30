@@ -7735,8 +7735,14 @@
       ["6000086278",1.1,"2026-12-29T19:40:00Z","2026-12-29T20:10:00Z",0,null]
     ],
     "2026-12-30": [
-      ["0000086255",11.3,"2026-12-30T03:20:00Z","2026-12-30T06:00:00Z",0,null],
-      ["0000086256",40.4,"2026-12-30T04:20:00Z","2026-12-30T07:40:00Z",0,null]
+      ["0000086088",0.1,"2026-12-30T11:50:00Z","2026-12-30T11:50:00Z",0,null],
+      ["0000086220",0.2,"2026-12-30T10:20:00Z","2026-12-30T10:20:00Z",0,null],
+      ["0000086255",61.2,"2026-12-30T03:20:00Z","2026-12-30T17:30:00Z",1,11.3],
+      ["0000086256",52.0,"2026-12-30T04:20:00Z","2026-12-30T17:20:00Z",1,40.4],
+      ["0000086260",1.6,"2026-12-30T17:20:00Z","2026-12-30T17:30:00Z",0,null],
+      ["0000086285",0.1,"2026-12-30T09:00:00Z","2026-12-30T09:00:00Z",0,null],
+      ["0000086297",0.5,"2026-12-30T17:20:00Z","2026-12-30T17:30:00Z",0,null],
+      ["0000086299",0.1,"2026-12-30T09:10:00Z","2026-12-30T09:10:00Z",0,null]
     ]
   },
   "limitations": ["Total del día local de Paraguay según el listado «Precipitación Acumulada» de la DMH; solo figuran estaciones con lluvia. Una estación ausente significa «sin lluvia registrada» O «sin transmisión»: no se distingue.","Suma de las lecturas de ~10 min (la DMH no documenta la semántica; se infirió, ver docs/data-sources/dmh-emas.md).","Sin control de calidad: valores muy altos o de sensores averiados se publican tal cual (la DMH no declara validación).","La ventana del día de la DMH puede incluir hasta ~1 h del día siguiente en alguna estación (observado).","Si la DMH cambia un total ya publicado (datos que llegan tarde), se guarda el nuevo y se cuenta la revisión (`rev`, `prev_mm`)."]
