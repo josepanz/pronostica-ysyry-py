@@ -13,7 +13,7 @@
       },
       "latest": {
         "date": "2026-12-29",
-        "value": 1.404
+        "value": 1.401
       },
       "first_date": "1900-01-01",
       "count": 46260,
@@ -137,7 +137,7 @@
         ],
         [
           "2026-12-29",
-          1.404
+          1.401
         ]
       ]
     },
@@ -154,7 +154,7 @@
       },
       "latest": {
         "date": "2026-12-29",
-        "value": 6.901
+        "value": 6.895
       },
       "first_date": "1939-01-01",
       "count": 31524,
@@ -278,7 +278,7 @@
         ],
         [
           "2026-12-29",
-          6.901
+          6.895
         ]
       ]
     },
@@ -294,17 +294,13 @@
         "note": "Coordenadas del listado de estaciones del INA (red PNA, estación 55, río PARAGUAY)."
       },
       "latest": {
-        "date": "2026-12-29",
-        "value": 9.64
+        "date": "2026-12-30",
+        "value": 9.68
       },
       "first_date": "1910-01-02",
-      "count": 39818,
+      "count": 39819,
       "glofas_point": null,
       "recent": [
-        [
-          "2026-11-30",
-          4.27
-        ],
         [
           "2026-12-01",
           4.47
@@ -420,6 +416,10 @@
         [
           "2026-12-29",
           9.64
+        ],
+        [
+          "2026-12-30",
+          9.68
         ]
       ]
     },
@@ -435,17 +435,13 @@
         "note": "Coordenadas del listado de estaciones del INA (red PNA, estación 57, río PARAGUAY). Nivel de alerta publicado por el INA: 7,8 m; de evacuación: 8,3 m (escala PNA)."
       },
       "latest": {
-        "date": "2026-12-29",
-        "value": 10.55
+        "date": "2026-12-30",
+        "value": 10.68
       },
       "first_date": "2006-01-01",
-      "count": 7563,
+      "count": 7564,
       "glofas_point": null,
       "recent": [
-        [
-          "2026-11-30",
-          5.12
-        ],
         [
           "2026-12-01",
           5.21
@@ -561,6 +557,10 @@
         [
           "2026-12-29",
           10.55
+        ],
+        [
+          "2026-12-30",
+          10.68
         ]
       ]
     },
@@ -576,17 +576,13 @@
         "note": "Coordenadas del listado de estaciones del INA (red PNA, estación 9, río PARANÁ)."
       },
       "latest": {
-        "date": "2026-12-29",
-        "value": 28.3
+        "date": "2026-12-30",
+        "value": 27.8
       },
       "first_date": "1995-01-01",
-      "count": 11651,
+      "count": 11652,
       "glofas_point": null,
       "recent": [
-        [
-          "2026-11-30",
-          24.2
-        ],
         [
           "2026-12-01",
           23.4
@@ -702,6 +698,10 @@
         [
           "2026-12-29",
           28.3
+        ],
+        [
+          "2026-12-30",
+          27.8
         ]
       ],
       "reference_levels": {
@@ -723,17 +723,13 @@
         "note": "Coordenadas del listado de estaciones del INA (red PNA, estación 14, río PARANÁ)."
       },
       "latest": {
-        "date": "2026-12-29",
-        "value": 10.22
+        "date": "2026-12-30",
+        "value": 10.19
       },
       "first_date": "1995-01-01",
-      "count": 11619,
+      "count": 11620,
       "glofas_point": null,
       "recent": [
-        [
-          "2026-11-30",
-          10.37
-        ],
         [
           "2026-12-01",
           10.37
@@ -849,6 +845,10 @@
         [
           "2026-12-29",
           10.22
+        ],
+        [
+          "2026-12-30",
+          10.19
         ]
       ],
       "reference_levels": {
@@ -870,17 +870,13 @@
         "note": "Coordenadas del listado de estaciones del INA (red PNA, estación 15, río PARANÁ)."
       },
       "latest": {
-        "date": "2026-12-29",
-        "value": 4.5
+        "date": "2026-12-30",
+        "value": 4.34
       },
       "first_date": "1995-01-01",
-      "count": 11620,
+      "count": 11621,
       "glofas_point": null,
       "recent": [
-        [
-          "2026-11-30",
-          3.21
-        ],
         [
           "2026-12-01",
           3.2
@@ -996,6 +992,10 @@
         [
           "2026-12-29",
           4.5
+        ],
+        [
+          "2026-12-30",
+          4.34
         ]
       ],
       "reference_levels": {
@@ -1017,17 +1017,13 @@
         "note": "Coordenadas del listado de estaciones del INA (red PNA, estación 16, río PARANÁ)."
       },
       "latest": {
-        "date": "2026-12-29",
-        "value": 7.02
+        "date": "2026-12-30",
+        "value": 6.85
       },
       "first_date": "1995-01-01",
-      "count": 11140,
+      "count": 11141,
       "glofas_point": null,
       "recent": [
-        [
-          "2026-11-30",
-          5.5
-        ],
         [
           "2026-12-01",
           5.4
@@ -1143,6 +1139,10 @@
         [
           "2026-12-29",
           7.02
+        ],
+        [
+          "2026-12-30",
+          6.85
         ]
       ],
       "reference_levels": {
@@ -1164,17 +1164,13 @@
         "note": "Coordenadas del listado de estaciones del INA (red PNA, estación 17, río PARANÁ)."
       },
       "latest": {
-        "date": "2026-12-29",
-        "value": 8.99
+        "date": "2026-12-30",
+        "value": 8.96
       },
       "first_date": "1995-01-01",
-      "count": 11391,
+      "count": 11392,
       "glofas_point": null,
       "recent": [
-        [
-          "2026-11-30",
-          6.6
-        ],
         [
           "2026-12-01",
           6.58
@@ -1290,6 +1286,10 @@
         [
           "2026-12-29",
           8.99
+        ],
+        [
+          "2026-12-30",
+          8.96
         ]
       ],
       "reference_levels": {
@@ -1311,17 +1311,13 @@
         "note": "Coordenadas del listado de estaciones del INA (red PNA, estación 18, río PARANÁ)."
       },
       "latest": {
-        "date": "2026-12-29",
-        "value": 8.87
+        "date": "2026-12-30",
+        "value": 8.86
       },
       "first_date": "1995-01-01",
-      "count": 11655,
+      "count": 11656,
       "glofas_point": null,
       "recent": [
-        [
-          "2026-11-30",
-          6.27
-        ],
         [
           "2026-12-01",
           6.37
@@ -1437,6 +1433,10 @@
         [
           "2026-12-29",
           8.87
+        ],
+        [
+          "2026-12-30",
+          8.86
         ]
       ],
       "reference_levels": {
@@ -1458,17 +1458,13 @@
         "note": "Coordenadas del listado de estaciones del INA (red PNA, estación 19, río PARANÁ)."
       },
       "latest": {
-        "date": "2026-12-29",
-        "value": 8.31
+        "date": "2026-12-30",
+        "value": 8.36
       },
       "first_date": "1995-01-01",
-      "count": 11661,
+      "count": 11662,
       "glofas_point": null,
       "recent": [
-        [
-          "2026-11-30",
-          6.07
-        ],
         [
           "2026-12-01",
           6.2
@@ -1584,6 +1580,10 @@
         [
           "2026-12-29",
           8.31
+        ],
+        [
+          "2026-12-30",
+          8.36
         ]
       ],
       "reference_levels": {

@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086183",
-  "generated_at": "2026-12-30T01:17:01Z",
+  "generated_at": "2026-12-30T18:16:28Z",
   "note": "Una corrida por día (por fecha de origen). Cada pronóstico archivado se compara con lo observado por la DMH cuando llega la fecha objetivo.",
   "runs": [
     {
@@ -761,10 +761,123 @@
           9.84
         ]
       ]
+    },
+    {
+      "origin_date": "2026-12-30",
+      "run_at": "2026-12-30T18:16:28Z",
+      "origin_level_m": 9.23,
+      "days_with_data": 40201,
+      "days_dmh_observed": 1851,
+      "points": [
+        [
+          7,
+          8.46,
+          8.87,
+          9.51
+        ],
+        [
+          14,
+          7.69,
+          8.47,
+          9.77
+        ],
+        [
+          21,
+          6.93,
+          7.99,
+          9.82
+        ],
+        [
+          28,
+          6.24,
+          7.46,
+          9.68
+        ],
+        [
+          32,
+          5.91,
+          7.18,
+          9.59
+        ],
+        [
+          35,
+          5.7,
+          7.0,
+          9.53
+        ],
+        [
+          42,
+          5.28,
+          6.63,
+          9.43
+        ],
+        [
+          49,
+          4.97,
+          6.37,
+          9.51
+        ],
+        [
+          56,
+          4.81,
+          6.25,
+          9.72
+        ],
+        [
+          60,
+          4.89,
+          6.37,
+          9.75
+        ],
+        [
+          63,
+          5.05,
+          6.56,
+          9.72
+        ],
+        [
+          70,
+          5.66,
+          7.26,
+          9.47
+        ],
+        [
+          77,
+          5.74,
+          7.4,
+          9.37
+        ],
+        [
+          84,
+          5.07,
+          6.73,
+          9.5
+        ],
+        [
+          91,
+          4.48,
+          6.14,
+          9.68
+        ],
+        [
+          98,
+          4.35,
+          6.01,
+          9.82
+        ]
+      ]
     }
   ],
   "verification": {
-    "by_horizon": [],
-    "verified_points": 0
+    "by_horizon": [
+      {
+        "horizon_days": 7,
+        "n": 1,
+        "mae_m": 0.18,
+        "bias_m": 0.18,
+        "coverage": 1.0
+      }
+    ],
+    "verified_points": 1
   }
 }

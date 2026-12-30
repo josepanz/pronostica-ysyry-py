@@ -1,7 +1,7 @@
 {
   "station_id": "dmh-2000086134",
-  "issued_at": "2026-12-30T01:05:26Z",
-  "origin_date": "2026-12-29",
+  "issued_at": "2026-12-30T18:04:46Z",
+  "origin_date": "2026-12-30",
   "model_id": null,
   "model_version": "eval-ca748f1ee095",
   "code_version": "0.1.0",
@@ -13,13 +13,13 @@
   "lags_used": [],
   "status": "withheld",
   "withheld_reasons": [
-    "Nivel actual fuera del rango de entrenamiento (máx. entrenado 6,52 m; nivel en el origen 9,40 m).",
+    "Nivel actual fuera del rango de entrenamiento (máx. entrenado 6,52 m; nivel en el origen 9,26 m).",
     "Ningún horizonte supera las salvaguardas de habilidad y calibración."
   ],
   "guards": {
     "level_in_range": {
       "ok": false,
-      "origin_level": 9.4,
+      "origin_level": 9.26,
       "train_min": 0.38,
       "train_max": 6.52,
       "margin_fraction": 0.1
@@ -27,11 +27,11 @@
     "window_continuous": {
       "ok": true,
       "required_days": 15,
-      "observed_days": 24
+      "observed_days": 25
     },
     "last_observation_age_days": {
       "ok": true,
-      "value": 1,
+      "value": 0,
       "max_allowed": 2
     },
     "horizons_withheld": []
