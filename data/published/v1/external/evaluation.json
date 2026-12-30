@@ -448,7 +448,7 @@
             "n": 256,
             "years": 9,
             "mae_base_m": 1.153,
-            "mae_cand_m": 1.177,
+            "mae_cand_m": 1.178,
             "gain_pct": -1.7
           }
         },
@@ -776,7 +776,7 @@
             "n": 256,
             "years": 9,
             "mae_base_m": 1.148,
-            "mae_cand_m": 1.187,
+            "mae_cand_m": 1.188,
             "gain_pct": -2.5
           }
         },
@@ -1451,7 +1451,7 @@
             "n": 256,
             "years": 9,
             "mae_base_m": 1.23,
-            "mae_cand_m": 1.241,
+            "mae_cand_m": 1.242,
             "gain_pct": -2.4
           }
         },
@@ -1519,7 +1519,7 @@
           "confirmacion": {
             "n": 256,
             "years": 9,
-            "mae_base_m": 1.197,
+            "mae_base_m": 1.196,
             "mae_cand_m": 1.189,
             "gain_pct": 0.3
           }
@@ -1759,7 +1759,7 @@
           "confirmacion": {
             "n": 256,
             "years": 9,
-            "mae_base_m": 1.161,
+            "mae_base_m": 1.162,
             "mae_cand_m": 1.154,
             "gain_pct": 0.3
           }
@@ -1847,7 +1847,7 @@
           "confirmacion": {
             "n": 256,
             "years": 9,
-            "mae_base_m": 1.197,
+            "mae_base_m": 1.196,
             "mae_cand_m": 1.174,
             "gain_pct": 1.3
           }
