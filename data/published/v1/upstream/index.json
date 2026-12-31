@@ -153,17 +153,13 @@
         "note": "Coordenadas del listado ListaEstacoesTelemetricas de la ANA (estación 67100000, RIO PARAGUAI, Porto Murtinho-MS)."
       },
       "latest": {
-        "date": "2026-12-29",
-        "value": 6.895
+        "date": "2026-12-30",
+        "value": 6.794
       },
       "first_date": "1939-01-01",
-      "count": 31524,
+      "count": 31525,
       "glofas_point": null,
       "recent": [
-        [
-          "2026-11-28",
-          5.337
-        ],
         [
           "2026-11-29",
           5.533
@@ -279,6 +275,10 @@
         [
           "2026-12-29",
           6.895
+        ],
+        [
+          "2026-12-30",
+          6.794
         ]
       ]
     },
