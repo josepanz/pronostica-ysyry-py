@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T17:28:24Z",
+  "updated_at": "2026-12-31T23:51:19Z",
   "retention_days": 90,
   "max_items": 200,
   "sources": [
@@ -47,6 +47,69 @@
     }
   ],
   "items": [
+    {
+      "title": "Río Paraguay marca nuevo récord histórico de 9,40 metros en Asunción",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-31T22:12:28Z",
+      "url": "https://www.abc.com.py/clima/2026/12/31/rio-paraguay-marca-nuevo-record-historico-de-940-metros-en-asuncion/",
+      "summary": null
+    },
+    {
+      "title": "Emboscada también sufre la arremetida de la crecida con amplios campos anegados",
+      "outlet": "La Nación",
+      "published_at": "2026-12-31T20:40:00Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/31/emboscada-tambien-sufre-la-arremetida-de-la-crecida-con-amplios-campos-anegados/",
+      "summary": "La crecida de los ríos en la zona de Emboscada, departamento de Cordillera, es palpable al transitar la ruta PY03. La localidad no es ajena a la situación que complicada otras que están en el área…"
+    },
+    {
+      "title": "Analizan reubicar a 500 familias ribereñas afectadas por las inundaciones en Ayolas",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-31T20:04:02Z",
+      "url": "https://www.abc.com.py/clima/2026/12/31/analizan-reubicar-a-500-familias-riberenas-afectadas-por-las-inundaciones-en-ayolas/",
+      "summary": null
+    },
+    {
+      "title": "Inundaciones: Senacsa reporta más traslados de ganado pese a las dificultades",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-31T20:00:00Z",
+      "url": "https://www.abc.com.py/negocios/abc-campo/2026/12/31/inundaciones-senacsa-reporta-mas-traslados-de-ganado-pese-a-las-dificultades/",
+      "summary": null
+    },
+    {
+      "title": "Tragedia en el Bañado Sur: encuentran a hombre ahogado en vivienda inundada",
+      "outlet": "La Nación",
+      "published_at": "2026-12-31T19:40:00Z",
+      "url": "https://www.lanacion.com.py/pais/2026/12/31/tragedia-en-el-banado-sur-encuentran-a-hombre-ahogado-en-vivienda-inundada/",
+      "summary": "Personal policial de la comisaría 24ª metropolitana (Asunción) intervino en el hallazgo del cuerpo sin vida de un hombre de 32 años, quien fue encontrado por su propio hermano en una vivienda…"
+    },
+    {
+      "title": "Salud traslada servicios del hospital de Alberdi a buques de la Armada ante la crecida",
+      "outlet": "La Nación",
+      "published_at": "2026-12-31T18:35:00Z",
+      "url": "https://www.lanacion.com.py/politica/2026/12/31/salud-traslada-servicios-del-hospital-de-alberdi-a-buques-de-la-armada-ante-la-crecida/",
+      "summary": "Ante el avance del agua en Alberdi, departamento de Ñeembucú, el Ministerio de Salud Pública y Bienestar Social (MSPBS) dispuso el traslado preventivo de los servicios del hospital local a dos…"
+    },
+    {
+      "title": "San Bernardino: Lago Ypacaraí alcanza peatonal y ciclovía costera por desborde",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-31T18:29:40Z",
+      "url": "https://www.ultimahora.com/san-bernardino-lago-ypacarai-alcanza-peatonal-y-ciclovia-costera-por-desborde",
+      "summary": null
+    },
+    {
+      "title": "Video: un guazú virá aparece en pleno microcentro de Asunción por la inundación",
+      "outlet": "ABC Color",
+      "published_at": "2026-12-31T18:20:13Z",
+      "url": "https://www.abc.com.py/nacionales/2026/12/31/video-un-guazu-vira-aparece-en-pleno-microcentro-de-asuncion-por-la-inundacion/",
+      "summary": null
+    },
+    {
+      "title": "Hallan sin vida a un joven en su vivienda inundada en el barrio Santa Ana de Asunción",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-31T17:06:39Z",
+      "url": "https://www.ultimahora.com/hallan-sin-vida-a-un-joven-en-su-vivienda-inundada-en-el-barrio-santa-ana-de-asuncion",
+      "summary": null
+    },
     {
       "title": "Fiscalía y Mades intervienen por tambores con pilas a metros de la inundación en Lambaré",
       "outlet": "ABC Color",
@@ -104,6 +167,13 @@
       "summary": null
     },
     {
+      "title": "Unos 450 gancheros se quedaron sin trabajo por el avance del río Paraguay en Cateura",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-31T14:25:25Z",
+      "url": "https://www.ultimahora.com/unos-450-gancheros-se-quedaron-sin-trabajo-por-el-avance-del-rio-paraguay-en-cateura",
+      "summary": null
+    },
+    {
       "title": "Bachi Núñez propone replicar el modelo San Francisco para reubicar a familias inundadas",
       "outlet": "ABC Color",
       "published_at": "2026-12-31T14:20:00Z",
@@ -116,6 +186,13 @@
       "published_at": "2026-12-31T14:11:45Z",
       "url": "https://www.adndigital.com.py/inundaciones-rompen-con-una-tradicion-muchos-perdieron-las-ganas-de-viajar-al-interior-por-las-fiestas/",
       "summary": "Luis González, titular de la Dirección Nacional de Transporte (Dinatran) dio un informe inusual en esta época, señalando que hubo una disminución sustancial en la cantidad de personas que pasaron…"
+    },
+    {
+      "title": "Video: En Alberdi no cedió ningún muro de contención ni la ciudad se inundó pese a la crecida histórica",
+      "outlet": "Última Hora",
+      "published_at": "2026-12-31T14:07:52Z",
+      "url": "https://www.ultimahora.com/video-en-alberdi-no-cedio-ningun-muro-de-contencion-ni-la-ciudad-se-inundo-pese-a-la-crecida-historica",
+      "summary": null
     },
     {
       "title": "Dinatran garantiza los viajes al interior pese a las inundaciones",
@@ -1368,83 +1445,6 @@
       "outlet": "ABC Color",
       "published_at": "2026-12-28T22:18:31Z",
       "url": "https://www.abc.com.py/politica/2026/12/28/gobernador-ricardo-estigarribia-habla-con-el-cardenal-sobre-ueno-e-inundaciones/",
-      "summary": null
-    },
-    {
-      "title": "Prevén ascenso del río Paraguay hasta mediados de 2027 y valores normales recién a finales del otro año",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-28T22:09:45Z",
-      "url": "https://www.ultimahora.com/preven-ascenso-del-rio-paraguay-hasta-mediados-de-2027-y-valores-normales-recien-a-finales-del-otro-ano",
-      "summary": null
-    },
-    {
-      "title": "Villeta habilita refugios para alberdeños mientras asiste a sus propios damnificados",
-      "outlet": "ADN Digital",
-      "published_at": "2026-12-28T21:53:21Z",
-      "url": "https://www.adndigital.com.py/villeta-habilita-refugios-para-alberdenos-mientras-asiste-a-sus-propios-damnificados/",
-      "summary": "La Municipalidad de Villeta acondicionó espacios para recibir a las familias y comerciantes que deban abandonar Alberdi debido a la crecida del río Paraguay. El plan contempla tres tinglados…"
-    },
-    {
-      "title": "Sepa cuáles son los riesgos sanitarios y físicos de meterse al agua en zonas inundadas",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-28T21:40:23Z",
-      "url": "https://www.ultimahora.com/sepa-cuales-son-los-riesgos-sanitarios-y-fisicos-de-meterse-al-agua-en-zonas-inundadas",
-      "summary": null
-    },
-    {
-      "title": "Destacan labor militar en evacuación de familias de Alberdi",
-      "outlet": "La Nación",
-      "published_at": "2026-12-28T21:32:12Z",
-      "url": "https://www.lanacion.com.py/politica/2026/12/28/destacan-labor-militar-en-evacuacion-de-familias-de-alberdi/",
-      "summary": "El Gral. Manuel Rodríguez, comandante de las Fuerzas Armadas de la Nación habló de la labor desplegada por los efectivos militares en apoyo a las familias afectadas por las inundaciones, que están…"
-    },
-    {
-      "title": "Inundación de planta asfáltica obliga a suspender bacheos intensivos por 15 días en Asunción",
-      "outlet": "ADN Digital",
-      "published_at": "2026-12-28T21:30:11Z",
-      "url": "https://www.adndigital.com.py/inundacion-de-planta-asfaltica-obliga-a-suspender-bacheos-intensivos-por-15-dias-en-asuncion/",
-      "summary": "La Municipalidad de Asunción reducirá durante dos semanas los trabajos de reparación de calles debido a que la crecida del río Paraguay inundó su planta asfáltica y paralizó la producción de mezcla…"
-    },
-    {
-      "title": "Ñeembucú: el 80% de su gente inundada y prioridad fue repartir pollitos o sacar rédito, repudia diputado",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-28T21:28:58Z",
-      "url": "https://www.abc.com.py/politica/2026/12/28/neembucu-el-80-de-su-gente-inundada-y-prioridad-fue-repartir-pollitos-o-sacar-redito-repudia-diputado/",
-      "summary": null
-    },
-    {
-      "title": "Para esta fecha mantiene el MEC el inicio de clases 2027, pese a emergencia por inundaciones",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-28T21:23:57Z",
-      "url": "https://www.abc.com.py/nacionales/2026/12/28/mec-mantiene-inicio-de-clases-2027-para-marzo-pese-a-emergencia-por-inundaciones/",
-      "summary": null
-    },
-    {
-      "title": "Inundación: ¿cómo está el servicio de agua potable a nivel país?, esto dice el Erssan",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-28T21:15:00Z",
-      "url": "https://www.abc.com.py/nacionales/2026/12/28/inundacion-como-esta-el-servicio-de-agua-potable-a-nivel-pais-esto-dice-el-erssan/",
-      "summary": null
-    },
-    {
-      "title": "Advierten que inundaciones pueden dejar cinco olas de crisis sanitarias",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-28T21:14:01Z",
-      "url": "https://www.ultimahora.com/advierten-que-inundaciones-pueden-dejar-cinco-olas-de-crisis-sanitarias",
-      "summary": null
-    },
-    {
-      "title": "Crecida del río Paraguay continuaría hasta julio del 2027, advierten",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-28T21:08:49Z",
-      "url": "https://www.abc.com.py/clima/2026/12/28/crecida-del-rio-paraguay-continuaria-hasta-julio-del-2027-advierten/",
-      "summary": null
-    },
-    {
-      "title": "Preocupación del Sinadi por más de 200 escuelas usadas como albergues y más de 80 inundadas a nivel país",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-28T21:00:53Z",
-      "url": "https://www.ultimahora.com/preocupacion-del-sinadi-por-mas-de-200-escuelas-usadas-como-albergues-y-mas-de-80-inundadas-a-nivel-pais",
       "summary": null
     }
   ]
