@@ -51,6 +51,12 @@
           "first_seen_at": "2026-12-30T00:31:05Z"
         },
         {
+          "date": "2026-12-30",
+          "value": 0.96,
+          "change_cm": -1.0,
+          "first_seen_at": "2026-12-31T17:51:42Z"
+        },
+        {
           "date": "2026-12-31",
           "value": 0.97,
           "change_cm": 1.0,
@@ -74,9 +80,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2026-12-30",
-        "value": 1.88,
-        "change_cm": -8.0
+        "date": "2026-12-31",
+        "value": 1.81,
+        "change_cm": -7.0
       },
       "observations": [
         {
@@ -96,6 +102,12 @@
           "value": 1.88,
           "change_cm": -8.0,
           "first_seen_at": "2026-12-30T17:39:25Z"
+        },
+        {
+          "date": "2026-12-31",
+          "value": 1.81,
+          "change_cm": -7.0,
+          "first_seen_at": "2026-12-31T17:51:42Z"
         }
       ]
     },
@@ -191,8 +203,8 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2026-12-30",
-        "value": 10.84,
+        "date": "2026-12-31",
+        "value": 10.97,
         "change_cm": 11.0
       },
       "observations": [
@@ -213,6 +225,12 @@
           "value": 10.84,
           "change_cm": 11.0,
           "first_seen_at": "2026-12-30T07:52:40Z"
+        },
+        {
+          "date": "2026-12-31",
+          "value": 10.97,
+          "change_cm": 11.0,
+          "first_seen_at": "2026-12-31T17:51:42Z"
         }
       ]
     },
@@ -280,8 +298,8 @@
       "stale": false,
       "latest": {
         "date": "2026-12-31",
-        "value": 4.18,
-        "change_cm": -2.0
+        "value": 4.17,
+        "change_cm": -3.0
       },
       "observations": [
         {
@@ -304,8 +322,8 @@
         },
         {
           "date": "2026-12-31",
-          "value": 4.18,
-          "change_cm": -2.0,
+          "value": 4.17,
+          "change_cm": -3.0,
           "first_seen_at": "2026-12-31T07:55:40Z"
         }
       ]
@@ -327,8 +345,8 @@
       "stale": false,
       "latest": {
         "date": "2026-12-31",
-        "value": 5.43,
-        "change_cm": -1.0
+        "value": 5.42,
+        "change_cm": -2.0
       },
       "observations": [
         {
@@ -351,8 +369,8 @@
         },
         {
           "date": "2026-12-31",
-          "value": 5.43,
-          "change_cm": -1.0,
+          "value": 5.42,
+          "change_cm": -2.0,
           "first_seen_at": "2026-12-31T07:55:40Z"
         }
       ]
@@ -440,5 +458,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-31T07:55:40Z"
+  "generated_at": "2026-12-31T17:51:42Z"
 }
