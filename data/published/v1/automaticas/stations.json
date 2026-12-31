@@ -262,8 +262,8 @@
       "stale": false,
       "latest": {
         "date": "2026-12-30",
-        "value": 4.21,
-        "change_cm": -8.0
+        "value": 4.2,
+        "change_cm": -9.0
       },
       "observations": [
         {
@@ -280,8 +280,8 @@
         },
         {
           "date": "2026-12-30",
-          "value": 4.21,
-          "change_cm": -8.0,
+          "value": 4.2,
+          "change_cm": -9.0,
           "first_seen_at": "2026-12-30T07:52:40Z"
         }
       ]
@@ -410,5 +410,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-30T17:39:25Z"
+  "generated_at": "2026-12-31T00:27:28Z"
 }
