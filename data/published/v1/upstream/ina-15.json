@@ -11634,14 +11634,15 @@
     ["2026-12-27",4.83,"o"],
     ["2026-12-28",4.7,"o"],
     ["2026-12-29",4.5,"o"],
-    ["2026-12-30",4.34,"o"]
+    ["2026-12-30",4.34,"o"],
+    ["2026-12-31",4.11,"o"]
   ],
   "qualities": {
     "o": "Lectura de escala publicada por el INA (última lectura del día local UTC−3), sin consistir por este proyecto"
   },
   "latest": {
-    "date": "2026-12-30",
-    "value": 4.34
+    "date": "2026-12-31",
+    "value": 4.11
   },
   "limitations": ["Cero de escala LOCAL (escala de la Prefectura): el nivel no es comparable con el de las estaciones DMH.","Hay lecturas más espaciadas en los primeros decenios del registro; los días sin lectura son huecos (no se interpolan).","La API pública no declara licencia ni términos de uso: se publica con atribución, licencia desconocida — pendiente de verificación."],
   "attribution": "Instituto Nacional del Agua (INA), Argentina – Sistema de Alerta Hidrológico (red de escalas de la Prefectura Naval Argentina)",

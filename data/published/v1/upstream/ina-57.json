@@ -7577,13 +7577,14 @@
     ["2026-12-27",10.28,"o"],
     ["2026-12-28",10.4,"o"],
     ["2026-12-29",10.55,"o"],
-    ["2026-12-30",10.68,"o"]
+    ["2026-12-30",10.68,"o"],
+    ["2026-12-31",10.68,"o"]
   ],
   "qualities": {
     "o": "Lectura de escala publicada por el INA (última lectura del día local UTC−3), sin consistir por este proyecto"
   },
   "latest": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "value": 10.68
   },
   "limitations": ["Cero de escala LOCAL (escala de la Prefectura): el nivel no es comparable con el de las estaciones DMH.","Hay lecturas más espaciadas en los primeros decenios del registro; los días sin lectura son huecos (no se interpolan).","La API pública no declara licencia ni términos de uso: se publica con atribución, licencia desconocida — pendiente de verificación."],

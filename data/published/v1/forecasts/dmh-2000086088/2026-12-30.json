@@ -347,5 +347,18 @@
     "No es una alerta oficial ni sustituye indicaciones de las autoridades (DMH, SEN).",
     "Modelos estadísticos simples: no extrapolan a niveles que no vieron al entrenar (en esos casos se retienen). Los que usan vecinas con historia larga se entrenan desde 1975, con años previos a 2021 reconstruidos (no medidos por la DMH).",
     "La evaluación retrospectiva (backtest y test 2025) es la única medida de habilidad; los intervalos son empíricos, sin garantía de cobertura."
-  ]
+  ],
+  "verification": {
+    "checked_at": "2026-12-31T18:19:22Z",
+    "complete": false,
+    "items": [
+      {
+        "valid_date": "2026-12-31",
+        "lead_days": 1,
+        "observed": 7.0,
+        "error": 0.1,
+        "inside_interval": false
+      }
+    ]
+  }
 }

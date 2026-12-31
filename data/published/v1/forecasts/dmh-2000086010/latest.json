@@ -1,13 +1,13 @@
 {
   "station_id": "dmh-2000086010",
-  "issued_at": "2026-12-31T00:52:30Z",
-  "origin_date": "2026-12-30",
-  "model_id": "ridge+propio",
+  "issued_at": "2026-12-31T18:19:22Z",
+  "origin_date": "2026-12-31",
+  "model_id": "ridge_lags_capped",
   "model_version": "eval-c7c34acc811f",
   "code_version": "0.1.0",
   "training_period": {
     "start": "1975-01-15",
-    "end": "2026-12-23"
+    "end": "2026-12-24"
   },
   "max_lag": 14,
   "lags_used": [
@@ -15,6 +15,7 @@
     2,
     3,
     4,
+    5,
     7,
     14
   ],
@@ -23,7 +24,7 @@
   "guards": {
     "level_in_range": {
       "ok": true,
-      "origin_level": 6.56,
+      "origin_level": 6.5,
       "train_min": 1.4,
       "train_max": 6.68,
       "margin_fraction": 0.1
@@ -31,133 +32,150 @@
     "window_continuous": {
       "ok": true,
       "required_days": 15,
-      "observed_days": 25
+      "observed_days": 26
     },
     "last_observation_age_days": {
       "ok": true,
-      "value": 1,
+      "value": 0,
       "max_allowed": 2
     },
     "horizons_withheld": []
   },
   "values": [
     {
-      "valid_date": "2026-12-31",
+      "valid_date": "2027-01-01",
       "lead_days": 1,
       "model_id": "ridge_diff_capped",
-      "p10": 6.48,
-      "p50": 6.509,
-      "p90": 6.527,
+      "p10": 6.417,
+      "p50": 6.447,
+      "p90": 6.464,
       "interval_calibrated": false,
       "inputs": [],
       "mae_test_m": 0.018882
     },
     {
-      "valid_date": "2027-01-01",
+      "valid_date": "2027-01-02",
       "lead_days": 2,
       "model_id": "ridge_diff_capped",
-      "p10": 6.401,
-      "p50": 6.46,
-      "p90": 6.485,
+      "p10": 6.337,
+      "p50": 6.396,
+      "p90": 6.421,
       "interval_calibrated": false,
       "inputs": [],
       "mae_test_m": 0.032697
     },
     {
-      "valid_date": "2027-01-02",
+      "valid_date": "2027-01-03",
       "lead_days": 3,
       "model_id": "ridge_diff_capped",
-      "p10": 6.333,
-      "p50": 6.416,
-      "p90": 6.445,
+      "p10": 6.264,
+      "p50": 6.346,
+      "p90": 6.376,
       "interval_calibrated": false,
       "inputs": [],
       "mae_test_m": 0.048492
     },
     {
-      "valid_date": "2027-01-03",
+      "valid_date": "2027-01-04",
       "lead_days": 4,
       "model_id": "ridge_lags_capped",
-      "p10": 6.266,
-      "p50": 6.353,
-      "p90": 6.394,
+      "p10": 6.191,
+      "p50": 6.279,
+      "p90": 6.319,
       "interval_calibrated": false,
       "inputs": [],
       "mae_test_m": 0.061525
     },
     {
-      "valid_date": "2027-01-04",
+      "valid_date": "2027-01-05",
       "lead_days": 5,
       "model_id": "ridge_lags_capped",
-      "p10": 6.193,
-      "p50": 6.302,
-      "p90": 6.344,
+      "p10": 6.116,
+      "p50": 6.224,
+      "p90": 6.267,
       "interval_calibrated": false,
       "inputs": [],
       "mae_test_m": 0.076112
     },
     {
-      "valid_date": "2027-01-05",
+      "valid_date": "2027-01-06",
       "lead_days": 6,
       "model_id": "ridge_lags_capped",
-      "p10": 6.119,
-      "p50": 6.251,
-      "p90": 6.299,
+      "p10": 6.041,
+      "p50": 6.174,
+      "p90": 6.222,
       "interval_calibrated": false,
       "inputs": [],
       "mae_test_m": 0.091579
     },
     {
-      "valid_date": "2027-01-06",
+      "valid_date": "2027-01-07",
       "lead_days": 7,
       "model_id": "ridge+propio",
-      "p10": 5.97,
-      "p50": 6.427,
-      "p90": 6.459,
+      "p10": 5.871,
+      "p50": 6.328,
+      "p90": 6.36,
       "interval_calibrated": false,
       "inputs": [],
       "mae_test_m": 0.1053
     },
     {
-      "valid_date": "2027-01-07",
+      "valid_date": "2027-01-08",
       "lead_days": 8,
       "model_id": "ridge+propio",
-      "p10": 5.906,
-      "p50": 6.41,
-      "p90": 6.446,
+      "p10": 5.804,
+      "p50": 6.308,
+      "p90": 6.344,
       "interval_calibrated": false,
       "inputs": [],
       "mae_test_m": 0.1197
     },
     {
-      "valid_date": "2027-01-08",
+      "valid_date": "2027-01-09",
       "lead_days": 9,
       "model_id": "ridge+propio",
-      "p10": 5.791,
-      "p50": 6.395,
-      "p90": 6.438,
+      "p10": 5.685,
+      "p50": 6.289,
+      "p90": 6.332,
       "interval_calibrated": false,
       "inputs": [],
       "mae_test_m": 0.1361
     },
     {
-      "valid_date": "2027-01-09",
+      "valid_date": "2027-01-10",
       "lead_days": 10,
-      "model_id": "ridge+propio",
-      "p10": 5.704,
-      "p50": 6.38,
-      "p90": 6.412,
+      "model_id": "ridge+ana",
+      "p10": 6.049,
+      "p50": 6.074,
+      "p90": 6.449,
       "interval_calibrated": false,
-      "inputs": [],
-      "mae_test_m": 0.1511
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1,
+            3
+          ]
+        }
+      ],
+      "mae_test_m": 0.1531
     },
     {
-      "valid_date": "2027-01-10",
+      "valid_date": "2027-01-11",
       "lead_days": 11,
       "model_id": "ridge+ana_gf",
-      "p10": 6.082,
-      "p50": 6.105,
-      "p90": 6.334,
+      "p10": 6.005,
+      "p50": 6.026,
+      "p90": 6.255,
       "interval_calibrated": false,
       "inputs": [
         {
@@ -187,12 +205,12 @@
       "mae_test_m": 0.1623
     },
     {
-      "valid_date": "2027-01-11",
+      "valid_date": "2027-01-12",
       "lead_days": 12,
       "model_id": "ridge_diff+ana_gf",
-      "p10": 5.946,
-      "p50": 6.302,
-      "p90": 6.322,
+      "p10": 5.839,
+      "p50": 6.194,
+      "p90": 6.215,
       "interval_calibrated": true,
       "inputs": [
         {
@@ -221,12 +239,12 @@
       "mae_test_m": 0.1959
     },
     {
-      "valid_date": "2027-01-12",
+      "valid_date": "2027-01-13",
       "lead_days": 13,
       "model_id": "ridge_diff+ana",
-      "p10": 6.235,
-      "p50": 6.286,
-      "p90": 6.318,
+      "p10": 6.149,
+      "p50": 6.2,
+      "p90": 6.232,
       "interval_calibrated": true,
       "inputs": [
         {
@@ -248,12 +266,12 @@
       "mae_test_m": 0.2146
     },
     {
-      "valid_date": "2027-01-13",
+      "valid_date": "2027-01-14",
       "lead_days": 14,
       "model_id": "ridge_diff+ana",
-      "p10": 5.98,
-      "p50": 6.29,
-      "p90": 6.324,
+      "p10": 5.868,
+      "p50": 6.179,
+      "p90": 6.213,
       "interval_calibrated": false,
       "inputs": [
         {
@@ -324,8 +342,8 @@
       },
       {
         "lead_days": 10,
-        "model_id": "ridge+propio",
-        "mase": 0.683
+        "model_id": "ridge+ana",
+        "mase": 0.629
       },
       {
         "lead_days": 11,
@@ -396,8 +414,8 @@
       },
       {
         "lead_days": 10,
-        "model_id": "ridge+propio",
-        "coverage": 0.72
+        "model_id": "ridge+ana",
+        "coverage": 0.686
       },
       {
         "lead_days": 11,

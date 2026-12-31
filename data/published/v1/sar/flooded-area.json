@@ -9,7 +9,7 @@
     -25.049861
   ],
   "notice": "Observado por satélite (radar), estimación automática, puede fallar. Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las autoridades.",
-  "generated_at": "2026-12-24T17:32:14Z",
+  "generated_at": "2026-12-31T18:11:59Z",
   "level_station_id": "dmh-2000086218",
   "area_aoi_km2": 1565.94,
   "unit": "km2",
@@ -11829,6 +11829,29 @@
       "jrc_recall": 0.867,
       "level_m": 8.94,
       "mask": "sar/masks/20261224T0920-o141.tif"
+    },
+    {
+      "id": "20261231T0911-o68",
+      "datetime": "2026-12-31T09:11:47Z",
+      "date": "2026-12-31",
+      "orbit": 68,
+      "direction": "descending",
+      "platform": "sentinel-1c",
+      "scenes": [
+        "S1C_IW_GRDH_1SDV_20261231T091134_20261231T091159_011016_016134_rtc"
+      ],
+      "coverage": 0.5488,
+      "status": "partial",
+      "threshold_db": -14.5,
+      "otsu_db": -14.5,
+      "threshold_clamped": false,
+      "valid_km2": 859.86,
+      "flooded_km2": 98.019,
+      "channel_water_km2": 28.972,
+      "jrc_precision": 0.2281,
+      "jrc_recall": 0.9273,
+      "level_m": 9.39,
+      "mask": "sar/masks/20261231T0911-o68.tif"
     }
   ]
 }

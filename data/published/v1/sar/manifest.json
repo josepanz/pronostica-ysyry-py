@@ -9,7 +9,7 @@
     -25.049861
   ],
   "notice": "Observado por satélite (radar), estimación automática, puede fallar. Estimación informativa, no constituye una alerta oficial ni sustituye indicaciones de las autoridades.",
-  "generated_at": "2026-12-24T17:32:14Z",
+  "generated_at": "2026-12-31T18:11:59Z",
   "source": {
     "stac_url": "https://planetarycomputer.microsoft.com/api/stac/v1",
     "collection": "sentinel-1-rtc",
@@ -58,12 +58,12 @@
   },
   "event_window_start": "2026-10-01",
   "counts": {
-    "passes": 505,
+    "passes": 506,
     "passes_ok": 276,
-    "passes_partial": 226,
-    "masks": 29,
+    "passes_partial": 227,
+    "masks": 30,
     "first_date": "2015-05-14",
-    "last_date": "2026-12-24"
+    "last_date": "2026-12-31"
   },
   "masks": [
     {
@@ -326,6 +326,15 @@
       "reason": "evento",
       "sha256": "17dc8a734827490e3d6bf3a80cfe9513cdd2101e2ac5a84f7fdaa2297b239952",
       "bytes": 66568
+    },
+    {
+      "id": "20261231T0911-o68",
+      "date": "2026-12-31",
+      "datetime": "2026-12-31T09:11:47Z",
+      "path": "sar/masks/20261231T0911-o68.tif",
+      "reason": "evento",
+      "sha256": "4b25549c2322c4afb78ec7046691e00593139152758a799a1a9e69913f2d27fd",
+      "bytes": 50200
     }
   ],
   "validation": {

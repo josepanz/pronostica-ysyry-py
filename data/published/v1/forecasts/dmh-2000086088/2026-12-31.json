@@ -1,0 +1,351 @@
+{
+  "station_id": "dmh-2000086088",
+  "issued_at": "2026-12-31T18:19:22Z",
+  "origin_date": "2026-12-31",
+  "model_id": "hgb_diff+propio",
+  "model_version": "eval-c3cf811639ec",
+  "code_version": "0.1.0",
+  "training_period": {
+    "start": "1975-01-15",
+    "end": "2026-12-30"
+  },
+  "max_lag": 14,
+  "lags_used": [
+    1,
+    2,
+    3,
+    7,
+    14
+  ],
+  "status": "published",
+  "withheld_reasons": [],
+  "guards": {
+    "level_in_range": {
+      "ok": false,
+      "origin_level": 7.0,
+      "train_min": 0.84,
+      "train_max": 5.66,
+      "margin_fraction": 0.1
+    },
+    "window_continuous": {
+      "ok": true,
+      "required_days": 15,
+      "observed_days": 26
+    },
+    "last_observation_age_days": {
+      "ok": true,
+      "value": 0,
+      "max_allowed": 2
+    },
+    "horizons_withheld": []
+  },
+  "values": [
+    {
+      "valid_date": "2027-01-01",
+      "lead_days": 1,
+      "model_id": "hgb_diff+propio",
+      "p10": 6.943,
+      "p50": 6.97,
+      "p90": 6.976,
+      "interval_calibrated": true,
+      "inputs": [],
+      "mae_test_m": 0.0167
+    },
+    {
+      "valid_date": "2027-01-02",
+      "lead_days": 2,
+      "model_id": "hgb_diff+propio",
+      "p10": 6.886,
+      "p50": 6.948,
+      "p90": 6.964,
+      "interval_calibrated": true,
+      "inputs": [],
+      "mae_test_m": 0.032
+    },
+    {
+      "valid_date": "2027-01-03",
+      "lead_days": 3,
+      "model_id": "hgb_diff+propio",
+      "p10": 6.78,
+      "p50": 6.913,
+      "p90": 6.928,
+      "interval_calibrated": false,
+      "inputs": [],
+      "mae_test_m": 0.0482
+    },
+    {
+      "valid_date": "2027-01-04",
+      "lead_days": 4,
+      "model_id": "hgb_diff+propio",
+      "p10": 6.72,
+      "p50": 6.881,
+      "p90": 6.894,
+      "interval_calibrated": true,
+      "inputs": [],
+      "mae_test_m": 0.0663
+    },
+    {
+      "valid_date": "2027-01-05",
+      "lead_days": 5,
+      "model_id": "hgb_diff+propio",
+      "p10": 6.69,
+      "p50": 6.842,
+      "p90": 6.854,
+      "interval_calibrated": true,
+      "inputs": [],
+      "mae_test_m": 0.0842
+    },
+    {
+      "valid_date": "2027-01-06",
+      "lead_days": 6,
+      "model_id": "hgb_diff+propio",
+      "p10": 6.642,
+      "p50": 6.833,
+      "p90": 6.847,
+      "interval_calibrated": true,
+      "inputs": [],
+      "mae_test_m": 0.1023
+    },
+    {
+      "valid_date": "2027-01-07",
+      "lead_days": 7,
+      "model_id": "hgb_diff+propio",
+      "p10": 6.618,
+      "p50": 6.798,
+      "p90": 6.812,
+      "interval_calibrated": true,
+      "inputs": [],
+      "mae_test_m": 0.1183
+    },
+    {
+      "valid_date": "2027-01-08",
+      "lead_days": 8,
+      "model_id": "hgb_diff+propio",
+      "p10": 6.698,
+      "p50": 6.774,
+      "p90": 6.787,
+      "interval_calibrated": true,
+      "inputs": [],
+      "mae_test_m": 0.1357
+    },
+    {
+      "valid_date": "2027-01-09",
+      "lead_days": 9,
+      "model_id": "hgb_diff+propio",
+      "p10": 6.699,
+      "p50": 6.774,
+      "p90": 6.781,
+      "interval_calibrated": false,
+      "inputs": [],
+      "mae_test_m": 0.1506
+    },
+    {
+      "valid_date": "2027-01-10",
+      "lead_days": 10,
+      "model_id": "hgb_diff+propio",
+      "p10": 6.684,
+      "p50": 6.762,
+      "p90": 6.769,
+      "interval_calibrated": false,
+      "inputs": [],
+      "mae_test_m": 0.1651
+    },
+    {
+      "valid_date": "2027-01-11",
+      "lead_days": 11,
+      "model_id": "hgb_diff+propio",
+      "p10": 6.667,
+      "p50": 6.744,
+      "p90": 6.752,
+      "interval_calibrated": true,
+      "inputs": [],
+      "mae_test_m": 0.179
+    },
+    {
+      "valid_date": "2027-01-12",
+      "lead_days": 12,
+      "model_id": "hgb_diff+propio",
+      "p10": 6.661,
+      "p50": 6.742,
+      "p90": 6.743,
+      "interval_calibrated": true,
+      "inputs": [],
+      "mae_test_m": 0.1921
+    },
+    {
+      "valid_date": "2027-01-13",
+      "lead_days": 13,
+      "model_id": "hgb_diff+propio",
+      "p10": 6.666,
+      "p50": 6.747,
+      "p90": 6.747,
+      "interval_calibrated": true,
+      "inputs": [],
+      "mae_test_m": 0.2057
+    },
+    {
+      "valid_date": "2027-01-14",
+      "lead_days": 14,
+      "model_id": "hgb_diff+propio",
+      "p10": 6.642,
+      "p50": 6.733,
+      "p90": 6.733,
+      "interval_calibrated": false,
+      "inputs": [],
+      "mae_test_m": 0.2191
+    }
+  ],
+  "skill_summary": {
+    "nominal_coverage": 0.8,
+    "mase_backtest": [
+      {
+        "lead_days": 1,
+        "model_id": "hgb_diff+propio",
+        "mase": 0.758
+      },
+      {
+        "lead_days": 2,
+        "model_id": "hgb_diff+propio",
+        "mase": 0.727
+      },
+      {
+        "lead_days": 3,
+        "model_id": "hgb_diff+propio",
+        "mase": 0.749
+      },
+      {
+        "lead_days": 4,
+        "model_id": "hgb_diff+propio",
+        "mase": 0.763
+      },
+      {
+        "lead_days": 5,
+        "model_id": "hgb_diff+propio",
+        "mase": 0.776
+      },
+      {
+        "lead_days": 6,
+        "model_id": "hgb_diff+propio",
+        "mase": 0.791
+      },
+      {
+        "lead_days": 7,
+        "model_id": "hgb_diff+propio",
+        "mase": 0.799
+      },
+      {
+        "lead_days": 8,
+        "model_id": "hgb_diff+propio",
+        "mase": 0.805
+      },
+      {
+        "lead_days": 9,
+        "model_id": "hgb_diff+propio",
+        "mase": 0.81
+      },
+      {
+        "lead_days": 10,
+        "model_id": "hgb_diff+propio",
+        "mase": 0.813
+      },
+      {
+        "lead_days": 11,
+        "model_id": "hgb_diff+propio",
+        "mase": 0.82
+      },
+      {
+        "lead_days": 12,
+        "model_id": "hgb_diff+propio",
+        "mase": 0.828
+      },
+      {
+        "lead_days": 13,
+        "model_id": "hgb_diff+propio",
+        "mase": 0.845
+      },
+      {
+        "lead_days": 14,
+        "model_id": "hgb_diff+propio",
+        "mase": 0.861
+      }
+    ],
+    "coverage_test": [
+      {
+        "lead_days": 1,
+        "model_id": "hgb_diff+propio",
+        "coverage": 0.753
+      },
+      {
+        "lead_days": 2,
+        "model_id": "hgb_diff+propio",
+        "coverage": 0.782
+      },
+      {
+        "lead_days": 3,
+        "model_id": "hgb_diff+propio",
+        "coverage": 0.743
+      },
+      {
+        "lead_days": 4,
+        "model_id": "hgb_diff+propio",
+        "coverage": 0.767
+      },
+      {
+        "lead_days": 5,
+        "model_id": "hgb_diff+propio",
+        "coverage": 0.758
+      },
+      {
+        "lead_days": 6,
+        "model_id": "hgb_diff+propio",
+        "coverage": 0.78
+      },
+      {
+        "lead_days": 7,
+        "model_id": "hgb_diff+propio",
+        "coverage": 0.771
+      },
+      {
+        "lead_days": 8,
+        "model_id": "hgb_diff+propio",
+        "coverage": 0.759
+      },
+      {
+        "lead_days": 9,
+        "model_id": "hgb_diff+propio",
+        "coverage": 0.744
+      },
+      {
+        "lead_days": 10,
+        "model_id": "hgb_diff+propio",
+        "coverage": 0.732
+      },
+      {
+        "lead_days": 11,
+        "model_id": "hgb_diff+propio",
+        "coverage": 0.76
+      },
+      {
+        "lead_days": 12,
+        "model_id": "hgb_diff+propio",
+        "coverage": 0.773
+      },
+      {
+        "lead_days": 13,
+        "model_id": "hgb_diff+propio",
+        "coverage": 0.75
+      },
+      {
+        "lead_days": 14,
+        "model_id": "hgb_diff+propio",
+        "coverage": 0.738
+      }
+    ]
+  },
+  "limitations": [
+    "Pronóstico experimental de nivel en la escala hidrométrica de la estación; no es profundidad de agua en ningún barrio.",
+    "No es una alerta oficial ni sustituye indicaciones de las autoridades (DMH, SEN).",
+    "Modelos estadísticos simples: no extrapolan a niveles que no vieron al entrenar (en esos casos se retienen). Los que usan vecinas con historia larga se entrenan desde 1975, con años previos a 2021 reconstruidos (no medidos por la DMH).",
+    "La evaluación retrospectiva (backtest y test 2025) es la única medida de habilidad; los intervalos son empíricos, sin garantía de cobertura."
+  ]
+}

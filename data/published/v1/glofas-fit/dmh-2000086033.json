@@ -5,11 +5,11 @@
   "method": "Pares (nivel DMH del día t, caudal GloFAS del día t−lag); rezago elegido por máxima correlación de Spearman entre -5 y 60 días; ajuste isotónico creciente nivel = f(caudal) con extremos recortados al rango de entrenamiento; corte temporal 50/50 para el error fuera de muestra.",
   "overlap": {
     "from": "2021-01-01",
-    "to": "2026-12-30"
+    "to": "2026-12-31"
   },
-  "n": 903,
-  "pearson_r": 0.5603,
-  "spearman_rho": 0.6456,
+  "n": 904,
+  "pearson_r": 0.5551,
+  "spearman_rho": 0.6411,
   "best_lag_days": 51,
   "lag_search": [
     {
@@ -34,247 +34,247 @@
     },
     {
       "lag": 0,
-      "spearman_rho": 0.5002
+      "spearman_rho": 0.4959
     },
     {
       "lag": 1,
-      "spearman_rho": 0.5063
+      "spearman_rho": 0.5022
     },
     {
       "lag": 2,
-      "spearman_rho": 0.5123
+      "spearman_rho": 0.5083
     },
     {
       "lag": 3,
-      "spearman_rho": 0.5181
+      "spearman_rho": 0.5141
     },
     {
       "lag": 4,
-      "spearman_rho": 0.5236
+      "spearman_rho": 0.5197
     },
     {
       "lag": 5,
-      "spearman_rho": 0.529
+      "spearman_rho": 0.5251
     },
     {
       "lag": 6,
-      "spearman_rho": 0.5341
+      "spearman_rho": 0.5302
     },
     {
       "lag": 7,
-      "spearman_rho": 0.5388
+      "spearman_rho": 0.5349
     },
     {
       "lag": 8,
-      "spearman_rho": 0.5433
+      "spearman_rho": 0.5393
     },
     {
       "lag": 9,
-      "spearman_rho": 0.5476
+      "spearman_rho": 0.5436
     },
     {
       "lag": 10,
-      "spearman_rho": 0.5516
+      "spearman_rho": 0.5476
     },
     {
       "lag": 11,
-      "spearman_rho": 0.5552
+      "spearman_rho": 0.5512
     },
     {
       "lag": 12,
-      "spearman_rho": 0.5586
+      "spearman_rho": 0.5545
     },
     {
       "lag": 13,
-      "spearman_rho": 0.5618
+      "spearman_rho": 0.5577
     },
     {
       "lag": 14,
-      "spearman_rho": 0.5651
+      "spearman_rho": 0.5608
     },
     {
       "lag": 15,
-      "spearman_rho": 0.5687
+      "spearman_rho": 0.564
     },
     {
       "lag": 16,
-      "spearman_rho": 0.5725
+      "spearman_rho": 0.5675
     },
     {
       "lag": 17,
-      "spearman_rho": 0.5763
+      "spearman_rho": 0.571
     },
     {
       "lag": 18,
-      "spearman_rho": 0.5799
+      "spearman_rho": 0.5747
     },
     {
       "lag": 19,
-      "spearman_rho": 0.5834
+      "spearman_rho": 0.5781
     },
     {
       "lag": 20,
-      "spearman_rho": 0.5868
+      "spearman_rho": 0.5816
     },
     {
       "lag": 21,
-      "spearman_rho": 0.5904
+      "spearman_rho": 0.5851
     },
     {
       "lag": 22,
-      "spearman_rho": 0.5909
+      "spearman_rho": 0.589
     },
     {
       "lag": 23,
-      "spearman_rho": 0.5926
+      "spearman_rho": 0.5898
     },
     {
       "lag": 24,
-      "spearman_rho": 0.5951
+      "spearman_rho": 0.5916
     },
     {
       "lag": 25,
-      "spearman_rho": 0.5982
+      "spearman_rho": 0.5941
     },
     {
       "lag": 26,
-      "spearman_rho": 0.6012
+      "spearman_rho": 0.597
     },
     {
       "lag": 27,
-      "spearman_rho": 0.6041
+      "spearman_rho": 0.5999
     },
     {
       "lag": 28,
-      "spearman_rho": 0.6069
+      "spearman_rho": 0.6027
     },
     {
       "lag": 29,
-      "spearman_rho": 0.6096
+      "spearman_rho": 0.6054
     },
     {
       "lag": 30,
-      "spearman_rho": 0.6125
+      "spearman_rho": 0.608
     },
     {
       "lag": 31,
-      "spearman_rho": 0.6157
+      "spearman_rho": 0.6111
     },
     {
       "lag": 32,
-      "spearman_rho": 0.6189
+      "spearman_rho": 0.6143
     },
     {
       "lag": 33,
-      "spearman_rho": 0.6219
+      "spearman_rho": 0.617
     },
     {
       "lag": 34,
-      "spearman_rho": 0.624
+      "spearman_rho": 0.6191
     },
     {
       "lag": 35,
-      "spearman_rho": 0.6257
+      "spearman_rho": 0.6208
     },
     {
       "lag": 36,
-      "spearman_rho": 0.6272
+      "spearman_rho": 0.6222
     },
     {
       "lag": 37,
-      "spearman_rho": 0.6284
+      "spearman_rho": 0.6234
     },
     {
       "lag": 38,
-      "spearman_rho": 0.6295
+      "spearman_rho": 0.6244
     },
     {
       "lag": 39,
-      "spearman_rho": 0.6307
+      "spearman_rho": 0.6256
     },
     {
       "lag": 40,
-      "spearman_rho": 0.6321
+      "spearman_rho": 0.6269
     },
     {
       "lag": 41,
-      "spearman_rho": 0.6333
+      "spearman_rho": 0.6281
     },
     {
       "lag": 42,
-      "spearman_rho": 0.6345
+      "spearman_rho": 0.6292
     },
     {
       "lag": 43,
-      "spearman_rho": 0.6358
+      "spearman_rho": 0.6306
     },
     {
       "lag": 44,
-      "spearman_rho": 0.6372
+      "spearman_rho": 0.632
     },
     {
       "lag": 45,
-      "spearman_rho": 0.6386
+      "spearman_rho": 0.6335
     },
     {
       "lag": 46,
-      "spearman_rho": 0.6404
+      "spearman_rho": 0.6354
     },
     {
       "lag": 47,
-      "spearman_rho": 0.6421
+      "spearman_rho": 0.6372
     },
     {
       "lag": 48,
-      "spearman_rho": 0.6436
+      "spearman_rho": 0.6388
     },
     {
       "lag": 49,
-      "spearman_rho": 0.6448
+      "spearman_rho": 0.6401
     },
     {
       "lag": 50,
-      "spearman_rho": 0.6454
+      "spearman_rho": 0.6408
     },
     {
       "lag": 51,
-      "spearman_rho": 0.6456
+      "spearman_rho": 0.6411
     },
     {
       "lag": 52,
-      "spearman_rho": 0.6454
+      "spearman_rho": 0.6409
     },
     {
       "lag": 53,
-      "spearman_rho": 0.6451
+      "spearman_rho": 0.6406
     },
     {
       "lag": 54,
-      "spearman_rho": 0.6448
+      "spearman_rho": 0.6403
     },
     {
       "lag": 55,
-      "spearman_rho": 0.6444
+      "spearman_rho": 0.6399
     },
     {
       "lag": 56,
-      "spearman_rho": 0.6433
+      "spearman_rho": 0.6391
     },
     {
       "lag": 57,
-      "spearman_rho": 0.6414
+      "spearman_rho": 0.6373
     },
     {
       "lag": 58,
-      "spearman_rho": 0.6392
+      "spearman_rho": 0.6349
     },
     {
       "lag": 59,
-      "spearman_rho": 0.6374
+      "spearman_rho": 0.6326
     },
     {
       "lag": 60,
-      "spearman_rho": 0.6357
+      "spearman_rho": 0.6307
     }
   ],
   "fit": {
@@ -309,8 +309,8 @@
       3348.7
     ],
     "level_m": [
-      1.707,
-      1.707,
+      1.72,
+      1.72,
       1.922,
       1.922,
       2.049,
@@ -343,11 +343,11 @@
     ]
   },
   "residual": {
-    "mae_m": 0.548,
-    "rmse_m": 0.71,
+    "mae_m": 0.552,
+    "rmse_m": 0.718,
     "bias_m": 0.0,
     "mae_m_train_half": 0.432,
-    "mae_m_test_half": 0.837,
+    "mae_m_test_half": 0.844,
     "n_test": 452
   },
   "subperiods": [
