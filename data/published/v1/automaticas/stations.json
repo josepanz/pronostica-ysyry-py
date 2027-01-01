@@ -29,7 +29,7 @@
       "latest": {
         "date": "2026-12-31",
         "value": 0.97,
-        "change_cm": 3.0
+        "change_cm": 0.0
       },
       "observations": [
         {
@@ -59,7 +59,7 @@
         {
           "date": "2026-12-31",
           "value": 0.97,
-          "change_cm": 3.0,
+          "change_cm": 0.0,
           "first_seen_at": "2026-12-31T07:55:40Z"
         }
       ]
@@ -127,9 +127,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2026-12-31",
+        "date": "2027-01-01",
         "value": 1.35,
-        "change_cm": 1.0
+        "change_cm": 0.0
       },
       "observations": [
         {
@@ -155,6 +155,12 @@
           "value": 1.35,
           "change_cm": 1.0,
           "first_seen_at": "2026-12-31T07:55:40Z"
+        },
+        {
+          "date": "2027-01-01",
+          "value": 1.35,
+          "change_cm": 0.0,
+          "first_seen_at": "2027-01-01T08:09:03Z"
         }
       ]
     },
@@ -203,9 +209,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2026-12-31",
-        "value": 10.97,
-        "change_cm": 11.0
+        "date": "2027-01-01",
+        "value": 11.04,
+        "change_cm": 5.0
       },
       "observations": [
         {
@@ -231,6 +237,12 @@
           "value": 10.97,
           "change_cm": 11.0,
           "first_seen_at": "2026-12-31T17:51:42Z"
+        },
+        {
+          "date": "2027-01-01",
+          "value": 11.04,
+          "change_cm": 5.0,
+          "first_seen_at": "2027-01-01T08:09:03Z"
         }
       ]
     },
@@ -250,9 +262,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2026-12-31",
-        "value": 9.87,
-        "change_cm": 7.0
+        "date": "2027-01-01",
+        "value": 9.89,
+        "change_cm": 2.0
       },
       "observations": [
         {
@@ -278,6 +290,12 @@
           "value": 9.87,
           "change_cm": 7.0,
           "first_seen_at": "2026-12-31T07:55:40Z"
+        },
+        {
+          "date": "2027-01-01",
+          "value": 9.89,
+          "change_cm": 2.0,
+          "first_seen_at": "2027-01-01T08:09:03Z"
         }
       ]
     },
@@ -297,9 +315,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2026-12-31",
-        "value": 4.17,
-        "change_cm": -3.0
+        "date": "2027-01-01",
+        "value": 4.12,
+        "change_cm": -5.0
       },
       "observations": [
         {
@@ -325,6 +343,12 @@
           "value": 4.17,
           "change_cm": -3.0,
           "first_seen_at": "2026-12-31T07:55:40Z"
+        },
+        {
+          "date": "2027-01-01",
+          "value": 4.12,
+          "change_cm": -5.0,
+          "first_seen_at": "2027-01-01T08:09:03Z"
         }
       ]
     },
@@ -344,9 +368,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2026-12-31",
-        "value": 5.42,
-        "change_cm": -2.0
+        "date": "2027-01-01",
+        "value": 5.38,
+        "change_cm": -3.0
       },
       "observations": [
         {
@@ -372,6 +396,12 @@
           "value": 5.42,
           "change_cm": -2.0,
           "first_seen_at": "2026-12-31T07:55:40Z"
+        },
+        {
+          "date": "2027-01-01",
+          "value": 5.38,
+          "change_cm": -3.0,
+          "first_seen_at": "2027-01-01T08:09:03Z"
         }
       ]
     },
@@ -389,7 +419,7 @@
       },
       "companion_station_id": null,
       "status": "ok",
-      "stale": false,
+      "stale": true,
       "latest": {
         "date": "2026-12-29",
         "value": 1.43,
@@ -458,5 +488,5 @@
       ]
     }
   ],
-  "generated_at": "2027-01-01T00:23:34Z"
+  "generated_at": "2027-01-01T08:09:03Z"
 }
