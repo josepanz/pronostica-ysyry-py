@@ -1,0 +1,523 @@
+{
+  "station_id": "dmh-2000086218",
+  "issued_at": "2027-01-01T18:29:32Z",
+  "origin_date": "2027-01-01",
+  "model_id": "hgb_diff+ana",
+  "model_version": "eval-de2e1d36eaeb",
+  "code_version": "0.1.0",
+  "training_period": {
+    "start": "1975-01-15",
+    "end": "2026-12-29"
+  },
+  "max_lag": 14,
+  "lags_used": [
+    1,
+    2,
+    3,
+    7,
+    14
+  ],
+  "status": "published",
+  "withheld_reasons": [
+    "Horizonte 1 d: sin modelo con vecinas que gane al actual. Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,35 m; nivel en el origen 9,41 m).",
+    "Horizonte 2 d: sin modelo con vecinas que gane al actual. Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,35 m; nivel en el origen 9,41 m)."
+  ],
+  "guards": {
+    "level_in_range": {
+      "ok": false,
+      "origin_level": 9.41,
+      "train_min": -1.61,
+      "train_max": 5.35,
+      "margin_fraction": 0.1
+    },
+    "window_continuous": {
+      "ok": true,
+      "required_days": 15,
+      "observed_days": 27
+    },
+    "last_observation_age_days": {
+      "ok": true,
+      "value": 0,
+      "max_allowed": 2
+    },
+    "horizons_withheld": [
+      {
+        "lead_days": 1,
+        "reason": "Horizonte 1 d: sin modelo con vecinas que gane al actual. Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,35 m; nivel en el origen 9,41 m)."
+      },
+      {
+        "lead_days": 2,
+        "reason": "Horizonte 2 d: sin modelo con vecinas que gane al actual. Nivel actual fuera del rango de entrenamiento (máx. entrenado 5,35 m; nivel en el origen 9,41 m)."
+      }
+    ]
+  },
+  "values": [
+    {
+      "valid_date": "2027-01-04",
+      "lead_days": 3,
+      "model_id": "hgb_diff+ana",
+      "p10": 9.288,
+      "p50": 9.398,
+      "p90": 9.725,
+      "interval_calibrated": true,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1,
+            2
+          ]
+        }
+      ],
+      "mae_test_m": 0.0654
+    },
+    {
+      "valid_date": "2027-01-05",
+      "lead_days": 4,
+      "model_id": "hgb_diff+ana",
+      "p10": 9.283,
+      "p50": 9.38,
+      "p90": 9.785,
+      "interval_calibrated": true,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1
+          ]
+        }
+      ],
+      "mae_test_m": 0.0869
+    },
+    {
+      "valid_date": "2027-01-06",
+      "lead_days": 5,
+      "model_id": "hgb_diff+ana",
+      "p10": 9.2,
+      "p50": 9.323,
+      "p90": 10.0,
+      "interval_calibrated": true,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1
+          ]
+        }
+      ],
+      "mae_test_m": 0.1068
+    },
+    {
+      "valid_date": "2027-01-07",
+      "lead_days": 6,
+      "model_id": "hgb_diff+ana",
+      "p10": 9.13,
+      "p50": 9.315,
+      "p90": 10.132,
+      "interval_calibrated": true,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1
+          ]
+        }
+      ],
+      "mae_test_m": 0.1283
+    },
+    {
+      "valid_date": "2027-01-08",
+      "lead_days": 7,
+      "model_id": "hgb_diff+ana",
+      "p10": 9.008,
+      "p50": 9.199,
+      "p90": 10.214,
+      "interval_calibrated": true,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1
+          ]
+        }
+      ],
+      "mae_test_m": 0.1484
+    },
+    {
+      "valid_date": "2027-01-09",
+      "lead_days": 8,
+      "model_id": "hgb_diff+ana",
+      "p10": 8.993,
+      "p50": 9.238,
+      "p90": 10.508,
+      "interval_calibrated": true,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1
+          ]
+        }
+      ],
+      "mae_test_m": 0.1722
+    },
+    {
+      "valid_date": "2027-01-10",
+      "lead_days": 9,
+      "model_id": "hgb_diff+ana",
+      "p10": 8.922,
+      "p50": 9.17,
+      "p90": 10.654,
+      "interval_calibrated": false,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1
+          ]
+        }
+      ],
+      "mae_test_m": 0.1952
+    },
+    {
+      "valid_date": "2027-01-11",
+      "lead_days": 10,
+      "model_id": "hgb_diff+ana",
+      "p10": 8.791,
+      "p50": 9.122,
+      "p90": 10.834,
+      "interval_calibrated": false,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1
+          ]
+        }
+      ],
+      "mae_test_m": 0.2208
+    },
+    {
+      "valid_date": "2027-01-12",
+      "lead_days": 11,
+      "model_id": "hgb_diff+ana",
+      "p10": 8.714,
+      "p50": 9.053,
+      "p90": 10.962,
+      "interval_calibrated": false,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1
+          ]
+        }
+      ],
+      "mae_test_m": 0.2485
+    },
+    {
+      "valid_date": "2027-01-13",
+      "lead_days": 12,
+      "model_id": "hgb_diff+ana",
+      "p10": 8.618,
+      "p50": 8.986,
+      "p90": 11.074,
+      "interval_calibrated": false,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1
+          ]
+        }
+      ],
+      "mae_test_m": 0.2748
+    },
+    {
+      "valid_date": "2027-01-14",
+      "lead_days": 13,
+      "model_id": "hgb_diff+ana",
+      "p10": 8.466,
+      "p50": 8.842,
+      "p90": 11.207,
+      "interval_calibrated": false,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1
+          ]
+        }
+      ],
+      "mae_test_m": 0.2988
+    },
+    {
+      "valid_date": "2027-01-15",
+      "lead_days": 14,
+      "model_id": "hgb_diff+ana",
+      "p10": 8.315,
+      "p50": 8.678,
+      "p90": 11.27,
+      "interval_calibrated": false,
+      "inputs": [
+        {
+          "id": "ana-66825000",
+          "name": "Ladário (Brasil)",
+          "days_before": [
+            1
+          ]
+        },
+        {
+          "id": "ana-67100000",
+          "name": "Porto Murtinho (Brasil)",
+          "days_before": [
+            1
+          ]
+        }
+      ],
+      "mae_test_m": 0.323
+    }
+  ],
+  "skill_summary": {
+    "nominal_coverage": 0.8,
+    "mase_backtest": [
+      {
+        "lead_days": 1,
+        "model_id": "ridge_diff_capped",
+        "mase": 0.582561
+      },
+      {
+        "lead_days": 2,
+        "model_id": "ridge_diff_capped",
+        "mase": 0.600447
+      },
+      {
+        "lead_days": 3,
+        "model_id": "hgb_diff+ana",
+        "mase": 0.604
+      },
+      {
+        "lead_days": 4,
+        "model_id": "hgb_diff+ana",
+        "mase": 0.622
+      },
+      {
+        "lead_days": 5,
+        "model_id": "hgb_diff+ana",
+        "mase": 0.632
+      },
+      {
+        "lead_days": 6,
+        "model_id": "hgb_diff+ana",
+        "mase": 0.649
+      },
+      {
+        "lead_days": 7,
+        "model_id": "hgb_diff+ana",
+        "mase": 0.671
+      },
+      {
+        "lead_days": 8,
+        "model_id": "hgb_diff+ana",
+        "mase": 0.683
+      },
+      {
+        "lead_days": 9,
+        "model_id": "hgb_diff+ana",
+        "mase": 0.703
+      },
+      {
+        "lead_days": 10,
+        "model_id": "hgb_diff+ana",
+        "mase": 0.714
+      },
+      {
+        "lead_days": 11,
+        "model_id": "hgb_diff+ana",
+        "mase": 0.729
+      },
+      {
+        "lead_days": 12,
+        "model_id": "hgb_diff+ana",
+        "mase": 0.74
+      },
+      {
+        "lead_days": 13,
+        "model_id": "hgb_diff+ana",
+        "mase": 0.75
+      },
+      {
+        "lead_days": 14,
+        "model_id": "hgb_diff+ana",
+        "mase": 0.76
+      }
+    ],
+    "coverage_test": [
+      {
+        "lead_days": 1,
+        "model_id": "ridge_diff_capped",
+        "coverage": 0.796703
+      },
+      {
+        "lead_days": 2,
+        "model_id": "ridge_diff_capped",
+        "coverage": 0.787879
+      },
+      {
+        "lead_days": 3,
+        "model_id": "hgb_diff+ana",
+        "coverage": 0.771
+      },
+      {
+        "lead_days": 4,
+        "model_id": "hgb_diff+ana",
+        "coverage": 0.773
+      },
+      {
+        "lead_days": 5,
+        "model_id": "hgb_diff+ana",
+        "coverage": 0.783
+      },
+      {
+        "lead_days": 6,
+        "model_id": "hgb_diff+ana",
+        "coverage": 0.783
+      },
+      {
+        "lead_days": 7,
+        "model_id": "hgb_diff+ana",
+        "coverage": 0.779
+      },
+      {
+        "lead_days": 8,
+        "model_id": "hgb_diff+ana",
+        "coverage": 0.754
+      },
+      {
+        "lead_days": 9,
+        "model_id": "hgb_diff+ana",
+        "coverage": 0.73
+      },
+      {
+        "lead_days": 10,
+        "model_id": "hgb_diff+ana",
+        "coverage": 0.715
+      },
+      {
+        "lead_days": 11,
+        "model_id": "hgb_diff+ana",
+        "coverage": 0.732
+      },
+      {
+        "lead_days": 12,
+        "model_id": "hgb_diff+ana",
+        "coverage": 0.739
+      },
+      {
+        "lead_days": 13,
+        "model_id": "hgb_diff+ana",
+        "coverage": 0.741
+      },
+      {
+        "lead_days": 14,
+        "model_id": "hgb_diff+ana",
+        "coverage": 0.724
+      }
+    ]
+  },
+  "limitations": [
+    "Pronóstico experimental de nivel en la escala hidrométrica de la estación; no es profundidad de agua en ningún barrio.",
+    "No es una alerta oficial ni sustituye indicaciones de las autoridades (DMH, SEN).",
+    "Modelos estadísticos simples: no extrapolan a niveles que no vieron al entrenar (en esos casos se retienen). Los que usan vecinas con historia larga se entrenan desde 1975, con años previos a 2021 reconstruidos (no medidos por la DMH).",
+    "La evaluación retrospectiva (backtest y test 2025) es la única medida de habilidad; los intervalos son empíricos, sin garantía de cobertura."
+  ]
+}

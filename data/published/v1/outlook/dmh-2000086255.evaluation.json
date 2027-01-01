@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086255",
-  "generated_at": "2027-01-01T01:17:23Z",
+  "generated_at": "2027-01-01T18:40:54Z",
   "model_version": "0.1.0",
   "protocol": {
     "origins": "octubre–marzo, cada 3 días",
@@ -8535,7 +8535,7 @@
     {
       "model": "ridge_up_dmh",
       "horizon_days": 60,
-      "margin_m": 0.513
+      "margin_m": 0.514
     },
     {
       "model": "ridge_up_dmh",
