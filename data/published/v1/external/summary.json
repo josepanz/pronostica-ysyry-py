@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-31T18:58:58Z",
+  "generated_at": "2027-01-01T19:00:09Z",
   "notice": "Experimental, no oficial, solo de referencia, puede fallar. No es una alerta.",
   "sources": [
     {
       "id": "ana-pantanal",
-      "data_until": "2026-12-30",
+      "data_until": "2026-12-31",
       "latest": {
         "stations": [
           {
             "id": "ana-66070004",
             "name": "Cáceres",
             "river": "Paraguay (Paraguai)",
-            "date": "2026-12-30",
-            "value_m": 2.131,
+            "date": "2026-12-31",
+            "value_m": 1.995,
             "lag": {
               "lag_days": 85,
               "pearson_r": 0.218,
@@ -47,8 +47,8 @@
             "id": "ana-66460000",
             "name": "Acima do Córrego Grande",
             "river": "São Lourenço",
-            "date": "2026-12-30",
-            "value_m": 0.893,
+            "date": "2026-12-31",
+            "value_m": 1.076,
             "lag": {
               "lag_days": 100,
               "pearson_r": 0.173,
@@ -59,8 +59,8 @@
             "id": "ana-66710000",
             "name": "Pousada Taiamã (Porto Jofre)",
             "river": "Cuiabá",
-            "date": "2026-12-30",
-            "value_m": 3.395,
+            "date": "2026-12-31",
+            "value_m": 3.36,
             "lag": {
               "lag_days": 55,
               "pearson_r": 0.225,
@@ -71,20 +71,20 @@
             "id": "ana-66810000",
             "name": "São Francisco",
             "river": "Paraguay (Paraguai)",
-            "date": "2026-12-30",
-            "value_m": 4.199,
+            "date": "2026-12-31",
+            "value_m": 4.183,
             "lag": {
               "lag_days": 0,
               "pearson_r": 0.327,
-              "n": 10811
+              "n": 10812
             }
           },
           {
             "id": "ana-66870000",
             "name": "Coxim",
             "river": "Taquari",
-            "date": "2026-12-30",
-            "value_m": 4.037,
+            "date": "2026-12-31",
+            "value_m": 4.011,
             "lag": {
               "lag_days": 25,
               "pearson_r": 0.119,
@@ -95,12 +95,12 @@
             "id": "ana-66910000",
             "name": "Miranda",
             "river": "Miranda",
-            "date": "2026-12-30",
-            "value_m": 7.172,
+            "date": "2026-12-31",
+            "value_m": 7.074,
             "lag": {
               "lag_days": 10,
               "pearson_r": 0.448,
-              "n": 10708
+              "n": 10709
             }
           },
           {
@@ -117,7 +117,7 @@
           }
         ]
       },
-      "updated_at": "2026-12-31T18:58:58Z",
+      "updated_at": "2027-01-01T19:00:09Z",
       "title": "ANA Brasil: reglas del alto Paraguay y el Pantanal",
       "kind": "observado",
       "status": "ok",
@@ -129,16 +129,16 @@
     },
     {
       "id": "gpm-imerg",
-      "data_until": "2026-12-30",
+      "data_until": "2026-12-31",
       "latest": {
         "days": 30,
         "sum_mm": {
-          "alto-paraguay": 119.7,
-          "taquari-miranda": 170.9,
-          "apa-medio": 370.8
+          "alto-paraguay": 123.0,
+          "taquari-miranda": 173.1,
+          "apa-medio": 384.7
         }
       },
-      "updated_at": "2026-12-31T18:58:58Z",
+      "updated_at": "2027-01-01T19:00:09Z",
       "title": "GPM IMERG: lluvia vista por satélite",
       "kind": "estimado",
       "status": "ok",
@@ -153,7 +153,7 @@
       "data_until": "2026-12-25",
       "latest": {
         "reaches": 13,
-        "age_days": 6,
+        "age_days": 7,
         "compare": [
           {
             "name": "Fuerte Olimpo",
@@ -199,9 +199,9 @@
           },
           {
             "name": "Pilar",
-            "n": 11,
+            "n": 12,
             "pearson_r": 0.999,
-            "rmse_after_offset_m": 0.06
+            "rmse_after_offset_m": 0.07
           },
           {
             "name": "Ciudad del Este",
@@ -229,7 +229,7 @@
           }
         ]
       },
-      "updated_at": "2026-12-31T18:58:58Z",
+      "updated_at": "2027-01-01T19:00:09Z",
       "title": "SWOT: altura del agua desde el espacio",
       "kind": "observado",
       "status": "ok",
@@ -273,7 +273,7 @@
           }
         ]
       },
-      "updated_at": "2026-12-31T18:58:58Z",
+      "updated_at": "2027-01-01T19:00:09Z",
       "title": "Sentinel-1: superficie de agua en zonas piloto",
       "kind": "estimado",
       "status": "ok",
@@ -294,7 +294,7 @@
           "precip_pct": -33.5
         }
       },
-      "updated_at": "2026-12-31T18:58:58Z",
+      "updated_at": "2027-01-01T19:00:09Z",
       "title": "ERA5-Land: suelo, escurrimiento y lluvia en la cuenca alta",
       "kind": "modelado",
       "status": "ok",
@@ -316,8 +316,8 @@
       "updated_at": "2026-12-31T18:58:58Z",
       "title": "SEAS5: lluvia prevista para los próximos meses",
       "kind": "modelado",
-      "status": "ok",
-      "note": null,
+      "status": "failed",
+      "note": "La última actualización falló; se muestra lo anterior, si existe.",
       "verdict": {
         "status": "no_mejora",
         "text": "No mejora el pronóstico (1 prueba(s)); queda como contexto."
@@ -396,7 +396,7 @@
           ]
         ]
       },
-      "updated_at": "2026-12-31T18:58:58Z",
+      "updated_at": "2027-01-01T19:00:09Z",
       "title": "GloFAS estacional: caudal previsto a varios meses",
       "kind": "modelado",
       "status": "ok",
