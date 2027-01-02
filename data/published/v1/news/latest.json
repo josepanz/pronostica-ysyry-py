@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T17:40:44Z",
+  "updated_at": "2027-01-02T00:00:24Z",
   "retention_days": 90,
   "max_items": 200,
   "sources": [
@@ -48,11 +48,53 @@
   ],
   "items": [
     {
+      "title": "Riesgo sanitario por inundación: investigan cinco casos sospechosos de leptospirosis en zonas afectadas",
+      "outlet": "La Nación",
+      "published_at": "2027-01-01T23:20:48Z",
+      "url": "https://www.lanacion.com.py/pais/2027/01/01/riesgo-sanitario-por-inundacion-investigan-cinco-casos-sospechosos-de-leptospirosis-en-zonas-afectadas/",
+      "summary": "El Ministerio de Salud Pública está investigando cinco casos sospechosos de leptospirosis en personas de zonas afectadas por la inundación en Asunción y Central, según fue informado ayer en…"
+    },
+    {
+      "title": "Año concluyó con 480 casas anegadas y 1.900 personas afectadas por la inundación en CDE",
+      "outlet": "La Nación",
+      "published_at": "2027-01-01T19:36:48Z",
+      "url": "https://www.lanacion.com.py/pais/2027/01/01/ano-concluyo-con-480-casas-anegadas-y-1900-personas-afectadas-por-la-inundacion-en-cde/",
+      "summary": "El Centro de Operaciones de Emergencia realizó un monitoreo con drones para identificar la cantidad exacta de casas anegadas y familias afectadas en Ciudad del Este con el objetivo de ayudar al…"
+    },
+    {
+      "title": "Xákmok Kásek enfrenta la inundación y más de 20 días sin energía eléctrica en su unidad de salud familiar",
+      "outlet": "Última Hora",
+      "published_at": "2027-01-01T18:15:14Z",
+      "url": "https://www.ultimahora.com/xakmok-kasek-enfrenta-la-inundacion-y-mas-de-20-dias-sin-energia-electrica-en-su-unidad-de-salud-familiar",
+      "summary": null
+    },
+    {
+      "title": "Abrazo Solidario de la ANR asistió a miles de familias damnificadas por las lluvias",
+      "outlet": "La Nación",
+      "published_at": "2027-01-01T18:02:49Z",
+      "url": "https://www.lanacion.com.py/politica/2027/01/01/abrazo-solidario-de-la-anr-asistio-a-miles-de-familias-damnificadas-por-las-lluvias/",
+      "summary": "La Asociación Nacional Republicana (ANR), a través de su campaña de solidaridad Abrazo Solidario, presentó el resumen de las acciones de asistencia desplegadas en favor de las familias afectadas por…"
+    },
+    {
+      "title": "Suspensión temporal, una alternativa para sostener empleos ante las inundaciones",
+      "outlet": "La Nación",
+      "published_at": "2027-01-01T18:00:00Z",
+      "url": "https://www.lanacion.com.py/negocios/2027/01/01/suspension-temporal-una-alternativa-para-sostener-empleos-ante-las-inundaciones/",
+      "summary": "La crecida del río obliga a empresas a recurrir a la suspensión temporal de contratos laborales, una medida que permite interrumpir actividades sin extinguir el vínculo con sus trabajadores."
+    },
+    {
       "title": "Justicia ordena evacuar a familias con niños de ciudad paraguaya por riesgo de inundación",
       "outlet": "ABC Color",
       "published_at": "2027-01-01T16:40:09Z",
       "url": "https://www.abc.com.py/internacionales/2027/01/01/justicia-ordena-evacuar-a-familias-con-ninos-de-ciudad-paraguaya-por-riesgo-de-inundacion/",
       "summary": null
+    },
+    {
+      "title": "Cinco personas están bajo sospecha de leptospirosis en zonas inundadas",
+      "outlet": "ADN Digital",
+      "published_at": "2027-01-01T16:15:56Z",
+      "url": "https://www.adndigital.com.py/cinco-personas-estan-bajo-sospecha-de-leptospirosis-en-zonas-inundadas/",
+      "summary": "El Ministerio de Salud Pública realiza el seguimiento de cinco personas con sospecha de leptospirosis, una infección bacteriana que representa un riesgo mayor durante las inundaciones. Los afectados…"
     },
     {
       "title": "Alberdi: vecinos y bomberos repararon la ruta PY19 ante el riesgo de quedar aislados; Villa Oliva casi quedó despoblada por la inundación",
@@ -67,6 +109,13 @@
       "published_at": "2027-01-01T15:29:08Z",
       "url": "https://www.adndigital.com.py/ordenan-evacuar-a-cerca-de-5-mil-personas-por-crecida-en-alberdi/",
       "summary": "Ante el peligro que representa la crecida del río Paraguay para numerosas comunidades, el Juzgado de la Niñez y la Adolescencia de Alberdi dispuso la evacuación urgente de aproximadamente 4.800…"
+    },
+    {
+      "title": "Las ciudades más golpeadas por la inundación en Central",
+      "outlet": "Última Hora",
+      "published_at": "2027-01-01T15:04:58Z",
+      "url": "https://www.ultimahora.com/las-ciudades-mas-golpeadas-por-la-inundacion-en-central",
+      "summary": null
     },
     {
       "title": "Empresario se quiebra al hablar de las inundaciones y cuestiona el gasto político",
@@ -111,6 +160,20 @@
       "summary": null
     },
     {
+      "title": "Experto alerta sobre riesgos de exponerse a aguas de la crecida",
+      "outlet": "Última Hora",
+      "published_at": "2027-01-01T13:52:49Z",
+      "url": "https://www.ultimahora.com/experto-alerta-sobre-riesgos-de-exponerse-a-aguas-de-la-crecida",
+      "summary": null
+    },
+    {
+      "title": "Concepción: El río Paraguay descendió 68 centímetros desde Navidad, pero la emergencia continúa",
+      "outlet": "Última Hora",
+      "published_at": "2027-01-01T13:45:06Z",
+      "url": "https://www.ultimahora.com/concepcion-el-rio-paraguay-descendio-68-centimetros-desde-navidad-pero-la-emergencia-continua",
+      "summary": null
+    },
+    {
       "title": "El río Paraguay marca otro récord histórico en Asunción al llegar a los 9,41 metros",
       "outlet": "La Nación",
       "published_at": "2027-01-01T13:45:00Z",
@@ -122,6 +185,13 @@
       "outlet": "ABC Color",
       "published_at": "2027-01-01T13:42:20Z",
       "url": "https://www.abc.com.py/nacionales/2027/01/01/tras-el-clamor-en-medio-de-inundaciones-alliana-desembolso-dinero-para-bomberos-voluntarios/",
+      "summary": null
+    },
+    {
+      "title": "Los niveles del río Paraguay en las diferentes ciudades del país: Asunción y Alberdi con récords",
+      "outlet": "Última Hora",
+      "published_at": "2027-01-01T13:17:35Z",
+      "url": "https://www.ultimahora.com/los-niveles-del-rio-paraguay-en-las-diferentes-ciudades-del-pais-asuncion-y-alberdi-con-records",
       "summary": null
     },
     {
@@ -1376,76 +1446,6 @@
       "published_at": "2026-12-29T13:30:30Z",
       "url": "https://www.lanacion.com.py/politica/2026/12/29/intendente-de-villeta-destaca-el-respaldo-del-sector-industrial-ante-las-inundaciones/",
       "summary": "El intendente de la ciudad de Villeta, departamento Central Juan Luis Alberto Gamarra, destacó el respaldo que ofrece el sector industrial a la comunidad ante la crecida del río Paraguay que ya…"
-    },
-    {
-      "title": "Histórico Castillo del Peñón a punto de quedar sumergido por la crecida del río Paraguay",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-29T12:49:28Z",
-      "url": "https://www.abc.com.py/nacionales/2026/12/29/historico-castillo-del-penon-a-punto-de-quedar-sumergido-por-la-crecida-del-rio-paraguay/",
-      "summary": null
-    },
-    {
-      "title": "Inundaciones: el nivel del río Paraguay volvió a bajar hoy en Concepción",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-29T12:37:52Z",
-      "url": "https://www.abc.com.py/nacionales/2026/12/29/inundaciones-el-nivel-del-rio-paraguay-volvio-a-bajar-hoy-en-concepcion/",
-      "summary": null
-    },
-    {
-      "title": "DNIT: ¿cómo impactarán las inundaciones en las recaudaciones tributarias?",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-29T12:27:39Z",
-      "url": "https://www.abc.com.py/economia/2026/12/29/dnit-como-impactaran-las-inundaciones-en-las-recaudaciones-tributarias/",
-      "summary": null
-    },
-    {
-      "title": "MINNA recibe juguetes para niños afectados por la crecida del río en Asunción y Concepción",
-      "outlet": "La Nación",
-      "published_at": "2026-12-29T12:16:05Z",
-      "url": "https://www.lanacion.com.py/pais/2026/12/29/minna-recibe-juguetes-para-ninos-afectados-por-la-crecida-del-rio-en-asuncion-y-concepcion/",
-      "summary": "Las donaciones serán para niños y adolescentes de familias damnificadas por la crecida, alojadas en refugios de ambas ciudades."
-    },
-    {
-      "title": "Río Paraguay sube a 9,28 metros en Asunción y Alberdi alcanza los 10,68 metros",
-      "outlet": "El Nacional",
-      "published_at": "2026-12-29T11:30:00Z",
-      "url": "https://elnacional.com.py/nacionales/rio-paraguay-sube-928-metros-asuncion-alberdi-alcanza-1068-metros-n117463",
-      "summary": "El nivel del cauce continúa en aumento en varios puntos del país. En la capital registró una suba de seis centímetros y las previsiones apuntan a que podría llegar a los 9,50 metros. En Alberdi, el…"
-    },
-    {
-      "title": "Planta de Villeta dejará de despachar unas 200.000 bolsas de cemento por inundación",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-29T11:26:32Z",
-      "url": "https://www.ultimahora.com/planta-de-villeta-dejara-de-despachar-unas-200-000-bolsas-de-cemento-por-inundacion",
-      "summary": null
-    },
-    {
-      "title": "Paraguay se Levanta: Trasladan más de 25 toneladas de alimentos para damnificados por inundaciones",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-29T10:59:15Z",
-      "url": "https://www.ultimahora.com/paraguay-se-levanta-trasladan-mas-de-25-toneladas-de-alimentos-para-damnificados-por-inundaciones",
-      "summary": null
-    },
-    {
-      "title": "Inundaciones: el Gobierno no se preparó lo suficiente, pese a anuncio de El Niño, según economista",
-      "outlet": "ABC Color",
-      "published_at": "2026-12-29T10:57:24Z",
-      "url": "https://www.abc.com.py/economia/2026/12/29/inundaciones-el-gobierno-no-se-preparo-lo-suficiente-pese-a-anuncio-de-el-nino-segun-economista/",
-      "summary": null
-    },
-    {
-      "title": "El río Paraguay en Asunción trepa a 9,29 metros, mientras que en Concepción baja sostenidamente",
-      "outlet": "Última Hora",
-      "published_at": "2026-12-29T10:46:03Z",
-      "url": "https://www.ultimahora.com/el-rio-paraguay-en-asuncion-trepa-a-9-29-metros-mientras-que-en-concepcion-baja-sostenidamente",
-      "summary": null
-    },
-    {
-      "title": "El río Paraguay sube a 9,29 metros en Asunción y en Concepción desciende",
-      "outlet": "La Nación",
-      "published_at": "2026-12-29T10:42:50Z",
-      "url": "https://www.lanacion.com.py/pais/2026/12/29/el-rio-paraguay-sube-a-929-metros-en-asuncion-y-en-concepcion-desciende/",
-      "summary": "El río Paraguay se acerca a los 10 metros de altura en capital. Este martes, 29 de diciembre, alcanzó los 9,29 metros en el Puerto de Asunción, según reporte de las 4:00 de la Prefectura Naval."
     }
   ]
 }
