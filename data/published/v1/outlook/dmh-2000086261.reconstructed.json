@@ -2,7 +2,7 @@
   "station_id": "dmh-2000086261",
   "kind": "reconstruido",
   "unit": "m",
-  "generated_at": "2027-01-01T01:19:35Z",
+  "generated_at": "2027-01-02T01:13:25Z",
   "qualities": {
     "d": "DMH observado (serie publicada `series/dmh-2000086261.json`; tiene prioridad)",
     "p": "Proxy: regresión lineal sobre la serie larga elegida (ver `method.proxy_station`, `lag_days`); incertidumbre en `sigma_m`",
@@ -23,13 +23,13 @@
   },
   "period": {
     "start": "1995-01-01",
-    "end": "2026-12-31"
+    "end": "2027-01-01"
   },
   "coverage": {
-    "days_with_value": 11193,
-    "days_in_period": 11688,
+    "days_with_value": 11194,
+    "days_in_period": 11689,
     "by_quality": {
-      "d": 1442,
+      "d": 1443,
       "p": 9751,
       "i": 0
     }
@@ -91,11 +91,11 @@
         "proxy": "ina-9",
         "label": "INA Puerto Iguazú (1995+)",
         "lag_days": -1,
-        "pearson_r": 0.9492,
-        "slope": 0.2326,
-        "intercept_m": -1.063,
+        "pearson_r": 0.9495,
+        "slope": 0.2328,
+        "intercept_m": -1.065,
         "sigma_cv_m": 0.387,
-        "overlap_days": 1428,
+        "overlap_days": 1429,
         "history_from": "1995-01-01"
       },
       {
@@ -124,11 +124,11 @@
         "proxy": "ina-14",
         "label": "INA Posadas (1995+)",
         "lag_days": -2,
-        "pearson_r": 0.2761,
-        "slope": 1.1538,
-        "intercept_m": -10.036,
-        "sigma_cv_m": 1.131,
-        "overlap_days": 1428,
+        "pearson_r": 0.2772,
+        "slope": 1.1625,
+        "intercept_m": -10.119,
+        "sigma_cv_m": 1.132,
+        "overlap_days": 1429,
         "history_from": "1995-01-01"
       }
     ],
@@ -2673,7 +2673,8 @@
     ["2026-12-28",6.28,"d",null],
     ["2026-12-29",6.09,"d",null],
     ["2026-12-30",5.95,"d",null],
-    ["2026-12-31",5.91,"d",null]
+    ["2026-12-31",5.91,"d",null],
+    ["2027-01-01",5.4,"d",null]
   ],
   "limitations": ["El río Paraná está regulado por las represas de Itaipú y Yacyretá: su nivel depende de cuánta agua se turbina y se vierte, cosa que este modelo no conoce ni anticipa.","RECONSTRUCCIÓN, no observación: antes de 2021 los valores `p` de Ayolas salen de una regresión lineal sobre INA Itá Ibaté (1995+) (rezago +0 días, r = 0.978); no son lecturas de la DMH.","Los coeficientes se ajustan con solo ≈ 5 años de lecturas DMH (2021+). Antes de 2021 se suma una incertidumbre de cambio de época de ±0.20 m (la que se midió en Asunción); no hay extremos anuales independientes para verificarla.","La regresión es lineal: fuera del rango visto en 2021–2026 (crecidas como 1983, 1992, 1998, 2014 o estiajes extremos) extrapola y puede errar más que su σ.","Este archivo publica solo las filas desde 2020-01-01 (para no inflar el sitio); `period` y `coverage` describen la serie completa usada en el backtest, que se reproduce con los proxies publicados y los coeficientes de `method`."],
   "attribution": "DMH Paraguay (series publicadas por este proyecto); proxies: INA Argentina (escalas de la Prefectura Naval en el río Paraná)."

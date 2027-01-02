@@ -2,7 +2,7 @@
   "station_id": "dmh-2000086257",
   "kind": "reconstruido",
   "unit": "m",
-  "generated_at": "2027-01-01T01:19:56Z",
+  "generated_at": "2027-01-02T01:13:43Z",
   "qualities": {
     "d": "DMH observado (serie publicada `series/dmh-2000086257.json`; tiene prioridad)",
     "p": "Proxy: regresión lineal sobre la serie larga elegida (ver `method.proxy_station`, `lag_days`); incertidumbre en `sigma_m`",
@@ -23,13 +23,13 @@
   },
   "period": {
     "start": "1995-01-01",
-    "end": "2026-12-31"
+    "end": "2027-01-01"
   },
   "coverage": {
-    "days_with_value": 11688,
-    "days_in_period": 11688,
+    "days_with_value": 11689,
+    "days_in_period": 11689,
     "by_quality": {
-      "d": 1846,
+      "d": 1847,
       "p": 9842,
       "i": 0
     }
@@ -80,55 +80,55 @@
         "proxy": "ina-17",
         "label": "INA Itatí (1995+)",
         "lag_days": -1,
-        "pearson_r": 0.9432,
-        "slope": 1.1797,
-        "intercept_m": -0.022,
+        "pearson_r": 0.9436,
+        "slope": 1.1788,
+        "intercept_m": -0.019,
         "sigma_cv_m": 0.679,
-        "overlap_days": 1832,
+        "overlap_days": 1833,
         "history_from": "1995-01-01"
       },
       {
         "proxy": "ina-16",
         "label": "INA Itá Ibaté (1995+)",
         "lag_days": -2,
-        "pearson_r": 0.9219,
-        "slope": 1.3255,
+        "pearson_r": 0.9225,
+        "slope": 1.3252,
         "intercept_m": 1.031,
         "sigma_cv_m": 0.796,
-        "overlap_days": 1826,
+        "overlap_days": 1827,
         "history_from": "1995-01-01"
       },
       {
         "proxy": "ina-9",
         "label": "INA Puerto Iguazú (1995+)",
         "lag_days": -4,
-        "pearson_r": 0.8753,
-        "slope": 0.3302,
-        "intercept_m": -0.146,
+        "pearson_r": 0.8764,
+        "slope": 0.3305,
+        "intercept_m": -0.148,
         "sigma_cv_m": 0.964,
-        "overlap_days": 1832,
+        "overlap_days": 1833,
         "history_from": "1995-01-01"
       },
       {
         "proxy": "ina-15",
         "label": "INA Ituzaingó (1995+)",
         "lag_days": -2,
-        "pearson_r": 0.8669,
-        "slope": 1.7573,
-        "intercept_m": 1.222,
-        "sigma_cv_m": 0.986,
-        "overlap_days": 1832,
+        "pearson_r": 0.868,
+        "slope": 1.7601,
+        "intercept_m": 1.219,
+        "sigma_cv_m": 0.985,
+        "overlap_days": 1833,
         "history_from": "1995-01-01"
       },
       {
         "proxy": "ina-14",
         "label": "INA Posadas (1995+)",
         "lag_days": -4,
-        "pearson_r": 0.3004,
-        "slope": 1.905,
-        "intercept_m": -15.704,
+        "pearson_r": 0.3014,
+        "slope": 1.9185,
+        "intercept_m": -15.835,
         "sigma_cv_m": 1.731,
-        "overlap_days": 1832,
+        "overlap_days": 1833,
         "history_from": "1995-01-01"
       }
     ],
@@ -2691,7 +2691,8 @@
     ["2026-12-28",10.0,"d",null],
     ["2026-12-29",10.0,"d",null],
     ["2026-12-30",10.0,"d",null],
-    ["2026-12-31",10.0,"d",null]
+    ["2026-12-31",10.0,"d",null],
+    ["2027-01-01",9.98,"d",null]
   ],
   "limitations": ["El río Paraná está regulado por las represas de Itaipú y Yacyretá: su nivel depende de cuánta agua se turbina y se vierte, cosa que este modelo no conoce ni anticipa.","RECONSTRUCCIÓN, no observación: antes de 2021 los valores `p` de Itá Pirú salen de una regresión lineal sobre INA Corrientes (1995+) (rezago +0 días, r = 0.945); no son lecturas de la DMH.","Los coeficientes se ajustan con solo ≈ 5 años de lecturas DMH (2021+). Antes de 2021 se suma una incertidumbre de cambio de época de ±0.20 m (la que se midió en Asunción); no hay extremos anuales independientes para verificarla.","La regresión es lineal: fuera del rango visto en 2021–2026 (crecidas como 1983, 1992, 1998, 2014 o estiajes extremos) extrapola y puede errar más que su σ.","Este archivo publica solo las filas desde 2020-01-01 (para no inflar el sitio); `period` y `coverage` describen la serie completa usada en el backtest, que se reproduce con los proxies publicados y los coeficientes de `method`."],
   "attribution": "DMH Paraguay (series publicadas por este proyecto); proxies: INA Argentina (escalas de la Prefectura Naval en el río Paraná)."

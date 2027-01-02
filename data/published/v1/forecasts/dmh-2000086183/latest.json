@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086183",
-  "issued_at": "2027-01-01T18:29:32Z",
+  "issued_at": "2027-01-02T01:00:20Z",
   "origin_date": "2027-01-01",
   "model_id": null,
   "model_version": "eval-be7c89617032",
@@ -31,7 +31,7 @@
     },
     "last_observation_age_days": {
       "ok": true,
-      "value": 0,
+      "value": 1,
       "max_allowed": 2
     },
     "horizons_withheld": []

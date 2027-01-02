@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086248",
-  "generated_at": "2027-01-01T01:19:13Z",
+  "generated_at": "2027-01-02T01:13:07Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
@@ -35,6 +35,7 @@
   },
   "status": "withheld",
   "withheld_reasons": [
+    "La última observación tiene 4 días de antigüedad (máximo 3).",
     "El rango de incertidumbre no fue confiable en las pruebas con años recientes: a 7 días ya incluyó lo que pasó menos del 70 % de las veces."
   ],
   "origin": {

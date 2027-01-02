@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086211",
-  "generated_at": "2027-01-01T18:38:10Z",
+  "generated_at": "2027-01-02T01:08:52Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
@@ -35,7 +35,7 @@
     "days_dmh_observed": 1852,
     "period_start": "1910-01-02",
     "period_end": "2027-01-01",
-    "runs_to_date": 10
+    "runs_to_date": 11
   },
   "target_end": "2027-04-21",
   "status": "published",
@@ -1113,45 +1113,45 @@
   ],
   "official_projections": [],
   "glofas_signal": {
-    "reference_date": "2027-01-01",
-    "reference_discharge_m3s": 7567.3,
-    "fetched_at": "2027-01-01T18:28:38Z",
+    "reference_date": "2027-01-02",
+    "reference_discharge_m3s": 7276.8,
+    "fetched_at": "2027-01-02T00:59:23Z",
     "points": [
       {
         "date": "2027-01-31",
-        "ratio_p10": 0.584,
-        "ratio_p50": 1.012,
-        "ratio_p90": 1.584
+        "ratio_p10": 0.607,
+        "ratio_p50": 1.052,
+        "ratio_p90": 1.648
       },
       {
         "date": "2027-02-28",
-        "ratio_p10": 0.632,
-        "ratio_p50": 1.208,
-        "ratio_p90": 1.72
+        "ratio_p10": 0.657,
+        "ratio_p50": 1.256,
+        "ratio_p90": 1.789
       },
       {
         "date": "2027-03-31",
-        "ratio_p10": 0.584,
-        "ratio_p50": 1.033,
-        "ratio_p90": 1.711
+        "ratio_p10": 0.608,
+        "ratio_p50": 1.074,
+        "ratio_p90": 1.779
       },
       {
         "date": "2027-04-30",
-        "ratio_p10": 0.505,
-        "ratio_p50": 0.826,
-        "ratio_p90": 1.131
+        "ratio_p10": 0.525,
+        "ratio_p50": 0.859,
+        "ratio_p90": 1.176
       },
       {
         "date": "2027-05-31",
-        "ratio_p10": 0.462,
-        "ratio_p50": 0.573,
-        "ratio_p90": 0.875
+        "ratio_p10": 0.481,
+        "ratio_p50": 0.596,
+        "ratio_p90": 0.909
       },
       {
         "date": "2027-06-30",
-        "ratio_p10": 0.381,
-        "ratio_p50": 0.506,
-        "ratio_p90": 0.649
+        "ratio_p10": 0.396,
+        "ratio_p50": 0.527,
+        "ratio_p90": 0.675
       }
     ],
     "note": "Cambio relativo del caudal GloFAS (ensamble de 50 miembros) respecto de hoy. NO entra en las bandas: con el cambio futuro del reanálisis como 'bola de cristal' no mejora el nivel de Asunción (ver `glofas_oracle` en la evaluación) y no hay archivo de pronósticos pasados para validarlo. El caudal de HOY sí es un rasgo del modelo `ridge_glofas`."

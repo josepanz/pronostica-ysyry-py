@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086261",
-  "generated_at": "2027-01-01T01:19:35Z",
+  "generated_at": "2027-01-02T01:13:25Z",
   "model_version": "0.1.0",
   "minimum_end": "2027-03-31",
   "long_range_from_days": 110,
@@ -27,10 +27,10 @@
   },
   "unit": "m",
   "training": {
-    "days_with_data": 11193,
-    "days_dmh_observed": 1442,
+    "days_with_data": 11194,
+    "days_dmh_observed": 1443,
     "period_start": "1995-01-01",
-    "period_end": "2026-12-31",
+    "period_end": "2027-01-01",
     "runs_to_date": 2
   },
   "status": "withheld",
@@ -38,7 +38,7 @@
     "En las pruebas con años pasados ningún modelo le gana a la referencia simple (climatología o persistencia) en los plazos con un rango confiable."
   ],
   "origin": {
-    "date": "2026-12-31",
-    "level_m": 5.91
+    "date": "2027-01-01",
+    "level_m": 5.4
   }
 }

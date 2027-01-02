@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086218",
-  "issued_at": "2027-01-01T18:29:32Z",
+  "issued_at": "2027-01-02T01:00:20Z",
   "origin_date": "2027-01-01",
   "model_id": "hgb_diff+ana",
   "model_version": "eval-de2e1d36eaeb",
@@ -37,7 +37,7 @@
     },
     "last_observation_age_days": {
       "ok": true,
-      "value": 0,
+      "value": 1,
       "max_allowed": 2
     },
     "horizons_withheld": [

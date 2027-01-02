@@ -12,17 +12,13 @@
         "note": "Coordenadas del listado ListaEstacoesTelemetricas de la ANA (estación 66825000, RIO PARAGUAI, Ladário-MS)."
       },
       "latest": {
-        "date": "2026-12-31",
+        "date": "2027-01-01",
         "value": 1.395
       },
       "first_date": "1900-01-01",
-      "count": 46262,
+      "count": 46263,
       "glofas_point": "ladario",
       "recent": [
-        [
-          "2026-11-09",
-          0.819
-        ],
         [
           "2026-11-10",
           0.809
@@ -138,6 +134,10 @@
         [
           "2026-12-31",
           1.395
+        ],
+        [
+          "2027-01-01",
+          1.395
         ]
       ]
     },
@@ -153,17 +153,13 @@
         "note": "Coordenadas del listado ListaEstacoesTelemetricas de la ANA (estación 67100000, RIO PARAGUAI, Porto Murtinho-MS)."
       },
       "latest": {
-        "date": "2026-12-31",
-        "value": 6.671
+        "date": "2027-01-01",
+        "value": 6.565
       },
       "first_date": "1939-01-01",
-      "count": 31526,
+      "count": 31527,
       "glofas_point": null,
       "recent": [
-        [
-          "2026-11-30",
-          5.648
-        ],
         [
           "2026-12-01",
           5.692
@@ -279,6 +275,10 @@
         [
           "2026-12-31",
           6.671
+        ],
+        [
+          "2027-01-01",
+          6.565
         ]
       ]
     },

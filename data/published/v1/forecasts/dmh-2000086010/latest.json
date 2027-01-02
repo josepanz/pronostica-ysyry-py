@@ -1,6 +1,6 @@
 {
   "station_id": "dmh-2000086010",
-  "issued_at": "2027-01-01T18:29:32Z",
+  "issued_at": "2027-01-02T01:00:20Z",
   "origin_date": "2027-01-01",
   "model_id": "ridge_lags_capped",
   "model_version": "eval-c7c34acc811f",
@@ -36,7 +36,7 @@
     },
     "last_observation_age_days": {
       "ok": true,
-      "value": 0,
+      "value": 1,
       "max_allowed": 2
     },
     "horizons_withheld": []
