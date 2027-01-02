@@ -10,6 +10,9 @@
       ["0000086210",0.1,"2027-01-01T21:00:00Z","2027-01-01T21:00:00Z",0,null],
       ["0000086246",1.6,"2027-01-01T22:50:00Z","2027-01-01T23:00:00Z",0,null],
       ["0000086247",2.2,"2027-01-01T22:30:00Z","2027-01-01T22:50:00Z",0,null]
+    ],
+    "2027-01-02": [
+      ["0000086097",0.3,"2027-01-02T03:50:00Z","2027-01-02T04:00:00Z",0,null]
     ]
   },
   "limitations": ["Total del día local de Paraguay según el listado «Precipitación Acumulada» de la DMH; solo figuran estaciones con lluvia. Una estación ausente significa «sin lluvia registrada» O «sin transmisión»: no se distingue.","Suma de las lecturas de ~10 min (la DMH no documenta la semántica; se infirió, ver docs/data-sources/dmh-emas.md).","Sin control de calidad: valores muy altos o de sensores averiados se publican tal cual (la DMH no declara validación).","La ventana del día de la DMH puede incluir hasta ~1 h del día siguiente en alguna estación (observado).","Si la DMH cambia un total ya publicado (datos que llegan tarde), se guarda el nuevo y se cuenta la revisión (`rev`, `prev_mm`)."]

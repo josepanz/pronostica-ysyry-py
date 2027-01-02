@@ -29,7 +29,7 @@
       "latest": {
         "date": "2027-01-01",
         "value": 0.96,
-        "change_cm": 2.0
+        "change_cm": 0.0
       },
       "observations": [
         {
@@ -65,7 +65,7 @@
         {
           "date": "2027-01-01",
           "value": 0.96,
-          "change_cm": 2.0,
+          "change_cm": 0.0,
           "first_seen_at": "2027-01-02T00:40:34Z"
         }
       ]
@@ -139,7 +139,7 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2027-01-01",
+        "date": "2027-01-02",
         "value": 1.35,
         "change_cm": 0.0
       },
@@ -173,6 +173,12 @@
           "value": 1.35,
           "change_cm": 0.0,
           "first_seen_at": "2027-01-01T08:09:03Z"
+        },
+        {
+          "date": "2027-01-02",
+          "value": 1.35,
+          "change_cm": 0.0,
+          "first_seen_at": "2027-01-02T07:41:34Z"
         }
       ]
     },
@@ -221,9 +227,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2027-01-01",
-        "value": 11.05,
-        "change_cm": 6.0
+        "date": "2027-01-02",
+        "value": 11.11,
+        "change_cm": 5.0
       },
       "observations": [
         {
@@ -255,6 +261,12 @@
           "value": 11.05,
           "change_cm": 6.0,
           "first_seen_at": "2027-01-01T08:09:03Z"
+        },
+        {
+          "date": "2027-01-02",
+          "value": 11.11,
+          "change_cm": 5.0,
+          "first_seen_at": "2027-01-02T07:41:34Z"
         }
       ]
     },
@@ -274,9 +286,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2027-01-01",
-        "value": 9.89,
-        "change_cm": 2.0
+        "date": "2027-01-02",
+        "value": 9.91,
+        "change_cm": 1.0
       },
       "observations": [
         {
@@ -308,6 +320,12 @@
           "value": 9.89,
           "change_cm": 2.0,
           "first_seen_at": "2027-01-01T08:09:03Z"
+        },
+        {
+          "date": "2027-01-02",
+          "value": 9.91,
+          "change_cm": 1.0,
+          "first_seen_at": "2027-01-02T07:41:34Z"
         }
       ]
     },
@@ -327,9 +345,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2027-01-01",
-        "value": 4.1,
-        "change_cm": -7.0
+        "date": "2027-01-02",
+        "value": 4.0,
+        "change_cm": -8.0
       },
       "observations": [
         {
@@ -361,6 +379,12 @@
           "value": 4.1,
           "change_cm": -7.0,
           "first_seen_at": "2027-01-01T08:09:03Z"
+        },
+        {
+          "date": "2027-01-02",
+          "value": 4.0,
+          "change_cm": -8.0,
+          "first_seen_at": "2027-01-02T07:41:34Z"
         }
       ]
     },
@@ -380,9 +404,9 @@
       "status": "ok",
       "stale": false,
       "latest": {
-        "date": "2027-01-01",
-        "value": 5.37,
-        "change_cm": -4.0
+        "date": "2027-01-02",
+        "value": 5.33,
+        "change_cm": -3.0
       },
       "observations": [
         {
@@ -414,6 +438,12 @@
           "value": 5.37,
           "change_cm": -4.0,
           "first_seen_at": "2027-01-01T08:09:03Z"
+        },
+        {
+          "date": "2027-01-02",
+          "value": 5.33,
+          "change_cm": -3.0,
+          "first_seen_at": "2027-01-02T07:41:34Z"
         }
       ]
     },
@@ -500,5 +530,5 @@
       ]
     }
   ],
-  "generated_at": "2027-01-02T00:40:34Z"
+  "generated_at": "2027-01-02T07:41:34Z"
 }
